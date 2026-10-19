@@ -1,0 +1,9 @@
+function,compiled,driver_admission,entry_status,before_reason,after_reason,register_status,native_arguments,erased_native_arguments,live_reason,live_preparation_reason,refusal_stage,diagnostic_improved,linked
+bpf_adj_delta_to_imm,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,6,0,not_verified_current_image,emit: native_register_limit,admitted,True,False
+__zone_watermark_ok,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,6,0,not_verified_current_image,emit: native_register_limit,admitted,True,False
+irq_domain_xlate_onecell,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,6,0,not_verified_current_image,emit: native_register_limit,admitted,True,False
+bpf_link_init_sleepable,True,admitted,native,emit: 1,emit: source_prototype_layout,source_prototype_layout,6,0,not_verified_current_image,emit: source_prototype_layout,admitted,True,False
+irq_domain_xlate_onetwocell,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,6,0,not_verified_current_image,emit: native_register_limit,admitted,True,False
+mktime64,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,6,0,not_verified_current_image,emit: native_register_limit,admitted,True,False
+numa_migrate_check,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,6,0,not_verified_current_image,emit: native_register_limit,admitted,True,False
+vgacon_build_attr,True,admitted,native,emit: 1,emit: native_register_limit,native_register_limit,7,0,not_verified_current_image,emit: native_register_limit,admitted,True,False

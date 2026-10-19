@@ -1,0 +1,5 @@
+phase,arm,boots,execution_credit,image_sha256
+source,source admission,1,False,
+control,source admission,1,False,
+live-run,native,1,True,ca4acdd2869396dd097628fa5012e1349d12ebde788ed105b340a45f5e1734eb
+live-run,compiled,1,True,ca4acdd2869396dd097628fa5012e1349d12ebde788ed105b340a45f5e1734eb

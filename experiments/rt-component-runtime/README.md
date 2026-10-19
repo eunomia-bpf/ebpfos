@@ -3331,3 +3331,12 @@ transport replacement cannot finish resource cleanup. The SQLite command-data
 generator/extractor accepts `--inverse-failures` alongside the existing flags.
 The shared `tools/rt.py run` command remains unchanged. These are native cold
 bootstrap resource checks,not shared-write undo or a new admitted runtime body.
+
+Unemitted catalogue refusals keep their live `not_verified_current_image`
+reason and errno. Both global/task services also return optional
+`preparation_reason` and `preparation_stage` strings from the offered row.
+These explain why preparation stopped;they cannot certify a load or change
+eligibility. Structured register/ABI reports survive scratch retirement,and
+specific root refusal reasons replace generic `emit: 1` preparation errors.
+[Complete class refresh and live refusal evidence](../rt-live/register-class-20261019-01-analysis.md)
+uses the same named batch command while a BusyBox entry stays active.

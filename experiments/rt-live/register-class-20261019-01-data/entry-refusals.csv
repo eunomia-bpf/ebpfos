@@ -1,0 +1,4 @@
+reason,functions
+emit: native_register_limit,7
+emit: source_prototype_layout,1
+native-entry: no_entry_trace_site,1

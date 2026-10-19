@@ -1,0 +1,10 @@
+path,function,native_arguments,native_pointees_restored,opaque_identity_formals,packet_allocas_remaining,packet_eliminated,packet_fields,private_packet_readers_inlined,status,erased_native_arguments,prototype_layout_index
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/33/component/register-report-0.json,__zone_watermark_ok,6,0,0,1,False,2,0,native_register_limit,,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/43/component/register-report-0.json,vgacon_build_attr,7,0,0,1,False,3,1,native_register_limit,,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/39/component/register-report-0.json,numa_migrate_check,6,0,0,1,False,2,1,native_register_limit,,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/34/component/register-report-0.json,bpf_adj_delta_to_imm,6,0,0,1,False,2,1,native_register_limit,,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/37/component/register-report-0.json,irq_domain_xlate_onetwocell,6,0,0,1,False,2,1,native_register_limit,,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/38/component/register-report-0.json,mktime64,6,0,0,1,False,2,1,native_register_limit,,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/32/component/register-report-0.json,__probestub_pstate_sample,10,0,0,0,True,6,1,registers_restored,10,
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/35/component/register-report-0.json,bpf_link_init_sleepable,6,0,,,,,,source_prototype_layout,,1
+/workspaces/repository/.build/rt-distinct-components-image-20261018-01/register-class/source/entry/36/component/register-report-0.json,irq_domain_xlate_onecell,6,0,0,1,False,2,1,native_register_limit,,

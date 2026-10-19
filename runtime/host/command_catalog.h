@@ -22,4 +22,11 @@ static llvm::json::Array rt_catalog_request_refusals(const llvm::json::Object &c
   rows.push_back(llvm::json::Object{{"function",name->str()},{"errno",result},{"reason","runtime_refusal"},{"stage","catalog"},{"applied",false}});
  return rows;
 }
+// Unemitted catalogue rows are never candidates. Carry their preparation
+// diagnosis alongside the unchanged live refusal; it grants no load authority.
+static void rt_catalog_preparation_details(llvm::json::Object &out,const llvm::json::Object *row){
+ if(!row||row->getString("status")=="emitted")return;
+ if(auto reason=row->getString("reason"))out["preparation_reason"]=reason->str();
+ if(auto stage=row->getString("stage"))out["preparation_stage"]=stage->str();
+}
 #endif

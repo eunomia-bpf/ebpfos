@@ -30,7 +30,7 @@ class RtFunctionLinkService {
  struct Journal {Loaded manager;rt_entry_request request{};Candidate source{};unsigned state=0,slots[2]={0,0};};
  struct Member {Candidate source{};std::vector<Version> versions;std::vector<std::unique_ptr<Journal>> journals;Journal *current=nullptr;unsigned selected=0;bool published=false;};
  struct Change {std::string name;unsigned before,after;};
- struct Outcome {std::string name,reason,stage;int result=0;unsigned version=0;};
+ struct Outcome {std::string name,reason,stage;int result=0;unsigned version=0;std::string preparation_reason,preparation_stage;};
  const llvm::json::Array &catalog;btf *native;std::string manager_path,output;
  std::map<std::string,std::unique_ptr<Member>> members;
  std::vector<std::vector<Change>> history;std::vector<Change> pending;
@@ -132,7 +132,8 @@ class RtFunctionLinkService {
   if(nid<=0)return {name,"missing_native_entry","native_entry",-ENOENT};
   const llvm::json::Object *row=nullptr;
   for(auto &value:offers)if(auto *r=value.getAsObject())if(r->getString("function")==name){if(row)return {name,"ambiguous_candidate","catalog",-EEXIST};row=r;}
-  if(!row||row->getString("status")!="emitted")return {name,"not_verified_current_image","catalog",-ENOENT};
+  if(!row||row->getString("status")!="emitted")return {name,"not_verified_current_image","catalog",-ENOENT,0,
+    row?row->getString("reason").value_or("").str():"",row?row->getString("stage").value_or("").str():""};
   auto object=row->getString("object"),table=row->getString("fields");if(!object||!table)return {name,"invalid_candidate","catalog",-EINVAL};
   std::string prefix=output+"/candidate"+std::to_string(++serial);
   auto candidate=rt_function_candidate(*row,native,LoadContext::native_entry,prefix);
@@ -212,7 +213,10 @@ public:
     if(!error){if(!changes.empty())history.push_back(changes);pending.clear();}
     for(auto &r:results){auto c=std::find_if(changes.begin(),changes.end(),[&](auto &c){return c.name==r.name;});bool applied=!error&&r.reason!="duplicate_request"&&c!=changes.end();
      if(r.reason=="ready")r.reason=error?"rolled_back":applied?(op=="unlink"?"unlinked":c->before?"replaced":"linked"):"unchanged";
-     outcomes.push_back(llvm::json::Object{{"function",r.name},{"reason",r.reason},{"stage",r.stage},{"errno",r.result},{"candidate",r.version},{"applied",applied}});}
+     llvm::json::Object outcome{{"function",r.name},{"reason",r.reason},{"stage",r.stage},{"errno",r.result},{"candidate",r.version},{"applied",applied}};
+     if(!r.preparation_reason.empty())outcome["preparation_reason"]=r.preparation_reason;
+     if(!r.preparation_stage.empty())outcome["preparation_stage"]=r.preparation_stage;
+     outcomes.push_back(std::move(outcome));}
    }
   }else error=-EINVAL;
   if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);

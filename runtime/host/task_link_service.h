@@ -40,7 +40,10 @@ class RtTaskLinkService {
   auto refused=[&](const char *kind,const char *stage,int rc){return llvm::json::Object{{"function",name},{"reason",kind},{"stage",stage},{"errno",rc},{"applied",false}};};
   if(nid<=0)return refused("missing_native_entry","native_entry",-ENOENT);
   const llvm::json::Object *row=nullptr;for(auto &v:offers)if(auto *r=v.getAsObject())if(r->getString("function")==name){if(row)return refused("ambiguous_candidate","catalog",-EEXIST);row=r;}
-  if(!row||row->getString("status")!="emitted")return refused("not_verified_current_image","catalog",-ENOENT);
+  if(!row||row->getString("status")!="emitted"){
+   auto result=refused("not_verified_current_image","catalog",-ENOENT);
+   rt_catalog_preparation_details(result,row);return result;
+  }
   auto candidate=rt_function_candidate(*row,native,LoadContext::syscall,output+"/candidate"+std::to_string(++serial));
   if(candidate.result){int rc=candidate.result;bool failed=candidate.program.rc;close(candidate.program);return refused(failed?rt_candidate_load_reason(rc):"entry_check","program_load",rc);}
   rt_task_request r{};r.operation=1;r.count=1;r.generation=serial;r.sources[0]={unsigned(candidate.program.fd),unsigned(candidate.native_id),unsigned(candidate.compiled_id)};

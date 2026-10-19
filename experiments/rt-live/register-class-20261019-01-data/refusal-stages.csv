@@ -1,0 +1,5 @@
+stage,functions
+admitted,9
+compile,2
+libbpf_failure,31
+verifier_failure,1

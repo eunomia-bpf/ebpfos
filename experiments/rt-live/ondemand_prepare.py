@@ -15,7 +15,7 @@ def completed_preparations(pending,work,discard=False):
    keep={'component.o','component-final.bc','fields.tsv','entry-sites.json','native-abi.json',
          'native.def','manifest.json.gz','source-types.csv','original-fields.tsv','source-fields.tsv'}
    for artifact in (work/pending[future]).rglob('*'):
-    if (artifact.is_file()or artifact.is_symlink())and artifact.name not in keep and not artifact.name.startswith('register-report-'):
+    if (artifact.is_file()or artifact.is_symlink())and artifact.name not in keep and not artifact.name.startswith(('register-report-','abi-selection-')):
      artifact.unlink()
   yield result
 
@@ -46,11 +46,27 @@ def refusal_details(directory, name, build=None):
  for report in reversed(reports):
   rows=[row for row in json.loads(report.read_text())if row.get('function')==name]
   if rows and rows[0].get('status')not in ['already_registers','registers_restored']:
-   if detail:
-    detail['register_refusals']=rows
-    return detail
-   return dict(source='register-report',refused=rows)
+   if detail:detail['register_refusals']=rows
+   else:detail=dict(source='register-report',refused=rows)
+   break
+ for report in reversed(sorted(((build or directory)/'component').glob('abi-selection-*.json'))):
+  rows=[row for row in json.loads(report.read_text()).get('functions',[])
+        if row.get('function')==name and row.get('status')!='compatible']
+  if rows:
+   if detail:detail['abi_refusals']=rows
+   else:detail=dict(source='abi-selection',refused=rows)
+   break
  return detail
+
+def primary_refusal_reason(detail):
+ # Keep the earliest specific root ABI refusal ahead of its later generic
+ # closure consequence. Dependency-only failures remain attributed to the
+ # closure; do not substitute a helper's prototype for the requested root.
+ groups=[detail.get('register_refusals',[]),detail.get('abi_refusals',[]),detail.get('refused',[])]
+ for rows in groups:
+  reasons=sorted({row['status']for row in rows if row.get('status')})
+  if reasons:return 'emit: '+'; '.join(reasons)
+ return None
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -150,7 +166,9 @@ def main():
    if stage=='emit':
     try:
      detail=refusal_details(d,name,b)
-     if detail:result['diagnostic']=detail
+     if detail:
+      result['diagnostic']=detail
+      result['reason']=primary_refusal_reason(detail)or result['reason']
     except (OSError,ValueError,TypeError,KeyError) as diagnostic:
      result['diagnostic_error']=str(diagnostic)
    return result
