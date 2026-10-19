@@ -23,6 +23,42 @@ def main():
     args = parser.parse_args()
     out = args.out.absolute()
     out.mkdir(parents=True, exist_ok=True)
+    # Capture source calls before native import deletes either definition.
+    # The provider-free image path makes this exercise the source proof only.
+    no_provider=out/'source-only';no_provider.mkdir(exist_ok=True)
+    image_link=no_provider/'vmlinux'
+    if not image_link.exists():image_link.symlink_to(args.vmlinux.absolute())
+    source_only=out/'source-calls.ll'
+    source_only.write_text('''target triple = "x86_64-unknown-linux-gnu"
+@cell = external global i64
+declare void @opaque() memory(none)
+define void @native_irq_disable() { ret void }
+define void @native_irq_enable() { call void @native_irq_disable()
+  ret void }
+define void @native_write_cr3(i64 %value) { call void @opaque() memory(none)
+  ret void }
+''')
+    source_list=out/'source-calls.def'
+    source_list.write_text(''.join('NATIVE_FUNCTION('+name+', '+name+', KF_DESTRUCTIVE)\n'
+        for name in ['native_irq_disable','native_irq_enable','native_write_cr3']))
+    source_env={**os.environ,'EBPFOS_TYPE_BTF':str(image_link),
+                'EBPFOS_NATIVE_SET':str(source_list)}
+    previous=source_only
+    for index in range(2):
+        result=out/('source-calls-'+str(index)+'.bc')
+        log=run(['opt-18','-load-pass-plugin='+str(args.types.absolute()),
+                 '-passes=ebpfos-native-set,verify',previous,'-o',result],source_env)
+        (out/('source-calls-'+str(index)+'.log')).write_text(log)
+        ir=run(['llvm-dis-18',result,'-o','-'])
+        declarations={name:next(line for line in ir.splitlines()if line.startswith('declare')and '@'+name+'('in line)
+                      for name in ['native_irq_disable','native_irq_enable','native_write_cr3']}
+        assert all('!ebpfos.native.addressable-memory-free' in declarations[name]
+                   for name in ['native_irq_disable','native_irq_enable']),declarations
+        assert '!ebpfos.native.addressable-memory-read-only'not in declarations['native_write_cr3'],declarations
+        assert '!ebpfos.native.addressable-memory-free'not in declarations['native_write_cr3'],declarations
+        assert 'closed-source-and-intrinsic-effects'in ir
+        previous=result
+    run(['llvm-diff-18',out/'source-calls-0.bc',out/'source-calls-1.bc'])
     source = Path(__file__).parents[1] / 'indirect_calls/fixture.c'
     (out / 'source.c').write_text(source.read_text() + '''
 extern void native_irq_disable(void), native_irq_enable(void);

@@ -1,5 +1,7 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [October19 native-effect comparison](../../experiments/u-imports/native-source-effects-20261018/analysis.md) repeats the capture-layout trap: the copied SDK lacked tools/arch headers reached by a relative include, and the scoped compiler policy required wk-busybox-open/scoped.py outside the first copied experiment directories. Complete those same-pin code dependencies before building or measuring. Preserve the failed preparation separately from source/verifier verdicts; copy code dependencies rather than gigabytes of archived report data.
+
 The [October18 storage replay](../../experiments/u-imports/kernel-storage-20261018/analysis.md) first reuses a field analyzer predating the already-landed local-atomic writer repair. Two old field-authority refusals reappear despite unchanged objects. Building the current analyzer in both complete captured source trees restores the three missing coordinates and18 preceding admissions;the final24-load class replay gets no new credit for that existing repair. An archived absolute entry-tool symlink also points into a retired U build;its failed five-offer preparation is retained,then repeated after rebasing the link to the retained executable. These are replay-tool defects,not new source/verifier regressions.
 
 

@@ -1,0 +1,3 @@
+arm,memory_free,read_only,native_before,native_after,bpf_executed
+before,1,1,1,2,0
+after,0,0,1,2,0

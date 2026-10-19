@@ -52,6 +52,12 @@ inline std::optional<std::vector<NativeScalarAccess>> nativeScalarMemory(llvm::C
   }
   return result;
 }
+// The old empty effect marker could be derived from an ordinary call's
+// mutable memory attributes. Withdraw it: only the closed-source/intrinsic
+// producer or the complete retained machine-body proof emits this summary.
+inline llvm::MDNode *nativeMemoryProof(llvm::LLVMContext &context) {
+  return llvm::MDNode::get(context,{llvm::MDString::get(context,"closed-source-and-intrinsic-effects")});
+}
 // NativeSet proves this from the selected image's complete retained body.
 // It is an effect fact, not a readonly/nomemory optimization attribute.
 inline bool nativeAddressableMemoryFact(llvm::Function &callee,llvm::StringRef fact) {
@@ -65,7 +71,9 @@ inline bool nativeAddressableMemoryFact(llvm::Function &callee,llvm::StringRef f
     if(names[kind]=="ebpfos.native.entry")entry=node;
     if(names[kind]==fact)effects=node;
   }
-  if(!effects || effects->getNumOperands() || !entry || entry->getNumOperands()!=4)return false;
+  auto *proof=effects && effects->getNumOperands()==1 ? dyn_cast<MDString>(effects->getOperand(0)):nullptr;
+  if(!proof || proof->getString()!="closed-source-and-intrinsic-effects" ||
+     !entry || entry->getNumOperands()!=4)return false;
   auto *native=dyn_cast<MDString>(entry->getOperand(1));
   return native && native->getString()==callee.getName();
 }

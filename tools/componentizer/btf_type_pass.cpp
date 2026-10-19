@@ -1007,9 +1007,14 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     if(registerResults) outs()<<"{\"native_register_result_calls\":"<<registerResults<<"}\n";
     ebpfos::native_set::NativeAddressParameters addressParameters;
     ebpfos::native_set::ScalarBounds scalarBounds;
+    // Capture the source call graphs before deleting any selected body.
+    // Otherwise import order turns a known leaf into an opaque declaration.
+    DenseMap<Function *,std::optional<bool>> sourceMemoryReads;
+    for(auto &entry:imports)
+      sourceMemoryReads[entry.source]=ebpfos::native_set::originalAddressableMemoryReads(*entry.source);
     for(auto &entry:imports) {
       auto *source=entry.source;
-      auto originalMemoryReads=ebpfos::native_set::originalAddressableMemoryReads(*source);
+      auto originalMemoryReads=sourceMemoryReads.lookup(source);
       // A later import sees a declaration, not the source body that proved
       // this fact. Keep it only for the same validated native symbol.
       if(!originalMemoryReads && source->getName()==entry.native) {
@@ -1062,12 +1067,12 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       bool noAddressableMemory=(originalMemoryReads && !*originalMemoryReads) ||
           nativeEffects.addressableMemoryFree(entry.native,target->getFunctionType());
       target->setMetadata("ebpfos.native.addressable-memory-free",
-          noAddressableMemory ? MDNode::get(context,{}) : nullptr);
+          noAddressableMemory ? ebpfos::nativeMemoryProof(context) : nullptr);
       nativeMemoryFree+=noAddressableMemory;
       bool noAddressableWrites=originalMemoryReads.has_value() ||
           nativeEffects.addressableMemoryReadOnly(entry.native,target->getFunctionType());
       target->setMetadata("ebpfos.native.addressable-memory-read-only",
-          noAddressableWrites ? MDNode::get(context,{}) : nullptr);
+          noAddressableWrites ? ebpfos::nativeMemoryProof(context) : nullptr);
       SmallVector<Metadata *,8> scalarAccesses;
       if(auto accesses=nativeEffects.scalarMemory(entry.native,target->getFunctionType()))
         for(auto &access:*accesses)

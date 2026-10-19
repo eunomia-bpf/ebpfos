@@ -2,6 +2,7 @@
 #pragma once
 #include "../indirect_calls/asm_memory_effects.h"
 #include "../idioms/native_memory_effects.h"
+#include "../idioms/source_memory_effects.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IRReader/IRReader.h"
@@ -50,38 +51,71 @@ inline bool originalSegmentStateOnly(llvm::CallBase &call) {
 // memory attribute, call contract, pointer authority or assembly lowering.
 inline std::optional<bool> originalAddressableMemoryReads(llvm::Function &body) {
   using namespace llvm;
-  if(body.isDeclaration() || body.isMaterializable() || !body.hasExactDefinition() ||
-     body.getMetadata("ebpfos.binding"))return std::nullopt;
+  SmallVector<Function *,8> pending{&body};
+  SmallPtrSet<Function *,32> seen;
   bool reads=false;
-  for(Instruction &instruction:instructions(body)) {
-    if(isa<DbgInfoIntrinsic>(instruction))continue;
-    if(auto *call=dyn_cast<CallBase>(&instruction)) {
-      if(call->hasOperandBundles())return std::nullopt;
-      if(call->isInlineAsm()) {
-        for(auto &constraint:cast<InlineAsm>(call->getCalledOperand())->ParseConstraints())
-          if(constraint.isIndirect && constraint.Type==InlineAsm::isOutput)return std::nullopt;
-        auto effects=ebpfos::assemblyMemoryEffects(*call);
-        if(!effects && originalSegmentStateOnly(*call)) {reads=true;continue;}
-        if(!effects || effects->writes || effects->unknownWrites ||
-           effects->requiresNoRedZone)return std::nullopt;
-        reads |= effects->reads || effects->unknownReads;
+  unsigned remaining=65536;
+  while(!pending.empty()) {
+    Function *current=pending.pop_back_val();
+    if(!seen.insert(current).second)continue;
+    if(current->isDeclaration() || current->isDeclarationForLinker() ||
+       current->isMaterializable() || !current->hasExactDefinition() ||
+       current->getMetadata("ebpfos.binding"))return std::nullopt;
+    for(Instruction &instruction:instructions(current)) {
+      // A finite analysis budget leaves the proof open; it changes no
+      // execution/verifier budget and grants no partial summary.
+      if(!remaining--)return std::nullopt;
+      if(isa<DbgInfoIntrinsic>(instruction))continue;
+      if(auto *call=dyn_cast<CallBase>(&instruction)) {
+        if(call->hasOperandBundles())return std::nullopt;
+        if(call->isInlineAsm()) {
+          for(auto &constraint:cast<InlineAsm>(call->getCalledOperand())->ParseConstraints())
+            if(constraint.isIndirect && constraint.Type==InlineAsm::isOutput)return std::nullopt;
+          auto effects=ebpfos::assemblyMemoryEffects(*call);
+          if(!effects && originalSegmentStateOnly(*call)) {reads=true;continue;}
+          if(!effects || effects->writes || effects->unknownWrites ||
+             effects->requiresNoRedZone)return std::nullopt;
+          reads |= effects->reads || effects->unknownReads;
+        } else {
+          // Intrinsic inaccessible compiler/CPU state is not addressable
+          // storage. Retain its observation, but use LLVM's immutable
+          // intrinsic definition. Lifetime transitions still leave the proof
+          // open, and operand bundles were excluded above.
+          if(auto *intrinsic=call->getCalledFunction();intrinsic && intrinsic->isIntrinsic()) {
+            auto id=intrinsic->getIntrinsicID();
+            if(id==Intrinsic::lifetime_start || id==Intrinsic::lifetime_end ||
+               call->getFunctionType()!=intrinsic->getFunctionType() ||
+               call->getCallingConv()!=intrinsic->getCallingConv())return std::nullopt;
+            auto memory=Intrinsic::getAttributes(call->getContext(),id).getMemoryEffects();
+            if(isModSet(memory.getModRef(IRMemLocation::ArgMem) |
+                        memory.getModRef(IRMemLocation::Other)))return std::nullopt;
+            // assume emits no machine-state update. Other inaccessible
+            // writes can change registers/frames or object phases; leave
+            // those effects open instead of inferring source value safety.
+            if(isModSet(memory.getModRef(IRMemLocation::InaccessibleMem)) &&
+               id!=Intrinsic::assume)return std::nullopt;
+            reads |= !memory.doesNotAccessMemory();continue;
+          }
+          // Reuse the whole-image census's exact binding checks. Ordinary
+          // call/declaration attributes prove nothing about a callee body.
+          if(ebpfos::sourceCallNeedsWriterProof(*call))return std::nullopt;
+          Value *target=call->getCalledOperand()->stripPointerCasts();
+          while(auto *alias=dyn_cast<GlobalAlias>(target))
+            target=alias->getAliasee()->stripPointerCasts();
+          auto *callee=cast<Function>(target);
+          if(callee->isIntrinsic()) {
+            auto memory=Intrinsic::getAttributes(call->getContext(),callee->getIntrinsicID()).getMemoryEffects();
+            reads |= memory.getModRef(IRMemLocation::ArgMem)!=ModRefInfo::NoModRef ||
+                     memory.getModRef(IRMemLocation::Other)!=ModRefInfo::NoModRef ||
+                     memory.getModRef(IRMemLocation::InaccessibleMem)!=ModRefInfo::NoModRef;
+          } else pending.push_back(callee);
+        }
+      } else if(isa<LoadInst>(instruction) || isa<FenceInst>(instruction)) {
+        reads=true;
       } else {
-        auto memory=call->getMemoryEffects();
-        auto addressable=memory.getModRef(IRMemLocation::ArgMem) |
-                         memory.getModRef(IRMemLocation::Other);
-        if(isModSet(addressable))return std::nullopt;
-        // Inaccessible compiler/CPU state is not a source write, but keep
-        // its observer obligation instead of granting value encoding.
-        reads |= isRefSet(addressable) ||
-                 memory.getModRef(IRMemLocation::InaccessibleMem)!=ModRefInfo::NoModRef;
+        if(instruction.mayWriteToMemory())return std::nullopt;
+        reads |= instruction.mayReadFromMemory();
       }
-    } else if(isa<LoadInst>(instruction) || isa<FenceInst>(instruction)) {
-      // LLVM's volatile/atomic ordering effects can include a conservative
-      // write marker. These instructions still store no source value.
-      reads=true;
-    } else {
-      if(instruction.mayWriteToMemory())return std::nullopt;
-      reads |= instruction.mayReadFromMemory();
     }
   }
   return reads;
@@ -111,7 +145,8 @@ public:
   bool addressableMemoryFree(llvm::StringRef name,llvm::FunctionType *signature) {
     using namespace llvm;
     auto *body=provider ? provider->getFunction(name) : nullptr;
-    if(!body || body->isDeclaration() || body->isVarArg() || signature->isVarArg() ||
+    if(!body || body->isDeclaration() || body->isDeclarationForLinker() ||
+        !body->hasExactDefinition() || body->isVarArg() || signature->isVarArg() ||
         body->arg_size()!=signature->getNumParams() ||
         !sameType(body->getReturnType(),signature->getReturnType()))return false;
     for(Argument &argument:body->args())
@@ -133,7 +168,8 @@ public:
   bool addressableMemoryReadOnly(llvm::StringRef name,llvm::FunctionType *signature) {
     using namespace llvm;
     auto *body=provider ? provider->getFunction(name) : nullptr;
-    if(!body || body->isDeclaration() || body->isVarArg() || signature->isVarArg() ||
+    if(!body || body->isDeclaration() || body->isDeclarationForLinker() ||
+        !body->hasExactDefinition() || body->isVarArg() || signature->isVarArg() ||
        body->arg_size()!=signature->getNumParams() ||
        !sameType(body->getReturnType(),signature->getReturnType()))return false;
     for(Argument &argument:body->args())
@@ -161,7 +197,8 @@ public:
       llvm::StringRef name,llvm::FunctionType *signature) {
     using namespace llvm;
     auto *body=provider ? provider->getFunction(name) : nullptr;
-    if(!body || body->isDeclaration() || body->isVarArg() || signature->isVarArg() ||
+    if(!body || body->isDeclaration() || body->isDeclarationForLinker() ||
+        !body->hasExactDefinition() || body->isVarArg() || signature->isVarArg() ||
        body->arg_size()!=signature->getNumParams() ||
        !sameType(body->getReturnType(),signature->getReturnType()))return std::nullopt;
     for(Argument &argument:body->args())

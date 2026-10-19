@@ -1,0 +1,6 @@
+check,value,passed,executed_bpf
+source call graph controls,13,1,0
+replaceable provider controls,8,1,0
+callback fixture fields closed,11,1,0
+provider source graphs stable on repeat,2,1,0
+opaque reads prevent source encoding,1,1,0

@@ -37,6 +37,10 @@ int main(int argc,char **argv) {
 @cell = global i64 0
 declare void @external()
 define void @pure() { ret void }
+define weak void @weak_pure() { ret void }
+define available_externally void @cached_pure() { ret void }
+define weak void @weak_read(ptr %p) { %x = load i64, ptr %p
+  ret void }
 define void @cpu_state() { call void asm sideeffect "cli", "~{memory}"()
   ret void }
 define void @load() { %x = load volatile i64, ptr @cell
@@ -111,6 +115,14 @@ define void @code_bits(ptr %input, ptr %output) {
   auto *onePointer=FunctionType::get(Type::getVoidTy(context),{PointerType::get(context,0)},false);
   assert(!synthetic.addressableMemoryReadOnly("indirect_output",onePointer));
   assert(synthetic.addressableMemoryReadOnly("single_read",onePointer));
+  for(StringRef name:{"weak_pure","cached_pure"}) {
+    assert(!synthetic.addressableMemoryFree(name,nothing));
+    assert(!synthetic.addressableMemoryReadOnly(name,nothing));
+    assert(!synthetic.scalarMemory(name,nothing));
+  }
+  assert(!synthetic.scalarMemory("weak_read",onePointer));
+  assert(!synthetic.addressableMemoryReadOnly("weak_read",onePointer));
+  outs()<<"replaceable retained provider bodies: 8 controls pass\n";
   auto single=synthetic.scalarMemory("single_read",onePointer);
   assert(single && single->size()==1 && (*single)[0].reads && !(*single)[0].writes);
   outs()<<"Read-only source/MC effects retain unknown reads; stores, opaque calls, scratch stack, indirect outputs and wrong ABI refuse: pass\n";
@@ -146,6 +158,58 @@ define void @code_bits(ptr %input, ptr %output) {
   for(auto name:{"store","atomic","opaque","assembly_write","unknown_assembly",
       "temporary_stack","external","indirect_output","fixed_io","escaping","dynamic","hidden_write","code_bits"})
     assert(!ebpfos::native_set::originalAddressableMemoryReads(*original->getFunction(name)));
+  auto calls=parseAssemblyString(R"IR(
+@cell = global i64 0
+declare void @unknown() memory(none)
+declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1) memory(none)
+declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture)
+declare void @llvm.assume(i1)
+declare void @llvm.write_register.i64(metadata, i64)
+@strong = internal alias void (), ptr @leaf_read
+@weak = weak alias void (), ptr @leaf_read
+define internal void @leaf_read() { %v = load volatile i64, ptr @cell
+  ret void }
+define internal void @leaf_write() memory(none) { store i64 1, ptr @cell
+  ret void }
+define internal void @leaf_pure() { ret void }
+define void @unknown_none() { call void @unknown() memory(none)
+  ret void }
+define void @unknown_read() { call void @unknown() memory(read)
+  ret void }
+define void @hidden_writer() { call void @leaf_write() memory(read)
+  ret void }
+define void @reader() { call void @leaf_read()
+  ret void }
+define void @empty() { call void @leaf_pure()
+  ret void }
+define void @strong_reader() { call void @strong()
+  ret void }
+define void @weak_reader() { call void @weak() memory(none)
+  ret void }
+define void @indirect(ptr %f) { call void %f() memory(none)
+  ret void }
+define void @copy(ptr %a, ptr %b) { call void @llvm.memcpy.p0.p0.i64(ptr %a, ptr %b, i64 8, i1 false) memory(none)
+  ret void }
+define void @phase(ptr %a) { call void @llvm.lifetime.start.p0(i64 8, ptr %a)
+  ret void }
+define void @register_write(i64 %v) { call void @llvm.write_register.i64(metadata !{!"rsp\00"}, i64 %v)
+  ret void }
+define void @assumption(i1 %v) { call void @llvm.assume(i1 %v)
+  ret void }
+define internal void @cycle() { call void @cycle()
+  ret void }
+)IR",sourceDiagnostic,context);assert(calls);
+  {
+    std::error_code saved;raw_fd_ostream out((folder/"source-calls.ll").string(),saved);assert(!saved);
+    calls->print(out,nullptr);
+  }
+  for(StringRef name:{"unknown_none","unknown_read","hidden_writer","weak_reader","indirect","copy","phase","register_write"})
+    assert(!ebpfos::native_set::originalAddressableMemoryReads(*calls->getFunction(name)));
+  for(StringRef name:{"reader","strong_reader","empty","cycle","assumption"}) {
+    auto result=ebpfos::native_set::originalAddressableMemoryReads(*calls->getFunction(name));
+    assert(result && *result==(name=="reader" || name=="strong_reader" || name=="assumption"));
+  }
+  outs()<<"closed source call effects: 13 controls pass; ordinary attributes and replacement bindings do not close writers\n";
   auto *pure=original->getFunction("pure");
   pure->setLinkage(GlobalValue::WeakAnyLinkage);
   assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
@@ -187,7 +251,7 @@ declare !ebpfos.native.entry !0 !ebpfos.native.addressable-memory-free !1 void @
 define void @caller() { call void @operation()
   ret void }
 !0 = !{!"source", !"operation", i32 1, i32 2}
-!1 = !{}
+!1 = !{!"closed-source-and-intrinsic-effects"}
 )IR",diagnostic,context);
   if(!module)diagnostic.print("native effect control",errs());
   assert(module);
@@ -195,16 +259,20 @@ define void @caller() { call void @operation()
   auto *operation=module->getFunction("operation");
   assert(ebpfos::nativeAddressableMemoryFree(*call));
   assert(call->mayWriteToMemory() && !call->onlyReadsMemory());
+  operation->setMetadata("ebpfos.native.addressable-memory-free",MDNode::get(context,{}));
+  assert(!ebpfos::nativeAddressableMemoryFree(*call));
+  operation->setMetadata("ebpfos.native.addressable-memory-free",ebpfos::nativeMemoryProof(context));
+  assert(ebpfos::nativeAddressableMemoryFree(*call));
   operation->setMetadata("ebpfos.native.addressable-memory-free",nullptr);
   assert(!ebpfos::nativeAddressableMemoryFree(*call));
-  operation->setMetadata("ebpfos.native.addressable-memory-read-only",MDNode::get(context,{}));
+  operation->setMetadata("ebpfos.native.addressable-memory-read-only",ebpfos::nativeMemoryProof(context));
   assert(ebpfos::nativeAddressableMemoryReadOnly(*call));
   assert(call->mayWriteToMemory() && !call->onlyReadsMemory());
   operation->setMetadata("ebpfos.native.addressable-memory-read-only",MDNode::get(context,{
     ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),1))}));
   assert(!ebpfos::nativeAddressableMemoryReadOnly(*call));
-  operation->setMetadata("ebpfos.native.addressable-memory-read-only",MDNode::get(context,{}));
-  operation->setMetadata("ebpfos.native.addressable-memory-free",MDNode::get(context,{}));
+  operation->setMetadata("ebpfos.native.addressable-memory-read-only",ebpfos::nativeMemoryProof(context));
+  operation->setMetadata("ebpfos.native.addressable-memory-free",ebpfos::nativeMemoryProof(context));
   operation->setSection("");assert(!ebpfos::nativeAddressableMemoryFree(*call));
   assert(!ebpfos::nativeAddressableMemoryReadOnly(*call));
   operation->setSection(".ksyms");call->setCallingConv(CallingConv::Fast);
@@ -223,7 +291,7 @@ define void @read_storage() {
   ret void
 }
 !0 = !{!"source", !"reader", i32 1, i32 2}
-!1 = !{}
+!1 = !{!"closed-source-and-intrinsic-effects"}
 !2 = !{!3}
 !3 = !{i32 0, i64 0, i32 8, i1 true, i1 false}
 )IR",diagnostic,context);
