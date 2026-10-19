@@ -1,0 +1,36 @@
+# SQLite policy catalogue on the common runtime
+
+This is the active shared-interface port of the earlier policy-conflict client.
+It uses source-derived mmap wrappers and the existing Linux mapping primitive;
+it is not two independent compiled allocators. See [results and limits](../sqlite-named-20261019-01-analysis.md).
+
+Compile the original configured `arch/x86/kernel/sys_x86_64.c` mmap wrapper and
+the authored [eager variant](eager.c) through `tools/rt.py source --manifest ...
+--through prepare`. The source receipt must admit on the chosen image. The
+image's native boundary comes from the generic `tools/rt.py image --abi-catalog`
+stage using the original C declaration; its existing packet exporter handles
+the six-argument provider automatically. No handwritten packet adapter is used.
+Actual executed arguments, source checks and component objects are retained
+under `results/rt-sqlite-named-20261019-01/`.
+
+Generate command data and use the same runner as other components:
+
+```sh
+python3 experiments/rt-live/sqlite-named/plan.py --image BZIMAGE \
+  --controller CONTROLLER --manager FUNCTION_MANAGER --task-manager TASK_MANAGER \
+  --application SQLITE_APP --database SHARED_DB --original ORIGINAL/prepared.json.gz \
+  --eager EAGER/prepared.json.gz --blocks 32 --out PLAN
+python3 tools/rt.py run --plan PLAN/plan.json --work BUILD/run --out RESULTS/run --guest-jobs 1
+```
+
+For a separate functional observation use `--blocks 1 --observer OBSERVER.o`.
+The observed arm receives no price credit. The worker uses only generic
+cooperative view capabilities at idle boundaries. The plan loads both versions,
+runs the workload, then rolls back both producer journal entries. The named
+service verifies current-image admission and callable/context contracts again.
+
+The new image uses the published pahole 1.31 encoder and explicit landed
+checked_dispatch/function_entries/function_views/task_views support units.
+The builder's image path is `IMAGE/arch/x86/boot/bzImage`; resumed builds need a
+fresh image-output destination. These details and the failed attempts are in
+the retained command records, not extra runtime gates.

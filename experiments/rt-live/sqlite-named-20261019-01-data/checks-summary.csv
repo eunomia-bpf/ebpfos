@@ -1,0 +1,2 @@
+kvm_workload_boots,matched_job_pairs,checked_sqlite_requests,compatibility_observations,stdout_hash_comparisons,all_job_pairs_overlap,source_versions_admitted,existing_in_place_names,new_in_place_names
+6,650,70200,192,12,True,2,1,0

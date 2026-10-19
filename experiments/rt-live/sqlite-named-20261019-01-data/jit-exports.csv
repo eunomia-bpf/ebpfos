@@ -1,0 +1,7 @@
+run,version,function,btf_id,address,jit_offset,jit_bytes
+observed,1,__x64_sys_mmap,17,18446744072098940308,39,348
+observed,2,__x64_sys_mmap,17,18446744072098942120,39,373
+priced-1,1,__x64_sys_mmap,17,18446744072098940304,39,348
+priced-1,2,__x64_sys_mmap,17,18446744072098940768,39,373
+priced-2,1,__x64_sys_mmap,17,18446744072098940308,39,348
+priced-2,2,__x64_sys_mmap,17,18446744072098940796,39,373

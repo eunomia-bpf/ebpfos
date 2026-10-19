@@ -1,7 +1,13 @@
 # SQLite memory policies through the shared runtime
 
 The earlier declared SQLite mmap-policy catalogue now runs through the common
-source/image/link/switch interface. The original mmap wrapper is compiled from
+source/image/link/switch interface. Its two independent probe-free loads show
+**6.99% and 6.47% lower median joint-batch completion** than the best measured
+uniform choice. All six paired-bootstrap 95% intervals remain below parity.
+This reproduces usefulness for the declared policy catalogue; full PoCs 5/6
+and superiority over arbitrary other global policies remain unestablished.
+
+The original mmap wrapper is compiled from
 its unmodified configured Linux source; the authored eager version adds the
 same PROT_READ/MAP_SHARED MAP_POPULATE policy studied previously. The standalone
 client receives checked immutable views through `cooperative_views.h`; it
@@ -47,7 +53,7 @@ The image rebuild uses the existing landed L1 units at kernel 28f4a530b0;
 the pinned checkout/submodule is unchanged.
 [Source admission](sqlite-named-20261019-01-data/source-admission.csv).
 
-## Functional runtime checkpoint
+## Functional runtime checkpoint, landed 76b166978
 
 One separate-native/compiled workload pair passes all four stdout/hash
 comparisons and both job-table differentials. Two worker process groups share
@@ -78,7 +84,55 @@ the workload drains, and workers close their own selection owners.
 [objects](sqlite-named-20261019-01-data/objects.csv),
 [comparisons](sqlite-named-20261019-01-data/differentials.csv).
 
-## Scope and remaining measurement
+## Probe-free workload result
+
+After the functional checkpoint was pushed, two declared 32-block native/compiled
+pairs ran without observers. The application, database, component objects,
+controller and libraries remain byte-identical across all three primary pairs.
+Actual loaded original/eager JIT addresses differ between the two priced loads;
+their exported body sizes stay 348/373 bytes. These are static code sizes, not
+per-call costs. [Run inputs](sqlite-named-20261019-01-data/run-inputs.csv),
+[actual exports](sqlite-named-20261019-01-data/jit-exports.csv).
+
+| Assignment in compiled boot | First load median ms | Second load median ms |
+|---|---:|---:|
+| Native / native | 40.555 | 40.477 |
+| Unchanged / unchanged | 40.295 | 40.165 |
+| Eager / eager | 192.088 | 193.853 |
+| Eager scan / unchanged lookup | **37.478** | **37.566** |
+
+The paired mixed/unchanged bootstrap intervals are [0.9165, 0.9554] and
+[0.9164, 0.9583]. All native, unchanged, eager and reverse controls remain;
+the report neither drops tails nor selects the faster load.
+[Every pair](sqlite-named-20261019-01-data/pairs.csv),
+[comparisons and wins](sqlite-named-20261019-01-data/comparisons.csv),
+[summaries](sqlite-named-20261019-01-data/summary.csv).
+
+The conflicting preferences are conditional on the peer's policy. Holding
+lookup unchanged, eager scan lowers the scan's median from 40.063 to 37.258 ms
+and 39.922 to 37.301 ms. Holding scan eager, unchanged lookup lowers lookup's
+median from 191.708 to 7.833 ms and 193.562 to 7.763 ms. Uniform eager can also
+slow the scan through interference; no additive independent-client gain is
+assumed. [All client distributions](sqlite-named-20261019-01-data/application-distributions.csv).
+
+This is a median criterion. Mixed wins 28/32 and 27/32 matched blocks against
+the best uniform, with worst paired ratios 1.30 and 2.57. It does not establish
+no loss for every job or a worst-case improvement. The recorded batch includes
+all eight scan or 100 lookup connection/query/close requests, parent start/done
+IPC and worker logging. Compilation, loading, selection, native warmup and
+before/after hashing are outside the batch price. This is not full agent
+preparation payback, a keep decision or isolated kernel binding overhead.
+
+All six primary workload boots pass **70,200 measured SQLite requests**,
+**650 overlapping job pairs**, **192 compatibility observations** and
+12 exact stdout/hash comparisons, plus both job-table comparisons per pair.
+Warmup and diagnostic queries are additional and receive no measured-request
+credit. The separate native boots run every labelled cell with native bindings;
+their cell labels align work/order, not eager native policies.
+[Scope counts](sqlite-named-20261019-01-data/checks-summary.csv),
+[all application batches](sqlite-named-20261019-01-data/applications.csv).
+
+## Compatibility scope
 
 Representation stays native. The compiled wrappers add no mutable kernel fields;
 the native mapping/fault implementation owns file/VMA/page-cache state, locks,
@@ -88,11 +142,11 @@ both code graphs. This does not establish two independent compiled stateful
 algorithms, arbitrary suspended-stack replacement, layout migration, effect undo
 or universal compatibility under every interleaving. Full PoCs 5/6 remain open.
 
-The observed block earns no price credit. Two probe-free placements are declared
-before measurement: 32 balanced-order blocks each, unchanged job volumes and
-CPU swaps, all uniform and reverse controls retained. Their results are pending
-at this functional checkpoint. The old closed group and COW timing cases remain
-closed. No per-call binding cost or new usefulness acceptance is claimed yet.
+The observed block earns no price credit. Both probe-free loads retain the
+32 balanced-order blocks declared before measurement, unchanged job volumes
+and CPU swaps. The old closed group and COW timing cases remain closed.
+No new source proposal, independent stateful algorithm, whole-image coverage
+gain or per-call binding-cost result is claimed.
 
 **One existing in-place entry; new linked names: zero.** Individual per-call
 median/tail remain unmeasured. MAP_POPULATE intentionally changes residency and
@@ -108,7 +162,9 @@ source launch expected a flat bzImage path and refused before boot; its correcte
 path is arch/x86/boot/bzImage. None of these host failures receives execution
 credit. Linux 7.1.8 #6 and Clang/LLD 18.1.3 remain, with four vCPUs/4 GiB and TSC
 before/after. Limits remain 1M instructions and the inherited 2,048-subprogram
-cap versus upstream 256. [Actual inputs](sqlite-named-20261019-01-data/inputs.csv).
+cap versus upstream 256. Final image SHA256:
+`4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67`.
+[Actual inputs](sqlite-named-20261019-01-data/inputs.csv).
 
 Replay uses only the shared framework:
 
@@ -118,5 +174,5 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/s
   --out results/rt-sqlite-replay --guest-jobs 1
 python3 experiments/rt-live/sqlite-named/analyze.py \
   --raw results/rt-sqlite-named-20261019-01 \
-  --out experiments/rt-live/sqlite-named-20261019-01-data --observed-only
+  --out experiments/rt-live/sqlite-named-20261019-01-data
 ```
