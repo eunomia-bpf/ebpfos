@@ -109,3 +109,22 @@ physical code reclamation remain unaccepted. Whole-image headline gain0.
 
 Completed owned build/expanded raw outputs retire after analysis/CSV push;
 exact executable inputs and all raw receipts remain archived.
+
+After evidence commit `c83781031` reached origin/main,retired122 owned regular
+files,zero symlinks and28,475,309 logical bytes from this step's build and
+expanded outputs. This is not a net physical-disk saving claim. `inputs.zip`
+retains exact executable inputs,component objects/catalogues,plan and database;
+`outputs.zip` retains every guest output,build/command records and source
+snapshots,including retained native VMA-source context. Member SHA/length/type
+are recorded in `archives.json.gz`;CRC and every member hash pass. All26 core
+CSVs replay byte-exact before and after removal,with zero compiler/KVM calls.
+The retirement CSV is additional. This nested build is gone;the two retained
+RT roots remain763MiB/about1.2GiB.
+[Retirement](inverse-cli-20261019-01-data/retirement.csv).
+
+Restore runtime paths and executable/link modes with
+`unzip results/rt-inverse-cli-20261019-01/inputs.zip` from the repository root;
+replay the saved plan with a fresh `--work` directory. For offline extraction,
+unpack `outputs.zip` into a temporary directory and pass its
+`results/rt-inverse-cli-20261019-01` to the documented extractor with both flags.
+No compiler or guest is needed for that CSV replay.
