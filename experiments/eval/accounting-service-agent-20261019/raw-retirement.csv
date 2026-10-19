@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-accounting-service-20261019T074439Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,123,89743360,"allocated path bytes,not unique storage or net reclamation"

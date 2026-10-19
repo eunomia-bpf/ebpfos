@@ -1,0 +1,16 @@
+arm,job,round,phase,linked,workload,warmup,begin_ns,end_ns,elapsed_ns,exit_status,clock,variant
+counted,0,0,0,0,sqlite-scan,0,3512711033,3648359805,135648772,0,CLOCK_MONOTONIC,native
+counted,1,0,0,0,sqlite-lookup,0,3648391515,3650677503,2285988,0,CLOCK_MONOTONIC,native
+counted,2,0,0,0,ordinary-mmap,0,3650687263,3651624113,936850,0,CLOCK_MONOTONIC,native
+counted,3,0,1,1,sqlite-scan,0,3653284068,3749134125,95850057,0,CLOCK_MONOTONIC,original
+counted,4,0,1,1,sqlite-lookup,0,3749164206,3751647538,2483332,0,CLOCK_MONOTONIC,original
+counted,5,0,1,1,ordinary-mmap,0,3751658188,3752766751,1108563,0,CLOCK_MONOTONIC,original
+counted,6,0,2,0,sqlite-scan,0,3864628444,3965734682,101106238,0,CLOCK_MONOTONIC,native
+counted,7,0,2,0,sqlite-lookup,0,3965763382,3968493190,2729808,0,CLOCK_MONOTONIC,native
+counted,8,0,2,0,ordinary-mmap,0,3968502250,3969457410,955160,0,CLOCK_MONOTONIC,native
+counted,9,0,3,1,sqlite-scan,0,3971169266,4067612234,96442968,0,CLOCK_MONOTONIC,proposal
+counted,10,0,3,1,sqlite-lookup,0,4067638655,4071533486,3894831,0,CLOCK_MONOTONIC,proposal
+counted,11,0,3,1,ordinary-mmap,0,4071543357,4072658120,1114763,0,CLOCK_MONOTONIC,proposal
+counted,12,0,4,0,sqlite-scan,0,4212764944,4307042309,94277365,0,CLOCK_MONOTONIC,native
+counted,13,0,4,0,sqlite-lookup,0,4307065260,4309389838,2324578,0,CLOCK_MONOTONIC,native
+counted,14,0,4,0,ordinary-mmap,0,4309398888,4310335738,936850,0,CLOCK_MONOTONIC,native

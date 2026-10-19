@@ -1,0 +1,65 @@
+id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction,owner
+10504,perf_pmu_nop_txn,1,admitted,0,,,,
+10505,perf_pmu_nop_int,1,admitted,0,,,,
+10506,perf_pmu_nop_void,1,admitted,0,,,,
+10507,perf_event_nop_int,1,admitted,0,,,,
+10508,perf_event_idx_default,1,admitted,0,,,,
+10509,ctx_event_to_rotate,1,rejected,-13,memory_bounds: access beyond BTF type bounds,37,37,V
+10510,rotate_ctx,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,6,V
+10511,pmu_dev_release,1,rejected,-22,other: kernel function kfree args## pointer type UNKNOWN  is not supported,7,7,V
+10512,pmu_dev_is_visible,1,admitted,0,,,,
+10513,cpumask_show.11322,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10514,perf_event_mux_interval_ms_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10515,perf_event_mux_interval_ms_store,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10516,perf_mux_hrtimer_restart_ipi,1,admitted,0,,,,
+10517,type_show.11325,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10518,perf_pmu_migrate_context,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10519,__perf_pmu_remove,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10520,__perf_pmu_install_event,1,rejected,-22,ownership: # must be referenced or trusted,55,55,U
+10521,find_get_pmu_context,1,rejected,-22,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,93,93,V
+10522,perf_install_in_context,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10523,exclusive_event_installable,1,admitted,0,,,,
+10524,add_event_to_ctx,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10525,__perf_install_in_context,1,rejected,-22,ownership: # must be referenced or trusted,25,25,U
+10526,perf_event_sysfs_show,0,not_compiled,,native-boundary: source ABI differs from matching-image FUNC_PROTO,,,P
+10527,perf_event_release_kernel,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10528,perf_remove_from_owner,1,rejected,-13,other: pointer store: destination is not writable,26,26,V
+10529,perf_event_refresh,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10530,_perf_event_refresh,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10531,_perf_event_enable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10532,perf_event_read_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10533,__perf_event_read_value,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10534,perf_event_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10535,__perf_event_read_cpu,1,rejected,-22,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,87,87,V
+10536,__perf_event_read,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10537,perf_event_period,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10538,_perf_event_period,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10539,perf_event_pause,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10540,_perf_event_disable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10541,perf_event_enable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10542,perf_event_disable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10543,perf_event_create_kernel_counter,0,not_compiled,,codegen: unsupported argument ABI,,,V
+10544,perf_event_alloc,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10545,find_get_context,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10546,perf_unpin_context,1,admitted,0,,,,
+10547,perf_lock_task_context,1,rejected,-22,ownership: # must be referenced or trusted,29,29,U
+10548,alloc_perf_context,1,rejected,-22,ownership: # must be referenced or trusted,12,12,U
+10549,perf_pending_irq,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10550,perf_pending_disable,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10551,perf_pending_task,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10552,perf_event_output_backward,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10553,perf_event_output_forward,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10554,perf_try_init_event,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10555,attach_task_ctx_data,0,not_compiled,,assembly: pointer exchange requires source alignment and typed pointer storage,,,V
+10556,exclusive_event_init,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+10557,account_event,1,not_checked,-13,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,2,V
+10558,refcount_inc_not_zero,1,admitted,0,,,,
+10559,free_perf_ctx_data,1,rejected,-22,btf_prototype: native argument pointee must be scalar or a scalar-only struct,12,12,V
+10560,perf_output_sample,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10561,perf_output_sample_regs,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10562,perf_event_disable_local,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10563,perf_event_addr_filters_sync,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+10564,perf_allow_kernel,1,rejected,-22,ownership: # must be referenced or trusted,18,18,U
+10565,__initstub__kmod_core__819_15344_perf_event_sysfs_init6,0,not_compiled,,native-boundary: outside original function lacks a checked native binding,,,P
+10566,perf_event_sysfs_init,0,not_compiled,,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,U
+10567,__initstub__kmod_core__571_615_init_events_core_sysctls1,1,rejected,-13,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",9,9,V

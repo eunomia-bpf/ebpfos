@@ -1,0 +1,2 @@
+calls,operation,mapping_bytes,flags,clock,scope,build_ns,sha256
+128,mmap/read-one-byte/munmap,4096,PROT_READ|MAP_SHARED,CLOCK_MONOTONIC,whole ordinary syscall loop;setup outside;not binding-only orapplication cost,145356352,b95506c28de8ca0b5b5c15ea70170144f41e07cc0ccc4ebb55ac7b67a5d4234b

@@ -1,0 +1,26 @@
+name,path,bytes,sha256,scope
+v0.o,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/v0.o,11208,ab7fe015cf9450f925f65df396f2e6d53c650d8310af88f2328300876bac4b50,actual frozen global primary cohort
+fields-v0.tsv,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/original-aa8331/entry/1/component/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,actual frozen global primary cohort
+catalog-v0.json,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/catalog-v0.json,339,860083caca505950b8b71ec45d3509273bedbf410bda29b65fba8b03bdcde982,actual frozen global primary cohort
+v1.o,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/v1.o,11464,117b03cd30016a6ba3aef8aea9b7fabf458bb46db43b845c986ccdc0d2f506dc,actual frozen global primary cohort
+fields-v1.tsv,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/original-aa8331/entry/1/component/fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743,actual frozen global primary cohort
+catalog-v1.json,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/catalog-v1.json,339,df83aec32de0d5a58c54edf6c9597046233276f757dc24ee613add0075b9d010,actual frozen global primary cohort
+scan.sql,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/scan.sql,1224,13c5b672fe98171cf752096447f9d5aa32df5a13944aa9dc9a94ac77102f912d,actual frozen global primary cohort
+lookup.sql,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/lookup.sql,5830,c87462fa7369744b702d352bc5e83a79b075437eae31b78ecd04538a976908ff,actual frozen global primary cohort
+sqlite3,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/sqlite/usr/bin/sqlite3,327872,04d261a472c6838700310da6c8abaec05534945c6fe1a2b3353e945313fc20b4,actual frozen global primary cohort
+libsqlite3.so.0,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/sqlite/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6,1468440,85265a9d4afca6f4b325ceb078b669c754fb881abed4cafe91ccebe9d625d975,actual frozen global primary cohort
+libc.so.6,/lib/x86_64-linux-gnu/libc.so.6,2125328,511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0,actual frozen global primary cohort
+libm.so.6,/lib/x86_64-linux-gnu/libm.so.6,952616,f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7,actual frozen global primary cohort
+libz.so.1,/lib/x86_64-linux-gnu/libz.so.1,113000,86200da370f20476a2507e9097a789b5ef97269b4ca8d5e164ad82dab9d99892,actual frozen global primary cohort
+libreadline.so.8,/lib/x86_64-linux-gnu/libreadline.so.8,344096,0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc,actual frozen global primary cohort
+libtinfo.so.6,/lib/x86_64-linux-gnu/libtinfo.so.6,208328,e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306,actual frozen global primary cohort
+ld-linux-x86-64.so.2,/lib64/ld-linux-x86-64.so.2,236616,6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28,actual frozen global primary cohort
+shared.db,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/shared.db,67268608,96416bd6965e049c443166e98f29e8c67abed9346b8e990ac7e00fb3b363a155,actual frozen global primary cohort
+function-link,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/aa8331-function-link,6737440,d4470aace5eae80af805a6d419fdd59b3fc9f0a9a64ae92ee453ab63a017d923,actual frozen global primary cohort
+manager.o,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/aa8331-manager.o,15048,342d8575be14554f628d8c60bf42cc2b96a3c354929111ec429c27ab1e795bf8,actual frozen global primary cohort
+observer.o,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/aa8331-observer.o,8760,1e63c994a5c7067267afa8f739a4d976cbabb41945fdc0a7b875f840871cbb2c,actual frozen global primary cohort
+function-measure,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/measurement/function-measure,4218368,7ce61ce19648001d94c7ffcf4d8cc6aba8b9ffd1a994bc479b217516e12d199d,actual frozen global primary cohort
+sample-plan.json,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/sample-plan.json,92,766fbda91edf215a91fe2c3acc63609ef605154dbb5586f73bf26449748658e7,actual frozen global primary cohort
+plan.json,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/plan.json,985,ca951927a141b1045dcd9d5075c5a8698eaf3a97c8562827776fed745c4857fd,actual frozen global primary cohort
+mmap-cost,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/mmap-cost,793760,b95506c28de8ca0b5b5c15ea70170144f41e07cc0ccc4ebb55ac7b67a5d4234b,actual frozen global primary cohort
+known-cost.ns,/workspaces/repository/.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z/known-cost.ns,13,2125ca5f2f9d1fab94d0bf5acae4774aca9568d5882e0d432d13f203d8f61875,actual frozen global primary cohort

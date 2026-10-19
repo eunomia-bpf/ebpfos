@@ -1,0 +1,3 @@
+route,compiled,body_admitted,entry_route,stage,cause,application_pricing
+retained fdc2 task image,1,0,0,libbpf object open,ksys_mmap_pgoff not exported,0
+aa8331 task pilot,1,1,0,task manager load,bpf_ebpfos_task_view_open not exported,0

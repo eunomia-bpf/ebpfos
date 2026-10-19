@@ -58,3 +58,5 @@ __bpf_trace_xdp_redirect_template,own,0,0,btf_prototype: arg## reference type('<
 __bpf_trace_xdp_redirect_template,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,9,V
 __bpf_trace_xdp_devmap_xmit,own,0,0,other: # is not a scalar,48,P/V
 __bpf_trace_xdp_devmap_xmit,complete,0,0,other: # is not a scalar,48,P/V
+__bpf_trace_reclaim_retry_zone,own,0,0,other: # is not a scalar,68,P/V
+__bpf_trace_reclaim_retry_zone,complete,0,0,other: # is not a scalar,68,P/V

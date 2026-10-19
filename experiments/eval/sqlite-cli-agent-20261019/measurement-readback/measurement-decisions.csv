@@ -1,0 +1,2 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+counted,proposal,original,sqlite-scan,6,32,-0.0943656,5000,0,108147953924,24582470908,132730424832,0,0,1,CLOCK_MONOTONIC

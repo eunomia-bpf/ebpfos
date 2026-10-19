@@ -1,0 +1,2 @@
+arm,jobs,scan_CLI_jobs,scan_connections,indexed_CLI_jobs,indexed_queries,ordinary_jobs,ordinary_syscalls,all_stdout_exact,database_sha256
+counted,5540,5180,41440,180,18000,180,23040,1,96416bd6965e049c443166e98f29e8c67abed9346b8e990ac7e00fb3b363a155

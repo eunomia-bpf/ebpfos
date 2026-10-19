@@ -1,0 +1,5 @@
+arm,scope,function,version,cpu,calls
+counted,global aggregate removable counter;includes non-application entries;not individual job/PID lifetime attribution,__x64_sys_mmap,1,0,14760
+counted,global aggregate removable counter;includes non-application entries;not individual job/PID lifetime attribution,__x64_sys_mmap,1,1,0
+counted,global aggregate removable counter;includes non-application entries;not individual job/PID lifetime attribution,__x64_sys_mmap,1,2,0
+counted,global aggregate removable counter;includes non-application entries;not individual job/PID lifetime attribution,__x64_sys_mmap,1,3,0

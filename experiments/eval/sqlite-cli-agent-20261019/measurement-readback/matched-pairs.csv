@@ -1,0 +1,97 @@
+arm,workload,round,sample,native_ns,original_ns,proposal_ns,original_over_native,proposal_over_native,conservative_gain,scope
+counted,sqlite-scan,0,0,100523344,85084505,112222805,0.8464153858630091,1.1163855133987584,-0.31895701808455024,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,1,105129353,106158915,109114788,1.0097932877033877,1.037909821436835,-0.03790982143683497,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,2,92671807,103827936,93026935,1.1203832034914352,1.0038321039752682,-0.0038321039752682307,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,3,95697152,103182911,112153163,1.0782234250816576,1.1719592553809752,-0.17195925538097523,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,4,108087016,105625893,97834688,0.9772301698105904,0.9051474600797564,0.0737622639554868,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,5,94813103,106187376,103293464,1.1199652014342363,1.0894429222509467,-0.08944292225094674,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,6,102203121,95342775,113882090,0.9328753766726947,1.1142721365622483,-0.19444908122298732,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,0,7,88354645,95881556,115226359,1.0851897599724383,1.3041347062172,-0.30413470621719996,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,0,91646515,746926387,112078231,8.150079542031685,1.2229404576922538,-0.2229404576922538,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,1,114313749,878926734,110813374,7.688722849952196,0.9693792301396746,0.03062076986032536,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,2,114627635,499792584,108649298,4.360140414656553,0.9478455871483347,0.05215441285166533,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,3,114064834,121496923,96538720,1.065156707281054,0.8463495418754565,0.15365045812454348,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,4,95337294,115120746,116375474,1.2075101061710436,1.2206710419114686,-0.22067104191146858,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,5,109535307,100831891,116296732,0.9205423690463569,1.0617282699540889,-0.15337251782771788,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,6,115429113,105331967,116441694,0.9125251356648647,1.0087723189902706,-0.10547345992313995,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,1,7,94989017,118603461,115832861,1.2486018357259134,1.2194342531200213,-0.2194342531200213,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,0,109911685,117133609,106126864,1.06570660799168,0.9655648896657348,0.03443511033426516,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,1,111548610,115806281,99523023,1.0381687499288428,0.8921942012545024,0.10780579874549756,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,2,92278099,91851720,99731248,0.9953794128333745,1.0807683413590912,-0.08578530701439235,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,3,95840105,116227070,102629070,1.2127185169507066,1.0708363685536446,-0.07083636855364461,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,4,108491985,112788406,105185254,1.0396012756149682,0.9695209650740559,0.03047903492594406,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,5,115587986,115606937,106656925,1.0001639530253603,0.9227336567660241,0.07726634323397585,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,6,115541926,115014804,100247279,0.9954378292084208,0.8676268647278738,0.12839673230239124,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,2,7,92689458,94472876,102492337,1.0192407857212844,1.105760452283581,-0.10576045228358111,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,0,92978414,110856935,375897251,1.1922867925021823,4.042844299323066,-3.0428442993230664,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,1,112411109,111726504,112825747,0.9939098101060456,1.0036885856183484,-0.009838695033364653,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,2,100801440,109379164,113781338,1.0850952526075024,1.128766989836653,-0.12876698983665302,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,3,100648988,91797119,114766949,0.912052081437719,1.1402692792102391,-0.25022386595814616,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,4,103029438,113853620,109419625,1.1050591191228278,1.062022923972467,-0.062022923972467,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,5,92983104,103109510,114270218,1.1089058717592393,1.2289352912976534,-0.22893529129765344,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,6,90633744,99891431,114338159,1.1021439321760778,1.261540723728681,-0.2615407237286811,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-scan,3,7,110924477,94230270,103586230,0.849499339987873,0.9338446554045957,-0.09928826480068453,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,0,1976972,1965962,3625177,0.9944308771191499,1.8337017418557269,-0.8439710431839476,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,1,2063424,2056314,3551996,0.9965542709593375,1.721408687695791,-0.7273607046394666,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,2,2241957,1957402,3671838,0.8730774051420255,1.6377825266051045,-0.8758732237935793,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,3,2007643,2186057,3762161,1.0888673932566697,1.873919317328828,-0.873919317328828,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,4,2179266,2058834,3751140,0.9447373565227926,1.7212859742684004,-0.8219730196800714,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,5,2011513,2008203,3785641,0.9983544724791736,1.8819868427397686,-0.8850888082529504,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,6,1978652,15605533,3692889,7.886951823766887,1.8663660916624045,-0.8663660916624045,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,0,7,2152666,2373700,3742480,1.1026791894330101,1.7385325916793408,-0.7385325916793408,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,0,1992022,2534124,4023686,1.2721365527087551,2.0199003826262962,-1.0199003826262962,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,1,1941751,5133049,3634237,2.6435155691950203,1.8716287515752534,-0.8716287515752534,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,2,2168597,3115946,3522405,1.4368488013217762,1.624278277614513,-0.624278277614513,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,3,1943901,5234392,3714769,2.6927256069110515,1.9109867220604342,-0.9109867220604342,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,4,2145266,3094356,3975265,1.4424113373353236,1.8530406019579857,-0.8530406019579857,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,5,2012873,2091025,4249390,1.0388260958341633,2.1111068606911614,-1.1111068606911614,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,6,2055084,4031606,3597637,1.9617718789110323,1.7506033816622582,-0.7506033816622582,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,1,7,2036533,2252458,3775501,1.1060257800880222,1.8538864825662045,-0.8538864825662045,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,0,2002813,2059104,3633808,1.0281059689546652,1.8143521137520078,-0.8143521137520078,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,1,1989403,1963442,3586386,0.9869503564637231,1.8027448435535687,-0.8265810754786747,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,2,2049444,2228377,3775590,1.0873080698960302,1.842250873895554,-0.8422508738955541,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,3,1949211,2093355,3734260,1.0739499212758392,1.9157802823809222,-0.9157802823809222,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,4,2024964,2054924,3784421,1.0147953247563908,1.8688831011316744,-0.8688831011316744,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,5,2024503,1946552,3569096,0.9614962289510067,1.7629492275388083,-0.8335477295237939,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,6,2023183,2128456,3642897,1.0520333553613292,1.8005771104245143,-0.8005771104245143,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,2,7,1948891,2196647,3750601,1.1271266581866302,1.9244796143037246,-0.9244796143037246,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,0,1988313,2038863,4154928,1.0254235625879828,2.0896750159557373,-1.0896750159557373,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,1,1984522,2107405,4680660,1.061920704330816,2.3585830744128815,-1.3585830744128815,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,2,2012913,2014163,4215850,1.0006209905743566,2.094402490321241,-1.094402490321241,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,3,1944831,1970102,4352893,1.0129939310922131,2.238185734390289,-1.2381857343902891,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,4,2106575,2197787,4078187,1.0432987194854206,1.9359324970627678,-0.9359324970627678,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,5,2000122,2041624,3634658,1.0207497342662097,1.8172181496928688,-0.8172181496928688,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,6,2077975,2177687,3846132,1.047985177877501,1.850903884791684,-0.8509038847916841,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,sqlite-lookup,3,7,1964582,1932461,3966955,0.9836499570901087,2.0192361530340803,-1.0527995131596448,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+counted,ordinary-mmap,0,0,2972.25,3304.6796875,3586.71875,1.111844457061149,1.2067352174278745,-0.20673521742787448,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,1,2756.0,3490.546875,3166.9453125,1.2665264423076923,1.1491093296444121,-0.14910932964441215,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,2,2811.3125,3678.984375,3211.546875,1.3086358684778017,1.1423656655032124,-0.1423656655032124,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,3,3146.46875,3605.703125,3790.9453125,1.1459523076464688,1.2048253498465542,-0.2048253498465542,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,4,2790.5234375,3724.84375,6025.9140625,1.3348190163695768,2.1594206956020234,-1.1594206956020234,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,5,2781.4609375,4766.1953125,3475.234375,1.7135582413693344,1.2494277119431954,-0.24942771194319535,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,6,2883.34375,3888.515625,14789.7734375,1.3486132636804058,5.1293826611898075,-4.1293826611898075,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,0,7,2858.421875,3685.15625,5513.9453125,1.2892275567265592,1.9290173227141287,-0.9290173227141287,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,0,3058.578125,7471.5703125,3138.7421875,2.442824739845414,1.0262095847232937,-0.02620958472329371,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,1,3086.703125,8548.15625,3132.328125,2.7693483642033114,1.014781142906317,-0.014781142906316935,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,2,2843.03125,4159.6171875,3170.5390625,1.4630923200369323,1.1151966980665442,-0.1151966980665442,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,3,2998.8984375,8388.1484375,7041.2421875,2.797076530705285,2.347942864437202,-1.347942864437202,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,4,3007.25,7464.53125,3458.984375,2.4821784853271263,1.150215105162524,-0.150215105162524,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,5,2852.5625,6727.5625,3397.0234375,2.3584277294537808,1.1908673122850069,-0.19086731228500686,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,6,2967.328125,3344.8359375,3554.6875,1.1272214586986398,1.197942172303577,-0.19794217230357702,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,1,7,2892.875,3241.3203125,3917.9765625,1.1204494879661238,1.354353908309208,-0.354353908309208,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,0,2890.296875,3314.6796875,4447.6015625,1.1468301807232173,1.5388044048243315,-0.5388044048243315,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,1,2806.15625,3314.8359375,3804.921875,1.1812727596690313,1.3559194627882891,-0.3559194627882891,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,2,2791.8515625,3352.4921875,3905.3125,1.200813192409831,1.398825264371483,-0.3988252643714829,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,3,2802.640625,3214.7578125,3162.8046875,1.1470460335955488,1.128508828169862,-0.1285088281698621,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,4,2885.375,3262.1796875,3100.84375,1.1305912359745267,1.074676168608933,-0.074676168608933,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,5,2944.2890625,7704.3828125,3093.6640625,2.616720929553771,1.0507338093608123,-0.05073380936081229,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,6,3014.7578125,4820.2578125,3095.53125,1.5988872447776432,1.0267926787236745,-0.026792678723674523,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,2,7,2840.765625,4279.078125,3343.1953125,1.506311568734221,1.176864181641173,-0.1768641816411729,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,0,2781.546875,3527.890625,3249.6796875,1.2683196737426903,1.1682994511821772,-0.16829945118217715,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,1,2766.234375,3621.640625,3812.5,1.3092312993182293,1.378227396223431,-0.37822739622343104,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,2,2736.1484375,3552.2578125,3985.0859375,1.2982694081267292,1.4564582399415236,-0.45645823994152357,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,3,2785.2890625,3401.3203125,4283.921875,1.2211731838874444,1.5380528838737002,-0.5380528838737002,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,4,2846.0,3449.7578125,4794.4765625,1.2121425904778638,1.684636880709768,-0.684636880709768,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,5,3011.9453125,3542.890625,4200.7890625,1.1762798648091324,1.3947096068000073,-0.39470960680000733,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,6,3041.3125,3481.40625,3355.7734375,1.1447052054006288,1.1033964571217196,-0.10339645712171963,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only
+counted,ordinary-mmap,3,7,3030.6875,3931.1796875,4083.2890625,1.2971247241756203,1.347314450104143,-0.34731445010414297,128-call loop ns/call incl read/munmap/user loop/clock;not binding-only

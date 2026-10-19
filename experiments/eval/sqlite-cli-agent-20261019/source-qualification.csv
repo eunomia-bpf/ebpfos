@@ -1,0 +1,3 @@
+image,function,compiled,own_admitted,complete_load,stage,cause,detail,instructions,global_functions,new_links
+fdc2a01f8a48,__x64_sys_mmap,1,0,0,open,libbpf_failure,libbpf: failed to find BTF for extern 'ksys_mmap_pgoff' [22] section: -2,0,0,0
+aa8331b8475b,__x64_sys_mmap,1,1,1,load,admitted,,25,2,0

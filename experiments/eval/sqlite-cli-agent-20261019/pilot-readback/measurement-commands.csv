@@ -1,0 +1,10 @@
+arm,kind,command,operation,begin_ns,end_ns,elapsed_ns,errno,partial,recovery_pending,active_matches,clock
+counted,verify_materialize_link,0,link,2528836637,3043820243,514983606,0,0,0,1,CLOCK_MONOTONIC
+counted,restore_or_native_noop,1,unlink,3044342014,3060499612,16157598,0,0,0,1,CLOCK_MONOTONIC
+counted,verify_materialize_link,2,link,3060516882,3392105047,331588165,0,0,0,1,CLOCK_MONOTONIC
+counted,restore_or_native_noop,3,unlink,3392162689,3512613261,120450572,0,0,0,1,CLOCK_MONOTONIC
+counted,restore_or_native_noop,4,unlink,3512666563,3512699503,32940,0,0,0,1,CLOCK_MONOTONIC
+counted,resident_entry_select,5,link,3651646953,3653262587,1615634,0,0,0,1,CLOCK_MONOTONIC
+counted,restore_or_native_noop,6,unlink,3752788922,3864606584,111817662,0,0,0,1,CLOCK_MONOTONIC
+counted,resident_entry_select,7,link,3969483850,3971145775,1661925,0,0,0,1,CLOCK_MONOTONIC
+counted,restore_or_native_noop,8,unlink,4072676970,4212728194,140051224,0,0,0,1,CLOCK_MONOTONIC

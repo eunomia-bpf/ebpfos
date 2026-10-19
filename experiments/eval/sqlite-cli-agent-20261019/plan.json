@@ -1,0 +1,74 @@
+{
+  "scope": "global",
+  "resident_versions": true,
+  "functions": [
+    "__x64_sys_mmap"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 8,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "sqlite-scan",
+      "argv": [
+        "/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/",
+        "/sqlite3",
+        "-batch",
+        "-readonly",
+        "file:/shared.db?immutable=1&vfs=unix-none",
+        ".read /scan.sql"
+      ]
+    },
+    {
+      "name": "sqlite-lookup",
+      "argv": [
+        "/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/",
+        "/sqlite3",
+        "-batch",
+        "-readonly",
+        "file:/shared.db?immutable=1&vfs=unix-none",
+        ".read /lookup.sql"
+      ]
+    },
+    {
+      "name": "ordinary-mmap",
+      "argv": [
+        "/mmap-cost"
+      ]
+    }
+  ],
+  "evolution": {
+    "proposal": "proposal",
+    "reference": "original",
+    "workload": "sqlite-scan",
+    "future_jobs": 5000,
+    "minimum_gain": 0.05,
+    "minimum_win_fraction": 0.75,
+    "known_cost_file": "/known-cost.ns"
+  }
+}

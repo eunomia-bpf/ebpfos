@@ -1,31 +1,31 @@
 group,rank,cause,functions,lane,own_rejected,not_checked
-hint-able,1,ownership: # must be referenced or trusted,382,U,382,0
-hint-able,2,pointer_provenance: # invalid mem access 'scalar',175,U,175,0
-hint-able,3,other: pointer store: destination is not writable,121,U,121,0
-hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,77,V,77,0
+hint-able,1,ownership: # must be referenced or trusted,416,U,416,0
+hint-able,2,pointer_provenance: # invalid mem access 'scalar',192,U,192,0
+hint-able,3,other: pointer store: destination is not writable,130,U,130,0
+hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,88,V,88,0
 hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",75,V,75,0
-hint-able,6,other: # cannot write into rdonly_untrusted_mem,63,U,63,0
-hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,46,U,46,0
-hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",42,V,0,42
-hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",39,U,39,0
-hint-able,10,pointer_provenance: # invalid mem access '<symbol>',22,V,22,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],302,P,302,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],165,P,0,165
-not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],138,P,138,0
-not hint-able,4,other: # type=scalar expected=fp,121,P/V,93,28
-not hint-able,5,unresolved_symbol: unresolved extern or call binding,96,P,0,96
-not hint-able,6,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",91,U,91,0
-not hint-able,7,memory_bounds: access beyond BTF type bounds,78,U,78,0
-not hint-able,8,pointer_provenance: Possibly NULL pointer passed to trusted arg#,75,P/WK,75,0
-not hint-able,9,caller_contract: BTF object/offset requirement not met,68,WK/V,0,68
-not hint-able,10,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,39,P,39,0
-unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],66,V,66,0
-unknown,2,other: pointer store: stored value is untrusted or expired,25,U,25,0
-unknown,3,other: # is not a scalar,21,V,13,8
-unknown,4,btf_metadata: pointer store: incompatible BTF pointee,17,U,17,0
-unknown,5,caller_contract: ambiguous BTF type candidates,16,V,0,16
-unknown,6,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",5,V,5,0
+hint-able,6,other: # cannot write into rdonly_untrusted_mem,66,U,66,0
+hint-able,7,btf_metadata: pointer store: stored value is not a BTF pointer,49,U,49,0
+hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",49,V,0,49
+hint-able,9,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",41,U,41,0
+hint-able,10,field_authority: pointer store: field authority missing for func## type=# off=# size=#,23,U,23,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],324,P,324,0
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],173,P,0,173
+not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],156,P,156,0
+not hint-able,4,other: # type=scalar expected=fp,124,P/V,96,28
+not hint-able,5,unresolved_symbol: unresolved extern or call binding,101,P,0,101
+not hint-able,6,"typed_pointer_offset: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",97,U,97,0
+not hint-able,7,memory_bounds: access beyond BTF type bounds,88,U,88,0
+not hint-able,8,pointer_provenance: Possibly NULL pointer passed to trusted arg#,87,P/WK,87,0
+not hint-able,9,caller_contract: BTF object/offset requirement not met,75,WK/V,0,75
+not hint-able,10,native_argument: kernel function <symbol> args## pointer type UNKNOWN  is not supported,44,P,44,0
+unknown,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],76,V,76,0
+unknown,2,other: pointer store: stored value is untrusted or expired,26,U,26,0
+unknown,3,other: # is not a scalar,23,V,14,9
+unknown,4,caller_contract: ambiguous BTF type candidates,18,V,0,18
+unknown,5,btf_metadata: pointer store: incompatible BTF pointee,17,U,17,0
+unknown,6,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",8,V,8,0
 unknown,7,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",5,V,5,0
 unknown,8,no_diagnostic,3,V,3,0
 unknown,9,caller_contract: BTF type candidate matching failure,1,V,0,1
-unknown,10,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,V,1,0
+unknown,10,native_argument: kernel function <symbol> args## expected pointer to STRUCT hrtimer but # has a pointer to ,1,V,1,0

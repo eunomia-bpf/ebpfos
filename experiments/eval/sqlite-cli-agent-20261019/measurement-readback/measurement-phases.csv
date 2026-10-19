@@ -1,0 +1,10 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,sqlite-scan,native,96,114185206.5,88354645,185386706,complete subprocess wall; probe-free pricing is a separate arm
+counted,sqlite-scan,original,32,107783270.0,85084505,878926734,complete subprocess wall; probe-free pricing is a separate arm
+counted,sqlite-scan,proposal,32,110116499.5,93026935,375897251,complete subprocess wall; probe-free pricing is a separate arm
+counted,sqlite-lookup,native,96,2133321.0,1941751,11224190,complete subprocess wall; probe-free pricing is a separate arm
+counted,sqlite-lookup,original,32,2100380.0,1932461,15605533,complete subprocess wall; probe-free pricing is a separate arm
+counted,sqlite-lookup,proposal,32,3750870.5,3522405,4680660,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-mmap,native,96,897714.0,843048,5280883,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-mmap,original,32,998381.5,914639,2745908,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-mmap,proposal,32,992561.0,876709,3613578,complete subprocess wall; probe-free pricing is a separate arm
