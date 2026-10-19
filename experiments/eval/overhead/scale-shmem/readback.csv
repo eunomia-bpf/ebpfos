@@ -1,0 +1,11 @@
+check,count,result
+main report byte replay,14,pass
+actual native/JIT root code records byte replay,8,pass
+source workload sampled results and per-input prices replay,6,pass
+separate nested-helper diagnostic tables replay,4,pass
+all attribution rows equal source repeats,92,pass
+remaining-name protocol rows replay,309,pass
+missing names retain outcomes,60,pass
+current coverage tables replay,2,pass
+five consumed derived report archives CRC,5,pass
+new and borrowed compiler source archive full read,2,pass

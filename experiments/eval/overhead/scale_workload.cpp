@@ -86,6 +86,28 @@ static int files() {
  if(close(input) || close(output) || unlink("/tmp/scale-copy-in") || unlink("/tmp/scale-copy-out"))return 1;
  puts("files 256 4096-byte roundtrips and 64 kernel copies; contents, lengths, offsets, rename, unlink checked"); return 0;
 }
+static int tmpfs_files() {
+ const char *directory="/tmp/scale-tmpfs", *path="/tmp/scale-tmpfs/value";
+ if(mkdir(directory,0700) && errno!=EEXIST)return 1;
+ if(mount("none",directory,"tmpfs",0,"size=16m"))return 1;
+ unsigned errors=0;
+ for(unsigned i=0;i<64 && !errors;++i) {
+  uint64_t expected=UINT64_C(0x2468ace000000000)+i, actual=0;
+  int fd=open(path,O_CREAT|O_EXCL|O_RDWR,0600);
+  struct stat st{};
+  if(fd<0) {++errors;break;}
+  errors+=write(fd,&expected,sizeof(expected))!=sizeof(expected) ||
+      pread(fd,&actual,sizeof(actual),0)!=sizeof(actual) || actual!=expected ||
+      fstat(fd,&st) || st.st_size!=sizeof(expected) || (st.st_mode&0777)!=0600 ||
+      st.st_nlink!=1;
+  errors+=close(fd)!=0;
+  errors+=unlink(path)!=0;
+ }
+ errors+=umount2(directory,0)!=0;
+ errors+=rmdir(directory)!=0;
+ if(!errors)puts("tmpfs 64 exclusive creates; contents, size, mode, link count, close, unlink and unmount checked");
+ return errors?1:0;
+}
 static int pipes() {
  int fds[2]; if (pipe(fds)) return 1;
  pid_t p = fork(); if (p < 0) return 1;
@@ -527,6 +549,7 @@ static int balance() {
 int main(int argc, char **argv) {
  if (argc != 2) return 2;
  if (!strcmp(argv[1], "files")) return files();
+ if (!strcmp(argv[1], "tmpfs")) return tmpfs_files();
  if (!strcmp(argv[1], "signals")) return signals();
  if (!strcmp(argv[1], "pipes")) return pipes();
  if (!strcmp(argv[1], "processes")) return processes();

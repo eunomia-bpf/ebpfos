@@ -1,10 +1,8 @@
 check,count,result
-complete table byte replay,90,pass
-repeat rows equal their actual source,90,pass
-actual decoded copies per repeat and form,2,retained
-separate observation protocols,23,retained
-source archive CRC,1,pass
-new KVM executions for attribution extraction,0,unchanged
-all missing names have recorded protocol/source rows,61,pass
-missing-name table byte replay,296,pass
-remaining input archive CRC,1,pass
+complete table byte replay,92,pass
+repeat rows equal actual source,92,pass
+separate protocols,24,retained
+current source archive CRC,1,pass
+KVM executions for collector itself,0,unchanged
+missing names retain outcomes,60,pass
+remaining rows byte replay,309,pass

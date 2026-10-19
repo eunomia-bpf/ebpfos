@@ -1,20 +1,20 @@
 # RQ2: call costs across the witnessed functions
 
-**218/279 witnessed functions have common body classes without task suspension;
+**219/279 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 222 functions and active bindings cover 228. RQ2 remains
+samples cover 223 functions and active bindings cover 229. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
 The latest committed ledger adds [thirteen witnesses](scale-scope-additions.csv),
-eight with new body comparisons and five still unpriced. Sixty-one names
+nine with new body comparisons and four still unpriced. Sixty names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [90 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [92 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 312 rows covering every one
-of the 61 remaining names, retaining source and protocol distinctions.
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 309 rows covering every one
+of the 60 remaining names, retaining source and protocol distinctions.
 The latest [source-callee replay](source-callees/analysis.md) admits the original
 coarse-time helper but leaves atime blocked at its fine-time clock reader;
 it supplies no new body price.
@@ -22,8 +22,8 @@ Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **196 real KVM boots and
-4,308 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **208 real KVM boots and
+4,576 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -32,6 +32,10 @@ Probe disturbance is reported separately and never subtracted into a binding
 price. Input joins match workload, repeat, window, CPU, suspension class and
 logical scalar argument words; numeric address words retain all bits, while
 other pointers generally match only NULL state.
+Headline body prices give equal weight to matched class medians. Sparse calls,
+including creation of controller output logs, can therefore outweigh repeated
+workload calls in that statistic. The [shared-memory filesystem study](scale-shmem/analysis.md)
+also reports prices for each workload/input class and the retained-call distribution.
 The task fixtures additionally preserve actual syscall words and checked fixed
 user-page contents. Mutable kernel objects and allocation histories are not
 equated, so these descriptive spans are not a causal compiler tax for every
@@ -39,6 +43,7 @@ source input. Prices from different protocols are never pooled.
 
 | Comparison or diagnostic | KVM boots | Checked windows | Data and analysis |
 |---|---:|---:|---|
+| Shared-memory filesystem creation | 12 | 268 | [One new price plus nested-helper diagnostic](scale-shmem/analysis.md) |
 | First broad workloads | 8 | 240 | [112 common functions](scale-primary/scale-functions.csv) |
 | Expanded devices/performance work | 8 | 192 | [142 common functions](scale-supplement/scale-functions.csv) |
 | Pipe-limit/kernel-log controls | 4 | 12 | [2 additional functions](scale-controls/scale-functions.csv) |

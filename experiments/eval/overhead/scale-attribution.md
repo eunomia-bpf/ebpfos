@@ -3,10 +3,10 @@
 [The CSV](scale-attribution.csv) places actual repeat costs beside decoded
 native/JIT instruction counts, checked reads/writes, NULL guards, native calls,
 loop checks and loop-state sizes. It selects up to three largest reported body
-differences within each of twenty-three protocols, retaining both repeats and count
+differences within each of twenty-four protocols, retaining both repeats and count
 ranges across both actual code copies per form. Smaller protocols retain zero
 or negative differences too. Prices are not combined across workloads, images
-or compiler versions; no faster copy is selected. All 90 rows equal their source
+or compiler versions; no faster copy is selected. All 92 rows equal their source
 repeat tables. [Readback](scale-attribution-readback.csv).
 
 Examples show both the additional work and its attribution limits. Times are
@@ -21,6 +21,7 @@ the binding jump. Kernel object contents and helper work generally are not match
 | proc_tgid_stat, arrivals | 5,120→4,731 | 4,730→6,161 | 4→22 root instructions/four NULL guards and a real formatter callee. Root size excludes that callee's work. |
 | vga_set_palette, witnesses | 2,044,534→2,108,925 | 2,141,185→2,144,884.5 | 39→75 instructions/four checked reads/four NULL guards/ten native boundaries. Port writes and I/O delays dominate these millisecond spans. |
 | no-fault predicate, nofault | 30→30 | 30→30 | 23→39 instructions, including a generated range guard around a CPU-state byte load. No calls or loop state. Rounded equality is not a zero-cost proof. |
+| shmem_create, shmem | 1980→3465 | 2040→2610 | 5→21 instructions; three NULL checks and one native helper call, replacing a native tail jump; no loop state. Equal class weights include sparse output-log creations; dedicated workload prices are below. |
 | getgroups query, queries | 30→50 | 30→50 | 40→50 root instructions; 56-byte saved loop state and generated group/callback calls even for the zero-size query. The full generated graph is 296 instructions/1,050 bytes. Ordinary requests add 22.715/24.691 ns. |
 | tty_termios_encode_baud_rate, vma-serial | 155→617.5 | 187.5→657.5 | 93→58 root instructions hides a 697-instruction generated graph and 128-byte loop context. Its step has three switches/63 constant arms; static counts do not price individual branches. |
 
@@ -76,13 +77,13 @@ removed for an ablation. Whole-workload tables retain their separate probe-free
 native runs; these body differences are not a completed eBPF-kernel overhead.
 
 This reads existing real KVM results, with **zero new executions**. Totals stay
-196 boots/4,308 checked windows and 218/279 body comparisons. [The reader](scale_attribution.py)
+208 boots/4,576 checked windows and 219/279 body comparisons. [The reader](scale_attribution.py)
 and exact source tables are frozen in
-`results/u-overhead-source-closure-20261019/comparison-inputs.zip`, which passes CRC.
+`results/u-overhead-shmem-entry-20261019/comparison-inputs.zip`, which passes CRC.
 No canonical whole IR, BTF or image is copied. Source annotations added: **0**.
 
-The [remaining-name table](scale-current-stops.csv) retains 312 recorded protocol
-and source outcomes for all 61 names lacking a body price: 51 never activate in
+The [remaining-name table](scale-current-stops.csv) retains 309 recorded protocol
+and source outcomes for all 60 names lacking a body price: 50 never activate in
 these runs, six activate without completed samples and four have no common
 non-suspended class. Two of those four have separate suspended wall comparisons.
 These are recorded outcomes on the existing images, not a new compiler replay
@@ -90,5 +91,14 @@ or an assertion that every earlier diagnostic is the latest compiler failure.
 Missing registered callees, native entry/layout constraints and absent matching
 inputs remain explicit. [The collector](scale_remaining.py) replays byte for byte;
 the preceding source tables remain in `results/u-overhead-source-closure-20261019/comparison-inputs.zip`;
-the latest opaque-source/callee tables and collector are frozen in
-`results/u-overhead-source-next-20261019/report-inputs.zip`.
+the latest opaque-source/callee tables, coverage and collector are frozen in
+`results/u-overhead-shmem-entry-20261019/comparison-inputs.zip`.
+
+The [shared-memory filesystem comparison](scale-shmem/analysis.md) adds one price
+and two repeat/code rows. Its repeated mode0600 file classes measure310→320/320→320 ns;
+exclusive tmpfs classes measure300→320/310→435 ns. The larger class-weighted
+summary above gives sparse output-log calls the same weight as repeated creates.
+A separate nested-probe diagnostic measures410 ns parents/320 ns helper medians
+in both forms;it does not price the three checks or a standalone boundary tax.
+All92 rows retain their own protocol. Latest readers/source tables are frozen in
+`results/u-overhead-shmem-entry-20261019/comparison-inputs.zip`.
