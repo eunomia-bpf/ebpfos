@@ -1,0 +1,3 @@
+suite,groups,cases,rc,scope
+scalar contract family,16,31,0,host; original bodies unchanged
+existing ABI exporter,65,,0,host; no KVM claim

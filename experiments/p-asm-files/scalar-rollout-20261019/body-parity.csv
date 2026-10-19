@@ -1,0 +1,2 @@
+argv,rc,input_sha256,output_sha256
+"['llvm-diff-18', '/workspaces/repository/.build/p-native-permissions-20261019/scalar-rollout/image-build/objects/arch/x86/net/bpf_jit_comp.o', '/workspaces/repository/.build/p-native-permissions-20261019/scalar-rollout/image-build/scalar-imports/4.o', 'bpf_jit_supports_percpu_insn', 'bpf_jit_supports_subprog_tailcalls']",0,063609e1b60701f77c88b48256c4e5a5a325a80d458f59e4cf75be986056f0a0,bbcac7d2761d048c1f9c4136043c9d0984270b62228275e2a449e153883ff750

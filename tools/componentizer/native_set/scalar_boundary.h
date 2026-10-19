@@ -18,7 +18,7 @@ namespace ebpfos::native_set {
 // the actual interface. No source body is rewritten here.
 inline std::string scalarBoundaryRefusal(llvm::Function &f) {
   using namespace llvm;
-  auto scalar=[](Type *t) { return t->isIntegerTy(8) || t->isIntegerTy(16) || t->isIntegerTy(32) || t->isIntegerTy(64); };
+  auto scalar=[](Type *t) { return t->isIntegerTy(1) || t->isIntegerTy(8) || t->isIntegerTy(16) || t->isIntegerTy(32) || t->isIntegerTy(64); };
   if(f.isDeclaration() || f.isVarArg() || f.hasFnAttribute(Attribute::NoReturn) || f.arg_size()>5 ||
      !scalar(f.getReturnType()))return "not a scalar register interface";
   auto attrs=[](AttributeSet set) {

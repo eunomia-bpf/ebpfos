@@ -1,0 +1,3 @@
+path,bytes,sha256,after_pushed_analysis,after_pushed_extract
+.build/p-native-permissions-20261019/scalar-imports/completed-receipts.tar.gz,265385437,fbfe10a812ce5c1d2254c679233312741cdc320d3f0cbc44b3b5a6ed8da95605,b9d49eb3c,277559d2db7143aafc5fc0137478538e8aea9987
+.build/p-native-permissions-20261019/entry-rest/retained-receipts.tar.gz,230018632,58a5149e84ce26d7b5d66c0c0c624eebc80da10a0d96080ef8243d2694684552,fd8a2f6def,5dc83680e1e8c9a4372f0a9db52c87bebe03c344

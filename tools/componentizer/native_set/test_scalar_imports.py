@@ -23,6 +23,7 @@ __attribute__((noinline,used)) int overflow(int x){return x+1;}
 __attribute__((noinline,used)) unsigned shift(unsigned x,unsigned y){return x<<y;}
 __attribute__((noinline,used)) unsigned assembly(unsigned x){asm volatile("" : "+r"(x));return x;}
 __attribute__((noinline,used)) _Bool boolean(unsigned x){return x!=0;}
+__attribute__((noinline,used)) _Bool boolean_input(_Bool x){return !x;}
 __attribute__((noinline,used)) unsigned six(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigned f){return a^b^c^d^e^f;}
 '''
  (d/'source.c').write_text(source)
@@ -43,9 +44,11 @@ __attribute__((noinline,used)) unsigned six(unsigned a,unsigned b,unsigned c,uns
    subprocess.run(['llvm-diff-18',folder/'input.ll',folder/'output.bc',name],check=True,capture_output=True)
   checks.append(dict(control=label,accepted=len(accepted),refused=len(names)-len(accepted),passed=True))
   return report
- names=['identity','bounded','disjoint','branch','read_global','read_pointer','pointer_result','call','divide','overflow','shift','assembly','boolean','six']
- report=check('source-bodies',text,names,['identity','bounded','disjoint','branch'])
- assert all(x['status']=='retained'for x in report['entries']if x['function']in['identity','bounded','disjoint','branch'])
+ names=['identity','bounded','disjoint','branch','read_global','read_pointer','pointer_result','call','divide','overflow','shift','assembly','boolean','boolean_input','six']
+ report=check('source-bodies',text,names,['identity','bounded','disjoint','branch','boolean','boolean_input'])
+ assert all(x['status']=='retained'for x in report['entries']if x['function']in['identity','bounded','disjoint','branch','boolean','boolean_input'])
+ boolean=next(line for line in text.splitlines()if '!DIBasicType(name: "_Bool",'in line)
+ check('boolean-source-width',text.replace(boolean,boolean.replace('DW_ATE_boolean','DW_ATE_unsigned')),['boolean','boolean_input'],[])
  check('existing-contract',text,['identity'],[], 'NATIVE_FUNCTION(identity, identity, KF_SLEEPABLE)\nNATIVE_ARG(identity, 0, "arg:max:7")\n')
  annotation='\n!99990 = !{!"btf_decl_tag", !"context_require:lock"}\n!99991 = !{!99990}\n'
  scope=next(line for line in text.splitlines()if 'distinct !DISubprogram(name: "identity",'in line)

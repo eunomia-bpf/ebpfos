@@ -1,0 +1,16 @@
+role,path,sha256
+before image,.build/p-native-permissions-20261019/scalar-imports/image-build/image/arch/x86/boot/bzImage,a60aa2c2717d814984c895beb2f44cdb732359d019d1003ef8652370ea434019
+before BTF,.build/p-native-permissions-20261019/scalar-imports/image-build/image/vmlinux,7baa44885f4cd4577b417af211bdf9b1fde10714682cc0cd3e5b1627e697408e
+before native definitions,.build/p-native-permissions-20261019/scalar-imports/image-build/image/kernel/ebpfos/native_inline.o,41f02ff00a69f5aa75e640d90047b3e8d7d970843a398b6682e1b8bc8f6a831f
+after image,.build/p-native-permissions-20261019/scalar-rollout/image-build/image/arch/x86/boot/bzImage,eeb1c3197a2fa08210e91f999ffef5a84700bd31ddb949993d2d29fbfad1714b
+after BTF,.build/p-native-permissions-20261019/scalar-rollout/image-build/image/vmlinux,ca42571aa57f1721c6c6859f1d0047a3d389073a9a22bc45fc9a9c3a551f85a6
+after native definitions,.build/p-native-permissions-20261019/scalar-rollout/image-build/image/kernel/ebpfos/native_inline.o,fcb03578d5c0dd3f3ba936bc5181292ad9693665d77834b70fdbc914834d0b5b
+release,tools/componentizer/native_set/scalar_boundary.h,4553951dfafc293d6f082edfb5ec86f7932c46bc00699987d7882f8368e4e8f2
+frozen,.build/p-native-permissions-20261019/scalar-rollout/framework/tools/componentizer/native_set/scalar_boundary.h,4553951dfafc293d6f082edfb5ec86f7932c46bc00699987d7882f8368e4e8f2
+image producer,.build/p-native-permissions-20261019/scalar-rollout/image-build/tools/componentizer/native_set/scalar_boundary.h,4553951dfafc293d6f082edfb5ec86f7932c46bc00699987d7882f8368e4e8f2
+release,tools/componentizer/native_set/test_scalar_imports.py,2fe0e868681b8b06e4e11d1eeb21282c28ce837b13b01de489c52b3e43e2cea7
+frozen,.build/p-native-permissions-20261019/scalar-rollout/framework/tools/componentizer/native_set/test_scalar_imports.py,2fe0e868681b8b06e4e11d1eeb21282c28ce837b13b01de489c52b3e43e2cea7
+image producer,.build/p-native-permissions-20261019/scalar-rollout/image-build/tools/componentizer/native_set/test_scalar_imports.py,2fe0e868681b8b06e4e11d1eeb21282c28ce837b13b01de489c52b3e43e2cea7
+audit exporter,.build/p-native-permissions-20261019/scalar-rollout/export-body-abi,cc075a07d92cbd100817642bc5f45ab7432d1fcc41bed4109e7b58134c511f1f
+image exporter,.build/p-native-permissions-20261019/scalar-rollout/image-build/scalar-imports/export-body-abi,cc075a07d92cbd100817642bc5f45ab7432d1fcc41bed4109e7b58134c511f1f
+BPF source plugin,.build/p-native-permissions-20261019/rcu-field-duty/compiler/source-boundaries.so,075206da8c795018fb50f6b3f80b321dce1767437a46523f57c240ffcc608d0c
