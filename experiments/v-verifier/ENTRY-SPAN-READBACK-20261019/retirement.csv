@@ -1,0 +1,3 @@
+role,path,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,pushed_analysis,removed
+build,.build/v-entry-steps-20261019,2314,211,125905285,132558848,ed64f0248,True
+raw,results/v-entry-steps-20261019,4136,0,70782578,86056960,ed64f0248,True
