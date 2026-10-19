@@ -1,0 +1,15 @@
+guest,phase,mode,rc,iterations,mprotect_calls,permission_checks,byte_checks
+native,healthy,native,0,128,256,256,384
+native,out-of-bounds,native,0,128,256,256,384
+native,null,native,0,128,256,256,384
+native,endless-loop,native,0,128,256,256,384
+native,unowned-field,native,0,128,256,256,384
+native,wrong-return,native,0,128,256,256,384
+native,restored,native,0,128,256,256,384
+replacements,healthy,compiled,0,128,256,256,384
+replacements,out-of-bounds,compiled,0,128,256,256,384
+replacements,null,compiled,0,128,256,256,384
+replacements,endless-loop,compiled,0,128,256,256,384
+replacements,unowned-field,compiled,0,128,256,256,384
+replacements,wrong-return,compiled,0,128,256,256,384
+replacements,restored,native,0,128,256,256,384

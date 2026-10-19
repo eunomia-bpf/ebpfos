@@ -1,0 +1,13 @@
+step,transport_rc,result,active_version,descriptor,recovery
+open,0,0,0,8,0
+native-bytes,0,0,0,8,0
+publish-healthy,0,0,1,8,0
+healthy-is_mergeable_anon_vma,0,0,1,8,0
+out-of-bounds-is_mergeable_anon_vma,0,0,1,8,0
+null-is_mergeable_anon_vma,0,0,1,8,0
+endless-loop-is_mergeable_anon_vma,0,0,1,8,0
+unowned-field-is_mergeable_anon_vma,0,0,1,8,0
+wrong-return-is_mergeable_anon_vma,0,0,1,8,0
+restore,0,0,0,8,0
+restored-is_mergeable_anon_vma,0,0,0,8,0
+close,0,0,-1,-1,0

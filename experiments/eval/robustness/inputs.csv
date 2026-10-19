@@ -1,0 +1,4 @@
+role,path,bytes,sha256
+image,/workspaces/canonical/u-entry-spans-20261019/image/arch/x86/boot/bzImage,3060736,012ea508f1f535a7fb85bbeb0c45c4b1cbee2d7d8a285342c07cf6a5361120c9
+btf_elf,/workspaces/canonical/u-entry-spans-20261019/image/vmlinux,71991344,c2b5bc5881c01f859f595c1bd2020a0dda152410ccb1105f4a274c182bfb5a5b
+bpf_codegen,/workspaces/canonical/u-entry-spans-20261019/compiler/bpf-codegen,65112,7af8b7ce51f5a91cb5f31d89004bde200f48cb31810faf56ce8abdeb44882e65
