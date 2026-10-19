@@ -57,8 +57,9 @@ def export_interfaces(*, catalog, registry, base, source, work, out, helper,
     work.mkdir(parents=True, exist_ok=True)
     tool, merge = interface_tools(work, helper, run)
     current = dict(item.split('=', 1) for item in replacements)
-    fragments = []
+    combined = Path(registry)
     reports = []
+    packet_tool = None
     for index, (member, functions) in enumerate(sorted(units.items())):
         original = str(base/member)
         requests = work/(str(index)+'.functions')
@@ -69,10 +70,33 @@ def export_interfaces(*, catalog, registry, base, source, work, out, helper,
             current.get(original, original), catalog, '--interfaces='+str(requests), exported, fragment]))
         reports.append(dict(member=str(member), functions=functions, result=result))
         (out/'native-abi-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
-        if any(row['status'] in {'exported', 'retained'} for row in result['entries']):
+        selected = [row for row in result['entries'] if row['status'] in {'exported', 'retained'}]
+        if selected:
+            # Each stage consumes the previous checked ABI. Passing both
+            # projections in one merge would look like conflicting exports.
+            combined = compose_interfaces(combined, [fragment], work, merge, run)
+            # C ABI recovery may expose more than five physical arguments.
+            # Use the existing checked scalar-packet exporter before BTF
+            # registration, just as the native catalogue builder does.
+            if any(row.get('physical_arguments', 0) > 5 for row in selected):
+                if packet_tool is None:
+                    packet_tool = work/'export-scalar-packets'
+                    flags = shlex.split(subprocess.check_output(
+                        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
+                    run('native-abi-packet-tool', ['clang++-18', '-O1', *flags,
+                        '-std=c++17', '-fexceptions', helper/'export_scalar_packets.cpp', '-o', packet_tool])
+                packet_body = work/(str(index)+'.packet.o')
+                packet_fragment = work/(str(index)+'.packet.def')
+                packet_result = json.loads(run('native-abi-packets-'+str(index), [packet_tool,
+                    exported, combined, '--all', packet_body, packet_fragment]))
+                result['scalar_packets'] = packet_result
+                if packet_result['exported']:
+                    exported = packet_body
+                    combined = compose_interfaces(combined, [packet_fragment], work, merge, run)
+                (out/'native-abi-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
             current[original] = str(exported)
-            fragments.append(fragment)
-    combined = compose_interfaces(registry, fragments, work, merge, run)
+    if combined == Path(registry):
+        combined = compose_interfaces(registry, [], work, merge, run)
     return combined, [name+'='+target for name, target in current.items()]
 
 

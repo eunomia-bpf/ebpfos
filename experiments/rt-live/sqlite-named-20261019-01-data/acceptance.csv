@@ -1,0 +1,2 @@
+probe_free_placements,all_declared_uniform_medians_beaten,all_paired_intervals_below_parity,nonoverlapping_pairs,compiled_worker_calls,compiled_setup_calls,new_linked_names,independent_compiled_stateful_algorithms,per_call_cost
+0,False,False,0,452,18,0,False,not measured

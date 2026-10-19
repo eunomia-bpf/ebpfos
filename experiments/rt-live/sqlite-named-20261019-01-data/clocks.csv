@@ -1,0 +1,5 @@
+run,arm,clock_before,clock_after,version,sqlite,database_sha256
+observed,native,tsc,tsc,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026","3.45.1
+2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1",6d125d89d866200feb5ad4a99260d90bf1d5a1c64169b8fa3b1dca42e82decb4
+observed,compiled,tsc,tsc,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026","3.45.1
+2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1",6d125d89d866200feb5ad4a99260d90bf1d5a1c64169b8fa3b1dca42e82decb4

@@ -5,6 +5,38 @@ from runtime.native_abi import export_interfaces,export_scalar_imports
 
 
 class NativeInterfaces(unittest.TestCase):
+ def test_c_interface_overflow_composes_checked_scalar_packet(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);base=root/'base';source=root/'source';out=root/'out'
+   for p in [base,source,out]:p.mkdir()
+   (base/'source').symlink_to(source,target_is_directory=True)
+   code=source/'provider.c';code.write_text('''typedef unsigned long word;
+word state;
+__attribute__((noinline)) word wide(word a,word b,word c,word d,word e,word f){state+=f;return a+b+c+d+e+f;}
+__attribute__((noinline)) word direct(word a,word b,word c,word d,word e){return a+b+c+d+e;}
+''')
+   unit=base/'provider.o'
+   subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',code,'-o',unit],check=True,capture_output=True)
+   (base/'.provider.o.cmd').write_text('saved := clang-18 -O2 -g -emit-llvm -c -o provider.o '+str(code)+'\nsource_provider.o := '+str(code)+'\n')
+   subprocess.run(['llvm-ar-18','cDPrST',base/'vmlinux.a',unit],check=True,capture_output=True)
+   registry=root/'old.def';registry.write_text('NATIVE_FUNCTION(direct, direct, KF_SLEEPABLE)\n')
+   catalog=root/'original.def';catalog.write_text('NATIVE_FUNCTION(wide, wide, KF_SLEEPABLE)\nNATIVE_ARG(wide, 0, "arg:max:7")\n')
+   helper=Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
+   def run(label,argv):return subprocess.check_output(list(map(str,argv)),stderr=subprocess.PIPE)
+   combined,replacements=export_interfaces(catalog=catalog,registry=registry,base=base,
+       source=source,work=root/'interfaces',out=out,helper=helper,replacements=[],run=run)
+   text=combined.read_text()
+   self.assertIn('NATIVE_FUNCTION(wide, __ebpfos_native_packet_wide, KF_SLEEPABLE)',text)
+   self.assertIn('NATIVE_ARG(__ebpfos_native_packet_wide, 0, "arg:max:7")',text)
+   self.assertIn(registry.read_text().strip(),text)
+   written=Path(replacements[0].split('=',1)[1])
+   subprocess.run(['llvm-diff-18',unit,written,'wide','direct'],check=True,capture_output=True)
+   ir=subprocess.check_output(['llvm-dis-18',written,'-o','-'],text=True)
+   self.assertIn('@__ebpfos_native_packet_wide(',ir)
+   self.assertNotIn('@__ebpfos_native_packet_direct(',ir)
+   report=json.load(gzip.open(out/'native-abi-interfaces.json.gz','rt'))
+   self.assertEqual(report[0]['result']['scalar_packets']['exported'],1)
+
  def test_missing_imports_and_repeated_retained_interfaces(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);base=root/'base';source=root/'source';out=root/'out'

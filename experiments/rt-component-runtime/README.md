@@ -3245,3 +3245,16 @@ uses the same data-only COW plan generator with `--sessions 2 --jobs 1 1`, then
 `python3 tools/rt.py report-task --run RESULTS/run --out TABLES/live`.
 Its four worker groups use private rendezvous directories and separate output
 paths. The small control supplies correctness evidence, not a new policy price.
+
+`python3 tools/rt.py image --abi-catalog ORIGINAL_C_DECLARATIONS ...` also
+composes the existing scalar-packet exporter after recovering a C interface
+with more than five physical parameters. Accepted interfaces use four direct
+arguments and a checked scalar tail; ordinary five-argument interfaces stay
+direct. The existing exporter retains its pointer, annotation, tail and
+argument-contract refusals. Each ABI projection consumes the previous checked
+registry rather than merging conflicting projections at once. Original Linux
+bodies stay intact. This adds no verifier rule or ordinary-call runtime work.
+The [SQLite named-interface example](../rt-live/sqlite-named-20261019-01-analysis.md)
+uses the same source, image, named link/switch, cooperative selection and native
+differential commands. Its client receives immutable views; it loads no private
+component catalogue or per-experiment runtime.

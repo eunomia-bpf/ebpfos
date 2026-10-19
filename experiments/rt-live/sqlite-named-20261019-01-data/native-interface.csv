@@ -1,0 +1,2 @@
+function,native_body,native_symbol,tail_words,argument_order,status
+ksys_mmap_pgoff,ksys_mmap_pgoff,__ebpfos_native_packet_ksys_mmap_pgoff,2,"[0, 1, 2, 3, 4, 5]",exported
