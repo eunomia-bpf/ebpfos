@@ -27,13 +27,15 @@ def main():
                     protocol=table.parent.name, **row))
     # Later source refreshes can reveal an earlier dependency or layout stop;
     # retain these beside the original protocol, rather than replacing history.
-    for row in read(args.root/'scale-nofault/source-outcomes.csv'):
-        name = row['function']
-        if name in missing:
-            values.append(dict(coverage_status=missing[name]['status'],
-                protocol='scale-nofault-configured-source', function=name,
-                preparation_status=row['entry_status'], preparation_stage=row['stage'],
-                preparation_reason=row['reason'], load_errnos='', cold_errnos='', observer_errnos=''))
+    for study in ['nofault', 'identities']:
+        for row in read(args.root/('scale-'+study)/'source-outcomes.csv'):
+            name = row['function']
+            if name in missing:
+                values.append(dict(coverage_status=missing[name]['status'],
+                    protocol='scale-'+study+'-configured-source', function=name,
+                    preparation_status=row.get('entry_status',row.get('prepared')),
+                    preparation_stage=row['stage'], preparation_reason=row['reason'],
+                    load_errnos='', cold_errnos='', observer_errnos=''))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open('w') as stream:
         writer = csv.DictWriter(stream, list(values[0]), lineterminator='\n')

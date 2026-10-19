@@ -1,0 +1,10 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+__x64_sys_getuid,native,emit,emit: missing_source_or_native_entry,,,
+__x64_sys_geteuid,native,emit,emit: missing_source_or_native_entry,,,
+__x64_sys_getgid,native,emit,emit: missing_source_or_native_entry,,,
+__x64_sys_getegid,native,emit,emit: missing_source_or_native_entry,,,
+__x64_sys_personality,emitted,,,,,
+__x64_sys_unshare,native,admission,libbpf: failed to find BTF for extern 'ksys_unshare' [21] section: -2,,,
+__x64_sys_dup3,native,admission,libbpf: failed to find BTF for extern 'ksys_dup3' [22] section: -2,,,
+__x64_sys_mseal,native,admission,libbpf: failed to find BTF for extern 'do_mseal' [24] section: -2,,,
+__x64_sys_munmap,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2,,,
