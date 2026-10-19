@@ -1,0 +1,7 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,gid_cmp,3912,3912,967,967,0,0,0,0,839,128
+repeat-00,compiled-observed,vga_set_palette,32,32,11,11,0,0,0,0,0,11
+repeat-00,native-observed,copy_from_kernel_nofault_allowed,4573,6867,1147,0,0,2294,0,0,0,0
+repeat-00,native-observed,gid_cmp,3912,3912,997,997,0,0,0,0,869,128
+repeat-00,native-observed,umount_check,32,32,10,10,0,0,0,0,0,10
+repeat-00,native-observed,vga_set_palette,32,32,6,6,0,0,0,0,0,6

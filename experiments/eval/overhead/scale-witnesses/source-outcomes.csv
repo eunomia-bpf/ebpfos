@@ -1,0 +1,10 @@
+function,source,stage,result,reason
+bpf_prog_load_check_attach,retained lowered WK source,emit,refused; no compiled execution credit,emit: source_prototype_layout
+copy_from_kernel_nofault_allowed,retained lowered WK source,load,refused; no compiled execution credit,arg#0 reference UNKNOWN size cannot be determined: -22
+gid_cmp,retained lowered WK source,real-entry pilot,active/restored; checked workload,
+mprotect_folio_pte_batch,retained lowered WK source,emit,refused; no compiled execution credit,native-entry: emitted_native_contract_argument_requirement_4
+umount_check,retained lowered WK source,load,refused; no compiled execution credit,replacement requires a scalar or void result
+vga_set_palette,retained lowered WK source,real-entry pilot,active/restored; checked workload,
+input_seq_stop,configured Linux C,load,refused; no compiled execution credit,real native callee mutex_unlock is unregistered
+rcu_softirq_qs,configured Linux C,load,refused; no compiled execution credit,real native callee rcu_qs is unregistered
+bpf_prog_load_check_attach,retained P prepared source,emit,refused; no compiled execution credit,logical_argument_layout; compiled/native arguments 5/5

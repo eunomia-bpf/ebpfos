@@ -24,6 +24,9 @@
 #include <vector>
 #include <string>
 #include <dirent.h>
+#include <grp.h>
+#include <sys/mount.h>
+#include <linux/kd.h>
 
 static int waited(pid_t p) {
  int status = 0; pid_t r;
@@ -244,6 +247,48 @@ static int serio() {
  puts("serio 8 PS/2 mouse disconnect/bind cycles; driver, input name and final mode checked");
  return files() || pipes() || processes();
 }
+static int witnesses() {
+ pid_t child=fork(); if(child<0) return 1;
+ if(!child) {
+  gid_t groups[16],actual[16];
+  for(unsigned round=0;round<64;++round) {
+   for(unsigned i=0;i<16;++i)groups[i]=200+(i*7+round)%16;
+   if(setgroups(16,groups) || getgroups(16,actual)!=16) _exit(2);
+   for(unsigned i=0;i<16;++i)if(actual[i]!=200+i)_exit(3);
+  }
+  _exit(0);
+ }
+ if(waited(child))return 1;
+ const char *directory="/tmp/scale-mount",*path="/tmp/scale-mount/value";
+ if(mkdir(directory,0700) && errno!=EEXIST)return 1;
+ for(unsigned i=0;i<32;++i) {
+  if(mount("none",directory,"ramfs",0,nullptr))return 1;
+  int fd=open(path,O_CREAT|O_RDWR|O_TRUNC,0600);uint64_t value=0;
+  bool failed=fd<0;
+  if(fd>=0) {
+   uint64_t expected=UINT64_C(0x13579bdf00000000)+i;
+   failed=write(fd,&expected,sizeof(expected))!=sizeof(expected) ||
+          pread(fd,&value,sizeof(value),0)!=sizeof(value) || value!=expected;
+   failed|=close(fd)!=0;
+  }
+  int rc=umount2(directory,0);if(failed || rc)return 1;
+ }
+ if(rmdir(directory))return 1;
+ unsigned palettes=0;
+ int fd=open("/dev/tty0",O_RDWR|O_NOCTTY);
+ if(fd>=0) {
+  unsigned char original[48]{},actual[48]{};
+  if(ioctl(fd,GIO_CMAP,original)) {int saved=errno;close(fd);fprintf(stderr,"palette read failed: errno=%d\n",saved);return 1;}
+  for(unsigned i=0;i<32;++i) {
+   if(ioctl(fd,PIO_CMAP,original) || ioctl(fd,GIO_CMAP,actual) || memcmp(original,actual,sizeof(actual))) {close(fd);return 1;}
+   ++palettes;
+  }
+  if(close(fd))return 1;
+ } else if(errno!=ENOENT && errno!=ENODEV) return 1;
+ puts("witnesses 64 group sorts with complete readback and 32 ramfs mount/write/read/unmount cycles checked");
+ printf("palette %u unchanged 48-byte console-palette writes/readbacks\n",palettes);
+ return 0;
+}
 static int percpu() {
  long cpus = sysconf(_SC_NPROCESSORS_CONF);
  if (cpus <= 0 || cpus > 4096) return 1;
@@ -382,6 +427,7 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "controls")) return controls();
  if (!strcmp(argv[1], "serial-controls")) return serial_controls();
  if (!strcmp(argv[1], "serio")) return serio();
+ if (!strcmp(argv[1], "witnesses")) return witnesses();
  if (!strcmp(argv[1], "percpu")) return percpu();
  if (!strcmp(argv[1], "timers")) return timers();
  if (!strcmp(argv[1], "jit")) return jit();

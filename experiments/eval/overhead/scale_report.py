@@ -31,13 +31,14 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--scope', type=Path, default=HERE/'scale-scope.csv')
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(a.raw/'inputs.zip') as archive:
         offered = {r['function']:r for r in json.loads(archive.read('functions.json'))}
     method = json.loads(gzip.decompress((a.raw/'method.json.gz').read_bytes()))
     task_domain = method.get('domain') == 'task'
-    scope = list(csv.DictReader((HERE/'scale-scope.csv').open()))
+    scope = list(csv.DictReader(a.scope.open()))
     by_name = {r['function']: r for r in scope}
     boots, jobs, counts, offers, losses, boundaries = [], [], [], [], [], []
     spans = collections.defaultdict(lambda: collections.defaultdict(list))

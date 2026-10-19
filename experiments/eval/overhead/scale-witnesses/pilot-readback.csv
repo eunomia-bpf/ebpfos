@@ -1,0 +1,9 @@
+check,count,result
+four checked KVM boots,4,pass
+matched output windows,44,pass
+real active/restored originals,2,pass
+source result rows including second BPF-source attempt,9,retained
+raw derived input archive CRC,1,pass
+source annotations added,0,unchanged
+report table byte replay,14,pass
+distinct existing report controls,18,pass

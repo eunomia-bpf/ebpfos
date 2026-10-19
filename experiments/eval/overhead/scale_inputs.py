@@ -24,12 +24,13 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--scope', type=Path, default=Path(__file__).parent/'scale-scope.csv')
     p.add_argument('--coverage', type=Path, help='restrict recovery to names without a matched price')
     p.add_argument('--exclude-manifest', type=Path, help='skip lowered sources already recovered by an earlier run')
     a = p.parse_args()
     a.work = a.work.resolve()
     a.out = a.out.resolve()
-    scope = list(csv.DictReader((Path(__file__).parent/'scale-scope.csv').open()))
+    scope = list(csv.DictReader(a.scope.open()))
     if a.coverage:
         unpriced = {r['function'] for r in csv.DictReader(a.coverage.open()) if r['input_matched'] == '0'}
         scope = [r for r in scope if r['function'] in unpriced]

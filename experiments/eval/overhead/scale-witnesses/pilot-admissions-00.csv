@@ -1,0 +1,13 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,bpf_prog_load_check_attach,0,0,0,0,0,0
+repeat-00,compiled-observed,copy_from_kernel_nofault_allowed,1,-22,0,0,0,0
+repeat-00,compiled-observed,gid_cmp,1,0,0,0,0,1
+repeat-00,compiled-observed,mprotect_folio_pte_batch,0,0,0,0,0,0
+repeat-00,compiled-observed,umount_check,1,-22,0,0,0,0
+repeat-00,compiled-observed,vga_set_palette,1,0,0,0,0,1
+repeat-00,compiled-plain,bpf_prog_load_check_attach,0,0,0,0,0,0
+repeat-00,compiled-plain,copy_from_kernel_nofault_allowed,1,-22,0,0,0,0
+repeat-00,compiled-plain,gid_cmp,1,0,0,0,0,1
+repeat-00,compiled-plain,mprotect_folio_pte_batch,0,0,0,0,0,0
+repeat-00,compiled-plain,umount_check,1,-22,0,0,0,0
+repeat-00,compiled-plain,vga_set_palette,1,0,0,0,0,1
