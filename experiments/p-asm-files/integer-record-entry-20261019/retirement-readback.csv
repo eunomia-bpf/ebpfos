@@ -1,0 +1,15 @@
+arm,metric,before,after,equal
+before,functions,18,18,True
+before,entry_byte_checks,90,90,True
+before,decoded_nonzero_targets,36,36,True
+before,controller_errors,0,0,True
+before,normal_restored,18,18,True
+before,named_workload_windows,6,6,True
+before,forced_failure_guests,0,0,True
+after,functions,20,20,True
+after,entry_byte_checks,100,100,True
+after,decoded_nonzero_targets,40,40,True
+after,controller_errors,0,0,True
+after,normal_restored,20,20,True
+after,named_workload_windows,6,6,True
+after,forced_failure_guests,0,0,True
