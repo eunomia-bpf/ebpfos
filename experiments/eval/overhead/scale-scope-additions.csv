@@ -1,0 +1,9 @@
+id,function,module,source,evidence_sources,ledger_commit,timing_status
+8502,bpf_prog_load_check_attach,kernel/bpf,kernel-src/kernel/bpf/syscall.c,P-entry-layout-bulk-20261019,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+2541,copy_from_kernel_nofault_allowed,arch/x86/mm,kernel-src/arch/x86/mm/maccess.c,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+4108,gid_cmp,kernel,kernel-src/kernel/groups.c,RT-batch-38;RT-named-groups-writers-20261019-01-data,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+19351,input_seq_stop,drivers/input,kernel-src/drivers/input/input.c,V-ENTRY-UNUSED-REGISTERS-20261019-restored,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+12143,mprotect_folio_pte_batch,mm,kernel-src/mm/mprotect.c,P-ignored-imports-20261019;P-readonly-imports-20261019,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+5890,rcu_softirq_qs,kernel/rcu,kernel-src/kernel/rcu/tree.c,V-ENTRY-NULL-OPERANDS-20261019-runtime;V-ENTRY-SPAN-READBACK-20261019-identity,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+13414,umount_check,fs,kernel-src/fs/dcache.c,RT-named-register-refresh-20261019-01-data;RT-named-unused-entry-20261019-01-data-after,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced
+15876,vga_set_palette,drivers/video/console,kernel-src/drivers/video/console/vgacon.c,V-ENTRY-ADDRESS-OFFSETS-20261019-runtime;V-ENTRY-NULL-DEPENDENCIES-20261019-runtime;V-ENTRY-OBJECT-ALIASES-20261019-runtime,686f8a67dc590bd00d501bbbcd55049d0bebdce3,not included in frozen 266-name timing scope; unpriced

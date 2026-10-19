@@ -1,0 +1,17 @@
+function,repeat,arm,form,machine_instructions,machine_bytes,call_instructions,native_boundary_edges,jit_loop_check_edges,outlined_loop_group_edges,conditional_branches,backward_branches,push_pop_instructions,stack_memory_instructions,root_ir_available,root_checked_read_calls,root_checked_write_calls,root_explicit_null_guards,root_loop_state_mentions,root_loop_frame_bytes,observed_class_delta_ns,observed_class_ratio
+io_serial_in,repeat-00,compiled-observed,native,9,27,0,0,0,0,0,0,0,0,,,,,,,142.5,1.0090100058486002
+io_serial_in,repeat-00,compiled-observed,compiled,37,148,1,1,0,0,3,0,1,0,1,0,0,1,0,0,142.5,1.0090100058486002
+io_serial_in,repeat-00,compiled-plain,native,9,27,0,0,0,0,0,0,0,0,,,,,,,142.5,1.0090100058486002
+io_serial_in,repeat-00,compiled-plain,compiled,37,148,1,1,0,0,3,0,1,0,1,0,0,1,0,0,142.5,1.0090100058486002
+io_serial_in,repeat-01,compiled-observed,native,9,27,0,0,0,0,0,0,0,0,,,,,,,142.5,1.0090100058486002
+io_serial_in,repeat-01,compiled-observed,compiled,37,148,1,1,0,0,3,0,1,0,1,0,0,1,0,0,142.5,1.0090100058486002
+io_serial_in,repeat-01,compiled-plain,native,9,27,0,0,0,0,0,0,0,0,,,,,,,142.5,1.0090100058486002
+io_serial_in,repeat-01,compiled-plain,compiled,37,148,1,1,0,0,3,0,1,0,1,0,0,1,0,0,142.5,1.0090100058486002
+prb_next_seq,repeat-00,compiled-observed,native,26,75,1,0,0,0,1,1,5,2,,,,,,,0.0,1.0
+prb_next_seq,repeat-00,compiled-observed,compiled,50,161,2,1,1,0,5,1,3,6,1,0,0,1,5,0,0.0,1.0
+prb_next_seq,repeat-00,compiled-plain,native,26,75,1,0,0,0,1,1,5,2,,,,,,,0.0,1.0
+prb_next_seq,repeat-00,compiled-plain,compiled,50,161,2,1,1,0,5,1,3,6,1,0,0,1,5,0,0.0,1.0
+prb_next_seq,repeat-01,compiled-observed,native,26,75,1,0,0,0,1,1,5,2,,,,,,,0.0,1.0
+prb_next_seq,repeat-01,compiled-observed,compiled,50,161,2,1,1,0,5,1,3,6,1,0,0,1,5,0,0.0,1.0
+prb_next_seq,repeat-01,compiled-plain,native,26,75,1,0,0,0,1,1,5,2,,,,,,,0.0,1.0
+prb_next_seq,repeat-01,compiled-plain,compiled,50,161,2,1,1,0,5,1,3,6,1,0,0,1,5,0,0.0,1.0

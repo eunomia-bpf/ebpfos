@@ -3,13 +3,16 @@
 **196/266 functions have common body classes without task suspension; two
 further functions have matched wall spans across suspension. Compiled call
 samples cover 200 functions and active bindings cover 207. RQ2 remains
-incomplete.** [All 266 names and separate protocol prices](scale-coverage.csv),
+incomplete.** The frozen 266-name scope preserves older comparisons; the latest
+committed ledger adds [eight unpriced witnesses](scale-scope-additions.csv).
+The current task therefore covers 274 names: 196 have body comparisons and 78
+lack them. [Scope counts](scale-scope-summary.csv). [All 266 original names and separate protocol prices](scale-coverage.csv),
 [counts](scale-coverage-summary.csv). Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **100 real KVM boots and
-1,668 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **108 real KVM boots and
+1,692 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -32,6 +35,7 @@ source input. Prices from different protocols are never pooled.
 | Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](scale-arrivals/analysis.md) |
 | Larger per-CPU allocations | 8 | 24 | [1 additional function](scale-percpu/analysis.md) |
 | Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
+| Corrected serial and kernel-log helpers | 8 | 24 | [2 refreshed comparisons](scale-serial-controls/analysis.md) |
 | Corrected narrow-result calls and new sysfs nodes | 8 | 264 | [1 additional function; 7 refreshed comparisons](scale-serio/analysis.md) |
 | Concurrent BPF code allocations | 8 | 24 | [1 additional function](scale-jitpack/analysis.md) |
 | Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
@@ -88,7 +92,10 @@ true and left nodes inactive. The [generic late narrow-result repair](native-res
 materializes the defined bool/byte/short result bits; 20 compiler controls and
 four original-source pilot boots pass. Eight affected graphs then pass 264
 windows, with seven fresh common-class prices and one new kernfs_activate_one
-comparison. Old compiler prices remain historical columns, not measurements of
+comparison. The [serial/kernel-log profile](scale-serial-controls/analysis.md)
+then completes fresh comparisons for all eight affected names: prb_next_seq has
+a boolean mask and one loop-check site, with rounded 50/50 ns medians in both
+repeats. Old compiler prices remain historical columns, not measurements of
 the repair. Containing WK acceptance is pending; source annotations added: zero.
 
 The task study exposed an unsound trap on a legal NULL source call. Its

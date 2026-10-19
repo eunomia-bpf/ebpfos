@@ -1,0 +1,3 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+io_serial_in,emitted,,,,,
+prb_next_seq,emitted,,,,,

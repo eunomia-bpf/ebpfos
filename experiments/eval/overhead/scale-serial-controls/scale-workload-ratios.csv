@@ -1,0 +1,5 @@
+repeat,job,observation,native_windows,compiled_windows,native_median_ns,compiled_median_ns,ratio
+repeat-00,serial-controls,plain,3,3,6938187,4738929,0.6830212273033287
+repeat-00,serial-controls,observed,3,3,5791521,5043021,0.8707593393859747
+repeat-01,serial-controls,plain,3,3,3933023,5032830,1.2796340118021177
+repeat-01,serial-controls,observed,3,3,4156055,7313285,1.7596699273710286

@@ -55,7 +55,9 @@ compiler build/control/integration logs, manifests and `compiler-source.tar.gz`
 in the parent. Sources and inputs consumed by each boot are frozen with it.
 The eight-graph candidate passes all 44 pilot windows under `affected-pilot/`.
 Its [two-order comparison](../scale-serio/analysis.md) then passes 264 windows
-and refreshes seven common-class prices; prb_next_seq has no broad-job samples. Prepared source IR and authority remain in the earlier
+and refreshes seven common-class prices. The [serial/kernel-log comparison](../scale-serial-controls/analysis.md)
+then supplies the remaining prb_next_seq comparison: all eight affected names
+have [fresh matched classes](fresh-comparisons.csv) without pooling profiles. Prepared source IR and authority remain in the earlier
 scale/kernfs/arrivals archives. Canonical whole IR, BTF and images are referenced
 in place. These are partial-kernel checks, not an internal-state proof or a
 completed eBPF-kernel measurement.

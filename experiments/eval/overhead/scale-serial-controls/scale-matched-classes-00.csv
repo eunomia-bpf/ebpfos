@@ -1,0 +1,13 @@
+repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,native_result_min,native_result_max,compiled_result_min,compiled_result_max,sampled_result_sets_equal
+repeat-00,io_serial_in,serial-controls,0,0,0,128,128,15810.5,16150.5,340.0,1.0215046962461656,1,6,0,0,0,176,176,176,176,1
+repeat-00,prb_next_seq,serial-controls,0,0,0,128,128,50.0,50.0,0.0,1.0,1,0,0,0,0,271,271,271,271,1
+repeat-00,io_serial_in,serial-controls,1,0,0,128,128,15740.0,16005.5,265.5,1.0168678526048285,1,6,0,0,0,176,176,176,176,1
+repeat-00,prb_next_seq,serial-controls,1,0,0,128,128,50.0,50.0,0.0,1.0,1,0,0,0,0,271,271,271,271,1
+repeat-00,io_serial_in,serial-controls,2,0,0,128,128,15761.0,15965.5,204.5,1.0129750650339446,1,6,0,0,0,176,176,176,176,1
+repeat-00,prb_next_seq,serial-controls,2,0,0,128,128,50.0,50.0,0.0,1.0,1,0,0,0,0,271,271,271,271,1
+repeat-01,io_serial_in,serial-controls,0,0,0,128,128,15840.0,15940.0,100.0,1.0063131313131313,1,6,0,0,0,176,176,176,176,1
+repeat-01,prb_next_seq,serial-controls,0,0,0,128,128,50.0,50.0,0.0,1.0,1,0,0,0,0,271,271,271,271,1
+repeat-01,io_serial_in,serial-controls,1,0,0,128,128,15870.0,15920.0,50.0,1.0031505986137366,1,6,0,0,0,176,176,176,176,1
+repeat-01,prb_next_seq,serial-controls,1,0,0,128,128,50.0,50.0,0.0,1.0,1,0,0,0,0,271,271,271,271,1
+repeat-01,io_serial_in,serial-controls,2,0,0,128,128,15821.0,15951.0,130.0,1.0082169268693508,1,6,0,0,0,176,176,176,176,1
+repeat-01,prb_next_seq,serial-controls,2,0,0,128,128,50.0,50.0,0.0,1.0,1,0,0,0,0,271,271,271,271,1

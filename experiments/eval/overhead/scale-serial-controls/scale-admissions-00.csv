@@ -1,0 +1,9 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,io_serial_in,1,0,0,0,0,1
+repeat-00,compiled-observed,prb_next_seq,1,0,0,0,0,1
+repeat-00,compiled-plain,io_serial_in,1,0,0,0,0,1
+repeat-00,compiled-plain,prb_next_seq,1,0,0,0,0,1
+repeat-01,compiled-observed,io_serial_in,1,0,0,0,0,1
+repeat-01,compiled-observed,prb_next_seq,1,0,0,0,0,1
+repeat-01,compiled-plain,io_serial_in,1,0,0,0,0,1
+repeat-01,compiled-plain,prb_next_seq,1,0,0,0,0,1

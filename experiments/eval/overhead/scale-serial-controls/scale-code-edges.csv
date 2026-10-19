@@ -1,0 +1,17 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+io_serial_in,repeat-00,compiled-observed,compiled,0xffffffffa000025e,call   0xffffffff81628cb0,__inb,1,0,0
+io_serial_in,repeat-00,compiled-plain,compiled,0xffffffffa0000276,call   0xffffffff81628cb0,__inb,1,0,0
+io_serial_in,repeat-01,compiled-observed,compiled,0xffffffffa000018a,call   0xffffffff81628cb0,__inb,1,0,0
+io_serial_in,repeat-01,compiled-plain,compiled,0xffffffffa0000256,call   0xffffffff81628cb0,__inb,1,0,0
+prb_next_seq,repeat-00,compiled-observed,native,0xffffffff8140bf80,call   ffffffff81215c00 <_prb_read_valid>,_prb_read_valid,0,0,0
+prb_next_seq,repeat-00,compiled-observed,compiled,0xffffffffa00000e2,call   0xffffffff81215c00,_prb_read_valid,1,0,0
+prb_next_seq,repeat-00,compiled-observed,compiled,0xffffffffa0000115,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+prb_next_seq,repeat-00,compiled-plain,native,0xffffffff8140bf80,call   ffffffff81215c00 <_prb_read_valid>,_prb_read_valid,0,0,0
+prb_next_seq,repeat-00,compiled-plain,compiled,0xffffffffa00000ee,call   0xffffffff81215c00,_prb_read_valid,1,0,0
+prb_next_seq,repeat-00,compiled-plain,compiled,0xffffffffa0000121,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+prb_next_seq,repeat-01,compiled-observed,native,0xffffffff8140bf80,call   ffffffff81215c00 <_prb_read_valid>,_prb_read_valid,0,0,0
+prb_next_seq,repeat-01,compiled-observed,compiled,0xffffffffa00010e2,call   0xffffffff81215c00,_prb_read_valid,1,0,0
+prb_next_seq,repeat-01,compiled-observed,compiled,0xffffffffa0001115,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+prb_next_seq,repeat-01,compiled-plain,native,0xffffffff8140bf80,call   ffffffff81215c00 <_prb_read_valid>,_prb_read_valid,0,0,0
+prb_next_seq,repeat-01,compiled-plain,compiled,0xffffffffa00000e6,call   0xffffffff81215c00,_prb_read_valid,1,0,0
+prb_next_seq,repeat-01,compiled-plain,compiled,0xffffffffa0000119,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0

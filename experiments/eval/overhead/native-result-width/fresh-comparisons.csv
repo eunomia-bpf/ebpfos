@@ -1,0 +1,9 @@
+function,normalized_call_sites,broad_classes,broad_native_ns,broad_compiled_ns,serial_control_classes,serial_control_native_ns,serial_control_compiled_ns
+arch_align_stack,1,71,30.0,30.0,0,,
+io_serial_in,1,6,17925.5,16745.0,6,15815.75,15958.25
+need_active_balance,2,4,505.0,897.5,0,,
+prb_next_seq,1,0,,,6,50.0,50.0
+uprobe_munmap,1,253,30,30.0,0,,
+dput,1,119,40,40,0,,
+inode_update_time,1,42,127.5,190.0,0,,
+kernfs_activate_one,1,18,30.0,30.0,0,,
