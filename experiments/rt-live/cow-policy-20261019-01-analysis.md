@@ -178,3 +178,5 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/c
 python3 experiments/rt-live/cow-policy/analyze.py --raw results/rt-cow-policy-20261019-01 \
   --out experiments/rt-live/cow-policy-20261019-01-data
 ```
+
+After7d0042254 and the extracted CSVs were pushed,retired 2,508 own build/raw files (51,131,702 logical bytes),largest paths first. inputs.zip/outputs.zip passed CRC and exact member/hash readback before removal. Both RT build roots remain below3GiB;borrowed canonical kernel/candidate inputs are unchanged. Raw retirement.json.gz records each path.
