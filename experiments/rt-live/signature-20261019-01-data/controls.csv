@@ -1,0 +1,3 @@
+family,cases,rc,scope
+native_entry_pointees,35,0,host versus pinned kernel helper
+native_argument_requirements,24,0,host versus pinned kernel helper
