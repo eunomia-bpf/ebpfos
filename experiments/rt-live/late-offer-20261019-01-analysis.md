@@ -100,3 +100,13 @@ Input/output ZIP bundles retain binaries, SDK, catalogues, image and complete
 failure/success outputs;the initial bad fixture and old source/header/controller
 are preserved separately inside them. Member SHA256/CRC and exact CSV readback
 are checked before retiring pushed scratch. Each extracted CSV is below1MB.
+
+Landed runtime/evidence: `4799e7234`. After push, retired 3,915
+own regular files/1 symlinks (147,792,544 logical bytes).
+All22 core CSVs reproduce exactly from SHA/CRC-checked outputs.zip before and
+after deletion with zero new compiler/KVM calls. Input/output bundles remain;
+two RT roots remain,each below3GB. The largest inactive RT output archive,
+prior live-delegation outputs.zip (4,775,160 bytes), was
+also retired after33 exact core CSV readbacks. Its inputs.zip,analysis and
+extract remain;complete prior raw-output replay is no longer available.
+[Retirement](late-offer-20261019-01-data/retirement.csv).

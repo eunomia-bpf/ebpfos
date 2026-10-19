@@ -167,3 +167,10 @@ output archive, prior memory-versions outputs.zip (2,177,255
 bytes), was also retired after58 core CSVs reproduced exactly. Its analysis,
 extract and inputs.zip remain;complete old output replay is no longer available.
 [Retirement](live-delegation-20261019-01-data/retirement.csv).
+
+On subsequent late-offer repair `4799e7234`, this run's pushed
+outputs.zip (4,775,160 bytes), the largest inactive RT
+output archive, was retired after33 core CSVs reproduced byte-for-byte. The
+analysis,extract and inputs.zip remain;earlier full-output replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](late-offer-20261019-01-data/retirement.csv).
