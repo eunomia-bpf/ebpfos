@@ -140,3 +140,13 @@ python3 experiments/rt-live/transfer-alias/analyze.py \
 Input/output archives and every core CSV receive SHA/CRC and exact reader
 readbacks before scratch retirement. Output replay uses no guest or compiler;
 each CSV stays below 1 MB.
+
+Landed runtime/evidence: `80ba5c027`. After push, retired 7,590
+own regular files/4 symlinks (226,785,545 logical bytes).
+All 20 core CSVs reproduce exactly from SHA/CRC-checked outputs.zip before and
+after deletion with zero new compiler/KVM calls. Input/output bundles remain;
+two RT roots remain, each below 3GB. The largest inactive RT output archive,
+prior groups-writers outputs.zip (2,136,733 bytes), was
+also retired after 12 exact core CSV readbacks. Its inputs.zip,analysis and
+extract remain; complete prior raw-output replay is no longer available.
+[Retirement](transfer-alias-20261019-01-data/retirement.csv).

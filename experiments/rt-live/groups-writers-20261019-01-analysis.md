@@ -70,3 +70,10 @@ outputs.zip. Restore them from the repository root for replay; borrowed frozen
 SDK/image inputs remain unchanged. All12 callback extract tables replay
 byte-for-byte after expanded-original retirement, without compiler/KVM calls.
 [Combined retirement/readback](cooperative-recovery-20261019-01-data/retirement.csv).
+
+On subsequent copied-transfer lease repair `80ba5c027`, this run's pushed
+outputs.zip (2,136,733 bytes), the largest inactive RT
+output archive, was retired after 12 core CSVs reproduced byte-for-byte. The
+analysis,extract and inputs.zip remain; earlier full-output replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](transfer-alias-20261019-01-data/retirement.csv).
