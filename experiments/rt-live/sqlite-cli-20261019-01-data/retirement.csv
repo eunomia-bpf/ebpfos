@@ -1,0 +1,2 @@
+run,regular_files,symlinks,logical_bytes,inputs_members,outputs_members,evidence_pushed,archive_member_SHA_readback,active_RT_guests,CSV_byte_identical
+results/rt-sqlite-cli-20261019-01,379,1,278089824,147,233,True,True,0,21

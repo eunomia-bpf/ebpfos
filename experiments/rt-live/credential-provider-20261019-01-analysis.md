@@ -41,3 +41,5 @@ python3 experiments/rt-live/groups-writers/provider_analyze.py \
   --raw results/rt-credential-provider-20261019-01 \
   --out experiments/rt-live/credential-provider-20261019-01-data
 ```
+
+After evidence reached origin/main, retired 258 regular files and7 own symlinks (6,181,985 logical bytes). CRC/SHA-checked `inputs.zip` and `outputs.zip` retain the exact scoped replay material; `archives.json.gz` records every member. All3 prior CSVs reproduce byte-for-byte from archived outputs after expanded-original removal, with0 new compiler/KVM calls. [Retirement/readback](credential-provider-20261019-01-data/retirement.csv). Two RT build roots remain, each below3GB.

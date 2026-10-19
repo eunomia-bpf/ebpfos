@@ -1,0 +1,2 @@
+run,regular_files,symlinks,logical_bytes,inputs_members,outputs_members,evidence_pushed,archive_member_SHA_readback,active_RT_guests,CSV_byte_identical
+results/rt-credential-provider-20261019-01,258,7,6181985,67,198,True,True,0,3

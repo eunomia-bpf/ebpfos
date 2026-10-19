@@ -117,3 +117,7 @@ python3 experiments/rt-live/sqlite-named/cli_analyze.py \
 Each extracted CSV stays below1MB. Exact scoped inputs and raw results remain
 until this analysis and its extracts are pushed; completed staging is then
 retired while compressed replay inputs/outputs are retained.
+
+After evidence reached origin/main, retired 379 regular files and1 own symlinks (278,089,824 logical bytes). CRC/SHA-checked `inputs.zip` and `outputs.zip` retain the exact scoped replay material; `archives.json.gz` records every member. All21 prior CSVs reproduce byte-for-byte from archived outputs after expanded-original removal, with0 new compiler/KVM calls. [Retirement/readback](sqlite-cli-20261019-01-data/retirement.csv). Two RT build roots remain, each below3GB.
+
+For replay, restore the preceding SQLite inputs archive and this run's inputs.zip/outputs.zip at the repository root with `unzip` (preserving executable and symlink modes). Extra packaged-CLI shared libraries are captured under this run's `external-inputs/`; rebase those three plan file values to the captured copies when the host library bytes differ. Use a fresh build/output directory. The initial archive attempt follows a dangling packaged documentation symlink and fails before CLI deletion; the corrected archive preserves its link text. Original raw data is removed only after successful complete member readback.
