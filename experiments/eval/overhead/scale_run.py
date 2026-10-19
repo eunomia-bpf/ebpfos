@@ -29,7 +29,7 @@ def main():
     p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
     p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance'])
-    p.add_argument('--extra-job', choices=['controls','serio','witnesses','percpu','timers','faultreads','jitpack'], help='append a focused job to the ordinary workload suite')
+    p.add_argument('--extra-job', choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack'], help='append a focused job to the ordinary workload suite')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     for name, value in vars(a).items():

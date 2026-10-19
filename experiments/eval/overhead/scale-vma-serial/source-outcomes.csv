@@ -1,0 +1,10 @@
+function,attempt,compiled,admitted,prepared,stage,reason
+can_vma_merge_left,old extractor,0,0,native,source-intake,units: Unknown command line argument '--direct-call-closure'.  Try: '/workspaces/repository/.build/u-overhead-queries-20261019/null-after-compiler/units --help'
+can_vma_merge_right,old extractor,0,0,native,source-intake,units: Unknown command line argument '--direct-call-closure'.  Try: '/workspaces/repository/.build/u-overhead-queries-20261019/null-after-compiler/units --help'
+can_vma_merge_left,closed original source,1,1,emitted,prepared,
+can_vma_merge_right,closed original source,1,1,emitted,prepared,
+tty_termios_encode_baud_rate,two new witnesses,1,1,emitted,prepared,
+shmem_create,two new witnesses,1,0,native,admission,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2
+shmem_create,shmem closed source,0,0,native,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+mark_reg_invalid,new verifier witness baseline,1,0,native,admission,R2 invalid mem access 'trusted_ptr_or_null_'
+__mark_reg_unknown,new verifier witness baseline,1,0,native,admission,R2 invalid mem access 'trusted_ptr_or_null_'

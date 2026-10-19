@@ -1,26 +1,26 @@
 # RQ2: call costs across the witnessed functions
 
-**208/274 witnessed functions have common body classes without task suspension;
+**211/278 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 213 functions and active bindings cover 219. RQ2 remains
+samples cover 216 functions and active bindings cover 222. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
-The latest committed ledger adds [eight witnesses](scale-scope-additions.csv),
-three with new body comparisons and five still unpriced. Sixty-six names
+The latest committed ledger adds [twelve witnesses](scale-scope-additions.csv),
+four with new body comparisons and eight still unpriced. Sixty-seven names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [72 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [76 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 298 rows covering every one
-of the 66 remaining names, retaining source and protocol distinctions.
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 293 rows covering every one
+of the 67 remaining names, retaining source and protocol distinctions.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **148 real KVM boots and
-2,724 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **156 real KVM boots and
+2,988 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -54,6 +54,7 @@ source input. Prices from different protocols are never pooled.
 | User-output and count-query wrappers | 8 | 120 | [5 additional functions; native fault behavior repaired](scale-queries/analysis.md) |
 | Personality query and identity source refresh | 8 | 120 | [1 additional function; eight entry/load stops retained](scale-identities/analysis.md) |
 | File checks and memory-pin arguments | 8 | 264 | [3 additional functions; one unmount input mismatch retained](scale-file-core/analysis.md) |
+| VMA merge predicates and serial baud changes | 8 | 264 | [3 additional functions; original local helper closure retained](scale-vma-serial/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
 
@@ -82,6 +83,19 @@ and 31→113 root instructions. Refreshing an older entry tool applies the
 already committed unused-register rule to umount_check: it executes and
 restores, but its full address words do not match and it remains unpriced.
 Six other selected roots retain native-callee admission refusals.
+
+The [VMA/serial comparison](scale-vma-serial/analysis.md) adds three prices after
+264 passing windows/7,717 samples. Retaining original local helper bodies
+admits the two VMA predicates. Their exact address-word classes match only in
+the reversed-order repeat; unmatched samples remain unpriced. The serial job
+checks 768 actual baud transitions and restores the original settings. The
+baud encoder adds 462.5/470 ns per observed call: its root excludes two generated
+loop functions, and the complete graph has 697 instructions/2,696 bytes plus
+128 bytes of saved loop state. Static dispatch/check counts explain extra work
+without assigning a causal nanosecond charge to each operation. Four newer
+committed execution witnesses extend the current union to 278; only the baud
+encoder gains a price here. The frozen run itself selected 276 names, before
+two additional committed V execution receipts were joined into current coverage.
 
 The corrected narrow-result comparison's ordinary file ratios are 1.038–1.392, pipe ratios
 1.102–1.243, process-creation ratios 1.138–1.237 and BusyBox ratios 1.004–1.053.

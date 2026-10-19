@@ -1,0 +1,4 @@
+function,IR_null_guards,IR_checked_reads,IR_conditional_branches,IR_switches,IR_switch_arms,IR_loads,IR_stores
+tty_termios_encode_baud_rate,0,0,0,0,0,0,16
+tty_termios_encode_baud_rate.bounded.callback,2,0,2,0,0,3,0
+tty_termios_encode_baud_rate.bounded.step,0,0,6,3,63,18,25

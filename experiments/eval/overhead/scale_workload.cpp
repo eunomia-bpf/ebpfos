@@ -200,9 +200,25 @@ static int serial_controls() {
   int actual=0;
   if(ioctl(fd,TIOCMGET,&actual) || actual!=expected) ++errors;
  }
+ termios original{};
+ if(tcgetattr(fd,&original)) {close(fd);return 1;}
+ const speed_t rates[]={B9600,B19200,B38400,B115200};
+ for(unsigned i=0;i<32 && !errors;++i) {
+  termios requested=original,actual{};speed_t rate=rates[i%4];
+  if(cfsetispeed(&requested,rate) || cfsetospeed(&requested,rate) ||
+     tcsetattr(fd,TCSANOW,&requested) || tcgetattr(fd,&actual) ||
+     cfgetispeed(&actual)!=rate || cfgetospeed(&actual)!=rate)++errors;
+ }
+ termios restored{};
+ errors+=tcsetattr(fd,TCSANOW,&original)!=0;
+ errors+=tcgetattr(fd,&restored)!=0;
+ errors+=cfgetispeed(&restored)!=cfgetispeed(&original) ||
+         cfgetospeed(&restored)!=cfgetospeed(&original) ||
+         restored.c_cflag!=original.c_cflag;
  errors+=close(fd)!=0;
  if(errors) return 1;
  printf("serial 128 modem-status readbacks; unchanged value %d checked\n",expected);
+ puts("serial 32 baud changes; both speeds read back and original setting restored");
  return controls();
 }
 static int sysfs_write(const std::string &path, const char *value) {

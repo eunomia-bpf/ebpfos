@@ -1,0 +1,13 @@
+repeat,arm,component,function,machine_bytes,machine_instructions,call_instructions,conditional_branches,root
+repeat-00,compiled-observed,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate,269,58,1,3,1
+repeat-00,compiled-observed,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.callback,71,24,1,2,0
+repeat-00,compiled-observed,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.step,2356,615,0,115,0
+repeat-00,compiled-plain,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate,269,58,1,3,1
+repeat-00,compiled-plain,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.callback,71,24,1,2,0
+repeat-00,compiled-plain,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.step,2356,615,0,115,0
+repeat-01,compiled-observed,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate,269,58,1,3,1
+repeat-01,compiled-observed,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.callback,71,24,1,2,0
+repeat-01,compiled-observed,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.step,2356,615,0,115,0
+repeat-01,compiled-plain,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate,269,58,1,3,1
+repeat-01,compiled-plain,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.callback,71,24,1,2,0
+repeat-01,compiled-plain,tty_termios_encode_baud_rate,tty_termios_encode_baud_rate.bounded.step,2356,615,0,115,0

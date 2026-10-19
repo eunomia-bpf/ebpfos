@@ -1,0 +1,5 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+can_vma_merge_left,emitted,,,,,
+can_vma_merge_right,emitted,,,,,
+tty_termios_encode_baud_rate,emitted,,,,,
+shmem_create,native,admission,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,,,

@@ -1,0 +1,13 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,can_vma_merge_left,compiled,0,1074,70.0,220,290,30,830
+repeat-00,can_vma_merge_left,native,0,1034,30.0,110,150,20,490
+repeat-00,can_vma_merge_right,compiled,0,793,80,160,270,30,690
+repeat-00,can_vma_merge_right,native,0,743,30,90,130,20,290
+repeat-00,tty_termios_encode_baud_rate,compiled,0,96,615.5,1400,23011,520,23011
+repeat-00,tty_termios_encode_baud_rate,native,0,96,150.0,260,830,120,830
+repeat-01,can_vma_merge_left,compiled,0,1074,60.0,210,270,30,770
+repeat-01,can_vma_merge_left,native,0,1030,30.0,90,130,20,24271
+repeat-01,can_vma_merge_right,compiled,0,768,80.0,170,180,30,880
+repeat-01,can_vma_merge_right,native,0,817,30,100,130,20,660
+repeat-01,tty_termios_encode_baud_rate,compiled,0,96,650.0,1310,2120,610,2120
+repeat-01,tty_termios_encode_baud_rate,native,0,96,190.0,280,860,160,860
