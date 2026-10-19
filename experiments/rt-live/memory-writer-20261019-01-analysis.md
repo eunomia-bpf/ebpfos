@@ -154,3 +154,13 @@ failures and successful outputs. Output-only replay needs no guest or compiler;
 member SHA256/CRC and exact extracted CSVs are checked before scratch retirement.
 Each CSV is below1MB. The next substantive task is the real `mm` ownership
 contract,not more wrapper controls or a claim that this PoC moved the headline.
+
+Landed runtime/evidence: `1f111e42f`. After push, retired 19,912
+own regular files/52 symlinks (524,077,802 logical bytes).
+All 24 core CSVs reproduce exactly from SHA/CRC-checked outputs.zip before and
+after deletion with zero new compiler/KVM calls. Input/output bundles remain;
+two RT roots remain, each below 3GB. The largest inactive RT output archive,
+prior memory-generation outputs.zip (2,929,649 bytes), was
+also retired after 41 exact core CSV readbacks. Its inputs.zip,analysis and
+extract remain; complete prior raw-output replay is no longer available.
+[Retirement](memory-writer-20261019-01-data/retirement.csv).

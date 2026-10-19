@@ -153,3 +153,10 @@ output archive, prior unused-entry outputs.zip (2,598,454
 bytes), was also retired after25 core CSVs reproduced exactly. Its analysis,
 extract and inputs.zip remain;complete old output replay is no longer available.
 [Retirement](memory-generation-20261019-01-data/retirement.csv).
+
+On subsequent source-header repair `1f111e42f`, this run's pushed
+outputs.zip (2,929,649 bytes), the largest inactive RT
+output archive, was retired after 41 core CSVs reproduced byte-for-byte. The
+analysis,extract and inputs.zip remain; earlier full-output replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](memory-writer-20261019-01-data/retirement.csv).
