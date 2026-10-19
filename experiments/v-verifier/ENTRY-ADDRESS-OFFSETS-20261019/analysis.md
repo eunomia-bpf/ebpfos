@@ -9,3 +9,5 @@ This applies U's landed beff0a7e0. The rebuilt packet pass also contains P's b92
 RCU/Intel each gain one NULL guard where the scalar input lacks a non-NULL proof: root checks 1→2 each; page validation 8→8. Entry slots: 10→13, 74→77, 85→85. Cycles are unmeasured. The VT control has 6 guard sites including private readers. [Counts](functions.csv).
 
 The shared pipeline retains the previous palette link in 4→0→4→0, with 20 matching byte checks and zero controller errors. New targets have 0 observed calls. The [VT differential](differential.csv) uses existing kernel callers and checks VT state; hardware DAC contents are unobserved. Static image readback finds 0 direct call/jump references to RCU/Intel entries and 3 to page validation; indirect calls are outside that count.
+
+After 32f01f001 was pushed, retired the completed owned build and raw results; [counts](retirement.csv). No canonical input was copied or removed.

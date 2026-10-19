@@ -1,0 +1,3 @@
+path,regular_files,symlinks,logical_bytes,allocated_bytes,evidence_commit,active_readers,removed
+.build/v-entry-offsets-20261019,163,82,29144389,29691904,32f01f00142e23f301613160d60b57970bdf681f,0,1
+results/v-entry-offsets-20261019,739,0,1547320,4272128,32f01f00142e23f301613160d60b57970bdf681f,0,1
