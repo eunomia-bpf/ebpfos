@@ -1,0 +1,2 @@
+path,sha256,function_count,original_bodies_llvm_diff,scope
+/var/tmp/sc-native-inline-cr4-20261012/image/kernel/bpf/tnum.o,f67bc37e257aa445eeba794eb7b9d279d02fc730fe06c290169e299132b4f39b,22,all22 unchanged,native bytecode read in place; no canonical copy

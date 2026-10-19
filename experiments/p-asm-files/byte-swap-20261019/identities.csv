@@ -1,0 +1,13 @@
+path,sha256
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/identity.json,0ce27b7c1b410a84edd11239017585d4268b92f0205e65e37ab8dbb995d7d7e6
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/export-before,48973533c506a6c8b6d40762a32acbc62c58f0c86018365666b84583005d39f8
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/export-scalar-results,db78d41b6807f6191727e5ccf55a6b914895804e55187042c9ad982c2d84f013
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/family.bpf.o,5455c27c338382da893def0e2c07747001ba9b9d6e3e48675a0e7c9e49d48955
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/family-negative.bpf.o,85a2de3ff68807ea7d749fed8f2151056f2f9acb5c57dda546fa7b26b0f71bcf
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/record-family,92c9452a8b603471f3d5723dfaf29ef932b309c4993fecca60759e851ab14169
+/workspaces/repository/.build/p-native-binding-bulk-20261014/byte-swap-image-20261019/image/vmlinux,3634c9e88c411a2c85e013aa011ba8f75537b2f6f796f21330e2e99af782d6fc
+/workspaces/repository/.build/p-native-binding-bulk-20261014/byte-swap-image-20261019/image/arch/x86/boot/bzImage,a8c7b4fac0463010e8ca1c989be7e8752fa9dbd8848eb520c17ec7b2719f82f8
+/workspaces/repository/.build/p-native-binding-bulk-20261014/byte-swap-image-20261019/image/kernel/ebpfos/native_inline.o,d33d3579c506945d047b50a50d3a15fb4d744acbd6bbbbc5c3b80b32c5c4979e
+/workspaces/repository/.build/p-native-binding-bulk-20261014/byte-swap-image-20261019/scalar-imports/native-set.def,e0f597623453e8aaec15c672e75bda15b504821b86c393af54a486dbac538c63
+/workspaces/repository/.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image-checked/vmlinux,ad796a0580223b79907246c2589be257992feaf718e97946d629519e06524c46
+/workspaces/repository/.build/p-native-binding-bulk-20261014/native-callable-image-20261019/image-checked/arch/x86/boot/bzImage,0c8a09b0dde3cb4699548b64f54ce0e211a20ec6631f6ef52fb6cc1c1f671aa5

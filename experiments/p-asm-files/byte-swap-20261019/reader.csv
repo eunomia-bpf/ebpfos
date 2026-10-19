@@ -1,0 +1,2 @@
+path,sha256,scope
+runtime/batch_report.py,1a0f7b5022233148247e8ea9de298e6e63ea7f3994e869e6628b58448b3d2ff5,shared working byte-output mode used for extraction only;foreign source edits not included in this rule

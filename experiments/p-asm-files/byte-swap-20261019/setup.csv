@@ -1,0 +1,4 @@
+attempt,result,repair
+native oracle compile,clang treats .o as linker input; returns0 without requested object,explicit -x ir compiles retained LLVM; initial failed link preserved
+direct source caller selection,scalar_byte_swap was inlined and has no native archive definition,select its surviving original caller adjust_scalar_min_max_vals; no synthetic root or entry created
+family report extraction,old reader treats four-column family result as Boolean assertion,use shared explicit bytes mode;all6 full logs equal native;no KVM rerun

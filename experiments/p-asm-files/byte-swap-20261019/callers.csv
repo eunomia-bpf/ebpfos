@@ -1,0 +1,4 @@
+function,source_sha256,compiled_before,compiled_after,same_source,before_small_return_errors,after_small_return_errors,before_dynamic_stack_errors,after_dynamic_stack_errors
+adjust_scalar_min_max_vals,ba775bbbcdd3cb9aa74088d7a7dabdf4e89d182e766c7816c4d6740269c1887c,0,0,1,4,1,16,19
+__update_reg32_bounds,0a6822a97cb764cdbd574ce65415979cd815428551dc0ebb146647efea56bed5,1,1,1,0,0,0,0
+zext_32_to_64,f3f1fe01bb35e3e35ed4d36fa67b244754bc46fe18da0037cccaa429417e8be2,1,1,1,0,0,0,0

@@ -1,0 +1,4 @@
+bits,native_instructions,adapter_instructions,native_body_calls,output_stores,native,adapter,scope
+16,7,9,0,2,"endbr64; nopl	(%rax,%rax); rolw	$0x8, %di; rolw	$0x8, %si; movzwl	%di, %eax; movzwl	%si, %edx; retq","endbr64; nopl	(%rax,%rax); rolw	$0x8, %di; rolw	$0x8, %si; movzwl	%di, %eax; movzwl	%si, %ecx; movq	%rax, (%rdx); movq	%rcx, 0x8(%rdx); retq",relocatable native machine code; cost unmeasured
+32,7,7,0,2,"endbr64; nopl	(%rax,%rax); movq	%rsi, %rdx; movq	%rdi, %rax; bswapl	%eax; bswapl	%edx; retq","endbr64; nopl	(%rax,%rax); bswapl	%edi; bswapl	%esi; movq	%rdi, (%rdx); movq	%rsi, 0x8(%rdx); retq",relocatable native machine code; cost unmeasured
+64,7,7,0,2,"endbr64; nopl	(%rax,%rax); movq	%rsi, %rdx; movq	%rdi, %rax; bswapq	%rax; bswapq	%rdx; retq","endbr64; nopl	(%rax,%rax); bswapq	%rdi; bswapq	%rsi; movq	%rdi, (%rdx); movq	%rsi, 0x8(%rdx); retq",relocatable native machine code; cost unmeasured

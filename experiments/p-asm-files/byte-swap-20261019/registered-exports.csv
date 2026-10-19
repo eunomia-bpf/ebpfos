@@ -1,0 +1,4 @@
+function,native_symbol,status,interface,member
+tnum_bswap16,__ebpfos_native_result_tnum_bswap16,exported,scalar-record-result,kernel/bpf/tnum.o
+tnum_bswap32,__ebpfos_native_result_tnum_bswap32,exported,scalar-record-result,kernel/bpf/tnum.o
+tnum_bswap64,__ebpfos_native_result_tnum_bswap64,exported,scalar-record-result,kernel/bpf/tnum.o

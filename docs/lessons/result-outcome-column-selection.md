@@ -68,3 +68,6 @@ The later [host-summary lesson](host-test-summary-extraction.md) owns [d46a365f]
 
 
 The [optimized-save history record](../history/data/px3-xsaveopt-save-history-20261010-01.md) retains another host report failure after successful guest execution: the first group audit selects `reference_changed`, while the actual extracted column is `ref_changed`. Its failed-audit CSV preserves the KeyError. Selecting the real source-defined column lets the audit finish; every scalar and byte-change map matches compressed guest records. No save operation or guest rerun was repaired, and the failed host report is not a failed native instruction.
+
+
+October19 [byte-swap boundary family/CSVs](../../experiments/p-asm-files/byte-swap-20261019/analysis.md):the frozen reader assumes every four-column CSV row is a Boolean assertion andmisreads the family result. Explicit shared byte-output mode compares complete native/replacement logs andphase exits;all6 match andthe negative mismatch/failed-exit control passes. Preserve the initial report assertion;no KVM orcompiler rerun follows this extraction-only correction.

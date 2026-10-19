@@ -1,0 +1,10 @@
+control,accepted,reason
+bswap16,1,
+bswap32,1,
+bswap64,1,
+undefined_poison,0,noninteger or undefined operand
+undefined_undef,0,noninteger or undefined operand
+ordinary_call,0,noninteger or undefined operand
+other_intrinsic,0,noninteger or undefined operand
+unproved_overflow,0,unproved integer overflow contract
+operand_bundle,0,noninteger or undefined operand

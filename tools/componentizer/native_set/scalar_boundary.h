@@ -16,6 +16,21 @@
 #include <string>
 
 namespace ebpfos::native_set {
+// LLVM's scalar byte permutation is total on defined integer inputs. This
+// establishes no native memory or context effect; all argument-producing
+// instructions still pass the ordinary audit below.
+inline bool scalarBoundaryByteSwap(const llvm::Instruction &instruction) {
+  const auto *call=llvm::dyn_cast<llvm::CallInst>(&instruction);
+  const auto *callee=call?call->getCalledFunction():nullptr;
+  return callee && callee->getIntrinsicID()==llvm::Intrinsic::bswap &&
+      call->getCallingConv()==llvm::CallingConv::C &&
+      !call->hasOperandBundles() && call->arg_size()==1 &&
+      call->getFunctionType()==callee->getFunctionType() &&
+      (call->getType()->isIntegerTy(16) || call->getType()->isIntegerTy(32) ||
+       call->getType()->isIntegerTy(64)) &&
+      call->getArgOperand(0)->getType()==call->getType() &&
+      !call->mayHaveSideEffects();
+}
 inline bool scalarBoundaryUnusedPointer(llvm::Argument &argument) {
   return argument.getType()->isPointerTy() && !argument.getType()->getPointerAddressSpace() &&
       llvm::all_of(argument.users(),[](llvm::User *user){return llvm::isa<llvm::DbgInfoIntrinsic>(user);});
@@ -152,7 +167,9 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
     if(isa<DbgInfoIntrinsic>(i))continue;
     for(auto &record:i.getDbgValueRange())
       if(!variable(record.getVariable()))return "source argument needs a declaration";
+    bool byteSwap=scalarBoundaryByteSwap(i);
     for(unsigned index=0;index<i.getNumOperands();++index) {
+      if(byteSwap && index==cast<CallInst>(i).getCalledOperandUse().getOperandNo())continue;
       const Value *u=i.getOperand(index);
       bool base=recordResult && isa<InsertValueInst>(i) && index==0;
       bool recordConstant=recordResult && u->getType()==f.getReturnType() &&
@@ -202,7 +219,7 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
         return "unproved nonnegative integer contract";
       continue;
     }
-    if(isa<PHINode>(i) || isa<SelectInst>(i) || isa<ICmpInst>(i) ||
+    if(byteSwap || isa<PHINode>(i) || isa<SelectInst>(i) || isa<ICmpInst>(i) ||
        isa<TruncInst>(i) || isa<SExtInst>(i) || isa<FreezeInst>(i))continue;
     auto *op=dyn_cast<BinaryOperator>(&i);
     if(!op)return "call or unsupported integer operation";

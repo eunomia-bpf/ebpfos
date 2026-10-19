@@ -1,0 +1,23 @@
+function,before,before_reason,after,after_reason,new_export
+tnum_const,exported,,exported,,0
+tnum_range,refused,noninteger or undefined operand,refused,noninteger or undefined operand,0
+tnum_lshift,refused,unproved shift domain,refused,unproved shift domain,0
+tnum_rshift,refused,unproved shift domain,refused,unproved shift domain,0
+tnum_arshift,refused,unproved shift domain,refused,unproved shift domain,0
+tnum_add,exported,,exported,,0
+tnum_sub,exported,,exported,,0
+tnum_neg,exported,,exported,,0
+tnum_and,exported,,exported,,0
+tnum_or,exported,,exported,,0
+tnum_xor,exported,,exported,,0
+tnum_mul,refused,cyclic or unreachable control flow,refused,cyclic or unreachable control flow,0
+tnum_union,exported,,exported,,0
+tnum_intersect,exported,,exported,,0
+tnum_cast,refused,shift overflow contract needs a declaration,refused,shift overflow contract needs a declaration,0
+tnum_subreg,exported,,exported,,0
+tnum_clear_subreg,exported,,exported,,0
+tnum_with_subreg,exported,,exported,,0
+tnum_const_subreg,exported,,exported,,0
+tnum_bswap16,refused,noninteger or undefined operand,exported,,1
+tnum_bswap32,refused,noninteger or undefined operand,exported,,1
+tnum_bswap64,refused,noninteger or undefined operand,exported,,1
