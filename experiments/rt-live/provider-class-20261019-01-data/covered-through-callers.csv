@@ -1,0 +1,2 @@
+function,module,native_entry_refusal,compiled_caller,caller_execution_hits,direct_compiled_edge,own_entry_linked,provider_hits,per_call_cost,scope
+cr4_update_irqsoff,arch/x86/kernel/cpu,no_entry_trace_site,disable_TSC,16672,1,0,not separately counted,not measured,compiled graph coverage; separate from own-entry headline

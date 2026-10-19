@@ -100,7 +100,7 @@ def main():
    stage='source-fields';own_authority=authority.get(name,[])
    if row.get('source_authority'):
     table=Path(row['source_authority']);data=table.read_bytes()
-    own_authority=[r for r in csv.DictReader(io.StringIO(gzip.decompress(data).decode()if table.suffix=='.gz'else data.decode()),delimiter='\t')if r['function']==name]
+    own_authority=[r for r in csv.DictReader(io.StringIO(gzip.decompress(data).decode()if table.suffix=='.gz'else data.decode()),delimiter='\t')if r['function']in {name,*row.get('component_imports',[])}]
    source_btf=Path(row.get('source_btf',str(a.source_btf)))
    with(b/'original-fields.tsv').open('w')as f:
     writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(own_authority)

@@ -1,0 +1,2 @@
+stage,seconds,rc,new_own_entry_links,new_links_per_hour,scope
+reverify retained17+compiled-provider joins+prepare+native/compiled KVM,70.550648,0,1,51.02717128834877,single scoped replay;not sustained throughput or per-call timing

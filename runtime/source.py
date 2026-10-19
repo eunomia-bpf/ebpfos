@@ -152,17 +152,32 @@ def compile_one(wk,args,row):
     result.update(stage=stage,diagnostic=diagnostic)
     if obj is None:return result
     terminal=wk.final_lowered_unit(work,planned)
+    result=load_unit(args,result,source,terminal,work,logs,command)
+    if not result['ready']:return result
+    # Admission consumes load.o/merged.fields; entry preparation consumes the
+    # terminal unit. Retire completed driver/field intermediates at this phase.
+    for artifact in [obj,work/'load/load.bc',*[work/'load'/(label+suffix)
+            for label in ['original','final']for suffix in ['.scalar','.sites','.fields']]]:
+        artifact.unlink(missing_ok=True)
+    shutil.rmtree(work/'native-inventory',ignore_errors=True)
+    return result
+
+def load_unit(args,result,source,terminal,work,logs,command,authorities=()):
+    """Build one complete load using the same driver and actual source fields."""
+    tools=args.compiler_tools.resolve()
     # Bytecode validity does not restore native alternatives erased during
     # lowering. Apply the existing entry audit before offering such a body
     # for admission, including --through verify without an entry preparation.
     if not command('native-text-variants',[args.native_text_tool,terminal,args.btf,
-                   row['function'],logs/'native-text-variants.json']):return result
+                   result['function'],logs/'native-text-variants.json']):return result
     load=work/'load';load.mkdir(exist_ok=True)
-    if not command('load-driver',[tools/'driver','--input',terminal,'--entry',row['function'],
+    if not command('load-driver',[tools/'driver','--input',terminal,'--entry',result['function'],
                    '--btf',args.btf,'--published-contracts','--out',load/'load.bc']):return result
     if not command('load-codegen',[tools/'bpf-codegen','-mtriple=bpf','-mcpu='+args.bpf_cpu,
                    '-filetype=obj',load/'load.bc','-o',load/'load.o']):return result
     fields=set()
+    for authority in authorities:
+        fields.update(Path(authority).read_text().splitlines()[1:])
     for label,unit in [('original',source),('final',load/'load.bc')]:
         if not command('fields-'+label,[tools/'field-tool','--input',unit,'--btf',args.btf,
             '--table',load/(label+'.scalar'),'--report',load/(label+'.sites'),
@@ -172,12 +187,6 @@ def compile_one(wk,args,row):
     result.update(ready=True,stage='ready',terminal=str(terminal),object=str(load/'load.o'),
                   fields=str(authority),elf_sha256=hashlib.sha256((load/'load.o').read_bytes()).hexdigest(),
                   authority_sha256=hashlib.sha256(authority.read_bytes()).hexdigest())
-    # Admission consumes load.o/merged.fields; entry preparation consumes the
-    # terminal unit. Retire completed driver/field intermediates at this phase.
-    for artifact in [obj,load/'load.bc',*[load/(label+suffix)
-            for label in ['original','final']for suffix in ['.scalar','.sites','.fields']]]:
-        artifact.unlink(missing_ok=True)
-    shutil.rmtree(work/'native-inventory',ignore_errors=True)
     return result
 
 def verify(wk,args,rows):
@@ -231,7 +240,8 @@ def prepare(args,rows):
         if not target.exists():target.symlink_to(row['terminal'])
         offers.append(dict(id=row['id'],function=row['function'],module=row.get('module',''),
             status='retained',ir_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
-            source_btf=str(args.btf),source_authority=row['fields']))
+            source_btf=str(args.btf),source_authority=row['fields'],
+            component_imports=row.get('component_imports',[])))
     packed(args.out/'entry-offers.json.gz',offers)
     if not offers:return []
     tools=args.runtime_tools.resolve();compiler=args.compiler_tools.resolve()
@@ -288,7 +298,7 @@ def main():
                         help='native source-boundary plugin for configured C manifests')
     parser.add_argument('--native-inline-ir',type=Path,
                         help='real retained inline definitions for both lowering and entry preparation')
-    parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU direct callees with standard recursive LLVM extraction')
+    parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU callees and link current-image verified providers from this cut, then verify complete graphs')
     parser.add_argument('--source-scopes',type=Path,
                         help='explicit source-derived scope contracts; uses sibling source-context.so')
     parser.add_argument('--jobs',type=int,default=2)
@@ -334,7 +344,15 @@ def main():
                 print(row['function'],row['stage'],flush=True)
         rows=completed
     else:rows=read(args.out/('compiled.json.gz'if first==1 else'verified.json.gz'))
-    if first<=1<=last:rows=verify(wk,args,rows);packed(args.out/'verified.json.gz',rows)
+    if first<=1<=last:
+        rows=verify(wk,args,rows)
+        packed(args.out/'independent-verified.json.gz',rows)
+        if args.component_closure:
+            from runtime.source_providers import link_verified_providers
+            from runtime.source_completion import native_text_tool
+            args.native_text_tool=native_text_tool(args.runtime_tools,args.work,args.out)
+            rows=link_verified_providers(wk,args,rows)
+        packed(args.out/'verified.json.gz',rows)
     if first<=2<=last:prepared=runtime_catalog(prepare(args,rows),rows);packed(args.out/'prepared.json.gz',prepared)
     runtime_summary=None
     if last==3:

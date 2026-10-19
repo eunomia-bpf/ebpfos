@@ -1,0 +1,7 @@
+version,function,instructions,bytes,source
+native,set_tsc_mode,35,,native-set_tsc_mode.json.gz
+native,disable_TSC,26,,native-disable_TSC.json.gz
+native,cr4_update_irqsoff,11,,native-cr4_update_irqsoff.json.gz
+compiled,__wk_load_component,10,29,compiled-__wk_load_component.json.gz
+compiled,disable_TSC,48,188,compiled-disable_TSC.json.gz
+compiled,cr4_update_irqsoff,31,105,compiled-cr4_update_irqsoff.json.gz

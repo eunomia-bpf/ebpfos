@@ -1,0 +1,13 @@
+function,version,cpu,calls
+disable_TSC,1,0,0
+disable_TSC,1,1,16672
+disable_TSC,1,2,0
+disable_TSC,1,3,0
+unwind_deferred_request,1,0,0
+unwind_deferred_request,1,1,0
+unwind_deferred_request,1,2,0
+unwind_deferred_request,1,3,0
+perf_sample_event_took,1,0,0
+perf_sample_event_took,1,1,0
+perf_sample_event_took,1,2,0
+perf_sample_event_took,1,3,0

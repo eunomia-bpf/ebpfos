@@ -1,0 +1,2 @@
+caller,provider,instruction_address,target,instruction
+disable_TSC,cr4_update_irqsoff,ffffffffa00001aa,0xffffffffa0000208,ffffffffa00001aa:	e8 59 00 00 00                                  	call   0xffffffffa0000208

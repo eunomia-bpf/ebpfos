@@ -123,14 +123,22 @@ A nonempty catalog whose functions all refuse still runs the shared command
 service and reports each refusal. It publishes no entry; rollback returns
 `-ENOENT` when no successful transition created history.
 
-For a functional component whose configured C translation unit contains its
-helpers, add `source --component-closure`. The normal source importer prepares
-that real TU, then standard `llvm-extract --recursive` keeps the selected root
-and its actual direct callees. The full resulting graph receives ordinary
-compilation and current-image admission. Helpers are not replaced by successful
-native stubs. Calls outside that TU still require their real registered native
-boundary; indirect target sets and complete unit selection remain obligations.
-The default source mode retains the existing independent original-body scope.
+For a functional component, add `source --component-closure`. The source
+importer prepares the configured TU, then standard `llvm-extract --recursive`
+keeps each selected root and its actual direct callees. After independent load
+verification, the shared pipeline resolves imports to completely admitted
+providers from the same named cut and current image. The existing C++
+`compiled-imports --replace-native --link` tool checks source and physical ABIs
+and joins their real bodies. The normal load driver and verifier check every
+joined graph, with the original caller/provider field owners retained. Newly
+admitted providers can resolve the next round of imports before one shared
+entry switch. Failed attempts retain their diagnostics and an already admitted
+caller keeps its previous version. No per-function adapter or native stub is
+created. `independent-verified.json.gz` preserves the separate own-body results;
+`providers/ROUND/` records actual joins and complete-graph verdicts. Imports
+without an eligible compiled provider still need a registered native boundary.
+Indirect target sets and complete unit selection remain obligations. The default
+source mode retains the existing independent original-body scope.
 
 For controlled process inheritance, a `run` plan may set
 `"launch_prefix": ["/fixture", "launch"]`. Both native and compiled launcher
