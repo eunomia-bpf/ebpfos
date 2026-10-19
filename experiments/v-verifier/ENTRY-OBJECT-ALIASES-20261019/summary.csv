@@ -1,0 +1,3 @@
+rule,class_size,advanced,admitted,lost,new_linked_names,source_hashes_equal,all_authorities_equal
+apply landed checked-native-alias forwarding 474679a81,26,4,1,0,0,True,True
+retain landed NULL ordering 91850c8a9 and explicit-NULL handling ef5fc4d4d,26,0,0,0,0,True,True

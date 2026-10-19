@@ -1,0 +1,8 @@
+path,bytes,sha256
+/workspaces/repository/.build/v-entry-object-results-20261019/types-current.so,2469488,f2ab833c37a9c7c4407a52a48ee2923c3e92edc6afa9bdaf81d919a1370b6b26
+/workspaces/repository/.build/v-entry-object-results-20261019/null-checks-current.so,351656,eb002f5c06b1be7e68353be3d45319c7624942e0145685f85572ec27df30f305
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261019T033119Z/types.so,2429416,ff8e58e59c677aa37e1f78bd3bfca53536e994109dcfa9f8fea1700442a44e7d
+/workspaces/repository/.build/wk-whole-kernel/wk-open-image-20261019T033119Z/null-checks.so,337576,7744b8c84c7141288a07f470f0f1068f5cd42def539600ec9d064838be7af8a7
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,77518520,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,3445760,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def,846100,0269a316ca96e63d39773747a767b3d498dd03322e7fe807caff7a5ec0aed562

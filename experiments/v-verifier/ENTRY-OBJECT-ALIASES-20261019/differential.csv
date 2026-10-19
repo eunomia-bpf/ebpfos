@@ -1,0 +1,7 @@
+arm,window,matching_state_readbacks,sha256
+native,./workload-0.log,64,3edb249baa9f7228cef750cbc2df56638dd86d83dfbbcda9acaea48e7df33a6a
+compiled,./workload-4.log,64,3edb249baa9f7228cef750cbc2df56638dd86d83dfbbcda9acaea48e7df33a6a
+compiled,./workload-3.log,64,3edb249baa9f7228cef750cbc2df56638dd86d83dfbbcda9acaea48e7df33a6a
+compiled,./workload-2.log,64,3edb249baa9f7228cef750cbc2df56638dd86d83dfbbcda9acaea48e7df33a6a
+compiled,./workload-1.log,64,3edb249baa9f7228cef750cbc2df56638dd86d83dfbbcda9acaea48e7df33a6a
+compiled,./workload-0.log,64,3edb249baa9f7228cef750cbc2df56638dd86d83dfbbcda9acaea48e7df33a6a

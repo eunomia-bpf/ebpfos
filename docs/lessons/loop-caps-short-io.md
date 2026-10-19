@@ -443,7 +443,7 @@ is0–19,but a five-bit reload also permits20–31. The unchanged verifier rejec
 the20-element table at offset124. Both the frozen compiler and a current-source
 control reproduce it on the same cached input. Decode unused physical codes
 with an unsigned minimum to the source-proved maximum before adding the base;
-all legal values still round-trip,and all20 source iterations remain. One real
+all legal values still round-trip,and the20-traversal source bound and early exits remain. One real
 integer normalization replaces the lost bound;it grants no allocation or pointer
 fact. Complete admission recovers with the same writer authority and NULL sites,
 while the complete load grows127→147 BPF slots. A4096-case nonzero-base host

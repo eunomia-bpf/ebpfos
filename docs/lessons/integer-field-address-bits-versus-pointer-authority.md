@@ -49,3 +49,5 @@ these exact instructions from the retained KVM log; no new execution or
 admission is claimed.
 
 [Narrowed numeric displacement](narrowed-alignment-displacement.md), [numeric storage refusal](numeric-code-storage-origin.md), [mixed-plugin helpers](mixed-plugin-inline-helper-interposition.md), [typedef widths](debug-typedef-width-follows-base.md), [global execution attribution](global-verification-attribution.md).
+
+The [October19 alias follow-up/CSV](../../experiments/v-verifier/ENTRY-OBJECT-ALIASES-20261019/analysis.md) exposes an integer read interpreted through an overlapping pointer member. `can_change_pte_writable` loads a volatile64-bit page word and tests bit0;the verifier sees an untrusted-or-NULL `list_head` pointer at that load and rejects the AND. Source `_compound_head` sends a zero tag through the original-page arm. An extra NULL trap on that word would change that source branch;the pointer/null diagnostic alone cannot justify it. The rejection remains,with source widths,volatility and the later reconstructed-address obligations intact. This is a recorded representation barrier,not an accepted scalar-read or lifetime proof.

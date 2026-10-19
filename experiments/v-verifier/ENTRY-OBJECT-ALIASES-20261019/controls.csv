@@ -1,0 +1,4 @@
+suite,controls,status,execution
+"forwarded trusted arguments,including early contracts",130,pass,host diagnostic
+VT existing-caller state differential,384,pass,"separate native and compiled KVM,130 compiled control calls"
+new inode body execution,0,not measured,entry ABI refused
