@@ -290,5 +290,3 @@ not active in these runs,scale-file-core-configured-source,has_pid_permissions,n
 not active in these runs,scale-file-core-configured-source,complete_with_flags,native,admission,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,,,
 not active in these runs,scale-vma-serial-configured-source,shmem_create,native,admission,libbpf: failed to find BTF for extern 'shmem_mknod' [146] section: -2,,,
 not active in these runs,scale-vma-serial-configured-source,shmem_create,native,native-boundary,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,,,
-not active in these runs,scale-vma-serial-configured-source,mark_reg_invalid,native,admission,R2 invalid mem access 'trusted_ptr_or_null_',,,
-not active in these runs,scale-vma-serial-configured-source,__mark_reg_unknown,native,admission,R2 invalid mem access 'trusted_ptr_or_null_',,,

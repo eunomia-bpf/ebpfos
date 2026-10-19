@@ -1,0 +1,9 @@
+repeat,arm,admission_windows,checks,accepted,rejected,mark_unknown_observed_entries,mark_invalid_observed_entries
+repeat-00,compiled-observed,3,1248,672,576,96,576
+repeat-00,compiled-plain,3,1248,672,576,0,0
+repeat-00,native-observed,3,1248,672,576,96,576
+repeat-00,native-plain,3,1248,672,576,0,0
+repeat-01,compiled-observed,3,1248,672,576,96,576
+repeat-01,compiled-plain,3,1248,672,576,0,0
+repeat-01,native-observed,3,1248,672,576,96,576
+repeat-01,native-plain,3,1248,672,576,0,0

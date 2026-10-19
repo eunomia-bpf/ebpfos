@@ -1,0 +1,13 @@
+function,attempt,compiled,admitted,prepared,stage,reason
+mark_reg_invalid,verifier-source,1,0,native,admission,nullable write destination
+__mark_reg_unknown,verifier-source,1,0,native,admission,nullable write destination
+mark_reg_invalid,bulk-verifier,1,0,native,admission,access crosses native scalar member
+__mark_reg_unknown,bulk-verifier,1,0,native,admission,access crosses native scalar member
+__mark_reg_unknown,width-before,1,0,native,admission,nullable write destination
+mark_reg_invalid,width-before,1,0,native,admission,nullable write destination
+__mark_reg_unknown,width-after,1,0,native,admission,union representation authority missing
+mark_reg_invalid,width-after,1,0,native,admission,union representation authority missing
+mark_reg_invalid,width-before-v2,1,0,native,admission,nullable write destination
+__mark_reg_unknown,width-before-v2,1,0,native,admission,nullable write destination
+__mark_reg_unknown,width-after-v2,1,1,emitted,prepared,
+mark_reg_invalid,width-after-v2,1,1,emitted,prepared,
