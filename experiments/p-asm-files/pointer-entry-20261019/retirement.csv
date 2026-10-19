@@ -1,0 +1,4 @@
+root,removed_paths,allocated_path_bytes,logical_path_bytes,scope
+.build/p-native-binding-bulk-20261014/native-callable-image-20261019,12367,691744768,671048703,"after analysis andCSV push;allocated path bytes,not net freed;canonical inputs untouched"
+.build/p-native-permissions-20261019/pointer-entry,327,46018560,44999940,"after analysis andCSV push;allocated path bytes,not net freed;canonical inputs untouched"
+results/p-pointer-entry-20261019,3168,67878912,57350443,"after analysis andCSV push;allocated path bytes,not net freed;canonical inputs untouched"
