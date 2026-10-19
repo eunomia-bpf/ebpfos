@@ -136,3 +136,15 @@ and neither can be repaired by relabeling the object current.
 
 
 October19 [remaining source/layout class replay/CSVs](../../experiments/p-asm-files/entry-layout-remainder-20261019/analysis.md): refreshing all53 retained ABI refusals yields13 complete source loads,but12 then stop on pointer returns andthe sole emitted candidate fails its actual output extent. Six equal native-fallback windows contain zero compiled execution. Count13 later entry checks,not53 removed ABI obligations ornew linked functions;failed fresh-source codegen cannot establish passage through a later ABI audit.
+
+## Uncatalogued later imports, 2026-10-19
+
+The [RT memory-import cut/CSVs](../../experiments/rt-live/memory-imports-20261019-01-analysis.md)
+finds that combining catalogued undefined symbols with libbpf's first error
+reported seven imports while hiding two later uncatalogued trace functions.
+The same emitted objects and image now report all nine by including actual
+image code symbols. Both newly exposed names remain missing checked declarations;
+data never becomes callable. Supplying the complete checked boundary admits
+one original helper;the other still refuses pointer trust,and a larger source
+graph refuses callbacks. Discovery,registration,admission and own-entry linking
+remain separate outcomes;the new linked-name gain is zero.

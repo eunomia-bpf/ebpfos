@@ -67,14 +67,16 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
   elif parts[0]in set(selected)|set(selected.values()):additions.append(kernel_directive(line,kind))
  return base.rstrip()+'\n\n'+'\n'.join(additions)+'\n',report
 
-def compiled_imports(receipts,base,catalog,out):
- """Read every catalogued function import from real compiled ELF objects.
+def compiled_imports(receipts,base,catalog,out,native_functions=()):
+ """Read catalogued and actual image function imports from compiled objects.
 
  libbpf stops at the first unresolved extern; later imports in the same ELF
- must not require another image rebuild to become visible. Data symbols and
- names without checked declarations do not become invented function imports.
+ must not require another image rebuild to become visible. An image code
+ symbol identifies a function dependency, not a checked callable contract:
+ uncatalogued functions remain explicit missing_checked_declaration refusals.
+ Data imports do not become function dependencies through this discovery.
  """
- known={p[0]for _,k,p in records(catalog)if k in REGISTRATIONS}
+ known={p[0]for _,k,p in records(catalog)if k in REGISTRATIONS}|set(native_functions)
  already={p[0]for _,k,p in records(base)if k in REGISTRATIONS}
  wanted=defaultdict(set);commands=[];members=set()
  for path in receipts:
@@ -104,8 +106,9 @@ def prepare_imports(base,catalog,receipts,image,out,objects=()):
   failures.append(rows)
  nm=subprocess.check_output(['llvm-nm-18','--defined-only','--format=posix',str(image)],text=True)
  defined={v.split()[0]for v in nm.splitlines()if len(v.split())>=2}
+ functions={v.split()[0]for v in nm.splitlines()if len(v.split())>=2 and v.split()[1]in {'t','T','w','W'}}
  base_text,catalog_text=base.read_text(),catalog.read_text()
- imports,members=compiled_imports(objects,base_text,catalog_text,out)if objects else (None,set())
+ imports,members=compiled_imports(objects,base_text,catalog_text,out,functions)if objects else (None,set())
  text,report=select_imports(base_text,catalog_text,failures,defined,imports,members)
  target=out/'native-set.def';target.write_text(text)
  with(out/'refusals.csv').open('w')as stream:

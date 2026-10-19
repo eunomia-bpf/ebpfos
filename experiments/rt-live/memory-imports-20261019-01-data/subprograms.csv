@@ -1,0 +1,22 @@
+phase,root,id,function,raw_function,subprogram,verdict,instruction,message
+original,__x64_sys_munmap,2,__x64_sys_munmap,__wk_btf_5f5f7836345f7379735f6d756e6d6170,1,admitted,,
+original,__x64_sys_mmap,1,__x64_sys_mmap,__wk_btf_5f5f7836345f7379735f6d6d6170,1,admitted,,
+original,ksys_mmap_pgoff,3,ksys_mmap_pgoff,__wk_btf_6b7379735f6d6d61705f70676f6666,1,admitted,,
+original,ksys_mmap_pgoff,3,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,admitted,,
+controls,file_reference_leaked,2,file_reference_leaked,__wk_btf_66696c655f7265666572656e63655f6c65616b6564,1,rejected,10,Unreleased reference id=2 alloc_insn=5
+controls,file_reference_balanced,1,file_reference_balanced,__wk_btf_66696c655f7265666572656e63655f62616c616e636564,1,admitted,,
+controls,file_reference_unreleased_branch,4,file_reference_unreleased_branch,__wk_btf_66696c655f7265666572656e63655f756e72656c65617365645f6272616e6368,1,rejected,13,Unreleased reference id=2 alloc_insn=6
+controls,file_reference_double_release,3,file_reference_double_release,__wk_btf_66696c655f7265666572656e63655f646f75626c655f72656c65617365,1,rejected,11,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+growth,__x64_sys_mmap,1,__x64_sys_mmap,__wk_btf_5f5f7836345f7379735f6d6d6170,1,admitted,,
+growth,__x64_sys_munmap,2,__x64_sys_munmap,__wk_btf_5f5f7836345f7379735f6d756e6d6170,1,admitted,,
+growth,__x64_sys_mmap,5,__x64_sys_mmap,__wk_btf_5f5f7836345f7379735f6d6d6170,1,admitted,,
+growth,ksys_mmap_pgoff,3,ksys_mmap_pgoff,__wk_btf_6b7379735f6d6d61705f70676f6666,1,admitted,,
+growth,ksys_mmap_pgoff,3,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,admitted,,
+growth-kept,__x64_sys_munmap,2,__x64_sys_munmap,__wk_btf_5f5f7836345f7379735f6d756e6d6170,1,admitted,,
+growth-kept,__x64_sys_mmap,1,__x64_sys_mmap,__wk_btf_5f5f7836345f7379735f6d6d6170,1,admitted,,
+growth-kept,__x64_sys_mmap,1,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,admitted,,
+growth-kept,__x64_sys_mmap,5,__x64_sys_mmap,__wk_btf_5f5f7836345f7379735f6d6d6170,1,admitted,,
+growth-kept,__x64_sys_mmap,5,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,admitted,,
+growth-kept,ksys_mmap_pgoff,3,ksys_mmap_pgoff,__wk_btf_6b7379735f6d6d61705f70676f6666,1,admitted,,
+growth-kept,ksys_mmap_pgoff,3,__ebpfos_read_64_a8,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,admitted,,
+unmap-own,__vm_munmap,4,__vm_munmap,__wk_btf_5f5f766d5f6d756e6d6170,1,rejected,45,R1 must be referenced or trusted

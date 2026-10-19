@@ -1,0 +1,3 @@
+command,cases,passed
+python3 -m unittest runtime.test_source runtime.test_source_providers runtime.test_source_declared_environment runtime.test_imports,44,True
+python3 -m unittest discover -s experiments/wk-whole-kernel -p test_per_function_native.py,5,True

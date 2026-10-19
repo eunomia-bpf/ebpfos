@@ -1,8 +1,28 @@
 """Observed missing imports may select checked declarations, never invent them."""
 import gzip,json,subprocess,tempfile,unittest
 from pathlib import Path
-from runtime.imports import compiled_imports,select_imports
+from runtime.imports import compiled_imports,prepare_imports,select_imports
 class Imports(unittest.TestCase):
+ def test_image_functions_expose_uncatalogued_later_calls_without_data_or_contracts(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);source=root/'caller.c';obj=root/'caller.o';native=root/'native.c';image=root/'native.o'
+   source.write_text('extern void first(void), hidden_later(void); extern unsigned data; unsigned caller(void) { first(); hidden_later(); return data; }')
+   native.write_text('void first(void) {} void hidden_later(void) {} unsigned data;')
+   for code,output in [(source,obj),(native,image)]:
+    subprocess.run(['clang-18','-O2','-c',str(code),'-o',str(output)],check=True,capture_output=True)
+   base=root/'base.def';base.write_text('');catalog=root/'catalog.def'
+   catalog.write_text('NATIVE_FUNCTION(first, first, KF_SLEEPABLE)\n')
+   receipt=root/'compiled.json';receipt.write_text(json.dumps([dict(function='caller',ready=True,object=str(obj))]))
+   failures=root/'prepared.json';failures.write_text(json.dumps(self.failures('first')[0]))
+   out=root/'out';selected=prepare_imports(base,catalog,[failures],image,out,[receipt])
+   import csv
+   with(out/'refusals.csv').open()as stream:actual={row['function']:row for row in csv.DictReader(stream)}
+   self.assertEqual(set(actual),{'first','hidden_later'})
+   self.assertEqual(actual['hidden_later']['status'],'missing_checked_declaration')
+   self.assertEqual(actual['first']['status'],'selected')
+   self.assertIn('KF_SLEEPABLE',selected.read_text())
+   self.assertNotIn('hidden_later',selected.read_text())
+   self.assertNotIn('data',selected.read_text())
  def failures(self,*names):return [[dict(function='caller',reason="libbpf: failed to find BTF for extern '"+name+"' [8] section: -2")for name in names]]
  def test_quoted_compiler_catalog_produces_kernel_macro_tokens(self):
   catalog=('NATIVE_FUNCTION("copy", "checked_copy", "KF_SLEEPABLE | KF_RET_NULL")\n'

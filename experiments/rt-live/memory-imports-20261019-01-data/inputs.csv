@@ -1,0 +1,8 @@
+input,path,bytes,sha256
+application,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/mutable-application,2964160,7ffd011fffe1d348d48362e821936211536f099da71109a4d4230d5313f2726e
+database,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/mutable-shared.db,8409088,b861f6260d292caeed239ca0107851daffaf76a52436300cf6d8518b1745dc89
+image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/image/arch/x86/boot/bzImage,3044352,353d4ca3cbd1408864b5ea2d4334862bf906579ec82a4960ff2138ff0789f2b2
+vmlinux,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/image/vmlinux,71626416,7ae1ee367eac3803adfa23ca8f08b9fe4c70fc002438cf85fbdce7fb5a1aaed4
+boundary,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/boundary.def,1245,72c1c78e65bdcb455e02c2b34c6235c0308e7f9f60e14cd47cd9d047d07a7435
+registry,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/image-work/native-abi/native-set.def,2979,20a1084b7f4a59af68eaa7f0fc41abd5540b8fe3775a9577551b67610c73f66c
+controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-imports/live-inputs/controller,7173120,c7cd6097613ecfc00096b3ea105c0f3ff51cec933729007f8b82cdcf390c4156

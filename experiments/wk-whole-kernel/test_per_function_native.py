@@ -6,10 +6,30 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from per_function_native import NativeUnits, without_root
+from per_function_native import NativeUnits, DeclaredUnits, without_root
 
 
 class NativeUnitTests(unittest.TestCase):
+    def test_parallel_declared_components_preserve_packet_provider_bodies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory);path=base/'native.def'
+            path.write_text('NATIVE_FUNCTION(a, a, 0)\nNATIVE_FUNCTION(b, b, 0)\n'
+                            'NATIVE_FUNCTION(helper, packet_helper, KF_SLEEPABLE)\n'
+                            'NATIVE_ARG(packet_helper, 0, "arg:nullable")\n'
+                            'NATIVE_FUNCTION(outside, outside, KF_SLEEPABLE)\n')
+            units=DeclaredUnits(path);units.names={1:'a',2:'b'}
+            units.components={1:{'helper'}}
+            runner=SimpleNamespace(native_inline_ir=lambda build:None)
+            def one(index):
+                work=base/str(index);work.mkdir()
+                with units.unit(runner,base,work,index):
+                    text=Path(units.environment({})['EBPFOS_NATIVE_SET']).read_text()
+                    self.assertEqual('packet_helper'in text,index==2)
+                    self.assertNotIn('NATIVE_FUNCTION('+units.names[index]+',',text)
+                    self.assertIn('NATIVE_FUNCTION(outside, outside, KF_SLEEPABLE)',text)
+                self.assertEqual(units.environment({}),{})
+            with ThreadPoolExecutor(max_workers=2)as pool:list(pool.map(one,[1,2]))
+
     def test_quoted_canonical_root_is_not_replaced_by_a_native_declaration(self):
         root='NATIVE_FUNCTION("pipe_fcntl", "pipe_fcntl", "KF_DESTRUCTIVE")\n'
         root+='NATIVE_ALIAS("pipe_alias", "pipe_fcntl")\n'

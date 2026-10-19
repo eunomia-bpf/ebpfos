@@ -1,0 +1,30 @@
+phase,id,function,compiled,compile_stage,admitted,load_verification,verifier_attempted,load_instructions,failure_class,instruction,message,imports,compile_diagnostic
+original,2,__x64_sys_munmap,True,ready,True,admitted,True,14,,,,,
+original,1,__x64_sys_mmap,True,ready,True,admitted,True,25,,,,,
+original,4,__vm_munmap,False,types,False,,False,0,,,,,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi mas_find
+pointer_result_abi mas_prev
+pointer_result_abi mas_prev_range
+pointer_result_abi vm_area_dup
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __split_vma: i32 (ptr, i64) line=511
+unresolved indirect call in __split_vma: void (ptr) line=544
+unresolved indirect call in remove_vma: void (ptr) line=191
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":133,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":25,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":2,""koperation_pointer_results"":2,""loop_pointer_values"":1,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":196,""prototypes"":0,""read_chain_loads"":16,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+original,3,ksys_mmap_pgoff,True,ready,True,admitted,True,86,,,,,
+controls,2,file_reference_leaked,True,ready,False,verifier_failure,True,11,ownership,10,Unreleased reference id=2 alloc_insn=5,,
+controls,1,file_reference_balanced,True,ready,True,admitted,True,11,,,,,
+controls,4,file_reference_unreleased_branch,True,ready,False,verifier_failure,True,14,ownership,13,Unreleased reference id=2 alloc_insn=6,,
+controls,3,file_reference_double_release,True,ready,False,verifier_failure,True,14,btf_prototype,11,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",,
+growth,1,__x64_sys_mmap,True,ready,True,admitted,True,25,,,,ksys_mmap_pgoff,
+growth,2,__x64_sys_munmap,True,ready,True,admitted,True,14,,,,,
+growth,5,__x64_sys_mmap,True,ready,True,admitted,True,30,,,,ksys_mmap_pgoff,
+growth,3,ksys_mmap_pgoff,True,ready,True,admitted,True,86,,,,,
+growth-kept,2,__x64_sys_munmap,True,ready,True,admitted,True,14,,,,,
+growth-kept,1,__x64_sys_mmap,True,ready,True,admitted,True,95,,,,ksys_mmap_pgoff,
+growth-kept,5,__x64_sys_mmap,True,ready,True,admitted,True,100,,,,ksys_mmap_pgoff,
+growth-kept,3,ksys_mmap_pgoff,True,ready,True,admitted,True,86,,,,,
+unmap-own,4,__vm_munmap,True,ready,False,verifier_failure,True,105,ownership,45,R1 must be referenced or trusted,,

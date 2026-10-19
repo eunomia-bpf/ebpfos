@@ -1,0 +1,5 @@
+function,status,reason
+__x64_sys_munmap,emitted,
+__x64_sys_mmap,emitted,
+ksys_mmap_pgoff,native,emit: native_register_limit
+__x64_sys_mmap,emitted,

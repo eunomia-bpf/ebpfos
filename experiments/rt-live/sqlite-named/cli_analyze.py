@@ -129,12 +129,18 @@ def main():
       wanted=expected[r['case']]if r['check']=='specific-refusal'else 1
       assert int(r['rc'])==int(r['expected'])==wanted
       opening.append(dict(run=run,arm=arm,**r))
-  before=json.loads(gzip.decompress((a.raw/'before-host.json.gz').read_bytes()))
-  assert before['rc']==1
-  initial=list(csv.DictReader(io.StringIO(before['stdout'])))
-  assert len(initial)==16 and sum(int(r['errors'])for r in initial)==11
-  summary.update(failed_open_checks=len(opening),failed_open_errors=0,pre_fix_host_errors=11,priced_windows=False)
-  write(a.out/'open-retry.csv',opening);write(a.out/'open-before-host.csv',initial)
+  summary.update(failed_open_checks=len(opening),failed_open_errors=0)
+  write(a.out/'open-retry.csv',opening)
+  # Only the original repair experiment has a pre-fix host fixture. Later
+  # KVM applications still check every real refusal/retry above without
+  # depending on that historical host run or relabeling it current evidence.
+  historical=a.raw/'before-host.json.gz'
+  if historical.exists():
+   before=json.loads(gzip.decompress(historical.read_bytes()));assert before['rc']==1
+   initial=list(csv.DictReader(io.StringIO(before['stdout'])))
+   assert len(initial)==16 and sum(int(r['errors'])for r in initial)==11
+   summary.update(pre_fix_host_errors=11,priced_windows=False)
+   write(a.out/'open-before-host.csv',initial)
  if retiring:
   summary.update(retirement_checks=len(retirement),actual_retired_offers=4,rollbacks_after_retirement=2,live_CLI_tasks_after_owner_close=len(retired_children),extra_held_CLI_queries=20)
   write(a.out/'capability-retirement.csv',retirement);write(a.out/'retired-child-counts.csv',retired_children)

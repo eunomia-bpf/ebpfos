@@ -1,0 +1,13 @@
+/* Original memory-path providers discovered from the emitted helper objects.
+ * No native prototype or body changes. fget/fput transfer one file reference;
+ * vm_mmap_pgoff borrows an optional file and also accepts anonymous mappings. */
+NATIVE_FUNCTION(__mmap_lock_do_trace_start_locking, __mmap_lock_do_trace_start_locking, KF_DESTRUCTIVE | KF_SLEEPABLE)
+NATIVE_FUNCTION(__mmap_lock_do_trace_acquire_returned, __mmap_lock_do_trace_acquire_returned, KF_DESTRUCTIVE | KF_SLEEPABLE)
+NATIVE_FUNCTION(__mmap_lock_do_trace_released, __mmap_lock_do_trace_released, KF_DESTRUCTIVE | KF_SLEEPABLE)
+NATIVE_FUNCTION(do_vmi_munmap, do_vmi_munmap, KF_DESTRUCTIVE | KF_SLEEPABLE)
+NATIVE_FUNCTION(down_write_killable, down_write_killable, KF_DESTRUCTIVE | KF_SLEEPABLE)
+NATIVE_FUNCTION(up_write, up_write, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(fget, fget, KF_DESTRUCTIVE | KF_SLEEPABLE | KF_ACQUIRE | KF_RET_NULL)
+NATIVE_FUNCTION(fput, fput, KF_DESTRUCTIVE | KF_SLEEPABLE | KF_RELEASE)
+NATIVE_FUNCTION(vm_mmap_pgoff, vm_mmap_pgoff, KF_DESTRUCTIVE | KF_SLEEPABLE)
+NATIVE_ARG(vm_mmap_pgoff, 0, "arg:nullable")

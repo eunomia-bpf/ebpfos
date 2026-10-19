@@ -13,6 +13,28 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_joined_bodies_reach_native_boundary_and_retry_clears_them(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);unit=root/'input.bc';unit.write_bytes(b'host orchestration only')
+            args=SimpleNamespace(work=root/'work',out=root/'out',compiler_tools=root/'tools')
+            units=SimpleNamespace(components={2:{'unrelated'}});seen=[]
+            def lower(*args):
+                seen.append(dict(units.components));return 'types','host-only refusal',None
+            wk=SimpleNamespace(NATIVE_UNITS=units,stages=lambda *a:[],lower=lower)
+            source.compile_one(wk,args,dict(id=1,function='caller',source=str(unit),
+                                            source_component_imports=['provider']))
+            source.compile_one(wk,args,dict(id=1,function='caller',source=str(unit)))
+            self.assertEqual(seen,[{1:{'provider'},2:{'unrelated'}},{1:set(),2:{'unrelated'}}])
+
+    def test_old_native_recipe_cannot_silently_discard_joined_bodies(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);unit=root/'input.bc';unit.write_bytes(b'host orchestration only')
+            args=SimpleNamespace(work=root/'work',out=root/'out',compiler_tools=root/'tools')
+            wk=SimpleNamespace(NATIVE_UNITS=SimpleNamespace(),stages=lambda *a:[])
+            result=source.compile_one(wk,args,dict(id=1,function='caller',source=str(unit),
+                                                  source_component_imports=['provider']))
+            self.assertFalse(result['ready']);self.assertEqual(result['stage'],'source-components')
+
     def test_compile_resume_manifest_is_published_after_all_roots_finish(self):
         for fail_last in [False,True]:
             with self.subTest(fail_last=fail_last),tempfile.TemporaryDirectory()as temporary:

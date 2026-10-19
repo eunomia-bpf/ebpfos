@@ -26,8 +26,9 @@ def link_source_providers(wk, args, rows):
     field-authority extraction and complete load verifier still check each graph.
     One finite selected graph uses original sources and checked child joins,
     never another compilation retry's lowered IR.
-    Previously admitted graphs are left alone; failed compilations keep their
-    prior diagnostic and retain the new attempt separately.
+    Admitted callers grow when a newly admitted provider can replace a native
+    boundary. Failed growth keeps the admitted graph and records the attempted
+    graph separately; refused callers keep their latest compiled diagnostic.
     """
     from runtime.source import compile_one, packed, verify
     providers = {}
@@ -102,13 +103,17 @@ def link_source_providers(wk, args, rows):
         products[ident] = (joined, sorted(set(imports) | transitive)) if imports else (unit, [])
         return products[ident]
 
+    admitted_names = {row['function'] for row in rows if admitted(row)}
     for original in rows:
-        if admitted(original) or not original.get('source_provider') or original.get('source_error'):
+        if not original.get('source_provider') or original.get('source_error'):
             continue
         product = compose(original)
         if product is None or not product[1]:
             continue
         joined, imports = product
+        if admitted(original) and not (set(imports) & admitted_names -
+                                      set(original.get('component_imports', []))):
+            continue
         row = copy.deepcopy(original)
         for key in ['verdict', 'terminal', 'object', 'fields', 'diagnostic', 'component_imports']:
             row.pop(key, None)
@@ -123,7 +128,9 @@ def link_source_providers(wk, args, rows):
     packed(current.out / 'compiled.json.gz', compiled)
     checked = verify(wk, current, compiled)
     packed(current.out / 'verified.json.gz', checked)
-    updates = {row['id']: row for row in checked if row.get('ready')}
+    prior = {row['id']: row for row in rows}
+    updates = {row['id']: row for row in checked if row.get('ready') and
+               (not admitted(prior[row['id']]) or admitted(row))}
     return [updates.get(row['id'], row) for row in rows]
 
 

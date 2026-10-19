@@ -1,0 +1,15 @@
+member,kind,function,native_body,native_symbol,physical_arguments,source_arguments,status,argument_order,tail_words
+fs/file.o,original,fget,fget,fget,1,1,retained,,
+fs/file_table.o,original,fput,fput,fput,1,1,retained,,
+kernel/locking/rwsem.o,original,down_write_killable,down_write_killable,down_write_killable,1,1,retained,,
+kernel/locking/rwsem.o,original,up_write,up_write,up_write,1,1,retained,,
+mm/mmap.o,original,ksys_mmap_pgoff,ksys_mmap_pgoff,ksys_mmap_pgoff,6,6,retained,,
+mm/mmap.o,scalar packet,ksys_mmap_pgoff,ksys_mmap_pgoff,__ebpfos_native_packet_ksys_mmap_pgoff,,,exported,"[0, 1, 2, 3, 4, 5]",2
+mm/mmap_lock.o,original,__mmap_lock_do_trace_acquire_returned,__mmap_lock_do_trace_acquire_returned,__mmap_lock_do_trace_acquire_returned,3,3,retained,,
+mm/mmap_lock.o,original,__mmap_lock_do_trace_released,__mmap_lock_do_trace_released,__mmap_lock_do_trace_released,2,2,retained,,
+mm/mmap_lock.o,original,__mmap_lock_do_trace_start_locking,__mmap_lock_do_trace_start_locking,__mmap_lock_do_trace_start_locking,2,2,retained,,
+mm/util.o,original,vm_mmap_pgoff,vm_mmap_pgoff,vm_mmap_pgoff,6,6,retained,,
+mm/util.o,scalar packet,vm_mmap_pgoff,vm_mmap_pgoff,__ebpfos_native_packet_vm_mmap_pgoff,,,exported,"[0, 1, 2, 3, 4, 5]",2
+mm/vma.o,original,__vm_munmap,__vm_munmap,__vm_munmap,3,3,retained,,
+mm/vma.o,original,do_vmi_munmap,do_vmi_munmap,do_vmi_munmap,6,6,retained,,
+mm/vma.o,scalar packet,do_vmi_munmap,do_vmi_munmap,__ebpfos_native_packet_do_vmi_munmap,,,exported,"[0, 1, 4, 2, 3, 5]",2

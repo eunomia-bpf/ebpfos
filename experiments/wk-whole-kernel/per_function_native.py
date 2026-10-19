@@ -21,6 +21,7 @@ class NativeUnits:
                 self.support = {row['function'] for row in map(json.loads, stream)
                                 if row.get('admitted') and not row.get('native_entry')}
         self.names = {}
+        self.components = {}
         self.local = threading.local()
         writer = Path(__file__).parent.parent/'wk-busybox-open/scoped.py'
         self.policy_sha256 = hashlib.sha256(Path(__file__).read_bytes()+writer.read_bytes()).hexdigest()
@@ -35,7 +36,8 @@ class NativeUnits:
         sys.path.insert(0, str(runner.HERE.parent/'wk-busybox-open'))
         from scoped import definition
         declaration = work/'native-set.def'
-        definition(self.data, declaration, excluded=self.support | {self.names[index]})
+        definition(self.data, declaration, excluded=self.support | {self.names[index]} |
+                   set(self.components.get(index, ())))
         self.local.declaration = declaration
         self.local.inline = runner.native_inline_ir(build)
         self.local.graph = None
@@ -116,6 +118,7 @@ class DeclaredUnits(NativeUnits):
     def __init__(self, definition):
         self.definition=Path(definition)
         self.names={}
+        self.components={}
         self.local=threading.local()
 
     @contextmanager
@@ -124,7 +127,10 @@ class DeclaredUnits(NativeUnits):
             yield
             return
         declaration=work/'native-set.def'
-        declaration.write_text(without_root(self.definition.read_text(),self.names[index]))
+        text=self.definition.read_text()
+        for name in {self.names[index],*self.components.get(index, ())}:
+            text=without_root(text,name)
+        declaration.write_text(text)
         self.local.declaration=declaration
         self.local.inline=runner.native_inline_ir(build)
         self.local.graph=None

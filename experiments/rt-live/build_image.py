@@ -39,7 +39,7 @@ def main():
  for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
  p.add_argument('--import-refusals',type=Path,action='append',default=[],help='Prepared-function receipts whose missing native imports form the scoped registration cut')
- p.add_argument('--import-objects',type=Path,action='append',default=[],help='Source-result receipts; select all catalogued imports in their compiled ELF objects, not just the first missing extern')
+ p.add_argument('--import-objects',type=Path,action='append',default=[],help='Source-result receipts; report catalogued and native-image function imports together, selecting only checked declarations')
  p.add_argument('--native-catalog',type=Path,help='Existing checked declarations for scoped import selection; all metadata is retained')
  p.add_argument('--variadic-profiles',type=Path,help='Checked literal variadic profiles; export all eligible interfaces in their owning native units')
  p.add_argument('--variadic-catalog',type=Path,help='Existing native declarations/effects for variadic originals')

@@ -8,14 +8,16 @@ from runtime import source, source_providers
 
 
 class ProviderSelection(unittest.TestCase):
-    def source_replay(self, *, join=True, compiled=True, accepted=False, prior=False, versions=False):
+    def source_replay(self, *, join=True, compiled=True, accepted=False, prior=False, versions=False,
+                      provider_admitted=False):
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
         root=Path(temporary.name);rows=[]
         for ident,name in [(1,'caller'),(2,'provider')]:
             unit=root/(name+'.bc');unit.write_bytes(name.encode())
+            valid = prior if name == 'caller' else provider_admitted
             rows.append(dict(id=ident,function=name,source_provider=str(unit),source=str(unit),
-                ready=True,verdict=dict(admitted=prior if name=='caller'else False,
-                load_verification='admitted'if prior and name=='caller'else'verifier_failure')))
+                ready=True,verdict=dict(admitted=valid,
+                load_verification='admitted'if valid else'verifier_failure')))
         if versions:
             other=root/'other-version.bc';other.write_bytes(b'other source version')
             rows.append(dict(rows[0],id=3,source_provider=str(other),source=str(other)))
@@ -57,6 +59,21 @@ class ProviderSelection(unittest.TestCase):
     def test_source_retry_leaves_an_admitted_caller_alone(self):
         rows,result,compiles,checks=self.source_replay(prior=True)
         self.assertEqual((result,compiles,checks),(rows,0,0))
+
+    def test_admitted_provider_grows_admitted_caller_after_complete_check(self):
+        rows,result,compiles,checks=self.source_replay(prior=True,provider_admitted=True,accepted=True)
+        self.assertEqual((compiles,checks),(1,1))
+        self.assertTrue(source_providers.admitted(result[0]))
+        self.assertEqual(result[0]['component_imports'],['provider'])
+        self.assertNotEqual(result[0]['source'],rows[0]['source'])
+
+    def test_failed_growth_preserves_admitted_caller(self):
+        for compiled in (False,True):
+            with self.subTest(compiled=compiled):
+                rows,result,compiles,checks=self.source_replay(prior=True,provider_admitted=True,
+                                                             compiled=compiled,accepted=False)
+                self.assertEqual((compiles,checks),(1,1))
+                self.assertEqual(result,rows)
 
     def test_failed_source_compile_preserves_earlier_product(self):
         rows,result,compiles,checks=self.source_replay(compiled=False)

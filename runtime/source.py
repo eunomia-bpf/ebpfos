@@ -190,6 +190,12 @@ def compile_input(wk,args,row,source,digest):
         if previous and previous!=output:previous.unlink()
         previous=output
     tools=args.compiler_tools.resolve();planned=wk.stages(tools,source,work)
+    units=getattr(wk,'NATIVE_UNITS',None)
+    members=set(row.get('source_component_imports',[]))
+    if members and not hasattr(units,'components'):
+        return dict(result,stage='source-components',diagnostic=
+            'native boundary recipe cannot preserve joined component bodies')
+    if hasattr(units,'components'):units.components[int(row['id'])]=members
     stage,diagnostic,obj=wk.lower(tools,source,work,logs,planned,completed)
     result.update(stage=stage,diagnostic=diagnostic)
     if obj is None:

@@ -951,3 +951,16 @@ relaxing the guard. Complete KVM loads still stop at missing `capable` before
 analysis. Real-body composition advances both versions to a named mutex
 argument refusal at caller instruction23, not an admission. Source-provider
 failure, missing import and later verifier stop remain separate CSV classes.
+
+## A joined provider was converted back into a native import, 2026-10-19
+
+The [RT expanded mmap graphs/CSVs](../../experiments/rt-live/memory-imports-20261019-01-analysis.md)
+catch a source join whose metadata names ksys_mmap_pgoff while the terminal and
+emitted objects still call its native packet. Protecting only the measured root
+in per-function native selection discarded the joined provider during lowering.
+The generic selector now excludes every joined body and its packet mapping for
+that unit;parallel versions keep independent exclusions. Already-admitted callers
+can grow with newly admitted providers,but a failed complete verification keeps
+the previous admitted graph. Final objects contain the real compiled helper,
+and separate-native/compiled KVM workloads pass. This is compiled-callee growth,
+not a new own-entry link:the helper's standalone register ABI still refuses.

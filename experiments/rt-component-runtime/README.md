@@ -3396,3 +3396,22 @@ an older `task_struct` even when sizeof is unchanged. The existing complete
 layout check catches this case. Matching source headers clear the diagnostic
 without waiving initializer,field or pointer obligations;source compilation
 still does not imply boundary availability,admission or task-entry eligibility.
+
+The [expanded memory-policy case](../rt-live/memory-imports-20261019-01-analysis.md)
+uses the same `source --component-closure` interface to grow an already-admitted
+caller when a selected provider newly admits. The dependency-first source join
+is recompiled and completely verified. If growth fails,the previous admitted
+graph remains available and the attempted graph stays in diagnostic receipts.
+Per-unit native declarations exclude every joined body and its packet mapping,
+so native reconciliation cannot silently replace a joined body again. The
+matching compiler recipe must support component exclusions;older recipes refuse.
+No per-function adapter or extra per-call selector is introduced.
+
+`rt.py image --import-objects COMPILED.json.gz --native-catalog CATALOG.def
+--import-image VMLINUX` discovers both catalogued imports and actual image code
+symbols in the scoped objects. It reports uncatalogued functions as
+`missing_checked_declaration`;it never manufactures contracts or selects data.
+The existing source ABI exporter then uses reviewed declarations,including
+acquire/release and nullability flags. Successful admission still does not
+establish a native entry ABI:the mmap helper runs inside the linked callers
+while its own entry refuses `native_register_limit`.
