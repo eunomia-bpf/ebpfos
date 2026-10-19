@@ -1,0 +1,5 @@
+role,path,bytes,sha256
+retained native object,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/vmlinux.o,120012432,59a94baafdaa9472cf79d3696163f1c5adbb922e11d6fb731be5a4154ebcd468
+baseline image,/workspaces/repository/.build/u-storage-declarations-20261019/image-before/vmlinux,71421024,0e027595417e2c1701fb00b65294ef74064ac46aace7fa064a979c512dc86b8a
+candidate image,/workspaces/repository/.build/u-storage-declarations-20261019/image/vmlinux,71421016,d09a3b056bbe9f6b13a4f6de6bf31e91a3026631a17559a2d1f3003963d7ce36
+automatic declaration metadata,/workspaces/repository/.build/u-storage-declarations-20261019/image/storage-declarations/source.bc,756328,8b5c4c15aadbc5c522723db07093a294b11f51eae1da13ffc8ac3592b95fd636

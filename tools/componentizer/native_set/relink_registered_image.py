@@ -17,6 +17,46 @@ import shutil
 
 LINK_OBJECTS = ("init/version-timestamp.o",)
 
+
+def capture_storage_declarations(flags, source, output, run):
+    """Recover extern types from the configured C headers, without linking them.
+
+    The ordinary source frontend retains every complete extern declaration.
+    The storage completer still requires a real strong, sized ELF allocation
+    and an exactly matching existing BTF scalar type for each description.
+    """
+    tools = Path(__file__).resolve().parent
+    plugins = output / "storage-declarations"
+    plugins.mkdir()
+    llvm = shlex.split(subprocess.check_output(
+        ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs",
+         "--libs", "core", "passes"], text=True))
+    library = Path(subprocess.check_output(
+        ["llvm-config-18", "--libdir"], text=True).strip()) / "libclang-cpp.so.18.1"
+    for name, libraries in (
+        ("source-declarations", [library]),
+        ("source-boundaries", ["-l:libbpf.so.1", "-lelf", "-lz"]),
+    ):
+        run(name + "-tool", ["clang++-18", *llvm, "-O1", "-std=c++17",
+            "-shared", "-fPIC", "-Wl,-z,defs", "-I" + str(source / "tools/lib"),
+            "-I" + str(source / "tools/include"),
+            tools / (name.replace("-", "_") + ".cpp"), *libraries,
+            "-o", plugins / (name + ".so")])
+    destination = plugins / "source.bc"
+    environment = {key: value for key, value in os.environ.items()
+                   if not key.startswith("EBPFOS_")}
+    run("storage-declarations", [*flags, "-I" + str(output / "native-list"),
+        # This is metadata input only. IPO would delete unused externs after
+        # consuming their witnesses, including assembly-defined allocations.
+        "-O0", "-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
+        "-Xclang", "-load", "-Xclang", plugins / "source-declarations.so",
+        "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-declarations",
+        "-fpass-plugin=" + str(plugins / "source-boundaries.so"),
+        "-c", source / "kernel/ebpfos/native_set.c", "-o", destination],
+        env=environment)
+    return destination
+
+
 def link_object(base, name, replacements):
     """Select a refreshed Linux link input outside the archive, if supplied."""
     original = str(base / name)
@@ -435,6 +475,8 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         run("complete-global-vars-tool", ["clang++-18", *storage_flags, "-O2", "-std=c++17",
             "-I" + str(btf_include), Path(__file__).resolve().with_name("append_static_vars.cpp"),
             "-l:libbpf.so.1", "-lelf", "-lz", "-ldw", "-o", storage_completer])
+        if args.storage_source is None:
+            args.storage_source = capture_storage_declarations(flags["c"], source, output, run)
     native_contracts = None
     if args.native_body_ir:
         contract_tool = output / "native-resolver/infer-user-contracts"

@@ -1,0 +1,5 @@
+suite,passed,kind,shape_controls,host_pairs,idempotent,no_extra_runtime_checks
+existing source frontend,3,host optimization modes,,,,
+scalar allocation completion,61,host compiler outcomes,,,,
+large constant fields,,,12,2372,True,True
+shared batch and named pipeline,20,host tests,,,,

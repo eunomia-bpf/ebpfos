@@ -85,3 +85,12 @@ placeholders supply no C type. The compiler recovers their description from
 the allocated native VAR before the ordinary layout checks, including the
 existing scalar storage view. No capture object is linked into the kernel.
 [Source scalar comparison and scoped results](../../../experiments/u-imports/source-native-storage-20261016/analysis.md).
+
+With typed globals enabled and no explicit storage source, the image builder
+now collects complete extern declarations automatically from the configured
+`kernel/ebpfos/native_set.c` headers through the ordinary source frontend.
+This metadata-only compilation uses `-O0` so unused declarations survive;
+its code and declaration witnesses are never linked. The existing scalar
+type, contract, ELF identity and extent checks still decide which allocations
+can receive descriptions. This creates no field read invariant or pointer
+permission. [Automatic capture and scoped checks](../../../experiments/u-imports/automatic-storage-20261019/analysis.md).

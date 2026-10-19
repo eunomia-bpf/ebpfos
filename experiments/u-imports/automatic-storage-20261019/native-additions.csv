@@ -1,0 +1,3 @@
+symbol,variable_id,section,offset,bytes,value_type
+phys_base,61651,.data,69648,8,59821
+smpboot_control,61652,.data,69632,4,59820

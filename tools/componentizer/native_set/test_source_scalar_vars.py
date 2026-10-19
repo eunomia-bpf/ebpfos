@@ -7,18 +7,22 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ['before','after','globals','out']:p.add_argument('--'+n,type=Path,required=True)
  for n in ['view-encoder','relink']:p.add_argument('--'+n,type=Path)
+ p.add_argument('--source-tools',type=Path,
+                help='Also check automatic configured frontend declarations')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);rows=[];commands=[]
  def run(label,args):
   args=list(map(str,args));q=subprocess.run(args,capture_output=True);commands.append(dict(label=label,argv=args,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));q.check_returncode();return q
  root=Path(__file__).resolve().parents[3];gen=a.out/'generator';run('generator',['clang++-18','-std=c++17','-I'+str(root/'kernel/tools/lib'),'-I'+str(root/'kernel/tools/include'),Path(__file__).with_suffix('.cpp'),'-l:libbpf.so.1','-lelf','-lz','-o',gen])
- for mode in ['poc','percpu','pointer-source','aggregate-source','source-type-contract','physical-debug','typeof-witness','witness-width','witness-null','retained-definition','local-alias','partial-alias','weak-alias','short','not-object','weak','local','alias-overlap','init-data','tls','missing-sign','missing-qualifier','contract','no-debug','source-definition','runtime-capture','physical-width']:
+ modes=['poc','percpu','pointer-source','aggregate-source','source-type-contract','physical-debug','typeof-witness','witness-width','witness-null','retained-definition','local-alias','partial-alias','weak-alias','short','not-object','weak','local','alias-overlap','init-data','tls','missing-sign','missing-qualifier','contract','no-debug','source-definition','runtime-capture','physical-width']
+ if a.source_tools:modes+=['frontend-declarations','frontend-unused-declarations']
+ for mode in modes:
   d=a.out/mode;d.mkdir(exist_ok=True);assembly='';source='typedef unsigned long word;\n'
   for name,kind,size in CASES:
    section='.init.data'if mode=='init-data'and name=='wide'else'.data..percpu'if mode=='percpu'and name=='wide'else'.tdata'if mode=='tls'and name=='wide'else'.data'
    binding='.weak'if mode=='weak'and name=='wide'else'.local'if mode=='local'and name=='wide'else'.globl'
    typ='@notype'if mode=='not-object'and name=='wide'else'@object';extent=size-1 if mode=='short'and name=='wide'else size
    assembly+=f'.pushsection {section},"'+('awT'if section=='.tdata'else'aw')+'",@progbits\n'+f'.balign 8\n{binding} {name}\n.type {name},{typ}\n{name}:\n.zero {extent}\n.size {name},.-{name}\n.popsection\n'
-   source+=(''if mode=='source-definition'else'extern ')+kind+' '+name+';\nunsigned long read_'+name+'(void){return '+name+';}\n'
+   source+=(''if mode=='source-definition'else'extern ')+kind+' '+name+';\nunsigned long read_'+name+'(void){return '+('0'if mode=='frontend-unused-declarations'else name)+';}\n'
   if mode=='alias-overlap':assembly+='.globl second\n.type second,@object\n.set second,wide\n.size second,8\n'
   if mode in ['local-alias','partial-alias','weak-alias']:assembly+=('.weak'if mode=='weak-alias'else'.local')+' second\n.type second,@object\n.set second,wide'+('+1'if mode=='partial-alias'else'')+'\n.size second,'+('7'if mode=='partial-alias'else'8')+'\n'
   if mode in ['typeof-witness','witness-width','witness-null']:
@@ -31,7 +35,12 @@ def main():
   if mode=='pointer-source':source=source.replace('extern unsigned long wide;','extern unsigned long *wide;').replace('return wide;','return (unsigned long)wide;')
   if mode=='aggregate-source':source=source.replace('extern unsigned long wide;','struct record {unsigned long value;}; extern struct record wide;').replace('return wide;','return wide.value;')
   (d/'native.c').write_text(native);(d/'source.c').write_text(source)
-  run(mode+'-native',['clang-18','-O0','-g','-no-pie','-Wl,--unique=.init.data','-Wl,--unique=.data..percpu',d/'native.c','-o',d/'native']);run(mode+'-source',['clang-18','-O0','-g0'if mode=='no-debug'else'-g','-target','bpf','-emit-llvm','-c',d/'source.c','-o',d/'source.bc']);run(mode+'-types',[gen,d/'native',mode,d/'old.btf'])
+  frontend=[]
+  if mode.startswith('frontend-'):
+   frontend=['-Xclang','-load','-Xclang',a.source_tools/'source-declarations.so',
+             '-Xclang','-add-plugin','-Xclang','ebpfos-source-declarations',
+             '-fpass-plugin='+str(a.source_tools/'source-boundaries.so')]
+  run(mode+'-native',['clang-18','-O0','-g','-no-pie','-Wl,--unique=.init.data','-Wl,--unique=.data..percpu',d/'native.c','-o',d/'native']);run(mode+'-source',['clang-18','-O0','-g0'if mode=='no-debug'else'-g','-target','bpf','-emit-llvm','-c',d/'source.c','-o',d/'source.bc',*frontend]);run(mode+'-types',[gen,d/'native',mode,d/'old.btf'])
   if mode in ['source-type-contract','runtime-capture','physical-width','physical-debug','retained-definition','typeof-witness','witness-width','witness-null']:
    text=run(mode+'-text',['llvm-dis-18',d/'source.bc','-o','-']).stdout.decode()
    if mode=='source-type-contract':text='\n'.join(x[:-1]+', annotations: !90001)'if 'DIDerivedType(tag: DW_TAG_typedef, name: "word"'in x else x for x in text.splitlines())+'\n!90001 = !{!90002}\n!90002 = !{!"btf_decl_tag", !"source-contract"}\n'
@@ -56,7 +65,7 @@ def main():
    if mode=='contract':expected-={'wide','alias','qualified','volatile_cell'}
    if mode=='source-type-contract':expected-={'alias'}
    assert added==expected,(mode,arm,added,expected)
-   run(mode+'-'+arm+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(d/(arm+'.btf')),d/'native',d/(arm+'-image')]);q=run(mode+'-'+arm+'-bindings',[a.globals,d/'source.bc',d/(arm+'-image'),d/(arm+'.bc')]);bound={x['symbol']for x in json.loads(q.stdout)if x['status']=='typed kernel symbol'};assert bound==expected-({'qualified'}if mode in ['typeof-witness','witness-width','witness-null']else set()),(mode,arm,bound,expected);run(mode+'-'+arm+'-bodies',['llvm-diff-18',d/'source.bc',d/(arm+'.bc'),*['read_'+x[0]for x in CASES]])
+   run(mode+'-'+arm+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(d/(arm+'.btf')),d/'native',d/(arm+'-image')]);q=run(mode+'-'+arm+'-bindings',[a.globals,d/'source.bc',d/(arm+'-image'),d/(arm+'.bc')]);bound={x['symbol']for x in json.loads(q.stdout)if x['status']=='typed kernel symbol'};expected_bound=set()if mode=='frontend-unused-declarations'else expected-({'qualified'}if mode in ['typeof-witness','witness-width','witness-null']else set());assert bound==expected_bound,(mode,arm,bound,expected_bound);run(mode+'-'+arm+'-bodies',['llvm-diff-18',d/'source.bc',d/(arm+'.bc'),*['read_'+x[0]for x in CASES]])
    again=[tool,d/'native',d/(arm+'.btf'),d/(arm+'-repeat.btf'),'--retained-storage']
    if arm=='after':again+=['--source-storage='+str(d/'source.bc')]
    assert not run(mode+'-'+arm+'-repeat',again).stdout;assert(d/(arm+'.btf')).read_bytes()==(d/(arm+'-repeat.btf')).read_bytes();rows.append(dict(case=mode,arm=arm,bindings=len(bound),bodies_equal=8,kernel_executed=False))
