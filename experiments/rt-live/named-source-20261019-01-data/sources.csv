@@ -1,0 +1,11 @@
+phase,function,compiled,stage,admitted,stop
+before,vm_munmap,False,source-intake,False,no configured C source recipe
+before,__vm_munmap,False,source-intake,False,no configured C source recipe
+before,__x64_sys_munmap,False,source-intake,False,no configured C source recipe
+before,ksys_mmap_pgoff,False,source-intake,False,no configured C source recipe
+before,__x64_sys_mmap,False,source-intake,False,no configured C source recipe
+after,vm_munmap,True,ready,True,
+after,__vm_munmap,True,ready,False,R1 must be referenced or trusted
+after,__x64_sys_munmap,True,ready,True,
+after,__x64_sys_mmap,True,ready,True,
+after,ksys_mmap_pgoff,True,ready,True,

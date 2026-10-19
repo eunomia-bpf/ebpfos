@@ -93,7 +93,12 @@ headers remain in the saved build. Kbuild's saved absolute C input/relative obje
 pair locates the old root even if an archived build lost its source symlink or
 that link points elsewhere. Other recipes use their existing source anchor;
 an unlocatable refresh refuses. This prevents a fresh C file from silently
-using stale source headers. Retained bitcode keeps its strict image/layout
+using stale source headers.
+Name-only archive discovery uses that same saved-root resolver before mapping
+source declarations into the selected tree. A restored or repointed build/source
+link therefore cannot hide otherwise available configured recipes. Legacy
+source-only recipes retain their existing anchor; ownership ambiguity and absent
+C inputs still refuse. [Scoped KVM replay](../experiments/rt-live/named-source-20261019-01-analysis.md). Retained bitcode keeps its strict image/layout
 checks;this option does not make an old layout acceptable.
 
 A source-tree refresh uses the sibling `source-declarations.so` built by

@@ -1,0 +1,2 @@
+requested_names,named_intake_before,named_intake_after,compiled_before,compiled_after,complete_admissions_after,existing_runtime_exports,new_linked_names,KVM_boots,host_tests,baseline_host_failures,CLI_batches,query_results,compatibility_checks,unmap_checks,open_checks,overlapping_pairs,compiled_calls,CLI_calls,retired_candidate_IDs,per_call_cost,new_benefit_measurement,full_PoCs_5_6
+5,0,5,0,5,4,2,0,4,36,2,20,1080,64,36,64,10,1208,1136,10,unmeasured,False,unaccepted

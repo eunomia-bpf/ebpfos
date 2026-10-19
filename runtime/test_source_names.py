@@ -1,12 +1,41 @@
 """Host controls for name selection, not Linux execution evidence."""
 import tempfile
 import unittest
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 from runtime.source_names import source_manifest, missing_source_providers, extend_source_manifest, resolve_source_manifest
 
 
 class SourceNameTests(unittest.TestCase):
+    def test_restored_archive_resolves_names_without_or_with_stale_source_link(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            build, old, selected = (root / name for name in ['build', 'old', 'selected'])
+            for tree in [build, old, selected]:
+                (tree / 'sub').mkdir(parents=True)
+            source = old / 'sub/owner.c'
+            source.write_text('int member(void) { return 1; }\n')
+            (selected / 'sub/owner.c').write_text('int member(void) { return 2; }\n')
+            argv = ['clang-18', '-c', '-o', 'sub/owner.o', str(source)]
+            subprocess.run(argv, cwd=build, check=True, capture_output=True)
+            subprocess.run(['llvm-ar-18', 'rcsTP', 'vmlinux.a', 'sub/owner.o'],
+                           cwd=build, check=True, capture_output=True)
+            import shlex
+            (build / 'sub/.owner.o.cmd').write_text(
+                'savedcmd_sub/owner.o := ' + shlex.join(argv) + '\n' +
+                'source_sub/owner.o := ' + str(source) + '\n')
+            for anchor in [None, root / 'unrelated']:
+                with self.subTest(anchor=anchor):
+                    if anchor is not None:
+                        anchor.mkdir()
+                        (build / 'source').symlink_to(anchor)
+                    rows = source_manifest(['member', 'missing'], build, selected)
+                    self.assertNotIn('source_error', rows[0])
+                    self.assertEqual(rows[0]['source'], str(selected / 'sub/owner.c'))
+                    self.assertEqual(rows[0]['source_command'], 'sub/.owner.o.cmd')
+                    self.assertEqual(rows[1]['source_error'], 'no native archive definition')
+
     def test_manifest_move_keeps_relative_source_and_build_targets(self):
         roots=[dict(id=4,function='root',source='revised.c',
                     source_build='../native',source_command='sub/.root.o.cmd'),

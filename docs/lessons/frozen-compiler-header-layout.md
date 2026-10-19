@@ -1211,6 +1211,14 @@ shorter than the authority callback requires. Keep those EOPNOTSUPP attempts;
 reverify the identical objects with the matching library rather than weakening
 or omitting authority. Two current native/compiled runtime boots then pass the
 shared two-export workload;neither repair is new writer ownership or a headline gain.
+The [name-only follow-up](../../experiments/rt-live/named-source-20261019-01-analysis.md)
+finds the same missing-anchor dependency in archive discovery, before compilation.
+The earlier hand-written manifest bypassed it. Share the saved Kbuild root resolver
+between discovery and replay rather than adding per-function source paths. The
+public five-name command goes from five intake refusals to five compilations/four
+admissions;four KVM boots retain the actual ownership/entry refusals and the
+native/compiled two-export workload. No new admission versus the explicit-manifest
+run or linked-name gain is inferred.
 
 
 October19 [resumed native image/CSVs](../../experiments/p-asm-files/split-records-20261019/analysis.md): --resume reuses compiled objects,butthe ordinary relinker still needs a fresh --image-output. LLVM ar also retains omitted members when updating an existing archive: expanding an entry-reservation TU set left old separate objects beside their new aggregate,causing duplicate native definitions. Recreate both derived native/initcall archives before populating them. A real expanded-set relink control passes;the prior image andcanonical inputs remain untouched.

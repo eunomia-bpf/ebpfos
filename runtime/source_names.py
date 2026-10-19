@@ -4,6 +4,7 @@ import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from tools.componentizer.native_set.compile_original_unit import configured_command, configured_source_root
 
 
 def missing_source_providers(names, failures):
@@ -85,7 +86,6 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
     for name in wanted:
         if not owners[name]:
             owners[name] = weak_owners[name]
-    original = (build / 'source').resolve()
     rows = []
     for ident, name in enumerate(requested, 1):
         recipes = set()
@@ -109,6 +109,14 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
                 continue
             old = Path(arguments[0])
             old = old if old.is_absolute() else build / old
+            # Use the same saved Kbuild root as actual C/header replay. An
+            # archived build may have lost its source link or repointed it.
+            # Legacy source-only recipes retain their existing anchor.
+            try:
+                argv = configured_command(build, command)
+                original = configured_source_root(build, argv)
+            except (ValueError, IndexError):
+                original = (build / 'source').resolve()
             try:
                 relative = old.resolve().relative_to(original)
             except ValueError:

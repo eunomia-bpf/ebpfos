@@ -1,0 +1,4 @@
+path,bytes,sha256,role
+/var/tmp/sc-native-inline-cr4-20261012/image/mm/vma.o,456140,b8281731b468a909046d11aafe0884ca0da5754d55e49a648580b22c2d003438,native archive ownership index only
+/var/tmp/sc-native-inline-cr4-20261012/image/mm/mmap.o,442476,19027023e9992fa72441c85b9171afa1169a3c3ff397beef86c16a1bbbb07997,native archive ownership index only
+/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/sys_x86_64.o,231268,58f29b8b5716229c1019630b64f9721049cbd22423e2f79e25ababd1a1c06ae7,native archive ownership index only

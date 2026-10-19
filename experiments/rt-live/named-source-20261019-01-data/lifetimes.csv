@@ -1,0 +1,11 @@
+candidate,function,lookup_errno,program_id,resident,version
+0,__x64_sys_mmap,-2,6,False,1
+1,__x64_sys_munmap,-2,11,False,1
+2,__x64_sys_mmap,-2,15,False,2
+3,__x64_sys_munmap,-2,19,False,2
+4,__x64_sys_munmap,-2,25,False,3
+5,__x64_sys_mmap,-2,29,False,3
+6,__x64_sys_mmap,-2,40,False,4
+7,__x64_sys_munmap,-2,44,False,4
+8,__x64_sys_mmap,-2,48,False,5
+9,__x64_sys_munmap,-2,52,False,5

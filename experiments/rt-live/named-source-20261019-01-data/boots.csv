@@ -1,0 +1,5 @@
+phase,arm,serial,QEMU_rc
+after,admission,after/verify/kvm/named-source-list.serial.gz,0
+after,admission,after/source-providers/verify/kvm/named-source-list.serial.gz,0
+runtime,native,native-serial.log.gz,
+runtime,compiled,compiled-serial.log.gz,
