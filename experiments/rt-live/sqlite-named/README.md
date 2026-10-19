@@ -80,3 +80,25 @@ versions. Further queries succeed before both children drain. Retired indices
 refuse EBADF, including for native slots once retired; no index silently becomes
 native. This is not a physical reclamation or arbitrary-stack quiescence claim.
 [Public API/KVM evidence](../cli-retirement-20261019-01-analysis.md).
+
+
+For the writable-inode compatibility control, use the existing checked mmap
+catalogues with a matching image built with ordinary `CONFIG_FILE_LOCKING=y`.
+`mutable_plan.py` emits command data for the same `tools/rt.py run` entry:
+
+```sh
+python3 experiments/rt-live/sqlite-named/mutable_plan.py --inputs INPUTS \
+  --application MUTABLE_APP --database WRITABLE_DB --out PLAN
+python3 tools/rt.py run --plan PLAN/plan.json --work BUILD --out RUN --guest-jobs 2
+```
+
+The two packaged CLI children use SQLite's normal unix VFS and share one inode.
+A writer holds a real reserved-byte lock while the other retries; both owners
+try the other offered view and roll back before that lock releases. The reader
+checks actual lock PIDs, pending sleep syscalls, committed counters, aborted
+transactions, live aliases and child progress after owner close. A disabled
+FILE_LOCKING configuration returns SQLite lock errors even before the workload;
+using unix-none would remove the concurrency obligation and is unsuitable here.
+The observed run is functional only. Existing read-only policy prices do not
+price this writable workload, and native SQLite/Linux still own the writers.
+[Evidence and limits](../mutable-cli-20261019-01-analysis.md).

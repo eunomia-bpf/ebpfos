@@ -996,3 +996,5 @@ native formatter outlier spends126643ns inside its helper while a44001ns
 compiled CPU-offline outlier spends42411ns outside the observed cancellation
 helper. Keep both observed causes and unexplained delays; neither a small root
 nor subtracting its traced helper establishes a production binding price.
+
+The [RT writable SQLite continuation](../../experiments/rt-live/mutable-cli-20261019-01-analysis.md) repeats the FILE_LOCKING-disabled native prerequisite failure. Do not carry the earlier immutable/unix-none recipe into a concurrent writer claim. A coherent native base enables ordinary FILE_LOCKING and the shared builder refreshes both source variants against its image;old instruction bindings correctly refuse. Actual pending sleep syscalls replace an unreliable wchan-name assertion. The final bounded mutable-inode pair passes,but the earlier immutable policy benefit does not price it. SQL transaction undo and code-view rollback remain separate primitives;Linux retains the mutable algorithms. Ten boots include all failed prerequisites/observations and native-only/source controls.

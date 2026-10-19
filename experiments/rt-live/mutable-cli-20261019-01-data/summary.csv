@@ -1,0 +1,2 @@
+successful_KVM_boots,source_admission_KVM_boots,total_KVM_boots,failed_prerequisite_KVM_boots,failed_wait_observation_KVM_boots,native_only_control_boots,checks,lock_conflicts,compiled_owner_rollbacks,commits_across_successful_boots,aborts_across_successful_boots,compiled_calls,CLI_calls,existing_entry_names,versions,new_entry_names,per_call_cost,independent_compiled_mutable_algorithms,joint_runtime_effect_undo
+2,2,10,2,2,2,172,8,8,16,16,94,78,1,2,0,unmeasured,unaccepted,unaccepted

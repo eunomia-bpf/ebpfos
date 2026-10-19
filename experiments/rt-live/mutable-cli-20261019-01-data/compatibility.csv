@@ -1,0 +1,8 @@
+obligation,checked,limit
+representation,fresh current-image admissions and live prototype checks; same inode in both groups,same native layouts; no independent compiled allocator
+synchronization and lock order,8 reserved-byte lock-owner checks; pending sleep syscalls; no deadlock in the bounded schedule,Linux and SQLite retain their original locking algorithms
+ownership and lifetimes,2 aliases per owner agree with pread; inode identity retained; children progress after owner close,producer journals retain graphs; no physical reclamation
+callbacks,synchronous syscall wrapper and checked native helper,queued compiled callbacks not exercised
+in-flight work,live held writer and retrying CLI during 8 owner trials/rollbacks; both child versions witnessed,no artificially suspended compiled mmap kernel frame
+migration,unchanged layouts,migration not exercised
+rollback,8 owner rollbacks in compiled boot; 8 SQL aborts per final boot; committed counters persist,SQL performs its own transaction undo; no generic joint runtime effect inverse

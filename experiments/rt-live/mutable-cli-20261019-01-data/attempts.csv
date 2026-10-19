@@ -1,0 +1,9 @@
+phase,arm,purpose,launch_rc,image_sha256
+run,native,failed prerequisite: FILE_LOCKING absent,4,4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67
+run,compiled,failed prerequisite: FILE_LOCKING absent,0,4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67
+native-control,native,failed wchan observation; partial native transactions only,6,bc234737cb6763f2e95495c5f6daa11ec569cf0056f2148a0a21024c4696f050
+native-control,compiled,failed wchan observation; partial native transactions only,6,bc234737cb6763f2e95495c5f6daa11ec569cf0056f2148a0a21024c4696f050
+native-control-syscall,native,successful native-only workload control; no compiled selection,0,bc234737cb6763f2e95495c5f6daa11ec569cf0056f2148a0a21024c4696f050
+native-control-syscall,compiled,successful native-only workload control; no compiled selection,0,bc234737cb6763f2e95495c5f6daa11ec569cf0056f2148a0a21024c4696f050
+final,native,accepted bounded per-process workload,0,667a9d976698b1eb19af897e2d369a3c9451c6719552f4c0ebc98f074629844d
+final,compiled,accepted bounded per-process workload,0,667a9d976698b1eb19af897e2d369a3c9451c6719552f4c0ebc98f074629844d

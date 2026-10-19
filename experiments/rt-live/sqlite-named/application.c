@@ -14,6 +14,7 @@
 #include <pthread.h>
 #include <sqlite3.h>
 #include "../../../runtime/include/cooperative_views.h"
+#include "cli_process.h"
 
 #define ROWS 16384U
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};
@@ -61,12 +62,6 @@ static int cli_script(unsigned group,unsigned units,char *path,size_t length){
  }
  return fclose(script)!=0;
 }
-static pid_t cli_start(int input,int output[2]){
- pid_t child=fork();if(child)return child;
- if(dup2(input,0)<0||dup2(output[1],1)<0)_exit(126);
- close(input);close(output[0]);close(output[1]);
- execl("/ld.so","/ld.so","--library-path","/","/sqlite3","-batch",NULL);_exit(127);
-}
 static int cli_batch(unsigned group,unsigned units,struct sample *result){
  char path[128];snprintf(path,sizeof(path),"/tmp/sqlite-%u-%u.sql",group,units);
  int input=open(path,O_RDONLY|O_CLOEXEC),output[2];if(input<0||pipe2(output,O_CLOEXEC))return 1;
@@ -88,14 +83,6 @@ static int cli_batch(unsigned group,unsigned units,struct sample *result){
  }else close(output[0]);
  int status=0;errors+=waitpid(child,&status,0)!=child||status!=0;return errors;
 }
-struct held_cli {pid_t pid;FILE *input,*output;};
-static int cli_hold(struct held_cli *client){
- int input[2],output[2];if(pipe2(input,O_CLOEXEC)||pipe2(output,O_CLOEXEC))return 1;
- client->pid=cli_start(input[0],output);if(client->pid<0)return 1;
- close(input[0]);close(output[1]);
- client->input=fdopen(input[1],"w");client->output=fdopen(output[0],"r");
- return !client->input||!client->output;
-}
 static int cli_submit(struct held_cli *client){
  if(fputs(".bail on\n.open --readonly 'file:/shared.db?immutable=1&vfs=unix-none'\nPRAGMA cache_size=-64;\nPRAGMA mmap_size=1073741824;\nSELECT v FROM data WHERE id=37;\n",client->input)<0)return 1;
  return fflush(client->input)!=0;
@@ -103,11 +90,6 @@ static int cli_submit(struct held_cli *client){
 static int cli_reply(struct held_cli *client){
  char *line=NULL;size_t capacity=0;int bad=getline(&line,&capacity,client->output)<0||strcmp(line,"1073741824\n");
  if(!bad)bad=getline(&line,&capacity,client->output)<0||strcmp(line,"632\n");free(line);return bad;
-}
-static int cli_end(struct held_cli *client){
- int errors=fclose(client->input)!=0,status=0;char byte;
- errors+=fread(&byte,1,1,client->output)!=0||ferror(client->output);errors+=fclose(client->output)!=0;
- errors+=waitpid(client->pid,&status,0)!=client->pid||status!=0;return errors;
 }
 /* Cold capability retirement while ordinary fork/exec children retain their
  * independently inherited task selections. No child uses the copied owner. */

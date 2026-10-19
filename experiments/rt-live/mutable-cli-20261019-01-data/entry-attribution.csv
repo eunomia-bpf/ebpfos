@@ -1,0 +1,7 @@
+group,kind,session,function,version,tgid,pid,calls
+,owner or root setup,0,__x64_sys_mmap,2,61,61,4
+,owner or root setup,0,__x64_sys_mmap,2,60,60,6
+0,packaged CLI including loader,0,__x64_sys_mmap,1,63,63,39
+,owner or root setup,0,__x64_sys_mmap,1,60,60,2
+,owner or root setup,0,__x64_sys_mmap,1,61,61,4
+1,packaged CLI including loader,0,__x64_sys_mmap,2,62,62,39

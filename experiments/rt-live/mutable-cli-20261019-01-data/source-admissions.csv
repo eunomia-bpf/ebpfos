@@ -1,0 +1,3 @@
+version,function,compiled,current_image_admission
+original,__x64_sys_mmap,True,admitted
+eager,__x64_sys_mmap,True,admitted
