@@ -11,7 +11,11 @@ def check(raw,out,work,packed_only=False):
  archives=sorted(raw.glob('*/kvm/*-output.tar.gz'))
  assert len(archives)==11
  plan=[]if packed_only else[check_archive(p)for p in archives]
- with tempfile.TemporaryDirectory(prefix='packed-file-replay-',dir=work)as directory:
+ # The completed SDK/scoped tree is intentionally retired after publication.
+ # Replay only needs temporary data under a surviving owned build directory.
+ temporary_root=work
+ while not temporary_root.is_dir():temporary_root=temporary_root.parent
+ with tempfile.TemporaryDirectory(prefix='packed-file-replay-',dir=temporary_root)as directory:
   temp=Path(directory);repository=temp/'repository';repository.mkdir()
   with zipfile.ZipFile(raw/'analysis-readers.zip')as z:
    assert z.testzip()is None;z.extractall(repository)

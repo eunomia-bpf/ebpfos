@@ -1,0 +1,4 @@
+archive,bytes,CRC,canonical_copies
+results/wk-agent-applications-20261019T051054Z/readers.zip,12378,pass,0
+results/wk-agent-applications-20261019T051054Z/consumed-inputs.zip,6038975,pass,0
+results/wk-agent-applications-20261019T051054Z/derived-build.zip,6081014,pass,0

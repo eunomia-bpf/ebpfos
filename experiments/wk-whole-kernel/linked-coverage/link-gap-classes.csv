@@ -2,4 +2,4 @@ cause,frozen_functions,currently_linked,remaining_unlinked
 entry_check,709,152,557
 linked,394,386,8
 missing_native_entry,338,1,337
-runtime_refusal,294,76,218
+runtime_refusal,294,77,217

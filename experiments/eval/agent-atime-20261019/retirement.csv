@@ -1,0 +1,13 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-agent-atime-20261019T041236Z/pilot/kvm/native-pilot,pushed file-loop analysis/key tables;exact packed output retained,32,135168,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/pilot/kvm/counted-pilot,pushed file-loop analysis/key tables;exact packed output retained,25,106496,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/measurement/kvm/native-after,pushed file-loop analysis/key tables;exact packed output retained,10413,42749952,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/measurement/kvm/counted,pushed file-loop analysis/key tables;exact packed output retained,10438,42852352,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/measurement/kvm/native-before,pushed file-loop analysis/key tables;exact packed output retained,10413,42749952,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/measurement/kvm/priced,pushed file-loop analysis/key tables;exact packed output retained,10432,42831872,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/native-noatime/kvm/native-noatime,pushed file-loop analysis/key tables;exact packed output retained,412,1695744,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/pilot-retained/kvm/native-pilot,pushed file-loop analysis/key tables;exact packed output retained,32,135168,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/pilot-retained/kvm/counted-pilot,pushed file-loop analysis/key tables;exact packed output retained,32,135168,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/pilot-retained-optimized/kvm/native-pilot,pushed file-loop analysis/key tables;exact packed output retained,32,135168,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-atime-20261019T041236Z/pilot-retained-optimized/kvm/counted-pilot,pushed file-loop analysis/key tables;exact packed output retained,57,237568,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-open-image-20261018T152115Z,older pushed census SDK including completed file-loop build;consumed scoped inputs compressed,10614,879652864,"allocated path bytes,not unique storage or net reclamation"

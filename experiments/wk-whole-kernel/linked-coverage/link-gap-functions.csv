@@ -1135,7 +1135,7 @@ __bpf_trace_mm_vmscan_kswapd_reclaim_fail,entry_check,preparation,native-entry: 
 __bpf_trace_mm_vmscan_kswapd_clear_hopeless,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __bpf_trace_mm_vmscan_direct_reclaim_begin_template,entry_check,preparation,emit: opaque_address_access,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 lruvec_unlock_irq,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
-lruvec_lru_size,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+lruvec_lru_size,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 shmem_writeout,entry_check,preparation,emit: logical_argument_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 shmem_file_open,entry_check,preparation,emit: logical_argument_layout,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 generic_setlease,entry_check,preparation,emit: logical_argument_layout,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,0

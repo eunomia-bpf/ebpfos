@@ -1,0 +1,13 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,resident_entry_select,8,1492461.5,1351869,1794269,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+counted,restore_or_native_noop,14,20504172.0,36950,108057816,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,2,452012675.0,363687140,540338210,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced,resident_entry_select,8,1514367.5,1330839,2028434,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+priced,restore_or_native_noop,14,26746820.5,34201,35627730,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,2,491267727.5,98360069,884175386,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-2,resident_entry_select,8,1410323.0,1333917,1902678,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+priced-2,restore_or_native_noop,14,28340157.5,32720,72333379,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-2,verify_materialize_link,2,928597311.0,739419177,1117775445,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-3,resident_entry_select,8,1436310.0,1319538,2307879,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+priced-3,restore_or_native_noop,14,28260287.0,30690,150894731,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-3,verify_materialize_link,2,368182596.0,301215228,435149964,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

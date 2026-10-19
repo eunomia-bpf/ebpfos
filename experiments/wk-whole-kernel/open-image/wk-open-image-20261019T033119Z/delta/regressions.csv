@@ -10,3 +10,11 @@ fair_server_pick_task,complete,1,0,types: checked NULL use: undefined pointer re
 amd_pmu_lbr_hw_config,complete,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#",98,V
 ds_clear_cea,own,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
 ds_clear_cea,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,5,V
+__get_wchan,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__get_wchan,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+smp_stop_nmi_callback,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+smp_stop_nmi_callback,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__sysvec_reboot,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+__sysvec_reboot,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+lapic_timer_broadcast,own,0,0,ownership: # must be referenced or trusted,9,U
+lapic_timer_broadcast,complete,0,0,ownership: # must be referenced or trusted,9,U

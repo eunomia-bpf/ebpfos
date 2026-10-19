@@ -1,0 +1,7 @@
+workload,probe_free_boots,matched_samples,min_boot_median_gain,max_boot_median_gain,wins_at_least_5pct,scope
+hash-unlocked,3,48,0.36172713309399795,0.3883039241233315,48,"three actual loaded placements;per-boot medians,not pooled causal controller effect"
+hash-locked,3,48,-0.036394500723167966,-0.0031671352986354373,0,"three actual loaded placements;per-boot medians,not pooled causal controller effect"
+sign-unlocked,3,48,0.007923320253429567,0.016689873881344408,1,"three actual loaded placements;per-boot medians,not pooled causal controller effect"
+sign-locked,3,48,-0.008840954096965836,-0.0014742693236303728,0,"three actual loaded placements;per-boot medians,not pooled causal controller effect"
+box-unlocked,3,48,0.010333390218318306,0.012277566428422149,1,"three actual loaded placements;per-boot medians,not pooled causal controller effect"
+box-locked,3,48,-0.010353802211728547,-0.0034156126530019426,0,"three actual loaded placements;per-boot medians,not pooled causal controller effect"

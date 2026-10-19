@@ -1,0 +1,3 @@
+stage,diagnostic,KVM_calls,repair,raw
+snapshot intake,unnecessary nonexistent runtime/errors.py reference,0,remove the nonexistent unused module from intake,host-preparation-failures.log.gz
+frozen transport import,No module named 'kvm_guest',0,preserve tools/kvm_guest.py at its relative source location,host-preparation-failures.log.gz

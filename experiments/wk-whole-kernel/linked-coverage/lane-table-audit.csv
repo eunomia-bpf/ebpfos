@@ -76,6 +76,10 @@ experiments/u-imports/automatic-storage-20261019/live/live/functions.csv,linked,
 experiments/u-imports/automatic-storage-20261019/live/outcomes.csv,linked,20,18,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
 experiments/u-imports/automatic-storage-20261019/new-links/live/functions.csv,linked,2,0,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
 experiments/u-imports/automatic-storage-20261019/new-links/outcomes.csv,linked,2,0,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
+experiments/u-imports/entry-address-words-20261019/after/live/functions.csv,linked,1,1,,
+experiments/u-imports/entry-address-words-20261019/after/outcomes.csv,linked,1,1,,
+experiments/u-imports/entry-address-words-20261019/combined/live/functions.csv,linked,8,8,,
+experiments/u-imports/entry-address-words-20261019/combined/outcomes.csv,linked,8,8,,
 experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv,linked,7,7,,
 experiments/u-imports/entry-registers-20261019/live-after/outcomes.csv,linked,7,7,,
 experiments/u-imports/entry-registers-20261019/live-before/live/functions.csv,linked,6,6,,

@@ -333,7 +333,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11772,__probestub_rss_stat,mm,kernel-src/include/trace/events/kmem.h,False,False,False,False,RT-batch-38;RT-named-distinct-components-20261018-01-data
 14067,__probestub_sb_clear_inode_writeback,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
 14065,__probestub_sb_mark_inode_writeback,include/trace/events,kernel-src/include/trace/events/writeback.h,False,True,False,False,RT-batch-38
-4241,__probestub_sched_compute_energy_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+4241,__probestub_sched_compute_energy_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 4239,__probestub_sched_cpu_capacity_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4237,__probestub_sched_dl_replenish_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4235,__probestub_sched_dl_server_start_tp,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -370,7 +370,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4173,__probestub_sched_waking,kernel/sched,kernel-src/include/trace/events/sched.h,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 12206,__probestub_set_migration_pte,mm,kernel-src/include/trace/events/migrate.h,False,False,False,False,RT-batch-38
 3155,__probestub_signal_deliver,include/trace/events,kernel-src/include/trace/events/signal.h,False,False,False,False,RT-batch-38
-3153,__probestub_signal_generate,kernel,kernel-src/include/trace/events/signal.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+3153,__probestub_signal_generate,kernel,kernel-src/include/trace/events/signal.h,False,False,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 11010,__probestub_skip_task_reaping,mm,kernel-src/include/trace/events/oom.h,False,False,False,False,RT-batch-38
 2972,__probestub_softirq_entry,include/trace/events,kernel-src/include/trace/events/irq.h,False,False,False,False,RT-batch-38
 2970,__probestub_softirq_exit,include/trace/events,kernel-src/include/trace/events/irq.h,False,False,False,False,RT-batch-38
@@ -452,10 +452,10 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 8299,__probestub_xdp_bulk_tx,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
 8297,__probestub_xdp_cpumap_enqueue,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-batch-38
 8295,__probestub_xdp_cpumap_kthread,open-boundary,kernel-src/include/trace/events/xdp.h,False,False,False,False,P-context-transfer-20261018;P-semantic-entry-20261018;P-unused-tail-20261018
-8293,__probestub_xdp_devmap_xmit,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+8293,__probestub_xdp_devmap_xmit,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 8291,__probestub_xdp_exception,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
-8289,__probestub_xdp_redirect,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
-8287,__probestub_xdp_redirect_err,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+8289,__probestub_xdp_redirect,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+8287,__probestub_xdp_redirect_err,kernel/bpf,kernel-src/include/trace/events/xdp.h,False,False,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 3009,__raise_softirq_irqoff,kernel,kernel-src/kernel/softirq.c,False,False,False,False,RT-batch-38
 13058,__register_binfmt,fs,kernel-src/fs/exec.c,False,True,False,False,RT-batch-38
 12388,__remove_shared_vm_struct,mm,kernel-src/mm/vma.c,False,False,True,True,P-native-conditional-20261017
@@ -761,7 +761,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4680,account_guest_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4687,account_idle_ticks,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4684,account_idle_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-13087,account_pipe_buffers,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data;WK-ready-entry-round4
+13087,account_pipe_buffers,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-named-callback-source-20261019-01-data;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-manifest-providers-20261019-01-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data;WK-ready-entry-round4
 4686,account_process_tick,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,True,True,P-binding-class-20261018;RT-batch-38;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial;SCH-cpu-offset-joins;WK-EV364
 4683,account_steal_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4681,account_system_index_time,kernel/sched,kernel-src/kernel/sched/cputime.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -1061,7 +1061,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13556,bad_inode_mknod,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13547,bad_inode_permission,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13549,bad_inode_readlink,fs,kernel-src/fs/bad_inode.c,False,True,False,False,WK-caller-input-replay
-13557,bad_inode_rename2,fs,kernel-src/fs/bad_inode.c,False,True,False,False,U-entry-registers-20261019-live-after
+13557,bad_inode_rename2,fs,kernel-src/fs/bad_inode.c,False,True,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after
 13555,bad_inode_rmdir,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13565,bad_inode_set_acl,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
 13558,bad_inode_setattr,fs,kernel-src/fs/bad_inode.c,False,True,False,False,RT-batch-38
@@ -2300,6 +2300,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11204,lru_add_drain_all,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-38;WK-ready-mm
 11206,lru_add_drain_per_cpu,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-38;WK-ready-mm
 11207,lru_cache_disable,mm,kernel-src/mm/swap.c,False,False,False,False,RT-batch-38;WK-ready-mm
+11353,lruvec_lru_size,mm,kernel-src/mm/vmscan.c,False,False,False,False,U-entry-address-words-20261019-after;U-entry-address-words-20261019-combined
 13768,m_stop,fs,kernel-src/fs/namespace.c,False,True,False,False,WK-ready-entry-round4
 1871,mach_reboot_fixups,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-38
 1879,machine_emergency_restart,arch/x86/kernel,kernel-src/arch/x86/kernel/reboot.c,False,False,False,False,RT-batch-38
@@ -2386,7 +2387,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 4979,mutex_is_locked,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,RT-batch-38
 4971,mutex_lock_killable,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,RT-batch-38
 4966,mutex_spin_on_owner,kernel/locking,kernel-src/kernel/locking/mutex.c,False,False,False,False,RT-batch-38
-17833,n_null_read,drivers/tty,kernel-src/drivers/tty/n_null.c,False,False,False,False,U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
+17833,n_null_read,drivers/tty,kernel-src/drivers/tty/n_null.c,False,False,False,False,U-entry-address-words-20261019-combined;U-entry-registers-20261019-live-after;U-entry-registers-20261019-live-before
 17834,n_null_write,drivers/tty,kernel-src/drivers/tty/n_null.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 14722,name_to_int,fs/proc,kernel-src/fs/proc/util.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 1997,native_apic_icr_read,arch/x86/kernel/apic,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,False,RT-batch-38
@@ -2588,7 +2589,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 13086,pipe_double_lock,fs,kernel-src/fs/pipe.c,False,True,False,False,U-object-writers-20261018
 13076,pipe_lock,fs,kernel-src/fs/pipe.c,False,True,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data
 18390,pipe_to_null,drivers/char,kernel-src/drivers/char/mem.c,False,False,False,False,RT-batch-38
-13075,pipe_unlock,fs,kernel-src/fs/pipe.c,False,True,True,True,RT-named-file-abi-data;RT-named-file-arrivals-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
+13075,pipe_unlock,fs,kernel-src/fs/pipe.c,False,True,True,True,RT-named-callback-source-20261019-01-data;RT-named-file-abi-data;RT-named-file-arrivals-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-manifest-providers-20261019-01-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
 20277,pit_next_event,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-38
 20276,pit_set_oneshot,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-38
 20278,pit_set_periodic,drivers/clocksource,kernel-src/drivers/clocksource/i8253.c,False,False,False,False,RT-batch-38
@@ -2889,7 +2890,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6321,round_jiffies_relative,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-38
 6320,round_jiffies_up,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-38
 6319,round_jiffies_up_relative,kernel/time,kernel-src/kernel/time/timer.c,False,False,False,False,RT-batch-38
-13113,round_pipe_size,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
+13113,round_pipe_size,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38;RT-named-callback-source-20261019-01-data;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-manifest-providers-20261019-01-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
 6114,round_up_default_nslabs,kernel/dma,kernel-src/kernel/dma/swiotlb.c,False,False,False,False,RT-batch-38
 4471,rq_offline_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4470,rq_online_fair,kernel/sched,kernel-src/kernel/sched/fair.c,True,False,False,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
@@ -3085,7 +3086,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 10397,static_call_force_reinit,kernel,kernel-src/kernel/static_call_inline.c,False,False,False,False,RT-batch-38
 989,stop_nmi,arch/x86/kernel,kernel-src/arch/x86/kernel/nmi.c,False,False,False,False,RT-batch-38
 17650,stop_tty,drivers/tty,kernel-src/drivers/tty/tty_io.c,False,False,False,False,RT-batch-38
-12781,stream_open,fs,kernel-src/fs/open.c,False,True,False,False,RT-named-entry-classes-20261018-02-data-logical;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
+12781,stream_open,fs,kernel-src/fs/open.c,False,True,False,False,RT-named-callback-source-20261019-01-data;RT-named-entry-classes-20261018-02-data-logical;RT-named-manifest-providers-20261019-01-data;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
 5923,strict_work_handler,kernel/rcu,kernel-src/kernel/rcu/tree.c,False,False,False,False,RT-batch-38
 4870,sugov_effective_cpu_perf,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 4850,sugov_get_util,kernel/sched,kernel-src/kernel/sched/cpufreq_schedutil.c,True,False,False,False,P-boundary-composition;P-cold-entry-selection-20261017;RT-batch-38;WK-EV364
@@ -3203,8 +3204,8 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9035,tnum_overlap,kernel/bpf,kernel-src/kernel/bpf/tnum.c,False,False,False,False,P-record-registers-20261018
 9048,tnum_step,kernel/bpf,kernel-src/kernel/bpf/tnum.c,False,False,False,True,P-record-registers-20261018
 4397,to_ratio,kernel/sched,kernel-src/kernel/sched/core.c,True,False,False,False,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-13089,too_many_pipe_buffers_hard,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
-13088,too_many_pipe_buffers_soft,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
+13089,too_many_pipe_buffers_hard,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38;RT-named-callback-source-20261019-01-data;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-manifest-providers-20261019-01-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
+13088,too_many_pipe_buffers_soft,fs,kernel-src/fs/pipe.c,False,True,False,False,RT-batch-38;RT-named-callback-source-20261019-01-data;RT-named-distinct-components-20261018-01-data;RT-named-functional-provider-class-20261019-01-data-baseline;RT-named-functional-provider-class-20261019-01-data-complete;RT-named-functional-provider-class-20261019-01-data-final;RT-named-manifest-providers-20261019-01-data;RT-named-pipe-compiler-refresh-20261018-01-data-baseline;RT-named-pipe-compiler-refresh-20261018-01-data-imports71;RT-named-pipe-imports-20261018-01-data;RT-named-pipe-imports-20261018-01-data-fifo;RT-named-provider-wave-20261019-01-data;RT-named-source-interfaces-20261019-01-data
 1682,topology_hotunplug_apic,arch/x86/kernel/cpu,kernel-src/arch/x86/kernel/cpu/topology.c,False,False,False,False,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 18957,topology_is_visible,drivers/base,kernel-src/drivers/base/topology.c,False,False,False,True,RT-gap-batch-06
 18975,topology_set_cpu_scale,drivers/base,kernel-src/drivers/base/topology.c,False,False,False,False,RT-gap-batch-06
