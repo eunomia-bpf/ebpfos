@@ -89,7 +89,10 @@ distinction and own-body/complete-load distinction; they claim no execution.
 When refreshing original C with a relocated source tree,use `--source-tree TREE`
 alongside the configured C manifest and `--source-plugin`. Saved source include
 paths,forced headers and prefix maps move with that tree;generated configuration
-headers remain in the saved build. This prevents a fresh C file from silently
+headers remain in the saved build. Kbuild's saved absolute C input/relative object
+pair locates the old root even if an archived build lost its source symlink or
+that link points elsewhere. Other recipes use their existing source anchor;
+an unlocatable refresh refuses. This prevents a fresh C file from silently
 using stale source headers. Retained bitcode keeps its strict image/layout
 checks;this option does not make an old layout acceptable.
 

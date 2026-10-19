@@ -1,0 +1,2 @@
+selected_roots,compiled_before,compiled_after,admitted_before,admitted_after,task_exports_running,new_names,KVM_boots,input_diagnostic_boots,load_options_diagnostic_boots,admission_boots,workload_boots,CLI_batches,checked_query_results,compatibility_checks,unmap_checks,open_checks,compiled_calls,CLI_calls,retired_candidate_IDs,per_call_cost,new_application_price,host_tests_passed,baseline_host_regressions,full_PoCs_5_6,next_barrier
+5,4,5,4,4,2,0,12,2,4,4,2,20,1080,64,36,64,1208,1136,10,unmeasured,False,57,2,unaccepted,current->mm reference/trust at native trace call

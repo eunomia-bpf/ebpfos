@@ -1,0 +1,13 @@
+phase,arm,scope,serial,QEMU_rc,launch_rc
+setup-attempt,source-load,diagnostic:initial source/image setup,setup-attempt/source-providers/verify/kvm/named-source-list.serial.gz,0,
+setup-attempt,source-load,diagnostic:initial source/image setup,setup-attempt/verify/kvm/named-source-list.serial.gz,0,
+before,source-load,diagnostic:old libbpf load options,before/source-providers/verify/kvm/named-source-list.serial.gz,0,
+before,source-load,diagnostic:old libbpf load options,before/verify/kvm/named-source-list.serial.gz,0,
+after,source-load,diagnostic:old libbpf load options,after/source-providers/verify/kvm/named-source-list.serial.gz,0,
+after,source-load,diagnostic:old libbpf load options,after/verify/kvm/named-source-list.serial.gz,0,
+before-checked,source-load,complete-load admission,before-checked/source-providers/verify/kvm/named-source-list.serial.gz,0,
+before-checked,source-load,complete-load admission,before-checked/verify/kvm/named-source-list.serial.gz,0,
+after-checked,source-load,complete-load admission,after-checked/source-providers/verify/kvm/named-source-list.serial.gz,0,
+after-checked,source-load,complete-load admission,after-checked/verify/kvm/named-source-list.serial.gz,0,
+runtime,native,separate native differential and live component,native-serial.log.gz,,0
+runtime,compiled,separate native differential and live component,compiled-serial.log.gz,,0

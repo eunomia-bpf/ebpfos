@@ -1,0 +1,33 @@
+phase,function,status,stage,reason,component_functions
+before-checked,vm_munmap,emitted,prepared,,
+before-checked,__x64_sys_munmap,emitted,prepared,,
+before-checked,ksys_mmap_pgoff,native,emit,emit: native_register_limit,
+before-checked,__x64_sys_mmap,emitted,prepared,,
+before-checked,__vm_munmap,native,kernel-globals,"Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":59193,""storage_view"":false,""symbol"":""__tracepoint_mmap_lock_start_locking"",""value"":59193,""var"":28642},{""status"":""typed kernel symbol"",""storage"":59193,""storage_view"":false,""symbol"":""__tracepoint_mmap_lock_acquire_returned"",""value"":59193,""var"":28640},{""status"":""typed kernel symbol"",""storage"":59193,""storage_view"":false,""symbol"":""__tracepoint_mmap_lock_released"",""value"":59193,""var"":28641}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-writer/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-writer/before/compile/1/constant-data.bc -o /workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-writer/before/compile/1/kernel-globals.bc
+ #0 0x0000731ec64cd3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000731ec64cb4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000731ec64cdb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000731ec52d7330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000731ec5330b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000731ec52d727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000731ec52ba8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000731ec64250c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000731ec6424efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x0000731ec2e0785a (/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-writer/compiler/kernel-globals.so+0x3085a)
+#10 0x0000731ec6655261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005de770f46a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005de770f53411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000731ec52bc1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000731ec52bc28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005de770f40705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",
+after-checked,vm_munmap,emitted,prepared,,
+after-checked,__x64_sys_munmap,emitted,prepared,,
+after-checked,ksys_mmap_pgoff,native,emit,emit: native_register_limit,
+after-checked,__x64_sys_mmap,emitted,prepared,,
+after-checked,__vm_munmap,native,admission,R1 must be referenced or trusted,

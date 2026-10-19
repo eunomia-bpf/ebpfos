@@ -1,0 +1,6 @@
+applied,errno,function,reason,stage,candidate,preparation_reason,preparation_stage
+False,-2,vm_munmap,task_entry_unavailable,cold_link,,,
+False,-125,__x64_sys_munmap,component_incomplete,current_image_verified,4,,
+False,-2,ksys_mmap_pgoff,not_verified_current_image,catalog,,emit: native_register_limit,emit
+False,-125,__x64_sys_mmap,component_incomplete,current_image_verified,5,,
+False,-2,__vm_munmap,not_verified_current_image,catalog,,R1 must be referenced or trusted,admission

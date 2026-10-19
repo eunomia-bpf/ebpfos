@@ -24,7 +24,22 @@ def configured_command(build, command, *, source_root=None):
     if source_root is not None:
         # Keep generated configuration includes relative to the saved build,
         # but move source headers and forced includes with the refreshed C TU.
-        previous = str((build / "source").resolve()) + "/"
+        # A restored build may omit its source symlink. Kbuild records an
+        # absolute input and a source-relative object path; use that pair to
+        # recover the original root before replacing any include option.
+        original = Path(argv[-1])
+        output = Path(argv[argv.index("-o") + 1]) if "-o" in argv else None
+        relative = output.with_suffix(original.suffix) if output else None
+        if (original.is_absolute() and relative is not None and
+                not relative.is_absolute() and ".." not in relative.parts and
+                output.suffix == ".o" and original.suffix == ".c" and
+                original.parts[-len(relative.parts):] == relative.parts):
+            previous_root = original.parents[len(relative.parts) - 1]
+        elif (build / "source").exists():
+            previous_root = (build / "source").resolve()
+        else:
+            raise ValueError("cannot locate saved source root for header refresh")
+        previous = str(previous_root) + "/"
         current = str(source_root.resolve()) + "/"
         source_options = ("-I", "-isystem", "-iquote", "-fmacro-prefix-map=",
                           "-fdebug-prefix-map=")

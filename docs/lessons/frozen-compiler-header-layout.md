@@ -1200,6 +1200,17 @@ configuration;the ordinary full-layout check andchecked read producer then
 work without granting storage rights. The matched two-helper cut compiles 1→2
 but admits 0:missing checked native imports remain. Keep that boundary result
 separate from the six-boot, two-export application-benefit measurement.
+The subsequent [restored-build repair](../../experiments/rt-live/memory-writer-20261019-01-analysis.md)
+reproduces that same176/178 mismatch even with --source-tree:the archived build
+lost its source symlink,so the old rebaser could not locate the saved includes.
+Recover the old root from Kbuild's actual absolute C input/relative object pair;
+retain generated build includes. A matched five-root cut compiles4→5 with unchanged
+4 admissions;the real next failure is untrusted current->mm at a native trace call.
+Its first load attempts also linked an old libbpf whose load-options object is
+shorter than the authority callback requires. Keep those EOPNOTSUPP attempts;
+reverify the identical objects with the matching library rather than weakening
+or omitting authority. Two current native/compiled runtime boots then pass the
+shared two-export workload;neither repair is new writer ownership or a headline gain.
 
 
 October19 [resumed native image/CSVs](../../experiments/p-asm-files/split-records-20261019/analysis.md): --resume reuses compiled objects,butthe ordinary relinker still needs a fresh --image-output. LLVM ar also retains omitted members when updating an existing archive: expanding an entry-reservation TU set left old separate objects beside their new aggregate,causing duplicate native definitions. Recreate both derived native/initcall archives before populating them. A real expanded-set relink control passes;the prior image andcanonical inputs remain untouched.

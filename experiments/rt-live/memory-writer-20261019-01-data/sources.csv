@@ -1,0 +1,26 @@
+phase,function,compiled,compiler_stage,admitted,load_rc,stop,compiled_providers,object_sha256
+setup-attempt,__vm_munmap,False,source-intake,False,,configured source has no retained definition: __vm_munmap,,
+setup-attempt,vm_munmap,True,ready,False,-95,[20] VAR dummy_ksym type_id=6 linkage=1,,cd8445b175adda3061c2a58c89c2cadd98ae456600ebc924768521bb45a848a7
+setup-attempt,__x64_sys_munmap,True,ready,False,-95,[32] VAR dummy_ksym type_id=20 linkage=1,,9bfdcd0df76cc32e9b34f6b1304d62a693085b75817c80069c328c339cd27236
+setup-attempt,__x64_sys_mmap,True,ready,False,-2,libbpf: failed to find BTF for extern 'fget' [26] section: -2,ksys_mmap_pgoff,2b5bbaaaca5245450c577232c6cdf68d645440132c78c59654e7f69ab33a8df8
+setup-attempt,ksys_mmap_pgoff,True,ready,False,-2,libbpf: failed to find BTF for extern 'fget' [9] section: -2,,00e6d79bb92afbd01e90fa01371e3e7d891caa4351c6f45e88cb99165c34754e
+before,__vm_munmap,False,kernel-globals,False,,Per-CPU original symbols: 0 matching storage layouts,,
+before,vm_munmap,True,ready,False,-95,[20] VAR dummy_ksym type_id=6 linkage=1,,cd8445b175adda3061c2a58c89c2cadd98ae456600ebc924768521bb45a848a7
+before,__x64_sys_munmap,True,ready,False,-95,[32] VAR dummy_ksym type_id=20 linkage=1,,47a20bf992e817e71a7ce2164e4c097d57fbdf9321364ad9dfe44c07a784d12b
+before,__x64_sys_mmap,True,ready,False,-95,[115] VAR dummy_ksym type_id=35 linkage=1,ksys_mmap_pgoff,bbed511e4340db651af27a1abf6d7369005bc14425c43a891e179a03b3dcc2d8
+before,ksys_mmap_pgoff,True,ready,False,-95,[99] VAR dummy_ksym type_id=18 linkage=1,,25fc36ab4161f8e4262a53244afb409899243fb96f59b8dc511f5db5f742fb30
+after,vm_munmap,True,ready,False,-95,wr_invalid val=0,__vm_munmap,fb4c060adefac3b19a3b6e74319bdfde4e9aeb6e7f0faaeb1b87f988986f73b1
+after,__vm_munmap,True,ready,False,-95,wr_invalid val=0,,eda228d164afe60e1b731b3827c7f19258957a1b23aed02926c87dbf4e2b3ea3
+after,__x64_sys_munmap,True,ready,False,-95,wr_invalid val=0,__vm_munmap,29d01834779fcceb8492539d71e3aa254f4419dd67c5bb042fb93ef30ab29ac1
+after,__x64_sys_mmap,True,ready,False,-95,[115] VAR dummy_ksym type_id=35 linkage=1,ksys_mmap_pgoff,10441195b5643abcd534e774cf10c80e6f325ef10b53195cc44f5889b705cd1c
+after,ksys_mmap_pgoff,True,ready,False,-95,[99] VAR dummy_ksym type_id=18 linkage=1,,c2d31692611362958e5cc62a261ed4c403592488ae13ca7c8746ff5e3249251a
+before-checked,__vm_munmap,False,kernel-globals,False,,Per-CPU original symbols: 0 matching storage layouts,,
+before-checked,vm_munmap,True,ready,True,0,,,cd8445b175adda3061c2a58c89c2cadd98ae456600ebc924768521bb45a848a7
+before-checked,__x64_sys_munmap,True,ready,True,0,,,47a20bf992e817e71a7ce2164e4c097d57fbdf9321364ad9dfe44c07a784d12b
+before-checked,__x64_sys_mmap,True,ready,True,0,,ksys_mmap_pgoff,bbed511e4340db651af27a1abf6d7369005bc14425c43a891e179a03b3dcc2d8
+before-checked,ksys_mmap_pgoff,True,ready,True,0,,,25fc36ab4161f8e4262a53244afb409899243fb96f59b8dc511f5db5f742fb30
+after-checked,vm_munmap,True,ready,True,0,,,21b0e28e643c5c85c11b89d039f13ce7c165b587d03232105dfd7cd1f77d1652
+after-checked,__vm_munmap,True,ready,False,-22,R1 must be referenced or trusted,,eda228d164afe60e1b731b3827c7f19258957a1b23aed02926c87dbf4e2b3ea3
+after-checked,__x64_sys_munmap,True,ready,True,0,,,b3aa5ee462b1fadc0ed75554ff2cfe78fc91e79857812d17e717a5ee9f65de68
+after-checked,__x64_sys_mmap,True,ready,True,0,,ksys_mmap_pgoff,10441195b5643abcd534e774cf10c80e6f325ef10b53195cc44f5889b705cd1c
+after-checked,ksys_mmap_pgoff,True,ready,True,0,,,c2d31692611362958e5cc62a261ed4c403592488ae13ca7c8746ff5e3249251a

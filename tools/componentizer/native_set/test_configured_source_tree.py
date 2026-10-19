@@ -49,6 +49,43 @@ class ConfiguredSourceTreeTests(unittest.TestCase):
             self.assertIn(argv[1], changed)
             self.assertIn('-I' + str(build / 'fresh/include'), changed)
 
+    def test_restored_kbuild_without_source_link_refreshes_actual_headers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build, old, new = [root / name for name in ['build', 'old', 'new']]
+            (build / 'mm').mkdir(parents=True)
+            (build / 'include').mkdir()
+            (build / 'include/config.h').write_text('#define CONFIG_VALUE 100\n')
+            for tree, value in [(old, 1), (new, 40)]:
+                (tree / 'include').mkdir(parents=True)
+                (tree / 'mm').mkdir()
+                (tree / 'include/value.h').write_text('#define VALUE ' + str(value) + '\n')
+                (tree / 'include/forced.h').write_text('#define FORCED 2\n')
+                (tree / 'mm/unit.c').write_text('#include <value.h>\n#include <config.h>\nint value(void) { return VALUE + FORCED + CONFIG_VALUE; }\n')
+            argv = ['clang-18', '-nostdinc', '-I' + str(old / 'include'), '-I./include',
+                    '-include', str(old / 'include/forced.h'), '-fdebug-prefix-map=' + str(old) + '/=',
+                    '-c', '-o', 'mm/unit.o', str(old / 'mm/unit.c')]
+            (build / 'mm/.unit.o.cmd').write_text('savedcmd := ' + shlex.join(argv) + '\n')
+            # A stale or missing build/source link must not select other headers.
+            for anchor in [None, root / 'unrelated']:
+                if anchor is not None:
+                    anchor.mkdir();(build / 'source').symlink_to(anchor)
+                changed = configured_command(build, Path('mm/.unit.o.cmd'), source_root=new)
+                self.assertIn('-I' + str(new / 'include'), changed)
+                self.assertIn(str(new / 'include/forced.h'), changed)
+                self.assertIn('-I./include', changed)
+                result = subprocess.run([*changed, '-S', '-emit-llvm', '-O2', '-o', 'result.ll'], cwd=build, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('ret i32 142', (build / 'result.ll').read_text())
+
+    def test_missing_anchor_with_non_kbuild_input_refuses_instead_of_stale_headers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            build = Path(directory)
+            argv = ['clang-18', '-I/old/include', '-c', '-o', 'different.o', '/old/mm/unit.c']
+            (build / 'unit.cmd').write_text('savedcmd := ' + shlex.join(argv) + '\n')
+            with self.assertRaisesRegex(ValueError, 'saved source root'):
+                configured_command(build, Path('unit.cmd'), source_root=build / 'new')
+
 
 if __name__ == '__main__':
     unittest.main()
