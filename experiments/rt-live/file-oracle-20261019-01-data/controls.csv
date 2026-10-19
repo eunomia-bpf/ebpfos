@@ -1,0 +1,2 @@
+command,tests,result,scope
+python3 -m unittest runtime.test_native_oracle runtime.test_task_workload runtime.test_failure_rollback,33,pass,host process and actual compact-receipt diagnostics; separate from KVM

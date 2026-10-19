@@ -3059,3 +3059,31 @@ The [shared mutable-file trial](../rt-live/file-trial-20261019-01-analysis.md)
 uses three original syscall entries and two same-source resident copies, with
 one inherited memfd/alias graph and separately run native Linux. It checks both
 failed-trial version attribution and subsequent restored-version execution.
+
+
+A synchronous named exec can use actual output from the separate native boot:
+
+```json
+{"op":"exec","argv":["/client"],"stdout":"/output/client.stdout","native_stdout":"client.stdout","rollback_on_failure":true}
+```
+
+Use this request in the ordinary `tools/rt.py run --plan PLAN --work WORK --out
+RESULTS` session. `native_stdout` names an exported native-arm file relative to
+its output directory. The common runner executes native first, then stages its
+exact bytes as `expected_stdout` in the compiled guest. Plans with this dependency
+serialize the boots; other plans keep guest concurrency. Comparison occurs after
+the owned process tree drains. An output-only mismatch returns -EBADMSG(-74),
+with the original `workload_errno:0` and `wait_status:0`; task-scoped
+`rollback_on_failure` uses the ordinary journal restoration. A matching result
+keeps the selected view. Spawn rejects an oracle; global exec supports comparison
+but continues to refuse automatic task rollback. This compares captured native
+output, not native execution inside the compiled guest.
+
+The reply exports checked/equal and both byte counts. The host reader also checks
+the exported bytes. This requires deterministic outputs at the chosen workload
+boundary; nondeterministic output needs an existing workload-level normalization
+before it is selected as an exact oracle. The [file-oracle KVM case](../rt-live/file-oracle-20261019-01-analysis.md)
+includes a deliberately wrong-reference negative control with successful process
+exit, actual restoration and subsequent shared-file work. Completed effects are
+retained. The control establishes the failure path, not an observed faulty
+compiled algorithm or a performance benefit.

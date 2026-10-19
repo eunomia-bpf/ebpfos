@@ -1,0 +1,9 @@
+run,phase,native_ns,compiled_ns,ratio,scope
+matched,00-before,22052372,17277058,0.7834557661189463,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+matched,01-trial,18027191,14328626,0.7948340925660575,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+matched,02-after,12956619,13090020,1.010295973046672,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+matched,03-native,11295047,9569934,0.8472681875515878,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+mismatch,00-before,19679760,32377381,1.6452121875470027,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+mismatch,01-trial,20401415,13747599,0.6738551713202247,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+mismatch,02-after,15354537,13440582,0.8753492208850062,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"
+mismatch,03-native,13095700,9128142,0.6970335300900296,"whole transaction loops, entry-count observer attached; includes contention/checks; no binding-cost or policy-benefit claim"

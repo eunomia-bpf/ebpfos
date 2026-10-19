@@ -1,0 +1,13 @@
+session,function,version,slot,rc
+0,__x64_sys_ftruncate,1,0,0
+0,__x64_sys_fallocate,1,1,0
+0,__x64_sys_fsync,1,2,0
+0,__x64_sys_ftruncate,2,16,0
+0,__x64_sys_fallocate,2,17,0
+0,__x64_sys_fsync,2,18,0
+1,__x64_sys_ftruncate,1,0,0
+1,__x64_sys_fallocate,1,1,0
+1,__x64_sys_fsync,1,2,0
+1,__x64_sys_ftruncate,2,16,0
+1,__x64_sys_fallocate,2,17,0
+1,__x64_sys_fsync,2,18,0

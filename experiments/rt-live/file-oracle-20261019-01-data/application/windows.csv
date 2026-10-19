@@ -1,0 +1,17 @@
+run,arm,phase,transactions,owner_switches,overlap_ns,makespan_ns,sequence
+matched,native,00-before,1024,587,15481061,22052372,1024
+matched,native,01-trial,1024,813,14277946,18027191,2048
+matched,native,02-after,1024,437,7224295,12956619,3072
+matched,native,03-native,1024,417,5816276,11295047,4096
+matched,compiled,00-before,1024,898,16126944,17277058,1024
+matched,compiled,01-trial,1024,973,13755174,14328626,2048
+matched,compiled,02-after,1024,791,11407644,13090020,3072
+matched,compiled,03-native,1024,375,5195070,9569934,4096
+mismatch,native,00-before,1024,701,14485849,19679760,1024
+mismatch,native,01-trial,1024,880,19672149,20401415,2048
+mismatch,native,02-after,1024,821,14226963,15354537,3072
+mismatch,native,03-native,1024,479,6949628,13095700,4096
+mismatch,compiled,00-before,1024,767,28686894,32377381,1024
+mismatch,compiled,01-trial,1024,641,9879419,13747599,2048
+mismatch,compiled,02-after,1024,811,11880315,13440582,3072
+mismatch,compiled,03-native,1024,971,8914166,9128142,4096

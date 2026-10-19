@@ -44,6 +44,14 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    if job is not None and reply.get('errno')!=-16:raise RuntimeError('exec overlapped owned background process tree')
    if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')
+   if 'expected_stdout'in command and reply.get('pid') and reply.get('children_drained')is True:
+    differential=reply.get('differential')
+    if not isinstance(differential,dict)or differential.get('checked')is not True:
+     raise RuntimeError('missing completed workload differential')
+    if differential.get('equal')is not True and reply.get('errno')==0:
+     raise RuntimeError('mismatched workload acknowledged success')
+    if reply.get('errno')==-74 and (differential.get('equal')is not False or reply.get('workload_errno')!=0):
+     raise RuntimeError('invalid output-only differential failure')
    undo=reply.get('failure_rollback')
    if undo is None:
     if scope=='task'and command.get('rollback_on_failure')is True and reply.get('errno') and reply.get('errno')!=-130:

@@ -53,6 +53,28 @@ int main(int argc,char **argv){RtLinkWorkload work;std::string line;
   p,r=self.start();marker=r/'descendant';tail="child=os.fork();"+"\nif child==0:\n os.setsid();time.sleep(.1);open("+repr(str(marker))+",'w').write('drained');os._exit(0)\nos._exit(0)"
   self.assertEqual(self.command(p,op='spawn',argv=self.ready(tail),stdout=str(r/'job'),ready=True)['errno'],0);self.close(p);self.assertEqual(marker.read_text(),'drained')
 
+
+ def test_output_oracle_preserves_binary_bytes(self):
+  p,r=self.start();oracle=r/'oracle';oracle.write_bytes(b'zero\0tail\n')
+  row=self.command(p,op='exec',argv=['python3','-c',"import os;os.write(1,b'zero\\0tail\\n')"],stdout=str(r/'job'),expected_stdout=str(oracle))
+  self.assertEqual(row['errno'],0);self.assertTrue(row['differential']['equal']);self.assertEqual(row['workload_errno'],0);self.close(p)
+ def test_successful_exit_with_wrong_output_is_failure(self):
+  p,r=self.start();oracle=r/'oracle';oracle.write_text('native\n')
+  row=self.command(p,op='exec',argv=['/bin/echo','wrong'],stdout=str(r/'job'),expected_stdout=str(oracle))
+  self.assertEqual(row['errno'],-74);self.assertEqual(row['wait_status'],0);self.assertEqual(row['workload_errno'],0);self.assertTrue(row['children_drained']);self.assertFalse(row['differential']['equal']);self.close(p)
+ def test_oracle_checks_after_detached_descendant_drains(self):
+  p,r=self.start();oracle=r/'oracle';oracle.write_text('late\n')
+  child="import os,time;pid=os.fork();\nif pid==0:\n os.setsid();time.sleep(.05);os.write(1,b'late\\n');os._exit(0)\nos._exit(0)"
+  row=self.command(p,op='exec',argv=['python3','-c',child],stdout=str(r/'job'),expected_stdout=str(oracle))
+  self.assertEqual(row['errno'],0);self.assertTrue(row['children_drained']);self.assertTrue(row['differential']['equal']);self.close(p)
+ def test_bad_oracle_cannot_start_a_workload(self):
+  p,r=self.start()
+  for value in [123,str(r/'missing')]:
+   row=self.command(p,op='exec',argv=['true'],stdout=str(r/'job'),expected_stdout=value)
+   self.assertLess(row['errno'],0);self.assertNotIn('pid',row)
+  oracle=r/'oracle';oracle.write_text('')
+  self.assertEqual(self.command(p,op='spawn',argv=['true'],stdout=str(r/'job'),expected_stdout=str(oracle))['errno'],-22);self.close(p)
+
 class BackgroundReceipts(unittest.TestCase):
  def check(self,commands,replies,scope='task'):
   from runtime.transactions import check_replies

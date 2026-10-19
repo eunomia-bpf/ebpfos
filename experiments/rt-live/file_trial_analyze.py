@@ -9,7 +9,7 @@ def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--runs',nargs='+',default=['observed-history','cost-history']);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- processes=[];jobs=[];windows=[];rollbacks=[];distributions=[];admissions=[];commands=[]
+ processes=[];jobs=[];windows=[];rollbacks=[];distributions=[];admissions=[];commands=[];differentials=[]
  phases=['00-before','01-trial','02-after','03-native']
  for run in a.runs:
   root=a.raw/run;plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root)
@@ -21,8 +21,13 @@ def main():
     commands.append(dict(run=run,session=session,command=i,request=json.dumps(requests[i]),reply=json.dumps(r)))
     if r['op']=='link':
      admissions.extend(dict(run=run,session=session,command=i,**f)for f in r['functions'])
+    if 'differential'in r:
+     d=r['differential'];assert d['checked']is True and r['children_drained']is True
+     assert d['equal']==(r['errno']==0);assert r['workload_errno']==0 and r['wait_status']==0
+     differentials.append(dict(run=run,session=session,command=i,pid=r['pid'],**d))
     if 'failure_rollback'in r:
-     undo=r['failure_rollback'];assert session==0 and r['errno']==-10 and r['wait_status']==7*256 and r['children_drained']is True
+     undo=r['failure_rollback'];assert session==0 and r['errno']in [-10,-74] and r['children_drained']is True
+     assert r['wait_status']==(7*256 if r['errno']==-10 else 0)
      assert undo['errno']==0 and undo['history_depth']==1 and len(undo['bindings'])==3
      assert {b['version']for b in undo['bindings']}=={1}
      rollbacks.append(dict(run=run,session=session,pid=r['pid'],workload_errno=r['errno'],wait_status=r['wait_status'],children_drained=r['children_drained'],rollback_errno=undo['errno'],history_depth=undo['history_depth'],versions=json.dumps(undo['bindings'])))
@@ -48,8 +53,7 @@ def main():
     changes=sum(x[1]!=y[1]for x,y in zip(order,order[1:]));switches.append(changes)
     windows.append(dict(run=run,arm=arm,phase=phase,transactions=2*n,owner_switches=changes,overlap_ns=min(x[1]for x in spans)-max(x[0]for x in spans),makespan_ns=max(x[1]for x in spans)-min(x[0]for x in spans),sequence=2*(stage+1)*n))
    assert len(identities)==1 and max(switches)>1
- assert len(rollbacks)==len(a.runs)
- summary=dict(eligible_boots=2*len(a.runs),transactions=len(jobs),checks=sum(int(x['checks'])for x in processes),stdout_comparisons=8*len(a.runs),automatic_rollbacks=len(rollbacks),roots=3,new_linked_names=0,scope='same-source wrappers with checked native state-changing helpers; code rollback preserves committed file effects')
- for name,data in [('processes',processes),('jobs',jobs),('windows',windows),('rollbacks',rollbacks),('distributions',distributions),('admissions',admissions),('commands',commands),('summary',[dict(metric=k,value=v)for k,v in summary.items()])]:table(a.out,name,data)
+ summary=dict(eligible_boots=2*len(a.runs),transactions=len(jobs),checks=sum(int(x['checks'])for x in processes),stdout_comparisons=8*len(a.runs),automatic_rollbacks=len(rollbacks),in_guest_comparisons=len(differentials),in_guest_matches=sum(d['equal']for d in differentials),in_guest_mismatches=sum(not d['equal']for d in differentials),roots=3,new_linked_names=0,scope='same-source wrappers with checked native state-changing helpers; code rollback preserves committed file effects')
+ for name,data in [('processes',processes),('jobs',jobs),('windows',windows),('rollbacks',rollbacks),('distributions',distributions),('admissions',admissions),('commands',commands),*([('differentials',differentials)]if differentials else[]),('summary',[dict(metric=k,value=v)for k,v in summary.items()])]:table(a.out,name,data)
  print(json.dumps(summary))
 if __name__=='__main__':main()

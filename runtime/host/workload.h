@@ -7,7 +7,7 @@
 // must not steal its children. Task view changes affect only this service;
 // the running tree retains the immutable view inherited at fork.
 class RtLinkWorkload {
- pid_t child=0;std::string output,directory;
+ pid_t child=0;std::string output,directory,expected;bool compare_output=false;
  llvm::json::Object reap(const std::string &op,bool terminate=false){
   if(!child)return llvm::json::Object{{"op",op},{"errno",-ENOENT}};
   if(terminate)kill(-child,SIGKILL);
@@ -18,6 +18,14 @@ class RtLinkWorkload {
   auto drain=rt_workload_drain(child,waited!=child||!WIFEXITED(status)||WEXITSTATUS(status),record);
   bool ok=waited==child&&WIFEXITED(status)&&!WEXITSTATUS(status)&&drain.complete&&!drain.failed;
   auto result=llvm::json::Object{{"op",op},{"errno",ok?0:-ECHILD},{"pid",int64_t(child)},{"wait_status",status},{"children_drained",drain.complete},{"stdout",output}};
+  if(compare_output&&drain.complete){
+   std::ifstream actual(output,std::ios::binary);
+   std::string bytes((std::istreambuf_iterator<char>(actual)),{});
+   bool read_ok=actual.is_open()&&!actual.bad(),equal=read_ok&&bytes==expected;
+   result["differential"]=llvm::json::Object{{"checked",read_ok},{"equal",equal},{"expected_bytes",int64_t(expected.size())},{"actual_bytes",int64_t(bytes.size())}};
+   result["workload_errno"]=ok?0:-ECHILD;
+   if(ok&&!equal){result["errno"]=read_ok?-EBADMSG:-EIO;result["reason"]="stdout_differential";}
+  }
   child=0;return result;
  }
 public:
@@ -33,6 +41,16 @@ public:
   std::string op=background?"spawn":"exec";
   auto failure=[&](int error){return llvm::json::Object{{"op",op},{"errno",error}};};
   if(active())return failure(-EBUSY);
+  compare_output=false;expected.clear();
+  if(command.get("expected_stdout")){
+   auto reference=command.getString("expected_stdout");
+   if(background||!reference)return failure(-EINVAL);
+   std::ifstream oracle(reference->str(),std::ios::binary);
+   if(!oracle.is_open())return failure(-errno);
+   expected.assign(std::istreambuf_iterator<char>(oracle),{});
+   if(oracle.bad())return failure(-EIO);
+   compare_output=true;
+  }
   auto *input=command.getArray("argv");if(!input||input->empty())return failure(-EINVAL);
   if(command.get("ready")&&!command.getBoolean("ready"))return failure(-EINVAL);
   bool ready=command.getBoolean("ready").value_or(false);

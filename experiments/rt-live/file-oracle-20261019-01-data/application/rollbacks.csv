@@ -1,0 +1,2 @@
+run,session,pid,workload_errno,wait_status,children_drained,rollback_errno,history_depth,versions
+mismatch,0,67,-74,0,True,0,1,"[{""candidate"": 1, ""function"": ""__x64_sys_fallocate"", ""version"": 1}, {""candidate"": 2, ""function"": ""__x64_sys_fsync"", ""version"": 1}, {""candidate"": 0, ""function"": ""__x64_sys_ftruncate"", ""version"": 1}]"

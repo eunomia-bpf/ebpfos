@@ -123,6 +123,29 @@ def dispatch(module,arguments):
     finally:sys.argv=previous
 
 
+def stage_native_oracles(work,out,files,sessions):
+    """Feed actual separate-native output bytes to the cold exec comparator."""
+    if gzip.decompress((out/'native/launch.rc.gz').read_bytes()).strip()!=b'0':
+        raise RuntimeError('native oracle launch failed')
+    for i in range(len(sessions)):
+        target=work/f'commands-{i}.jsonl'
+        commands=[json.loads(line)for line in target.read_text().splitlines()if line.strip()]
+        for j,command in enumerate(commands):
+            if 'native_stdout'not in command:continue
+            reference=command.pop('native_stdout')
+            if command.get('op')!='exec'or not isinstance(reference,str)or 'expected_stdout'in command:
+                raise ValueError('native_stdout requires synchronous exec and one oracle')
+            relative=Path(reference)
+            if relative.is_absolute()or '..'in relative.parts:
+                raise ValueError('native_stdout must name an exported native output')
+            payload=gzip.decompress((out/'native'/(reference+'.gz')).read_bytes())
+            name=f'native-oracle-{i}-{j}';oracle=work/name;oracle.write_bytes(payload);files[name]=oracle
+            command['expected_stdout']='/'+name
+            packed(out/(name+'.gz'),payload)
+        target.write_text(''.join(json.dumps(command)+'\n'for command in commands))
+        packed(out/f'session-{i}-requests.jsonl.gz',target.read_bytes())
+
+
 def run_plan(arguments):
     parser=argparse.ArgumentParser(description="Run named global or caller-task sessions, then compare declared workload outputs with a separate native boot.")
     for name in ['plan','work','out']:parser.add_argument('--'+name,type=Path,required=True)
@@ -136,6 +159,7 @@ def run_plan(arguments):
         if job.get('scope','global')not in ['global','task']:raise ValueError('scope must be global or task')
     from runtime.catalogs import stage_sessions
     stage_sessions(sessions,base,work,files)
+    has_oracle=any('native_stdout'in json.loads(line)for i in range(len(sessions))for line in (work/f'commands-{i}.jsonl').read_text().splitlines()if line.strip())
     for i in range(len(sessions)):
         packed(out/f'session-{i}-requests.jsonl.gz',(work/f'commands-{i}.jsonl').read_bytes())
     def launch(arm):
@@ -159,9 +183,11 @@ def run_plan(arguments):
         return script
     packed(out/'plan.json.gz',json.dumps(plan).encode())
     def run_arm(arm):
+        if arm=='compiled'and has_oracle:stage_native_oracles(work,out,files,sessions)
         guest(work,out,path(plan['image']),files,launch(arm),arm,memory_mib=plan.get('memory_mib',2048),timeout_seconds=plan.get('timeout_seconds',600),retire_staging=True)
     from runtime.guest_pool import run_guests
-    run_guests(['native','compiled'],run_arm,jobs=a.guest_jobs,receipt=out/'guest-throughput.json.gz')
+    # Native-derived oracles are a real dependency; independent plans retain concurrency.
+    run_guests(['native','compiled'],run_arm,jobs=1 if has_oracle else a.guest_jobs,receipt=out/'guest-throughput.json.gz')
     check_plan(plan,out)
 
 
@@ -183,6 +209,17 @@ def check_plan(plan,out):
         for index,rule in enumerate(expected):
             if 'errno'in rule:commands[index]['expect_errno']=rule['errno']
             if 'recovery_pending'in rule:commands[index]['expect_recovery_pending']=rule['recovery_pending']
+        # Recompute cold comparisons from the actual exported oracle/output bytes.
+        # A controller flag alone cannot establish that its workload matched.
+        for index,(command,result)in enumerate(zip(commands,results)):
+            name=f'native-oracle-{i}-{index}'
+            if command.get('expected_stdout')!='/'+name or not result.get('pid'):continue
+            stdout=result.get('stdout','')
+            if not stdout.startswith('/output/'):raise RuntimeError('oracle workload stdout was not exported')
+            expected_bytes=gzip.decompress((out/(name+'.gz')).read_bytes())
+            actual_bytes=gzip.decompress((out/'compiled'/(stdout.removeprefix('/output/')+'.gz')).read_bytes())
+            actual=dict(checked=True,equal=actual_bytes==expected_bytes,expected_bytes=len(expected_bytes),actual_bytes=len(actual_bytes))
+            if result.get('differential')!=actual:raise RuntimeError('workload differential differs from exported bytes')
         from runtime.transactions import check_replies
         receipt=check_replies(commands,results,require_bindings=True,scope=session.get("scope","global"))
         packed(out/f'session-{i}-transactions.json.gz',json.dumps(receipt).encode())

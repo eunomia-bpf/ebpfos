@@ -1,0 +1,15 @@
+run,path,bytes,sha256
+matched,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-trial/observer.o,9192,49b8a281d6346d04d64cea939f9c9026e7a3c868312b5f3a55f49f1e639f432f
+matched,/workspaces/canonical/rt-task-catalog-20261018-01/bzImage,3023872,c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf
+matched,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/controller/task_views.bpf.o,18736,c87ecae3a20e866727b35c576da3cf77fcfef9080d3189d8bb509e0f23279ef0
+matched,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/controller/controller,7147728,49a0e18fb972663aa9b7c9da6ab09ee2b71d4b263e07f35ed251ecf5b9b39ece
+matched,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/matched-plan/sample.json,287,53c550c1a488842f5aad4b8b845eb82d048ca91be4588500d108434e32e2e0f6
+matched,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/controller/function_entries.bpf.o,18136,19377fc14539729bb734a2d650c8e315c2b53b6f35b94d4ab3a2314a7c5617fe
+matched,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-trial/application-history,803576,f6920a1afcd85f00c9550d03f264684ec9e9a5b53f2105e683b90cad1e15b409
+mismatch,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/mismatch-plan/sample.json,287,53c550c1a488842f5aad4b8b845eb82d048ca91be4588500d108434e32e2e0f6
+mismatch,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-trial/observer.o,9192,49b8a281d6346d04d64cea939f9c9026e7a3c868312b5f3a55f49f1e639f432f
+mismatch,/workspaces/canonical/rt-task-catalog-20261018-01/bzImage,3023872,c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf
+mismatch,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/controller/task_views.bpf.o,18736,c87ecae3a20e866727b35c576da3cf77fcfef9080d3189d8bb509e0f23279ef0
+mismatch,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/controller/controller,7147728,49a0e18fb972663aa9b7c9da6ab09ee2b71d4b263e07f35ed251ecf5b9b39ece
+mismatch,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-oracle/controller/function_entries.bpf.o,18136,19377fc14539729bb734a2d650c8e315c2b53b6f35b94d4ab3a2314a7c5617fe
+mismatch,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-trial/application-history,803576,f6920a1afcd85f00c9550d03f264684ec9e9a5b53f2105e683b90cad1e15b409
