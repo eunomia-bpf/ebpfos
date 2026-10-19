@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Prepare native entry space for a measured class; no source body is rewritten.
+// Reserve native entry space and restore proven closed native call ABIs.
 #include "native_entry_padding.h"
 #include "native_entry_convention.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

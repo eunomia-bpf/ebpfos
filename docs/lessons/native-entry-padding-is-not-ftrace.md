@@ -54,3 +54,19 @@ not at a body verifier. Use the actual traceable-function list for a stock
 ftrace measurement. Stock stop_machine andmulti_cpu_stop remain observable;
 this doesnot make the L1 publication routines traceable ormeasure their whole
 uninstrumented pause. Preserve the failed setup alongside the corrected runs.
+
+
+## Closed nonempty native interfaces, October19
+
+The [U scoped entry check](../../experiments/u-imports/entry-spans-20261019/analysis.md)
+keeps three nonempty scheduler fastcc entries refused until the native compiler
+changes both each definition and every direct caller to C. Complete source
+parameter order, scalar/pointer register layouts and absence of escaped
+addresses are required. Retagging an entry alone would leave its existing
+native callers on a different register interface. The reservation table then
+keeps the C address observable through IPO. Protected/weak entries and all
+cold verifier/authority checks remain independent.21 controls and16,962 host
+return/full-state pairs include recursive and aliased callers; these are host
+evidence, not original scheduler execution. CloneFunction leaves recursive
+calls pointing to its source: rebind only the temporary comparison clone to
+itself before comparing instruction payloads.

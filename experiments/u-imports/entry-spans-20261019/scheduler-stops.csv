@@ -1,0 +1,7 @@
+function,stage,reason,body_admitted,newly_linked
+task_rq_unlock,source-intake,ambiguous configured C source recipes,0,0
+replenish_dl_new_period,ready,Caller passes invalid args into func#1 ('__wk_btf_7265706c656e6973685f646c5f6e65775f706572696f64'),0,0
+_raw_spin_rq_lock_irqsave,ready,calling kernel function native_save_fl is not allowed,0,0
+move_queued_task_locked,ready,libbpf: failed to find BTF for extern 'deactivate_task' [770] section: -2,0,0
+running_clock,ready,calling kernel function local_clock is not allowed,0,0
+local_clock_noinstr,ready,libbpf: failed to find BTF for extern 'sched_clock_noinstr': -2,0,0

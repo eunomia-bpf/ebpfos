@@ -1,0 +1,16 @@
+role,path,bytes,sha256
+before native ELF,/workspaces/canonical/u-entry-sites-20261019/image/vmlinux,71991416,227233ed1587f38ec35b01fe4dda9b870df0944e2fed5bed7dae443fbb7ddb23
+after native ELF,/workspaces/repository/.build/u-entry-spans-20261019/image/vmlinux,71991344,c2b5bc5881c01f859f595c1bd2020a0dda152410ccb1105f4a274c182bfb5a5b
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/compiler/driver,2630248,d837434c42cc5ed8c150d771aee025c55ecbd4196ed110e6567ccbc30badff99
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/compiler/arg-packets.so,481688,69fd1dcdf3f95ff05292b4a8647eb9933ea059f113afb04d014a9c823053d4c6
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/compiler/register-arguments.so,362632,92872db999b4fd67588758faa3a733f19f4e8fb08e78d37efcae228f76f0bff3
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/runtime-tools/register-entry,315664,a8d60bb78166bb2a1941c6208919fc54786934b827a50c8218abb1427a2d3651
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/runtime-tools/entry-abi,123672,fc8e344786f34f6437427fe9a94ecfac77b88434c937b355b45673f6ee062b7e
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/runtime-tools/entry-points-emitted,118760,e2e450155f0ec922a3d821a476df3f9c27d5bb93fa1de54366b490bb1bab4ec3
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/reserve-entry-slots,105168,95778e85b0071b162e7fbbbae82243041daa8a0d390671d7d0a88f6d03f057cd
+compiler input or executable,/workspaces/repository/.build/u-entry-spans-20261019/test-native-entry-convention,69176,49b2e14b536a3516eb1885443447bf33be99be6f3e48a481646e55f58aace3e8
+compiler input or executable,/workspaces/repository/tools/componentizer/native_set/native_entry_convention.h,6192,1007cd06c6bb2753cc68aec071952b834ebfe1ee8114f71f2000f6d815ddead9
+compiler input or executable,/workspaces/repository/tools/componentizer/native_set/reserve_entry_slots.cpp,6431,2ac8d4d0df772b8349c076f85354c9079aa14ae14c83566b53f7fd928f82d028
+native input or checked IR,/workspaces/canonical/u-entry-sites-20261019/image/vmlinux,71991416,227233ed1587f38ec35b01fe4dda9b870df0944e2fed5bed7dae443fbb7ddb23
+native input or checked IR,/workspaces/canonical/u-entry-sites-20261019/image/arch/x86/boot/bzImage,3060736,20ae7468833e3c0b56af36ee39674babcd8bbb7c0096136bc9175d0918868ae5
+native input or checked IR,/workspaces/repository/.build/u-entry-spans-20261019/native-reserved.bc,3880268,856433f112d99ef1ceb5d49ba2c1b73e00974f6117029c0205f4ebc45cb3372d

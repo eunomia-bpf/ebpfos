@@ -1,0 +1,5 @@
+arm,image,symbol,address,file_offset,count
+before,/workspaces/canonical/u-entry-sites-20261019/image/vmlinux,ebpfos_native_ids,0xffffffff81a3b684,12826244,71
+before,/workspaces/canonical/u-entry-sites-20261019/image/vmlinux,ebpfos_native_entry_function_count,0xffffffff817602c8,9831112,9
+after,/workspaces/repository/.build/u-entry-spans-20261019/image/vmlinux,ebpfos_native_ids,0xffffffff81a3b684,12826244,71
+after,/workspaces/repository/.build/u-entry-spans-20261019/image/vmlinux,ebpfos_native_entry_function_count,0xffffffff81760308,9831176,12

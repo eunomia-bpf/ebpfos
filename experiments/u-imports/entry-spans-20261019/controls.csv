@@ -1,8 +1,13 @@
 check,count,passed,scope
-native closed-ABI refusal and positive controls,20,1,host
+native closed-ABI refusal and positive controls,21,1,host
 native return and complete state pairs,16962,1,host
 entry restoration controls,35,1,host
 entry restoration state pairs,21092,1,host
 native entry padding controls,73,1,host
 retained input hashes,146,1,read-only
 previous linked names retained,17,1,KVM
+shared framework controls,20,1,host
+shared whole-image reader controls,29,1,host
+rebuilt tool native IR and report matches,14,1,host
+current native reserved ENDBR/NOP matches,12,1,linked native image
+previous links retained after image change,17,1,KVM

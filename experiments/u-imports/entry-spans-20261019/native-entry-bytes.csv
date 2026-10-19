@@ -1,0 +1,13 @@
+function,endbr,reserved,matching
+_find_first_and_and_bit,f30f1efa,0f1f440008,1
+_find_first_and_bit,f30f1efa,0f1f440008,1
+_find_first_andnot_bit,f30f1efa,0f1f440008,1
+_find_next_and_bit,f30f1efa,0f1f440008,1
+_find_next_andnot_bit,f30f1efa,0f1f440008,1
+_find_next_bit,f30f1efa,0f1f440008,1
+_find_next_or_bit,f30f1efa,0f1f440008,1
+_find_next_zero_bit,f30f1efa,0f1f440008,1
+_raw_spin_rq_lock_irqsave,f30f1efa,0f1f440008,1
+move_queued_task_locked,f30f1efa,0f1f440008,1
+replenish_dl_new_period,f30f1efa,0f1f440008,1
+sg_nents_for_dma,f30f1efa,0f1f440008,1

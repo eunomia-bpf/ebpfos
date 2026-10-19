@@ -1,0 +1,30 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+100,task_rq_unlock,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/u-entry-spans-20261019/after/verified.json.gz#function=task_rq_unlock
+101,replenish_dl_new_period,kernel/sched,native,0,admission,Caller passes invalid args into func#1 ('__wk_btf_7265706c656e6973685f646c5f6e65775f706572696f64'),source:btf_prototype,-2,
+102,_raw_spin_rq_lock_irqsave,kernel/sched,native,0,admission,calling kernel function native_save_fl is not allowed,source:native_call_permission,-2,
+103,move_queued_task_locked,kernel/sched,native,0,admission,libbpf: failed to find BTF for extern 'deactivate_task' [770] section: -2,source:missing_native_import,-2,
+104,running_clock,kernel/sched,native,0,admission,calling kernel function local_clock is not allowed,source:native_call_permission,-2,
+105,local_clock_noinstr,kernel/sched,native,0,admission,libbpf: failed to find BTF for extern 'sched_clock_noinstr': -2,source:missing_native_import,-2,
+106,sg_nents_for_dma,lib,emitted,1,linked,linked,linked,0,
+107,_find_next_bit,lib,emitted,1,linked,linked,linked,0,
+108,_find_next_zero_bit,lib,emitted,1,linked,linked,linked,0,
+109,_find_next_or_bit,lib,emitted,1,linked,linked,linked,0,
+110,_find_next_andnot_bit,lib,emitted,1,linked,linked,linked,0,
+111,_find_next_and_bit,lib,emitted,1,linked,linked,linked,0,
+112,_find_first_andnot_bit,lib,emitted,1,linked,linked,linked,0,
+113,_find_first_and_bit,lib,emitted,1,linked,linked,linked,0,
+114,_find_first_and_and_bit,lib,emitted,1,linked,linked,linked,0,
+115,__probestub_signal_generate,kernel,emitted,1,linked,linked,linked,0,
+116,__probestub_sched_compute_energy_tp,kernel/sched,emitted,1,linked,linked,linked,0,
+117,__probestub_xdp_redirect_err,kernel/bpf,emitted,1,linked,linked,linked,0,
+118,bad_inode_rename2,fs,emitted,1,linked,linked,linked,0,
+119,__probestub_xdp_redirect,kernel/bpf,emitted,1,linked,linked,linked,0,
+121,n_null_read,drivers/tty,emitted,1,linked,linked,linked,0,
+120,__probestub_xdp_devmap_xmit,kernel/bpf,emitted,1,linked,linked,linked,0,
+122,lruvec_lru_size,mm,emitted,1,linked,linked,linked,0,
+124,percpu_array_map_gen_lookup,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=8 off=12 size=4",program_load:memory_bounds,-13,candidate35.verifier.gz
+123,array_of_map_gen_lookup,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=8 off=12 size=4",program_load:memory_bounds,-13,candidate36.verifier.gz
+125,array_map_gen_lookup,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=8 off=12 size=4",program_load:memory_bounds,-13,candidate37.verifier.gz
+126,kernfs_encode_fh,fs/kernfs,emitted,0,program_load,"invalid access to memory, mem_size=4 off=0 size=8",program_load:memory_bounds,-13,candidate38.verifier.gz
+127,nsfs_encode_fh,fs,emitted,0,program_load,"invalid access to memory, mem_size=4 off=0 size=8",program_load:memory_bounds,-13,candidate39.verifier.gz
+128,pidfs_encode_fh,fs,emitted,0,program_load,"invalid access to memory, mem_size=4 off=0 size=8",program_load:memory_bounds,-13,candidate40.verifier.gz
