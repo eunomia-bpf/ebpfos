@@ -1,0 +1,5 @@
+family,controls,passed,scope,execution
+guard definedness,43,43,37 existing controls and6 undefined-pointer refusals;old plugin inserts6 undefined branches,host compiler diagnostics
+source retention,48,48,O2/Os/LTO ABI retention,host compiler diagnostics
+shared source/import intake,19,19,existing import selector and source handoff,host diagnostics
+prior clean admissions,12,12,zero new checks and identical before/after bitcode,reuse prior pushed KVM receipts;no new admission claimed

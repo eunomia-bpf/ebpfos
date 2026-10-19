@@ -1,0 +1,17 @@
+metric,value
+selected,30
+compiled_before,19
+compiled_guarded,13
+unsafe_baseline_admissions_withdrawn,5
+valid_before_admissions,0
+valid_guarded_admissions,0
+undefined_guard_bodies_refused,6
+valid_losses,0
+prior_clean_unchanged,12
+linked,0
+scheduler_link_delta,0
+whole_image_link_delta,0
+equal_busybox_windows,12
+active_peak,0
+sampled_calls,0
+cost,unmeasured

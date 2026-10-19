@@ -243,6 +243,15 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       auto &tree=trees[function];if (!tree)tree=std::make_unique<DominatorTree>(*function);
       if (!tree->isReachableFromEntry(use->getParent()))continue;
       if (unreachableByConstantBranch(*use,*tree))continue;
+      // IPO may leave poison in an unobserved native argument slot. Turning
+      // that value into a branch introduces immediate UB, which later O2 can
+      // erase before verification. Neither a chosen address nor an always
+      // trapping replacement supplies the missing boundary contract.
+      if (isa<UndefValue>(pointer)) {
+        module.getContext().emitError(Twine("checked NULL use: ")+
+            function->getName()+": undefined pointer requires a defined source operand");
+        continue;
+      }
       if (sourceNonnull(pointer,*use,*tree)) {++proven[function];continue;}
       // A source operation deliberately supplying NULL conflicts with this
       // nonnullable contract. Keep the operation/checker refusal visible;

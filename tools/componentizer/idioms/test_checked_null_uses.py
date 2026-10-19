@@ -172,6 +172,7 @@ def main():
     parser=argparse.ArgumentParser(__doc__)
     for name in ('plugin','image','input','out'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--before-plugin',type=Path)
     parser.add_argument('--expect-stock-exception',action='store_true')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     commands=[];env=dict(os.environ,EBPFOS_TYPE_BTF=str(args.image.resolve()))
@@ -274,6 +275,55 @@ def main():
         '-o',args.out/'offset-repeat.bc']))
     assert offset_repeat['checked_null_uses']==offset_repeat['sunk_address_computations']==0,offset_repeat
     run('offset-unchanged',['llvm-diff-18',args.out/'offset-guards.bc',args.out/'offset-repeat.bc'])
+    # An unused native formal can legally receive poison after IPO. Its new
+    # boundary check must refuse, rather than introduce a poison branch that
+    # subsequent optimization can hide from both the verifier and late audit.
+    undefined_cases = [
+        ('poison-call', 'call void @required(ptr poison)'),
+        ('undef-call', 'call void @required(ptr undef)'),
+        ('poison-selector', '%p=call ptr inttoptr(i64 154 to ptr)(ptr poison)'),
+        ('undef-selector', '%p=call ptr inttoptr(i64 154 to ptr)(ptr undef)'),
+        ('poison-load', '%v=load volatile i64,ptr poison'),
+        ('undef-load', '%v=load volatile i64,ptr undef'),
+    ]
+    for name, body in undefined_cases:
+        source=args.out/(name+'.ll')
+        source.write_text('declare void @required(ptr)\ndefine void @undefined_fixture() {\n'+body+'\nret void\n}\n')
+        inp=args.out/(name+'-input.bc');out=args.out/(name+'-after.bc')
+        run(name+'-link',['llvm-link-18',args.out/'input.bc',source,'-o',inp])
+        if args.before_plugin:
+            before=args.out/(name+'-before.bc')
+            run(name+'-before',['opt-18','-load-pass-plugin='+str(args.before_plugin.resolve()),
+                '-passes=ebpfos-checked-null-uses,verify',inp,'-o',before])
+            before_ir=run(name+'-before-ir',['llvm-dis-18',before,'-o','-'])
+            assert re.search(r'br i1 (poison|undef),',before_ir),name
+        argv=[*map(str,command),str(inp),'-o',str(out)]
+        refused=subprocess.run(argv,env=env,capture_output=True,text=True)
+        (args.out/(name+'.log')).write_text(refused.stdout+refused.stderr)
+        commands.append(dict(argv=argv,rc=refused.returncode))
+        assert refused.returncode and 'undefined pointer requires a defined source operand'in refused.stderr,(name,refused.stderr)
+        # opt can create an empty -o destination before reporting the error;
+        # the pipeline must honor its nonzero status, not file existence.
+        assert not out.exists() or not out.stat().st_size,name+' published a refused rewrite'
+    allowed=args.out/'unobserved.ll'
+    allowed.write_text('''
+declare void @unobserved(ptr)
+declare void @llvm.dbg.value(metadata,metadata,metadata)
+define void @unobserved_actual() { call void @unobserved(ptr poison)
+ ret void }
+define void @unreachable_undefined() {
+ br i1 false,label %dead,label %end
+dead:
+ %v=load volatile i64,ptr poison
+ br label %end
+end:
+ ret void }
+''')
+    inp=args.out/'unobserved-input.bc'
+    run('unobserved-link',['llvm-link-18',args.input,allowed,'-o',inp])
+    allowed_result=json.loads(run('unobserved',[*command,inp,'-o',args.out/'unobserved-after.bc']))
+    assert allowed_result['checked_null_uses']==0,allowed_result
+    (args.out/'commands.json').write_text(json.dumps(commands))
     # A failed use can precede a destroy in the same source block. Outgoing
     # state of that old block would miss the live iterator at the new exit.
     declarations='''
@@ -318,7 +368,8 @@ declare void @llvm.lifetime.end.p0(i64 immarg,ptr nocapture)
         assert again['checked_null_uses']==again['iterator_failure_releases']==0,(name,again)
         run('iterator-'+name+'-unchanged',['llvm-diff-18',out,repeat])
     print(json.dumps(dict(controls=len(expected)+len(expected_offsets),scope_controls=5,repeat_insertions=0,
-        iterator_controls=len(cases),stock_exception=args.expect_stock_exception,kvm_run=False)))
+        iterator_controls=len(cases),undefined_refusals=len(undefined_cases),unobserved_controls=2,
+        stock_exception=args.expect_stock_exception,kvm_run=False)))
 
 
 if __name__=='__main__':main()

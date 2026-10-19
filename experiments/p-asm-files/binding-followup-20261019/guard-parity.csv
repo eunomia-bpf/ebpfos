@@ -1,0 +1,14 @@
+function,elf_equal,authority_equal,before_complete,guarded_complete
+__inode_lru_list_add,True,True,libbpf_failure,libbpf_failure
+count_shadow_nodes,True,True,verifier_failure,verifier_failure
+d_lru_add,True,True,libbpf_failure,libbpf_failure
+d_lru_del,True,True,libbpf_failure,libbpf_failure
+get_locked_pte,True,True,verifier_failure,verifier_failure
+handle_pte_marker,True,True,verifier_failure,verifier_failure
+leave_mm,True,True,libbpf_failure,libbpf_failure
+pagecache_get_page,True,True,verifier_failure,verifier_failure
+proc_alloc_inode,True,True,verifier_failure,verifier_failure
+smp_stop_nmi_callback,True,True,verifier_failure,verifier_failure
+shmem_alloc_inode,True,True,verifier_failure,verifier_failure
+tracefs_alloc_inode,True,True,verifier_failure,verifier_failure
+user_page_pipe_buf_try_steal,True,True,verifier_failure,verifier_failure

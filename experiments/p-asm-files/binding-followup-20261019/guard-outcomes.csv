@@ -1,0 +1,31 @@
+function,before_compiled,before_complete,before_undefined_branches,before_admission_valid,guarded_compiled,guarded_complete,guarded_stage,guarded_stop
+pick_next_task_fair,0,not checked,0,0,0,not checked,kernel-globals,Per-CPU original symbols: 3 matching storage layouts
+sched_cpu_wait_empty,0,not checked,0,0,0,not checked,native-boundary,native inline get_current in sched_cpu_wait_empty: unavailable image boundary keeps original source instructions
+fair_server_pick_task,1,admitted,1,0,0,not checked,types,error: checked NULL use: fair_server_pick_task: undefined pointer requires a defined source operand
+__d_alloc,0,not checked,0,0,0,not checked,types,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__get_wchan,0,not checked,0,0,0,not checked,kernel-globals,Per-CPU initializer violates field obligation: current_task
+__inode_lru_list_add,1,libbpf_failure,0,0,1,libbpf_failure,ready,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2
+__rhltable_init_noprof,1,admitted,1,0,0,not checked,types,error: checked NULL use: __rhltable_init_noprof: undefined pointer requires a defined source operand
+__sysvec_reboot,0,not checked,0,0,0,not checked,native-boundary,LLVM ERROR: native-set __SCT__apic_call_eoi: missing or ambiguous matching-image FUNC
+count_shadow_nodes,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function list_lru_count_one is not allowed
+d_lru_add,1,libbpf_failure,0,0,1,libbpf_failure,ready,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2
+d_lru_del,1,libbpf_failure,0,0,1,libbpf_failure,ready,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2
+get_locked_pte,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function walk_to_pmd is not allowed
+hrtimers_resume_local,1,admitted,1,0,0,not checked,types,error: checked NULL use: hrtimers_resume_local: undefined pointer requires a defined source operand
+handle_pte_marker,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function pte_offset_map_lock is not allowed
+iput,0,not checked,0,0,0,not checked,types,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+kthread_use_mm,0,not checked,0,0,0,not checked,kernel-globals,Per-CPU initializer violates field obligation: current_task
+list_lru_add_obj,1,admitted,1,0,0,not checked,types,error: checked NULL use: list_lru_add_obj: undefined pointer requires a defined source operand
+leave_mm,1,libbpf_failure,0,0,1,libbpf_failure,ready,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2
+list_lru_del_obj,1,admitted,1,0,0,not checked,types,error: checked NULL use: list_lru_del_obj: undefined pointer requires a defined source operand
+pagecache_get_page,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function __filemap_get_folio_mpol is not allowed
+rcu_momentary_eqs,0,not checked,0,0,0,not checked,kernel-globals,Per-CPU initializer violates field obligation: current_task
+proc_alloc_inode,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+rcu_softirq_qs,0,not checked,0,0,0,not checked,kernel-globals,Per-CPU initializer violates field obligation: current_task
+rcutree_report_cpu_dead,0,not checked,0,0,0,not checked,kernel-globals,Per-CPU initializer violates field obligation: current_task
+smp_stop_nmi_callback,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function stop_this_cpu is not allowed
+shmem_alloc_inode,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+switch_mm,1,verifier_failure,1,0,0,not checked,types,error: checked NULL use: switch_mm: undefined pointer requires a defined source operand
+tracefs_alloc_inode,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+workingset_update_node,0,not checked,0,0,0,not checked,kernel-globals,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23615,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59805,""var"":60640},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23615,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59805,""var"":48874},{""status"":""typed kernel symbol"",""storage"":46882,""storage_view"":false,""symbol"":""shadow_nodes"",""value"":46882,""var"":54924}],""native_kernel_storage"":true}"
+user_page_pipe_buf_try_steal,1,verifier_failure,0,0,1,verifier_failure,ready,calling kernel function generic_pipe_buf_try_steal is not allowed
