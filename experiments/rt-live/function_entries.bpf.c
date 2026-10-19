@@ -3,6 +3,11 @@
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 #include "function_entries.h"
+#ifdef RT_MEASURE_FUNCTION_SWITCH
+#include "../../runtime/include/function_switch_timing.h"
+struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
+ __type(key,__u32);__type(value,struct rt_function_switch_timing);} entry_sw_times SEC(".maps");
+#endif
 #ifdef RT_INDEPENDENT_OBJECTS
 extern int bpf_ebpfos_function_entries_open_many(
  const struct ebpfos_function_link *entries, __u32 entries__sz) __ksym;
@@ -39,7 +44,18 @@ SEC("syscall") int manage(void *context)
  else if(r->operation==1){
   __u32 from=r->from,to=r->to;
   state=bpf_ebpfos_function_entries_state(resident);
+#ifdef RT_MEASURE_FUNCTION_SWITCH
+  __u64 clock_begin=bpf_ktime_get_ns(),clock_end=bpf_ktime_get_ns();
+  __u64 begin=bpf_ktime_get_ns();
+#endif
   result=bpf_ebpfos_function_entries_switch(resident,from,to);
+#ifdef RT_MEASURE_FUNCTION_SWITCH
+  __u64 end=bpf_ktime_get_ns();
+  struct rt_function_switch_timing *t=bpf_map_lookup_elem(&entry_sw_times,&key);
+  if(t){t->sequence++;t->begin_ns=begin;t->end_ns=end;
+   t->clock_begin_ns=clock_begin;t->clock_end_ns=clock_end;
+   t->descriptor=resident;t->from=from;t->to=to;t->result=result;}
+#endif
   if(result && state>=0){
    int actual=bpf_ebpfos_function_entries_state(resident);
    if(actual>=0 && actual!=state)

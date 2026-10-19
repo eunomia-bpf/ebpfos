@@ -1,0 +1,6 @@
+question,result,scope,evidence
+coverage,0 new names in this study;sole current count in STATUS,distinct-name union across waves/images;not simultaneous cohort,../../wk-whole-kernel/linked-coverage/analysis.md
+ordinary-call overhead,binding-only price unmeasured,cold kfunc observations do not price ordinary target calls,measurement-kernel-switch-costs.csv
+switching,42 actual cold brackets;publish1.37–1.69ms/restore83.38–109.24ms medians,instrumented kfunc;not isolated global pause,contained-switches.csv
+safety,600 application jobs pass bounded effects;80 load attempts succeed,unchanged L1 checks/budgets;no complete source-equivalence proof,application-effects.csv
+hook-free usefulness,35.6675% priced application gain;16/16 wins,global explicit-unlock memory policy;no new proposal orper-process memory demo,application-summary.csv

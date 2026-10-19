@@ -34,13 +34,14 @@ def sdk_includes(sdk,work,run):
     return includes
 
 
-def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False,measure_task_select=False):
+def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False,measure_task_select=False,measure_function_switch=False):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     capacity=entry_capacity(sites,independent)
     defines=['-DRT_ENTRY_CAPACITY='+str(capacity),'-DRT_TASK_EXPORTS=32']
     if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
     if process_views:defines.append('-DRT_PROCESS_VIEWS')
     if measure_task_select:defines.append('-DRT_MEASURE_TASK_SELECT')
+    if measure_function_switch:defines.append('-DRT_MEASURE_FUNCTION_SWITCH')
     def run(label,args):
         args=list(map(str,args));p=subprocess.run(args,capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
@@ -64,6 +65,7 @@ def main():
     p.add_argument('--independent',action='store_true',help='consume an on-demand function manifest and link independently loaded objects')
     p.add_argument('--process-views',action='store_true',help='include cold per-process view publication in the on-demand manager')
     p.add_argument('--measure-task-select',action='store_true',help='observe the cold kernel selection span and clock control; adds no ordinary-call instrumentation')
+    p.add_argument('--measure-function-switch',action='store_true',help='observe the cold entry-switch kfunc span and clock control; adds no ordinary-call instrumentation')
     a=p.parse_args();values={name:(value.resolve()if isinstance(value,Path)else value) for name,value in vars(a).items()}
     print(json.dumps(dict(capacity=build(**values))),flush=True)
 

@@ -1,0 +1,11 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-entry-switch-trace-20261019T020607Z,complete;exact analysis/CSV pushed;original guest tar/readers retained,102,15822848,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/traced-ns-0,complete;exact analysis/CSV pushed;original guest tar/readers retained,500,2629632,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/traced-ns-1,complete;exact analysis/CSV pushed;original guest tar/readers retained,500,2629632,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/traced-v2,complete;exact analysis/CSV pushed;original guest tar/readers retained,490,2105344,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/counted,complete;exact analysis/CSV pushed;original guest tar/readers retained,484,1986560,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/priced,complete;exact analysis/CSV pushed;original guest tar/readers retained,478,1961984,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/native-before,complete;exact analysis/CSV pushed;original guest tar/readers retained,412,1691648,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/native-after,complete;exact analysis/CSV pushed;original guest tar/readers retained,412,1691648,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/traced-stock,complete;exact analysis/CSV pushed;original guest tar/readers retained,10,139264,"allocated path bytes,not unique storage or net reclamation"
+results/wk-entry-switch-trace-20261019T020607Z/kvm/traced,complete;exact analysis/CSV pushed;original guest tar/readers retained,10,139264,"allocated path bytes,not unique storage or net reclamation"

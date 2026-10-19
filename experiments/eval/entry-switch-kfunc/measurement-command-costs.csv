@@ -1,0 +1,9 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,restore_or_native_noop,14,61438702.0,34391,217592743,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,10,43091746.0,29037220,1012429105,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced,restore_or_native_noop,14,66231872.5,35561,184305869,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,10,38724476.5,29639561,520449371,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+timed-0,restore_or_native_noop,14,75451361.5,37501,229439014,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+timed-0,verify_materialize_link,10,37148839.5,29439054,572176818,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+timed-1,restore_or_native_noop,14,65862299.5,27200,175644927,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+timed-1,verify_materialize_link,10,32915294.0,28883718,569692149,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

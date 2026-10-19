@@ -1,6 +1,6 @@
 """Remove completed, superseded open-census units after their data is pushed."""
 from pathlib import Path
-import gzip, io, json, subprocess, sys, tarfile
+import gzip, io, json, subprocess, sys, tarfile, time
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
@@ -17,7 +17,10 @@ def main():
     raw=ROOT/'results'/name
     out=ROOT/'experiments/wk-whole-kernel/open-image'/name
     current=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text())
-    assert (ROOT/current['raw']).resolve()!=raw.resolve(),'preserve the active RT-offer source'
+    while (ROOT/current['raw']).resolve()==raw.resolve():
+        assert '--watch' in sys.argv,'preserve the active RT-offer source'
+        time.sleep(30)
+        current=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text())
     terminal=json.loads(gzip.decompress((raw/'result.json.gz').read_bytes()))
     assert terminal['pending']==0
     wanted={str(p.relative_to(ROOT)):p for p in out.rglob('*')

@@ -1,0 +1,3 @@
+check,bytes,result,KVM_calls
+default manager syscall bytecode unchanged with cold timer disabled,1216,byte-identical,0
+shared timing/cohort/handoff controls,0,42 pass,0

@@ -1,0 +1,7 @@
+arm,paired_jobs,median_gain,wins_5pct,scope
+native-before,16,-0.01051272906090528,1,control;not policy price
+timed-0,16,0.3519506720480254,16,control;not policy price
+counted,16,0.33417641336439663,16,control;not policy price
+priced,16,0.3566750085389136,16,priced
+timed-1,16,0.3688048520182735,16,control;not policy price
+native-after,16,-0.04163382153401718,0,control;not policy price

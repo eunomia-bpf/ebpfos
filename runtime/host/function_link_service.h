@@ -7,11 +7,21 @@
 #include "complete_selection.h"
 #include <cstdlib>
 #include <llvm/Support/FormatVariadic.h>
+#include "../include/function_switch_timing.h"
 // Both the batch publisher and named interface use this cold journal operation.
 // Query actual state after an error; never infer publication from a reply alone.
 static int rt_link_transition(Loaded &manager,rt_entry_request &r,unsigned from,
- unsigned to,std::ofstream &journal,const std::string &label){
+ unsigned to,std::ofstream &journal,const std::string &label,std::ofstream *times=nullptr){
+ int map=times?bpf_object__find_map_fd_by_name(manager.object,"entry_sw_times"):-1;unsigned key=0;
+ rt_function_switch_timing before{},after{};
+ bool read_before=map>=0&&!bpf_map_lookup_elem(map,&key,&before);
  r.operation=1;r.from=from;r.to=to;int rc=request(manager,r,journal,label);
+ if(map>=0){
+  bool observed=read_before&&!bpf_map_lookup_elem(map,&key,&after)&&after.sequence==before.sequence+1;
+  *times<<label<<','<<observed<<','<<rc<<','<<after.sequence<<','<<after.descriptor<<','<<from<<','<<to<<','
+   <<after.from<<','<<after.to<<','<<after.result<<','<<after.begin_ns<<','<<after.end_ns<<','
+   <<after.clock_begin_ns<<','<<after.clock_end_ns<<",CLOCK_MONOTONIC\n";times->flush();
+ }
  if(rc){r.operation=2;int query=request(manager,r,journal,label+"-state");if(query)return query;}
  return rc;
 }
@@ -24,7 +34,7 @@ class RtFunctionLinkService {
  const llvm::json::Array &catalog;btf *native;std::string manager_path,output;
  std::map<std::string,std::unique_ptr<Member>> members;
  std::vector<std::vector<Change>> history;std::vector<Change> pending;
- std::ofstream journal,patches;RtObserver observer;bool observing=false;unsigned serial=0;
+ std::ofstream journal,patches,switch_times;RtObserver observer;bool observing=false;unsigned serial=0;
  static const char *link_reason(int rc){
   if(rc==-ENOENT)return "missing_native_entry";
   if(rc==-EOPNOTSUPP)return "execution_context";
@@ -103,7 +113,7 @@ class RtFunctionLinkService {
    m.source.before[0]=r.probe_first;m.source.before[1]=r.probe_second;
    for(auto &owned:m.journals){owned->source.before[0]=r.probe_first;owned->source.before[1]=r.probe_second;}
   }
-  int rc=rt_link_transition(j.manager,j.request,j.state,physical,journal,label);
+  int rc=rt_link_transition(j.manager,j.request,j.state,physical,journal,label,&switch_times);
   int observed=state(m);if(observed)return rc?rc:observed;
   if(j.state)m.published=true;
   int checked=inspect(m,label);return rc?rc:checked;
@@ -144,7 +154,8 @@ class RtFunctionLinkService {
  llvm::json::Array bindings()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(llvm::json::Object{{"function",name},{"candidate",m->selected},{"physical",m->current->state}});return result;}
 public:
  RtFunctionLinkService(const llvm::json::Array &rows,btf *types,std::string manager,std::string out):
- catalog(rows),native(types),manager_path(std::move(manager)),output(std::move(out)),journal(output+"/link-journal.csv"),patches(output+"/entry-bytes.csv"){
+ catalog(rows),native(types),manager_path(std::move(manager)),output(std::move(out)),journal(output+"/link-journal.csv"),patches(output+"/entry-bytes.csv"),switch_times(output+"/switch-kernel-times.csv"){
+  switch_times<<"operation,observed,control_result,sequence,descriptor,requested_from,requested_to,from,to,kernel_result,begin_ns,end_ns,clock_begin_ns,clock_end_ns,clock\n";
   journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
  }
  bool observe(){auto *plan=getenv("RT_LINK_COUNT_PLAN"),*object=getenv("RT_LINK_COUNT_OBJECT");if(!plan&&!object)return true;if(!plan||!object)return false;

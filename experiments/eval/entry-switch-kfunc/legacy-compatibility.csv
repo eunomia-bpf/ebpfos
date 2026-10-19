@@ -1,0 +1,9 @@
+table,rows,execution_fields,scope_annotation_corrections,compiler_calls,KVM_calls
+measurement-command-costs.csv,4,identical,2,0,0
+measurement-commands.csv,52,identical,0,0,0
+measurement-contrasts.csv,192,identical,0,0,0
+measurement-decisions.csv,4,identical,0,0,0
+measurement-jobs-01.csv,10839,identical,0,0,0
+measurement-jobs-02.csv,10201,identical,0,0,0
+measurement-phases.csv,12,identical,0,0,0
+measurement-runs.csv,4,identical,0,0,0

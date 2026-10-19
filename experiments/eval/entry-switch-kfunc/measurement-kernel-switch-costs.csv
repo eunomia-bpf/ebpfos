@@ -1,0 +1,13 @@
+arm,operation,window,samples,median_ns,min_ns,max_ns,clock,scope
+timed-0,publish,switch_ns,10,1686383.0,1385077,4011499,CLOCK_MONOTONIC,"instrumented cold entry-switch kfunc wall;includes preflight,drain and patching;not isolated global pause or binding cost"
+timed-0,publish,clock_pair_ns,10,65.0,30,90,CLOCK_MONOTONIC,"adjacent kernel clock reads;reported separately,not subtracted"
+timed-0,restore,switch_ns,10,109243885.5,23418837,229283802,CLOCK_MONOTONIC,"instrumented cold entry-switch kfunc wall;includes preflight,drain and patching;not isolated global pause or binding cost"
+timed-0,restore,clock_pair_ns,10,40.0,30,70,CLOCK_MONOTONIC,"adjacent kernel clock reads;reported separately,not subtracted"
+timed-0,native_noop,switch_ns,1,430,430,430,CLOCK_MONOTONIC,"instrumented cold entry-switch kfunc wall;includes preflight,drain and patching;not isolated global pause or binding cost"
+timed-0,native_noop,clock_pair_ns,1,30,30,30,CLOCK_MONOTONIC,"adjacent kernel clock reads;reported separately,not subtracted"
+timed-1,publish,switch_ns,10,1373737.5,1244925,2027150,CLOCK_MONOTONIC,"instrumented cold entry-switch kfunc wall;includes preflight,drain and patching;not isolated global pause or binding cost"
+timed-1,publish,clock_pair_ns,10,35.0,30,70,CLOCK_MONOTONIC,"adjacent kernel clock reads;reported separately,not subtracted"
+timed-1,restore,switch_ns,10,83375645.5,24511401,175473874,CLOCK_MONOTONIC,"instrumented cold entry-switch kfunc wall;includes preflight,drain and patching;not isolated global pause or binding cost"
+timed-1,restore,clock_pair_ns,10,30.0,30,70,CLOCK_MONOTONIC,"adjacent kernel clock reads;reported separately,not subtracted"
+timed-1,native_noop,switch_ns,1,240,240,240,CLOCK_MONOTONIC,"instrumented cold entry-switch kfunc wall;includes preflight,drain and patching;not isolated global pause or binding cost"
+timed-1,native_noop,clock_pair_ns,1,190,190,190,CLOCK_MONOTONIC,"adjacent kernel clock reads;reported separately,not subtracted"

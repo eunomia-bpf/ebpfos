@@ -204,6 +204,9 @@ def report_versions(raw,out,plan):
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)
  result=dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)
  if task:report_kernel_selection(raw,out,plan)
+ else:
+  from runtime.kernel_switch import report_kernel_switch
+  report_kernel_switch(raw,out,plan)
  return result
 
 def report_kernel_selection(raw,out,plan):

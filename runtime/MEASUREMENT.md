@@ -70,6 +70,17 @@ The default manager instructions remain unchanged without the flag.
 [Four-arm KVM measurement](../experiments/eval/task-select-timing/analysis.md)
 retains kernel spans, API walls and application windows separately.
 
+For global entry switching, `--measure-function-switch` adds the analogous
+cold manager map around `bpf_ebpfos_function_entries_switch`. The named service
+exports `switch-kernel-times.csv`; the common reader separates publication,
+restoration and native no-op costs in `measurement-kernel-switch-costs.csv`.
+Actual from/to operands, result and a before/after sequence distinguish a fresh
+observation from a stale map value. The bracket excludes the preceding state
+query and subsequent recovery attempt. It includes the kfunc's own checks,
+draining and patching, plus clock overhead and possible descheduling. It is
+neither an isolated global pause nor an ordinary-call cost. Untimed managers
+keep their original instructions; observations belong to separate timing arms.
+
 The common reader `python3 tools/rt.py measure report --raw RAW --out TABLES` consumes the
 standard `component_run.guest` output under `RAW/kvm/` and the exact plan from
 `RAW/consumed-inputs.zip` member `build/plan.json`. It checks actual clocks,

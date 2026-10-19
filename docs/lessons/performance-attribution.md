@@ -806,3 +806,5 @@ workload boots/700 real crypto jobs preserve35.543% priced paired benefit,
 while native-only adverse controls remain visible. Twelve host reader/clock
 controls and21-table packed-output replay pass. Global restore/noop scope text
 also must not claim a fresh catalog load;this label repair changes no timing.
+
+The [October19 cold kfunc follow-up/CSVs](../../experiments/eval/entry-switch-kfunc/analysis.md) keeps publication(1.37–1.69ms),restoration(83.38–109.24ms),native no-op(240/430ns) andAPI walls separate. Forty command-associated spans plus2 shutdown no-ops come from actual optional manager clocks;no clock-control subtraction. Restore/native-noop API mixtures cannot stand infor an all-restore population. The kfunc includes drains anddescheduling;neither it norAPIwall is a global pause. Do not subtract prior boots' stopper medians to fabricate a drain price. A separate untimed arm still gains35.668% on600 total real-library jobs;this adds0 links oragent decisions. Raw: `results/wk-entry-switch-kfunc-20261019T023516Z/`.
