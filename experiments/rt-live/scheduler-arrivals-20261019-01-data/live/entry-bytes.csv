@@ -1,0 +1,6 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-__accumulate_pelt_segments,kernel/sched,__accumulate_pelt_segments,1,18446744071581583536,18411076048947537897,17332435729548052448,18446744072098939164,1,/output/candidate1
+unlink-__accumulate_pelt_segments,kernel/sched,__accumulate_pelt_segments,0,18446744071581583536,18411075916508962575,17332435729548052448,0,1,
+recover-__accumulate_pelt_segments,kernel/sched,__accumulate_pelt_segments,1,18446744071581583536,18411076048947537897,17332435729548052448,18446744072098939164,1,/output/candidate1
+recover-__accumulate_pelt_segments,kernel/sched,__accumulate_pelt_segments,0,18446744071581583536,18411075916508962575,17332435729548052448,0,1,
+shutdown-__accumulate_pelt_segments,kernel/sched,__accumulate_pelt_segments,0,18446744071581583536,18411075916508962575,17332435729548052448,0,1,

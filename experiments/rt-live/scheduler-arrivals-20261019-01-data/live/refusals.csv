@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+__set_task_blocked,not_verified_current_image,catalog,-2,False,0,source-fields: 6,source-fields
+choose_new_asid,not_verified_current_image,catalog,-2,False,0,native-text-variants: 1,native-text-variants
+in_group_p,not_verified_current_image,catalog,-2,False,0,image-link: 7,image-link
+mm_free_global_asid,not_verified_current_image,catalog,-2,False,0,native-text-variants: 1,native-text-variants
+set_user_sigmask,not_verified_current_image,catalog,-2,False,0,source-fields: 6,source-fields
+sigprocmask,not_verified_current_image,catalog,-2,False,0,image-link: 7,image-link

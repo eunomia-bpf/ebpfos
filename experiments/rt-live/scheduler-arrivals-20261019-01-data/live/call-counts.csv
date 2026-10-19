@@ -1,0 +1,5 @@
+function,version,cpu,calls
+__accumulate_pelt_segments,1,0,1320
+__accumulate_pelt_segments,1,1,3284
+__accumulate_pelt_segments,1,2,13
+__accumulate_pelt_segments,1,3,25

@@ -1,0 +1,6 @@
+function,module,status,stage,reason
+choose_new_asid,arch/x86/mm,native,native-text-variants,native-text-variants: 1
+dequeue_task,kernel/sched,native,emit,emit: missing_compiled_dependency
+double_rq_lock,kernel/sched,native,emit,native-entry: emitted_native_contract_context_contract
+raw_spin_rq_lock_nested,kernel/sched,native,emit,native-entry: emitted_native_contract_context_contract
+raw_spin_rq_trylock,kernel/sched,native,emit,native-entry: emitted_native_contract_context_contract

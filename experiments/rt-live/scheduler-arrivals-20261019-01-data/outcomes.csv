@@ -1,0 +1,8 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+0,__accumulate_pelt_segments,kernel/sched,emitted,1,linked,linked,linked,0,
+1,__set_task_blocked,kernel,native,0,source-fields,source-fields: 6,source:source-fields,-2,
+2,choose_new_asid,arch/x86/mm,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+3,in_group_p,kernel,native,0,image-link,image-link: 7,source:image-link,-2,
+4,mm_free_global_asid,arch/x86/mm,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+5,set_user_sigmask,kernel,native,0,source-fields,source-fields: 6,source:source-fields,-2,
+6,sigprocmask,kernel,native,0,image-link,image-link: 7,source:image-link,-2,
