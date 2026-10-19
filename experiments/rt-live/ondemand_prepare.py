@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Emit independent functions from retained WK verdicts; failures stay native."""
-import argparse,csv,gzip,hashlib,io,json,os,re,shlex,subprocess,sys
+import argparse,csv,gzip,hashlib,io,json,os,re,subprocess,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from runtime.source_completion import native_text_tool
 
 def completed_preparations(pending,work,discard=False):
  # Multiple implementations may have the same native function name.
@@ -72,16 +74,7 @@ def main():
              if r.get('status')in ('emitted','compiled')}
  (w/'functions.complete').unlink(missing_ok=True)
  initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
- text_tool=a.tools/'constant-text-variants'
- if not text_tool.is_file():
-  # Build the common source-completion check once; callers need no per-entry
-  # configuration. Do not silently skip it with an older retained tool kit.
-  text_tool=w/'constant-text-variants'
-  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','object'],text=True))
-  command=['clang++-18','-O1',*flags,'-std=c++17',str(Path(__file__).resolve().parents[2]/'tools/componentizer/component_link/constant_text_variants.cpp'),'-o',str(text_tool)]
-  built=subprocess.run(command,capture_output=True)
-  (o/'native-text-tool.log.gz').write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=built.returncode)).encode()+b'\n'+built.stdout+built.stderr))
-  if built.returncode:raise RuntimeError('native text-variant compiler build failed')
+ text_tool=native_text_tool(a.tools,w,o)
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
  source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
  if a.native_inline_ir:env['EBPFOS_NATIVE_INLINE_IR']=str(a.native_inline_ir.resolve())

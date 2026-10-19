@@ -1,0 +1,5 @@
+replay,arm,checks,correct,phases
+before,native,286,286,0
+before,compiled,1402,1402,"0,1,2,3,4"
+guarded,native,295,295,0
+guarded,compiled,1360,1360,"0,1,2,3,4"

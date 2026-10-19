@@ -1,0 +1,16 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,emulate_vsyscall_gp,arch/x86/entry/vsyscall,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+4,handle_xfd_event,arch/x86/kernel,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+3,reserve_lbr_buffers,arch/x86/events/intel,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+2,release_lbr_buffers,arch/x86/events/intel,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+7,ap_init_aperfmperf,arch/x86/kernel/cpu,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_init_counter_refs: missing or ambiguous matching-image FUNC,source:native-boundary,-2,/workspaces/repository/results/rt-text-class-20261019-01/pipeline/verified.json.gz#function=ap_init_aperfmperf
+5,arch_set_user_pkey_access,arch/x86/kernel/fpu,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+6,proc_pid_arch_status,arch/x86/kernel/fpu,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+8,amd_get_dr_addr_mask,arch/x86/kernel/cpu,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+9,acpi_processor_init_invariance_cppc,arch/x86/kernel/acpi,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+10,task_size_64bit,arch/x86/mm,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+12,cpu_cache_invalidate_memregion,arch/x86/mm/pat,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+11,mm_free_global_asid,arch/x86/mm,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+13,cpu_cache_has_invalidate_memregion,arch/x86/mm/pat,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+14,floor_freq_visibility,drivers/cpufreq,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,
+15,intel_pstate_disable_hwp_interrupt,drivers/cpufreq,native,0,native-text-variants,native-text-variants: 1,source:native-text-variants,-2,

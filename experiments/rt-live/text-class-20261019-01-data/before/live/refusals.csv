@@ -1,0 +1,16 @@
+function,reason,stage,errno,applied,candidate
+handle_xfd_event,not_verified_current_image,catalog,-2,False,0
+emulate_vsyscall_gp,not_verified_current_image,catalog,-2,False,0
+reserve_lbr_buffers,not_verified_current_image,catalog,-2,False,0
+release_lbr_buffers,not_verified_current_image,catalog,-2,False,0
+arch_set_user_pkey_access,not_verified_current_image,catalog,-2,False,0
+proc_pid_arch_status,not_verified_current_image,catalog,-2,False,0
+acpi_processor_init_invariance_cppc,not_verified_current_image,catalog,-2,False,0
+amd_get_dr_addr_mask,not_verified_current_image,catalog,-2,False,0
+task_size_64bit,not_verified_current_image,catalog,-2,False,0
+cpu_cache_invalidate_memregion,not_verified_current_image,catalog,-2,False,0
+cpu_cache_has_invalidate_memregion,not_verified_current_image,catalog,-2,False,0
+mm_free_global_asid,not_verified_current_image,catalog,-2,False,0
+floor_freq_visibility,not_verified_current_image,catalog,-2,False,0
+intel_pstate_disable_hwp_interrupt,not_verified_current_image,catalog,-2,False,0
+ap_init_aperfmperf,not_verified_current_image,catalog,-2,False,0

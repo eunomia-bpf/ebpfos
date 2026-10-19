@@ -1,0 +1,4 @@
+kind,revision,path
+framework,64391e1317833a1e2573e2a5d264f13368ae923c,/workspaces/repository/.build/rt-signature-20261019-01/text-class/framework
+reused compiler,0d3c5f9ab82c488fdba6f7cdadb107ec06bbba52,/workspaces/repository/.build/rt-signature-20261019-01/text-class/compiler
+actual kernel and source SDK,bb9c7a44d9f55a9b57631b3026bc56f82400014d,/workspaces/repository/.build/rt-signature-20261019-01/image

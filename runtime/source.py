@@ -151,7 +151,13 @@ def compile_one(wk,args,row):
     stage,diagnostic,obj=wk.lower(tools,source,work,logs,planned,completed)
     result.update(stage=stage,diagnostic=diagnostic)
     if obj is None:return result
-    terminal=wk.final_lowered_unit(work,planned);load=work/'load';load.mkdir(exist_ok=True)
+    terminal=wk.final_lowered_unit(work,planned)
+    # Bytecode validity does not restore native alternatives erased during
+    # lowering. Apply the existing entry audit before offering such a body
+    # for admission, including --through verify without an entry preparation.
+    if not command('native-text-variants',[args.native_text_tool,terminal,args.btf,
+                   row['function'],logs/'native-text-variants.json']):return result
+    load=work/'load';load.mkdir(exist_ok=True)
     if not command('load-driver',[tools/'driver','--input',terminal,'--entry',row['function'],
                    '--btf',args.btf,'--published-contracts','--out',load/'load.bc']):return result
     if not command('load-codegen',[tools/'bpf-codegen','-mtriple=bpf','-mcpu='+args.bpf_cpu,
@@ -316,6 +322,8 @@ def main():
     if wk is not None and wk.NATIVE_UNITS:wk.NATIVE_UNITS.names={int(r['id']):r['function']for r in rows}
     packed(args.out/'selection.json.gz',rows)
     if first==0:
+        from runtime.source_completion import native_text_tool
+        args.native_text_tool=native_text_tool(args.runtime_tools,args.work,args.out)
         rows=prepare_sources(args,rows)
         packed(args.out/'source-selection.json.gz',rows)
         completed=[]

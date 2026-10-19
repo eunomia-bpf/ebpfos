@@ -6,6 +6,14 @@ Run from the repository root:
 python3 tools/rt.py run --plan PLAN.json --work .build/RT/step --out results/RT-step
 ```
 
+The `source` pipeline applies the shared native-text completion audit before
+bytecode admission. Constant bodies with unresolved native alternatives,
+jump labels or static-call sites remain explicit `native-text-variants`
+refusals. The entry importer retains the same audit for independently supplied
+verified objects. Older toolkits build this one common LLVM/ELF tool; no
+function-specific configuration or extra call-path operation is introduced.
+Passing this conservative audit is not a general source-equivalence proof.
+
 The same command can prepare a retained native L1 image when a scoped source
 cut needs newer landed support or native declarations:
 

@@ -9,6 +9,29 @@ from unittest.mock import patch
 from runtime import source
 
 class SourcePipelineTests(unittest.TestCase):
+    def test_erased_native_text_stops_before_load_driver(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);original=root/'original.bc'
+            original.write_bytes(b'host orchestration fixture; not execution evidence')
+            args=SimpleNamespace(work=root/'work',out=root/'out',compiler_tools=root/'tools',
+                runtime_tools=root/'tools',source_btf=None,btf=root/'image',
+                native_text_tool=root/'text-audit')
+            args.work.mkdir();args.out.mkdir()
+            wk=SimpleNamespace(stages=lambda *a:[],lower=lambda *a:('compiled','',root/'object'),
+                               final_lowered_unit=lambda *a:root/'terminal.bc')
+            commands=[]
+            def run(argv,**kwargs):
+                commands.append(argv)
+                return SimpleNamespace(returncode=1,stdout=b'',
+                    stderr=b'constant_source_has_unresolved_native_text_variants\n')
+            with patch.object(source.subprocess,'run',side_effect=run):
+                row=source.compile_one(wk,args,dict(id=1,function='member',source=str(original)))
+            self.assertFalse(row['ready'])
+            self.assertEqual(row['stage'],'native-text-variants')
+            self.assertEqual(len(commands),1)
+            self.assertEqual(commands[0][0],str(args.native_text_tool))
+            self.assertFalse((args.work/'compile/1/load').exists())
+
     def test_named_entry_resume_does_not_reopen_retired_name_or_native_inputs(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);out=root/'out'
@@ -155,7 +178,7 @@ class SourcePipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);unit=root/'input.bc';unit.write_bytes(b'host source fixture')
             args=SimpleNamespace(work=root/'work',out=root/'out',compiler_tools=root/'tools',
-                                 btf=root/'vmlinux',bpf_cpu='v4')
+                                 btf=root/'vmlinux',bpf_cpu='v4',native_text_tool=root/'text-audit')
             def lower(tools,source,work,logs,planned,complete):
                 terminal=work/'terminal.bc';terminal.write_bytes(b'host lowered fixture')
                 complete('terminal',terminal);return'compiled','',work/'unused.o'
