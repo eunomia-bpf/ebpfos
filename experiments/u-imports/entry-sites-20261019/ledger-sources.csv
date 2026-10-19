@@ -1,0 +1,3 @@
+source_id,lane,source_run,function_table,analysis,historical_linked_functions,context_receipts_withheld,linked_functions,overlap_prior,added_to_union,scheduler_functions,VFS_functions,BusyBox_functions,new_KVM_calls
+U-entry-sites-20261019-class,U,results/u-entry-sites-20261019,experiments/u-imports/entry-sites-20261019/class/live/functions.csv,experiments/u-imports/entry-sites-20261019/analysis.md,9,0,9,0,9,0,0,0,0
+U-entry-sites-20261019-combined,U,results/u-entry-sites-20261019,experiments/u-imports/entry-sites-20261019/combined/live/functions.csv,experiments/u-imports/entry-sites-20261019/analysis.md,17,0,17,17,0,1,1,0,0
