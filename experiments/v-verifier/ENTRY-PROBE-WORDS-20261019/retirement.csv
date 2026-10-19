@@ -1,0 +1,3 @@
+root,regular_files,symlinks,logical_path_bytes,allocated_path_bytes,pushed_commit
+.build/v-entry-probe-words-20261019,16083,827,530527558,581775360,c4f2f73816604fc85f55dacbdf97e12154a4a5ab
+results/v-entry-probe-words-20261019,32379,2,59535763,182128640,c4f2f73816604fc85f55dacbdf97e12154a4a5ab

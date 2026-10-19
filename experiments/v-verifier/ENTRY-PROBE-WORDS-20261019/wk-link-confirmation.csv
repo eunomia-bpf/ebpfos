@@ -1,0 +1,2 @@
+function,module,source,observed_compiled_entry,before_linked,after_linked,linked_gained,linked_lost,witnesses_gained,wk_headline_source,wk_headline_sha256,wk_function_source,wk_function_sha256,scope
+count_strings_kernel,fs,kernel-src/fs/exec.c,False,3699,3700,1,0,0,experiments/wk-whole-kernel/linked-coverage/headline-rounds.csv,0457a393f3e08ee3f570ad892c34a30a2b097ad3341930b898d486bac5d50739,experiments/wk-whole-kernel/linked-coverage/functions.csv,9858451f2529a928a5e84894d9d4dd72209f2e3797b63baae8bc92889b573432,current checked linked union;not a containing full compiler run
