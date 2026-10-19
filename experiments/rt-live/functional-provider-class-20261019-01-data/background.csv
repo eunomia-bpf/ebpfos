@@ -1,0 +1,5 @@
+replay,arm,checks,failures,phases
+char-final,native,256,0,0
+char-final,compiled,2392,0,"0,1,2,3,4"
+complete-initial-negative-expectation-error,native,275,0,0
+complete-initial-negative-expectation-error,compiled,3442,0,"0,1,2,3,4,5,6,7,8"

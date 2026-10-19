@@ -51,3 +51,75 @@ The source products are retained for the next generic class replay. Two RT build
 roots remain below3GiB; prior pushed retirement362,585,942 bytes is already
 recorded by48fd3bfa0. No new files are retired before this analysis/extract is
 pushed.
+
+## Generic source-interface repair and later failures
+
+The baseline above is pushed as848cc0def before the repair. The shared LLVM
+source comparer now normalizes DW_ATE_signed_char/unsigned_char to the
+corresponding integral encodings used by BTF reconstruction. Width,signedness,
+field/member layout,annotations and calling-convention checks remain. It does
+not infer pointer trust,lifetime or completeness from this representation match.
+The same actual source products,image and all other tools are retained;only the
+existing compiled-import binary is rebuilt with that header repair.
+Ninety-eight integer-encoding controls and seven annotation controls pass;
+27 framework controls pass,including the new reporting regression.
+[Controls](functional-provider-class-20261019-01-data/controls.csv).
+
+**All five observed pipe_lock source-interface refusals clear together.** Their
+real compiled bodies join using the existing ABI checker. The five complete
+objects still refuse stock load: three miss stream_open/init_wait_entry,one
+fails trusted-pointer requirements,and one fails the wait-queue argument
+contract. The incomplete round_pipe_size_ul source record still refuses.
+No field/prototype/context obligation is waived. **Complete admission remains
+12,new own-entry links0,frozen union3552 unchanged.**
+[Actual joined-graph failures](functional-provider-class-20261019-01-data/final/provider-joins.csv),
+[all current refusal classes](functional-provider-class-20261019-01-data/final/refusal-classes.csv).
+
+This exposed a framework reporting bug: after an unsuccessful joined graph,
+source_providers retained the old refused caller and its native-call failure.
+A previously refused caller now reports the actual new graph's verifier stop;
+an admitted caller still keeps its admitted version if a speculative join
+fails. The final public-pipeline replay includes this repair. All12 prior
+complete admissions retain. Five safe entries again settle5→0→5→0,with25 byte
+checks,six native-equal foreground windows,1,679 compiled pipe_unlock calls and
+256 native/2,392 compiled FIFO digest checks,all passing. Costs and individual
+function equivalence remain unmeasured;there is no new timing study.
+[Final journal](functional-provider-class-20261019-01-data/final/live/readback.csv),
+[function counts](functional-provider-class-20261019-01-data/final/live/functions.csv),
+[background checks](functional-provider-class-20261019-01-data/background.csv).
+
+## Complete-selection controls under the workload
+
+The same shared interface next requests all46 pipe members with require_all,
+then all23 allocation-related members with require_all. Both return
+**-ECANCELED with zero applied bindings and an empty active set**. A rollback
+after each correctly returns-ENOENT:the rejected request created no journal.
+A subsequent best-effort request revalidates the five eligible helpers and
+rolls them back normally. This checks refusal of an incomplete selection;
+it is neither atomic visibility of all independent entry patches nor completed
+replacement of either functional path. The allocation23 request is still the
+retained subset,not the full305-root allocation component.
+[Every request](functional-provider-class-20261019-01-data/complete/requests.csv),
+[every component-member refusal](functional-provider-class-20261019-01-data/complete/outcomes.csv).
+
+The initial negative-control input omitted expect_errno=-125. The kernel
+returned the correct refusals,but the shared reader rejected that run because
+its default expectation is success;complete-command-result records rc1 and
+remains unaccepted. The corrected explicit negative expectations are replayed
+in fresh separate native/compiled KVM guests,with rc0. Eight checked commands
+settle0→0→0→0→5→0→5→0;25 byte checks,ten native-equal foreground windows and
+all FIFO checks pass. There are1,630 observed compiled pipe_unlock calls
+(1,558 onCPU1). No new linked or witnessed names are claimed.
+[Checked complete-request journal](functional-provider-class-20261019-01-data/complete/live/readback.csv),
+[process checks](functional-provider-class-20261019-01-data/complete/background.csv).
+
+The complete-unit and broad mutable-state/two-implementation acceptance gaps
+remain open. The next barriers are actual checked native interfaces and pointer
+trust/ownership,not representation spelling. This scoped class repair adds
+zero headline names;the preserved later failures explain why.
+
+Disk:after38785dce2 and9afbd655f were confirmed pushed,retire3,548 inactive
+raw files,67,513,238 bytes,largest files first. Keep the native72 declaration
+input and all build/source/image inputs used by this active replay. Raw for
+this new run remains until its analysis and extracts are pushed.
+[Retired paths](functional-provider-class-20261019-01-data/retirement.csv).

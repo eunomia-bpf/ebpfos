@@ -64,6 +64,14 @@ class ProviderSelection(unittest.TestCase):
         self.assertEqual(checks, 1)
         self.assertEqual(result, rows)
 
+    def test_failed_joined_graph_reports_the_new_stop_for_a_refused_caller(self):
+        rows, result, imports, checks = self.replay(True, False)
+        self.assertEqual(len(imports), 1)
+        self.assertEqual(checks, 1)
+        self.assertFalse(source_providers.admitted(result[0]))
+        self.assertEqual(result[0]['component_imports'], ['provider'])
+        self.assertNotEqual(result[0]['terminal'], rows[0]['terminal'])
+
 
 if __name__ == '__main__':
     unittest.main()

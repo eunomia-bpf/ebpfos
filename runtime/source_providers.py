@@ -99,8 +99,14 @@ def link_verified_providers(wk, args, rows):
         current.out.mkdir(parents=True, exist_ok=True)
         checked = verify(wk, current, candidates)
         packed(out / 'verified.json.gz', checked)
-        updates = {row['function']: row for row in checked if admitted(row)}
-        if not updates:
-            break
+        # A successful ABI join can expose a later verifier stop. Report that
+        # actual graph, rather than leaving its old native-call refusal as the
+        # apparent current blocker. An admitted caller still retains its old
+        # version when a speculative joined graph fails.
+        previous = {row['function'] for row in rows if admitted(row)}
+        updates = {row['function']: row for row in checked
+                   if admitted(row) or row['function'] not in previous}
         rows = [updates.get(row['function'], row) for row in rows]
+        if not any(admitted(row) for row in checked):
+            break
     return rows

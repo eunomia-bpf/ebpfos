@@ -76,7 +76,16 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
        left->getAlignInBits() != right->getAlignInBits())) return false;
   if (auto *basic = dyn_cast<DIBasicType>(left)) {
     auto *other = dyn_cast<DIBasicType>(right);
-    return other && basic->getEncoding() == other->getEncoding();
+    // BTF records integer signedness/width, but not DWARF's separate char
+    // spelling. Native debug reconstruction therefore describes unsigned
+    // char as DW_ATE_unsigned while Clang uses DW_ATE_unsigned_char. Width
+    // was checked above; keep signedness and every non-integral encoding.
+    auto integerEncoding = [](unsigned encoding) {
+      if (encoding == dwarf::DW_ATE_signed_char) return unsigned(dwarf::DW_ATE_signed);
+      if (encoding == dwarf::DW_ATE_unsigned_char) return unsigned(dwarf::DW_ATE_unsigned);
+      return encoding;
+    };
+    return other && integerEncoding(basic->getEncoding()) == integerEncoding(other->getEncoding());
   }
   if (auto *derived = dyn_cast<DIDerivedType>(left)) {
     auto *other = dyn_cast<DIDerivedType>(right);

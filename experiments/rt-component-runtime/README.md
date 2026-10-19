@@ -140,6 +140,13 @@ without an eligible compiled provider still need a registered native boundary.
 Indirect target sets and complete unit selection remain obligations. The default
 source mode retains the existing independent original-body scope.
 
+The source-interface comparer treats DWARF signed/unsigned character encodings
+as the corresponding integral encoding used by BTF reconstruction, while
+retaining width, signedness, layout, annotations and calling-convention checks.
+A source-type match alone is not admission. For a previously refused caller,
+a joined graph's actual verifier failure becomes its reported current stop;
+a speculative failed join still cannot displace an admitted caller.
+
 For controlled process inheritance, a `run` plan may set
 `"launch_prefix": ["/fixture", "launch"]`. Both native and compiled launcher
 scripts run through that same argv prefix. This permits a fixture to initialize

@@ -1,0 +1,9 @@
+command,op,requested,require_all,errno,active,applied
+0,link,46,True,-125,0,0
+1,rollback,0,False,-2,0,0
+2,link,23,True,-125,0,0
+3,rollback,0,False,-2,0,0
+4,link_all,0,False,0,5,5
+5,unlink,7,False,0,0,5
+6,rollback,0,False,0,5,0
+7,rollback,0,False,0,0,0
