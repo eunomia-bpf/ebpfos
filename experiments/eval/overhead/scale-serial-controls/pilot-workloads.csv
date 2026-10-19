@@ -1,0 +1,5 @@
+repeat,arm,job,window,begin_ns,end_ns,duration_ns,rc,output_sha256
+repeat-00,compiled-observed,serial-controls,0,3943435505,3952542276,9106771,0,36cf3edbb10d595d91328f15f7474daf6072c5651524cfba75339dcf1682db1c
+repeat-00,compiled-plain,serial-controls,0,2708451683,2713463657,5011974,0,36cf3edbb10d595d91328f15f7474daf6072c5651524cfba75339dcf1682db1c
+repeat-00,native-observed,serial-controls,0,2318334055,2323340162,5006107,0,36cf3edbb10d595d91328f15f7474daf6072c5651524cfba75339dcf1682db1c
+repeat-00,native-plain,serial-controls,0,2370932824,2375688724,4755900,0,36cf3edbb10d595d91328f15f7474daf6072c5651524cfba75339dcf1682db1c

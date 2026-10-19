@@ -176,6 +176,18 @@ static int controls() {
  printf("controls 128 unchanged pipe-max-size writes (%u), readbacks and kernel-log end seeks checked\n", value);
  puts("sysfs 128 same-mode changes; mode, uid and gid checked"); return 0;
 }
+static int serial_controls() {
+ int fd=open("/dev/ttyS0",O_RDWR|O_NOCTTY|O_NONBLOCK); if(fd<0) return 1;
+ int expected=0; unsigned errors=ioctl(fd,TIOCMGET,&expected)!=0;
+ for(unsigned i=0;i<128 && !errors;++i) {
+  int actual=0;
+  if(ioctl(fd,TIOCMGET,&actual) || actual!=expected) ++errors;
+ }
+ errors+=close(fd)!=0;
+ if(errors) return 1;
+ printf("serial 128 modem-status readbacks; unchanged value %d checked\n",expected);
+ return controls();
+}
 static int sysfs_write(const std::string &path, const char *value) {
  int fd=open(path.c_str(),O_WRONLY); if(fd<0) return 1;
  size_t size=strlen(value); ssize_t written=write(fd,value,size); int rc=close(fd);
@@ -368,6 +380,7 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "devices")) return devices();
  if (!strcmp(argv[1], "perf")) return perf();
  if (!strcmp(argv[1], "controls")) return controls();
+ if (!strcmp(argv[1], "serial-controls")) return serial_controls();
  if (!strcmp(argv[1], "serio")) return serio();
  if (!strcmp(argv[1], "percpu")) return percpu();
  if (!strcmp(argv[1], "timers")) return timers();
