@@ -1,0 +1,3 @@
+function,input_sha256,input_path,old_admitted,old_reason,new_admitted,restored,new_links
+__bpf_trace_cap_capable,db6eca7dcf4dad79c2beb9b5d7716aa052a6443f24dd46680e375b5d8c118b73,/var/tmp/ebpfos-wk-cache/blobs/db/db6eca7dcf4dad79c2beb9b5d7716aa052a6443f24dd46680e375b5d8c118b73.gz,False,R2 is not a scalar,True,True,0
+__bpf_trace_sched_process_fork,17d4c8f00845faea62067922f89deaf78d5d87f1f8f295d8101b6931e07ffb66,/var/tmp/ebpfos-wk-cache/blobs/17/17d4c8f00845faea62067922f89deaf78d5d87f1f8f295d8101b6931e07ffb66.gz,True,,True,False,0
