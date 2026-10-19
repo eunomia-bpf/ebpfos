@@ -1,0 +1,74 @@
+function,before_compiled,after_compiled,before_load,after_load,before_reason,after_reason
+__alloc_frozen_pages_noprof,0,0,not_compiled,not_compiled,,
+__alloc_pages_direct_reclaim,0,0,not_compiled,not_compiled,,
+__alloc_pages_may_oom,0,0,not_compiled,not_compiled,,
+__alloc_pages_slowpath,0,0,not_compiled,not_compiled,,
+__do_pipe_flags,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'get_unused_fd_flags' [149] section: -2,libbpf: failed to find BTF for extern 'get_unused_fd_flags' [149] section: -2
+__folio_lock,1,1,verifier_failure,verifier_failure,calling kernel function folio_wait_bit_common is not allowed,calling kernel function folio_wait_bit_common is not allowed
+__free_slab,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'free_frozen_pages' [67] section: -2,libbpf: failed to find BTF for extern 'free_frozen_pages' [67] section: -2
+__gfp_pfmemalloc_flags,1,1,admitted,admitted,,
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,0,0,not_compiled,not_compiled,,
+__wake_up,1,1,verifier_failure,verifier_failure,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+__x64_sys_pipe,1,1,verifier_failure,verifier_failure,calling kernel function __do_pipe_flags is not allowed,calling kernel function __do_pipe_flags is not allowed
+__x64_sys_pipe2,1,1,verifier_failure,verifier_failure,calling kernel function __do_pipe_flags is not allowed,calling kernel function __do_pipe_flags is not allowed
+account_pipe_buffers,1,1,admitted,admitted,,
+alloc_frozen_pages_nolock_noprof,0,0,not_compiled,not_compiled,,
+alloc_pages_bulk_noprof,0,0,not_compiled,not_compiled,,
+alloc_pipe_info,0,0,not_compiled,not_compiled,,
+anon_pipe_buf_release,1,1,verifier_failure,verifier_failure,calling kernel function anon_pipe_put_page is not allowed,calling kernel function anon_pipe_put_page is not allowed
+anon_pipe_buf_try_steal,1,1,verifier_failure,verifier_failure,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar'
+anon_pipe_put_page,1,1,verifier_failure,verifier_failure,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first","R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+anon_pipe_read,0,0,not_compiled,not_compiled,,
+anon_pipe_write,0,0,not_compiled,not_compiled,,
+bad_page,0,0,not_compiled,not_compiled,,
+capable,0,0,not_compiled,not_compiled,,
+create_pipe_files,0,0,not_compiled,not_compiled,,
+do_pipe2,1,1,verifier_failure,verifier_failure,calling kernel function __do_pipe_flags is not allowed,calling kernel function __do_pipe_flags is not allowed
+do_pipe_flags,1,1,verifier_failure,verifier_failure,calling kernel function __do_pipe_flags is not allowed,calling kernel function __do_pipe_flags is not allowed
+do_proc_uint_conv_pipe_maxsz,0,0,not_compiled,not_compiled,,
+fasync_helper,1,1,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_noprof is not allowed,calling kernel function kmem_cache_alloc_noprof is not allowed
+fifo_open,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'stream_open' [770] section: -2,libbpf: failed to find BTF for extern '__wake_up' [426] section: -2
+fifo_pipe_read,0,0,not_compiled,not_compiled,,
+fifo_pipe_write,0,0,not_compiled,not_compiled,,
+free_frozen_pages,0,0,not_compiled,not_compiled,,
+free_pipe_info,0,0,not_compiled,not_compiled,,
+generic_pipe_buf_get,1,1,verifier_failure,verifier_failure,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+generic_pipe_buf_release,1,1,verifier_failure,verifier_failure,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+generic_pipe_buf_try_steal,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern '__folio_lock' [72] section: -2,libbpf: failed to find BTF for extern '__folio_lock' [72] section: -2
+get_pipe_info,1,1,admitted,admitted,,
+get_unused_fd_flags,1,1,verifier_failure,verifier_failure,calling kernel function alloc_fd is not allowed,calling kernel function alloc_fd is not allowed
+gfp_pfmemalloc_allowed,1,1,admitted,admitted,,
+init_pipe_fs,0,0,not_compiled,not_compiled,,
+init_wait_entry,1,1,verifier_failure,verifier_failure,pointer store: stored value is not a BTF pointer,pointer store: stored value is not a BTF pointer
+kmem_cache_alloc_bulk_noprof,0,0,not_compiled,not_compiled,,
+perf_trace_rss_stat,0,0,not_compiled,not_compiled,,
+pipe_double_lock,1,1,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+pipe_fasync,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'fasync_helper' [166] section: -2,libbpf: failed to find BTF for extern 'fasync_helper' [166] section: -2
+pipe_fcntl,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'capable' [105] section: -2,libbpf: failed to find BTF for extern 'capable' [105] section: -2
+pipe_ioctl,1,1,verifier_failure,verifier_failure,"arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar","arg#0 pointer type STRUCT mutex must point to scalar, or struct with scalar"
+pipe_is_unprivileged_user,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'capable' [7] section: -2,libbpf: failed to find BTF for extern 'capable' [7] section: -2
+pipe_lock,1,1,admitted,admitted,,
+pipe_poll,0,0,not_compiled,not_compiled,,
+pipe_release,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern '__wake_up' [391] section: -2,libbpf: failed to find BTF for extern '__wake_up' [391] section: -2
+pipe_resize_ring,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern '__wake_up' [115] section: -2,libbpf: failed to find BTF for extern '__wake_up' [115] section: -2
+pipe_unlock,1,1,admitted,admitted,,
+pipe_wait_readable,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'init_wait_entry' [80] section: -2,libbpf: failed to find BTF for extern 'init_wait_entry' [80] section: -2
+pipe_wait_writable,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'init_wait_entry' [80] section: -2,libbpf: failed to find BTF for extern 'init_wait_entry' [80] section: -2
+pipefs_dname,0,0,not_compiled,not_compiled,,
+pipefs_init_fs_context,1,1,verifier_failure,verifier_failure,cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 1,cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 1
+post_alloc_hook,1,1,admitted,admitted,,
+prep_new_page,1,1,verifier_failure,verifier_failure,pointer store: stored value is not a BTF pointer,pointer store: stored value is not a BTF pointer
+proc_dopipe_max_size,0,0,not_compiled,not_compiled,,
+put_pipe_info,1,1,verifier_failure,verifier_failure,calling kernel function free_pipe_info is not allowed,calling kernel function free_pipe_info is not allowed
+round_pipe_size,1,1,admitted,admitted,,
+round_pipe_size_ul,1,1,admitted,admitted,,
+should_reclaim_retry,0,0,not_compiled,not_compiled,,
+slab_alloc_node,0,0,not_compiled,not_compiled,,
+stream_open,1,1,admitted,admitted,,
+too_many_pipe_buffers_hard,1,1,admitted,admitted,,
+too_many_pipe_buffers_soft,1,1,admitted,admitted,,
+trace_event_raw_event_rss_stat,0,0,not_compiled,not_compiled,,
+u2k_pipe_maxsz,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'round_pipe_size_ul': -2,libbpf: failed to find BTF for extern 'round_pipe_size_ul': -2
+wait_for_partner,1,1,verifier_failure,verifier_failure,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar","arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar"
+warn_alloc,0,0,not_compiled,not_compiled,,
+warn_alloc_show_mem,1,1,admitted,admitted,,

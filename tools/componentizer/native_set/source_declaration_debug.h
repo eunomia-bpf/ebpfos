@@ -27,8 +27,8 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
    report_fatal_error("invalid source extern declaration type");
   if(function) {
    auto *signature=dyn_cast<DISubroutineType>(pointer->getBaseType());
-   if(!signature || !function->isVarArg())
-    report_fatal_error("invalid source variadic declaration type");
+   if(!signature)
+    report_fatal_error("invalid source function declaration type");
    if(function->isDeclaration()) {
     if(!function->getSubprogram()) {
      auto *scope=debug.createFunction(variable->getScope(),

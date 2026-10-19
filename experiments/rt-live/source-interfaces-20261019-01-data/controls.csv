@@ -1,0 +1,4 @@
+optimization,result,status
+-O0,declaration_types_tags_and_unchanged_body,pass
+-O2,declaration_types_tags_and_unchanged_body,pass
+-Os,declaration_types_tags_and_unchanged_body,pass

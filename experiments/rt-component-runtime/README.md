@@ -152,6 +152,12 @@ source mode retains the existing independent original-body scope.
 The source-interface comparer treats DWARF signed/unsigned character encodings
 as the corresponding integral encoding used by BTF reconstruction, while
 retaining width, signedness, layout, annotations and calling-convention checks.
+The source frontend also retains original C declaration types for called,
+prototyped fixed-signature imports, as it does for variadic imports. This
+preserves flexible-array source evidence before native boundary adaptation;
+it does not equate unknown array bounds with zero-length arrays. Tagged
+declarations remain outside this witness mechanism, and every joined body
+still requires a complete load check.
 A source-type match alone is not admission. For a previously refused caller,
 a joined graph's actual verifier failure becomes its reported current stop;
 a speculative failed join still cannot displace an admitted caller.

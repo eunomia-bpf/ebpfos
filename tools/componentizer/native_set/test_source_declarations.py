@@ -28,10 +28,15 @@ unsigned defined __attribute__((btf_decl_tag("definition_tag"))) = 9;
 extern unsigned long format_decl(struct object *, const char *, ...) __asm__("native_format");
 extern unsigned long annotated(const char *, ...) __attribute__((btf_decl_tag("keep_function")));
 extern unsigned long annotated_parameter(const char * __attribute__((btf_decl_tag("keep_parameter"))), ...);
+struct flexible { unsigned length; char data[]; };
+extern unsigned fixed_decl(struct flexible *, unsigned) __asm__("native_fixed");
+extern unsigned fixed_tagged(struct flexible *) __attribute__((btf_decl_tag("keep_fixed")));
+extern unsigned fixed_parameter(struct flexible * __attribute__((btf_decl_tag("keep_fixed_parameter"))));
 unsigned long f(void) {
  return record.count + counter + tagged + alias + unknown + defined +
   format_decl(&record,"%u",counter) + annotated("%u",counter) +
-  annotated_parameter("%u",counter);
+  annotated_parameter("%u",counter) + fixed_decl((struct flexible *)&record, counter) +
+  fixed_tagged((struct flexible *)&record) + fixed_parameter((struct flexible *)&record);
 }
 ''')
         roots = root / 'roots'
@@ -60,7 +65,11 @@ unsigned long f(void) {
             declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@native_format(' in x)
             assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
             assert 'DISubprogram(name: "format_decl", linkageName: "native_format"' in refreshed
-            for name in ['annotated', 'annotated_parameter']:
+            declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@native_fixed(' in x)
+            assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
+            assert 'DISubprogram(name: "fixed_decl", linkageName: "native_fixed"' in refreshed
+            assert '!DISubrange(count: -1)' in refreshed
+            for name in ['annotated', 'annotated_parameter', 'fixed_tagged', 'fixed_parameter']:
                 declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@'+name+'(' in x)
                 assert '!ebpfos.source.value-abi ' not in declaration
             def body(text):

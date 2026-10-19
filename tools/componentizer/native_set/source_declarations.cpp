@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Preserve actual extern C types which Clang omits from DWARF.
 // The LLVM source pass consumes these compile-time witnesses before lowering.
+// Fixed-signature imports need the same source evidence as variadic imports:
+// a reconstructed image type cannot recover C flexible-array declarations.
 #include "clang/AST/Attr.h"
 #include "clang/AST/RecursiveASTVisitor.h"
 #include "clang/Frontend/CompilerInstance.h"
@@ -26,7 +28,7 @@ public:
  }
  bool VisitCallExpr(CallExpr *call) {
   auto *function=call->getDirectCallee();
-  if(!function || !function->isVariadic() || !function->getIdentifier() ||
+  if(!function || !function->hasPrototype() || function->getBuiltinID() || !function->getIdentifier() ||
      !function->hasExternalFormalLinkage() || function->getDefinition() ||
      function->hasAttr<AnnotateAttr>() || function->hasAttr<BTFDeclTagAttr>())return true;
   // A pointer-type witness has no parameter declaration-tag slots. Keep
