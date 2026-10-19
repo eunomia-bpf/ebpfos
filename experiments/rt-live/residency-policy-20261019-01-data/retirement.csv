@@ -1,0 +1,7 @@
+path,files,symlinks,logical_bytes
+.build/rt-distinct-components-image-20261018-01/residency-policy,120,6,1175096
+results/rt-residency-policy-20261019-01/demand-source,79,0,387795
+results/rt-residency-policy-20261019-01/eager-source,79,0,387365
+results/rt-residency-policy-20261019-01/cost-repeat,173,0,216749
+results/rt-residency-policy-20261019-01/cost,173,0,216643
+results/rt-residency-policy-20261019-01/observed,185,0,88127

@@ -147,3 +147,16 @@ plans, source/load logs and before-launch hashes remain raw and in the CSVs.
 The common interface is documented in the
 [framework README](../rt-component-runtime/README.md), with exact fixture
 commands in [the component README](residency-policy/README.md).
+
+
+After evidence `d5cd89c80` was pushed, checked archives retain the exact
+source/build/plan inputs and all eight boots' outputs. [Archive receipts](residency-policy-20261019-01-data/archives.csv).
+Retirement removes **809 inactive owned files/6 symlinks/2,471,775
+logical bytes across6 paths**, largest first: the closed policy build
+subtree, expanded source-admission outputs and all three workload output trees.
+Matching canonical image, two active RT SDK roots, common controller and
+compressed input/output archives remain;both RT roots are below3GiB. Raw
+expanded paths above are historical and can be restored from the ZIPs.
+Post-retirement42 host controls,30 memory policy contrasts and the308-call
+compact named execution readback still pass;negative usefulness is unchanged.
+[Retirement inventory](residency-policy-20261019-01-data/retirement.csv).
