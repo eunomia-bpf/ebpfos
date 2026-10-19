@@ -5,26 +5,41 @@ from pathlib import Path
 from runtime.named_cohort import rows,write
 from runtime.transactions import check_replies
 
+def descendant_root(pid,parents,roots):
+    """Optional observed ancestry, only for one cooperative exec lifetime.
+
+    A PID-only map cannot disambiguate repeated exec roots. Missing/conflicting
+    (zero) edges and cycles earn no descendant execution credit.
+    """
+    if len(roots)!=1:return None
+    seen=set()
+    while pid and pid not in seen:
+        if pid in roots:return pid
+        seen.add(pid);pid=parents.get(pid,0)
+    return None
+
 
 def checked_tables(directory):
     functions=rows(directory/'functions.csv');names={r['function']for r in functions}
     assert names and len(names)==len(functions)
     records=rows(directory/'named-commands.csv');sessions=sorted({int(r['session'])for r in records})
-    executing={};selected=set();verified=set();commands=0;workload_failures=0
+    executing={};selected=set();verified=set();commands=0;workload_failures=0;cooperative={}
     for session in sessions:
         sequence=[r for r in records if int(r['session'])==session]
         assert [int(r['command'])for r in sequence]==list(range(len(sequence)))
         requests=[json.loads(r['request'])for r in sequence];replies=[json.loads(r['reply'])for r in sequence]
         receipt=check_replies(requests,replies,require_bindings=True,scope='task')
         assert not receipt['active']
-        active={};job=None
+        active={};job=None;started=set()
         for request,reply in zip(requests,replies):
             if request['op']in ['exec','spawn']:
                 if not reply['errno']or(request['op']=='exec'and reply.get('pid')and reply.get('children_drained')is True):
                     pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
+                    started.add(pid)
                     if request['op']=='spawn':job=pid
                     assert pid not in executing;executing[pid]=dict(active)
                     if 'inherited_views'in reply:
+                        cooperative.setdefault(session,set()).add(pid)
                         allowed={name:{value}for name,value in active.items()}
                         for view in reply['inherited_views']:
                             for binding in view['bindings']:
@@ -45,17 +60,26 @@ def checked_tables(directory):
                 active={r['function']:str(r['version'])if 'version'in r else None for r in reply['bindings']};selected.update(active)
                 verified.update(r['function']for r in reply.get('functions',[])
                                 if r.get('stage')=='current_image_verified'and r.get('applied')and not r['errno'])
+        if len(started)!=1:cooperative[session]=set()
         commands+=len(sequence)
     assert selected==names and names<=verified
     attachments=rows(directory/'task-observers.csv')
     observed={(int(r['session']),r['function'],r['version'])for r in attachments if r['rc']=='0'}
     hits=Counter()
+    parent_rows=rows(directory/'task-parents.csv')if(directory/'task-parents.csv').exists()else[]
+    parents={}
+    for r in parent_rows:
+        session=int(r['session']);pid=int(r['pid']);parent=int(r['parent'])
+        assert pid>0 and parent>=0 and pid not in parents.setdefault(session,{})
+        parents[session][pid]=parent
     for r in rows(directory/'task-counts.csv'):
         key=(int(r['session']),r['function'],r['version']);assert key in observed
         calls=int(r['calls']);assert calls>=0
         if calls:
-            pid=int(r['pid']);assert int(r['tgid'])==pid and r['function']in executing[pid]
-            expected=executing[pid][r['function']]
+            pid=int(r['pid']);assert int(r['tgid'])==pid
+            root=pid if pid in executing else descendant_root(pid,parents.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))
+            assert root is not None and r['function']in executing[root]
+            expected=executing[root][r['function']]
             if isinstance(expected,set):assert r['version']in expected
             elif expected is not None:assert r['version']==expected
             hits[r['function']]+=calls
@@ -80,21 +104,30 @@ def collect(run,directory):
     def table(arm,name):
         import csv,io
         return list(csv.DictReader(io.StringIO(read(arm,name).decode())))
-    records=[];counts=[];attachments=[];selected=set();executing=set()
+    records=[];counts=[];attachments=[];selected=set();executing=set();parents=[];cooperative={}
     for session in range(len(plan['sessions'])):
         prefix=f'session-{session}/'
+        started=set()
         requests=[json.loads(r)for r in gzip.decompress((run/f'session-{session}-requests.jsonl.gz').read_bytes()).splitlines()]
         replies=[json.loads(r)for r in read('compiled',prefix+'commands.jsonl').splitlines()]
         for index,(request,reply)in enumerate(zip(requests,replies)):
             records.append(dict(scope='task',session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
             selected.update(reply.get('active',[]))
-            if request['op']in ['exec','spawn']and(reply.get('pid')and(not reply['errno']or(request['op']=='exec'and reply.get('children_drained')is True))):executing.add(int(reply['pid']))
+            if request['op']in ['exec','spawn']and(reply.get('pid')and(not reply['errno']or(request['op']=='exec'and reply.get('children_drained')is True))):executing.add(int(reply['pid']));started.add(int(reply['pid']))
+            if request['op']in ['exec','spawn']and reply.get('pid')and 'inherited_views'in reply:cooperative.setdefault(session,set()).add(int(reply['pid']))
         for name,target in [('call-counts-pid.csv',counts),('sample-attachments.csv',attachments)]:
             path=run/'compiled'/(prefix+name+'.gz')
             if path.exists():target.extend(dict(session=session,**r)for r in table('compiled',prefix+name))
+        if(run/'compiled'/(prefix+'process-parents.csv.gz')).exists():parents.extend(dict(session=session,**r)for r in table('compiled',prefix+'process-parents.csv'))
+        if len(started)!=1:cooperative[session]=set()
     write(directory/'named-commands.csv',records)
-    excluded=[r for r in counts if int(r['pid'])not in executing]
-    counts=[r for r in counts if int(r['pid'])in executing]
+    if parents:write(directory/'task-parents.csv',parents,['session','pid','parent'])
+    parent_maps={}
+    for r in parents:
+        m=parent_maps.setdefault(int(r['session']),{});pid=int(r['pid']);assert pid not in m;m[pid]=int(r['parent'])
+    def owned(r):return int(r['pid'])in executing or descendant_root(int(r['pid']),parent_maps.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))is not None
+    excluded=[r for r in counts if not owned(r)]
+    counts=[r for r in counts if owned(r)]
     write(directory/'task-counts-excluded.csv',excluded,['session','function','version','tgid','pid','calls'])
     write(directory/'task-counts.csv',counts,['session','function','version','tgid','pid','calls'])
     write(directory/'task-observers.csv',attachments,['session','function','version','slot','rc'])

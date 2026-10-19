@@ -8,7 +8,7 @@ class RtObserver {
  struct Watch {bpf_object *object;std::vector<bpf_link *> links;};
  struct Slot {std::string name;unsigned key,version;};
  std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
- int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1,objectIdentities=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
+ int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1,objectIdentities=-1,pidParents=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
 public:
  unsigned long long count=0,calls=0;
  bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
@@ -45,7 +45,10 @@ public:
    if(!rc){
     if(countOnly){if(entryCounts>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,"calls"),entryCounts);
      auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&pidCounts>=0)rc=bpf_map__reuse_fd(pid_map,pidCounts);
-     auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(!rc&&objects&&objectIdentities>=0)rc=bpf_map__reuse_fd(objects,objectIdentities);}
+     auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(!rc&&objects&&objectIdentities>=0)rc=bpf_map__reuse_fd(objects,objectIdentities);
+     auto *parents=bpf_object__find_map_by_name(obj,"pid_parents");
+     if(!rc&&parents&&(bpf_map__type(parents)!=BPF_MAP_TYPE_HASH||bpf_map__key_size(parents)!=sizeof(unsigned)||bpf_map__value_size(parents)!=sizeof(unsigned)))rc=-EPROTOTYPE;
+     if(!rc&&parents&&pidParents>=0)rc=bpf_map__reuse_fd(parents,pidParents);}
     else for(auto pair:{std::make_pair("samples",samples),std::make_pair("starts",starts),std::make_pair("records",records)})if(!rc&&pair.second>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,pair.first),pair.second);
     rt_observer_config config{slot,cfg.bits,cfg.scalar};bpf_map *map;
     bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);if(!rc&&data&&bpf_map__is_internal(map)&&size==sizeof(config))rc=bpf_map__set_initial_value(map,&config,size);}
@@ -57,7 +60,8 @@ public:
    if(rc){for(auto *link:watch.links)bpf_link__destroy(link);if(obj&&!libbpf_get_error(obj))bpf_object__close(obj);continue;}
    if(countOnly){if(entryCounts<0)entryCounts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"calls")));
     auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(pid_map&&pidCounts<0)pidCounts=dup(bpf_map__fd(pid_map));
-    auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(objects&&objectIdentities<0)objectIdentities=dup(bpf_map__fd(objects));}
+    auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(objects&&objectIdentities<0)objectIdentities=dup(bpf_map__fd(objects));
+    auto *parents=bpf_object__find_map_by_name(obj,"pid_parents");if(parents&&pidParents<0)pidParents=dup(bpf_map__fd(parents));}
    else {
     if(samples<0)samples=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"samples")));
     if(starts<0)starts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"starts")));
@@ -115,6 +119,13 @@ public:
     if(bpf_map_lookup_elem(objectIdentities,&key,&value))continue;
     for(auto &slot:slots)if(slot.key==key.slot)objects<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<key.reserved<<','<<value<<'\n';
    }::close(objectIdentities);
+  }
+  if(pidParents>=0){
+   std::ofstream parents(directory+"/process-parents.csv");parents<<"pid,parent\n";
+   unsigned key=0,next=0;bool first=true;
+   while(!bpf_map_get_next_key(pidParents,first?nullptr:&key,&next)){
+    key=next;first=false;unsigned parent=0;if(!bpf_map_lookup_elem(pidParents,&key,&parent))parents<<key<<','<<parent<<'\n';
+   }::close(pidParents);
   }
   if(samples>=0){std::vector<rt_cell_samples> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(samples,&slot.key,values.data()))continue;
    for(unsigned cpu=0;cpu<values.size();++cpu){auto &v=values[cpu];for(unsigned i=0;i<std::max(1u,std::min(v.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.name<<','<<slot.version<<','<<cpu<<','<<v.entries<<','<<v.total<<','<<v.omitted<<','<<v.unpaired<<','<<v.migrated<<','<<v.switched<<','<<v.entry_lost<<',';if(v.count){spans<<i<<','<<v.duration[i];++count;}else spans<<',';spans<<'\n';}}}::close(samples);}

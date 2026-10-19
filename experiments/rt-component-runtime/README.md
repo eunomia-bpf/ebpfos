@@ -3216,3 +3216,21 @@ must observe current credentials after code rollback. A real KVM stale-snapshot
 control is rejected by the shared named receipts. Its plan is data only; its
 reader checks current and retained vectors separately. Native COW publication
 is not a pair of compiled mutable writers or a new usefulness result.
+
+The common entry-count observer can also report fork-tree calls for one
+cooperative exec lifetime. Pass checked views with ordinary `inherit_views`;
+a forked worker initializes a fresh cooperative owner, and its job children
+inherit its selected view. Copied live owners still refuse reuse. Optional
+`process-parents.csv` / `task-parents.csv` observations let `report-task` follow
+kernel-observed parent edges back to that exec root. The default observer
+records up to three edges per call and permanently marks conflicting edges
+unknown. Missing/cyclic edges and multiple exec lifetimes earn no descendant
+credit. This is removable measurement, with no unobserved call-path addition;
+it is not durable PID identity or general thread attribution.
+
+The [COW/hash example](../rt-live/cow-policy-20261019-01-analysis.md) uses one
+named session, two worker process groups and real forked snapshot jobs. Its
+native/page/hash checks pass and its full job/version observations now use
+the shared reader. The fixed mixed-policy usefulness criterion fails; neither
+helper-mediated native policy work nor a fast subset is promoted to full
+component acceptance.

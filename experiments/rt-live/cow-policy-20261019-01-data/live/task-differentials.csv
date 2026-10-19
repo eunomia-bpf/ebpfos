@@ -1,0 +1,2 @@
+native,compiled,equal,native_sha256,compiled_sha256
+workload.csv,workload.csv,True,18b641dbf384aead12c177676702ceedcd9d41afa30ad2c33b2271cb19a8c64b,18b641dbf384aead12c177676702ceedcd9d41afa30ad2c33b2271cb19a8c64b
