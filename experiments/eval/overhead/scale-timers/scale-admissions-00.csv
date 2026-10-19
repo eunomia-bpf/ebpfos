@@ -1,0 +1,5 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,ktime_expiry_to_cycles,1,0,0,0,0,1
+repeat-00,compiled-plain,ktime_expiry_to_cycles,1,0,0,0,0,1
+repeat-01,compiled-observed,ktime_expiry_to_cycles,1,0,0,0,0,1
+repeat-01,compiled-plain,ktime_expiry_to_cycles,1,0,0,0,0,1

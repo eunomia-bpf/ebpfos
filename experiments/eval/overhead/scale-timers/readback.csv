@@ -1,0 +1,5 @@
+check,count,result
+report CSV byte replay,16,pass
+native/JIT CSV byte replay,2,pass
+distinct report counterexamples and positives,18,pass
+report-inputs archive CRC,1,pass

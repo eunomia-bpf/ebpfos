@@ -7,6 +7,7 @@
 #include <sys/wait.h>
 #include <sys/resource.h>
 #include <sys/ioctl.h>
+#include <sys/prctl.h>
 #include <sched.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -19,6 +20,7 @@
 #include <termios.h>
 #include <linux/perf_event.h>
 #include <linux/bpf.h>
+#include <time.h>
 #include <vector>
 
 static int waited(pid_t p) {
@@ -201,6 +203,31 @@ static int percpu() {
  printf("percpu 32 maps, 512 elements, %ld possible CPUs; every 16384-byte value checked\n",cpus);
  return 0;
 }
+static int timers() {
+ const unsigned window=getenv("SCALE_WINDOW")?strtoul(getenv("SCALE_WINDOW"),nullptr,10):0;
+ constexpr uint64_t second=1000000000ULL;
+ // Use an offset away from the kernel's periodic tick deadlines.
+ uint64_t base=(10ULL+window)*second+123457;
+ timespec now{};
+ if(clock_gettime(CLOCK_MONOTONIC,&now) ||
+    uint64_t(now.tv_sec)*second+now.tv_nsec>=base || prctl(PR_SET_TIMERSLACK,1UL)) return 1;
+ FILE *out=fopen("/output/timer-requests.csv","a"); if(!out) return 1;
+ if(ftell(out)==0) fputs("window,request,deadline_ns,wake_ns,errors\n",out);
+ unsigned errors=0;
+ for(unsigned i=0;i<64;++i) {
+  uint64_t deadline=base+i*2000000ULL;
+  timespec target{time_t(deadline/second),long(deadline%second)};
+  int rc;
+  do { rc=clock_nanosleep(CLOCK_MONOTONIC,TIMER_ABSTIME,&target,nullptr); } while(rc==EINTR);
+  if(rc || clock_gettime(CLOCK_MONOTONIC,&now)) { errors=1; break; }
+  uint64_t wake=uint64_t(now.tv_sec)*second+now.tv_nsec;
+  unsigned early=wake<deadline; errors+=early;
+  fprintf(out,"%u,%u,%llu,%llu,%u\n",window,i,(unsigned long long)deadline,(unsigned long long)wake,early);
+ }
+ if(fclose(out)) ++errors;
+ puts("timers 64 absolute monotonic deadlines at 2 ms intervals; no early wakeups");
+ return errors?1:0;
+}
 int main(int argc, char **argv) {
  if (argc != 2) return 2;
  if (!strcmp(argv[1], "files")) return files();
@@ -212,5 +239,6 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "perf")) return perf();
  if (!strcmp(argv[1], "controls")) return controls();
  if (!strcmp(argv[1], "percpu")) return percpu();
+ if (!strcmp(argv[1], "timers")) return timers();
  return 2;
 }

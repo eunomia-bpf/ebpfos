@@ -158,7 +158,8 @@ int main(int argc, char **argv) {
  unsigned rounds = getenv("SCALE_ROUNDS") ? strtoul(getenv("SCALE_ROUNDS"), nullptr, 10) : 5;
  for (unsigned round = 0; round < rounds; ++round) for (auto &job : work) {
   for (auto &f : functions) errors += !!enable(f.watch, 1, sequence);
-  auto begin = mono_ns(); int rc = run_job(job.second, "/output/job-" + std::to_string(sequence) + ".log"); auto end = mono_ns();
+  auto begin = mono_ns(); int rc = run_job("SCALE_WINDOW=" + std::to_string(sequence) + " " + job.second,
+      "/output/job-" + std::to_string(sequence) + ".log"); auto end = mono_ns();
   for (auto &f : functions) errors += !!enable(f.watch, 0, sequence);
   jobs << job.first << ',' << sequence << ',' << begin << ',' << end << ',' << end - begin << ',' << rc << '\n'; jobs.flush();
   if (rc) ++errors;

@@ -1,0 +1,5 @@
+repeat,job,observation,native_windows,compiled_windows,native_median_ns,compiled_median_ns,ratio
+repeat-00,timers,plain,3,3,1003912010,1000125189,0.9962279353546134
+repeat-00,timers,observed,3,3,1003433482,999749814,0.9963289365303439
+repeat-01,timers,plain,3,3,999976797,998937220,0.9989603988781351
+repeat-01,timers,observed,3,3,1003627355,1002706626,0.9990825987400473

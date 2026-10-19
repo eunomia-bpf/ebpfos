@@ -260,6 +260,9 @@ def main():
     if task_domain:
         from scale_task_report import syscall_windows
         syscall_windows(a.raw, a.out, offered, boots)
+    if any(row['job'] == 'timers' for row in jobs):
+        from scale_timer_report import timer_windows
+        timer_windows(a.raw, a.out, boots)
     print(json.dumps(summary))
 
 

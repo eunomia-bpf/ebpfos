@@ -1,6 +1,8 @@
 # U — generic effect compiler rules
 
 
+[RQ2 timer converter](../eval/overhead/scale-timers/analysis.md):8 KVM boots/24 checked windows,1536 no-early requests/6144 call samples/1125 common classes/zero observer recursion loss. Actual inputs are periodic expiries on this 250Hz/non-high-resolution image,not direct matches to unrounded requested deadlines. Two added JIT loop-check calls and47→201 root instructions accompany reversing body medians280/410→260/240ns. Union192/266 common/196 sampled/207 active;194 with any matched span. Main comparisons76 boots/1140 windows;18 distinct report controls pass;annotations+0.
+
 [RQ2 additional syscalls](../eval/overhead/scale-syscall-more/analysis.md):four new common-class functions,8 KVM boots/120 checked windows,6144 samples/zero observer recursion loss. Union191/266 non-suspended common,196 sampled,207 active;193 with any matched span. Main comparisons68 boots/1116 windows. Matching native-inline recipes admit5 identity/personality bodies with frozen/current type-pass objects/fields exact;four identity ELF symbols lack native BTF FUNC records on both images,only personality prepares,none gains a new price. All refusals and setup failures retained;annotations+0.
 
 [RQ2 sysfs and suspension](../eval/overhead/scale-kernfs/analysis.md):8 KVM boots/24 control windows,1536 samples/zero recursion loss,one new common-class body __kernfs_setattr;second kernfs_activate_one active/unobserved. Union187 non-suspended common/192 sampled/207 active. Separate readback exposes15 matching suspended-wall classes for2 additional names;189/266 with any matched span,never pooled. Main comparisons60 boots/996 windows. Source annotations+0.
