@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-sqlite-cli-20261019T111747Z,finished scoped study;all recursive analysis/key CSV bytes pushed;all primary packed tables replayed beforedeletion,33727,174628864,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-sqlite-cli-20261019T111747Z,finished scoped study;all recursive analysis/key CSV bytes pushed;all primary packed tables replayed beforedeletion,79,86818816,"allocated path bytes,not unique storage or net reclamation"

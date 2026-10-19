@@ -6,18 +6,25 @@ from publication import git,locked,submit_locked
 from runtime.measurement import table
 spec=importlib.util.spec_from_file_location('retirement_helpers',ROOT/'experiments/eval/named-file-costs/retire.py');helpers=importlib.util.module_from_spec(spec);spec.loader.exec_module(helpers)
 
+def pushed_extracts(root,out):
+ root,out=Path(root),Path(out)
+ wanted={str(p.relative_to(root)):p for p in out.rglob('*')if p.is_file()and(p.suffix=='.csv'or p.name.endswith('analysis.md'))}
+ assert wanted and any(p.name=='analysis.md'for p in wanted.values())
+ checked=set();data=git(root,'archive','--format=tar','origin/main','--',str(out.relative_to(root)))
+ with tarfile.open(fileobj=io.BytesIO(data))as archive:
+  for member in archive:
+   if member.isfile()and member.name in wanted:
+    assert archive.extractfile(member).read()==wanted[member.name].read_bytes(),member.name;checked.add(member.name)
+ assert checked==set(wanted)and len(checked)>1
+ return checked
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--analysis',type=Path,required=True);p.add_argument('--receipt-root',type=Path,required=True);a=p.parse_args()
  raw=ROOT/a.raw;out=ROOT/a.analysis;receipt_root=ROOT/a.receipt_root
  assert raw.parent==ROOT/'results'and raw.name.startswith('wk-')and not raw.name.startswith('wk-open-image-')and raw.name!='wk-cache'
  wanted={str(p.relative_to(ROOT)):p for p in out.rglob('*')if p.is_file()and(p.suffix=='.csv'or p.name.endswith('analysis.md'))}
  assert any(p.name=='analysis.md'and str(a.raw)in p.read_text()for p in wanted.values())
- data=git(ROOT,'archive','--format=tar','origin/main','--',str(a.analysis));checked=set()
- with tarfile.open(fileobj=io.BytesIO(data))as archive:
-  for member in archive:
-   if member.isfile()and member.name in wanted:
-    assert archive.extractfile(member).read()==wanted[member.name].read_bytes(),member.name;checked.add(member.name)
- assert checked==set(wanted)and len(checked)>1
+ checked=pushed_extracts(ROOT,out)
  record=helpers.remove(raw,'inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained')
  assert record
  table(out,'raw-retirement',[record]);table(out,'raw-retirement-readback',[dict(pushed_analysis_and_CSVs=len(checked),raw_directory=str(a.raw),active_readers=0,new_compiler_calls=0,new_KVM_calls=0,scope='exact origin/main byte readback before deletion;historical packed replay data remains committed;raw replay now unavailable')])

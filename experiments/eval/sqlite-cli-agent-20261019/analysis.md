@@ -1,4 +1,4 @@
-# Packaged SQLite deployment: qualified global route, pricing pending
+# Packaged SQLite deployment: all three priced proposals rolled back
 
 Raw: `results/wk-sqlite-cli-20261019T111747Z/`. The fresh original mmap body **compiles and admits on aa8331** (25 load instructions,two real global functions),and both matched original/policy entry objects load in a real KVM global pilot. Its15 jobs pass exact packaged SQLite scan/indexed outputs andordinary-loop checks. Probe-free primary prices anddecisions are reported below;no new source target orlinked name isclaimed. [Source verdicts](source-qualification.csv),[per-subprogram attribution](source-subprograms.csv),[preflight checkpoint](checkpoint.csv),[pilot tables](pilot-readback/measurement-runs.csv).
 
@@ -10,9 +10,9 @@ No primary timing preceded the global plan. It retains32 matched scan pairs (4ro
 
 The already measured bounded-bit LLVM composer adds onlyMAP_POPULATE(0x8000) when protection/flags areexactly PROT_READ/MAP_SHARED;19 existing compiler controls pass. Original Linux mmap validation andnative mapping backend remain. Original/policy both receive ordinary O2/BPFv4. The scoped real native boundary isnot a placeholder body;all-eBPF closure andsource equivalence remain unproved. Source-qualification tools reuseRT0d3c5f9ab+NULL64391e131 with60dbe85f4 source/import localization. The borrowed current aa8331 image runs4CPUs/4096MiB withunchanged1M instruction budget,inherited2048-subprogram allowance versusupstream256. No verifier,kernel,KOperation orbudget change ismade.
 
-Known pre-primary charge is108.147954s fromactual source qualification,package intake,composer/client/database builds andallpilot VM/transport walls,including both refused routes. Untimed reasoning,archive intake andhistorical compiler/runtime/image construction remain excluded andunamortized;this is a lower bound. Other primary control/replica rounds willbe reported separately asstudy costs. The native pilot/global reader mistakenly expected a peer andthe cost reader attempted gzip onplain CSV;both retained host readback failures are repaired againstexisting data with0 new KVM calls. [Charged preparation](charged-preparation.csv).
+Known pre-primary charge is108.147954s fromactual source qualification,package intake,composer/client/database builds andallpilot VM/transport walls,including both refused routes. Untimed reasoning,archive intake andhistorical compiler/runtime/image construction remain excluded andunamortized;this is a lower bound. Other primary control/replica rounds are reported separately asstudy costs. The native pilot/global reader mistakenly expected a peer andthe cost reader attempted gzip onplain CSV;both retained host readback failures are repaired againstexisting data with0 new KVM calls. [Charged preparation](charged-preparation.csv).
 
-The whole-image batch continues independently atits twice-daily cadence. This repeated mmap target adds0 source targets/linked names. Analysis/key CSVs mustbe pushed before finished owned raw/build retirement.
+The whole-image batch continues independently atits twice-daily cadence. This repeated mmap target adds0 source targets/linked names. The analyses/key CSVs were pushed before finished owned raw/build retirement.
 
 
 
@@ -48,6 +48,8 @@ Scan andlookup prices are complete CLI subprocess windows. Ordinary prices are m
 Allsix primary boots are complete;allthree predeclared probe-free copies andtheir fullfuture workloads are retained.
 <!-- END CLI RESULTS -->
 
-All18 primary tables reproduce byte forbyte fromthe original packed KVM exports andfrozen readers with0 new compiler/KVM calls. [Packed replay](packed-replay.csv). Derived per-function objects/source andgenerated application inputs are compressed;canonical IR/BTF/images are not archived. Retirement waits for exact analysis/CSV push.
+Before retirement,all18 primary tables reproduced byte forbyte fromthe original packed KVM exports andfrozen readers with0 new compiler/KVM calls. [Packed replay](packed-replay.csv). Derived per-function objects/source andgenerated application inputs were compressed;canonical IR/BTF/images were not archived. The completed retirement andremaining evidence are recorded below.
 
 [Publication handoff](publication-handoff.csv):normal batch paths publish the data in62de4be48/613cd634e before the owned-row step. Only waiting publication isrestarted withan OS-lifetime priority lock;six owned-Git plus18 existing publisher controls pass. Allsix KVM arms and18 replayed tables are unchanged;0 new compiler/KVM calls.
+
+After exact origin/main readback of20 top-level analyses/key CSVs,all18 primary tables replay byte-identically fromthe packed KVM exports. All48 original recursive analyses/CSV extracts were already in771ec2427;an independent post-deletion readback confirms every byte ([recursive audit](recursive-readback.csv)). The old root-only helper didnot itself check those nested files;the shared retirement helper nowrequires recursive exact readback,witha real-Git nested modification refusal ([control](recursive-retirement-controls.csv)). The finished owned raw/build then retire,largest first:261447680 allocated regular-file path bytes. [Retirement](retirement.csv),[readback](retirement-readback.csv). Raw/replay/derived-object paths cited above are nowhistorical;the packed receipts andderived source archive aredeleted. Committed source,analyses andkey extracts remain;a fresh raw replay isno longer available.0 new KVM/compiler calls.

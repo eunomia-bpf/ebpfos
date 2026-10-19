@@ -8,12 +8,13 @@ from replay import check
 sys.path.insert(0,str(ROOT/'experiments/eval/agent-evolution-memory-20261018'));from archive_replay import check_archive
 spec=importlib.util.spec_from_file_location('cli_retirement_helpers',ROOT/'experiments/eval/named-file-costs/retire.py');helpers=importlib.util.module_from_spec(spec);spec.loader.exec_module(helpers)
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+from retire_eval_raw import pushed_extracts
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/sqlite-cli-current.json';state=json.loads(state_path.read_text())
  if state.get('raw_retired'):return
  assert state['phase']=='six primary KVM/packed replay andmain integration pushed;retirement pending'
- raw,work=Path(state['raw']),Path(state['build']);pushed=helpers.pushed(HERE)
+ raw,work=Path(state['raw']),Path(state['build']);pushed=len(pushed_extracts(ROOT,HERE))
  result,replayed=check(raw,HERE/'measurement-readback');assert result['boots']==6 and len(replayed)==state['primary_tables']
  archives=sorted(raw.rglob('*-output.tar.gz'));assert len(archives)==9;normalized=[check_archive(p)for p in archives]
  def size(p):return sum(s.st_blocks*512 for q in p.rglob('*')if stat.S_ISREG((s:=q.lstat()).st_mode))
