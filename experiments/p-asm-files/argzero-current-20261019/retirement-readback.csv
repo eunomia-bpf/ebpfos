@@ -1,0 +1,8 @@
+metric,before,after,equal
+functions,1,1,True
+entry_byte_checks,5,5,True
+decoded_nonzero_targets,2,2,True
+controller_errors,0,0,True
+normal_restored,1,1,True
+named_workload_windows,6,6,True
+forced_failure_guests,0,0,True

@@ -1,0 +1,13 @@
+function,candidate,entry_load_rc,entry_bound,primary_diagnostic,late_boundary_errno
+__range_it_augment_rotate,candidate1,-13,False,"invalid access to memory, mem_size=24 off=56 size=4",0
+__region_intersects,candidate2,-7,False,The sequence of 8193 jumps is too complex.,0
+bpf_insn_array_release,candidate3,-13,False,"invalid access to memory, mem_size=320 off=320 size=4",0
+count_strings_kernel,candidate4,0,False,,-91
+fast_mix,candidate6,-13,False,"invalid access to memory, mem_size=8 off=8 size=8",0
+get_avenrun,candidate7,-13,False,"invalid access to memory, mem_size=8 off=8 size=8",0
+fixup_vdso_exception,candidate8,0,True,,0
+min_vruntime_cb_rotate,candidate10,-13,False,"invalid access to memory, mem_size=24 off=32 size=8",0
+param_get_event_clearing,candidate11,-13,False,"invalid access to memory, mem_size=1 off=7 size=1",0
+param_get_trace_state,candidate12,-13,False,"invalid access to memory, mem_size=1 off=7 size=1",0
+set_tracefs_inode_owner,candidate13,-13,False,"invalid access to memory, mem_size=504 off=520 size=8",0
+tracefs_drop_inode,candidate14,-13,False,"invalid access to memory, mem_size=504 off=520 size=8",0

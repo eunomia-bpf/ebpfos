@@ -703,3 +703,10 @@ the refusal rather than retagging the incoming pointer. Thirteen other
 argument-zero checks clear, and only fixup_vdso_exception actually links.
 Raw: `results/p-argzero-current-20261019/`; no new original-body admission
 credit or per-function execution/equivalence follows.
+
+For the same cut, [final entry-load receipts](../../experiments/p-asm-files/argzero-current-20261019/entry-load-stops.csv)
+separate 205 successful driver loads from 12 restored native entries: two
+final loads pass, ten reject on bounds/complexity, and one cold boundary
+still refuses. Only one links. [Native BTF/source protocol readback](../../experiments/p-asm-files/argzero-current-20261019/callback-protocol.csv)
+agrees on raw-link data; this declaration/source diagnostic does not close
+registration, lifetime or invocation proofs. Keep those stages distinct.

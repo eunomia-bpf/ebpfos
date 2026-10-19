@@ -1,0 +1,13 @@
+kind,identity,argument,type_chain,sha256,scope
+native BTF,bpf_trace_run1,0,"2::51099,4:bpf_raw_tp_link:96",,declaration only
+native BTF,bpf_trace_run1,1,"8:u64:36289,8:__u64:76157,1:unsigned long long:8",,declaration only
+native BTF,bpf_probe_register,0,"2::51098,4:bpf_raw_event_map:32",,declaration only
+native BTF,bpf_probe_register,1,"2::51099,4:bpf_raw_tp_link:96",,declaration only
+native BTF,__bpf_trace_sched_compute_energy_tp,0,"2::0,0::0",,declaration only
+native BTF,__bpf_trace_sched_compute_energy_tp,1,"2::72935,4:task_struct:2368",,declaration only
+native BTF,__bpf_trace_sched_compute_energy_tp,2,1:int:4,,declaration only
+native BTF,__bpf_trace_sched_compute_energy_tp,3,1:unsigned long:8,,declaration only
+native BTF,__bpf_trace_sched_compute_energy_tp,4,1:unsigned long:8,,declaration only
+native BTF,__bpf_trace_sched_compute_energy_tp,5,1:unsigned long:8,,declaration only
+source,/workspaces/repository/kernel/kernel/trace/bpf_trace.c,registration data,bpf_raw_tp_link * -> tracepoint callback void *,db09df57aaf2403d27948c11d59ce67d132b44c4b68ec938059424002a36b664,source flow only; not exhaustive registration/lifetime proof
+source,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/trace/bpf_trace.c,registration data,bpf_raw_tp_link * -> tracepoint callback void *,db09df57aaf2403d27948c11d59ce67d132b44c4b68ec938059424002a36b664,source flow only; not exhaustive registration/lifetime proof

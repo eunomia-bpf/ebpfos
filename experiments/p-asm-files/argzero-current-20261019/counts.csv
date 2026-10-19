@@ -1,2 +1,2 @@
-selected,argument_zero_class,compiled,complete_admitted,prepared,cold_abi_compatible,remaining_argument_zero,advanced,new_original_body_admissions_credited,newly_linked,lost_prior_links,frozen_baseline,frozen_union,new_body_calls,per_call_cost
-210,209,209,205,12,13,175,13,0,1,0,3579,3580,0,not measured
+selected,argument_zero_class,compiled,complete_admitted,prepared,cold_abi_compatible,remaining_argument_zero,advanced,new_original_body_admissions_credited,newly_linked,lost_prior_links,frozen_baseline,frozen_union,new_body_calls,per_call_cost,final_entry_load_pass,final_entry_load_reject,loaded_entry_cold_refusal
+210,209,209,205,12,13,175,13,0,1,0,3579,3580,0,not measured,2,10,1
