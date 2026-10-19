@@ -1,0 +1,6 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+__x64_sys_getcpu,emitted,,,,,
+__x64_sys_getgroups,emitted,,,,,
+__x64_sys_getresuid,emitted,,,,,
+__x64_sys_getresgid,emitted,,,,,
+__x64_sys_time,emitted,,,,,

@@ -3,10 +3,10 @@
 [The CSV](scale-attribution.csv) places actual repeat costs beside decoded
 native/JIT instruction counts, checked reads/writes, NULL guards, native calls,
 loop checks and loop-state sizes. It selects up to three largest reported body
-differences within each of fourteen protocols, retaining both repeats and count
+differences within each of fifteen protocols, retaining both repeats and count
 ranges across both actual code copies per form. Smaller protocols retain zero
 or negative differences too. Prices are not combined across workloads, images
-or compiler versions; no faster copy is selected. All 58 rows equal their source
+or compiler versions; no faster copy is selected. All 64 rows equal their source
 repeat tables. [Readback](scale-attribution-readback.csv).
 
 Examples show both the additional work and its attribution limits. Times are
@@ -21,6 +21,7 @@ the binding jump. Kernel object contents and helper work generally are not match
 | proc_tgid_stat, arrivals | 5,120→4,731 | 4,730→6,161 | 4→22 root instructions/four NULL guards and a real formatter callee. Root size excludes that callee's work. |
 | vga_set_palette, witnesses | 2,044,534→2,108,925 | 2,141,185→2,144,884.5 | 39→75 instructions/four checked reads/four NULL guards/ten native boundaries. Port writes and I/O delays dominate these millisecond spans. |
 | no-fault predicate, nofault | 30→30 | 30→30 | 23→39 instructions, including a generated range guard around a CPU-state byte load. No calls or loop state. Rounded equality is not a zero-cost proof. |
+| getgroups query, queries | 30→50 | 30→50 | 40→50 root instructions; 56-byte saved loop state and generated group/callback calls even for the zero-size query. The full generated graph is 296 instructions/1,050 bytes. Ordinary requests add 22.715/24.691 ns. |
 
 Inserted source checks and generated machine checks are different counts. The
 [no-fault code](scale-nofault/analysis.md) has a guarded load despite zero IR
@@ -54,17 +55,17 @@ removed for an ablation. Whole-workload tables retain their separate probe-free
 native runs; these body differences are not a completed eBPF-kernel overhead.
 
 This reads existing real KVM results, with **zero new executions**. Totals stay
-124 boots/2,220 checked windows and 199/274 body comparisons. [The reader](scale_attribution.py)
+132 boots/2,340 checked windows and 204/274 body comparisons. [The reader](scale_attribution.py)
 and exact source tables are frozen in
-`results/u-overhead-witnesses-20261019/attribution-inputs.zip`, which passes CRC.
+`results/u-overhead-queries-20261019/comparison-inputs.zip`, which passes CRC.
 No canonical whole IR, BTF or image is copied. Source annotations added: **0**.
 
-The [remaining-name table](scale-current-stops.csv) retains 313 recorded protocol
-and source outcomes for all 75 names lacking a body price: 64 never activate in
+The [remaining-name table](scale-current-stops.csv) retains 293 recorded protocol
+and source outcomes for all 70 names lacking a body price: 59 never activate in
 these runs, seven activate without completed samples and four have no common
 non-suspended class. Two of those four have separate suspended wall comparisons.
 These are recorded outcomes on the existing images, not a new compiler replay
 or an assertion that every earlier diagnostic is the latest compiler failure.
 Missing registered callees, native entry/layout constraints and absent matching
 inputs remain explicit. [The collector](scale_remaining.py) replays byte for byte;
-its exact source tables are `results/u-overhead-witnesses-20261019/remaining-inputs.zip`.
+its exact source tables are `results/u-overhead-queries-20261019/comparison-inputs.zip`.

@@ -1,6 +1,55 @@
 # Query wrappers: preserving native user-address faults
 
-The next five unpriced real entries are getcpu, getgroups, getresgid,
+The completed comparison adds **five real-entry body prices**: eight KVM
+boots and 120 checked workload windows pass in both run orders, retaining
+7,680 samples with no observer recursion misses, unmatched returns, migrations
+or read failures. Current coverage becomes **204/274 common body comparisons,
+208 sampled and 215 active**, with 70 body prices still missing. Two further
+names have separate suspended wall comparisons. These counts are unions across
+different images and replacement sets. [Every function](scale-functions.csv),
+[repeats](scale-function-repeats.csv), [counters](scale-counter-totals.csv).
+
+The group-count query is the largest ordinary proportional addition:
+256-call windows rise from 50.529→73.244 ns and 50.508→75.199 ns, adding
+22.715/24.691 ns per request. Observed body medians are 30→50 ns in both
+repeats. Its root grows 40→50 instructions and 127→193 bytes, but that root
+also allocates/initializes **56 bytes of loop state** and calls a generated
+group even on this zero-size query. The group calls the generated callback,
+which handles the first state and finishes without copying groups. The full
+generated graph excluding the load-test stub is 296 instructions/1,050 bytes:
+root, two generated loop functions and two checked-read helpers. Root-only
+counts miss that work. [Generated bodies](group-generated-bodies.csv),
+[root counts](scale-code-counts.csv), [transfers](scale-code-edges.csv).
+
+The valid credential queries add 5.510–5.859 ns per ordinary 256-call request.
+Their roots grow 32→126 instructions and 118→469 bytes, retaining three actual
+pointer guards and three user-write boundaries. Their observed valid-output
+body medians round to 80→80 ns. NULL-output credential faults add
+14.941–28.320 ns per ordinary request; the time output fault adds
+18.828/26.857 ns. The fault path includes actual native user-access recovery,
+so the whole difference is not a cost per check. getcpu omitting both outputs
+adds 1.838/1.855 ns per request despite rounded 30→30 ns body medians; its
+root grows 24→58 instructions with a frame guard. Its two static user-write
+boundaries do not execute on this fixture. No other root has saved loop state.
+[Ordinary request prices](scale-syscall-costs.csv),
+[42 exact fixture/body joins](scale-syscall-fixture-body.csv).
+
+Probe-free compiled/native workload ratios are 1.016–1.143 for BusyBox,
+1.101–1.110 for files, 1.044–1.152 for pipes, 1.052–1.099 for process creation
+and 0.951–1.026 for the syscall command. These partial-kernel profiles do not
+price a completed compiled OS. Most ordinary workload functions remain native;
+variation outside these five bodies is not assigned to compiler checks.
+The request command includes 35 native-control fixtures and seven eligible
+fixtures: 1,290,240 timed calls total, 215,040 eligible, 107,520 under compiled
+selection. All returns/errors and output bytes agree. All arm/window/CPU and
+first-five syscall words are matched, with the fixed page checked separately.
+Mutable kernel state and internal clock reads are not equated. Both forms use
+the same monotonic clock and verified TSC clocksource in separate boots.
+Body probes include observation work and exclude dispatch; empty loops and
+observer disturbance are retained without subtracting them into a price.
+[Workloads](scale-workload-ratios.csv), [observer cost](scale-observer-cost.csv).
+
+The selected five previously unpriced real entries are getcpu, getgroups, getresgid,
 getresuid and time. The first compiled task pilot exposes a correctness bug:
 `getresuid(NULL, NULL, NULL)` reaches a compiler-inserted invalid-instruction
 trap, whereas the separate native guest returns `EFAULT`. The failed compiled
@@ -41,8 +90,7 @@ other byte stays 37, then the page is restored. All return/error and ordinary
 BusyBox, file, pipe and process checks pass. The pilot retains 1,280 body
 samples with zero observer recursion losses and five common-function joins.
 [Pilot counts](pilot-summary.csv). Pilot timings are excluded from the main
-comparison. The longer two-order comparison is recorded separately below
-when complete.
+comparison above.
 
 Having two fixtures for each credential query also exposes a report-count
 bug: the minimum compiled-entry count included only one fixture's 64 warmups.
@@ -75,7 +123,8 @@ from workload timing.
 
 Raw is `results/u-overhead-queries-20261019/`: `source/`, `same-image/`,
 `rt-configured/`, `rt-time/`, `null-before/`, `null-after/`, `time-after/`,
-the refused `pilot/`, and the faulting `rt-pilot/`. `null-derived-inputs.zip`
+the refused `pilot/`, the faulting `rt-pilot/`, the repaired `fixed-pilot/`
+and the longer `primary/`. `null-derived-inputs.zip`
 retains only the selected original/prepared IR, ELF objects and field authority;
 `null-compiler-controls.tar.gz` retains both rebuilt plugins, their relative
 source dependencies and compiler-control output. The orchestration snapshot,
@@ -86,3 +135,12 @@ The actual compiler is LLVM 18.1.3/BPF. The inherited L1 Linux 7.1.8 image has
 the approved typed-store/global-call checks, existing registrations and
 unchanged 2,048-subprogram/one-million-instruction limits. Containing WK
 acceptance is pending; no whole-image batch was run.
+
+The main report's 22 tables replay byte for byte; all 40 native/JIT roots and
+20 group/helper body copies are inspected. The attribution's 64 rows equal
+their source repeat tables and all 70 remaining names retain their 293
+recorded outcomes. Three additional consumed/report archives pass CRC.
+[Readback](readback.csv). `comparison-inputs.zip` freezes the reader modules,
+selected code text, current tables and all attribution/remaining source tables.
+The initial graph-extract command treated a command-log filename as a boot
+directory; filtering actual directories fixes that host-only readback error.

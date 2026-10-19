@@ -1,0 +1,81 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+__x64_sys_getgroups,repeat-00,compiled-observed,native,0xffffffff81288704,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getgroups,repeat-00,compiled-observed,compiled,0xffffffffa00012b9,call   0xffffffffa0001318,__x64_sys_getgroups.bounded.group1,0,0,1
+__x64_sys_getgroups,repeat-00,compiled-plain,native,0xffffffff81288704,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getgroups,repeat-00,compiled-plain,compiled,0xffffffffa0000729,call   0xffffffffa0000788,__x64_sys_getgroups.bounded.group1,0,0,1
+__x64_sys_getgroups,repeat-01,compiled-observed,native,0xffffffff81288704,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getgroups,repeat-01,compiled-observed,compiled,0xffffffffa00012a1,call   0xffffffffa0001318,__x64_sys_getgroups.bounded.group1,0,0,1
+__x64_sys_getgroups,repeat-01,compiled-plain,native,0xffffffff81288704,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getgroups,repeat-01,compiled-plain,compiled,0xffffffffa0000741,call   0xffffffffa0000794,__x64_sys_getgroups.bounded.group1,0,0,1
+__x64_sys_getresgid,repeat-00,compiled-observed,native,0xffffffff812711f7,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-00,compiled-observed,native,0xffffffff8127120e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-00,compiled-observed,native,0xffffffff8127121c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-00,compiled-observed,compiled,0xffffffffa00031f2,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-00,compiled-observed,compiled,0xffffffffa000320b,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-00,compiled-observed,compiled,0xffffffffa000321a,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-00,compiled-plain,native,0xffffffff812711f7,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-00,compiled-plain,native,0xffffffff8127120e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-00,compiled-plain,native,0xffffffff8127121c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-00,compiled-plain,compiled,0xffffffffa0001036,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-00,compiled-plain,compiled,0xffffffffa000104f,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-00,compiled-plain,compiled,0xffffffffa000105e,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-01,compiled-observed,native,0xffffffff812711f7,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-01,compiled-observed,native,0xffffffff8127120e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-01,compiled-observed,native,0xffffffff8127121c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-01,compiled-observed,compiled,0xffffffffa00031f2,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-01,compiled-observed,compiled,0xffffffffa000320b,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-01,compiled-observed,compiled,0xffffffffa000321a,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-01,compiled-plain,native,0xffffffff812711f7,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-01,compiled-plain,native,0xffffffff8127120e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-01,compiled-plain,native,0xffffffff8127121c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresgid,repeat-01,compiled-plain,compiled,0xffffffffa0001082,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-01,compiled-plain,compiled,0xffffffffa000109b,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresgid,repeat-01,compiled-plain,compiled,0xffffffffa00010aa,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-00,compiled-observed,native,0xffffffff8127424e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-00,compiled-observed,native,0xffffffff81274264,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-00,compiled-observed,compiled,0xffffffffa0000621,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-00,compiled-observed,compiled,0xffffffffa0000633,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-00,compiled-plain,native,0xffffffff8127424e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-00,compiled-plain,native,0xffffffff81274264,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-00,compiled-plain,compiled,0xffffffffa000062d,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-00,compiled-plain,compiled,0xffffffffa000063f,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-01,compiled-observed,native,0xffffffff8127424e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-01,compiled-observed,native,0xffffffff81274264,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-01,compiled-observed,compiled,0xffffffffa0000631,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-01,compiled-observed,compiled,0xffffffffa0000643,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-01,compiled-plain,native,0xffffffff8127424e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-01,compiled-plain,native,0xffffffff81274264,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getcpu,repeat-01,compiled-plain,compiled,0xffffffffa0000621,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getcpu,repeat-01,compiled-plain,compiled,0xffffffffa0000633,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-00,compiled-observed,native,0xffffffff81271027,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-00,compiled-observed,native,0xffffffff8127103e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-00,compiled-observed,native,0xffffffff8127104c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-00,compiled-observed,compiled,0xffffffffa0002462,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-00,compiled-observed,compiled,0xffffffffa000247b,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-00,compiled-observed,compiled,0xffffffffa000248a,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-00,compiled-plain,native,0xffffffff81271027,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-00,compiled-plain,native,0xffffffff8127103e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-00,compiled-plain,native,0xffffffff8127104c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-00,compiled-plain,compiled,0xffffffffa0000d76,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-00,compiled-plain,compiled,0xffffffffa0000d8f,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-00,compiled-plain,compiled,0xffffffffa0000d9e,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-01,compiled-observed,native,0xffffffff81271027,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-01,compiled-observed,native,0xffffffff8127103e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-01,compiled-observed,native,0xffffffff8127104c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-01,compiled-observed,compiled,0xffffffffa0002496,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-01,compiled-observed,compiled,0xffffffffa00024af,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-01,compiled-observed,compiled,0xffffffffa00024be,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-01,compiled-plain,native,0xffffffff81271027,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-01,compiled-plain,native,0xffffffff8127103e,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-01,compiled-plain,native,0xffffffff8127104c,call   ffffffff81206660 <__put_user_4>,__put_user_4,0,0,0
+__x64_sys_getresuid,repeat-01,compiled-plain,compiled,0xffffffffa0000d86,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-01,compiled-plain,compiled,0xffffffffa0000d9f,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_getresuid,repeat-01,compiled-plain,compiled,0xffffffffa0000dae,call   0xffffffff813a16f0,ebpfos_native_put_user_4,1,0,0
+__x64_sys_time,repeat-00,compiled-observed,native,0xffffffff812d47ea,call   ffffffff81206690 <__put_user_8>,__put_user_8,0,0,0
+__x64_sys_time,repeat-00,compiled-observed,compiled,0xffffffffa0003f21,call   0xffffffff813a1710,ebpfos_native_put_user_8,1,0,0
+__x64_sys_time,repeat-00,compiled-plain,native,0xffffffff812d47ea,call   ffffffff81206690 <__put_user_8>,__put_user_8,0,0,0
+__x64_sys_time,repeat-00,compiled-plain,compiled,0xffffffffa00011e5,call   0xffffffff813a1710,ebpfos_native_put_user_8,1,0,0
+__x64_sys_time,repeat-01,compiled-observed,native,0xffffffff812d47ea,call   ffffffff81206690 <__put_user_8>,__put_user_8,0,0,0
+__x64_sys_time,repeat-01,compiled-observed,compiled,0xffffffffa0003f0d,call   0xffffffff813a1710,ebpfos_native_put_user_8,1,0,0
+__x64_sys_time,repeat-01,compiled-plain,native,0xffffffff812d47ea,call   ffffffff81206690 <__put_user_8>,__put_user_8,0,0,0
+__x64_sys_time,repeat-01,compiled-plain,compiled,0xffffffffa0001209,call   0xffffffff813a1710,ebpfos_native_put_user_8,1,0,0

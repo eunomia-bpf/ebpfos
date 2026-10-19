@@ -1,0 +1,8 @@
+check,count,result
+main report byte replay,22,pass
+actual native/JIT root copies,40,pass
+generated group/helper body copies,20,pass
+attribution rows replay and equal source repeats,64,pass
+remaining-name rows replay,293,pass
+missing names retain recorded outcomes,70,pass
+new consumed/report archive CRC,3,pass

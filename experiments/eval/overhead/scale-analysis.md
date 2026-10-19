@@ -1,26 +1,26 @@
 # RQ2: call costs across the witnessed functions
 
-**199/274 witnessed functions have common body classes without task suspension;
+**204/274 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 203 functions and active bindings cover 210. RQ2 remains
+samples cover 208 functions and active bindings cover 215. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
 The latest committed ledger adds [eight witnesses](scale-scope-additions.csv),
-three with new body comparisons and five still unpriced. Seventy-five names
+three with new body comparisons and five still unpriced. Seventy names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [58 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [64 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) cover every one
-of the 75 remaining names, retaining source and protocol distinctions.
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 293 rows covering every one
+of the 70 remaining names, retaining source and protocol distinctions.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **124 real KVM boots and
-2,220 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **132 real KVM boots and
+2,340 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -51,8 +51,19 @@ source input. Prices from different protocols are never pooled.
 | Concurrent BPF code allocations | 8 | 24 | [1 additional function](scale-jitpack/analysis.md) |
 | Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
 | Absolute monotonic timer requests | 8 | 24 | [1 additional function](scale-timers/analysis.md) |
+| User-output and count-query wrappers | 8 | 120 | [5 additional functions; native fault behavior repaired](scale-queries/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
+
+The [query comparison](scale-queries/analysis.md) adds five original syscall
+entries with exact request words and checked user-output bytes. A legal NULL
+destination first exposed an incorrect compiler trap; honoring the helper's
+existing address-word contract fixes it without changing the verifier.
+Both repeat orders pass 120 windows/7,680 samples. The group-count query adds
+22.715/24.691 ns per ordinary request: its root allocates 56 bytes of loop
+state and calls generated loop functions even for a zero-size query. Full
+generated code is retained beside root counts. Source annotations added: zero;
+containing WK acceptance is pending.
 
 The corrected narrow-result comparison's ordinary file ratios are 1.038–1.392, pipe ratios
 1.102–1.243, process-creation ratios 1.138–1.237 and BusyBox ratios 1.004–1.053.
@@ -87,7 +98,7 @@ late wakes stay explicit. Converter medians reverse 280/410→260/240 ns despite
 identical code; the two added JIT loop checks cannot be assigned the entire gap.
 The timer job's near-equal duration largely consists of waiting, not CPU work.
 
-Within the original 266-name scope, seventy functions lack common body prices without suspension: 59 inactive,
+In the frozen original 266-name tables, seventy functions lack common body prices without suspension: 59 inactive,
 seven without completed samples and four without common non-suspended classes.
 Two of those four have [15 matched suspended classes](scale-suspended/analysis.md)
 for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting

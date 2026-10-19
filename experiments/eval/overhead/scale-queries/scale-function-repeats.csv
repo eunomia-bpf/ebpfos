@@ -1,0 +1,11 @@
+repeat,function,matched_classes,native_samples,compiled_samples,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio
+repeat-00,__x64_sys_getcpu,3,384,384,30.0,30.0,0.0,1.0
+repeat-00,__x64_sys_getgroups,3,384,384,30.0,50.0,20.0,1.6666666666666667
+repeat-00,__x64_sys_getresgid,6,384,384,205.0,210.0,5.0,1.024390243902439
+repeat-00,__x64_sys_getresuid,6,384,384,205.0,210.0,5.0,1.024390243902439
+repeat-00,__x64_sys_time,3,384,384,330.0,330.0,0.0,1.0
+repeat-01,__x64_sys_getcpu,3,384,384,30.0,30.0,0.0,1.0
+repeat-01,__x64_sys_getgroups,3,384,384,30.0,50.0,20.0,1.6666666666666667
+repeat-01,__x64_sys_getresgid,6,384,384,205.0,210.0,5.0,1.024390243902439
+repeat-01,__x64_sys_getresuid,6,384,384,205.0,205.0,0.0,1.0
+repeat-01,__x64_sys_time,3,384,384,340.0,340.0,0.0,1.0
