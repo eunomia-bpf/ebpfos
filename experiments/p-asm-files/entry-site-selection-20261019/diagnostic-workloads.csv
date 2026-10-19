@@ -1,0 +1,7 @@
+arm,window,tail
+native,workload-0.log.gz,"scalar-record-family,13,53248,0-different"
+compiled,workload-0.log.gz,"scalar-record-family,13,53248,0-different"
+compiled,workload-1.log.gz,"scalar-record-family,13,53248,0-different"
+compiled,workload-2.log.gz,"scalar-record-family,13,53248,0-different"
+compiled,workload-3.log.gz,"scalar-record-family,13,53248,0-different"
+compiled,workload-4.log.gz,"scalar-record-family,13,53248,0-different"

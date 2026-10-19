@@ -1,0 +1,5 @@
+path,sha256,scope
+kernel/arch/x86/include/asm/ftrace.h,8308486c55a2c0b4d26cad52b2acf4029b649e506ee390941e3211eba27fbfed,stock ftrace bound and disabled-record handling
+kernel/kernel/trace/ftrace.c,baed2f29d29845c7b81465726aeba6e4c30decf55dcf168440f2823551ea7cbd,stock ftrace bound and disabled-record handling
+kernel/kernel/ebpfos/function_entries.c,0dd4593d690a96406e688e4ead95c5d1a55f467aff4f5c23675e37ff26ba9432,entry selection correction
+tools/componentizer/component_link/entry_points.cpp,40f72da217e87c2426c6d4a4133bca83fe2c3e93b1c322f10bb1a10481207e1b,entry selection correction

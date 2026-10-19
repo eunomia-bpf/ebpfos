@@ -1,0 +1,7 @@
+path,sha256
+.build/p-native-binding-bulk-20261014/entry-site-image-20261019/image/vmlinux,15eb417ca35679ab2fbec79addf17155aae5205a47ff89a0216617438d674e93
+.build/p-native-binding-bulk-20261014/entry-site-image-20261019/image/arch/x86/boot/bzImage,e889334f16de13ede6fb42963758b99fa94b9fd016e1ee7588d0450b1286d9ae
+.build/p-native-permissions-20261019/entry-site-selection/after-catalog.json,5eaf258e159e6f6ee4bc3030876e8b86fb2ed002141d72b2875488f11bf6f50f
+.build/p-native-permissions-20261019/entry-site-selection/after-entry-points,796acc74b02781f08b9dcf09c61d62022dcba70742ce9266a15ccc5399769bf9
+.build/p-native-permissions-20261019/entry-site-selection/after/runtime-build/controller,b479346e8747c3972d77e36b34555ba65803b7af5ec30625fd496b711604b810
+.build/p-native-permissions-20261019/entry-site-selection/after/runtime-build/function_entries.bpf.o,d2580234bd0723eef5e57b99265bce0db349f41ad7792ae5670894d65dae1baf

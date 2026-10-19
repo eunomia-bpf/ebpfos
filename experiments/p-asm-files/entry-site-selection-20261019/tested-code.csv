@@ -1,0 +1,3 @@
+path,sha256,repository
+tools/componentizer/component_link/entry_points.cpp,40f72da217e87c2426c6d4a4133bca83fe2c3e93b1c322f10bb1a10481207e1b,parent
+kernel/ebpfos/function_entries.c,0dd4593d690a96406e688e4ead95c5d1a55f467aff4f5c23675e37ff26ba9432,kernel:2fc58375d16bfb50a5742f0d66637ef93a34312e

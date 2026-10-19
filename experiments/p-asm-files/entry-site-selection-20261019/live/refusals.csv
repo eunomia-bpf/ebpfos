@@ -1,0 +1,2 @@
+function,reason,stage,errno,applied,candidate
+pe_prog_convert_ctx_access,not_verified_current_image,program_load,-13,False,0

@@ -1,0 +1,2 @@
+attempt,phase,result,reason,execution,repair
+initial native image setup,scalar-import-object-1,refused,retired object referenced by old receipt,0,replay checked providers from retained105 registry;no new import requests

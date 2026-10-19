@@ -1,0 +1,7 @@
+arm,window,apis,pairs,different,scope
+native,workload-0.log.gz,13,53248,0,real checked native ABI adapters versus original pure native routines;not individual replacement-root differential
+compiled,workload-0.log.gz,13,53248,0,real checked native ABI adapters versus original pure native routines;not individual replacement-root differential
+compiled,workload-1.log.gz,13,53248,0,real checked native ABI adapters versus original pure native routines;not individual replacement-root differential
+compiled,workload-2.log.gz,13,53248,0,real checked native ABI adapters versus original pure native routines;not individual replacement-root differential
+compiled,workload-3.log.gz,13,53248,0,real checked native ABI adapters versus original pure native routines;not individual replacement-root differential
+compiled,workload-4.log.gz,13,53248,0,real checked native ABI adapters versus original pure native routines;not individual replacement-root differential

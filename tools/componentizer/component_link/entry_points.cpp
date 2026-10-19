@@ -143,9 +143,10 @@ int main(int argc,char**argv) {
   const auto &sym=symbol->second[0].value;
   row["entry_address"]=int64_t(sym.st_value);
   auto site=sites.lower_bound(sym.st_value);
-  // L1 resolves an existing ftrace site before consulting reservations.
+  // Mirror stock x86 ftrace: records beyond ENDBR are disabled. L1
+  // consults the checked reservation when no usable ftrace record exists.
   bool hasTrace=site!=sites.end() && *site>=sym.st_value &&
-    *site-sym.st_value<sym.st_size && *site-sym.st_value<=16;
+    *site-sym.st_value<sym.st_size && *site-sym.st_value<=4;
   bool hasReservation=!hasTrace && reserved.count(sym.st_value+4);
   if(sym.st_value<textStart || sym.st_value>=textLimit)refuse("outside_live_core_text");
   else if(hasReservation && sym.st_size>=9){row["trace_address"]=int64_t(sym.st_value+4);row["entry_site_kind"]="reserved_instruction";}

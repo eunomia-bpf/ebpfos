@@ -1,0 +1,5 @@
+arm,function,available_filter_functions,ftrace_enabled,fentry_offset,stock_max_offset
+native,__update_reg32_bounds,0,1,9,4
+native,zext_32_to_64,0,1,9,4
+compiled,__update_reg32_bounds,0,"1,1,1,1,1",9,4
+compiled,zext_32_to_64,0,"1,1,1,1,1",9,4
