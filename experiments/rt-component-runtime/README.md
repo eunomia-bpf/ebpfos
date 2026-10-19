@@ -3109,3 +3109,21 @@ recovery, execution barriers, binding identities and history are checked
 normally. The [file-recovery KVM evidence](../rt-live/file-recovery-20261019-01-analysis.md)
 includes both faults, a peer that retains its view, and subsequent real file
 transactions. This restores code selection and preserves completed data effects.
+
+
+The named per-process interface also drives the [shared-page residency policy
+case](../rt-live/residency-policy/README.md). It supplies manifests for two
+verified versions of one existing entry, selects resident candidates at cold
+switch points, runs concurrent real memory accesses and unwinds ordinary task
+journals. No per-function runner or dispatch mechanism is added. Native output
+is a declared policy oracle: Linux flags0/1 select eager/deferred behavior,
+while the eager replacement intentionally overrides the deferred hint.
+The measured mixed policy fails to beat retained uniform controls, so this
+case receives no usefulness or independent-algorithm acceptance credit.
+
+Whole-workload uniform comparisons share `runtime/policy_comparison.py`.
+It requires both clients, equal job counts, positive overlap and every
+requested chronological alternative, preserving native matched windows and
+all request tails. The earlier group fixture retains its historical column
+labels through a thin wrapper. These are workload observations; they do not
+measure an isolated binding or prove a causal compiler speedup.

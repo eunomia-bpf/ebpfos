@@ -1,0 +1,3 @@
+path,bytes,sha256,files,crc
+results/rt-residency-policy-20261019-01/inputs.zip,5593868,ea0b8128fe57138f2b1ca959dba1abbf4fd6ea991577ef5351ba3feb755574b9,136,passed
+results/rt-residency-policy-20261019-01/outputs.zip,1463795,d2c079875c2bd8a49fe06210f04819bc42fc7471118787d42cba2d454473d8d6,689,passed

@@ -1,0 +1,15 @@
+session,function,version,tgid,pid,calls
+0,__x64_sys_mlock2,1,70,70,10
+0,__x64_sys_mlock2,1,73,73,10
+0,__x64_sys_mlock2,2,69,69,10
+0,__x64_sys_mlock2,2,77,77,10
+0,__x64_sys_mlock2,1,65,65,10
+0,__x64_sys_mlock2,2,75,75,10
+0,__x64_sys_mlock2,2,66,66,10
+1,__x64_sys_mlock2,1,74,74,34
+1,__x64_sys_mlock2,2,71,71,34
+1,__x64_sys_mlock2,2,76,76,34
+1,__x64_sys_mlock2,2,67,67,34
+1,__x64_sys_mlock2,1,68,68,34
+1,__x64_sys_mlock2,1,72,72,34
+1,__x64_sys_mlock2,1,64,64,34

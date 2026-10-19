@@ -863,3 +863,18 @@ The [October19 batched accounting application round/CSVs](../../experiments/eval
 That batched accounting round then completes six KVM boots with 33,120 primary and 33,120 native sibling jobs. Across three probe-free copies the ordinary syscall loop improves to0.422–0.438× native, but full controlled BusyBox jobs do not meet acceptance (−17.854–−29.938% gain,2/48 qualifying wins each);all15,000 future primary jobs stay native. Keep the RPC/fork/exec/stdout/wait job scope explicit:it does not isolate an application-main duration or establish a causal algorithm regression. Faster ordinary calls do not establish an application keep. The real source version is reused,so neither another source target nor authoring-cost amortization is credited. All63,120 exact outputs and1,597,440 checked syscalls retain this boundary.
 
 The [October19 lowercase-citation recurrence](../history/wk-runs/wk-raw-citation-casefold-20261019/analysis.md) replays the old andnew parser against actual checked cohorts:3597→3599 links,+2/−0,U pgprot2cachemode/valid_phys_addr_range. The committed citation already names raw compiler/KVM outputs;requiring capital Raw wrongly withheld it. Descriptive raw labels are case-insensitive whileactual activation/current-image/byte/rollback/workload checks remain mandatory. All29 controls pass;no compiler/KVM/new admission orwitness claim.
+
+
+The October19 [RT residency policy case](../../experiments/rt-live/residency-policy-20261019-01-analysis.md)
+keeps another negative uniform control: four mixed windows take73.632–86.972ms,
+while the best retained uniform is67.706ms. Real pagemap/PFN/UNEVICTABLE and
+VmLck checks distinguish eager and deferred policies on one shared file, but
+correct residency and sparse-worker gains do not establish an eager advantage
+for the dense worker or a mixed-policy win. The shared-memory fault-around
+path already populates neighboring PTEs;128 observed sparse PTEs after eight
+reads invalidate a one-fault-per-page assumption. All20 uniform windows,
+including a357.699ms outlier, remain. The declared32/256 job volumes are not
+retuned after measurement. The common comparison helper retains every
+chronological equal-volume control; native policy flags are explicit, so matching
+outputs are not promoted to unchanged-argument resource equivalence or
+independent compiled allocator algorithms. No per-call binding price is inferred.

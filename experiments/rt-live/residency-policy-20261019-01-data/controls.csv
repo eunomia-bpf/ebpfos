@@ -1,0 +1,2 @@
+command,tests,result,scope
+python3 -m unittest runtime.test_application_comparison runtime.test_failure_rollback runtime.test_native_oracle runtime.test_task_workload,42,pass,host reader/process controls; distinct from KVM

@@ -1,0 +1,24 @@
+run,role,path,sha256,bytes
+observed,execution,/workspaces/canonical/rt-task-catalog-20261018-01/bzImage,c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf,3023872
+observed,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/controller,354c1ede691feb6b823bbefacf76689f1490b072270f518564c8f47fc2b572bd,7147728
+observed,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/function_entries.bpf.o,f418366017d400bb79344d1da45fa936017abcfac72a4bfbca98fd0b90d39f29,18144
+observed,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/task_views.bpf.o,8963c4985b5e4da834162a6d6c6a1ad15256cdeab058baa0dfee4694f114400d,18744
+observed,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/residency-policy/application,9636c80c30f5c004c5d18466754bf5a5bbb081c3f065301f8bdf322e00737fd5,938424
+observed,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-trial/observer.o,49b8a281d6346d04d64cea939f9c9026e7a3c868312b5f3a55f49f1e639f432f,9192
+observed,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/residency-policy/observed-plan/sample.json,633c1b00165f1728d98de1a6c95be974ebe645b499a1ab6cffd0165b05d8d14c,94
+cost,execution,/workspaces/canonical/rt-task-catalog-20261018-01/bzImage,c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf,3023872
+cost,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/controller,354c1ede691feb6b823bbefacf76689f1490b072270f518564c8f47fc2b572bd,7147728
+cost,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/function_entries.bpf.o,f418366017d400bb79344d1da45fa936017abcfac72a4bfbca98fd0b90d39f29,18144
+cost,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/task_views.bpf.o,8963c4985b5e4da834162a6d6c6a1ad15256cdeab058baa0dfee4694f114400d,18744
+cost,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/residency-policy/application,9636c80c30f5c004c5d18466754bf5a5bbb081c3f065301f8bdf322e00737fd5,938424
+cost-repeat,execution,/workspaces/canonical/rt-task-catalog-20261018-01/bzImage,c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf,3023872
+cost-repeat,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/controller,354c1ede691feb6b823bbefacf76689f1490b072270f518564c8f47fc2b572bd,7147728
+cost-repeat,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/function_entries.bpf.o,f418366017d400bb79344d1da45fa936017abcfac72a4bfbca98fd0b90d39f29,18144
+cost-repeat,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/file-recovery/controller/task_views.bpf.o,8963c4985b5e4da834162a6d6c6a1ad15256cdeab058baa0dfee4694f114400d,18744
+cost-repeat,execution,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/residency-policy/application,9636c80c30f5c004c5d18466754bf5a5bbb081c3f065301f8bdf322e00737fd5,938424
+source,demand C,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/source/mm/mlock.c,73386ceb96fca0fe1140e52e4bc946e9dc03516a13b1500334e15fb1cb1e986d,21415
+source,eager C,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/residency-policy/mlock-eager.c,fbcdb774c0e54059fff1e570b2c41b32062fe9c5a9e9805d16f0d725a7d7469b,21319
+source,--source-plugin,/workspaces/repository/.build/rt-signature-20261019-01/functional-provider-class/source-interfaces-frontends/source-boundaries.so,075206da8c795018fb50f6b3f80b321dce1767437a46523f57c240ffcc608d0c,122376
+source,--btf,/workspaces/canonical/rt-task-catalog-20261018-01/vmlinux,5320f468cbedeea50395264ebe1c18f9070db6eaa93a3d8db844a0238ed83af3,71377656
+source,--native-set,/workspaces/canonical/rt-task-catalog-20261018-01/native-set.def,6afd1f0c1133cd5c6d1dc9da6d016ff21b927b4531ba2f1a58810f0e145eee11,1882
+source,--native-inline-ir,/workspaces/canonical/rt-task-catalog-20261018-01/kernel/ebpfos/native_inline.o,df68ae66fdeafe0de7193fccf2deab0dba0796713a7f1ec83169f8d3d09a8172,11628
