@@ -1,0 +1,74 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+15673,ZSTD_getDictID_fromDict,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate2.verifier.gz
+15646,ZSTD_frameHeaderSize_internal,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate1.verifier.gz
+15705,ZSTD_getcBlockSize,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate3.verifier.gz
+15533,__ioread64_hi_lo,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15532,__ioread64_lo_hi,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15531,__ioread64be_hi_lo,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15530,__ioread64be_lo_hi,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+17283,__lapic_timer_propagate_broadcast,,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+19869,__thermal_thresholds_cmp,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate4.verifier.gz
+4801,__wait_on_bit,,native,0,emit,runtime_targets_unestablished,source:emit,-2,
+17373,_aggregate_choices,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+17377,_remove_hidden_choices,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+17243,acpi_fan_speed_cmp,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate5.verifier.gz
+16850,acpi_ns_get_attached_data,,emitted,0,program_load,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate6.verifier.gz
+17054,acpi_ut_generate_checksum,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate7.verifier.gz
+8873,bpf_dynptr_is_rdonly,,emitted,0,program_load,arg#0 expected pointer to stack or const struct bpf_dynptr,program_load:btf_prototype,-22,candidate8.verifier.gz
+8875,bpf_dynptr_size,,emitted,0,program_load,arg#0 expected pointer to stack or const struct bpf_dynptr,program_load:btf_prototype,-22,candidate10.verifier.gz
+9376,bpf_map_fd_sys_lookup_elem,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate9.verifier.gz
+9738,btf_sec_info_cmp,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate11.verifier.gz
+9919,bpf_struct_ops_id,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate12.verifier.gz
+8829,cmp_subprogs,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate13.verifier.gz
+18484,component_compare_dev,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate14.verifier.gz
+2547,copy_from_kernel_nofault_allowed,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate15.verifier.gz
+18482,component_compare_of,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate16.verifier.gz
+20238,cpuidle_setup_broadcast_timer,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate17.verifier.gz
+18585,device_match_fwnode,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate18.verifier.gz
+18583,device_match_of_node,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate19.verifier.gz
+18582,device_match_type,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate20.verifier.gz
+19289,devm_input_device_match,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+15549,devm_ioport_map_match,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15539,devm_ioremap_match,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+5524,devm_irq_desc_release,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate21.verifier.gz
+5522,devm_irq_match,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+18917,devm_kmalloc_match,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate22.verifier.gz
+10840,devm_memremap_match,,emitted,0,program_load,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate23.verifier.gz
+18923,devm_pages_release,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate24.verifier.gz
+3067,devm_region_match,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+3049,devm_resource_match,,emitted,0,program_load,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate25.verifier.gz
+12719,dmam_pool_match,,emitted,0,program_load,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate26.verifier.gz
+6037,dmam_match,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+2372,free_kernel_image_pages,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate27.verifier.gz
+12490,free_pages_exact,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate28.verifier.gz
+3600,func_ptr_is_kernel_text,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate29.verifier.gz
+19367,input_seq_stop,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate30.verifier.gz
+1746,intel_find_matching_signature,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate31.verifier.gz
+12251,invalid_folio_referenced_vma,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate32.verifier.gz
+12271,invalid_migration_vma,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate33.verifier.gz
+15523,ioread16,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+12227,invalid_mkclean_vma,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate34.verifier.gz
+15521,ioread16be,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15520,ioread32,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15518,ioread32be,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+15517,ioread8,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+12355,is_vmalloc_addr,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate35.verifier.gz
+18849,is_bound_to_driver,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate36.verifier.gz
+12354,is_vmalloc_or_module_addr,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate37.verifier.gz
+8608,kfunc_desc_cmp_by_id_off,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate38.verifier.gz
+9478,kfunc_desc_cmp_by_imm_off,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate39.verifier.gz
+15791,ncpus_cmp_func,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+19703,power_supply_match_device_fwnode,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate40.verifier.gz
+3106,proc_int_k2u_conv_kop,,native,0,emit,runtime_targets_unestablished,source:emit,-2,
+3107,proc_int_u2k_conv_uop,,native,0,emit,runtime_targets_unestablished,source:emit,-2,
+3104,proc_uint_u2k_conv_uop,,native,0,emit,runtime_targets_unestablished,source:emit,-2,
+9327,prog_fd_array_sys_lookup_elem,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate41.verifier.gz
+7117,rb_wait_once,,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+15350,rhashtable_jhash2,,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+18146,serial_match_port,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate42.verifier.gz
+11466,shmem_match,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate43.verifier.gz
+2526,should_flush_tlb,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+10403,static_call_site_cmp,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate44.verifier.gz
+3590,task_work_func_match,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate45.verifier.gz
+3592,task_work_match,,emitted,0,program_load,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate46.verifier.gz
+7239,wait_pipe_cond,,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,

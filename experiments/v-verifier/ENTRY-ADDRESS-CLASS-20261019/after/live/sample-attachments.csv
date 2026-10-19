@@ -1,0 +1,17 @@
+function,version,slot,rc
+ZSTD_frameHeaderSize_internal,1,0,0
+ZSTD_getcBlockSize,1,1,0
+acpi_fan_speed_cmp,1,2,0
+acpi_ut_generate_checksum,1,3,0
+bpf_dynptr_size,1,4,0
+bpf_struct_ops_id,1,5,0
+cmp_subprogs,1,6,0
+component_compare_of,1,7,0
+cpuidle_setup_broadcast_timer,1,8,0
+device_match_of_node,1,9,0
+devm_irq_desc_release,1,10,0
+devm_memremap_match,1,11,0
+devm_resource_match,1,12,0
+free_kernel_image_pages,1,13,0
+func_ptr_is_kernel_text,1,14,0
+intel_find_matching_signature,1,15,0
