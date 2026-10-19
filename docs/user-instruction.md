@@ -501,3 +501,10 @@ Coordinator plan:
   - WK: the complete agent-evolution loop on hook-free code with a measured application benefit.
   - P: semantic boundary contracts.
 - Build working functional components, not only individual functions. Each is a complete subsystem path replaced in place as one unit, switched live and differential-checked under a workload: the pipe path, the memory allocation path, and the accounting component.
+
+Coordinator route review, 2026-10-19 06:40 (no new operator words): the whole-image linked count has stayed near 3,550-3,580 for about nine hours. Of the 4,573 verified functions, the unlinked rest are refused at entry, lack an image entry, or are refused at run time. Field hints failed acceptance twice. Coverage with the current verifier approach is levelling off near 17%.
+Change:
+- Coverage continues with P and V on the largest verification and entry-refusal classes.
+- RT: the per-process versions demonstration.
+- WK: agent evolution and application benefit.
+- U: the safety experiment (RQ4). Inject faulty replacement versions (out of bounds, NULL, endless loop, wrong field writes) and show each is rejected or rolled back. Compare with native patching, where the same faults reach the running kernel.
