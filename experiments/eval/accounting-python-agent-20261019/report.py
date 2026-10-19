@@ -18,6 +18,7 @@ from publication import locked, submit_locked
 
 def readback(raw, out, *, publish=True):
     raw, out = Path(raw), Path(out)
+    previous_csvs=set(out.rglob('*.csv'))
     pilot = report(raw/'preflight', out/'preflight')
     main = report(raw/'main', out) if (raw/'main/consumed-inputs.zip').exists() else dict(boots=0, jobs=0)
     if (raw/'main/consumed-inputs.zip').exists():
@@ -130,6 +131,7 @@ def readback(raw, out, *, publish=True):
         path.write_text(text)
         if publish:
             submit_locked(ROOT,phase,[p for p in out.rglob('*') if p.is_file() and p.suffix in {'.py','.csv','.json','.md'}],
+                removed=previous_csvs-set(out.rglob('*.csv')),
                 note=f'WK interpreter accounting actual prefix: {pilot["boots"]+main["boots"]} KVM boots,{len(prices)}/3 prices; all ordered vectors/actual futures checked,0newnames. Costs/native/unchanged gates retained.')
     return dict(prices=len(prices), boots=pilot['boots']+main['boots'])
 

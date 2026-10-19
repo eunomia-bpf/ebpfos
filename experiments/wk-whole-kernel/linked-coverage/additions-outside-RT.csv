@@ -182,6 +182,8 @@ _bin2bcd,15102,kernel-src/lib/bcd.c,False,False,False,other module,RT-gap-reserv
 _find_first_and_and_bit,15269,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before
 _find_first_and_bit,15268,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before
 _find_first_andnot_bit,15267,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before
+_find_first_bit,15266,kernel-src/lib/find_bit.c,False,False,False,other module,V-ENTRY-DOMAINS-20261019-nullable-after
+_find_first_zero_bit,15265,kernel-src/lib/find_bit.c,False,False,False,other module,V-ENTRY-DOMAINS-20261019-nullable-after
 _find_last_bit,15264,kernel-src/lib/find_bit.c,False,False,False,other module,RT-gap-reserved-01
 _find_next_and_bit,15263,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before
 _find_next_andnot_bit,15262,kernel-src/lib/find_bit.c,False,False,False,other module,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before

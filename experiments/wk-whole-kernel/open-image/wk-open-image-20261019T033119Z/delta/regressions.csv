@@ -128,3 +128,4 @@ acpi_fwnode_get_parent,own,0,0,native-boundary: source ABI differs from matching
 acpi_fwnode_get_parent,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
 is_acpi_data_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
 is_acpi_data_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+tty_termios_encode_baud_rate,complete,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#",122,V

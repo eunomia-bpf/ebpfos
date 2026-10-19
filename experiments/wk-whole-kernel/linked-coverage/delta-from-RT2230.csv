@@ -192,6 +192,8 @@ addition,_bin2bcd,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,_find_first_and_and_bit,False,False,False,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before,former RT2230 headline
 addition,_find_first_and_bit,False,False,False,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before,former RT2230 headline
 addition,_find_first_andnot_bit,False,False,False,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before,former RT2230 headline
+addition,_find_first_bit,False,False,False,V-ENTRY-DOMAINS-20261019-nullable-after,former RT2230 headline
+addition,_find_first_zero_bit,False,False,False,V-ENTRY-DOMAINS-20261019-nullable-after,former RT2230 headline
 addition,_find_last_bit,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,_find_next_and_bit,False,False,False,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before,former RT2230 headline
 addition,_find_next_andnot_bit,False,False,False,U-entry-sites-20261019-class;U-entry-sites-20261019-combined;U-entry-spans-20261019-after;U-entry-spans-20261019-before,former RT2230 headline

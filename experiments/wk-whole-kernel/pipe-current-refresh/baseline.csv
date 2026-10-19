@@ -1,0 +1,45 @@
+function,compiled,own_body_admitted,complete_load_admitted,compiler_stage,compiler_message,verifier_message,instruction
+pipe_unlock,True,True,True,compiled,,,
+pipe_lock,True,True,True,compiled,,,
+generic_pipe_buf_try_steal,True,False,False,compiled,,R1 invalid mem access 'scalar',26
+generic_pipe_buf_release,True,False,False,compiled,,R6 invalid mem access 'scalar',25
+generic_pipe_buf_get,True,False,False,compiled,,R6 invalid mem access 'scalar',24
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,False,False,False,native-boundary,outside original functions cannot become BPF support: init_pipe_fs,,
+init_pipe_fs,True,False,False,compiled,,R1 must be referenced or trusted,16
+proc_dopipe_max_size,False,False,False,codegen,"kernel-src/kernel/sysctl.c:784:9: in function proc_dopipe_max_size i32 (ptr, i32, ptr, ptr, ptr): 0x5b91a8ede850: i64 = GlobalAddress<ptr @do_proc_douintvec> 0, kernel-src/kernel/sysctl.c:784:9 @[ kernel-src/fs/pipe.c:1505:9 ] too many arguments",,
+do_proc_uint_conv_pipe_maxsz,True,True,True,compiled,,,
+pipefs_init_fs_context,True,False,False,compiled,,cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 1,11
+pipefs_dname,False,False,False,native-boundary,LLVM ERROR: native-set dynamic_dname: source ABI differs from matching-image FUNC_PROTO,,
+pipe_double_lock,True,True,True,compiled,,,
+account_pipe_buffers,True,True,True,compiled,,,
+too_many_pipe_buffers_soft,True,True,True,compiled,,,
+too_many_pipe_buffers_hard,True,True,True,compiled,,,
+pipe_is_unprivileged_user,True,False,False,compiled,,R1 must be referenced or trusted,13
+alloc_pipe_info,True,False,False,compiled,,pointer store: destination is not writable,16
+free_pipe_info,True,False,False,compiled,,pointer store: destination is not writable,14
+create_pipe_files,True,False,False,compiled,,R1 must be referenced or trusted,17
+put_pipe_info,True,True,True,compiled,,,
+anon_pipe_read,True,False,False,compiled,,R1 cannot write into rdonly_untrusted_mem,28
+anon_pipe_write,True,False,False,compiled,,R1 cannot write into rdonly_untrusted_mem,27
+pipe_poll,False,False,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,
+pipe_ioctl,True,False,False,compiled,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,71
+fifo_open,False,False,False,native-boundary,outside original functions cannot become BPF support: wait_for_partner,,
+pipe_release,True,False,False,compiled,,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,38
+pipe_fasync,False,False,False,native-boundary,"outside original functions cannot become BPF support: fasync_helper, fasync_remove_entry",,
+wait_for_partner,True,False,False,compiled,,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",41
+anon_pipe_put_page,True,False,False,compiled,,R4 invalid mem access 'scalar',17
+anon_pipe_buf_release,True,False,False,compiled,,R2 must be referenced or trusted,13
+anon_pipe_buf_try_steal,True,False,False,compiled,,R1 invalid mem access 'scalar',26
+do_pipe_flags,True,False,False,compiled,,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",16
+__do_pipe_flags,True,False,False,compiled,,"arg#0 pointer type PTR  must point to scalar, or struct with scalar",18
+__x64_sys_pipe2,False,False,False,native-boundary,outside original functions cannot become BPF support: do_pipe2,,
+do_pipe2,False,False,False,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,,
+__x64_sys_pipe,False,False,False,native-boundary,outside original functions cannot become BPF support: do_pipe2,,
+pipe_wait_readable,True,False,False,compiled,,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",40
+pipe_wait_writable,True,False,False,compiled,,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",42
+round_pipe_size,True,True,True,compiled,,,
+pipe_resize_ring,True,False,False,compiled,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",100
+get_pipe_info,True,True,True,compiled,,,
+fifo_pipe_read,False,False,False,native-boundary,outside original functions cannot become BPF support: anon_pipe_read,,
+fifo_pipe_write,False,False,False,native-boundary,outside original functions cannot become BPF support: anon_pipe_write,,
+pipe_fcntl,False,False,False,native-boundary,outside original functions cannot become BPF support: pipe_resize_ring,,

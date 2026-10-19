@@ -1,5 +1,7 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [October 19 pipe verifier readback](../../experiments/wk-whole-kernel/pipe-current-refresh/baseline-pointer-provenance.csv) exposes a misleading diagnostic: `pointer store: destination is not writable` also labels scalar atomic updates. `alloc_pipe_info` at instruction 16 already uses stock current-task helper 158, then `task->cred->user` loses trust before a 32-bit refcount add; `free_pipe_info` at instruction 14 loads `user` through an independently trusted pipe and fails a 64-bit scalar accounting add. Read the actual destination state and operation before proposing pointer-value or getter fixes. A field-span grant and trusted outer object do not establish the nested object's writable/lifetime capability. This reopens existing KVM receipts with zero new loads; the new complete pipe cut remains separate.
+
 The [October18 alias-writer correction](../../experiments/u-imports/writer-aliases-20261018/analysis.md)
 finds that stripping aliases before checking their linkage hides a weak binding's
 replacement point. Three field and three global-cell controls wrongly close

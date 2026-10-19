@@ -1434,8 +1434,8 @@ _find_next_or_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too com
 _find_next_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_next_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_last_bit,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
-_find_first_zero_bit,runtime_refusal,KVM_link,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
-_find_first_bit,runtime_refusal,KVM_link,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+_find_first_zero_bit,runtime_refusal,KVM_link,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
+_find_first_bit,runtime_refusal,KVM_link,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_first_andnot_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_first_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 _find_first_and_and_bit,runtime_refusal,KVM_link,The sequence of 8193 jumps is too complex.,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1

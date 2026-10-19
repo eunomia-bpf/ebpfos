@@ -1,0 +1,3 @@
+function,baseline_instruction,operation,destination,source_path,already_current_task_helper_158,diagnostic,repair_obligation,new_KVM_calls
+alloc_pipe_info,16,32-bit atomic add of scalar 1,untrusted_ptr_user_struct,trusted current task -> cred at1432 -> user at88,1,pointer store: destination is not writable,actual nested object write/lifetime authority; field-span permission or a different getter alone is insufficient,0
+free_pipe_info,14,64-bit atomic add of scalar negative pipe-buffer count,untrusted_ptr_user_struct +16,trusted pipe_inode_info -> user at160,0,pointer store: destination is not writable,actual nested object write/lifetime authority; trusted outer pipe argument alone is insufficient,0

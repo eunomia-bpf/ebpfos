@@ -23,7 +23,6 @@ entry_check,emit: nonregister_argument,3
 entry_check,emit: opaque_address_access,3
 entry_check,emit: argument_register_type,2
 entry_check,emit: physical_result_register,2
-runtime_refusal,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",2
 entry_check,emit: no closed roots remain,1
 entry_check,emit: outer emit rc1; inner command rc0; root cause unresolved,1
 entry_check,image-link: 7,1

@@ -1,2 +1,2 @@
 source_run,compiler,through_batch,total,completed,pending,compiled,own_body_admitted,complete_load_admitted,entries_executed,closed_compiled_image,unverified,own_admitted_but_full_load_refused,hint_able,not_hint_able,unknown,hint_ceiling,new_compiler_calls,new_KVM_calls
-results/wk-open-image-20261019T033119Z,0e82342b36df1241dfc7a557d894679481837e02,266,20965,17088,3877,9447,4012,3948,0,not measured in open-boundary mode,5435,64,2373,2663,399,2373,0,0
+results/wk-open-image-20261019T033119Z,0e82342b36df1241dfc7a557d894679481837e02,279,20965,17920,3045,9768,4139,4071,0,not measured in open-boundary mode,5629,68,2492,2727,410,2492,0,0
