@@ -5,3 +5,5 @@ priced-1,native,10000,20000,0,10000,control
 priced-1,compiled,10000,20000,0,10000,agent
 priced-2,native,10000,20000,0,10000,control
 priced-2,compiled,10000,20000,0,10000,agent
+priced-3,native,10000,20000,0,10000,control
+priced-3,compiled,10000,20000,0,10000,agent

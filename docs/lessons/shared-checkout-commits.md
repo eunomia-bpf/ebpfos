@@ -1,5 +1,7 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The [completed October19 deployment readback](../../experiments/eval/sqlite-process-agent-20261019/paginated-retirements.csv) repeats the flat-to-paginated export trap:the first full pair replaces pairs.csv andselection-api.csv,but their earlier queued hashes still name missing files. Submit their explicit retired pathspecs with the new<=1MB parts. Its [push recovery](../../experiments/eval/sqlite-process-agent-20261019/publication-recovery.csv) separately retains a remote temporary-pack unpack refusal;the existing durable committed receipt retries the same commit successfully. Neither repair reruns a guest orchanges measured data.
+
 The [October19 deployment publication controls](../../experiments/eval/sqlite-process-agent-20261019/publication-controls.csv) catch a consequence ofreserving an owned-document phase:the document could publish while every queued census/headline table waited another30minutes. Opt-in coalescing takes the already explicit,digest-checked queue underthat same phase lock. Shared documents still publish onlyowned hunks;declared whole-file owners such as WK STATUS maypublish their complete current page with its tables. All8 real local-Git controls pass,including foreign staged/working preservation andstale queued-data refusal before commit. No publication-rate increase orcompiler/KVM restart isneeded.
 
 The V address-regression readback a513c3e17 repeated this trap:an ordinary

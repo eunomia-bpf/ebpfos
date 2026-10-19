@@ -3,14 +3,14 @@ hint-able,1,ownership: # must be referenced or trusted,714,U,714,0
 hint-able,2,pointer_provenance: # invalid mem access 'scalar',290,U,290,0
 hint-able,3,other: pointer store: destination is not writable,195,U,195,0
 hint-able,4,offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,146,V,146,0
-hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",111,V,111,0
+hint-able,5,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",114,V,114,0
 hint-able,6,other: # cannot write into rdonly_untrusted_mem,87,U,87,0
 hint-able,7,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",81,U,81,0
 hint-able,8,"memory_bounds: invalid access to map value, value_size=# off=# size=#",75,V,0,75
 hint-able,9,btf_metadata: pointer store: stored value is not a BTF pointer,64,U,64,0
-hint-able,10,field_authority: pointer store: field authority missing for func## type=# off=# size=#,43,U,43,0
-not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],482,P,482,0
-not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],273,P,0,273
+hint-able,10,field_authority: pointer store: field authority missing for func## type=# off=# size=#,44,U,44,0
+not hint-able,1,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee UNKNOWN],483,P,483,0
+not hint-able,2,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# [pointee UNKNOWN],275,P,0,275
 not hint-able,3,btf_prototype: native argument pointee must be scalar or a scalar-only struct [pointee STRUCT],262,P,262,0
 not hint-able,4,other: # type=scalar expected=fp,182,P/V,145,37
 not hint-able,5,pointer_provenance: Possibly NULL pointer passed to trusted arg#,119,P/WK,119,0

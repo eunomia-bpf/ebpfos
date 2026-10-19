@@ -1,0 +1,2 @@
+primary_table_parts,exact_byte_matches,new_compiler_calls,new_KVM_calls,scope
+26,26,0,0,same immutable raw KVM exports andcurrent reader;all three pairs;metadata/Git outside measured windows

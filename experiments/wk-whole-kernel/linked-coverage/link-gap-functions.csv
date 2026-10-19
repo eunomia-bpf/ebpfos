@@ -346,7 +346,7 @@ amd_get_dr_addr_mask,entry_check,preparation,native-text-variants: 1,batch-01,ex
 early_init_hygon,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 cpu_detect_tlb_hygon,entry_check,preparation,native-boundary: -6,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 microcode_loader_disabled,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-intel_find_matching_signature,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('intel_find_matching_signature'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+intel_find_matching_signature,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('intel_find_matching_signature'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 intel_get_platform_id,entry_check,preparation,native-boundary: -6,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 apply_microcode_late,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 find_equiv_id,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
@@ -396,7 +396,7 @@ vsmp_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/n
 parse_direct_gbpages_on,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 parse_direct_gbpages_off,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 __bpf_trace_tlb_flush,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
-free_kernel_image_pages,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('free_kernel_image_pages'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+free_kernel_image_pages,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('free_kernel_image_pages'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 arch_zone_limits_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 ident_pmd_init,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 initmem_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
@@ -429,7 +429,7 @@ flush_tlb_one_user,runtime_refusal,KVM_link,runtime native kfunc is not register
 get_cpu_entry_area,entry_check,native_entry_report,replacement_result_not_scalar_or_void,,raw/native-sites-reserved629.json.gz,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void;no_entry_trace_site,0
 cea_set_pte,entry_check,preparation,emit: argument_register_type,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 init_cea_offsets,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-copy_from_kernel_nofault_allowed,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('copy_from_kernel_nofault_allowed'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+copy_from_kernel_nofault_allowed,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('copy_from_kernel_nofault_allowed'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 vm_get_page_prot,entry_check,native_entry_report,replacement_result_not_scalar_or_void,,raw/native-sites-reserved629.json.gz,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 add_encrypt_protection_map,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 lookup_address_in_pgd_attr,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -471,7 +471,7 @@ __bpf_trace_irq_handler_entry,entry_check,preparation,native-entry: emitted_nati
 __do_softirq,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 run_ktimerd,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 __region_intersects,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
-devm_resource_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_resource_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+devm_resource_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_resource_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 r_next,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 devm_region_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_region_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 lookup_resource,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -504,10 +504,10 @@ cpus_share_numa,missing_native_entry,native_entry_report,outside_live_core_text,
 task_active_pid_ns,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 pid_task,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 pid_nr_ns,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
-task_work_func_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('task_work_func_match'),batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
-task_work_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('task_work_match'),batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+task_work_func_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('task_work_func_match'),batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
+task_work_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('task_work_match'),batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 core_kernel_text,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
-func_ptr_is_kernel_text,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('func_ptr_is_kernel_text'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+func_ptr_is_kernel_text,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('func_ptr_is_kernel_text'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 kthread_use_mm,entry_check,preparation,emit: poison_control,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 kthread_unuse_mm,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 kthread_func,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -539,7 +539,7 @@ irq_forced_thread_fn,runtime_refusal,KVM_link,replacement requires a scalar or v
 irq_finalize_oneshot,runtime_refusal,KVM_link,R1 invalid mem access 'scalar',batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 bad_chained_irq,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 devm_irq_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_irq_match'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
-devm_irq_desc_release,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_irq_desc_release'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+devm_irq_desc_release,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_irq_desc_release'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 irqchip_fwnode_get_name,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 irqchip_fwnode_get_parent,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 irq_domain_xlate_onetwocell,entry_check,preparation,emit: native_register_limit,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
@@ -903,7 +903,7 @@ bpf_explored_state,entry_check,preparation,emit: source_prototype_layout,batch-0
 bpf_mark_reg_unknown_imprecise,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_mark_reg_not_init,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 bpf_find_containing_subprog,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-kfunc_desc_cmp_by_id_off,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_id_off'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+kfunc_desc_cmp_by_id_off,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_id_off'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 bpf_prog_has_kfunc_call,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_prog_has_kop_call,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_is_reg64,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
@@ -936,12 +936,12 @@ __reg_deduce_bounds,entry_check,preparation,emit: logical_argument_layout,batch-
 __update_reg32_bounds,entry_check,preparation,emit: logical_argument_layout,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 scalar32_min_max_sub,entry_check,preparation,emit: source_prototype_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 scalar_min_max_sub,entry_check,preparation,emit: source_prototype_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
-cmp_subprogs,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('cmp_subprogs'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+cmp_subprogs,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('cmp_subprogs'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpffs_obj_open,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 map_seq_start,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 bpf_cast_to_kern_ctx,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-bpf_dynptr_is_rdonly,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_dynptr_is_rdonly'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
-bpf_dynptr_size,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_dynptr_size'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+bpf_dynptr_is_rdonly,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_dynptr_is_rdonly'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
+bpf_dynptr_size,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_dynptr_size'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_list_back,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 bpf_list_front,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 bpf_rbtree_first,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -998,13 +998,13 @@ bpf_array_map_seq_start,runtime_refusal,KVM_link,replacement requires a scalar o
 percpu_array_map_lookup_elem,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 percpu_array_map_gen_lookup,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 fd_array_map_lookup_elem,entry_check,preparation,native-entry: emitted_native_contract_result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-prog_fd_array_sys_lookup_elem,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('prog_fd_array_sys_lookup_elem'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+prog_fd_array_sys_lookup_elem,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('prog_fd_array_sys_lookup_elem'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 array_of_map_lookup_elem,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 array_of_map_gen_lookup,runtime_refusal,KVM_link,R6 min value is outside of the allowed memory range,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 trie_lookup_elem,entry_check,native_entry_report,replacement_result_not_scalar_or_void,,raw/native-sites-reserved629.json.gz,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 trie_check_btf,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
 trie_mem_usage,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
-bpf_map_fd_sys_lookup_elem,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_map_fd_sys_lookup_elem'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+bpf_map_fd_sys_lookup_elem,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_map_fd_sys_lookup_elem'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bloom_map_lookup_elem,entry_check,preparation,native-entry: emitted_native_contract_result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 jhash.9831,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 queue_stack_map_alloc_check,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
@@ -1021,7 +1021,7 @@ ringbuf_map_delete_elem,linked,KVM_link,linked,reserved-03,experiments/rt-live/l
 ringbuf_map_mem_usage,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
 bpf_insn_array_release,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 insn_array_lookup_elem,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-kfunc_desc_cmp_by_imm_off,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_imm_off'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+kfunc_desc_cmp_by_imm_off,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('kfunc_desc_cmp_by_imm_off'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 bpf_jit_get_kop_payload,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_tcp_sock_convert_ctx_access,entry_check,preparation,emit: logical_argument_layout,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
 bpf_xdp_sock_convert_ctx_access,entry_check,preparation,emit: logical_argument_layout,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
@@ -1031,13 +1031,13 @@ bpf_prog_has_trampoline,entry_check,preparation,emit: source_prototype_layout,ba
 bpf_attach_type_to_tramp,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 btf_id_cmp_func.10397,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 btf_field_cmp.10642,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
-btf_sec_info_cmp,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('btf_sec_info_cmp'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+btf_sec_info_cmp,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('btf_sec_info_cmp'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_prog_get_target_btf,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 btf_try_get_module,entry_check,preparation,native-entry: emitted_native_contract_result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 arena_map_lookup_elem,entry_check,preparation,native-entry: emitted_native_contract_result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 __range_it_augment_rotate,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 stack_map_lookup_elem,entry_check,preparation,native-entry: emitted_native_contract_result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-bpf_struct_ops_id,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_struct_ops_id'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+bpf_struct_ops_id,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('bpf_struct_ops_id'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_prog_get_assoc_struct_ops,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 bpf_struct_ops_map_link_fill_link_info,entry_check,preparation,emit: source_prototype_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_struct_ops_link_release,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
@@ -1071,7 +1071,7 @@ bpf_ebpfos_x86_rdseed64,runtime_refusal,KVM_link,runtime native kfunc is not reg
 bpf_ebpfos_x86_rdtscp,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_ebpfos_x86_reload_cr3,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_ebpfos_kop_ptr_tag_parts,entry_check,preparation,native-entry: emitted_native_contract_result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-static_call_site_cmp,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('static_call_site_cmp'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+static_call_site_cmp,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('static_call_site_cmp'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 static_call_site_swap,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 perf_event_groups_next,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 ref_ctr_offset_show,entry_check,preparation,native-entry: emitted_native_contract_argument_2,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
@@ -1092,7 +1092,7 @@ uprobes_init,missing_native_entry,native_entry_report,outside_live_core_text,,ra
 ct_kernel_enter_state,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 ct_idle_enter,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 ct_kernel_exit_state,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
-devm_memremap_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_memremap_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+devm_memremap_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_memremap_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 __probestub_file_check_and_advance_wb_err,entry_check,preparation,emit: logical_argument_layout,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 __bpf_trace_mm_filemap_op_page_cache_range,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __bpf_trace_mm_filemap_fault,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
@@ -1142,7 +1142,7 @@ generic_setlease,entry_check,preparation,emit: logical_argument_layout,reserved-
 shmem_create,entry_check,preparation,emit: logical_argument_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 shmem_alloc_inode,entry_check,preparation,emit: poison_control,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 shmem_get_parent,entry_check,preparation,native-entry: emitted_native_contract_result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-shmem_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('shmem_match'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+shmem_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('shmem_match'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 folio_mapping,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 __initstub__kmod_util__467_206_init_user_buckets4,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 folio_anon_vma,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
@@ -1230,19 +1230,19 @@ __probestub_alloc_vmap_area,entry_check,preparation,emit: native_register_limit,
 __bpf_trace_purge_vmap_area_lazy,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __bpf_trace_free_vmap_area_noflush,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-04,experiments/rt-live/link-gap-data/reserved-04/link-outcomes.csv,prepared,,0
 __bpf_trace_alloc_vmap_area,entry_check,preparation,emit: native_register_limit,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,0
-is_vmalloc_or_module_addr,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('is_vmalloc_or_module_addr'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
-is_vmalloc_addr,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('is_vmalloc_addr'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+is_vmalloc_or_module_addr,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('is_vmalloc_or_module_addr'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
+is_vmalloc_addr,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('is_vmalloc_addr'),batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 mmap_write_unlock.13622,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 reusable_anon_vma,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 __zone_watermark_ok,entry_check,preparation,emit: native_register_limit,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
-free_pages_exact,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('free_pages_exact'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+free_pages_exact,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('free_pages_exact'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 zone_pcp_init,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 memblock_addrs_overlap,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 memblock_overlaps_region,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 memblock_validate_numa_coverage,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 memblock_set_node,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 fixup_red_left,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-dmam_pool_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('dmam_pool_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+dmam_pool_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('dmam_pool_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 section_map_size,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 early_memremap_pgprot_adjust,entry_check,native_entry_report,replacement_result_not_scalar_or_void,,raw/native-sites-reserved629.json.gz,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void;outside_live_core_text,0
 memfd_get_seals,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
@@ -1502,12 +1502,12 @@ LZ4_setStreamDecode,runtime_refusal,KVM_link,value -2147483648 makes mem pointer
 zstd_reset_dstream,entry_check,preparation,emit: logical_argument_layout,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
 zstd_get_error_code,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 ZSTD_createDCtx,entry_check,preparation,native-entry: emitted_native_contract_result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-ZSTD_frameHeaderSize_internal,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ZSTD_frameHeaderSize_internal'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+ZSTD_frameHeaderSize_internal,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ZSTD_frameHeaderSize_internal'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 ZSTD_nextInputType,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
-ZSTD_getDictID_fromDict,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ZSTD_getDictID_fromDict'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+ZSTD_getDictID_fromDict,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ZSTD_getDictID_fromDict'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 ZSTD_createDStream,entry_check,preparation,native-entry: emitted_native_contract_result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 ZSTD_dParam_getBounds,entry_check,preparation,emit: native_omits_used_formal,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-ZSTD_getcBlockSize,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ZSTD_getcBlockSize'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+ZSTD_getcBlockSize,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('ZSTD_getcBlockSize'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 ZSTD_getErrorCode,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 xz_dec_bcj_reset,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,1
 __percpu_counter_compare,linked,KVM_link,linked,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,1
@@ -1542,13 +1542,13 @@ param_get_trace_state,entry_check,preparation,native-entry: emitted_native_contr
 acpi_ev_low_get_gpe_info,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 acpi_ev_find_region_handler,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 acpi_ns_get_max_depth,entry_check,preparation,native-entry: emitted_native_contract_argument_2,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
-acpi_ns_get_attached_data,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('acpi_ns_get_attached_data'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+acpi_ns_get_attached_data,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('acpi_ns_get_attached_data'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 acpi_ps_get_parent_scope,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-acpi_ut_generate_checksum,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('acpi_ut_generate_checksum'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+acpi_ut_generate_checksum,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('acpi_ut_generate_checksum'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 acpi_ac_exit,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 acpi_button_exit,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 acpi_fan_driver_exit,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
-acpi_fan_speed_cmp,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('acpi_fan_speed_cmp'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+acpi_fan_speed_cmp,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('acpi_fan_speed_cmp'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 acpi_processor_ffh_lpi_enter,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
 __lapic_timer_propagate_broadcast,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('__lapic_timer_propagate_broadcast'),batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
 io_idle,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
@@ -1587,7 +1587,7 @@ rgb_background,linked,KVM_link,linked,batch-05,experiments/rt-live/link-gap-data
 getconsxy,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 uart_xchar_out,linked,KVM_link,linked,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 uart_update_timeout,linked,KVM_link,linked,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
-serial_match_port,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('serial_match_port'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+serial_match_port,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('serial_match_port'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 uart_change_port,linked,KVM_link,linked,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
 uart_console_device,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 serial_base_driver_unregister,linked,KVM_link,linked,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
@@ -1615,14 +1615,14 @@ misc_minor_alloc,linked,KVM_link,linked,batch-04,experiments/rt-live/link-gap-da
 misc_seq_stop,linked,KVM_link,linked,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 misc_seq_next,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 component_master_is_bound,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
-component_compare_of,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('component_compare_of'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
-component_compare_dev,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('component_compare_dev'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+component_compare_of,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('component_compare_of'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
+component_compare_dev,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('component_compare_dev'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 lock_device_hotplug_sysfs,linked,KVM_link,linked,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 device_set_node,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 class_dir_child_ns_type,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-device_match_type,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('device_match_type'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
-device_match_of_node,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('device_match_of_node'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
-device_match_fwnode,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('device_match_fwnode'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+device_match_type,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('device_match_type'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
+device_match_of_node,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('device_match_of_node'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
+device_match_fwnode,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('device_match_fwnode'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 fwnode_link_add,linked,KVM_link,linked,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 device_links_read_lock,linked,KVM_link,linked,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 device_pm_move_to_tail,entry_check,preparation,image-link: 7,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
@@ -1642,11 +1642,11 @@ class_child_ns_type,runtime_refusal,KVM_link,replacement requires a scalar or vo
 platform_dev_attrs_visible,linked,KVM_link,linked,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 platform_driver_unregister,linked,KVM_link,linked,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 platform_device_unregister,linked,KVM_link,linked,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
-is_bound_to_driver,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('is_bound_to_driver'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+is_bound_to_driver,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('is_bound_to_driver'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 early_platform_cleanup,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 arch_register_cpu,linked,KVM_link,linked,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
-devm_kmalloc_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_kmalloc_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
-devm_pages_release,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_pages_release'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
+devm_kmalloc_match,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_kmalloc_match'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
+devm_pages_release,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('devm_pages_release'),batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 internal_container_klist_get,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,0
 attribute_container_classdev_to_container,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 topology_is_visible,linked,KVM_link,linked,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,1
@@ -1684,7 +1684,7 @@ trackpoint_update_bit,entry_check,preparation,emit: physical_result_register,bat
 rtc_tm_to_ktime,entry_check,preparation,emit: nonregister_argument,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 power_supply_put,linked,KVM_link,linked,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 power_supply_get_maintenance_charging_setting,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-power_supply_match_device_fwnode,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('power_supply_match_device_fwnode'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+power_supply_match_device_fwnode,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('power_supply_match_device_fwnode'),batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 power_supply_find_ocv2cap_table,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 __bpf_trace_thermal_zone_trip,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
 __bpf_trace_thermal_temperature,entry_check,preparation,native-entry: emitted_native_contract_argument_0,reserved-05,experiments/rt-live/link-gap-data/reserved-05/link-outcomes.csv,prepared,,0
@@ -1728,7 +1728,7 @@ tick_broadcast_enter,linked,KVM_link,linked,reserved-03,experiments/rt-live/link
 trace_cpu_idle.24437,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
 tick_broadcast_exit,linked,KVM_link,linked,reserved-03,experiments/rt-live/link-gap-data/reserved-03/link-outcomes.csv,prepared,,1
 trace_cpu_idle_miss,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
-cpuidle_setup_broadcast_timer,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('cpuidle_setup_broadcast_timer'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+cpuidle_setup_broadcast_timer,runtime_refusal,KVM_link,Caller passes invalid args into func#1 ('cpuidle_setup_broadcast_timer'),batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 hid_parser_reserved,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 hid_hw_open,linked,KVM_link,linked,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 hid_hw_close,linked,KVM_link,linked,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1

@@ -28,12 +28,16 @@ After the combined26dc7da14 publication,the [inactive raw retirement](inactive-r
 
 <!-- CURRENT KVM READBACK -->
 
-Completed priced pairs:2/3;corrected counted pilot passes. Actual KVM boots:10. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.
+Completed priced pairs:3/3;corrected counted pilot passes. Actual KVM boots:12. [Every attempt](attempts.csv),[decisions](decisions.csv),[functional totals](functional.csv),[real-body loads](loads.csv),[actual future choices](future.csv). Failed pilots receive0 application/price credit.
 
 priced-1:gain 5.542610387957%;22/32 conservative5%-wins;rollback;charged 249.027s /credit 23.477s.
 
 priced-2:gain 5.057002190599%;18/32 conservative5%-wins;rollback;charged 251.041s /credit 21.673s.
 
+priced-3:gain 6.869933653497%;22/32 conservative5%-wins;rollback;charged 248.446s /credit 28.905s.
+
 Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api-01.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
 
 <!-- END CURRENT KVM READBACK -->
+
+The complete three-pair cohort isfinished. [Final replay](final-replay.csv) reproduces every primary table part byte-for-byte fromthe original raw exports with0 compiler/KVM reruns. [Derived reconstruction readback](reconstruction-readback.csv) checks every compressed member;canonical IR/BTF/images andload objects/intermediate units areexcluded. Raw/build retirement waits for exact pushed recursive analysis/CSV readback.

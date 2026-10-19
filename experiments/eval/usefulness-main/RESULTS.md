@@ -71,12 +71,13 @@ This reuses the existing bounded MAP_POPULATE policy andadds0 original source ta
 
 <!-- WK PACKAGED PROCESS DEPLOYMENT -->
 
-The [new packaged per-process deployment](../sqlite-process-agent-20261019/analysis.md) nowadds an actual agent decision after verification,live task selection andmeasurement onthe unchanged SQLite CLI. **WK packaged-process deployment:2/3 priced pairs complete;native gain6.754–6.953%,0keeps;future 0 selected/20000 native pairs.** Each future pair comprises two CLI jobs. The shared public runtime rechecks both real mmap graphs andselects eager scan/unchanged indexed process groups;all fixed criteria and10,000 future pairs percopy remain. This reuses an existing proposal,not a newsource target orlinked name.
+The [new packaged per-process deployment](../sqlite-process-agent-20261019/analysis.md) nowadds an actual agent decision after verification,live task selection andmeasurement onthe unchanged SQLite CLI. **WK packaged-process deployment:3/3 priced pairs complete;native gain6.754–9.213%,0keeps;future 0 selected/30000 native pairs.** Each future pair comprises two CLI jobs. The shared public runtime rechecks both real mmap graphs andselects eager scan/unchanged indexed process groups;all fixed criteria and10,000 future pairs percopy remain. This reuses an existing proposal,not a newsource target orlinked name.
 
 | Copy | Native gain | Best uniform gain | Conservative gain /5%-wins | Decision | Charged /credit |
 |---|---:|---:|---:|---|---:|
 |priced-1|6.953%|6.303%|5.543% /22/32|rollback|249.027s /23.477s|
 |priced-2|6.754%|5.439%|5.057% /18/32|rollback|251.041s /21.673s|
+|priced-3|9.213%|7.348%|6.870% /22/32|rollback|248.446s /28.905s|
 
 All application,ordinary-cycle andworker selection prices use CLOCK_MONOTONIC_RAW. Current setup/pilot fees use host CLOCK_MONOTONIC andremain separate measured durations. The known231.182s charge includes missing-header repair andboth refused two-boot dynamic-library pilots,plus the successful counted pair;historical source/compiler/kernel cost isexcluded/unamortized. The counted pilot completes52CLIjobs/2,808queries/5,120ordinarycycles andobserves2,807compiled mmap entries,704 inCLI descendants;its times receive0 price credit. [All prices/decisions](../sqlite-process-agent-20261019/main-intake.csv),[ordinary batch ratios](../sqlite-process-agent-20261019/ordinary-contrasts.csv),[worker API walls](../sqlite-process-agent-20261019/selection-costs.csv),[actual future choices](../sqlite-process-agent-20261019/future.csv). Ordinary rows are128mmap/read/munmap cycles,256syscalls;two measured blocks perworker/copy,not an isolated binding cost. API walls arecooperative idle-boundary requests,not a whole-machine pause. All-eBPF closure,private inner-helper selection andindependent mutable allocators remain unproved. This is a newmeasurement onRT's distinct4822d9fa image,not a causal rerun ofWK's global aa8331 cohort.
 
