@@ -29,6 +29,7 @@
 #include "idioms/container_argument_contracts.h"
 #include "idioms/typed_scalar_store_widths.h"
 #include "idioms/typed_memory_fields.h"
+#include "idioms/checked_record_bounds.h"
 #include "idioms/percpu_store_footprint.h"
 #include "idioms/percpu_symbol_types.h"
 #include "idioms/optional_record_writers.h"
@@ -2260,8 +2261,10 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     // Older verifier images reject these new preconditions. Probe the actual
     // image's argument representation before emitting the candidate ABI.
+    unsigned recordBounds=ebpfos::checkFixedRecordBounds(module,types);
     auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
         ebpfos::describeBufferSizeArguments(module) + ebpfos::describeForwardedBufferArguments(module) : 0;
+    tagged+=recordBounds;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=ebpfos::describeInstructionReaderParameters(function);
     for(Function &function:module)tagged+=ebpfos::describeByteWriterParameters(function);

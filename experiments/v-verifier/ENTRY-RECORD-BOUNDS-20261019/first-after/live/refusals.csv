@@ -1,0 +1,85 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+select_idle_core,not_verified_current_image,catalog,-2,False,0,image-link: 7,image-link
+min_vruntime_cb_rotate,not_verified_current_image,program_load,-13,False,0,,
+get_avenrun,not_verified_current_image,program_load,-13,False,0,,
+cnt_ctl_show,not_verified_current_image,program_load,-13,False,0,,
+swfilt_show,not_verified_current_image,program_load,-13,False,0,,
+rand_en_show,not_verified_current_image,program_load,-13,False,0,,
+acr_mask_show,not_verified_current_image,program_load,-13,False,0,,
+metrics_clear_show,not_verified_current_image,program_load,-13,False,0,,
+eq_show,not_verified_current_image,program_load,-13,False,0,,
+snoop_rsp_show,not_verified_current_image,program_load,-13,False,0,,
+frontend_show,not_verified_current_image,program_load,-13,False,0,,
+ldlat_show,not_verified_current_image,program_load,-13,False,0,,
+offcore_rsp_show,not_verified_current_image,program_load,-13,False,0,,
+in_tx_cp_show,not_verified_current_image,program_load,-13,False,0,,
+in_tx_show,not_verified_current_image,program_load,-13,False,0,,
+any_show,not_verified_current_image,program_load,-13,False,0,,
+ht_show,not_verified_current_image,program_load,-13,False,0,,
+escr_show,not_verified_current_image,program_load,-13,False,0,,
+cccr_show,not_verified_current_image,program_load,-13,False,0,,
+psb_period_show,not_verified_current_image,program_load,-13,False,0,,
+cyc_thresh_show,not_verified_current_image,program_load,-13,False,0,,
+mtc_period_show,not_verified_current_image,program_load,-13,False,0,,
+branch_show,not_verified_current_image,program_load,-13,False,0,,
+ptw_show,not_verified_current_image,program_load,-13,False,0,,
+noretcomp_show,not_verified_current_image,program_load,-13,False,0,,
+tsc_show,not_verified_current_image,program_load,-13,False,0,,
+mtc_show,not_verified_current_image,program_load,-13,False,0,,
+fup_on_ptw_show,not_verified_current_image,program_load,-13,False,0,,
+notnt_show,not_verified_current_image,program_load,-13,False,0,,
+pwr_evt_show,not_verified_current_image,program_load,-13,False,0,,
+cyc_show,not_verified_current_image,program_load,-13,False,0,,
+ident_pmd_init,not_verified_current_image,program_load,-13,False,0,,
+pt_show,not_verified_current_image,program_load,-13,False,0,,
+pagerange_is_ram_callback,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+ex_handler_bpf,not_verified_current_image,program_load,-13,False,0,,
+perf_trace_buf_update,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+bpf_array_get_next_key,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+bpf_insn_array_release,not_verified_current_image,program_load,-13,False,0,,
+__range_it_augment_rotate,not_verified_current_image,program_load,-13,False,0,,
+bpf_struct_ops_map_get_next_key,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+static_call_site_swap,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+ref_ctr_offset_show,not_verified_current_image,program_load,-13,False,0,,
+retprobe_show,not_verified_current_image,program_load,-13,False,0,,
+generic_encode_ino32_fh,not_verified_current_image,program_load,-13,False,0,,
+set_tracefs_inode_owner,not_verified_current_image,program_load,-13,False,0,,
+tracefs_drop_inode,not_verified_current_image,program_load,-13,False,0,,
+acpi_check_serial_bus_slave,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+acpi_platform_resource_count,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+param_get_event_clearing,not_verified_current_image,program_load,-13,False,0,,
+param_get_trace_state,not_verified_current_image,program_load,-13,False,0,,
+acpi_ns_get_max_depth,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+pnpacpi_count_resources,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+getconsxy,not_verified_current_image,program_load,-13,False,0,,
+fast_mix,not_verified_current_image,program_load,-13,False,0,,
+cmask_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+inv_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+edge_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+umask_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+event_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+idle_inject_timer_fn,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern '__trace_set_need_resched' [514] section: -2,admission
+pc_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+pnp_eisa_id_to_string,not_verified_current_image,catalog,-2,False,0,"{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""hex_asc""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-entry-record-bounds-20261019/after-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/v-entry-record-bounds-20261019/after/compile/61/constant-data.bc -o /workspaces/repository/.build/v-entry-record-bounds-20261019/after/compile/61/kernel-globals.bc
+ #0 0x00007137947e93bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007137947e74f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007137947e9b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007137935f3330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000071379364cb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007137935f327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007137935d68ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007137947410c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000713794740efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007137911247aa (/workspaces/repository/.build/v-entry-record-bounds-20261019/after-tools/kernel-globals.so+0x307aa)
+#10 0x0000713794971261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005e2e1ae77a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005e2e1ae84411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007137935d81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007137935d828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005e2e1ae71705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",kernel-globals
+internal_container_klist_get,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'get_device' [114] section: -2,admission

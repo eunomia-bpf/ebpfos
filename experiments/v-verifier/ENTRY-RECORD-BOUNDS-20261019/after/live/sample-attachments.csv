@@ -1,0 +1,3 @@
+function,version,slot,rc
+bpf_cpumask_clear_cpu,1,0,0
+bpf_cpumask_set_cpu,1,1,0

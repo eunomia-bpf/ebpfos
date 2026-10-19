@@ -1,0 +1,3 @@
+function,argument,previous_view_bytes,native_object_bytes,after_view_bytes,inserted_bounds_checks,before_load_slots,after_load_slots,cycles
+bpf_cpumask_clear_cpu,1,536870912,16,16,1,23,26,unmeasured
+bpf_cpumask_set_cpu,1,536870912,16,16,1,23,26,unmeasured

@@ -1,0 +1,7 @@
+category,functions
+program_load:memory_bounds,46
+source:emit,9
+source:source-intake,6
+source:missing_native_import,2
+source:image-link,1
+source:unbound_native_storage,1

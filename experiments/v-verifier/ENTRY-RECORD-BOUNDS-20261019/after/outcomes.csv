@@ -1,0 +1,66 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,min_vruntime_cb_rotate,kernel/sched,emitted,0,program_load,"invalid access to memory, mem_size=24 off=32 size=8",program_load:memory_bounds,-13,candidate1.verifier.gz
+2,select_idle_core,kernel/sched,native,0,image-link,image-link: 7,source:image-link,-2,
+4,get_avenrun,kernel/sched,emitted,0,program_load,"invalid access to memory, mem_size=8 off=8 size=8",program_load:memory_bounds,-13,candidate2.verifier.gz
+5,cmask_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=cmask_show
+6,inv_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=inv_show
+7,edge_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=edge_show
+8,umask_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=umask_show
+9,event_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=event_show
+3,idle_inject_timer_fn,kernel/sched,native,0,admission,libbpf: failed to find BTF for extern '__trace_set_need_resched' [514] section: -2,source:missing_native_import,-2,
+10,cnt_ctl_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate3.verifier.gz
+11,swfilt_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate4.verifier.gz
+13,pc_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=pc_show
+12,rand_en_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate5.verifier.gz
+14,acr_mask_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate6.verifier.gz
+15,metrics_clear_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate7.verifier.gz
+16,eq_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate8.verifier.gz
+17,snoop_rsp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate9.verifier.gz
+18,frontend_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate10.verifier.gz
+19,ldlat_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate11.verifier.gz
+20,offcore_rsp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate12.verifier.gz
+21,in_tx_cp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate13.verifier.gz
+22,in_tx_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate14.verifier.gz
+23,any_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate15.verifier.gz
+24,ht_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate16.verifier.gz
+25,escr_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate17.verifier.gz
+26,cccr_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=11 size=1",program_load:memory_bounds,-13,candidate18.verifier.gz
+27,psb_period_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate19.verifier.gz
+28,cyc_thresh_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate20.verifier.gz
+29,mtc_period_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate21.verifier.gz
+30,branch_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate22.verifier.gz
+31,ptw_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate23.verifier.gz
+32,noretcomp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate24.verifier.gz
+33,tsc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate25.verifier.gz
+34,mtc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate26.verifier.gz
+35,fup_on_ptw_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate27.verifier.gz
+36,notnt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate28.verifier.gz
+37,pwr_evt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate29.verifier.gz
+38,cyc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate30.verifier.gz
+40,ident_pmd_init,arch/x86/mm,emitted,0,program_load,"invalid access to memory, mem_size=8 off=4088 size=8",program_load:memory_bounds,-13,candidate31.verifier.gz
+39,pt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate32.verifier.gz
+41,pagerange_is_ram_callback,arch/x86/mm/pat,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+42,ex_handler_bpf,arch/x86/net,emitted,0,program_load,"invalid access to memory, mem_size=168 off=255 size=8",program_load:memory_bounds,-13,candidate33.verifier.gz
+43,perf_trace_buf_update,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+44,bpf_array_get_next_key,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+45,bpf_insn_array_release,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=320 off=320 size=4",program_load:memory_bounds,-13,candidate34.verifier.gz
+46,__range_it_augment_rotate,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=24 off=56 size=4",program_load:memory_bounds,-13,candidate35.verifier.gz
+48,bpf_cpumask_clear_cpu,kernel/bpf,emitted,1,linked,linked,linked,0,
+47,bpf_struct_ops_map_get_next_key,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+49,bpf_cpumask_set_cpu,kernel/bpf,emitted,1,linked,linked,linked,0,
+50,static_call_site_swap,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+51,ref_ctr_offset_show,kernel/events,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate40.verifier.gz
+52,retprobe_show,kernel/events,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate41.verifier.gz
+53,generic_encode_ino32_fh,fs,emitted,0,program_load,"invalid access to memory, mem_size=4 off=4 size=4",program_load:memory_bounds,-13,candidate42.verifier.gz
+54,set_tracefs_inode_owner,fs/tracefs,emitted,0,program_load,"invalid access to memory, mem_size=504 off=520 size=8",program_load:memory_bounds,-13,candidate43.verifier.gz
+55,tracefs_drop_inode,fs/tracefs,emitted,0,program_load,"invalid access to memory, mem_size=504 off=520 size=8",program_load:memory_bounds,-13,candidate44.verifier.gz
+56,acpi_check_serial_bus_slave,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+58,acpi_platform_resource_count,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+57,param_get_event_clearing,drivers/acpi,emitted,0,program_load,"invalid access to memory, mem_size=1 off=7 size=1",program_load:memory_bounds,-13,candidate45.verifier.gz
+59,param_get_trace_state,drivers/acpi,emitted,0,program_load,"invalid access to memory, mem_size=1 off=7 size=1",program_load:memory_bounds,-13,candidate46.verifier.gz
+60,acpi_ns_get_max_depth,drivers/acpi/acpica,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+61,pnp_eisa_id_to_string,drivers/pnp,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/v-entry-record-bounds-20261019/after/verified.json.gz#function=pnp_eisa_id_to_string
+62,pnpacpi_count_resources,drivers/pnp/pnpacpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+63,getconsxy,drivers/tty/vt,emitted,0,program_load,"invalid access to memory, mem_size=1 off=1 size=1",program_load:memory_bounds,-13,candidate47.verifier.gz
+64,fast_mix,drivers/char,emitted,0,program_load,"invalid access to memory, mem_size=8 off=8 size=8",program_load:memory_bounds,-13,candidate48.verifier.gz
+65,internal_container_klist_get,drivers/base,native,0,admission,libbpf: failed to find BTF for extern 'get_device' [114] section: -2,source:missing_native_import,-2,

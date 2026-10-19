@@ -1,0 +1,2 @@
+epoch,scope,comparable_functions,complete_losses,prior_distinct_v_loss_names,new_v_losses_observed,source,sha256
+wk-open-image-20261019T194106Z,published prefix; not full image,1024,0,59,0,experiments/wk-whole-kernel/open-image/wk-open-image-20261019T194106Z/delta/functions.csv,631003dc2df31b764f7001149d00e9f1c647a2f0ec61182f7c2a109d76c7e086

@@ -1,0 +1,6 @@
+attempt,stage,reason,raw
+unpublished sizeof candidate,compile only; withdrawn before verification/link/execution,ordinary record pointers may denote arrays: ident_pmd_init pmd_page needs more than sizeof(pmd_t),results/v-entry-record-bounds-20261019/unpublished-sizeof-candidate/
+forward-only kfunc workload types,KVM BPF object load refused,old libbpf rejects FWD parameter prototype as incompatible with vmlinux; no execution credit,results/v-entry-record-bounds-20261019/pipeline/runtime-incomplete-prototype/
+full BTF C declaration stream,host workload compile failed,unrelated generated dispatcher prototypes have duplicate parameter names; final libbpf API emits requested real types only,results/v-entry-record-bounds-20261019/workload-build-types.json.gz
+first successful named pair,KVM 0->2 links and equal native output; new bodies unsampled,round-robin sample missed both arrivals; repeated unchanged through shared sample-linked-from with actual prior linked CSV,results/v-entry-record-bounds-20261019/after/runtime/
+host/CLI diagnostics,not admission or execution evidence,"missing libzstd,non-PIC control,unbound seed,sample-size65,native-only named arm,missing workload object retries retained; final corrected commands recorded",results/v-entry-record-bounds-20261019/
