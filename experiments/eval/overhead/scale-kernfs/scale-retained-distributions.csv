@@ -1,0 +1,5 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,__kernfs_setattr,compiled,0,384,30.0,40,70,30,2000
+repeat-00,__kernfs_setattr,native,0,384,30.0,40,150,30,99432
+repeat-01,__kernfs_setattr,compiled,0,384,30.0,40,50,30,1550
+repeat-01,__kernfs_setattr,native,0,384,30.0,40,50,30,1270

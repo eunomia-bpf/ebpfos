@@ -1,0 +1,16 @@
+protocol,source,repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,native_result_min,native_result_max,compiled_result_min,compiled_result_max,sampled_result_sets_equal
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,cpuhp_kick_ap,busybox,0,0,1,1,1,24846358,25707409,861051,1.034655018655048,3,1,144,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,cpuhp_kick_ap,busybox,0,0,1,1,1,3101883,871519,-2230364,0.280964498016205,3,1,236,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,preempt_schedule_irq,busybox,0,0,1,1,1,875818,3864831,2989013,4.41282435391828,0,0,0,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,preempt_schedule_irq,processes,3,0,1,4,1,6778613.5,1260126,-5518487.5,0.18589730776065047,0,0,0,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,cpuhp_kick_ap,busybox,8,0,1,1,1,16581678,20091631,3509953,1.2116765866518455,3,1,144,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,cpuhp_kick_ap,busybox,8,0,1,1,1,7247798,322357,-6925441,0.044476543082464494,3,1,236,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,cpuhp_kick_ap,busybox,16,0,1,1,1,17062459,14536155,-2526304,0.8519378713232366,3,1,144,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,cpuhp_kick_ap,busybox,16,0,1,1,1,1561732,291906,-1269826,0.1869117108441141,3,1,236,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-00,preempt_schedule_irq,busybox,16,0,1,3,1,6473783,16440,-6457343,0.0025394734423442983,0,0,0,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-01,cpuhp_kick_ap,busybox,0,0,1,1,1,17969190,23021441,5052251,1.2811618665059472,3,1,144,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-01,cpuhp_kick_ap,busybox,0,0,1,1,1,296906,507980,211074,1.7109118710972497,3,1,236,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-01,cpuhp_kick_ap,busybox,8,0,1,1,1,16849638,16463449,-386189,0.9770802791134148,3,1,144,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-01,cpuhp_kick_ap,busybox,8,0,1,1,1,213824,508220,294396,2.3768145764741098,3,1,236,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-01,cpuhp_kick_ap,busybox,16,0,1,1,1,16576902,8310626,-8266276,0.5013377047170816,3,1,144,0,0,0,0,0,0,1
+supplement,experiments/eval/overhead/scale-supplement/scale-matched-classes-00.csv,repeat-01,cpuhp_kick_ap,busybox,16,0,1,1,1,309597,255325,-54272,0.824701143744933,3,1,236,0,0,0,0,0,0,1

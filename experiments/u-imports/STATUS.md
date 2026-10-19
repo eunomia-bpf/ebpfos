@@ -1,6 +1,8 @@
 # U — generic effect compiler rules
 
 
+[RQ2 sysfs and suspension](../eval/overhead/scale-kernfs/analysis.md):8 KVM boots/24 control windows,1536 samples/zero recursion loss,one new common-class body __kernfs_setattr;second kernfs_activate_one active/unobserved. Union187 non-suspended common/192 sampled/207 active. Separate readback exposes15 matching suspended-wall classes for2 additional names;189/266 with any matched span,never pooled. Main comparisons60 boots/996 windows. Source annotations+0.
+
 [RQ2 per-CPU offsets](../eval/overhead/scale-percpu/analysis.md):8 KVM boots/24 checked map workloads,6127 samples/zero observer recursion loss,520 common classes for pcpu_block_update;union186/266 common,191 sampled,205 active,80 unpriced. Actual root64→97 instructions;30/30ns rounded medians do not establish zero ordinary overhead. Main comparisons52 boots/972 windows. Source annotations+0.
 
 [RQ2 helper diagnostic](../eval/overhead/scale-arrivals-boundary/analysis.md):4 KVM boots/96 checked windows,24 actual parent/helper records,zero observer recursion loss. Root-specific summaries retain real formatter/cancellation work and unexplained delays;no binding-only price. Main comparisons44 boots/948 windows,coverage185/266. Source annotations+0.

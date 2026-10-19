@@ -1,0 +1,9 @@
+check,count,result
+report CSV byte replay,14,pass
+native/JIT CSV byte replay,2,pass
+derived archive CRC,1,pass
+existing report controls,14,pass
+suspended CSV byte replay,2,pass
+suspended input archive CRC,1,pass
+previous protocol price columns unchanged,266,pass
+coverage CSV byte replay,2,pass

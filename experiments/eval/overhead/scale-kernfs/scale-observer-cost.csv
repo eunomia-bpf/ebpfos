@@ -1,0 +1,5 @@
+repeat,job,form,ordinary_median_ns,observed_median_ns,ratio
+repeat-00,controls,native,1996593,7847911,3.9306513645995955
+repeat-00,controls,compiled,3049454,2373000,0.7781720924467134
+repeat-01,controls,native,3321406,2252802,0.6782675770441795
+repeat-01,controls,compiled,2957752,2207696,0.74641011146303

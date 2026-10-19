@@ -1,0 +1,4 @@
+protocol,repeat,function,matched_suspended_classes,native_samples,compiled_samples,native_wall_span_ns,compiled_wall_span_ns,delta_ns,ratio
+supplement,repeat-00,cpuhp_kick_ap,6,6,6,11914738.0,7703837.0,-4210901.0,0.6465804787314668
+supplement,repeat-00,preempt_schedule_irq,3,8,3,6473783.0,1260126.0,-5213657.0,0.1946506393556905
+supplement,repeat-01,cpuhp_kick_ap,6,6,6,8443249.5,4409423.0,-4033826.5,0.5222424138952663

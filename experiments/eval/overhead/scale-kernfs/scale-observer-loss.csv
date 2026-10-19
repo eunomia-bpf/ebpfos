@@ -1,0 +1,17 @@
+repeat,arm,function,program_id,recursion_misses
+repeat-00,compiled-observed,kernfs_activate_one,16,0
+repeat-00,compiled-observed,kernfs_activate_one,17,0
+repeat-00,compiled-observed,__kernfs_setattr,9,0
+repeat-00,compiled-observed,__kernfs_setattr,10,0
+repeat-00,native-observed,kernfs_activate_one,8,0
+repeat-00,native-observed,kernfs_activate_one,9,0
+repeat-00,native-observed,__kernfs_setattr,5,0
+repeat-00,native-observed,__kernfs_setattr,6,0
+repeat-01,compiled-observed,kernfs_activate_one,16,0
+repeat-01,compiled-observed,kernfs_activate_one,17,0
+repeat-01,compiled-observed,__kernfs_setattr,9,0
+repeat-01,compiled-observed,__kernfs_setattr,10,0
+repeat-01,native-observed,kernfs_activate_one,8,0
+repeat-01,native-observed,kernfs_activate_one,9,0
+repeat-01,native-observed,__kernfs_setattr,5,0
+repeat-01,native-observed,__kernfs_setattr,6,0

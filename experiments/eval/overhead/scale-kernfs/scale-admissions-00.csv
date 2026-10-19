@@ -1,0 +1,9 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,__kernfs_setattr,1,0,0,0,0,1
+repeat-00,compiled-observed,kernfs_activate_one,1,0,0,0,0,1
+repeat-00,compiled-plain,__kernfs_setattr,1,0,0,0,0,1
+repeat-00,compiled-plain,kernfs_activate_one,1,0,0,0,0,1
+repeat-01,compiled-observed,__kernfs_setattr,1,0,0,0,0,1
+repeat-01,compiled-observed,kernfs_activate_one,1,0,0,0,0,1
+repeat-01,compiled-plain,__kernfs_setattr,1,0,0,0,0,1
+repeat-01,compiled-plain,kernfs_activate_one,1,0,0,0,0,1

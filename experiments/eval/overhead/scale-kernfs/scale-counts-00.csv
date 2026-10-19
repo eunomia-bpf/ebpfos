@@ -1,0 +1,13 @@
+repeat,arm,function,job,window,cpu,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,__kernfs_setattr,controls,0,0,128,128,128,128,0,0,0,0,0,128
+repeat-00,compiled-observed,__kernfs_setattr,controls,1,0,128,128,128,128,0,0,0,0,0,128
+repeat-00,compiled-observed,__kernfs_setattr,controls,2,0,128,128,128,128,0,0,0,0,0,128
+repeat-00,native-observed,__kernfs_setattr,controls,0,0,128,128,128,128,0,0,0,0,0,128
+repeat-00,native-observed,__kernfs_setattr,controls,1,0,128,128,128,128,0,0,0,0,0,128
+repeat-00,native-observed,__kernfs_setattr,controls,2,0,128,128,128,128,0,0,0,0,0,128
+repeat-01,compiled-observed,__kernfs_setattr,controls,0,0,128,128,128,128,0,0,0,0,0,128
+repeat-01,compiled-observed,__kernfs_setattr,controls,1,0,128,128,128,128,0,0,0,0,0,128
+repeat-01,compiled-observed,__kernfs_setattr,controls,2,0,128,128,128,128,0,0,0,0,0,128
+repeat-01,native-observed,__kernfs_setattr,controls,0,0,128,128,128,128,0,0,0,0,0,128
+repeat-01,native-observed,__kernfs_setattr,controls,1,0,128,128,128,128,0,0,0,0,0,128
+repeat-01,native-observed,__kernfs_setattr,controls,2,0,128,128,128,128,0,0,0,0,0,128

@@ -4,7 +4,7 @@ pcpu_block_update now has a native/compiled comparison on 520 common sampled
 argument classes. Eight KVM boots in two reversed run orders pass all 24 workload
 windows, activate and restore the original function, retain 6,127 call samples
 and report zero observer recursion losses. This adds one function to the union:
-186/266 have ordinary common-class body spans, 191 have compiled samples and 205
+186/266 have common-class body spans without task suspension, 191 have compiled samples and 205
 have active bindings across the separate protocols. [Costs](scale-functions.csv),
 [each repeat](scale-function-repeats.csv), [coverage](../scale-coverage.csv).
 

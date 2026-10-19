@@ -1,56 +1,72 @@
 # RQ2: call costs across the witnessed functions
 
-**Current coverage: 186/266 functions have common sampled input classes,
-and 191 have completed compiled-call samples. RQ2 remains incomplete.**
-[All 266 names and the observation protocols](scale-coverage.csv),
-[coverage counts](scale-coverage-summary.csv). Prices from different observation
-protocols remain separate; no faster copy or protocol is selected for a pooled
-headline. The earlier 145 use scalar/NULL-state classes. The additional 21
-use actual syscall words and checked fixed user-page contents; arbitrary mutable
-kernel objects remain unmatched. These descriptive body/callee spans do not
-establish a causal compiler tax for every source input.
+**187/266 functions have common body classes without task suspension; two
+further functions have matched wall spans across suspension. Compiled call
+samples cover 192 functions and active bindings cover 207. RQ2 remains
+incomplete.** [All 266 names and separate protocol prices](scale-coverage.csv),
+[counts](scale-coverage-summary.csv). Counts are unions across separate images
+and replacement sets, not functions active together. No completed eBPF-kernel
+cost is claimed.
 
-The [larger per-CPU allocation workload](scale-percpu/analysis.md) adds a
-comparison for pcpu_block_update on 520 common offset classes. Eight KVM boots
-pass 24 windows, retain 6,127 samples and restore the binding. The whole-job
-rankings reverse, and rounded body medians 30/30 ns do not establish zero cost.
-The union becomes 186 common/191 sampled/205 active, leaving 80 unpriced
-(61 inactive, 14 without completed samples, five without common unsuspended
-classes). Main comparison/diagnostic totals are 52 boots/972 checked windows;
-pilots/admissions/refusals stay separate. No source annotation is added.
+The main comparisons and helper diagnostics comprise **60 real KVM boots and
+996 passing workload windows**, with native Linux booted separately for each
+comparison. Pilots, admissions and refused attempts are additional, excluded
+records. Both forms use one monotonic clock, checked against the TSC clocksource
+before and after each boot. Ordinary workload boots have no call probes;
+observed body/callee spans include tracing and exclude the entry binding jump.
+Probe disturbance is reported separately and never subtracted into a binding
+price. Input joins match workload, repeat, window, CPU, suspension class and
+logical scalar argument words; pointers generally match only NULL state.
+The task fixtures additionally preserve actual syscall words and checked fixed
+user-page contents. Mutable kernel objects and allocation histories are not
+equated, so these descriptive spans are not a causal compiler tax for every
+source input. Prices from different protocols are never pooled.
 
-The [two-root call-tree diagnostic](scale-arrivals-boundary/analysis.md) adds
-four boots/96 matching windows, taking the main comparison/diagnostic total to
-44 boots/948 windows. Its 24 records distinguish the process formatter's real
-callee work from CPU-offline cancellation and retain unexplained outliers.
-Residual rankings change between repeats; they are not isolated binding prices.
+| Comparison or diagnostic | KVM boots | Checked windows | Data and analysis |
+|---|---:|---:|---|
+| First broad workloads | 8 | 240 | [112 common functions](scale-primary/scale-functions.csv) |
+| Expanded devices/performance work | 8 | 192 | [142 common functions](scale-supplement/scale-functions.csv) |
+| Pipe-limit/kernel-log controls | 4 | 12 | [2 additional functions](scale-controls/scale-functions.csv) |
+| Explicit task-context syscalls | 8 | 120 | [21 additional functions](scale-task-analysis.md) |
+| Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](scale-arrivals/analysis.md) |
+| Larger per-CPU allocations | 8 | 24 | [1 additional function](scale-percpu/analysis.md) |
+| Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
+| Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
+| Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
 
-The [newly available body comparison](scale-arrivals/analysis.md) adds 19
-file, pipe and memory functions from 29 new retained WK bodies. All 23 emitted
-versions activate and restore; eight KVM boots pass 192 windows and retain 54,347
-call samples with zero observer recursion losses. Ordinary file ratios are
-1.038–1.392, pipe 1.102–1.243 and process creation 1.138–1.237, across the two
-run orders. These 23-function replacements form a separate protocol from the
-162-function runs below. Native/JIT counts for the largest 12 gaps retain checks,
-per-CPU address helpers and real callees; their stateful work remains unisolated.
-The union is now 205 active/191 sampled/185 with common classes, leaving 81
-unpriced: 61 inactive, 14 active without completed samples and six with unmatched
-samples. Main comparison/diagnostic studies total 40 KVM boots/852 checked windows;
-pilots, admission and refused attempts remain separate. Source annotations +0.
+The newest broad comparison's ordinary file ratios are 1.038–1.392, pipe ratios
+1.102–1.243, process-creation ratios 1.138–1.237 and BusyBox ratios 1.004–1.053.
+Other jobs and isolated controls retain large repeat variation and ranking
+reversals. All copies, windows and checked output hashes remain visible; no
+faster copy is chosen as a compiler price. Actual JIT/native inspection records
+inserted checks, original-layout per-CPU address helpers, real callees, generated
+loop state and code growth. Parent/helper timing distinguishes variable helper
+work from unexplained delays; neither a small root nor subtracting a traced
+callee isolates ordinary binding cost. Each linked report gives the actual
+counts and the limits of its attribution.
 
-The [task-context extension](scale-task-analysis.md) adds 21 real-entry functions
-on an existing image with the required native helper registrations. Eight new
-KVM boots pass 120 workload windows, retain 38,304 call samples with zero observer
-recursion losses, and provide both ordinary whole-syscall windows and observed
-body/callee spans. A legal NULL call exposes an unsound inserted trap; the
-[generic compiler repair](task-null-contract/analysis.md) retains strict refusal
-instead of publishing that version. Its native control gets no compiled price.
-Across the separate profiles, 183 names have active bindings, 172 have samples
-and 166 have common classes; these are unions rather than simultaneous counts.
-The remaining 100 comprise 83 inactive, 11 active without completed samples
-and six without matching classes. The completed comparison/diagnostic protocols
-now total 32 KVM boots and 660 passing workload windows; pilots, admission runs
-and failed attempts remain separate. No complete compiled-kernel cost is claimed.
+Seventy-nine functions lack common body prices without suspension: 59 inactive,
+15 without completed samples and five without common non-suspended classes.
+Two of those five have [15 matched suspended classes](scale-suspended/analysis.md)
+for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting
+and other tasks' execution; they are kept separate from body prices. Thus 189
+functions have some matching observed span, while 77 lack even that comparison.
+[Every remaining name's actual per-protocol stops](scale-kernfs/remaining-stops.csv)
+retains entry-layout/argument/site refusals, missing native helper registrations
+and load failures. The three syscall wrappers that lack native-entry calls also
+refuse on the task image because their real native callees are unregistered in
+that context; no compiled workload or timing credit follows those refusals.
+
+The task study exposed an unsound trap on a legal NULL source call. Its
+[generic compiler repair](task-null-contract/analysis.md) preserves the NULL
+path and obtains strict verifier refusal; containing WK acceptance is pending.
+Source annotations added: **0**; one existing observer-only type relocation
+attribute is reused. No verifier budget or native registration changes obtain
+these prices. Fourteen report controls pass; the new report/code/coverage
+extracts replay exactly, with prior protocol price columns unchanged.
+
+The protocol details below retain their original cohort counts; the current
+union and totals are the ones above.
 
 The expanded protocol adds eight matched KVM boots and 192 complete checked
 windows. All 162 bindings restore and all workload outputs match native.
