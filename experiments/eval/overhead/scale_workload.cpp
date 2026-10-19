@@ -360,6 +360,60 @@ static int jit() {
  puts("jit 128 two-instruction syscall programs loaded, run and closed; every result checked");
  return 0;
 }
+static int faultreads() {
+ // Exercise Linux's ordinary no-fault BPF read helper. Its source address is
+ // either immutable kernel banner text or NULL, never a mutable object.
+ FILE *symbols=fopen("/proc/kallsyms","r"); if(!symbols)return 1;
+ unsigned long long address=0,current=0;char kind=0,name[512]{};
+ char line[1024];
+ while(fgets(line,sizeof(line),symbols))
+  if(sscanf(line,"%llx %c %511s",&current,&kind,name)==3 &&
+     !strcmp(name,"linux_banner")){address=current;break;}
+ if(fclose(symbols) || !address)return 1;
+ const char license[]="GPL";
+ auto word=[](uint8_t code,uint8_t dst,uint8_t src,int16_t off,int32_t imm) {
+  bpf_insn v{};v.code=code;v.dst_reg=dst;v.src_reg=src;v.off=off;v.imm=imm;return v;
+ };
+ constexpr uint64_t expected=UINT64_C(0x65762078756e694c); // "Linux ve"
+ for(unsigned bad=0;bad<2;++bad) {
+  uint64_t source=bad?0:address;
+  std::vector<bpf_insn> code={
+   word(BPF_ALU64|BPF_MOV|BPF_X,1,10,0,0),word(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,-8),
+   word(BPF_ALU64|BPF_MOV|BPF_K,2,0,0,8),
+   word(BPF_LD|BPF_DW|BPF_IMM,3,0,0,uint32_t(source)),word(0,0,0,0,source>>32),
+   word(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_probe_read_kernel)};
+  if(bad) {
+   code.push_back(word(BPF_JMP|BPF_JEQ|BPF_K,0,0,2,-ERANGE));
+   code.push_back(word(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,1));
+   code.push_back(word(BPF_JMP|BPF_EXIT,0,0,0,0));
+   code.push_back(word(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0));
+  } else {
+   code.push_back(word(BPF_JMP|BPF_JNE|BPF_K,0,0,5,0));
+   code.push_back(word(BPF_LDX|BPF_DW|BPF_MEM,1,10,-8,0));
+   code.push_back(word(BPF_LD|BPF_DW|BPF_IMM,2,0,0,uint32_t(expected)));
+   code.push_back(word(0,0,0,0,expected>>32));
+   code.push_back(word(BPF_JMP|BPF_JEQ|BPF_X,1,2,2,0));
+   code.push_back(word(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,1));
+   code.push_back(word(BPF_JMP|BPF_EXIT,0,0,0,0));
+   code.push_back(word(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0));
+  }
+  code.push_back(word(BPF_JMP|BPF_EXIT,0,0,0,0));
+  union bpf_attr attr{};attr.prog_type=BPF_PROG_TYPE_SYSCALL;
+  attr.insn_cnt=code.size();attr.insns=(uintptr_t)code.data();attr.license=(uintptr_t)license;
+  attr.prog_flags=BPF_F_SLEEPABLE;
+  int fd=syscall(SYS_bpf,BPF_PROG_LOAD,&attr,sizeof(attr));
+  if(fd<0){fprintf(stderr,"read program load: errno=%d\n",errno);return 1;}
+  for(unsigned i=0;i<128;++i) {
+   attr={};attr.test.prog_fd=fd;
+   if(syscall(SYS_bpf,BPF_PROG_TEST_RUN,&attr,sizeof(attr)) || attr.test.retval) {
+    fprintf(stderr,"read program run: case=%u result=%u errno=%d\n",bad,attr.test.retval,errno);close(fd);return 1;
+   }
+  }
+  if(close(fd))return 1;
+ }
+ puts("faultreads 128 immutable eight-byte kernel-banner reads and 128 NULL failures through Linux BPF helper; every result checked");
+ return 0;
+}
 static int jitpack() {
  // Keep enough generated code live to require more than one Linux code pack.
  // Straight-line additions make every program's result independently checkable.
@@ -431,6 +485,7 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "percpu")) return percpu();
  if (!strcmp(argv[1], "timers")) return timers();
  if (!strcmp(argv[1], "jit")) return jit();
+ if (!strcmp(argv[1], "faultreads")) return faultreads();
  if (!strcmp(argv[1], "jitpack")) return jitpack();
  if (!strcmp(argv[1], "balance")) return balance();
  return 2;

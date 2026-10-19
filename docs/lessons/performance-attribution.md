@@ -1004,3 +1004,18 @@ The [RT hot-journal extension](../../experiments/rt-live/crash-cli-20261019-01-a
 The [RT resource-journal continuation](../../experiments/rt-live/effect-cli-20261019-01-analysis.md) adds explicit private fd/map inverses before code-view restoration. Its two actual failed restoration requests occur after cleanup;fresh transport recovery leaves deliberately reused fd numbers open. This is bounded handle/mapping rollback in native cold bootstrap code,not an admitted runtime body or inversion of shared writes. The native baseline marks56 transport-only rows unexercised rather than presenting them as completed native checks;the immutable policy prices remain separate.
 
 The [RT partial-inverse continuation](../../experiments/rt-live/inverse-cli-20261019-01-analysis.md) observes real ENOMEM when undoing a middle mapping of a merged VMA under temporary guest VMA pressure. One later-created alias is already removed;the remaining alias/fd and both code leases stay live. The trial view remains known(published1),unlike an unacknowledged code-restoration request. Repair plus abort retry preserves the deliberately reused address and native neighbors;premature transport recovery refuses EBUSY while inverse records remain. Native Linux reaches the same resource refusal. This extends private resource cleanup evidence without establishing shared-write inversion or a new runtime admission.
+
+
+The [RQ2 no-fault observer counterexample](../../experiments/eval/overhead/scale-nofault/analysis.md)
+shows why an observer must avoid the function it is measuring. No-fault reads of
+task-switch counters recursively invoke the observed predicate; entry-probe
+suppression leaves the separate return probe active, producing 3,108 misses,
+1,554 unmatched returns per observed arm and zero usable spans despite passing
+workloads. Reading those fields directly through the verifier's typed current-task
+pointer restores pairing; eight matched KVM boots retain 4,896 samples with no
+losses. Physical address-word formals also require their full bits in input
+joins: NULL-state matching erases values observed by numeric address predicates.
+The unused second source formal has an incidental native register value, so
+the workload establishes its fixed helper request independently. Generated JIT
+memory guards can remain when source-IR check counts are zero; inspect actual
+machine code before attributing code growth or assigning a cost per check.

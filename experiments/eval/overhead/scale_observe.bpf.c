@@ -20,10 +20,13 @@ struct { __uint(type, BPF_MAP_TYPE_ARRAY); __uint(max_entries, 1);
  __type(key, __u32); __type(value, struct scale_control); } control SEC(".maps");
 struct { __uint(type, BPF_MAP_TYPE_PERCPU_ARRAY); __uint(max_entries, 1);
  __type(key, __u32); __type(value, struct scale_bucket); } buckets SEC(".maps");
-static __always_inline int epoch(__u64 address, __u64 *out) {
- struct task_struct *p = (void *)address; unsigned long a = 0, b = 0;
- if (bpf_core_read(&a, sizeof(a), &p->nvcsw) || bpf_core_read(&b, sizeof(b), &p->nivcsw)) return -1;
- *out = a + b; return 0;
+static __always_inline int epoch(__u64 *out) {
+ // Read the verifier's typed current-task pointer directly. A no-fault helper
+ // here would recursively call a function that this observer may be measuring.
+ struct task_struct *p = bpf_get_current_task_btf();
+ *out = __builtin_preserve_access_index(p->nvcsw) +
+        __builtin_preserve_access_index(p->nivcsw);
+ return 0;
 }
 SEC("fentry") int enter(void *ctx) {
  __u32 zero = 0, cpu = bpf_get_smp_processor_id();
@@ -55,7 +58,7 @@ SEC("fentry") int enter(void *ctx) {
  s->child_depth = 0; s->child_begin = 0; s->child_calls = 0; s->child_ns = 0;
  if (configuration.period > 1 && bpf_get_prandom_u32() % configuration.period) return 0;
  ++b->selected;
- if (epoch(k.task, &s->epoch)) { ++b->read_failed; return 0; }
+ if (epoch(&s->epoch)) { ++b->read_failed; return 0; }
  __u64 frame = 0;
  if (configuration.frame_arguments && bpf_get_func_arg(ctx, 0, &frame)) { ++b->read_failed; return 0; }
  #pragma unroll
@@ -97,7 +100,7 @@ SEC("fexit") int leave(void *ctx) {
  if (s->window != ctl->window) { ++b->unpaired; return 0; }
  if (s->cpu != cpu) { ++b->migrated; return 0; }
  __u64 after = 0;
- if (end < s->begin || epoch(k.task, &after)) { ++b->read_failed; return 0; }
+ if (end < s->begin || epoch(&after)) { ++b->read_failed; return 0; }
  __u64 seen = ++b->completed, index = b->count;
  if (index >= SCALE_SAMPLES) { ++b->omitted; index = ((__u64)bpf_get_prandom_u32()) % seen; }
  if (index < SCALE_SAMPLES) {

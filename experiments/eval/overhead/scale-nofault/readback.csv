@@ -1,0 +1,7 @@
+check,count,result
+pilot and main report tables byte replay,28,pass
+native/JIT table byte replay,1,pass
+distinct report controls,20,pass
+argument-packet compiler control groups,12,pass
+input and report archives CRC,6,pass
+source annotations added,0,unchanged

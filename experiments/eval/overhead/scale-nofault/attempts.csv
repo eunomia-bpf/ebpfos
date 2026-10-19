@@ -1,0 +1,10 @@
+protocol,arm,errors,observed
+address-pilot,native-plain,1,0
+address-pilot-fixed,native-plain,0,0
+address-pilot-fixed,compiled-plain,0,0
+address-pilot-fixed,compiled-observed,0,1
+address-pilot-fixed,native-observed,0,1
+address-typed-pilot,native-plain,0,0
+address-typed-pilot,compiled-plain,0,0
+address-typed-pilot,compiled-observed,0,1
+address-typed-pilot,native-observed,0,1

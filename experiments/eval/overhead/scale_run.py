@@ -28,8 +28,8 @@ def main():
     p.add_argument('--repeat', type=int, default=2)
     p.add_argument('--fixed-addresses', action='store_true', help='disable ASLR in workload children equally in both arms')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
-    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','jitpack','balance'])
-    p.add_argument('--extra-job', choices=['controls','serio','witnesses','percpu','timers','jitpack'], help='append a focused job to the ordinary workload suite')
+    p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance'])
+    p.add_argument('--extra-job', choices=['controls','serio','witnesses','percpu','timers','faultreads','jitpack'], help='append a focused job to the ordinary workload suite')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     for name, value in vars(a).items():
@@ -104,7 +104,7 @@ def main():
     packed(a.out/'method.json.gz', json.dumps(dict(argv=sys.argv, functions=len(rows), domain=a.domain,
         clock='CLOCK_MONOTONIC / bpf_ktime_get_ns; actual TSC clocksource checked by shared KVM transport',
         input_classes=('first five x86-64 syscall words read from actual BTF pt_regs offsets; fixture mapping and bytes checked separately' if a.domain == 'task' else
-                       'exact first five scalar argument words; pointers normalized to NULL/non-NULL; pointer contents not equated'),
+                       'exact first five scalar or compiler address words; other pointers normalized to NULL/non-NULL; pointer contents not equated'),
         samples_per_cpu_window=128, sampling=('every task entry, then uniform completed-call reservoir' if a.domain == 'task' else
                                              'per-function manifest period (default eight), then uniform completed-call reservoir'),
         no_return='no completed span; remains in coverage and end-to-end timing',

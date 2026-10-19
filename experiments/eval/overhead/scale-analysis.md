@@ -1,28 +1,29 @@
 # RQ2: call costs across the witnessed functions
 
-**196/266 functions have common body classes without task suspension; two
-further functions have matched wall spans across suspension. Compiled call
-samples cover 200 functions and active bindings cover 207. RQ2 remains
-incomplete.** The frozen 266-name scope preserves older comparisons; the latest
-committed ledger adds [eight witnesses](scale-scope-additions.csv).
-The current task covers 274 names: **198 have body comparisons**, 202 have
-compiled samples and 209 have active bindings across separate protocols; 76
-lack a body comparison. Two further names have suspended wall-span comparisons.
-[Current 274-name prices](scale-current-coverage.csv), [current counts](scale-current-coverage-summary.csv),
-[scope counts](scale-scope-summary.csv). [All 266 original names and separate protocol prices](scale-coverage.csv),
-[counts](scale-coverage-summary.csv). Counts are unions across separate images
+**199/274 witnessed functions have common body classes without task suspension;
+two further functions have matched wall spans across suspension. Compiled call
+samples cover 203 functions and active bindings cover 210. RQ2 remains
+incomplete.** [Current prices](scale-current-coverage.csv),
+[counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
+The original 266-name reports remain frozen at 196 common, 200 sampled and 207
+active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
+The latest committed ledger adds [eight witnesses](scale-scope-additions.csv),
+three with new body comparisons and five still unpriced. Seventy-five names
+in the current task scope lack a body price.
+Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **116 real KVM boots and
-1,956 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **124 real KVM boots and
+2,220 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
 observed body/callee spans include tracing and exclude the entry binding jump.
 Probe disturbance is reported separately and never subtracted into a binding
 price. Input joins match workload, repeat, window, CPU, suspension class and
-logical scalar argument words; pointers generally match only NULL state.
+logical scalar argument words; numeric address words retain all bits, while
+other pointers generally match only NULL state.
 The task fixtures additionally preserve actual syscall words and checked fixed
 user-page contents. Mutable kernel objects and allocation histories are not
 equated, so these descriptive spans are not a causal compiler tax for every
@@ -41,6 +42,7 @@ source input. Prices from different protocols are never pooled.
 | Corrected serial and kernel-log helpers | 8 | 24 | [2 refreshed comparisons](scale-serial-controls/analysis.md) |
 | Corrected narrow-result calls and new sysfs nodes | 8 | 264 | [1 additional function; 7 refreshed comparisons](scale-serio/analysis.md) |
 | Group sorting, ramfs and console palettes | 8 | 264 | [2 additional functions; six source/load refusals retained](scale-witnesses/analysis.md) |
+| No-fault reads with numeric address inputs | 8 | 264 | [1 additional function; recursive observer repaired](scale-nofault/analysis.md) |
 | Concurrent BPF code allocations | 8 | 24 | [1 additional function](scale-jitpack/analysis.md) |
 | Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
 | Absolute monotonic timer requests | 8 | 24 | [1 additional function](scale-timers/analysis.md) |
@@ -64,8 +66,13 @@ console palettes through normal Linux interfaces. All 1,536 group-sort requests,
 Group medians are rounded 30/30 ns; palette medians stay around 2 ms, including
 actual I/O delays. Code inspection identifies two checked-read calls in the
 group root and four checked reads/four NULL guards/ten native boundaries in the
-palette root, with no loop-state sites in either. Six other new witnesses remain
+palette root, with no loop-state sites in either. Six other new witnesses initially remain
 unpriced after explicit source-layout, argument-contract or load refusals.
+The [no-fault follow-up](scale-nofault/analysis.md) recovers one using the landed
+address-word packet rule and a typed current-task observer: 4,896 samples/twelve
+common classes, full observed address values, zero pairing or recursion losses.
+Its generated JIT memory guard explains ten of the sixteen extra static root
+instructions, while body medians round to 30/30 ns in both repeats.
 
 The [timer protocol](scale-timers/analysis.md) obtains 1,125 common real converter
 input classes during fixed absolute requests. This 250 Hz image does not deliver
@@ -116,7 +123,7 @@ The task study exposed an unsound trap on a legal NULL source call. Its
 path and obtains strict verifier refusal; containing WK acceptance is pending.
 Source annotations added: **0**; one existing observer-only type relocation
 attribute is reused. No verifier budget or native registration changes obtain
-these prices. Eighteen distinct report controls pass; the new report/code/coverage
+these prices. Twenty distinct report controls pass; the new report/code/coverage
 extracts replay exactly, with prior protocol price columns unchanged.
 
 The protocol details below retain their original cohort counts; the current

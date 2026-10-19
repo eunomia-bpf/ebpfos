@@ -1,0 +1,13 @@
+repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,native_result_min,native_result_max,compiled_result_min,compiled_result_max,sampled_result_sets_equal
+repeat-00,copy_from_kernel_nofault_allowed,faultreads,10,0,0,66,72,30.0,30.0,0.0,1.0,0,0,0,0,0,0,0,0,0,1
+repeat-00,copy_from_kernel_nofault_allowed,faultreads,10,0,0,61,54,30,30.0,0.0,1.0,18446744071589241392,18446744071589241392,0,0,0,1,1,1,1,1
+repeat-00,copy_from_kernel_nofault_allowed,faultreads,21,0,0,69,65,30,30,0,1.0,0,0,0,0,0,0,0,0,0,1
+repeat-00,copy_from_kernel_nofault_allowed,faultreads,21,0,0,58,62,30.0,30.0,0.0,1.0,18446744071589241392,18446744071589241392,0,0,0,1,1,1,1,1
+repeat-00,copy_from_kernel_nofault_allowed,faultreads,32,0,0,64,60,30.0,30.0,0.0,1.0,0,0,0,0,0,0,0,0,0,1
+repeat-00,copy_from_kernel_nofault_allowed,faultreads,32,0,0,64,67,30.0,30,0.0,1.0,18446744071589241392,18446744071589241392,0,0,0,1,1,1,1,1
+repeat-01,copy_from_kernel_nofault_allowed,faultreads,10,0,0,67,63,30,30,0,1.0,0,0,0,0,0,0,0,0,0,1
+repeat-01,copy_from_kernel_nofault_allowed,faultreads,10,0,0,59,63,30,30,0,1.0,18446744071589241392,18446744071589241392,0,0,0,1,1,1,1,1
+repeat-01,copy_from_kernel_nofault_allowed,faultreads,21,0,0,61,58,30,30.0,0.0,1.0,0,0,0,0,0,0,0,0,0,1
+repeat-01,copy_from_kernel_nofault_allowed,faultreads,21,0,0,66,68,30.0,30.0,0.0,1.0,18446744071589241392,18446744071589241392,0,0,0,1,1,1,1,1
+repeat-01,copy_from_kernel_nofault_allowed,faultreads,32,0,0,64,66,30.0,30.0,0.0,1.0,0,0,0,0,0,0,0,0,0,1
+repeat-01,copy_from_kernel_nofault_allowed,faultreads,32,0,0,63,60,30,30.0,0.0,1.0,18446744071589241392,18446744071589241392,0,0,0,1,1,1,1,1

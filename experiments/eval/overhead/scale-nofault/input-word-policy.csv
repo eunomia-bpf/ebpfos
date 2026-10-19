@@ -1,0 +1,17 @@
+protocol,repeat,arm,function,argument_count,pointer_mask,result_pointer,sampling_period,arg0_mask,arg1_mask,arg2_mask,arg3_mask,arg4_mask,result_mask
+address-pilot-fixed,repeat-00,compiled-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-pilot-fixed,repeat-00,compiled-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-pilot-fixed,repeat-00,native-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-pilot-fixed,repeat-00,native-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-typed-pilot,repeat-00,compiled-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-typed-pilot,repeat-00,compiled-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-typed-pilot,repeat-00,native-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-typed-pilot,repeat-00,native-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-00,compiled-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-00,compiled-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-00,native-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-00,native-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-01,compiled-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-01,compiled-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-01,native-observed,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255
+address-primary,repeat-01,native-plain,copy_from_kernel_nofault_allowed,2,0,0,1,18446744073709551615,18446744073709551615,0,0,0,255

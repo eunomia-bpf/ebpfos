@@ -1,6 +1,6 @@
 id,function,module,source,evidence_sources,ledger_commit,timing_status
 8502,bpf_prog_load_check_attach,kernel/bpf,kernel-src/kernel/bpf/syscall.c,P-entry-layout-bulk-20261019,686f8a67dc590bd00d501bbbcd55049d0bebdce3,attempted in scale-witnesses; refused before compiled execution
-2541,copy_from_kernel_nofault_allowed,arch/x86/mm,kernel-src/arch/x86/mm/maccess.c,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,686f8a67dc590bd00d501bbbcd55049d0bebdce3,attempted in scale-witnesses; refused before compiled execution
+2541,copy_from_kernel_nofault_allowed,arch/x86/mm,kernel-src/arch/x86/mm/maccess.c,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback,686f8a67dc590bd00d501bbbcd55049d0bebdce3,priced separately in scale-nofault after source refresh and observer repair
 4108,gid_cmp,kernel,kernel-src/kernel/groups.c,RT-batch-38;RT-named-groups-writers-20261019-01-data,686f8a67dc590bd00d501bbbcd55049d0bebdce3,priced separately in scale-witnesses; original 266-name tables unchanged
 19351,input_seq_stop,drivers/input,kernel-src/drivers/input/input.c,V-ENTRY-UNUSED-REGISTERS-20261019-restored,686f8a67dc590bd00d501bbbcd55049d0bebdce3,attempted in scale-witnesses; refused before compiled execution
 12143,mprotect_folio_pte_batch,mm,kernel-src/mm/mprotect.c,P-ignored-imports-20261019;P-readonly-imports-20261019,686f8a67dc590bd00d501bbbcd55049d0bebdce3,attempted in scale-witnesses; refused before compiled execution

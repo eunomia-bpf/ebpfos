@@ -9,17 +9,29 @@
 struct ScaleWatch { bpf_object *object = nullptr; std::vector<bpf_link *> links; int control = -1, buckets = -1; };
 struct ScaleFunction { Candidate c; Loaded manager; rt_entry_request request{}; ScaleWatch watch; std::vector<std::pair<std::string, ScaleWatch>> children; bool active = false; int load_rc = 0, link_rc = 0, watch_rc = 0; };
 static unsigned long long mono_ns() { timespec t{}; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000000000ULL + t.tv_nsec; }
-static scale_config signature(const btf *types, const std::string &name) {
+static scale_config signature(const btf *types, const std::string &name, const btf *compiled = nullptr) {
  scale_config cfg{}; cfg.period = 8;
  int id = btf__find_by_name_kind(types, name.c_str(), BTF_KIND_FUNC);
  if (id <= 0) return cfg;
  auto *func = btf__type_by_id(types, id); auto *proto = btf__type_by_id(types, func->type);
  cfg.argc = std::min(5u, unsigned(btf_vlen(proto)));
  auto *params = btf_params(proto);
+ int physical_id = compiled ? btf__find_by_name_kind(compiled, name.c_str(), BTF_KIND_FUNC) : 0;
+ auto *physical_func = physical_id > 0 ? btf__type_by_id(compiled, physical_id) : nullptr;
+ auto *physical = physical_func ? btf__type_by_id(compiled, physical_func->type) : nullptr;
  for (unsigned i = 0; i < cfg.argc; ++i) {
   int resolved = btf__resolve_type(types, params[i].type);
   auto *type = resolved > 0 ? btf__type_by_id(types, resolved) : nullptr;
   if (type && btf_is_ptr(type)) cfg.pointers |= 1u << i;
+  // A compiler address word consumes all pointer bits, without dereferencing
+  // them. Match those bits in both arms using its existing physical BTF type.
+  if (physical && btf_is_func_proto(physical) && i < btf_vlen(physical)) {
+   int id = btf__resolve_type(compiled, btf_params(physical)[i].type);
+   auto *word = id > 0 ? btf__type_by_id(compiled, id) : nullptr;
+   if (word && btf_is_int(word) && word->size == 8 &&
+       !strcmp(btf__name_by_offset(compiled, word->name_off), "__ebpfos_address_bits"))
+    cfg.pointers &= ~(1u << i);
+  }
   long size = btf__resolve_size(types, params[i].type);
   cfg.masks[i] = size > 0 && size < 8 ? (1ULL << (size * 8)) - 1 : ~0ULL;
  }
@@ -108,7 +120,13 @@ int main(int argc, char **argv) {
  for (auto &value : *parsed->getAsArray()) {
   auto *row = value.getAsObject(); if (!row) return 6;
   ScaleFunction f; f.c.name = row->getString("function")->str(); f.c.module = row->getString("module")->str();
-  auto cfg = signature(types, f.c.name);
+  btf *physical = nullptr;
+  if (row->getString("status") == "emitted") {
+   physical = btf__parse(row->getString("object")->str().c_str(), nullptr);
+   if (libbpf_get_error(physical)) return 8;
+  }
+  auto cfg = signature(types, f.c.name, physical);
+  btf__free(physical);
   if (auto period = row->getInteger("sampling_period")) cfg.period = *period;
   signatures << f.c.name << ',' << cfg.argc << ',' << cfg.pointers << ',' << cfg.result_pointer << ',' << cfg.period;
   for (auto mask : cfg.masks) signatures << ',' << mask; signatures << ',' << cfg.result_mask << '\n';
