@@ -113,3 +113,22 @@ remain unaccepted. The whole-image headline gains zero names in this step.
 
 Owned expanded outputs/builds retire after the analysis and CSVs are pushed;
 the exact executable inputs and all raw receipts remain archived.
+
+After evidence commit `7549e1438` reached origin/main,retired120 owned regular
+files,zero symlinks and28,421,334 logical bytes from this step's build/expanded
+outputs. This is not a net physical-disk saving claim. `inputs.zip` retains
+exact executable inputs,objects/catalogues,plan and initial database;
+`outputs.zip` retains all guest outputs,host controls,setup failure records,
+build commands and source snapshots. `archives.json.gz` records member
+SHA/length/type;CRC and every member hash pass. All24 core CSVs replay
+byte-exact both before and after removal,with zero compiler/KVM calls.
+The adjacent retirement CSV is additional. The nested step build is gone;
+the two retained RT roots remain763MiB/about1.2GiB.
+[Retirement](effect-cli-20261019-01-data/retirement.csv).
+
+From the repository root,`unzip results/rt-effect-cli-20261019-01/inputs.zip`
+restores runtime input paths and executable/link modes. Replay the saved plan
+with a fresh `--work` directory. For offline extraction,unpack `outputs.zip`
+into a temporary directory and pass its `results/rt-effect-cli-20261019-01`
+to `crash_analyze.py --effect-trials`. This restores evidence without running
+a compiler or guest.
