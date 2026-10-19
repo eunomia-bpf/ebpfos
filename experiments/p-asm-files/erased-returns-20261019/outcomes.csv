@@ -1,0 +1,8 @@
+function,before_stage,fresh_stage,before_own,fresh_own,before_complete,fresh_complete,before_entry,fresh_entry,fresh_stop,linked
+cpu_idle_poll,source-image,native-boundary,not checked,not checked,not checked,not checked,native,native,LLVM ERROR: native-set __ebpfos_native_unit_1ba232f83f37_trace_cpu_idle: missing or ambiguous matching-image FUNC,0
+perf_mux_hrtimer_restart,ready,ready,verifier_failure,libbpf_failure,verifier_failure,libbpf_failure,native,native,libbpf: failed to find BTF for extern 'hrtimer_cb_get_time' [88] section: -2,0
+__file_ref_put_badval,ready,ready,admitted,admitted,admitted,admitted,native,emitted,,1
+atkbd_reset_state,ready,ready,verifier_failure,verifier_failure,verifier_failure,verifier_failure,native,native,calling kernel function ps2_command is not allowed,0
+atkbd_set_leds,ready,ready,verifier_failure,verifier_failure,verifier_failure,verifier_failure,native,native,calling kernel function ps2_command is not allowed,0
+trackpoint_sync,ready,ready,verifier_failure,verifier_failure,verifier_failure,verifier_failure,native,native,calling kernel function trackpoint_update_bit is not allowed,0
+trackpoint_update_bit,ready,ready,verifier_failure,verifier_failure,verifier_failure,verifier_failure,native,native,calling kernel function ps2_command is not allowed,0

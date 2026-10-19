@@ -1,0 +1,8 @@
+function,classification,stage,reason_class,batch,reason_extract,native_entry_status,native_obligations,currently_linked
+cpu_idle_poll,entry_check,preparation,emit: physical_result_register,reserved-01,experiments/rt-live/link-gap-data/reserved-01/link-outcomes.csv,prepared,,0
+perf_mux_hrtimer_restart,entry_check,preparation,emit: physical_result_register,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+__file_ref_put_badval,entry_check,preparation,emit: physical_result_register,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+atkbd_reset_state,entry_check,preparation,emit: physical_result_register,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+atkbd_set_leds,entry_check,preparation,emit: physical_result_register,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+trackpoint_sync,entry_check,preparation,emit: physical_result_register,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0
+trackpoint_update_bit,entry_check,preparation,emit: physical_result_register,batch-06,experiments/rt-live/link-gap-data/batch-06/link-outcomes.csv,prepared,,0

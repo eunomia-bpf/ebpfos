@@ -32,6 +32,12 @@ static __attribute__((always_inline)) inline int requested(unsigned int index, u
     *output = effect(index + 3);
     return index ^ 19;
 }
+static __attribute__((noinline)) int discarded_result(unsigned int index)
+{
+    effect(index);
+    return index ^ 37;
+}
+void ignored_caller(unsigned int index) { (void)discarded_result(index); }
 int entry(void) { return native_selected(7, (void *)0) + requested(11, (void *)0); }
 int untouched(unsigned int value) { return value * 13 + 17; }
 """)
@@ -39,7 +45,7 @@ int untouched(unsigned int value) { return value * 13 + 17; }
         selection.write_text("NATIVE_FUNCTION(native_selected, native_selected, 0)\n")
         selected_environment = {**environment, "EBPFOS_NATIVE_SET": str(selection)}
         requested = work / "requested.txt"
-        requested.write_text("requested\nnative_selected\nrequested\n")
+        requested.write_text("requested\nnative_selected\nrequested\ndiscarded_result\n")
         requested_environment = {**environment, "EBPFOS_SOURCE_ROOTS": str(requested)}
 
         def run(command, env):
@@ -63,6 +69,11 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                 assert "@llvm.compiler.used" in ir
                 before = run(["llvm-dis-18", baseline, "-o", "-"], environment).decode()
                 assert not re.search(r"define [^\n]*@requested\(", before)
+                # A saved optimized unit can retain a real body but lose its
+                # declared return when every original caller discards it.
+                optimized = run(["opt-18", "-passes=default<O2>", baseline,
+                                 "-S", "-o", "-"], environment).decode()
+                assert re.search(r"define [^\n]*void @discarded_result\(", optimized), optimized
                 for label, selected in (("named", requested_environment),
                                         ("combined", {**selected_environment, **requested_environment})):
                     named = work / (label + ".bc")
@@ -74,6 +85,11 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                     native_call = bool(re.search(r"call .*@native_selected\(", entry_body))
                     assert native_call == (label == "combined"), entry_body
                     assert re.search(r"define .*i32 @native_selected\(i32 [^,]*, ptr [^)]*\)", named_ir), named_ir
+                    optimized_named = run(["opt-18", "-passes=default<O2>", named,
+                                           "-S", "-o", "-"], selected).decode()
+                    body = re.search(r"define [^\n]*i32 @discarded_result\([^\n]*\).*?^}",
+                                     optimized_named, re.M | re.S)
+                    assert body and "xor i32" in body[0] and "ret i32" in body[0], optimized_named
                     one = work / (label + "-once.bc")
                     two = work / (label + "-twice.bc")
                     run(["opt-18", "-load-pass-plugin=" + str(plugin), "-passes=ebpfos-native-source,verify",
@@ -81,7 +97,7 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                     run(["opt-18", "-load-pass-plugin=" + str(plugin), "-passes=ebpfos-native-source,verify",
                          one, "-o", two], selected)
                     assert one.read_bytes() == two.read_bytes(), label + " named retention changed twice"
-                    count += 3
+                    count += 4
                 pattern = r"define [^\n]*@untouched\([^\n]*\).*?^}"
                 normalize = lambda body: "\n".join(
                     re.sub(r"!dbg !\d+|#\d+", "", line)
@@ -97,7 +113,7 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                      once, "-o", twice], selected_environment)
                 assert once.read_bytes() == twice.read_bytes(), "retention was not idempotent"
                 count += 4
-        print(f"{count} host controls pass: constant-call ABI, absent selection, named private roots, native/named union, untouched body, idempotence; O2/Os and LTO")
+        print(f"{count} host controls pass: constant-call ABI, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO")
 
 
 if __name__ == "__main__":

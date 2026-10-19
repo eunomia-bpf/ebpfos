@@ -1,0 +1,7 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Apply existing original-C ABI retention to the entire erased-result class | Advanced1 entry;admitted0;lost0 prior body admissions;newly linked1 | Shared RT:1→0→1→0;5 byte checks;6 equal BusyBox windows;sampled calls0 |
+
+Raw:`results/p-erased-returns-20261019/`. All[seven saved physical-result refusals](prior-stops.csv) are refreshed from unmodified C using retained archive/Kbuild recipes. [All seven integer returns recover](source-results.csv);both arms compile6/admit1 own+complete bodies. `__file_ref_put_badval` newly prepares and links. The other six retain real native-call permissions,an unavailable hrtimer binding,or the scheduler's source-layout/native-alias stop. No scheduler gain. [Every outcome](outcomes.csv),[checked runtime](live/readback.csv).
+
+The existing source-retention pass preserves actual return computations before IPO;no result is fabricated from debug metadata.48 family controls cover discarded-return callers acrossO2/Os/LTO;8 shared-intake controls pass after correcting an obsolete stage-order expectation. No product/verifier/budget change or new KOperation. This is application of a landed generic mechanism,not a new compiler-rule gain. Calls0 means no individual-function differential or per-call-cost claim;PoCs2/4 remain unaccepted. [Exact identities](identities.csv),[attempts](attempts.csv). Raw is retained until this analysis and CSVs are pushed.

@@ -1,0 +1,5 @@
+attempt,result,KVM
+initial8 intake controls,7 pass;old first-stage expectation fails after mandatory source-control landed,0
+repaired ordering control,"all8 pass;source-control stays first,native import still precedes pointer checks",0
+paired7-root source verification,6 compile/1 own+complete admission in each arm;source signatures all recover original integer result,2
+shared named runtime,1 active then0 then1 then0;5 byte checks;6 equal native workload windows,2

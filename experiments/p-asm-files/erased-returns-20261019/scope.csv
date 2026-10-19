@@ -1,0 +1,8 @@
+id,function,source,module,source_build,source_command
+4562,cpu_idle_poll,/workspaces/repository/kernel/kernel/sched/build_policy.c,kernel/sched,/var/tmp/sc-native-inline-cr4-20261012/image,kernel/sched/.build_policy.o.cmd
+10490,perf_mux_hrtimer_restart,/workspaces/repository/kernel/kernel/events/core.c,kernel/events,/var/tmp/sc-native-inline-cr4-20261012/image,kernel/events/.core.o.cmd
+13600,__file_ref_put_badval,/workspaces/repository/kernel/fs/file.c,fs,/var/tmp/sc-native-inline-cr4-20261012/image,fs/.file.o.cmd
+19446,atkbd_reset_state,/workspaces/repository/kernel/drivers/input/keyboard/atkbd.c,drivers/input/keyboard,/var/tmp/sc-native-inline-cr4-20261012/image,drivers/input/keyboard/.atkbd.o.cmd
+19459,atkbd_set_leds,/workspaces/repository/kernel/drivers/input/keyboard/atkbd.c,drivers/input/keyboard,/var/tmp/sc-native-inline-cr4-20261012/image,drivers/input/keyboard/.atkbd.o.cmd
+19633,trackpoint_sync,/workspaces/repository/kernel/drivers/input/mouse/trackpoint.c,drivers/input/mouse,/var/tmp/sc-native-inline-cr4-20261012/image,drivers/input/mouse/.trackpoint.o.cmd
+19639,trackpoint_update_bit,/workspaces/repository/kernel/drivers/input/mouse/trackpoint.c,drivers/input/mouse,/var/tmp/sc-native-inline-cr4-20261012/image,drivers/input/mouse/.trackpoint.o.cmd

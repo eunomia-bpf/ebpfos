@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate
+cpu_idle_poll,not_verified_current_image,catalog,-2,False,0
+perf_mux_hrtimer_restart,not_verified_current_image,catalog,-2,False,0
+atkbd_reset_state,not_verified_current_image,catalog,-2,False,0
+atkbd_set_leds,not_verified_current_image,catalog,-2,False,0
+trackpoint_sync,not_verified_current_image,catalog,-2,False,0
+trackpoint_update_bit,not_verified_current_image,catalog,-2,False,0

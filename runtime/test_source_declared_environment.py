@@ -17,13 +17,19 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
             wk=source.configure(args)
             self.assertEqual(wk.environment()['EBPFOS_NATIVE_SET'],str(root/'selected.def'))
             planned=wk.stages(root/'tools',root/'source.bc',root/'work')
-            self.assertEqual(planned[0][0],'native-boundary')
+            stages=[stage[0]for stage in planned]
+            # The mandatory source-control check must see undefined control
+            # before import/optimization can remove it. Native import still
+            # precedes the pointer-use checker that this test protects.
+            self.assertEqual(stages[0],'source-control')
+            self.assertLess(stages.index('native-boundary'),stages.index('types'))
             self.assertEqual(sum(s[0]=='native-boundary'for s in planned),1)
             wk.NATIVE_UNITS=SimpleNamespace(environment=lambda env:dict(env,EBPFOS_NATIVE_SET='per-unit.def'))
             self.assertEqual(wk.environment()['EBPFOS_NATIVE_SET'],'per-unit.def')
             wk.NATIVE_UNITS=None;wk.NATIVE_SET=None
             self.assertNotIn('EBPFOS_NATIVE_SET',wk.environment())
-            self.assertNotEqual(wk.stages(root/'tools',root/'source.bc',root/'work')[0][0],'native-boundary')
+            self.assertNotIn('native-boundary',[stage[0]for stage in
+                wk.stages(root/'tools',root/'source.bc',root/'work')])
 
     def test_root_alias_and_its_contracts_are_excluded_without_changing_other_lines(self):
         from per_function_native import without_root
