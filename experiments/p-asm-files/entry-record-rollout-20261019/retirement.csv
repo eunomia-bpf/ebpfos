@@ -1,0 +1,3 @@
+scope,paths,logical_bytes,allocated_path_bytes,symlinks,after_analysis_push,removal_manifest_sha256,retained_files,retained_hashes_rechecked
+completed build intermediates,15044,718394103,745107456,49,7c1e1b66e,beb5a24a040fd015221aebda1f66d2a70f39830540f0137a53ce01876a7afb90,105,105
+pushed raw outputs,2844,38059399,47534080,0,7c1e1b66e,beb5a24a040fd015221aebda1f66d2a70f39830540f0137a53ce01876a7afb90,105,105
