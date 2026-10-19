@@ -169,10 +169,12 @@ cap versus upstream 256. Final image SHA256:
 Replay uses only the shared framework:
 
 ```sh
-python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/sqlite-named/plan-observed/plan.json \
+python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/sqlite-named/replay-observed/plan.json \
   --work .build/rt-distinct-components-image-20261018-01/sqlite-named/replay \
   --out results/rt-sqlite-replay --guest-jobs 1
 python3 experiments/rt-live/sqlite-named/analyze.py \
   --raw results/rt-sqlite-named-20261019-01 \
   --out experiments/rt-live/sqlite-named-20261019-01-data
 ```
+
+After `3988abc98` and all extracted tables reached origin/main, retired 16,811 own build/raw files and 55 owned symlinks (1,216,195,447 logical bytes), largest files first. The redundant 399,891,151-byte intermediate archive was also retired. Kept inputs.zip is a 42,652,803-byte runtime replay bundle with the final native ELF, component/source graphs and byte-identical consumed libraries; outputs.zip keeps original execution and failure records. Unexecuted build-intermediate hashes remain in retired-intermediate-inputs.json.gz. Both ZIPs passed CRC/member SHA256 readback, and all 27 CSVs reproduce byte-identically after expanded-output retirement, with zero compiler/KVM calls. Replay-only plans rebase library paths to the archived identical bytes; actual executed plans remain unchanged in raw. Borrowed canonical inputs are untouched, and the two RT build roots remain below 3 GiB.
