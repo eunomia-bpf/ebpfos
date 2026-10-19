@@ -1,0 +1,11 @@
+run,arm,cell,pairs,median_ns,min_ns,max_ns,price_credit
+observed,native,native,1,658524112,658524112,658524112,False
+observed,native,unchanged,1,46080153,46080153,46080153,False
+observed,native,eager,1,44062561,44062561,44062561,False
+observed,native,per-process,1,44362577,44362577,44362577,False
+observed,native,reverse,1,45430350,45430350,45430350,False
+observed,compiled,native,1,62632661,62632661,62632661,False
+observed,compiled,unchanged,1,44459571,44459571,44459571,False
+observed,compiled,eager,1,205154837,205154837,205154837,False
+observed,compiled,per-process,1,40509648,40509648,40509648,False
+observed,compiled,reverse,1,201282626,201282626,201282626,False

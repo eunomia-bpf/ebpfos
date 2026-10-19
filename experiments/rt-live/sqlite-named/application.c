@@ -15,6 +15,7 @@
 #include <sqlite3.h>
 #include "../../../runtime/include/cooperative_views.h"
 #include "cli_process.h"
+#include "open_retry.h"
 
 #define ROWS 16384U
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};
@@ -25,6 +26,7 @@ static pthread_barrier_t *worker_boundary;
 static int recover_views;
 static int sqlite_cli;
 static int retire_views;
+static int open_retry;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int token(int fd,char value){ssize_t n;do{n=write(fd,&value,1);}while(n<0&&errno==EINTR);return n!=1;}
@@ -198,6 +200,7 @@ static int worker(unsigned group,int backing,struct shared *state,struct channel
  if(setpgid(0,0))return 85;
  for(unsigned g=0;g<2;++g){close(channels[g].command[1]);close(channels[g].start[1]);close(channels[g].report[0]);if(g!=group){close(channels[g].command[0]);close(channels[g].start[0]);close(channels[g].report[1]);}}
  struct channel *channel=&channels[group];struct rt_cooperative_views views={};
+ if(open_retry){char path[96];snprintf(path,sizeof(path),"/output/open-%u.csv",group);FILE *audit=fopen(path,"w");if(!audit)return 98;int failures=open_retry_controls(audit,group,"/manager.o");fclose(audit);if(failures)return 98;}
  if(compiled&&rt_cooperative_open(&views,"/task-manager.o"))return 86;
  int errors=controls(group,backing,&views,compiled);if(errors)return 87;
  if(recover_views&&(errors=recovery_controls(group,backing,&views,compiled)))return 95;
@@ -239,8 +242,8 @@ static int threaded_worker(unsigned group,int backing,struct shared *state,struc
  fclose(out);pthread_barrier_destroy(&barrier);worker_boundary=NULL;return errors;
 }
 int main(int argc,char **argv){
- if(argc<2||argc>6)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else return 2;}
+ if(argc<2||argc>7)return 2;int worker_threads=0;
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else return 2;}
  if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
  if(retire_views&&!sqlite_cli)return 2;
  unsigned blocks=strtoul(argv[1],NULL,10);if(!blocks||blocks>32)return 2;

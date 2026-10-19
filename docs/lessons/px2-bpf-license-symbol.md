@@ -119,3 +119,8 @@ The first [bound-entry control](../../experiments/proto/archive/performance/boun
 
 
 The October15 [erased-input differential](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) again required a unique global name, __v_erased_license, for the license section. This is fixture assembly naming, not a verifier or admission repair; final frozen source records the corrected spelling.
+
+The [October19 owner-open host control](../../experiments/rt-live/owner-open-20261019-01-analysis.md)
+repeats this fixture naming collision with `char license[]` in section license.
+The actual failed compile is retained;`_license` permits the layout-only ELF
+control. It creates no admission or kernel execution gain.

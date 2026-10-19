@@ -3340,3 +3340,11 @@ eligibility. Structured register/ABI reports survive scratch retirement,and
 specific root refusal reasons replace generic `emit: 1` preparation errors.
 [Complete class refresh and live refusal evidence](../rt-live/register-refresh-20261019-01-analysis.md)
 uses the same named batch command while a BusyBox entry stays active.
+
+`rt_cooperative_open` prepares an owner transactionally. On a refused handoff
+or manager preparation,it frees temporary state and preserves borrowed handoff
+descriptors/flags for retry;success consumes the handoff as before. This is cold
+owner setup and adds no ordinary component-call operation. The SQLite plan's
+`--open-retry` option exercises setup refusals before both CLI process groups
+run through the same `tools/rt.py run` interface.
+[Actual C/KVM evidence](../rt-live/owner-open-20261019-01-analysis.md).

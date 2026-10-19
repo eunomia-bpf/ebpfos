@@ -43,36 +43,60 @@ static inline int rt_cooperative_load_manager(const char *path,struct bpf_object
  if(error){bpf_object__close(manager);return error;}
  *result=manager;return 0;
 }
+/* Failed preparation keeps the handoff descriptors and their flags intact,
+ * and leaves the caller's zero record reusable. Parse and load into temporary
+ * state; none of those resources belongs to the owner until init succeeds. */
 static inline int rt_cooperative_open(struct rt_cooperative_views *state,const char *manager_path)
 {
  if(state->manager||state->descriptors||state->owner.initialized)return -EBUSY;
  const char *text=getenv("RT_WORKLOAD_VIEW_FDS");
- *state=(struct rt_cooperative_views){.owner=RT_TASK_VIEW_OWNER_INITIALIZER};
  if(!text||!*text)return -ENOENT;
+ struct rt_cooperative_views prepared={.owner=RT_TASK_VIEW_OWNER_INITIALIZER};
+ struct rt_open_descriptor {int fd,flags;};
+ struct rt_open_descriptor *handoff=NULL;
+ unsigned changed=0,total=0;int error=0;
+ const char *channel=getenv("RT_WORKLOAD_VIEW_CHANNEL");
  const char *p=text;
  do {
   char *end;errno=0;long fd=strtol(p,&end,10);
-  if(errno||end==p||fd < -1||fd>INT_MAX||(*end&&*end!=','))return -EINVAL;
-  int *next=realloc(state->descriptors,(state->count+1)*sizeof(int));
-  if(!next)return -ENOMEM;
-  state->descriptors=next;state->descriptors[state->count++]=fd;
-  if(fd>=0){int flags=fcntl(fd,F_GETFD);if(flags<0||fcntl(fd,F_SETFD,flags|FD_CLOEXEC))return -errno;}
+  if(errno||end==p||fd < -1||fd>INT_MAX||(*end&&*end!=',')){error=-EINVAL;goto fail;}
+  int *next=realloc(prepared.descriptors,(prepared.count+1)*sizeof(int));
+  if(!next){error=-ENOMEM;goto fail;}
+  prepared.descriptors=next;prepared.descriptors[prepared.count++]=fd;
   if(!*end)break;p=end+1;
-  if(!*p)return -EINVAL;
+  if(!*p){error=-EINVAL;goto fail;}
  }while(1);
- const char *channel=getenv("RT_WORKLOAD_VIEW_CHANNEL");
  if(channel){
-  int *slots[]={&state->channel,&state->acknowledgement,&state->producer};const char *p=channel;
+  int *slots[]={&prepared.channel,&prepared.acknowledgement,&prepared.producer};const char *p=channel;
   for(unsigned i=0;i<3;++i){
    char *end;errno=0;long fd=strtol(p,&end,10);
-   if(errno||end==p||fd<0||fd>=INT_MAX||(i<2?*end!=',':*end!=0))return -EINVAL;
-   int flags=fcntl(fd,F_GETFD);if(flags<0||fcntl(fd,F_SETFD,flags|FD_CLOEXEC))return -errno;
+   if(errno||end==p||fd<0||fd>=INT_MAX||(i<2?*end!=',':*end!=0)){error=-EINVAL;goto fail;}
    *slots[i]=fd+1;p=end+1;
   }
  }
- int error=rt_cooperative_load_manager(manager_path,&state->manager);
- if(!error)error=rt_task_view_owner_init(&state->owner,state->manager);
- return error;
+ total=prepared.count+(channel?3:0);
+ handoff=calloc(total,sizeof(*handoff));if(!handoff){error=-ENOMEM;goto fail;}
+ for(unsigned i=0;i<total;++i){
+  int fd=i<prepared.count?prepared.descriptors[i]:
+   i==prepared.count?prepared.channel-1:i==prepared.count+1?prepared.acknowledgement-1:prepared.producer-1;
+  int flags=fd<0?0:fcntl(fd,F_GETFD);
+  if(flags<0){error=-errno;goto fail;}
+  handoff[i]=(struct rt_open_descriptor){fd,flags};
+ }
+ error=rt_cooperative_load_manager(manager_path,&prepared.manager);if(error)goto fail;
+ for(;changed<total;++changed){
+  if(handoff[changed].fd>=0&&fcntl(handoff[changed].fd,F_SETFD,handoff[changed].flags|FD_CLOEXEC)){
+   error=-errno;goto fail;
+  }
+ }
+ error=rt_task_view_owner_init(&prepared.owner,prepared.manager);if(error)goto fail;
+ free(handoff);*state=prepared;return 0;
+fail:
+ /* All original flags were captured before the first mutation, including
+  * aliased slots. A failed open never closes a borrowed handoff descriptor. */
+ for(unsigned i=0;i<changed;++i)if(handoff[i].fd>=0)fcntl(handoff[i].fd,F_SETFD,handoff[i].flags);
+ if(prepared.manager)bpf_object__close(prepared.manager);
+ free(handoff);free(prepared.descriptors);return error;
 }
 static inline int rt_cooperative_begin(struct rt_cooperative_views *state,unsigned index)
 {

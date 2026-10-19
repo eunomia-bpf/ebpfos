@@ -95,6 +95,28 @@ def main():
    m=statistics.median(int(r['makespan_ns'])for r in mixed);b=statistics.median(int(r['makespan_ns'])for r in baseline)
    comparisons.append(dict(run=run,uniform=uniform,matched_blocks=32,mixed_median_ns=m,uniform_median_ns=b,gain_percent=100*(1-m/b),paired_ratio_median=statistics.median(ratios),paired_bootstrap_low=low,paired_bootstrap_high=high,paired_wins=sum(v<1 for v in ratios),worst_paired_ratio=max(ratios),median_win=m<b,interval_below_parity=high<1))
  summary=dict(KVM_boots=2*len(runs),measured_CLI_batches=len(applications),checked_SQL_queries=sum(int(r['queries'])for r in applications),compatibility_checks=len(checks),stdout_hash_comparisons=len(diffs),nonoverlapping_pairs=sum(int(r['overlap_ns'])<=0 for r in pairs),compiled_calls=metrics['positive_compiled_calls'],CLI_descendant_calls=sum(int(r['calls'])for r in cli),new_linked_names=0,independent_mutable_algorithms='unaccepted',per_call_cost='unmeasured',all_uniform_medians_beaten=bool(comparisons)and all(r['median_win']for r in comparisons),all_paired_intervals_below_parity=bool(comparisons)and all(r['interval_below_parity']for r in comparisons))
+ if '--open-retry'in observed_plan['native']:
+  import csv,io
+  opening=[]
+  for run in runs:
+   root=a.raw/run
+   for group in range(2):
+    native=table(root,'native',f'open-{group}.csv');compiled=table(root,'compiled',f'open-{group}.csv')
+    assert native==compiled and len(native)==16
+    expected={'trailing-slot':-22,'malformed-channel':-22,'missing-manager':-2,'wrong-manager-layout':-91}
+    for arm,data in [('native',native),('compiled',compiled)]:
+     assert len({(r['case'],r['check'])for r in data})==16
+     for r in data:
+      assert r['group']==str(group)and r['case']in expected and r['errors']=='0'
+      wanted=expected[r['case']]if r['check']=='specific-refusal'else 1
+      assert int(r['rc'])==int(r['expected'])==wanted
+      opening.append(dict(run=run,arm=arm,**r))
+  before=json.loads(gzip.decompress((a.raw/'before-host.json.gz').read_bytes()))
+  assert before['rc']==1
+  initial=list(csv.DictReader(io.StringIO(before['stdout'])))
+  assert len(initial)==16 and sum(int(r['errors'])for r in initial)==11
+  summary.update(failed_open_checks=len(opening),failed_open_errors=0,pre_fix_host_errors=11,priced_windows=False)
+  write(a.out/'open-retry.csv',opening);write(a.out/'open-before-host.csv',initial)
  if retiring:
   summary.update(retirement_checks=len(retirement),actual_retired_offers=4,rollbacks_after_retirement=2,live_CLI_tasks_after_owner_close=len(retired_children),extra_held_CLI_queries=20)
   write(a.out/'capability-retirement.csv',retirement);write(a.out/'retired-child-counts.csv',retired_children)

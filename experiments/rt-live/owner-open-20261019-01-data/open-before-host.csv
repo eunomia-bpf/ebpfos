@@ -1,0 +1,17 @@
+group,case,check,rc,expected,errors
+0,trailing-slot,specific-refusal,-22,-22,0
+0,trailing-slot,reusable-record,0,1,1
+0,trailing-slot,descriptor-count,1,1,0
+0,trailing-slot,original-flags,0,1,1
+0,malformed-channel,specific-refusal,-16,-22,1
+0,malformed-channel,reusable-record,0,1,1
+0,malformed-channel,descriptor-count,1,1,0
+0,malformed-channel,original-flags,0,1,1
+0,missing-manager,specific-refusal,-16,-2,1
+0,missing-manager,reusable-record,0,1,1
+0,missing-manager,descriptor-count,1,1,0
+0,missing-manager,original-flags,0,1,1
+0,wrong-manager-layout,specific-refusal,-16,-91,1
+0,wrong-manager-layout,reusable-record,0,1,1
+0,wrong-manager-layout,descriptor-count,1,1,0
+0,wrong-manager-layout,original-flags,0,1,1
