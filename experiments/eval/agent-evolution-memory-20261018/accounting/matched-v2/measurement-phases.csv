@@ -1,0 +1,25 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,busybox-id,native,144,1716323.0,1359870,14268628,complete subprocess wall; probe-free pricing is a separate arm
+counted,busybox-id,original,48,1835600.5,1402102,32834381,complete subprocess wall; probe-free pricing is a separate arm
+counted,busybox-id,proposal,48,1909072.5,1357441,3855526,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,native,144,36564939.0,36192495,44846818,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,original,48,52450322.0,51929306,55240809,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,proposal,48,35978595.5,35752936,38283422,complete subprocess wall; probe-free pricing is a separate arm
+native-after,busybox-id,native,144,1686617.0,920560,14031672,complete subprocess wall; probe-free pricing is a separate arm
+native-after,busybox-id,original,48,1695313.0,1009822,7502147,complete subprocess wall; probe-free pricing is a separate arm
+native-after,busybox-id,proposal,48,1781790.0,1009452,5015042,complete subprocess wall; probe-free pricing is a separate arm
+native-after,ordinary-getgroups,native,144,36119989.0,35664413,101806005,complete subprocess wall; probe-free pricing is a separate arm
+native-after,ordinary-getgroups,original,48,36134718.5,35820957,84883229,complete subprocess wall; probe-free pricing is a separate arm
+native-after,ordinary-getgroups,proposal,48,36105588.5,35708354,36990783,complete subprocess wall; probe-free pricing is a separate arm
+native-before,busybox-id,native,144,1727767.0,951260,5903576,complete subprocess wall; probe-free pricing is a separate arm
+native-before,busybox-id,original,48,1661760.5,917650,7117362,complete subprocess wall; probe-free pricing is a separate arm
+native-before,busybox-id,proposal,48,1772647.5,1041462,8386679,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,native,144,36202977.5,35734412,72696341,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,original,48,36163601.5,35825464,36862807,complete subprocess wall; probe-free pricing is a separate arm
+native-before,ordinary-getgroups,proposal,48,36295684.5,35831284,177866755,complete subprocess wall; probe-free pricing is a separate arm
+priced,busybox-id,native,144,2083855.0,1371130,12059513,complete subprocess wall; probe-free pricing is a separate arm
+priced,busybox-id,original,48,2118701.5,1388371,15762505,complete subprocess wall; probe-free pricing is a separate arm
+priced,busybox-id,proposal,48,1775164.0,1299089,5473010,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,native,144,36584245.0,36230182,48465950,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,original,48,53445573.0,52337304,148568248,complete subprocess wall; probe-free pricing is a separate arm
+priced,ordinary-getgroups,proposal,48,35618859.0,35384613,36945048,complete subprocess wall; probe-free pricing is a separate arm

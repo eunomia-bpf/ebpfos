@@ -1,0 +1,9 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,native_noop,6,37336.0,14081,3070468,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,resident_compose_select,8,539352.0,478401,664465,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+counted,restore,10,55211.0,33241,60192,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,2,516996140.5,360447991,673544290,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced,native_noop,6,35116.0,13760,63841,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,resident_compose_select,8,502211.0,458160,9695352,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+priced,restore,10,62816.0,31081,375849,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced,verify_materialize_link,2,375434562.5,312398590,438470535,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

@@ -372,3 +372,13 @@ The [WK context readmission cut](../../experiments/wk-whole-kernel/context-readm
  Both preparation and verify-only replay now resolve the producer's retained image table;the retired-path fallback is removed. A readback resolves the retained ELF andmatches its recorded hash without another guest.
 
 The [October19 accounting evolution preparation](../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md) loads both original/proposed getgroups bodies,then the proposal loses intermediate IR after verify/codegen. Two implementations share the native function name;ondemand cleanup used a name→ID map andfinishing the original removed the still-running proposal's files. Bind each Future to its manifest ID. Two host race controls pass;retry only entry preparation,with no original recompile/newbodyguest. Both resulting entry objects are byte-identical to their prior generated objects. This is not a verifier rejection.
+
+The same accounting run then retains an unused RAW plan.json beside the selected
+MONOTONIC plan under another name. The measurement archive normalizes the
+selected plan to plan.json, creating a duplicate ZIP member; the next arm's
+exact input readback refuses it before KVM. Keep the first counted boot as a
+diagnostic and supply only the selected plan under the standard plan.json
+name. Do not overwrite the consumed archive or disable the readback. Four
+fresh matched arms complete using the same actual bodies, entries and client
+binary, with no recompilation. The parent analysis and measurement-attempts.csv
+retain the failed and successful cohorts separately.

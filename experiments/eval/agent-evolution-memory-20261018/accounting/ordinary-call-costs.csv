@@ -1,0 +1,25 @@
+arm,who,variant,jobs,calls_per_job,median_ns_per_call,min_ns_per_call,max_ns_per_call,clock,scope
+counted,selected,native,144,8192,4300.465576171875,4271.467041015625,4496.197509765625,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+counted,selected,original,48,8192,6219.160583496094,6194.097900390625,6578.5447998046875,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+counted,selected,proposal,48,8192,4232.52587890625,4215.2269287109375,4273.4630126953125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+counted,native-peer,native,144,8192,4301.2548828125,4268.013671875,4379.93017578125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+counted,native-peer,original,48,8192,4291.623779296875,4272.6964111328125,4370.1314697265625,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+counted,native-peer,proposal,48,8192,4298.151611328125,4278.3349609375,4404.0164794921875,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-after,selected,native,144,8192,4312.1522216796875,4270.7823486328125,10489.944213867188,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-after,selected,original,48,8192,4317.776123046875,4274.1392822265625,10227.804565429688,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-after,selected,proposal,48,8192,4305.2081298828125,4270.8165283203125,4406.29443359375,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-after,native-peer,native,144,8192,4309.98486328125,4272.20556640625,10376.062255859375,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-after,native-peer,original,48,8192,4308.968566894531,4275.80322265625,9906.260498046875,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-after,native-peer,proposal,48,8192,4307.829650878906,4274.4407958984375,4368.26611328125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-before,selected,native,144,8192,4310.8914794921875,4264.51123046875,8779.633056640625,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-before,selected,original,48,8192,4306.2723388671875,4276.7135009765625,4398.0235595703125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-before,selected,proposal,48,8192,4319.2510986328125,4273.8118896484375,19938.845825195312,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-before,native-peer,native,144,8192,4308.540466308594,4270.6307373046875,8099.01318359375,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-before,native-peer,original,48,8192,4306.822265625,4267.90478515625,4349.23583984375,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+native-before,native-peer,proposal,48,8192,4312.9661865234375,4269.29150390625,21519.542358398438,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+priced,selected,native,144,8192,4302.134521484375,4274.7857666015625,4402.526611328125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+priced,selected,original,48,8192,6270.4642333984375,6249.1697998046875,17333.953125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+priced,selected,proposal,48,8192,4206.1173095703125,4180.5552978515625,4308.344970703125,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+priced,native-peer,native,144,8192,4303.6622314453125,4267.88134765625,4406.171875,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+priced,native-peer,original,48,8192,4289.2398681640625,4270.1605224609375,13241.418579101562,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only
+priced,native-peer,proposal,48,8192,4306.7945556640625,4276.6033935546875,4697.3695068359375,CLOCK_MONOTONIC,ordinary syscall loop; not binding-only

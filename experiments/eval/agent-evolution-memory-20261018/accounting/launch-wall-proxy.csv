@@ -1,0 +1,2 @@
+launch_UTC,final_guest_receipt_UTC,launch_to_final_receipt_seconds,start_resolution_seconds,method,scope,known_cost_ns,priced_predecision_guest_ns
+2026-10-19T00:15:55+00:00,2026-10-19T00:37:45.673712+00:00,1310.6737124919891,1,actual launcher UTC run ID to frozen final-host-receipt filesystem mtime,host wall proxy includes orchestration/agent gaps/diagnostics/transport;excludes proposal drafting before launch;not an instrumented full agent-round timer,282709528609,12228983830

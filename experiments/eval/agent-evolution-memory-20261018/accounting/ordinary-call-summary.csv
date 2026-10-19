@@ -1,0 +1,5 @@
+arm,pairs,proposal_over_native,proposal_over_original,scope
+counted,48,0.9865800650603177,0.6797057292173777,same inputs and MONOTONIC clock; native-only arms retain sham variation
+native-before,48,1.005166084309962,1.0022998879362626,same inputs and MONOTONIC clock; native-only arms retain sham variation
+priced,48,0.979811741520316,0.670626548822443,same inputs and MONOTONIC clock; native-only arms retain sham variation
+native-after,48,0.9999721091234384,0.9976281947562551,same inputs and MONOTONIC clock; native-only arms retain sham variation

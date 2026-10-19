@@ -1,4 +1,5 @@
 arm,controller_rc,scope
-counted,0,measurement status only;timing reader pending
-native-before,0,measurement status only;timing reader pending
-priced,0,measurement status only;timing reader pending
+counted,0,initial RAW/MONOTONIC diagnostic;four boots complete;not pooled with matched-v2
+native-before,0,initial RAW/MONOTONIC diagnostic;four boots complete;not pooled with matched-v2
+priced,0,initial RAW/MONOTONIC diagnostic;four boots complete;not pooled with matched-v2
+native-after,0,initial RAW/MONOTONIC diagnostic;four boots complete;not pooled with matched-v2

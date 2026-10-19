@@ -77,6 +77,7 @@ experiments/u-imports/loop-pointer-origins-20261017/live-checked/functions.csv,l
 experiments/u-imports/mixed-storage-calls-20261017/live/compiled-linked.csv,linked,1,1,,
 experiments/u-imports/mixed-storage-calls-20261017/live/failure-linked.csv,linked,1,1,,
 experiments/u-imports/mixed-storage-calls-20261017/live-checked/functions.csv,linked,1,1,,
+experiments/u-imports/native-source-effects-20261018/live/live/functions.csv,linked,28,27,ktime_get_coarse_ts64,ktime_get_coarse_ts64
 experiments/u-imports/nominal-read-inputs-20261018/live/candidates.csv,linked,2,2,,
 experiments/u-imports/nominal-read-inputs-20261018/live/functions.csv,linked,2,2,,
 experiments/u-imports/null-iterator-exits-20261018/live/candidates.csv,linked,4,4,,

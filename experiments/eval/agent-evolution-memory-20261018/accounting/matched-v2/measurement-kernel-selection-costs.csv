@@ -1,0 +1,9 @@
+arm,operation,window,samples,median_ns,p95_ns,min_ns,max_ns,clock,scope
+counted,restore,selection_ns,10,330.0,470,70,470,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+counted,restore,clock_pair_ns,10,60.0,70,30,70,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+counted,select,selection_ns,10,105.0,330,90,330,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+counted,select,clock_pair_ns,10,65.0,70,50,70,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+priced,restore,selection_ns,10,305.0,660,40,660,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+priced,restore,clock_pair_ns,10,70.0,70,20,70,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+priced,select,selection_ns,10,95.0,320,80,320,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price
+priced,select,clock_pair_ns,10,70.0,230,60,230,CLOCK_MONOTONIC,cold in-kernel view-selection kfunc bracket or separate clock-pair control; includes measurement overhead; not a global pause or ordinary-call price

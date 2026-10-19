@@ -1,0 +1,5 @@
+arm,actual_primary_jobs,actual_native_peer_jobs,completed_future_jobs,selected_future_version,proposal_rejected,median_gain,wins,samples,known_cost_ns,predecision_guest_ns,charged_cost_ns,clock
+counted,5520,5520,5000,native,1,-0.0872262,0,48,282709528609,12124017375,294833545984,CLOCK_MONOTONIC
+native-after,5520,5520,5000,native,1,-0.437069,5,48,282709528609,10577338332,293286866941,CLOCK_MONOTONIC
+native-before,5520,5520,5000,native,1,-0.321768,11,48,282709528609,11047360362,293756888971,CLOCK_MONOTONIC
+priced,5520,5520,5000,native,1,-0.192597,7,48,282709528609,12228983830,294938512439,CLOCK_MONOTONIC

@@ -1,0 +1,10 @@
+cohort,arm,controller_rc,meaning
+measurement,counted,0,mixed RAW application/MONOTONIC kernel; matched reader refused
+measurement,native-after,0,mixed RAW application/MONOTONIC kernel; matched reader refused
+measurement,native-before,0,mixed RAW application/MONOTONIC kernel; matched reader refused
+measurement,priced,0,mixed RAW application/MONOTONIC kernel; matched reader refused
+matched,counted,0,one counted boot; duplicate plan.json archive name; next arm refused
+matched-v2,counted,0,four complete matched MONOTONIC arms
+matched-v2,native-after,0,four complete matched MONOTONIC arms
+matched-v2,native-before,0,four complete matched MONOTONIC arms
+matched-v2,priced,0,four complete matched MONOTONIC arms

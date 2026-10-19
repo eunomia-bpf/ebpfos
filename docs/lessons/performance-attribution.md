@@ -1,5 +1,23 @@
 # Call-shape and noisy timings did not establish product speed
 
+The [October19 accounting agent round/CSVs](../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md)
+confirms that its proposed namespace shortcut folds away: CONFIG_USER_NS is
+absent from the actual autoconf header, and the emitted conversion helper takes
+only a numeric GID. Pair copying was already RT's algorithm. Check configured
+output before attributing an effect to a source-level guard. The matched
+ordinary getgroups loop is0.979812× native, yet complete BusyBox job gain
+is−19.260%, only7/48 wins, and native-only application shams are noisy too.
+The agent rejects it and actually runs5,000 future jobs natively. Do not turn
+a small syscall-loop improvement into an application gain or a causal
+regression proof. An initial four-guest RAW/MONOTONIC mixture correctly fails
+the shared reader; all four final arms use MONOTONIC, including kernel brackets.
+Keep the initial diagnostics, unsubtracted clock controls, API wall, ordinary
+syscall interval and application time distinct; selection brackets are not a
+global switching pause. All40 actual kernel brackets fit their matching API
+intervals. The21m51s launch-to-final-receipt filesystem wall proxy includes
+agent/orchestration gaps and cannot be replaced by294.939s of charged
+preparation/qualification or called an instrumented complete agent-round timer. Raw: `results/wk-agent-accounting-20261019T001555Z/`.
+
 The [October18 three-file cost study/CSVs](../../experiments/eval/named-file-costs/analysis.md)
 first records exactly532,720 compiled calls but omits the emitter’ssite metadata
 from its catalog. Logical selection andpositive counters do not manufacture

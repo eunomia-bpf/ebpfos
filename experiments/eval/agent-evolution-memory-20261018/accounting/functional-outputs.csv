@@ -1,0 +1,5 @@
+arm,busybox_jobs_and_peers_checked,ordinary_loop_jobs_and_peers_checked,group_count,group_values,errors
+counted,10520,520,257,0..256,0
+native-after,10520,520,257,0..256,0
+native-before,10520,520,257,0..256,0
+priced,10520,520,257,0..256,0

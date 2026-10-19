@@ -1,0 +1,5 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+counted,proposal,original,busybox-id,4,48,-0.180214,5000,0,26420821372,1658541200,28079362572,0,0,1,CLOCK_MONOTONIC_RAW
+native-after,proposal,original,busybox-id,15,48,-0.160816,5000,0,26420821372,770716044,27191537416,0,1,0,CLOCK_MONOTONIC_RAW
+native-before,proposal,original,busybox-id,8,48,-0.228395,5000,0,26420821372,789020236,27209841608,0,1,0,CLOCK_MONOTONIC_RAW
+priced,proposal,original,busybox-id,14,48,-0.0965581,5000,0,26420821372,1789697247,28210518619,0,0,0,CLOCK_MONOTONIC_RAW

@@ -1,2 +1,2 @@
-component,stage,status,KVM_boots,application_speedup
-__x64_sys_getgroups,corrected entry preparation,two real body loads pass;both entries prepared;application reader pending,1,unmeasured
+component,stage,status,KVM_boots,application_gain,application_benefit_established
+__x64_sys_getgroups,complete per-process agent round,verified/live selected/measured/rejected;5000 future jobs native,10,-0.192597,0

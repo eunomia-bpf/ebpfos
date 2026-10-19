@@ -1,0 +1,2 @@
+configured_user_namespaces,namespace_test_in_emitted_helper,helper_arguments,proposal_effect,novelty,source_configuration,helper_evidence,scope
+0,0,one numeric GID; no namespace pointer,paired writes plus real out-of-line numeric conversion; namespace specialization folds away,pair copy and scalar fault recovery reused from RT; not a new namespace algorithm,/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/autoconf.h,proposal-helper.ll.gz,configured compiler output fact; not an equivalence proof
