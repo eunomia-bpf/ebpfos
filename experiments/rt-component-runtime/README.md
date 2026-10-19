@@ -3572,3 +3572,22 @@ queued offer after producer retirement/reload, trials the original policy,
 then delegates original/eager views to both persistent SQLite groups.
 There is no timeout override or new call-path operation.
 [Old/fixed KVM comparison](../rt-live/late-offer-20261019-01-analysis.md).
+
+Outgoing `rt_cooperative_transfer` records are private cold owners: keep the
+zero-initialized record at its begin address until acknowledgement or post-drain
+release. Copies, including same-thread and stale copies after fd reuse, return
+EXDEV before descriptor release or acknowledgement reads. Rebuild clients and
+initialize fresh records after the private x86-64 record changes from8 to16 bytes;
+this is not migration of a live record or kernel data. Wire records and ordinary
+component calls are unchanged. [Actual queued-lease repair and KVM evidence](../rt-live/transfer-alias-20261019-01-analysis.md).
+
+The existing SQLite command-data generator can exercise that boundary:
+
+```sh
+python3 experiments/rt-live/sqlite-named/plan.py --transfer-alias --live-offers --blocks 1 [existing required inputs]
+python3 tools/rt.py run --plan PLAN/plan.json --work WORK --out RUN --guest-jobs 1
+```
+
+It checks four real transfers to the two process groups, then runs the ordinary
+CLI workload through the same named service. The old-code reproduction remains
+a failed workload; successful cleanup does not turn it into a pass.

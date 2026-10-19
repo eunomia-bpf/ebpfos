@@ -54,6 +54,20 @@ int main(int argc,char**argv){
   close(wire[0]);wire[0]=-1;
   if(rt_cooperative_delegate_begin(&v,0,wire[1],&t)!=-EPIPE||!t.owner||fcntl(t.descriptor,F_GETFD)<0)return 22;
   if(rt_cooperative_delegate_release(&t))return 23;
+ }else if(mode==7){
+  if(rt_cooperative_delegate_begin(&v,0,wire[1],&t))return 26;
+  int pin=t.descriptor;struct rt_cooperative_transfer copy=t;
+  if(rt_cooperative_delegate_release(&copy)!=-EXDEV||fcntl(pin,F_GETFD)<0||!t.owner||!copy.owner)return 27;
+  if(rt_cooperative_delegate_release(&t)||fcntl(pin,F_GETFD)!=-1)return 28;
+  int reused=memfd_create("unrelated-resource",MFD_CLOEXEC);if(reused!=pin)return 29;
+  if(rt_cooperative_delegate_release(&copy)!=-EXDEV||fcntl(reused,F_GETFD)<0)return 30;
+  close(reused);
+ }else if(mode==8){
+  if(rt_cooperative_delegate_begin(&v,0,wire[1],&t))return 31;
+  int pin=t.descriptor;struct rt_cooperative_transfer copy=t;
+  struct rt_view_ack reply={0,3};if(rt_view_write(ack[1],&reply,sizeof(reply)))return 32;
+  if(rt_cooperative_delegate_finish(&copy,ack[0],3)!=-EXDEV||fcntl(pin,F_GETFD)<0)return 33;
+  if(rt_cooperative_delegate_finish(&t,ack[0],3)||t.owner||fcntl(pin,F_GETFD)!=-1)return 34;
  }
  if(mode!=0)close(fd);free(v.descriptors);for(int i=0;i<2;++i){if(wire[i]>=0)close(wire[i]);close(ack[i]);}return 0;
 }
@@ -71,4 +85,6 @@ int main(int argc,char**argv){
  def test_pending_trial_leaves_message_queued(self):self.run_case(4)
  def test_bad_slot_and_output_refuse_before_receive(self):self.run_case(5)
  def test_closed_peer_is_error_not_sigpipe(self):self.run_case(6)
+ def test_same_thread_copy_cannot_release_original_or_reused_descriptor(self):self.run_case(7)
+ def test_same_thread_copy_cannot_consume_original_acknowledgement(self):self.run_case(8)
 if __name__=='__main__':unittest.main()

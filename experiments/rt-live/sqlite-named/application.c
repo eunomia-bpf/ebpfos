@@ -17,6 +17,7 @@
 #include "cli_process.h"
 #include "open_retry.h"
 #include "memory_unmap.h"
+#include "transfer_alias.h"
 
 #define ROWS 16384U
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};
@@ -30,6 +31,7 @@ static int retire_views;
 static int open_retry;
 static int live_offers;
 static int late_offer;
+static int transfer_alias;
 static int live_producer=-1;
 static int boundary(void){int rc=pthread_barrier_wait(worker_boundary);return rc&&rc!=PTHREAD_BARRIER_SERIAL_THREAD;}
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))_exit(80);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
@@ -296,7 +298,7 @@ static int late_receive(struct rt_cooperative_views *root,int backing,int compil
 }
 int main(int argc,char **argv){
  if(argc<2||argc>9)return 2;int worker_threads=0;
- for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else if(!strcmp(argv[i],"--late-offer"))late_offer=live_offers=1;else return 2;}
+ for(int i=2;i<argc;++i){if(!strcmp(argv[i],"--worker-threads"))worker_threads=1;else if(!strcmp(argv[i],"--recover-views"))recover_views=1;else if(!strcmp(argv[i],"--sqlite-cli"))sqlite_cli=1;else if(!strcmp(argv[i],"--retire-views"))retire_views=1;else if(!strcmp(argv[i],"--open-retry"))open_retry=1;else if(!strcmp(argv[i],"--live-offers"))live_offers=1;else if(!strcmp(argv[i],"--late-offer"))late_offer=live_offers=1;else if(!strcmp(argv[i],"--transfer-alias"))transfer_alias=live_offers=1;else return 2;}
  if(sqlite_cli&&worker_threads)return 2; /* fork/exec from a single-threaded owner */
  if(retire_views&&!sqlite_cli)return 2;
  if(live_offers&&(!sqlite_cli||worker_threads))return 2;
@@ -310,6 +312,8 @@ int main(int argc,char **argv){
  pid_t pids[2];for(unsigned g=0;g<2;++g){pids[g]=fork();if(pids[g]<0)return 5;if(!pids[g])_exit(worker_threads?threaded_worker(g,backing,state,channels,compiled,blocks):worker(g,backing,state,channels,compiled));}
  for(unsigned g=0;g<2;++g){close(channels[g].command[0]);close(channels[g].start[0]);close(channels[g].report[1]);if(expect(channels[g].report[0],'R'))return 6;}
  if(live_offers){
+  FILE *aliases=NULL;
+  if(transfer_alias){aliases=fopen("/output/transfer-alias.csv","w");if(!aliases)return 99;fputs("offer,group,check,rc,expected,pin_live,reused_pin,resource_live,errors\n",aliases);fflush(aliases);}
   for(unsigned g=0;g<2;++g){close(channels[g].delegation[0]);close(channels[g].acknowledgement[1]);}
   if(compiled){
    const char *text=getenv("RT_WORKLOAD_READY_FD");char *end=NULL;errno=0;long fd=text?strtol(text,&end,10):-1;int64_t pid=getpid();
@@ -319,15 +323,18 @@ int main(int argc,char **argv){
   for(unsigned offer=0;offer<2;++offer){
    unsigned index=late_offer?(offer?2:delayed):0;if(!late_offer&&compiled&&(rt_cooperative_receive(&root,&index)||index!=3+offer))return 99;
    for(unsigned g=0;g<2;++g){
-    struct rt_cooperative_transfer transfer={};
+    struct rt_cooperative_transfer transfer={},copy={};
+    if(compiled&&rt_cooperative_delegate_begin(&root,index,channels[g].delegation[1],&transfer))return 99;
+    if(compiled&&transfer_alias&&transfer_alias_begin_check(aliases,offer,g,&transfer,&copy))return 99;
     if(token(channels[g].command[1],'I'))return 99;
-    if(compiled&&(rt_cooperative_delegate_begin(&root,index,channels[g].delegation[1],&transfer)||rt_cooperative_delegate_finish(&transfer,channels[g].acknowledgement[0],3+offer)))return 99;
     if(expect(channels[g].report[0],'I'))return 99;
+    if(compiled&&(transfer_alias?transfer_alias_finish_check(aliases,offer,g,&transfer,&copy,channels[g].acknowledgement[0],3+offer):rt_cooperative_delegate_finish(&transfer,channels[g].acknowledgement[0],3+offer)))return 99;
    }
   }
   // The producer retires its candidates before releasing application batches.
   if(compiled){unsigned index=0;if((!late_offer&&(rt_cooperative_receive(&root,&index)||index!=5||root.descriptors[index]!=-1))||rt_cooperative_close(&root))return 99;}
   for(unsigned g=0;g<2;++g){close(channels[g].delegation[1]);close(channels[g].acknowledgement[0]);}close(live_producer);
+  if(aliases)fclose(aliases);
  }
  FILE *pairs=fopen("/output/pairs.csv","w");if(!pairs)return 7;fprintf(pairs,"block,cell,sequence,begin_ns,end_ns,makespan_ns,overlap_ns,errors\n");unsigned sequence=0,errors=0;uint64_t checksums[2]={};
  for(unsigned block=0;block<blocks;++block)for(unsigned order=0;order<5;++order){state->block=block;state->cell=(order+block)%5;state->sequence=++sequence;

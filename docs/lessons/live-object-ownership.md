@@ -89,3 +89,17 @@ eight replacements/partial-publication rollbacks, retaining four map IDs through
 nine loads. Immutable data stays private. This repairs supplied private storage
 retention; general source object discovery, live kernel references and physical
 storage retirement remain open. Design owns the existing data-lifetime rule.
+
+## Same-thread copies of outgoing lease records, October19
+
+The [RT queued-lease repair](../../experiments/rt-live/transfer-alias-20261019-01-analysis.md)
+reproduces another descriptor-reuse ownership error in host and KVM controls.
+The outgoing record checked only its creator TID,so a same-thread copy could
+close the original queued component-view lease. Releasing the original after
+reuse then closed an unrelated memfd. A creator-thread check is not unique
+ownership of two copied records. Validate the private record's begin address
+before release or ACK reads;rebuild/freshly initialize this cold8→16-byte record.
+No ordinary component-call instruction or kernel layout changes. Twenty actual
+transfer controls and the native/compiled SQLite pair pass;the old run remains
+failed despite successful drain/root release. This closes the observed handle
+alias bug,not arbitrary alias discovery,mutable VM ownership or full PoCs5/6.

@@ -160,8 +160,19 @@ static inline int rt_cooperative_receive(struct rt_cooperative_views *state,unsi
  * Begin duplicates the source before sending its number over the private pipe.
  * Even a lost/error acknowledgement retains that pin: it can be released only
  * after a valid reply or after the caller has drained the receiving task.
- * Zero-initialize;serialize each channel and never reuse an uncertain channel. */
-struct rt_cooperative_transfer {int descriptor,owner;};
+ * Zero-initialize;serialize each channel and never reuse an uncertain channel.
+ * The private record stays at its begin address until release. Rebuild clients
+ * and initialize fresh records; this is not a movable/persistent wire layout. */
+struct rt_cooperative_transfer {
+ int descriptor,owner;
+ const struct rt_cooperative_transfer *record;
+};
+static inline int rt_cooperative_transfer_check(const struct rt_cooperative_transfer *transfer)
+{
+ if(!transfer->owner)return -EINVAL;
+ if(transfer->owner!=syscall(SYS_gettid)||transfer->record!=transfer)return -EXDEV;
+ return 0;
+}
 static inline int rt_cooperative_delegate_begin(struct rt_cooperative_views *state,unsigned index,int channel,struct rt_cooperative_transfer *transfer)
 {
  int error=rt_task_view_owner_check(&state->owner);if(error)return error;
@@ -169,20 +180,18 @@ static inline int rt_cooperative_delegate_begin(struct rt_cooperative_views *sta
  if(index>=state->count)return -EINVAL;
  int source=state->descriptors[index];if(source < -1)return -EBADF;
  int descriptor=source<0?-1:fcntl(source,F_DUPFD_CLOEXEC,0);if(source>=0&&descriptor<0)return -errno;
- *transfer=(struct rt_cooperative_transfer){descriptor,state->owner.initialized};
+ *transfer=(struct rt_cooperative_transfer){descriptor,state->owner.initialized,transfer};
  return rt_view_send(channel,descriptor);
 }
 static inline int rt_cooperative_delegate_release(struct rt_cooperative_transfer *transfer)
 {
- if(!transfer->owner)return -EINVAL;
- if(transfer->owner!=syscall(SYS_gettid))return -EXDEV;
+ int access=rt_cooperative_transfer_check(transfer);if(access)return access;
  int fd=transfer->descriptor;*transfer=(struct rt_cooperative_transfer){0};
  return fd>=0&&close(fd)?-errno:0;
 }
 static inline int rt_cooperative_delegate_finish(struct rt_cooperative_transfer *transfer,int channel,unsigned expected_index)
 {
- if(!transfer->owner)return -EINVAL;
- if(transfer->owner!=syscall(SYS_gettid))return -EXDEV;
+ int access=rt_cooperative_transfer_check(transfer);if(access)return access;
  struct rt_view_ack ack={0};ssize_t size;
  do{size=read(channel,&ack,sizeof(ack));}while(size<0&&errno==EINTR);
  if(size<0)return -errno;

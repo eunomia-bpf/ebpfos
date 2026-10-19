@@ -1236,3 +1236,11 @@ October19 [scheduler entry intake/setup.csv](../../experiments/p-asm-files/sched
 
 
 The [October19 zero-extent entry build/CSVs](../../experiments/v-verifier/ENTRY-PROBE-WORDS-20261019/analysis.md) repeats namespace shadowing:including address_value_arguments.h after native-entry headers resolves component_link inside ebpfos;qualify the existing global retainArgumentTransport helper explicitly. A concurrently created candidate kit also resolves entry-abi before the owned baseline executable replaces its provider alias. Rebase that role to the completed baseline before any candidate preparation;allother consumer hashes match. Retain the failed build andinitial kit identities separately;the final header closure differs from HEAD only in the3 owned product paths.
+
+The [copied-transfer run](../../experiments/rt-live/transfer-alias-20261019-01-analysis.md)
+retains a host application build stop before KVM:tools/include/uapi's asm facade
+references tools/arch headers absent from that retained SDK subset. Use the
+complete retained runtime include/uapi tree for both compared applications;
+keep the failed command and distinguish those build headers from the running
+image. The subsequent four KVM boots test lease ownership,not an ABI/layout or
+source-admission gain from changing that include path.
