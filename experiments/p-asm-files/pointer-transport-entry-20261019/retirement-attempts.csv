@@ -1,0 +1,3 @@
+attempt,status,repair
+first readback,diagnostic module import failed after frozen package retirement; raw and payloads intact,use byte-identical current shared reader and transactions module
+corrected readback,all live tables equal; six payload pairs present,no new guest or admission claim
