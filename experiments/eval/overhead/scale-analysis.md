@@ -1,26 +1,26 @@
 # RQ2: call costs across the witnessed functions
 
-**217/279 witnessed functions have common body classes without task suspension;
+**218/279 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 221 functions and active bindings cover 227. RQ2 remains
+samples cover 222 functions and active bindings cover 228. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
 The latest committed ledger adds [thirteen witnesses](scale-scope-additions.csv),
-eight with new body comparisons and five still unpriced. Sixty-two names
+eight with new body comparisons and five still unpriced. Sixty-one names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [88 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [90 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 280 rows covering every one
-of the 62 remaining names, retaining source and protocol distinctions.
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 296 rows covering every one
+of the 61 remaining names, retaining source and protocol distinctions.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **188 real KVM boots and
-4,068 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **196 real KVM boots and
+4,308 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -59,8 +59,18 @@ source input. Prices from different protocols are never pooled.
 | Further witnessed verifier initializer | 8 | 264 | [1 additional function; two original-body controls unchanged](scale-reg-not-init/analysis.md) |
 | Signal layout and source-based unmount argument roles | 8 | 288 | [2 additional functions; same unmount object and authority](scale-signal-layout/analysis.md) |
 | Scalar record in the verifier | 8 | 264 | [1 additional function; all three machine argument words retained](scale-tnum/analysis.md) |
+| File-reference release with original local helper | 8 | 240 | [1 additional function; locked atomic instruction preserved](scale-file-ref/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
+
+The [file-reference comparison](scale-file-ref/analysis.md) adds one body price
+after240 passing windows/3,144 samples. Both native/compiled forms retain one
+locked compare-and-exchange; roots grow13→22 instructions and full graphs26→38.
+Body medians110→110/115→115ns round equally; retained calls all take the final
+reference success path, so the cold helper remains unpriced. An eight-root
+source refresh retains local callees; a finite seven-provider wave and a
+current-linker replay expose later source/entry barriers without native-call
+registrations. These admissions are separate from measured root coverage.
 
 The [scalar-record comparison](scale-tnum/analysis.md) adds tnum_step after
 264 passing windows and 1,536 samples. Both repeats round to30→30ns despite

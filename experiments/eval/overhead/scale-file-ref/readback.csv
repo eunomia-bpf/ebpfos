@@ -1,0 +1,13 @@
+check,count,result
+main report byte replay,14,pass
+actual native/JIT root copies byte replay,8,pass
+actual generated body copies byte replay,8,pass
+native local helper body byte replay,1,pass
+source provider joins workload atomic and sampled results byte replay,8,pass
+unchanged report controls; preceding 22 distinct cases,49,pass
+attribution rows replay and equal source repeats,90,pass
+remaining-name rows byte replay,296,pass
+missing names retain recorded outcomes,61,pass
+current coverage table byte replay,2,pass
+consumed pilot derived and report archive CRC,4,pass
+borrowed frozen compiler source archive full read,1,pass

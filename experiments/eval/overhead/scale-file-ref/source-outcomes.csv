@@ -1,0 +1,61 @@
+attempt,function,compiled,admitted,prepared,stage,reason
+source,__file_ref_put,1,1,emitted,ready,
+source,__x64_sys_dup3,1,0,native,admission,libbpf: failed to find BTF for extern 'init_wait_entry' [53] section: -2
+source,__x64_sys_unshare,1,0,native,admission,libbpf: failed to find BTF for extern 'current_is_single_threaded' [25] section: -2
+source,__x64_sys_mseal,1,0,native,admission,libbpf: failed to find BTF for extern '__mmap_lock_do_trace_start_locking' [124] section: -2
+source,__x64_sys_munmap,1,0,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2
+source,atime_needs_update,1,0,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [192] section: -2
+source,has_pid_permissions,1,0,native,admission,libbpf: failed to find BTF for extern 'in_group_p' [252] section: -2
+source,complete_with_flags,1,0,native,admission,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+provider-wave,__file_ref_put,1,1,emitted,ready,
+provider-wave,__x64_sys_dup3,1,0,native,admission,libbpf: failed to find BTF for extern 'init_wait_entry' [53] section: -2
+provider-wave,__x64_sys_unshare,1,0,native,admission,libbpf: failed to find BTF for extern 'current_is_single_threaded' [25] section: -2
+provider-wave,__x64_sys_mseal,1,0,native,admission,libbpf: failed to find BTF for extern '__mmap_lock_do_trace_start_locking' [124] section: -2
+provider-wave,__x64_sys_munmap,1,0,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2
+provider-wave,atime_needs_update,1,0,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [192] section: -2
+provider-wave,has_pid_permissions,1,0,native,admission,libbpf: failed to find BTF for extern 'ptrace_may_access' [547] section: -2
+provider-wave,complete_with_flags,1,0,native,admission,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+provider-wave,__mmap_lock_do_trace_start_locking,1,0,native,admission,libbpf: failed to find BTF for extern '__SCT__tp_func_mmap_lock_start_locking': -2
+provider-wave,__vm_munmap,0,0,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi mas_find
+pointer_result_abi mas_prev
+pointer_result_abi mas_prev_range
+pointer_result_abi vm_area_dup
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __split_vma: i32 (ptr, i64) line=511
+unresolved indirect call in __split_vma: void (ptr) line=544
+unresolved indirect call in remove_vma: void (ptr) line=191
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":5,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":137,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":28,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":3,""koperation_pointer_results"":3,""loop_pointer_values"":1,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":201,""prototypes"":0,""read_chain_loads"":18,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+provider-wave,_raw_spin_lock_irqsave,1,0,native,admission,libbpf: failed to find BTF for extern 'queued_spin_lock_slowpath' [37] section: -2
+provider-wave,current_is_single_threaded,1,0,native,admission,R4 is ptr_list_head invalid negative access: off=-860
+provider-wave,in_group_p,1,1,emitted,ready,
+provider-wave,init_wait_entry,1,0,native,admission,libbpf: failed to find BTF for extern 'autoremove_wake_function' [22] section: -2
+provider-wave,make_vfsuid,1,1,emitted,ready,
+provider-current,__file_ref_put,1,1,emitted,ready,
+provider-current,__x64_sys_dup3,1,0,native,admission,libbpf: failed to find BTF for extern 'autoremove_wake_function' [48] section: -2
+provider-current,__x64_sys_unshare,1,0,native,admission,libbpf: failed to find BTF for extern 'copy_fs_struct' [55] section: -2
+provider-current,__x64_sys_mseal,1,0,native,admission,libbpf: failed to find BTF for extern '__SCT__tp_func_mmap_lock_start_locking': -2
+provider-current,__x64_sys_munmap,1,0,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2
+provider-current,atime_needs_update,1,0,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [192] section: -2
+provider-current,has_pid_permissions,1,0,native,admission,libbpf: failed to find BTF for extern 'ptrace_may_access' [547] section: -2
+provider-current,complete_with_flags,1,0,native,admission,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2
+provider-current,__mmap_lock_do_trace_start_locking,1,0,native,admission,libbpf: failed to find BTF for extern '__SCT__tp_func_mmap_lock_start_locking': -2
+provider-current,__vm_munmap,0,0,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi mas_find
+pointer_result_abi mas_prev
+pointer_result_abi mas_prev_range
+pointer_result_abi vm_area_dup
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in __split_vma: i32 (ptr, i64) line=511
+unresolved indirect call in __split_vma: void (ptr) line=544
+unresolved indirect call in remove_vma: void (ptr) line=191
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":5,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":137,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":28,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":3,""koperation_pointer_results"":3,""loop_pointer_values"":1,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":201,""prototypes"":0,""read_chain_loads"":18,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+provider-current,_raw_spin_lock_irqsave,1,0,native,admission,libbpf: failed to find BTF for extern 'queued_spin_lock_slowpath' [37] section: -2
+provider-current,current_is_single_threaded,1,0,native,admission,R4 is ptr_list_head invalid negative access: off=-860
+provider-current,in_group_p,1,1,emitted,ready,
+provider-current,init_wait_entry,1,0,native,admission,libbpf: failed to find BTF for extern 'autoremove_wake_function' [22] section: -2
+provider-current,make_vfsuid,1,1,emitted,ready,

@@ -1,0 +1,9 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+__file_ref_put,repeat-00,compiled-observed,native,0xffffffff81452d3a,call   ffffffff81452d50 <__file_ref_put_badval>,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-00,compiled-observed,compiled,0xffffffffa000022d,call   0xffffffffa0000260,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-00,compiled-plain,native,0xffffffff81452d3a,call   ffffffff81452d50 <__file_ref_put_badval>,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-00,compiled-plain,compiled,0xffffffffa0000221,call   0xffffffffa0000250,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-01,compiled-observed,native,0xffffffff81452d3a,call   ffffffff81452d50 <__file_ref_put_badval>,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-01,compiled-observed,compiled,0xffffffffa0000211,call   0xffffffffa0000248,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-01,compiled-plain,native,0xffffffff81452d3a,call   ffffffff81452d50 <__file_ref_put_badval>,__file_ref_put_badval,0,0,0
+__file_ref_put,repeat-01,compiled-plain,compiled,0xffffffffa0000221,call   0xffffffffa0000258,__file_ref_put_badval,0,0,0

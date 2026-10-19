@@ -1,0 +1,9 @@
+repeat,arm,form,locked_cmpxchg_instructions,atomic_machine_bytes
+repeat-00,compiled-observed,compiled,1,5
+repeat-00,compiled-observed,native,1,5
+repeat-00,compiled-plain,compiled,1,5
+repeat-00,compiled-plain,native,1,5
+repeat-01,compiled-observed,compiled,1,5
+repeat-01,compiled-observed,native,1,5
+repeat-01,compiled-plain,compiled,1,5
+repeat-01,compiled-plain,native,1,5

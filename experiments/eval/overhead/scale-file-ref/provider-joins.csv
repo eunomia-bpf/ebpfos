@@ -1,0 +1,16 @@
+attempt,id,rc,message
+provider-wave,10,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-wave,2,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-wave,3,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-wave,4,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-wave,6,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-wave,7,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-wave,8,1,/workspaces/repository/.build/u-overhead-new-witnesses-20261019/runtime-tools/compiled-imports: --source-closure: error: Could not open input file: No such file or directory
+provider-current,10,0,compiled_import __mmap_lock_do_trace_start_locking
+provider-current,2,0,compiled_import init_wait_entry
+provider-current,3,0,compiled_import current_is_single_threaded
+provider-current,4,0,compiled_import __mmap_lock_do_trace_start_locking
+provider-current,5,0,compiled_import __vm_munmap
+provider-current,6,1,incompatible logical source prototype: make_vfsuid physical=1 discarded=0 registers=1 complete=0 source=1
+provider-current,7,0,compiled_import in_group_p
+provider-current,8,1,incompatible logical source prototype: _raw_spin_lock_irqsave physical=1 discarded=0 registers=1 complete=0 source=0
