@@ -2,4 +2,4 @@ attempt,result,execution
 unfixed NULL guards,19 compile/5 diagnostic complete loads;all5 contain explicit undefined branches and are withdrawn;0 runtime entries,one verification guest plus one native/replacement pair
 initial guard controls,expected rejection produced an empty output file;corrected test distinguishes empty placeholder from published IR,host diagnostics only
 guarded replay,"6 undefined bodies refused before guards,13 compiled/0 complete loads;0 active and empty-journal rollback refuses",one verification guest plus one native/replacement pair
-bulk checked import selection,15 existing checked providers selected;3 missing declarations retained;new image/replay pending,native image build in progress;no new KVM claim
+bulk checked import selection,15 checked providers register37→52;13 guarded objects verify;9 permission stops advance/1 valid scoped admission;actual entry load rejects sleepable context,1015 changed-header native object builds;one source verification guest plus one native/replacement pair

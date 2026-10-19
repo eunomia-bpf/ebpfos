@@ -1,0 +1,19 @@
+function,roots,affected,status,entry,flags
+__filemap_get_folio_mpol,pagecache_get_page,1,selected,__filemap_get_folio_mpol,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+__pte_alloc,get_locked_pte,1,selected,__pte_alloc,KF_DESTRUCTIVE | KF_SLEEPABLE
+__rhashtable_init_noprof,__rhltable_init_noprof,1,selected,__rhashtable_init_noprof,KF_DESTRUCTIVE | KF_SLEEPABLE
+generic_pipe_buf_try_steal,user_page_pipe_buf_try_steal,1,selected,generic_pipe_buf_try_steal,KF_DESTRUCTIVE | KF_SLEEPABLE
+kmem_cache_alloc_lru_noprof,proc_alloc_inode;shmem_alloc_inode;tracefs_alloc_inode,3,selected,kmem_cache_alloc_lru_noprof,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE
+list_lru_add,list_lru_add_obj,1,selected,list_lru_add,KF_DESTRUCTIVE
+list_lru_add_obj,__inode_lru_list_add;d_lru_add,2,missing_checked_declaration,,
+list_lru_count_one,count_shadow_nodes,1,selected,list_lru_count_one,KF_DESTRUCTIVE
+list_lru_del,list_lru_del_obj,1,selected,list_lru_del,KF_DESTRUCTIVE
+list_lru_del_obj,d_lru_del,1,missing_checked_declaration,,
+native_save_fl,switch_mm,1,selected,native_save_fl,0
+pick_task_fair,fair_server_pick_task,1,selected,pick_task_fair,KF_DESTRUCTIVE | KF_RET_NULL
+pte_offset_map_lock,get_locked_pte;handle_pte_marker,2,selected,pte_offset_map_lock,KF_DESTRUCTIVE | KF_RET_NULL
+retrigger_next_event,hrtimers_resume_local,1,selected,retrigger_next_event,KF_DESTRUCTIVE
+stop_this_cpu,smp_stop_nmi_callback,1,selected,stop_this_cpu,KF_DESTRUCTIVE
+switch_mm,leave_mm,1,missing_checked_declaration,,
+switch_mm_irqs_off,switch_mm,1,selected,switch_mm_irqs_off,KF_DESTRUCTIVE
+walk_to_pmd,get_locked_pte,1,selected,walk_to_pmd,KF_DESTRUCTIVE | KF_RET_NULL | KF_SLEEPABLE

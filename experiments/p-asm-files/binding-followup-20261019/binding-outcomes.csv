@@ -1,0 +1,31 @@
+function,advanced_native_permission,new_scoped_admission,guarded_compiled,after_compiled,guarded_complete,after_complete,prior_stop,after_stop,prepared,entry_stop
+sched_cpu_wait_empty,0,0,0,0,not checked,not checked,,,native,native inline get_current in sched_cpu_wait_empty: unavailable image boundary keeps original source instructions
+pick_next_task_fair,0,0,0,0,not checked,not checked,,,native,Per-CPU original symbols: 3 matching storage layouts
+fair_server_pick_task,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__d_alloc,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__get_wchan,0,0,0,0,not checked,not checked,,,native,Per-CPU initializer violates field obligation: current_task
+__rhltable_init_noprof,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+__sysvec_reboot,0,0,0,0,not checked,not checked,,,native,LLVM ERROR: native-set __SCT__apic_call_eoi: missing or ambiguous matching-image FUNC
+__inode_lru_list_add,0,0,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2,native,libbpf: failed to find BTF for extern 'list_lru_add_obj' [112] section: -2
+count_shadow_nodes,1,0,1,1,verifier_failure,verifier_failure,calling kernel function list_lru_count_one is not allowed,R1 must be referenced or trusted,native,R1 must be referenced or trusted
+d_lru_add,0,0,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,native,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2
+d_lru_del,0,0,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,native,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2
+get_locked_pte,1,0,1,1,verifier_failure,verifier_failure,calling kernel function walk_to_pmd is not allowed,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",native,"arg#3 pointer type PTR  must point to scalar, or struct with scalar"
+hrtimers_resume_local,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+iput,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+handle_pte_marker,1,0,1,1,verifier_failure,verifier_failure,calling kernel function pte_offset_map_lock is not allowed,R1 must be referenced or trusted,native,R1 must be referenced or trusted
+kthread_use_mm,0,0,0,0,not checked,not checked,,,native,Per-CPU initializer violates field obligation: current_task
+list_lru_add_obj,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+list_lru_del_obj,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+leave_mm,0,0,1,1,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2,native,libbpf: failed to find BTF for extern 'switch_mm' [362] section: -2
+rcu_momentary_eqs,0,0,0,0,not checked,not checked,,,native,Per-CPU initializer violates field obligation: current_task
+pagecache_get_page,1,0,1,1,verifier_failure,verifier_failure,calling kernel function __filemap_get_folio_mpol is not allowed,Possibly NULL pointer passed to trusted arg4,native,Possibly NULL pointer passed to trusted arg4
+rcu_softirq_qs,0,0,0,0,not checked,not checked,,,native,Per-CPU initializer violates field obligation: current_task
+proc_alloc_inode,1,0,1,1,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,R1 must be referenced or trusted,native,R1 must be referenced or trusted
+rcutree_report_cpu_dead,0,0,0,0,not checked,not checked,,,native,Per-CPU initializer violates field obligation: current_task
+smp_stop_nmi_callback,1,0,1,1,verifier_failure,verifier_failure,calling kernel function stop_this_cpu is not allowed,Possibly NULL pointer passed to trusted arg0,native,Possibly NULL pointer passed to trusted arg0
+switch_mm,0,0,0,0,not checked,not checked,,,native,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+shmem_alloc_inode,1,0,1,1,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,R1 must be referenced or trusted,native,R1 must be referenced or trusted
+workingset_update_node,0,0,0,0,not checked,not checked,,,native,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23615,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":59820,""var"":60655},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":23615,""storage_view"":true,""symbol"":""page_offset_base"",""value"":59820,""var"":48889},{""status"":""typed kernel symbol"",""storage"":46897,""storage_view"":false,""symbol"":""shadow_nodes"",""value"":46897,""var"":54939}],""native_kernel_storage"":true}"
+tracefs_alloc_inode,1,0,1,1,verifier_failure,verifier_failure,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,R1 must be referenced or trusted,native,R1 must be referenced or trusted
+user_page_pipe_buf_try_steal,1,1,1,1,verifier_failure,admitted,calling kernel function generic_pipe_buf_try_steal is not allowed,,emitted,

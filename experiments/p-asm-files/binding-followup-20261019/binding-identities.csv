@@ -1,0 +1,6 @@
+role,path,sha256
+new BTF,/workspaces/repository/.build/p-native-permissions-20261019/binding-followup/image-build/image/vmlinux,2558423ae67b00a90f754165dd1b1cd60210b1c721158417f976bb0031908330
+new image,/workspaces/repository/.build/p-native-permissions-20261019/binding-followup/image-build/image/arch/x86/boot/bzImage,c46dd20557f8d9b3c5bc0b8a852dc4c6c0f1e1f158a793587b3f404a0fc3493f
+native list,/workspaces/repository/experiments/p-asm-files/binding-followup-20261019/native-set.def,c5f430d1610dd7265ba378fd6e8802e58f100eff00f45b3e53368fb90cbe9f7b
+kernel pin both images,kernel,0b2271a7ee280e356a2ec739e3cec2a5325bc9ca
+guard repair commit,repository,64391e1317833a1e2573e2a5d264f13368ae923c
