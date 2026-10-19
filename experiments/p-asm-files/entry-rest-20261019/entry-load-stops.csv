@@ -1,0 +1,68 @@
+function,candidate,entry_load_rc,linked,primary_diagnostic
+__native_set_fixmap,candidate1,0,False,
+acr_mask_show,candidate3,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+any_show,candidate4,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+atkbd_reset_state,candidate5,0,True,
+atkbd_set_leds,candidate7,0,True,
+auxv_open,candidate9,0,True,
+bpf_cpumask_clear_cpu,candidate11,-13,False,"invalid access to memory, mem_size=16 off=536870904 size=8"
+bpf_cpumask_set_cpu,candidate12,-13,False,"invalid access to memory, mem_size=16 off=536870904 size=8"
+bpf_mark_reg_unknown_imprecise,candidate13,0,True,
+branch_show,candidate15,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+cea_set_pte,candidate16,-22,False,"6: (18) r1 = 0xffff8881024d5150       ; R1=map_value(ks=4,vs=1)
+8: (85) call pc+2
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+Caller passes invalid args into func#1 ('cea_set_pte')
+processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+cccr_show,candidate17,-13,False,"invalid access to memory, mem_size=1 off=11 size=1"
+cnt_ctl_show,candidate18,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+cyc_show,candidate19,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+cyc_thresh_show,candidate20,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+environ_open,candidate21,0,True,
+eq_show,candidate23,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+escr_show,candidate24,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+ex_handler_bpf,candidate25,-13,False,"invalid access to memory, mem_size=168 off=255 size=8"
+fixup_vdso_exception,candidate26,0,True,
+finish_no_open,candidate28,0,True,
+frontend_show,candidate30,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+fup_on_ptw_show,candidate31,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+generic_encode_ino32_fh,candidate32,-13,False,"invalid access to memory, mem_size=4 off=4 size=4"
+generic_llseek_cookie,candidate33,0,True,
+getconsxy,candidate35,-13,False,"invalid access to memory, mem_size=1 off=1 size=1"
+ht_show,candidate36,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+ident_pmd_init,candidate37,-13,False,"invalid access to memory, mem_size=8 off=4088 size=8"
+in_group_p,candidate38,0,False,
+in_egroup_p,candidate40,0,False,
+in_tx_cp_show,candidate42,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+in_tx_show,candidate43,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+ldlat_show,candidate44,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+map_lsapic_id,candidate45,0,True,
+mark_ptr_not_null_reg,candidate47,0,True,
+mem_open,candidate49,0,True,
+metrics_clear_show,candidate51,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+mtc_period_show,candidate52,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+mtc_show,candidate53,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+native_set_fixmap,candidate54,0,False,
+noretcomp_show,candidate56,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+notnt_show,candidate57,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+offcore_rsp_show,candidate58,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+pagemap_open,candidate59,0,True,
+psb_period_show,candidate61,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+pt_show,candidate62,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+ptw_show,candidate63,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+pwr_evt_show,candidate64,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+rand_en_show,candidate65,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+ref_ctr_offset_show,candidate66,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+remap_pfn_range,candidate67,0,False,
+retprobe_show,candidate69,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+serio_match_port,candidate70,-7,False,The sequence of 8193 jumps is too complex.
+set_callee_state,candidate71,0,True,
+simple_open,candidate73,0,True,
+simple_transaction_release,candidate75,0,True,
+snoop_rsp_show,candidate77,-13,False,"invalid access to memory, mem_size=1 off=13 size=1"
+swfilt_show,candidate78,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+trackpoint_sync,candidate79,0,True,
+trackpoint_update_bit,candidate81,0,True,
+tsc_show,candidate83,-13,False,"invalid access to memory, mem_size=1 off=9 size=1"
+vfsgid_in_group_p,candidate84,0,False,
+user_page_pipe_buf_try_steal,candidate86,0,True,

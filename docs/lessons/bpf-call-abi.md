@@ -923,3 +923,15 @@ The [October18 enum-result class/CSVs](../../experiments/p-asm-files/enum-entry-
 
 
 The [October19 native-entry address-word replay/CSVs](../../experiments/u-imports/entry-address-words-20261019/analysis.md) finds that scalar packet construction erased an already checked integer address representation. Reconstructing a bounded pointer from the logical native prototype then changes loop verifier state: lruvec_lru_size rejects after68,281 processed instructions despite its existing loop guard. Preserve the producer's address-word slot indices,validate their native pointer type/width/flags,and retain integer inputs through entry restoration; the logical prototype audit and all ordinary access checks still run. The cold verifier then accepts after212 instructions. All10 class bodies/authority tables and all7 prior entry/authority pairs remain identical;shared8→0→8→0 adds1 link,lost0,with zero observed calls. Nine missing native patch sites remain explicit;this is neither a bound proof nor a new pointer permission.
+
+The [October19 complete entry-signature cut/CSVs](../../experiments/p-asm-files/entry-rest-20261019/analysis.md)
+finds that a saved compiler catalog can select an IPO scalar-load projection
+while fresh C still passes a typed pointer. The image also registers the
+original ABI. With an explicit full registry, retain an already matching
+selection; otherwise choose the original only on an exact emitted-call match,
+identical effects and no declaration contracts requiring translation. Run
+existing packet/result adapters first. Eighteen controls pass; the same
+compiler changes retarget_shared_pending import −6→0, then the real KVM load
+rejects its caller's task_struct requirement. An ABI repair supplies no missing
+object/lifetime permission. The separate bulk cut adds 17 links, with zero
+observed calls across four counted new functions and 13 unmeasured names.

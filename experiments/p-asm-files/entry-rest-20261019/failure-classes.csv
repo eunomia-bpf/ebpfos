@@ -1,0 +1,59 @@
+phase,cause,functions
+compile,types,15
+compile,source-intake,7
+compile,codegen,6
+compile,kernel-globals,3
+compile,native-boundary,1
+driver verifier,R1 must be referenced or trusted,6
+driver verifier,Possibly NULL pointer passed to trusted arg0,2
+driver verifier,Possibly NULL pointer passed to trusted arg4,2
+driver verifier,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,2
+driver verifier,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+driver verifier,"arg#2 pointer type STRUCT iattr must point to scalar, or struct with scalar",1
+driver verifier,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",1
+driver verifier,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern '__trace_set_current_state' [254] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'bpf_jit_supports_insn' [19] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'bpf_jit_supports_percpu_insn' [11] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'bpf_jit_supports_subprog_tailcalls' [8] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'find_from_stack_cb' [11] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'hrtimer_cb_get_time' [84] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'list_lru_add_obj' [111] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'pte_mkwrite' [59] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [338] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'serial8250_get_port' [8] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'switch_mm' [355] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'thermal_zone_device_priv' [273] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'tnum_const' [49] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2,1
+driver verifier,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,1
+driver verifier,pointer store: field authority missing for func#1 type=37528 off=16 size=8,1
+final entry load,"invalid access to memory, mem_size=1 off=9 size=1",20
+final entry load,"invalid access to memory, mem_size=1 off=13 size=1",10
+final entry load,"invalid access to memory, mem_size=16 off=536870904 size=8",2
+final entry load,"6: (18) r1 = 0xffff8881024d5150       ; R1=map_value(ks=4,vs=1)
+8: (85) call pc+2
+arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+Caller passes invalid args into func#1 ('cea_set_pte')
+processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",1
+final entry load,The sequence of 8193 jumps is too complex.,1
+final entry load,"invalid access to memory, mem_size=1 off=1 size=1",1
+final entry load,"invalid access to memory, mem_size=1 off=11 size=1",1
+final entry load,"invalid access to memory, mem_size=168 off=255 size=8",1
+final entry load,"invalid access to memory, mem_size=4 off=4 size=4",1
+final entry load,"invalid access to memory, mem_size=8 off=4088 size=8",1

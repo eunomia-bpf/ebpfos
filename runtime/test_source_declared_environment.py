@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 from runtime import source
 
 
@@ -15,6 +16,11 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
                 bpf_cpu='v4',native_set=root/'selected.def',callsite_types=None,
                 native_units=None,native_inline_ir=None)
             wk=source.configure(args)
+            with patch.dict('os.environ',{'EBPFOS_NATIVE_REGISTRY':'/unrelated/registry.def'}):
+                self.assertNotIn('EBPFOS_NATIVE_REGISTRY',wk.environment())
+            args.native_registry=root/'registry.def'
+            wk=source.configure(args)
+            self.assertEqual(wk.environment()['EBPFOS_NATIVE_REGISTRY'],str(root/'registry.def'))
             self.assertEqual(wk.environment()['EBPFOS_NATIVE_SET'],str(root/'selected.def'))
             planned=wk.stages(root/'tools',root/'source.bc',root/'work')
             stages=[stage[0]for stage in planned]
@@ -28,6 +34,7 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
             self.assertEqual(wk.environment()['EBPFOS_NATIVE_SET'],'per-unit.def')
             wk.NATIVE_UNITS=None;wk.NATIVE_SET=None
             self.assertNotIn('EBPFOS_NATIVE_SET',wk.environment())
+            self.assertNotIn('EBPFOS_NATIVE_REGISTRY',wk.environment())
             self.assertNotIn('native-boundary',[stage[0]for stage in
                 wk.stages(root/'tools',root/'source.bc',root/'work')])
 

@@ -1,0 +1,255 @@
+id,function,module,previous_class,compiled,driver_admitted,prepared,cold_status,first_reason,advanced,linked,execution_hits
+1,ZSTD_dParam_getBounds,lib/zstd/decompress,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+2,__bpf_trace_alloc_vmap_area,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+3,__bpf_trace_amd_pstate_epp_perf,drivers/cpufreq,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+4,__bpf_trace_amd_pstate_perf,drivers/cpufreq,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+5,__bpf_trace_balance_dirty_pages,fs,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+6,__bpf_trace_cap_capable,security,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+7,__bpf_trace_cpuhp_multi_enter,kernel,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+8,__bpf_trace_devres,drivers/base,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+9,__bpf_trace_dma_alloc_class,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+10,__bpf_trace_dma_alloc_sgt,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+11,__bpf_trace_dma_free_class,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+12,__bpf_trace_dma_map,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+13,__bpf_trace_dma_map_sg,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+14,__bpf_trace_dma_map_sg_err,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+15,__bpf_trace_dma_unmap,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+16,__bpf_trace_dma_unmap_sg,kernel/dma,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+18,__bpf_trace_kmalloc,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+17,__bpf_trace_file_check_and_advance_wb_err,mm,emit: source_prototype_layout,True,True,native,emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0,True,False,not measured
+20,__bpf_trace_mm_migrate_pages,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+19,__bpf_trace_kmem_cache_alloc,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+21,__bpf_trace_mm_page_alloc_extfrag,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+22,__bpf_trace_mm_vmscan_direct_reclaim_begin_template,mm,emit: opaque_address_access,True,True,native,,emit: 1,False,False,not measured
+23,__bpf_trace_mm_vmscan_direct_reclaim_end_template,mm,emit: opaque_address_access,True,True,native,,emit: 1,False,False,not measured
+24,__bpf_trace_mm_vmscan_lru_isolate,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+25,__bpf_trace_mm_vmscan_lru_shrink_active,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+26,__bpf_trace_mm_vmscan_lru_shrink_inactive,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+27,__bpf_trace_pstate_sample,kernel/trace,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+28,__bpf_trace_reclaim_retry_zone,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+29,__bpf_trace_sched_compute_energy_tp,kernel/sched,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+30,__bpf_trace_signal_generate,kernel,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+31,__bpf_trace_task_prctl_unknown,kernel,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+32,__bpf_trace_vector_mod,arch/x86/kernel,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+33,__bpf_trace_xdp_bulk_tx,kernel/bpf,emit: source_prototype_layout,True,True,native,emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0,True,False,not measured
+34,__bpf_trace_xdp_cpumap_kthread,kernel/bpf,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+35,__bpf_trace_xdp_devmap_xmit,kernel/bpf,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+36,__bpf_trace_xdp_exception,kernel/bpf,emit: source_prototype_layout,True,True,native,emitted_native_contract_argument_0,native-entry: emitted_native_contract_argument_0,True,False,not measured
+37,__bpf_trace_xdp_redirect_template,kernel/bpf,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+38,__check_sticky,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'make_vfsuid' [441] section: -2,False,False,not measured
+39,__d_alloc,fs,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+40,__get_wchan,arch/x86/kernel,emit: poison_control,True,False,native,,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [338] section: -2,False,False,not measured
+41,__inode_lru_list_add,fs,emit: poison_control,True,False,native,,libbpf: failed to find BTF for extern 'list_lru_add_obj' [111] section: -2,False,False,not measured
+43,__native_set_fixmap,arch/x86/mm,emit: nonregister_argument,True,True,emitted,prepared,,True,False,not measured
+42,__mark_reg_unknown,kernel/bpf,emit: logical_argument_layout,True,True,native,,emit: 1,False,False,not measured
+44,__probestub_pstate_sample,kernel/trace,emit: native_register_limit,True,True,native,no_entry_trace_site,native-entry: no_entry_trace_site,True,False,not measured
+45,__reg_deduce_bounds,kernel/bpf,emit: logical_argument_layout,False,False,native,,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,False,False,not measured
+46,__rhltable_init_noprof,lib,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+47,__set_task_blocked,kernel,native-entry: emitted_native_contract_argument_1,False,False,native,,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO,False,False,not measured
+48,__sysvec_reboot,arch/x86/kernel,emit: poison_control,True,False,native,,Possibly NULL pointer passed to trusted arg0,False,False,not measured
+49,__update_reg32_bounds,kernel/bpf,emit: logical_argument_layout,False,False,native,,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,False,False,not measured
+50,__zone_watermark_ok,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+51,acpi_check_serial_bus_slave,drivers/acpi,native-entry: emitted_native_contract_argument_1,True,True,native,emitted_native_contract_argument_1,native-entry: emitted_native_contract_argument_1,False,False,not measured
+52,acpi_ns_get_max_depth,drivers/acpi/acpica,native-entry: emitted_native_contract_argument_2,True,True,native,emitted_native_contract_argument_2,native-entry: emitted_native_contract_argument_2,False,False,not measured
+53,acpi_platform_resource_count,drivers/acpi,native-entry: emitted_native_contract_argument_1,True,True,native,emitted_native_contract_argument_1,native-entry: emitted_native_contract_argument_1,False,False,not measured
+54,acr_mask_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+55,any_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+56,arg_join_imprecise,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+57,atkbd_reset_state,drivers/input/keyboard,emit: physical_result_register,True,True,emitted,prepared,,True,True,0
+58,atkbd_set_leds,drivers/input/keyboard,emit: physical_result_register,True,True,emitted,prepared,,True,True,not measured
+59,atomic_ptr_type_ok,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'bpf_jit_supports_insn' [19] section: -2,False,False,not measured
+60,auxv_open,fs/proc,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+61,backing_file_user_path,fs,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+62,bad_inode_get_acl,fs,emit: logical_result_layout,True,True,native,,emit: 1,False,False,not measured
+63,bpf_adj_delta_to_imm,kernel/bpf,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+64,bpf_allow_tail_call_in_subprogs,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'bpf_jit_supports_subprog_tailcalls' [8] section: -2,False,False,not measured
+65,bpf_array_get_next_key,kernel/bpf,native-entry: emitted_native_contract_argument_2,True,True,native,emitted_native_contract_argument_2,native-entry: emitted_native_contract_argument_2,False,False,not measured
+66,bpf_cpumask_clear_cpu,kernel/bpf,native-entry: emitted_native_contract_argument_1,True,True,emitted,prepared,,True,False,not measured
+67,bpf_cpumask_set_cpu,kernel/bpf,native-entry: emitted_native_contract_argument_1,True,True,emitted,prepared,,True,False,not measured
+68,bpf_explored_state,kernel/bpf,emit: source_prototype_layout,True,True,native,,emit: 1,False,False,not measured
+69,bpf_find_containing_subprog,kernel/bpf,emit: source_prototype_layout,True,True,native,,emit: 1,False,False,not measured
+70,bpf_iter_get_info,kernel/bpf,emit: logical_result_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+71,bpf_jit_binary_pack_hdr,kernel/bpf,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+72,bpf_jit_get_prog_name,kernel/bpf,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+73,bpf_link_init_sleepable,kernel/bpf,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+74,bpf_mark_reg_not_init,kernel/bpf,emit: source_prototype_layout,True,True,native,,emit: 1,False,False,not measured
+75,bpf_mark_reg_unknown_imprecise,kernel/bpf,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+76,bpf_prog_find_from_stack,kernel/bpf,emit: logical_result_layout,True,False,native,,libbpf: failed to find BTF for extern 'find_from_stack_cb' [11] section: -2,False,False,not measured
+77,bpf_prog_get_assoc_struct_ops,kernel/bpf,emit: source_prototype_layout,True,True,native,,emit: 1,False,False,not measured
+78,bpf_prog_get_target_btf,kernel/bpf,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+79,bpf_prog_load_check_attach,kernel/bpf,emit: source_prototype_layout,True,True,native,,emit: 1,False,False,not measured
+80,bpf_prog_mark_insn_arrays_ready,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'bpf_insn_array_ready' [109] section: -2,False,False,not measured
+81,bpf_struct_ops_map_get_next_key,kernel/bpf,native-entry: emitted_native_contract_argument_2,True,True,native,emitted_native_contract_argument_2,native-entry: emitted_native_contract_argument_2,False,False,not measured
+82,bpf_verifier_inlines_helper_call,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'bpf_jit_supports_percpu_insn' [11] section: -2,False,False,not measured
+83,branch_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+85,cea_set_pte,arch/x86/mm,emit: argument_register_type,True,True,emitted,prepared,,True,False,not measured
+86,cmask_show,,native-entry: emitted_native_contract_argument_2,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+84,cccr_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+87,cnt_ctl_show,arch/x86/events/amd,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+88,coerce_reg_to_size_sx,kernel/bpf,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,False,False,not measured
+89,coerce_subreg_to_size_sx,kernel/bpf,emit: logical_argument_layout,False,False,native,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",False,False,not measured
+90,count_shadow_nodes,mm,emit: poison_control,True,False,native,,R1 must be referenced or trusted,False,False,not measured
+91,cpu_idle_poll,kernel/sched,emit: physical_result_register,True,True,native,no_entry_trace_site,native-entry: no_entry_trace_site,True,False,not measured
+92,cyc_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+93,cyc_thresh_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+94,d_lru_add,fs,emit: poison_control,True,False,native,,libbpf: failed to find BTF for extern 'list_lru_add_obj' [81] section: -2,False,False,not measured
+95,d_lru_del,fs,emit: poison_control,True,False,native,,libbpf: failed to find BTF for extern 'list_lru_del_obj' [81] section: -2,False,False,not measured
+96,do_truncate,fs,emit: source_prototype_layout,True,False,native,,"arg#2 pointer type STRUCT iattr must point to scalar, or struct with scalar",False,False,not measured
+97,ebpfos_binding_prog,kernel/ebpfos,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+99,edge_show,,native-entry: emitted_native_contract_argument_2,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+98,ec_parse_io_ports,drivers/acpi,native-entry: emitted_native_contract_argument_1,True,False,native,,pointer store: field authority missing for func#1 type=37528 off=16 size=8,False,False,not measured
+100,environ_open,fs/proc,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+101,eq_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+102,escr_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+104,event_show,,native-entry: emitted_native_contract_argument_2,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+103,event_release,kernel/trace,native-entry: emitted_native_contract_argument_1,True,True,native,emitted_native_contract_argument_1,native-entry: emitted_native_contract_argument_1,False,False,not measured
+105,ex_handler_bpf,arch/x86/net,native-entry: emitted_native_contract_argument_1,True,True,emitted,prepared,,True,False,not measured
+107,fair_server_pick_task,kernel/sched,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+106,exact_lock,fs,native-entry: emitted_native_contract_argument_1,True,False,native,,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,False,False,not measured
+109,fixup_vdso_exception,arch/x86/entry/vdso,prior linked control,True,True,emitted,prepared,,False,True,0
+108,finish_no_open,fs,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,0
+110,frontend_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+111,fup_on_ptw_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+112,generic_encode_ino32_fh,fs,native-entry: emitted_native_contract_argument_1,True,True,emitted,prepared,,True,False,not measured
+113,generic_llseek_cookie,fs,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+115,generic_setlease,,emit: logical_argument_layout,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+116,get_locked_pte,mm,emit: poison_control,True,False,native,,"arg#3 pointer type PTR  must point to scalar, or struct with scalar",False,False,not measured
+114,generic_permission,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'make_vfsuid' [213] section: -2,False,False,not measured
+117,get_pipe_info,fs,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+118,getconsxy,drivers/tty/vt,native-entry: emitted_native_contract_argument_1,True,True,emitted,prepared,,True,False,not measured
+120,hrtimers_resume_local,kernel/time,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+119,handle_pte_marker,mm,emit: poison_control,True,False,native,,R1 must be referenced or trusted,False,False,not measured
+121,ht_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+122,ident_pmd_init,arch/x86/mm,native-entry: emitted_native_contract_argument_1,True,True,emitted,prepared,,True,False,not measured
+123,in_egroup_p,kernel,emit: nonregister_argument,True,True,emitted,prepared,,True,False,not measured
+124,in_group_or_capable,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'vfsgid_in_group_p' [127] section: -2,False,False,not measured
+125,in_group_p,kernel,emit: nonregister_argument,True,True,emitted,prepared,,True,False,not measured
+126,in_tx_cp_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+127,in_tx_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+128,init_func_state,kernel/bpf,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,False,False,not measured
+130,inv_show,,native-entry: emitted_native_contract_argument_2,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+129,inode_set_ctime_to_ts,fs,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+131,iput,fs,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+132,irq_domain_xlate_onecell,kernel/irq,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+133,irq_domain_xlate_onetwocell,kernel/irq,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+134,kthread_use_mm,kernel,emit: poison_control,True,False,native,,R1 must be referenced or trusted,False,False,not measured
+135,ldlat_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+137,list_lru_add_obj,mm,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+136,leave_mm,arch/x86/mm,emit: poison_control,True,False,native,,libbpf: failed to find BTF for extern 'switch_mm' [355] section: -2,False,False,not measured
+138,list_lru_del_obj,mm,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+140,map_lsapic_id,drivers/acpi,emit: result_register_type,True,True,emitted,prepared,,True,True,not measured
+139,lookup_one_common,fs,emit: logical_argument_layout,True,True,native,,emit: 1,False,False,not measured
+141,map_set_for_each_callback_args,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [49] section: -2,False,False,not measured
+142,mark_ptr_not_null_reg,kernel/bpf,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+143,mark_reg_invalid,kernel/bpf,emit: logical_argument_layout,True,True,native,,emit: 1,False,False,not measured
+144,may_create_dentry,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'from_vfsuid' [470] section: -2,False,False,not measured
+145,mem_open,fs/proc,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+146,memfd_check_seals_mmap,mm,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'shmem_mapping' [118] section: -2,False,False,not measured
+147,memfd_get_seals,mm,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'shmem_mapping' [115] section: -2,False,False,not measured
+148,metrics_clear_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+149,mktime64,kernel/time,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+150,mode_strip_sgid,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'make_vfsgid' [215] section: -2,False,False,not measured
+151,mprotect_folio_pte_batch,mm,emit: argument_register_type,True,False,native,,libbpf: failed to find BTF for extern 'pte_mkwrite' [59] section: -2,False,False,not measured
+152,mtc_period_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+153,mtc_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+154,native_set_fixmap,arch/x86/mm,emit: nonregister_argument,True,True,emitted,prepared,,True,False,not measured
+155,noretcomp_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+157,ns_to_kernel_old_timeval,kernel/time,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+156,notnt_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+158,ns_to_timespec64,kernel/time,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+159,numa_migrate_check,mm,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+160,offcore_rsp_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+161,offset_dir_llseek,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'vfs_setpos' [133] section: -2,False,False,not measured
+162,pagecache_get_page,mm,emit: poison_control,True,False,native,,Possibly NULL pointer passed to trusted arg4,False,False,not measured
+163,pagemap_open,fs/proc,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+165,pc_show,,native-entry: emitted_native_contract_argument_2,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+164,pagerange_is_ram_callback,arch/x86/mm/pat,native-entry: emitted_native_contract_argument_2,True,True,native,emitted_native_contract_argument_2,native-entry: emitted_native_contract_argument_2,False,False,not measured
+166,pe_prog_convert_ctx_access,kernel/trace,emit: source_prototype_layout,True,True,native,no_entry_trace_site,native-entry: no_entry_trace_site,True,False,not measured
+167,perf_get_event,kernel/events,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+169,pick_next_task_fair,kernel/sched,emit: poison_control,False,False,native,,Per-CPU original symbols: 3 matching storage layouts,False,False,not measured
+168,perf_mux_hrtimer_restart,kernel/events,emit: physical_result_register,True,False,native,,libbpf: failed to find BTF for extern 'hrtimer_cb_get_time' [84] section: -2,False,False,not measured
+171,pnp_eisa_id_to_string,drivers/pnp,native-entry: emitted_native_contract_argument_1,False,False,native,,"{""bindings"":[],""native_kernel_storage"":true}",False,False,not measured
+170,pidfd_pid,fs,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+172,pnpacpi_count_resources,drivers/pnp/pnpacpi,native-entry: emitted_native_contract_argument_1,True,True,native,emitted_native_contract_argument_1,native-entry: emitted_native_contract_argument_1,False,False,not measured
+174,proc_int_conv,kernel,emit: native_register_limit,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+173,proc_alloc_inode,fs/proc,emit: poison_control,True,False,native,,R1 must be referenced or trusted,False,False,not measured
+175,proc_uint_conv,kernel,emit: native_register_limit,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+176,psb_period_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+177,pt_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+178,ptm_unix98_lookup,drivers/tty,emit: logical_argument_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+179,pts_unix98_lookup,drivers/tty,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'devpts_get_priv' [138] section: -2,False,False,not measured
+180,ptw_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+181,pwr_evt_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+182,rand_en_show,arch/x86/events/amd,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+183,rcu_momentary_eqs,kernel/rcu,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+184,rcu_softirq_qs,kernel/rcu,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+185,rcutree_report_cpu_dead,kernel/rcu,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+186,ref_ctr_offset_show,kernel/events,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+187,regs_refine_cond_op,kernel/bpf,emit: logical_argument_layout,False,False,native,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",False,False,not measured
+188,remap_pfn_range,mm,emit: nonregister_argument,True,True,emitted,prepared,,True,False,not measured
+189,retprobe_show,kernel/events,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+190,rtc_tm_to_ktime,drivers/rtc,emit: nonregister_argument,False,False,native,,/workspaces/repository/kernel/drivers/rtc/lib.c:182:37: in function rtc_tm_to_ktime i64 (ptr): unsupported dynamic stack allocation,False,False,not measured
+191,sched_cpu_wait_empty,kernel/sched,emit: poison_control,True,False,native,,libbpf: failed to find BTF for extern '__trace_set_current_state' [254] section: -2,False,False,not measured
+192,select_idle_core,kernel/sched,native-entry: emitted_native_contract_argument_2,True,True,native,,emit: 1,False,False,not measured
+193,serial8250_suspend,drivers/tty/serial/8250,emit: argument_register_type,True,False,native,,libbpf: failed to find BTF for extern 'serial8250_get_port' [8] section: -2,False,False,not measured
+194,serio_match_port,drivers/input/serio,emit: outer emit rc1; inner command rc0; root cause unresolved,True,True,emitted,prepared,,True,False,not measured
+195,set_callee_state,kernel/bpf,emit: logical_argument_layout,True,True,emitted,prepared,,True,True,not measured
+196,set_loop_callback_state,kernel/bpf,emit: source_prototype_layout,True,True,native,,emit: 1,False,False,not measured
+197,set_task_work_schedule_callback_state,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,False,False,not measured
+198,set_timer_callback_state,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,False,False,not measured
+199,set_user_ringbuf_callback_state,kernel/bpf,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,False,False,not measured
+200,setattr_should_drop_sgid,fs,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'make_vfsgid' [213] section: -2,False,False,not measured
+201,shmem_alloc_inode,mm,emit: poison_control,True,False,native,,R1 must be referenced or trusted,False,False,not measured
+202,shmem_create,mm,emit: logical_argument_layout,True,True,native,,emit: 1,False,False,not measured
+203,shmem_file_open,mm,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'generic_file_open' [731] section: -2,False,False,not measured
+204,shmem_writeout,mm,emit: logical_argument_layout,True,True,native,,emit: 1,False,False,not measured
+205,show_map,fs/proc,native-entry: emitted_native_contract_argument_1,True,True,native,emitted_native_contract_argument_1,native-entry: emitted_native_contract_argument_1,False,False,not measured
+206,simple_inode_init_ts,fs,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+207,simple_open,fs,emit: source_prototype_layout,True,True,emitted,prepared,,True,True,0
+208,simple_setattr,fs,emit: logical_argument_layout,True,True,native,,emit: 1,False,False,not measured
+209,simple_transaction_release,fs,emit: source_prototype_layout,True,True,emitted,prepared,,True,True,not measured
+210,simple_write_begin,fs,emit: native_register_limit,True,False,native,,Possibly NULL pointer passed to trusted arg4,False,False,not measured
+211,smp_stop_nmi_callback,arch/x86/kernel,emit: poison_control,True,False,native,,Possibly NULL pointer passed to trusted arg0,False,False,not measured
+212,snoop_rsp_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+213,swfilt_show,arch/x86/events/amd,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+214,switch_mm,arch/x86/mm,emit: poison_control,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+215,tgid_pidfd_to_pid,fs/proc,emit: source_prototype_layout,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+216,thermal_get_trend,drivers/acpi,emit: opaque_address_access,True,False,native,,libbpf: failed to find BTF for extern 'thermal_zone_device_priv' [273] section: -2,False,False,not measured
+217,timespec64_add_safe,kernel/time,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+218,tnum_add,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+219,tnum_and,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+220,tnum_arshift,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+221,tnum_bswap16,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+222,tnum_bswap32,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+223,tnum_bswap64,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+224,tnum_cast,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+225,tnum_clear_subreg,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+226,tnum_const,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+227,tnum_const_subreg,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+228,tnum_intersect,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+229,tnum_lshift,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+230,tnum_mul,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+231,tnum_neg,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+232,tnum_or,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+233,tnum_range,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+234,tnum_rshift,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+235,tnum_sub,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+236,tnum_subreg,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+237,tnum_union,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+238,tnum_with_subreg,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+239,tnum_xor,kernel/bpf,emit: native_omits_used_formal,True,True,native,,emit: 1,False,False,not measured
+240,tracefs_alloc_inode,fs/tracefs,emit: poison_control,True,False,native,,R1 must be referenced or trusted,False,False,not measured
+241,tracing_open_generic,kernel/trace,emit: source_prototype_layout,True,True,native,no_entry_trace_site,native-entry: no_entry_trace_site,True,False,not measured
+242,trackpoint_sync,drivers/input/mouse,emit: physical_result_register,True,True,emitted,prepared,,True,True,not measured
+243,trackpoint_update_bit,drivers/input/mouse,emit: physical_result_register,True,True,emitted,prepared,,True,True,0
+245,umask_show,,native-entry: emitted_native_contract_argument_2,False,False,native,,ambiguous configured C source recipes,False,False,not measured
+246,update_persistent_clock64,arch/x86/kernel,emit: native_omits_used_formal,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+244,tsc_show,arch/x86/events/intel,native-entry: emitted_native_contract_argument_2,True,True,emitted,prepared,,True,False,not measured
+248,vfs_symlink,fs,emit: logical_argument_layout,False,False,native,,bpf_full_fences lowered=0 functions=0 scratch_bytes=0,False,False,not measured
+247,user_page_pipe_buf_try_steal,fs,emit: poison_control,True,True,emitted,prepared,,True,True,not measured
+249,vfsgid_in_group_p,fs,emit: nonregister_argument,True,True,emitted,prepared,,True,False,not measured
+250,vgacon_build_attr,drivers/video/console,emit: native_register_limit,True,True,native,,emit: 1,False,False,not measured
+251,vma_interval_tree_subtree_search,mm,emit: no closed roots remain,True,True,native,replacement_result_not_scalar_or_void,native-entry: replacement_result_not_scalar_or_void,True,False,not measured
+252,workingset_update_node,mm,emit: poison_control,False,False,native,,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":26078,""storage_view"":true,""symbol"":""vmemmap_base"",""value"":76156,""var"":76995},{""status"":""missing or ambiguous image VAR"",""symbol"":""phys_base""},{""status"":""typed kernel symbol"",""storage"":26078,""storage_view"":true,""symbol"":""page_offset_base"",""value"":76156,""var"":65202},{""status"":""typed kernel symbol"",""storage"":63174,""storage_view"":false,""symbol"":""shadow_nodes"",""value"":63174,""var"":71270}],""native_kernel_storage"":true}",False,False,not measured
+253,zext_32_to_64,kernel/bpf,emit: logical_argument_layout,False,False,native,,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,False,False,not measured
+254,zstd_reset_dstream,lib/zstd,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_reset' [106] section: -2,False,False,not measured

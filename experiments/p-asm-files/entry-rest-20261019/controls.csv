@@ -1,0 +1,8 @@
+suite,checks,rc,scope
+source retention,60,0,"60 host controls pass: constant-call ABI, numeric input domain, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO"
+source-aware ABI choices,18,0,source ABI views: 18 positive/negative and idempotence controls passed
+shared source orchestration,13,0,".............
+----------------------------------------------------------------------
+Ran 13 tests in 0.259s
+
+OK"

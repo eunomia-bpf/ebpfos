@@ -1,0 +1,16 @@
+previous_class,functions,compiled,driver_admitted,advanced,prepared,newly_linked
+emit: argument_register_type,3,3,1,1,1,0
+emit: logical_argument_layout,37,30,16,10,9,9
+emit: logical_result_layout,3,3,2,1,0,0
+emit: native_omits_used_formal,30,29,29,0,0,0
+emit: native_register_limit,43,41,40,1,0,0
+emit: no closed roots remain,1,1,1,1,0,0
+emit: nonregister_argument,7,6,6,6,6,0
+emit: opaque_address_access,3,3,2,0,0,0
+emit: outer emit rc1; inner command rc0; root cause unresolved,1,1,1,1,1,0
+emit: physical_result_register,6,6,5,5,4,4
+emit: poison_control,30,17,1,1,1,1
+emit: result_register_type,1,1,1,1,1,1
+emit: source_prototype_layout,31,31,22,16,2,2
+native-entry: emitted_native_contract_argument_1,15,13,11,6,6,0
+native-entry: emitted_native_contract_argument_2,42,36,36,31,31,0

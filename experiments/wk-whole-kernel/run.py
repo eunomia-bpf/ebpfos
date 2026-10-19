@@ -32,6 +32,7 @@ CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 DEFAULT_KERNEL_BUILD = None  # Whole-image measurements default to canonical KVM.
 KERNEL_BUILD = None
 NATIVE_SET = None
+NATIVE_REGISTRY = None
 FROZEN_STAGES = None
 BPF_CPU = None
 CACHE = None
@@ -148,7 +149,7 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES
+    global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES
     SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(
         args, identity, source_btf=CANONICAL/'vmlinux.btf')
     requested_cpu = getattr(args,"bpf_cpu",None)
@@ -164,6 +165,10 @@ def configure_image(args, identity=None):
     if native_set is None and identity is not None:
         native_set = identity.get('native_set')
     NATIVE_SET = Path(native_set).resolve() if native_set else None
+    registry = getattr(args, 'native_registry', None)
+    if registry is None and identity is not None:
+        registry = identity.get('native_registry')
+    NATIVE_REGISTRY = Path(registry).resolve() if registry else None
     def option(name):
         return getattr(args, name, None) or (identity.get(name) if identity else None)
     preparation = option('native_preparation_set')
@@ -458,7 +463,7 @@ def environment():
     # Native imports are explicitly selected for one registered L1 image.
     # An inherited variable must not alter a stock or historical preparation.
     env = {name:value for name,value in os.environ.items()
-           if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR')}
+           if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR', 'EBPFOS_NATIVE_REGISTRY')}
     env = dict(env, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
@@ -466,6 +471,8 @@ def environment():
     env = SOURCE_CALLSITE_TYPES.environment(env)
     if NATIVE_SET:
         env['EBPFOS_NATIVE_SET'] = str(NATIVE_SET)
+        if NATIVE_REGISTRY:
+            env['EBPFOS_NATIVE_REGISTRY'] = str(NATIVE_REGISTRY)
     return NATIVE_UNITS.environment(env) if NATIVE_UNITS else env
 
 
@@ -1397,6 +1404,9 @@ def run_once(args):
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     if native_input:
         identities['native-set.def'] = digest(native_input)
+        if NATIVE_REGISTRY:
+            identities['native-registry.def'] = digest(NATIVE_REGISTRY)
+            packed(run/'native-registry.def.gz', NATIVE_REGISTRY.read_bytes())
         if NATIVE_PREPARATION_SET:
             identities['native-preparation.def'] = digest(preparation_input)
         if NATIVE_UNITS:
@@ -1414,6 +1424,7 @@ def run_once(args):
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         native_set=str(NATIVE_SET) if NATIVE_SET else None,
+        native_registry=str(NATIVE_REGISTRY) if NATIVE_REGISTRY else None,
         source_callsite_types=str(SOURCE_CALLSITE_TYPES.path) if SOURCE_CALLSITE_TYPES.path else None,
         native_preparation_set=str(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None,
         native_boundary_data=str(NATIVE_UNITS.data_path) if NATIVE_UNITS else None,
@@ -1747,6 +1758,7 @@ def main():
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument("--bpf-cpu",choices=("v3","v4"),help="BPF ISA; new L1 builds default to v4, canonical and legacy resumes to v3")
     p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
+    p.add_argument('--native-registry', type=Path, help='full matching-image registrations for source-aware original ABI choices')
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')

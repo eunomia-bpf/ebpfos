@@ -1,0 +1,6 @@
+function,version,slot,rc
+atkbd_reset_state,1,12,0
+fixup_vdso_exception,1,0,0
+finish_no_open,1,14,0
+simple_open,1,15,0
+trackpoint_update_bit,1,13,0

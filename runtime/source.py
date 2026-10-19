@@ -116,6 +116,16 @@ def configure(args):
     wk=importlib.util.module_from_spec(spec);sys.modules[spec.name]=wk;spec.loader.exec_module(wk)
     wk.ROOT=ROOT;wk.TOOLS=ROOT/'tools/componentizer';wk.KERNEL_BUILD=args.btf.resolve().parent
     wk.BPF_CPU=args.bpf_cpu;wk.CACHE=None;wk.NATIVE_SET=args.native_set.resolve()
+    registry=getattr(args,'native_registry',None)
+    wk.NATIVE_REGISTRY=registry.resolve()if registry else None
+    original_environment=wk.environment
+    def boundary_environment():
+        env=original_environment()
+        env.pop('EBPFOS_NATIVE_REGISTRY',None)
+        if registry and 'EBPFOS_NATIVE_SET'in env:
+            env['EBPFOS_NATIVE_REGISTRY']=str(registry.resolve())
+        return env
+    wk.environment=boundary_environment
     wk.image_binary=lambda:args.image.resolve()
     inline=native_inline_input(args)
     if inline is not None:wk.native_inline_ir=lambda build=None:inline
@@ -268,6 +278,8 @@ def prepare(args,rows):
         '--discard-intermediates','--work',args.work/'entry','--out',args.out/'entry']
     inline=native_inline_input(args)
     if inline is not None:command+=['--native-inline-ir',inline]
+    registry=getattr(args,'native_registry',None)
+    if registry is not None:command+=['--native-registry',registry]
     execute(args.out/'prepare-command.json.gz',command)
     return read(args.out/'entry/functions.json.gz')
 
@@ -299,6 +311,8 @@ def main():
     for name in ['compiler-tools','runtime-tools','btf','image','native-set','work','out']:
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compiler-source',type=Path,default=ROOT/'experiments/wk-whole-kernel')
+    parser.add_argument('--native-registry',type=Path,
+                        help='full matching-image registrations; permit checked original ABIs for fresh source calls')
     parser.add_argument('--runtime-source',type=Path,default=RT)
     for name in ['native-units','callsite-types','runtime-inputs','scheduler-load','commands','runtime-out','workload']:
         parser.add_argument('--'+name,type=Path)

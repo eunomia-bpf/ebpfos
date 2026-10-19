@@ -1,0 +1,82 @@
+function,previous_class,cold_status,new_preparation,new_reason,linked
+__bpf_trace_file_check_and_advance_wb_err,emit: source_prototype_layout,emitted_native_contract_argument_0,native,native-entry: emitted_native_contract_argument_0,False
+__bpf_trace_xdp_bulk_tx,emit: source_prototype_layout,emitted_native_contract_argument_0,native,native-entry: emitted_native_contract_argument_0,False
+__bpf_trace_xdp_exception,emit: source_prototype_layout,emitted_native_contract_argument_0,native,native-entry: emitted_native_contract_argument_0,False
+__native_set_fixmap,emit: nonregister_argument,prepared,emitted,,False
+__probestub_pstate_sample,emit: native_register_limit,no_entry_trace_site,native,native-entry: no_entry_trace_site,False
+acr_mask_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+any_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+atkbd_reset_state,emit: physical_result_register,prepared,emitted,,True
+atkbd_set_leds,emit: physical_result_register,prepared,emitted,,True
+auxv_open,emit: logical_argument_layout,prepared,emitted,,True
+backing_file_user_path,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+bpf_cpumask_clear_cpu,native-entry: emitted_native_contract_argument_1,prepared,emitted,,False
+bpf_cpumask_set_cpu,native-entry: emitted_native_contract_argument_1,prepared,emitted,,False
+bpf_iter_get_info,emit: logical_result_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+bpf_jit_binary_pack_hdr,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+bpf_jit_get_prog_name,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+bpf_mark_reg_unknown_imprecise,emit: logical_argument_layout,prepared,emitted,,True
+bpf_prog_get_target_btf,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+branch_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+cccr_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+cea_set_pte,emit: argument_register_type,prepared,emitted,,False
+cnt_ctl_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+cpu_idle_poll,emit: physical_result_register,no_entry_trace_site,native,native-entry: no_entry_trace_site,False
+cyc_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+cyc_thresh_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+ebpfos_binding_prog,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+environ_open,emit: logical_argument_layout,prepared,emitted,,True
+eq_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+escr_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+ex_handler_bpf,native-entry: emitted_native_contract_argument_1,prepared,emitted,,False
+finish_no_open,emit: logical_argument_layout,prepared,emitted,,True
+frontend_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+fup_on_ptw_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+generic_encode_ino32_fh,native-entry: emitted_native_contract_argument_1,prepared,emitted,,False
+generic_llseek_cookie,emit: logical_argument_layout,prepared,emitted,,True
+get_pipe_info,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+getconsxy,native-entry: emitted_native_contract_argument_1,prepared,emitted,,False
+ht_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+ident_pmd_init,native-entry: emitted_native_contract_argument_1,prepared,emitted,,False
+in_egroup_p,emit: nonregister_argument,prepared,emitted,,False
+in_group_p,emit: nonregister_argument,prepared,emitted,,False
+in_tx_cp_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+in_tx_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+ldlat_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+map_lsapic_id,emit: result_register_type,prepared,emitted,,True
+mark_ptr_not_null_reg,emit: logical_argument_layout,prepared,emitted,,True
+mem_open,emit: logical_argument_layout,prepared,emitted,,True
+metrics_clear_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+mtc_period_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+mtc_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+native_set_fixmap,emit: nonregister_argument,prepared,emitted,,False
+noretcomp_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+notnt_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+offcore_rsp_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+pagemap_open,emit: logical_argument_layout,prepared,emitted,,True
+pe_prog_convert_ctx_access,emit: source_prototype_layout,no_entry_trace_site,native,native-entry: no_entry_trace_site,False
+perf_get_event,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+pidfd_pid,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+psb_period_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+pt_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+ptm_unix98_lookup,emit: logical_argument_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+ptw_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+pwr_evt_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+rand_en_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+ref_ctr_offset_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+remap_pfn_range,emit: nonregister_argument,prepared,emitted,,False
+retprobe_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+serio_match_port,emit: outer emit rc1; inner command rc0; root cause unresolved,prepared,emitted,,False
+set_callee_state,emit: logical_argument_layout,prepared,emitted,,True
+simple_open,emit: source_prototype_layout,prepared,emitted,,True
+simple_transaction_release,emit: source_prototype_layout,prepared,emitted,,True
+snoop_rsp_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+swfilt_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+tgid_pidfd_to_pid,emit: source_prototype_layout,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False
+tracing_open_generic,emit: source_prototype_layout,no_entry_trace_site,native,native-entry: no_entry_trace_site,False
+trackpoint_sync,emit: physical_result_register,prepared,emitted,,True
+trackpoint_update_bit,emit: physical_result_register,prepared,emitted,,True
+tsc_show,native-entry: emitted_native_contract_argument_2,prepared,emitted,,False
+user_page_pipe_buf_try_steal,emit: poison_control,prepared,emitted,,True
+vfsgid_in_group_p,emit: nonregister_argument,prepared,emitted,,False
+vma_interval_tree_subtree_search,emit: no closed roots remain,replacement_result_not_scalar_or_void,native,native-entry: replacement_result_not_scalar_or_void,False

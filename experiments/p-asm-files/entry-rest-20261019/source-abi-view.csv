@@ -1,0 +1,2 @@
+function,before_import_rc,after_import_rc,same_compiler,old_target,chosen_target,flags,compiled,driver_admitted,new_stop,prepared,binding_class_advanced,new_body_admissions,new_links
+__set_task_blocked,-6,0,True,__ebpfos_native_loads_retarget_shared_pending,retarget_shared_pending,KF_DESTRUCTIVE,True,False,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",native,1,0,0

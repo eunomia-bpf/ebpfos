@@ -45,6 +45,7 @@
 #include "idioms/user_address_values.h"
 #include "plan/koperation_result.h"
 #include "native_set/declarations.h"
+#include "native_set/source_abi_views.h"
 #include "native_set/call_declarations.h"
 #include "native_set/variadic_word_calls.h"
 #include "native_set/register_results.h"
@@ -856,6 +857,14 @@ struct NativeSet : PassInfoMixin<NativeSet> {
             pendingSymbols.insert(mapping.second);
         }
     unsigned deferredInitializers=0;
+    // Existing packet, result and constant-formal adapters get first choice.
+    // A fresh C ABI is an alternative only after those consumers have run.
+    if(const char *registry=std::getenv("EBPFOS_NATIVE_REGISTRY"))
+      ebpfos::native_set::sourceABIViews(module,list,
+          ebpfos::native_set::read(registry,false),types.image,
+          [&](Function &function,const btf_type *prototype) {
+            return matches(types,function,prototype);
+          });
     // Validate each selected source before deleting any bodies. A previous
     // metadata record does not substitute for the actual image prototype.
     for(auto &mapping:list.sources) {
