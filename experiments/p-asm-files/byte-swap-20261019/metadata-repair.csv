@@ -1,0 +1,2 @@
+path,old_source,new_source,old_sha256,new_sha256,scope
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/runtime-inputs.json,/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/framework/experiments/rt-live,/workspaces/repository/experiments/rt-live,10f8e9d5ac212b2a0a9f2ae0f286d3707567e1dbafcb5a575de12edfc4ea70f4,9e0de263aab45edc7c7b54b1ed54f8b4fb6b47a7ef21bf62b8f1d606e4b108c9,next-run metadata only;original execution identities unchanged;34 retained files rehashed

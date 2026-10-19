@@ -30,6 +30,6 @@ path,sha256,readback
 /workspaces/repository/.build/p-native-permissions-20261019/byte-swap/names,15a29ded2ad2148205de1198771a4868552ea8e911e1fafc2c2935d9165c70ca,1
 /workspaces/repository/.build/p-native-permissions-20261019/byte-swap/native-set.def,998211fcbd7e44072be9a63c1afd2edd2a98eadd91301a45a08d00f43b32dd44,1
 /workspaces/repository/.build/p-native-permissions-20261019/byte-swap/record-family,92c9452a8b603471f3d5723dfaf29ef932b309c4993fecca60759e851ab14169,1
-/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/retained-hashes.json,dafb703bc25d638d502e841f233206bc481c326decba2cdc35c3f3fb685effde,1
-/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/runtime-inputs.json,10f8e9d5ac212b2a0a9f2ae0f286d3707567e1dbafcb5a575de12edfc4ea70f4,1
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/retained-hashes.json,5fba314e64200d4f2bf4ee437b407177308684b76e66f119b38bf3c52f7b3464,1
+/workspaces/repository/.build/p-native-permissions-20261019/byte-swap/runtime-inputs.json,9e0de263aab45edc7c7b54b1ed54f8b4fb6b47a7ef21bf62b8f1d606e4b108c9,1
 /workspaces/repository/.build/p-native-permissions-20261019/byte-swap/workload.sh,e16ea6d0849cc08db4f3ba1f2fdf3e180496e9c0eb71bbf771c0826dba60bc1f,1
