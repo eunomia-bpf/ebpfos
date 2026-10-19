@@ -1,0 +1,10 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+__x64_sys_unshare,emitted,,,,,
+__x64_sys_dup3,emitted,,,,,
+__x64_sys_mseal,emitted,,,,,
+__x64_sys_munmap,emitted,,,,,
+complete_with_flags,emitted,,,,,
+tty_unlock,emitted,,,,,
+tty_unlock_slave,emitted,,,,,
+tty_write_lock,emitted,,,,,
+input_seq_stop,emitted,,,,,

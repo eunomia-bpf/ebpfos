@@ -86,7 +86,7 @@ int main(int argc, char **argv) {
  samples << "function,job,window,cpu,sample,ns,context_switched,pid_tgid,arg0,arg1,arg2,arg3,arg4,result,child_calls,child_ns\n";
  counts << "function,job,window,cpu,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained\n";
  jobs << "job,window,begin_ns,end_ns,duration_ns,rc\n"; misses << "function,program_id,recursion_misses\n";
- signatures << "function,argument_count,pointer_mask,result_pointer,sampling_period,arg0_mask,arg1_mask,arg2_mask,arg3_mask,arg4_mask,result_mask\n";
+ signatures << "function,argument_count,pointer_mask,result_pointer,sampling_period,arg0_mask,arg1_mask,arg2_mask,arg3_mask,arg4_mask,result_mask,input_mode\n";
  std::vector<ScaleFunction> functions;
  for (auto &value : *parsed->getAsArray()) {
   auto *row = value.getAsObject(); if (!row) return 6;
@@ -98,7 +98,7 @@ int main(int argc, char **argv) {
   }
   auto cfg = signature(types, f.c.name, physical);
   btf__free(physical);
-  if (auto *roles = row->getObject("argument_roles")) {
+  if (auto *roles = row->getObject("argument_roles"); roles && !cfg.frame_arguments) {
    if (roles->getInteger("argc") != cfg.argc) return 8;
    unsigned unused = roles->getInteger("unused_mask").value_or(0);
    unsigned memory = roles->getInteger("memory_mask").value_or(0);
@@ -108,7 +108,7 @@ int main(int argc, char **argv) {
   }
   if (auto period = row->getInteger("sampling_period")) cfg.period = *period;
   signatures << f.c.name << ',' << cfg.argc << ',' << cfg.pointers << ',' << cfg.result_pointer << ',' << cfg.period;
-  for (auto mask : cfg.masks) signatures << ',' << mask; signatures << ',' << cfg.result_mask << '\n';
+  for (auto mask : cfg.masks) signatures << ',' << mask; signatures << ',' << cfg.result_mask << ',' << (cfg.frame_arguments ? "x86_syscall_first_five_words" : "native_argument_words") << '\n';
   bool prepared = row->getString("status") == "emitted"; int cold = 0, switched = 0;
   if (!native && prepared) {
    f.c.ip = *row->getObject("site")->getInteger("trace_address");
@@ -155,7 +155,7 @@ int main(int argc, char **argv) {
  if (const char *jobs = getenv("SCALE_EXTRA_JOB")) {
   std::istringstream extra(jobs); std::string job;
   while (std::getline(extra, job, ','))
-   work.push_back({job, job == "admission" ? "/bpf-admission" : std::string("/scale-workload ")+job});
+   work.push_back({job, job == "admission" ? "/bpf-admission" : job == "taskcalls" ? "/scale-task-calls" : std::string("/scale-workload ")+job});
  }
  unsigned sequence = 0;
  unsigned rounds = getenv("SCALE_ROUNDS") ? strtoul(getenv("SCALE_ROUNDS"), nullptr, 10) : 5;

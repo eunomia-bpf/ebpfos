@@ -30,7 +30,7 @@ def main():
     p.add_argument('--argument-role-tool', type=Path, help='derive observation classes from original and prepared IR; native entries only')
     p.add_argument('--domain', choices=['native-entry', 'task'], default='native-entry')
     p.add_argument('--only-job', choices=['files','pipes','processes','memory','syscalls','devices','perf','controls','serial-controls','serio','witnesses','percpu','timers','jit','faultreads','jitpack','balance','signals'])
-    p.add_argument('--extra-job', action='append', default=[], choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission','signals','tmpfs'], help='append a focused job; repeat for separate windows')
+    p.add_argument('--extra-job', action='append', default=[], choices=['controls','serial-controls','serio','witnesses','percpu','timers','faultreads','jitpack','admission','signals','tmpfs','taskcalls'], help='append a focused job; repeat for separate windows')
     p.add_argument('--arm', action='append', choices=['native-plain', 'compiled-plain', 'native-observed', 'compiled-observed'])
     a = p.parse_args()
     if a.argument_role_tool and a.domain != 'native-entry':
@@ -89,7 +89,8 @@ def main():
                ('scheduler-load', ROOT/'experiments/rt-live/scheduler_load.c')]
     if 'admission' in a.extra_job:
         clients.append(('bpf-admission', ROOT/'experiments/rt-live/workloads/bpf-admission.c'))
-    if a.domain == 'task': clients.append(('scale-task-calls', HERE/'scale_task_calls.cpp'))
+    if a.domain == 'task' or 'taskcalls' in a.extra_job:
+        clients.append(('scale-task-calls', HERE/'scale_task_calls.cpp'))
     for label, source in clients:
         driver = 'clang++-18' if source.suffix == '.cpp' else 'gcc'
         headers = ['-I'+str(ROOT/'kernel/tools/include/uapi')] if label == 'bpf-admission' else []
@@ -120,7 +121,7 @@ def main():
         clock='CLOCK_MONOTONIC / bpf_ktime_get_ns; actual TSC clocksource checked by shared KVM transport',
         input_classes=('first five x86-64 syscall words read from actual BTF pt_regs offsets; fixture mapping and bytes checked separately' if a.domain == 'task' else
                        ('up to five actual argument register words; unused in both IRs ignored; memory/NULL-only pointers use NULL state; numerical or unresolved addresses retain full words; pointer contents not equated' if a.argument_role_tool else
-                        'exact first five scalar or compiler address words; other pointers normalized to NULL/non-NULL; pointer contents not equated')),
+                        'actual image pt_regs first five x86-64 syscall words when present; otherwise exact first five scalar or compiler address words; other pointers normalized to NULL/non-NULL; remaining pointer contents not equated')),
         samples_per_cpu_window=128, sampling=('every task entry, then uniform completed-call reservoir' if a.domain == 'task' else
                                              'per-function manifest period (default eight), then uniform completed-call reservoir'),
         no_return='no completed span; remains in coverage and end-to-end timing',

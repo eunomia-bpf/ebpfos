@@ -1,0 +1,9 @@
+repeat,function,matched_classes,native_samples,compiled_samples,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio
+repeat-00,complete_with_flags,13,229,292,2270.0,2475.0,205.0,1.0903083700440528
+repeat-00,tty_unlock,3,21,24,40,40.0,0.0,1.0
+repeat-00,tty_unlock_slave,6,9,9,130.0,210.0,80.0,1.6153846153846154
+repeat-00,tty_write_lock,3,384,384,280.0,100.0,-180.0,0.35714285714285715
+repeat-01,complete_with_flags,11,292,283,985.0,1020.0,35.0,1.0355329949238579
+repeat-01,tty_unlock,3,21,24,40,45.0,5.0,1.125
+repeat-01,tty_unlock_slave,6,9,9,135.0,207.5,72.5,1.537037037037037
+repeat-01,tty_write_lock,3,384,384,70.0,90.0,20.0,1.2857142857142858

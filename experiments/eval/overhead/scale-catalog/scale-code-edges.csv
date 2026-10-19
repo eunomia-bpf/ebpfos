@@ -1,0 +1,69 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+complete_with_flags,repeat-00,compiled-observed,native,0xffffffff81216b9b,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+complete_with_flags,repeat-00,compiled-observed,native,0xffffffff81216bb5,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+complete_with_flags,repeat-00,compiled-observed,native,0xffffffff81216bc6,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+complete_with_flags,repeat-00,compiled-observed,compiled,0xffffffffa0003fbd,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+complete_with_flags,repeat-00,compiled-observed,compiled,0xffffffffa0003fda,call   0xffffffff81216820,swake_up_locked,1,0,0
+complete_with_flags,repeat-00,compiled-observed,compiled,0xffffffffa0003fe5,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+complete_with_flags,repeat-00,compiled-plain,native,0xffffffff81216b9b,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+complete_with_flags,repeat-00,compiled-plain,native,0xffffffff81216bb5,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+complete_with_flags,repeat-00,compiled-plain,native,0xffffffff81216bc6,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+complete_with_flags,repeat-00,compiled-plain,compiled,0xffffffffa0001281,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+complete_with_flags,repeat-00,compiled-plain,compiled,0xffffffffa000129e,call   0xffffffff81216820,swake_up_locked,1,0,0
+complete_with_flags,repeat-00,compiled-plain,compiled,0xffffffffa00012a9,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+complete_with_flags,repeat-01,compiled-observed,native,0xffffffff81216b9b,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+complete_with_flags,repeat-01,compiled-observed,native,0xffffffff81216bb5,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+complete_with_flags,repeat-01,compiled-observed,native,0xffffffff81216bc6,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+complete_with_flags,repeat-01,compiled-observed,compiled,0xffffffffa0003fb9,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+complete_with_flags,repeat-01,compiled-observed,compiled,0xffffffffa0003fd6,call   0xffffffff81216820,swake_up_locked,1,0,0
+complete_with_flags,repeat-01,compiled-observed,compiled,0xffffffffa0003fe1,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+complete_with_flags,repeat-01,compiled-plain,native,0xffffffff81216b9b,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+complete_with_flags,repeat-01,compiled-plain,native,0xffffffff81216bb5,call   ffffffff81216820 <swake_up_locked>,swake_up_locked,0,0,0
+complete_with_flags,repeat-01,compiled-plain,native,0xffffffff81216bc6,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+complete_with_flags,repeat-01,compiled-plain,compiled,0xffffffffa000127d,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+complete_with_flags,repeat-01,compiled-plain,compiled,0xffffffffa000129a,call   0xffffffff81216820,swake_up_locked,1,0,0
+complete_with_flags,repeat-01,compiled-plain,compiled,0xffffffffa00012a5,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+tty_unlock_slave,repeat-00,compiled-observed,native,0xffffffff81320f52,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock_slave,repeat-00,compiled-observed,native,0xffffffff81320f5b,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock_slave,repeat-00,compiled-observed,compiled,0xffffffffa0005c48,call   0xffffffff8131fa00,tty_unlock,1,0,0
+tty_unlock_slave,repeat-00,compiled-plain,native,0xffffffff81320f52,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock_slave,repeat-00,compiled-plain,native,0xffffffff81320f5b,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock_slave,repeat-00,compiled-plain,compiled,0xffffffffa0001a58,call   0xffffffff8131fa00,tty_unlock,1,0,0
+tty_unlock_slave,repeat-01,compiled-observed,native,0xffffffff81320f52,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock_slave,repeat-01,compiled-observed,native,0xffffffff81320f5b,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock_slave,repeat-01,compiled-observed,compiled,0xffffffffa0005c4c,call   0xffffffff8131fa00,tty_unlock,1,0,0
+tty_unlock_slave,repeat-01,compiled-plain,native,0xffffffff81320f52,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock_slave,repeat-01,compiled-plain,native,0xffffffff81320f5b,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock_slave,repeat-01,compiled-plain,compiled,0xffffffffa0001a64,call   0xffffffff8131fa00,tty_unlock,1,0,0
+tty_write_lock,repeat-00,compiled-observed,native,0xffffffff81321987,call   ffffffff8162e1b0 <mutex_trylock>,mutex_trylock,0,0,0
+tty_write_lock,repeat-00,compiled-observed,native,0xffffffff813219b4,call   ffffffff81630780 <__mutex_lock_interruptible_slowpath>,__mutex_lock_interruptible_slowpath,0,0,0
+tty_write_lock,repeat-00,compiled-observed,compiled,0xffffffffa0006b03,call   0xffffffff8162e1b0,mutex_trylock,1,0,0
+tty_write_lock,repeat-00,compiled-observed,compiled,0xffffffffa0006b1d,call   0xffffffff81630760,mutex_lock_interruptible,1,0,0
+tty_write_lock,repeat-00,compiled-plain,native,0xffffffff81321987,call   ffffffff8162e1b0 <mutex_trylock>,mutex_trylock,0,0,0
+tty_write_lock,repeat-00,compiled-plain,native,0xffffffff813219b4,call   ffffffff81630780 <__mutex_lock_interruptible_slowpath>,__mutex_lock_interruptible_slowpath,0,0,0
+tty_write_lock,repeat-00,compiled-plain,compiled,0xffffffffa0001ebb,call   0xffffffff8162e1b0,mutex_trylock,1,0,0
+tty_write_lock,repeat-00,compiled-plain,compiled,0xffffffffa0001ed5,call   0xffffffff81630760,mutex_lock_interruptible,1,0,0
+tty_write_lock,repeat-01,compiled-observed,native,0xffffffff81321987,call   ffffffff8162e1b0 <mutex_trylock>,mutex_trylock,0,0,0
+tty_write_lock,repeat-01,compiled-observed,native,0xffffffff813219b4,call   ffffffff81630780 <__mutex_lock_interruptible_slowpath>,__mutex_lock_interruptible_slowpath,0,0,0
+tty_write_lock,repeat-01,compiled-observed,compiled,0xffffffffa0006afb,call   0xffffffff8162e1b0,mutex_trylock,1,0,0
+tty_write_lock,repeat-01,compiled-observed,compiled,0xffffffffa0006b15,call   0xffffffff81630760,mutex_lock_interruptible,1,0,0
+tty_write_lock,repeat-01,compiled-plain,native,0xffffffff81321987,call   ffffffff8162e1b0 <mutex_trylock>,mutex_trylock,0,0,0
+tty_write_lock,repeat-01,compiled-plain,native,0xffffffff813219b4,call   ffffffff81630780 <__mutex_lock_interruptible_slowpath>,__mutex_lock_interruptible_slowpath,0,0,0
+tty_write_lock,repeat-01,compiled-plain,compiled,0xffffffffa0001e83,call   0xffffffff8162e1b0,mutex_trylock,1,0,0
+tty_write_lock,repeat-01,compiled-plain,compiled,0xffffffffa0001e9d,call   0xffffffff81630760,mutex_lock_interruptible,1,0,0
+tty_unlock,repeat-00,compiled-observed,native,0xffffffff8131fa24,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock,repeat-00,compiled-observed,native,0xffffffff8131fa2d,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock,repeat-00,compiled-observed,compiled,0xffffffffa0004dfe,call   0xffffffff8162d660,mutex_unlock,1,0,0
+tty_unlock,repeat-00,compiled-observed,compiled,0xffffffffa0004e06,call   0xffffffff8130b950,tty_kref_put,1,0,0
+tty_unlock,repeat-00,compiled-plain,native,0xffffffff8131fa24,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock,repeat-00,compiled-plain,native,0xffffffff8131fa2d,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock,repeat-00,compiled-plain,compiled,0xffffffffa0001662,call   0xffffffff8162d660,mutex_unlock,1,0,0
+tty_unlock,repeat-00,compiled-plain,compiled,0xffffffffa000166a,call   0xffffffff8130b950,tty_kref_put,1,0,0
+tty_unlock,repeat-01,compiled-observed,native,0xffffffff8131fa24,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock,repeat-01,compiled-observed,native,0xffffffff8131fa2d,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock,repeat-01,compiled-observed,compiled,0xffffffffa0004e12,call   0xffffffff8162d660,mutex_unlock,1,0,0
+tty_unlock,repeat-01,compiled-observed,compiled,0xffffffffa0004e1a,call   0xffffffff8130b950,tty_kref_put,1,0,0
+tty_unlock,repeat-01,compiled-plain,native,0xffffffff8131fa24,call   ffffffff8162d680 <__mutex_unlock_slowpath>,__mutex_unlock_slowpath,0,0,0
+tty_unlock,repeat-01,compiled-plain,native,0xffffffff8131fa2d,jmp    ffffffff8130b950 <tty_kref_put>,tty_kref_put,0,0,0
+tty_unlock,repeat-01,compiled-plain,compiled,0xffffffffa000163e,call   0xffffffff8162d660,mutex_unlock,1,0,0
+tty_unlock,repeat-01,compiled-plain,compiled,0xffffffffa0001646,call   0xffffffff8130b950,tty_kref_put,1,0,0

@@ -1,0 +1,35 @@
+function,compiled,admitted,prepared,stage,reason
+__x64_sys_unshare,1,1,emitted,ready,
+__x64_sys_dup3,1,1,emitted,ready,
+__x64_sys_mseal,1,1,emitted,ready,
+__x64_sys_munmap,1,1,emitted,ready,
+complete_with_flags,1,1,emitted,ready,
+atime_needs_update,1,0,native,admission,libbpf: failed to find BTF for extern 'make_vfsuid' [193] section: -2
+has_pid_permissions,1,0,native,admission,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar"
+tty_lock,1,0,native,admission,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2
+tty_lock_interruptible,1,0,native,admission,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2
+tty_unlock,1,1,emitted,ready,
+tty_unthrottle,0,0,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in tty_unthrottle: void (ptr) line=106
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":3,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+tty_unlock_slave,1,1,emitted,ready,
+tty_write_lock,1,1,emitted,ready,
+input_seq_stop,1,1,emitted,ready,
+rcu_softirq_qs,0,0,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+error: checked NULL use: rcu_softirq_qs: undefined pointer requires a defined source operand
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+mmap_action_prepare,1,0,native,admission,libbpf: failed to find BTF for extern 'simple_ioremap_prepare' [356] section: -2
+mprotect_folio_pte_batch,1,0,native,admission,libbpf: failed to find BTF for extern 'pte_mkwrite' [59] section: -2
+do_sched_yield,0,0,native,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in do_sched_yield: void (ptr) line=1343
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+build_open_flags,1,1,native,entry,native-entry: no_entry_trace_site
+core_kernel_text,1,0,native,admission,libbpf: failed to find BTF for extern 'in_gate_area_no_mm' [6] section: -2

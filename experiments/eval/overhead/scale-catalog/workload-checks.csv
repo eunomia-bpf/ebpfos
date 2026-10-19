@@ -1,0 +1,9 @@
+repeat,arm,passing_windows,checked_syscall_batches,syscall_errors,observed_entries,retained,read_failed
+repeat-00,compiled-observed,36,1008,0,3153,981,0
+repeat-00,compiled-plain,36,1008,0,0,0,0
+repeat-00,native-observed,36,1008,0,3149,1043,0
+repeat-00,native-plain,36,1008,0,0,0,0
+repeat-01,compiled-observed,36,1008,0,3150,1237,0
+repeat-01,compiled-plain,36,1008,0,0,0,0
+repeat-01,native-observed,36,1008,0,3148,979,0
+repeat-01,native-plain,36,1008,0,0,0,0

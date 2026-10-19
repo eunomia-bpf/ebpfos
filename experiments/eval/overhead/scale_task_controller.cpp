@@ -10,31 +10,6 @@ struct TaskFunction {
  std::string name;
 };
 
-static bool syscall_arguments(const btf *types, const std::string &name, scale_config &cfg) {
- int id=btf__find_by_name_kind(types,name.c_str(),BTF_KIND_FUNC); if(id<=0) return false;
- const btf_type *func=btf__type_by_id(types,id), *proto=btf__type_by_id(types,func->type);
- if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=1) return false;
- int pointer=btf__resolve_type(types,btf_params(proto)[0].type);
- const btf_type *ptr=pointer>0?btf__type_by_id(types,pointer):nullptr;
- if(!ptr || !btf_is_ptr(ptr)) return false;
- int pointee=btf__resolve_type(types,ptr->type);
- const btf_type *frame=pointee>0?btf__type_by_id(types,pointee):nullptr;
- if(!frame || !btf_is_struct(frame) || strcmp(btf__name_by_offset(types,frame->name_off),"pt_regs")) return false;
- // These are the x86-64 syscall ABI's first five words. Resolve their actual
- // image offsets instead of assuming a kernel structure layout. This suite's
- // selected calls use at most four semantic arguments; the sixth is unpriced.
- const char *fields[]={"di","si","dx","r10","r8"};
- for(unsigned i=0;i<5;++i) {
-  bool found=false; const btf_member *members=btf_members(frame);
-  for(unsigned j=0;j<btf_vlen(frame);++j) if(!strcmp(fields[i],btf__name_by_offset(types,members[j].name_off))) {
-   unsigned bits=btf_member_bit_offset(frame,j);
-   if(bits%8 || btf_member_bitfield_size(frame,j) || btf__resolve_size(types,members[j].type)!=8) return false;
-   cfg.frame_offsets[i]=bits/8; cfg.masks[i]=~0ULL; found=true; break;
-  }
-  if(!found) return false;
- }
- cfg.frame_arguments=1; cfg.argc=5; cfg.pointers=0; return true;
-}
 
 int main(int argc, char **argv) {
  if (argc != 3) return 2;

@@ -1,0 +1,17 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,complete_with_flags,compiled,0,564,35041.0,48281,78222,50,88702
+repeat-00,complete_with_flags,native,0,629,35001,49011,68072,40,156503
+repeat-00,tty_unlock,compiled,0,24,40.0,670,680,30,680
+repeat-00,tty_unlock,native,0,21,40,1290,38621,30,38621
+repeat-00,tty_unlock_slave,compiled,0,9,190,880,880,160,880
+repeat-00,tty_unlock_slave,native,0,9,140,640,640,50,640
+repeat-00,tty_write_lock,compiled,0,384,100.0,240,430,70,450
+repeat-00,tty_write_lock,native,0,384,280.0,470,490,50,510
+repeat-01,complete_with_flags,compiled,0,820,35121.0,47872,66862,150,91012
+repeat-01,complete_with_flags,native,0,565,35231,50661,79172,50,131933
+repeat-01,tty_unlock,compiled,0,24,40.0,650,710,30,710
+repeat-01,tty_unlock,native,0,21,40,730,114723,30,114723
+repeat-01,tty_unlock_slave,compiled,0,9,200,510,510,120,510
+repeat-01,tty_unlock_slave,native,0,9,150,470,470,40,470
+repeat-01,tty_write_lock,compiled,0,384,100.0,470,500,80,86812
+repeat-01,tty_write_lock,native,0,384,70.0,480,500,50,640

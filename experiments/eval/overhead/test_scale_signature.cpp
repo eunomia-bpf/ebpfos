@@ -36,5 +36,28 @@ int main() {
   if(mode==1)assert((42&cfg.masks[2])!=(43&cfg.masks[2]));
   btf__free(n);btf__free(c);
  }
- puts("5 native register signatures: flat, one/two-word records, five words, narrow scalar/pointer; trailing words retained");
+ for(unsigned mode=0;mode<6;++mode) {
+  btf *types=btf__new_empty();assert(types);
+  int word=btf__add_int(types,"unsigned long",8,0);
+  int small=btf__add_int(types,"unsigned int",4,0);
+  int frame=btf__add_struct(types,mode==4?"other_regs":"pt_regs",256);
+  const char *fields[]={"di","si","dx","r10","r8"};
+  const unsigned offsets[]={104,32,192,56,152};
+  for(unsigned i=0;i<5;++i) {
+   if(mode==1 && i==4)continue;
+   assert(!btf__add_field(types,fields[i],mode==2&&i==3?small:word,
+       offsets[i]*8,mode==3&&i==0?1:0));
+  }
+  int pointer=btf__add_ptr(types,frame),proto=btf__add_func_proto(types,word);
+  assert(!btf__add_func_param(types,"regs",pointer));
+  if(mode==5)assert(!btf__add_func_param(types,"other",word));
+  assert(btf__add_func(types,"entry",BTF_FUNC_GLOBAL,proto)>0);
+  auto cfg=signature(types,"entry");
+  if(!mode) {
+   assert(cfg.frame_arguments==1 && cfg.argc==5 && !cfg.pointers);
+   for(unsigned i=0;i<5;++i)assert(cfg.frame_offsets[i]==offsets[i] && cfg.masks[i]==~0ULL);
+  }else assert(!cfg.frame_arguments && cfg.argc==(mode==5?2u:1u) && cfg.pointers==1);
+  btf__free(types);
+ }
+ puts("5 native register signatures and 6 frame signatures: image field offsets retained; incomplete, narrow, bitfield, unrelated and multiple-argument frames stay ordinary pointers");
 }
