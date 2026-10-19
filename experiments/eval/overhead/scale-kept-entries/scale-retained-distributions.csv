@@ -1,0 +1,17 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,__x64_sys_dup3,compiled,0,414,40.0,300,510,30,640
+repeat-00,__x64_sys_dup3,native,0,414,30.0,250,380,30,580
+repeat-00,__x64_sys_mseal,compiled,0,384,30.0,30,40,20,520
+repeat-00,__x64_sys_mseal,native,0,384,30.0,30,30,20,140
+repeat-00,__x64_sys_munmap,compiled,0,390,50.0,50,3391,40,3650
+repeat-00,__x64_sys_munmap,native,0,390,50.0,50,3200,40,4350
+repeat-00,__x64_sys_unshare,compiled,0,768,40.0,50,50,30,530
+repeat-00,__x64_sys_unshare,native,0,768,40.0,50,50,30,700
+repeat-01,__x64_sys_dup3,compiled,0,414,40.0,260,560,30,1140
+repeat-01,__x64_sys_dup3,native,0,414,30.0,240,500,30,840
+repeat-01,__x64_sys_mseal,compiled,0,384,30.0,30,40,20,40
+repeat-01,__x64_sys_mseal,native,0,384,30.0,30,30,20,30
+repeat-01,__x64_sys_munmap,compiled,0,390,50.0,50,3560,40,4600
+repeat-01,__x64_sys_munmap,native,0,390,50.0,50,3900,40,4520
+repeat-01,__x64_sys_unshare,compiled,0,768,40.0,50,60,30,760
+repeat-01,__x64_sys_unshare,native,0,768,40.0,50,70,30,660

@@ -1,21 +1,25 @@
 # RQ2: call costs across the witnessed functions
 
-**225/279 witnessed functions have common body classes without task suspension;
+**229/279 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 229 functions and active bindings cover 235. RQ2 remains
+samples cover 233 functions and active bindings cover 235. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
 The latest committed ledger adds [thirteen witnesses](scale-scope-additions.csv),
-ten with new body comparisons and three still unpriced. Fifty-four names
+ten with new body comparisons and three still unpriced. Fifty names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [102 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [108 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 292 rows covering every one
-of the 54 remaining names, retaining source and protocol distinctions.
-The [access-time and iterator study](scale-atime-input/analysis.md) adds two
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 233 rows covering every one
+of the 50 remaining names, retaining source and protocol distinctions.
+The [retained syscall-entry study](scale-kept-entries/analysis.md) adds four
+prices in a separate native build that keeps these exports out of line.
+Its probe-free request differences are1.72–6.37ns/call across both batch sizes
+and repeats, including the unchanged client loop.
+The preceding [access-time and iterator study](scale-atime-input/analysis.md) adds two
 real-entry prices through original helper composition and checked listing reads.
 Its earlier [source-callee replay](source-callees/analysis.md) retains the older
 image's clock-helper refusal.
@@ -23,8 +27,8 @@ Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **226 real KVM boots and
-5,200 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **234 real KVM boots and
+5,464 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -44,6 +48,7 @@ source input. Prices from different protocols are never pooled.
 
 | Comparison or diagnostic | KVM boots | Checked windows | Data and analysis |
 |---|---:|---:|---|
+| Native syscall calls retained before LTO | 8 | 264 | [Four new prices; actual syscall words and ordinary request windows](scale-kept-entries/analysis.md) |
 | Access-time decisions and input iterator cleanup | 8 | 312 | [Two new prices, checked timestamps and listing bytes](scale-atime-input/analysis.md) |
 | Broader native-call catalog and frame-decoder control | 10 | 312 | [Four new body prices; uncalled wrappers unpriced](scale-catalog/analysis.md) |
 | Shared-memory filesystem creation | 12 | 268 | [One new price plus nested-helper diagnostic](scale-shmem/analysis.md) |

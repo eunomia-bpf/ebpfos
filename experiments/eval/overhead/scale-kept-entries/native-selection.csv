@@ -1,0 +1,5 @@
+function,native_object,noinline,alwaysinline,source_annotations_added,native_payload_llvm_diff,old_catalog_entry_calls,whole_request_compiled_price
+__x64_sys_dup3,.build/u-overhead-kept-entries-20261019/objects/fs/file.o,1,0,0,equal,0,recorded in scale-syscall-costs.csv; real entry counts verified
+__x64_sys_unshare,.build/u-overhead-kept-entries-20261019/objects/kernel/fork.o,1,0,0,equal,0,recorded in scale-syscall-costs.csv; real entry counts verified
+__x64_sys_munmap,.build/u-overhead-kept-entries-20261019/objects/mm/mmap.o,1,0,0,equal,0,recorded in scale-syscall-costs.csv; real entry counts verified
+__x64_sys_mseal,.build/u-overhead-kept-entries-20261019/objects/mm/mseal.o,1,0,0,equal,0,recorded in scale-syscall-costs.csv; real entry counts verified

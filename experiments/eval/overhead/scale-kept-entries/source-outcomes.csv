@@ -1,0 +1,5 @@
+function,compiled,admitted,prepared,stage,reason
+__x64_sys_dup3,1,1,emitted,ready,
+__x64_sys_unshare,1,1,emitted,ready,
+__x64_sys_mseal,1,1,emitted,ready,
+__x64_sys_munmap,1,1,emitted,ready,

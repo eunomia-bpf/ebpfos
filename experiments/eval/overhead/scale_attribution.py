@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PROFILES = ['primary', 'supplement', 'task', 'arrivals', 'percpu', 'kernfs',
     'syscall-more', 'timers', 'isolated-core', 'jitpack', 'serio',
-    'serial-controls', 'witnesses', 'nofault', 'queries', 'identities', 'file-core', 'vma-serial', 'verifier-state', 'reg-not-init', 'signal-layout', 'tnum', 'file-ref', 'shmem', 'catalog', 'atime-input']
+    'serial-controls', 'witnesses', 'nofault', 'queries', 'identities', 'file-core', 'vma-serial', 'verifier-state', 'reg-not-init', 'signal-layout', 'tnum', 'file-ref', 'shmem', 'catalog', 'atime-input', 'kept-entries']
 COUNTS = ['machine_instructions', 'machine_bytes', 'call_instructions',
     'native_boundary_edges', 'jit_loop_check_edges', 'root_checked_read_calls',
     'root_checked_write_calls', 'root_explicit_null_guards',
@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--largest', type=int, default=3)
     args = parser.parse_args()
-    repaired = {'serio', 'serial-controls', 'witnesses', 'nofault', 'queries', 'identities', 'file-core', 'vma-serial', 'verifier-state', 'reg-not-init', 'signal-layout', 'tnum', 'file-ref', 'shmem', 'catalog', 'atime-input'}
+    repaired = {'serio', 'serial-controls', 'witnesses', 'nofault', 'queries', 'identities', 'file-core', 'vma-serial', 'verifier-state', 'reg-not-init', 'signal-layout', 'tnum', 'file-ref', 'shmem', 'catalog', 'atime-input', 'kept-entries'}
     affected = {r['function'] for r in read(args.root/'native-result-width/affected-components.csv')
                 if int(r['native_results_normalized'])}
     values = []

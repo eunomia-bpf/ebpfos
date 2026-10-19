@@ -1,0 +1,12 @@
+check,count,result
+main report byte replay,14,pass
+actual native/JIT root code records byte replay,32,pass
+decoded frame-read guards from every loaded root replay,16,pass
+source and actual entry matched syscall windows replay,13,pass
+separate four-boot pilot replay,2,pass
+all attribution rows equal source repeats,108,pass
+remaining-name protocol rows replay,233,pass
+missing names retain outcomes,50,pass
+current coverage tables replay,2,pass
+five consumed derived/report archives CRC,5,pass
+observation and borrowed compiler source archives full read,5,pass

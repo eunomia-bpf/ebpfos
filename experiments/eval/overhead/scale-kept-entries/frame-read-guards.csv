@@ -1,0 +1,17 @@
+function,repeat,arm,decoded_frame_read_range_guards,explicit_ir_null_guards,ir_checked_read_helper_calls,generated_loop_check_edges,compiled_root_instructions
+__x64_sys_dup3,repeat-00,compiled-observed,3,1,0,0,47
+__x64_sys_mseal,repeat-00,compiled-observed,3,1,0,0,47
+__x64_sys_munmap,repeat-00,compiled-observed,2,1,0,0,37
+__x64_sys_unshare,repeat-00,compiled-observed,1,1,0,0,24
+__x64_sys_dup3,repeat-00,compiled-plain,3,1,0,0,47
+__x64_sys_mseal,repeat-00,compiled-plain,3,1,0,0,47
+__x64_sys_munmap,repeat-00,compiled-plain,2,1,0,0,37
+__x64_sys_unshare,repeat-00,compiled-plain,1,1,0,0,24
+__x64_sys_dup3,repeat-01,compiled-observed,3,1,0,0,47
+__x64_sys_mseal,repeat-01,compiled-observed,3,1,0,0,47
+__x64_sys_munmap,repeat-01,compiled-observed,2,1,0,0,37
+__x64_sys_unshare,repeat-01,compiled-observed,1,1,0,0,24
+__x64_sys_dup3,repeat-01,compiled-plain,3,1,0,0,47
+__x64_sys_mseal,repeat-01,compiled-plain,3,1,0,0,47
+__x64_sys_munmap,repeat-01,compiled-plain,2,1,0,0,37
+__x64_sys_unshare,repeat-01,compiled-plain,1,1,0,0,24

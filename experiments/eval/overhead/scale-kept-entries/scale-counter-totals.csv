@@ -1,0 +1,17 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,__x64_sys_dup3,4065,4065,4065,4065,0,0,0,0,3651,414
+repeat-00,compiled-observed,__x64_sys_mseal,4032,4032,4032,4032,0,0,0,0,3648,384
+repeat-00,compiled-observed,__x64_sys_munmap,4041,4041,4041,4041,0,0,0,0,3651,390
+repeat-00,compiled-observed,__x64_sys_unshare,4800,4800,4800,4800,0,0,0,0,4032,768
+repeat-00,native-observed,__x64_sys_dup3,4065,4065,4065,4065,0,0,0,0,3651,414
+repeat-00,native-observed,__x64_sys_mseal,4032,4032,4032,4032,0,0,0,0,3648,384
+repeat-00,native-observed,__x64_sys_munmap,4041,4041,4041,4041,0,0,0,0,3651,390
+repeat-00,native-observed,__x64_sys_unshare,4800,4800,4800,4800,0,0,0,0,4032,768
+repeat-01,compiled-observed,__x64_sys_dup3,4065,4065,4065,4065,0,0,0,0,3651,414
+repeat-01,compiled-observed,__x64_sys_mseal,4032,4032,4032,4032,0,0,0,0,3648,384
+repeat-01,compiled-observed,__x64_sys_munmap,4041,4041,4041,4041,0,0,0,0,3651,390
+repeat-01,compiled-observed,__x64_sys_unshare,4800,4800,4800,4800,0,0,0,0,4032,768
+repeat-01,native-observed,__x64_sys_dup3,4065,4065,4065,4065,0,0,0,0,3651,414
+repeat-01,native-observed,__x64_sys_mseal,4032,4032,4032,4032,0,0,0,0,3648,384
+repeat-01,native-observed,__x64_sys_munmap,4041,4041,4041,4041,0,0,0,0,3651,390
+repeat-01,native-observed,__x64_sys_unshare,4800,4800,4800,4800,0,0,0,0,4032,768

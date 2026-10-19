@@ -1,0 +1,5 @@
+repeat,function,matched_classes,native_samples,compiled_samples,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio
+repeat-00,__x64_sys_dup3,1,128,128,40.0,40.0,0.0,1.0
+repeat-00,__x64_sys_mseal,1,128,128,30.0,30.0,0.0,1.0
+repeat-00,__x64_sys_munmap,3,130,130,3200,3100,-100,0.96875
+repeat-00,__x64_sys_unshare,2,255,256,35.0,45.0,10.0,1.2857142857142858

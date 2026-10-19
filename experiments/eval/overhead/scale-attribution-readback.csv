@@ -1,8 +1,8 @@
 check,count,result
-complete table byte replay,102,pass
-repeat rows equal actual source,102,pass
-separate protocols,26,retained
+complete table byte replay,108,pass
+repeat rows equal actual source,108,pass
+separate protocols,27,retained
 current source archive CRC,1,pass
 KVM executions for collector itself,0,unchanged
-missing names retain outcomes,54,pass
-remaining rows byte replay,292,pass
+missing names retain outcomes,50,pass
+remaining rows byte replay,233,pass
