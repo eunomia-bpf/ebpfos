@@ -1,0 +1,8 @@
+category,functions
+source:emit,13
+source:missing_native_import,8
+source:native_call_permission,5
+source:btf_metadata,2
+source:pointer_provenance,1
+source:memory_bounds,1
+source:return_abi,1
