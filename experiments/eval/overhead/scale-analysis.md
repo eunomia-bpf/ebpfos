@@ -4,15 +4,18 @@
 further functions have matched wall spans across suspension. Compiled call
 samples cover 200 functions and active bindings cover 207. RQ2 remains
 incomplete.** The frozen 266-name scope preserves older comparisons; the latest
-committed ledger adds [eight unpriced witnesses](scale-scope-additions.csv).
-The current task therefore covers 274 names: 196 have body comparisons and 78
-lack them. [Scope counts](scale-scope-summary.csv). [All 266 original names and separate protocol prices](scale-coverage.csv),
+committed ledger adds [eight witnesses](scale-scope-additions.csv).
+The current task covers 274 names: **198 have body comparisons**, 202 have
+compiled samples and 209 have active bindings across separate protocols; 76
+lack a body comparison. Two further names have suspended wall-span comparisons.
+[Current 274-name prices](scale-current-coverage.csv), [current counts](scale-current-coverage-summary.csv),
+[scope counts](scale-scope-summary.csv). [All 266 original names and separate protocol prices](scale-coverage.csv),
 [counts](scale-coverage-summary.csv). Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **108 real KVM boots and
-1,692 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **116 real KVM boots and
+1,956 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -37,13 +40,14 @@ source input. Prices from different protocols are never pooled.
 | Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
 | Corrected serial and kernel-log helpers | 8 | 24 | [2 refreshed comparisons](scale-serial-controls/analysis.md) |
 | Corrected narrow-result calls and new sysfs nodes | 8 | 264 | [1 additional function; 7 refreshed comparisons](scale-serio/analysis.md) |
+| Group sorting, ramfs and console palettes | 8 | 264 | [2 additional functions; six source/load refusals retained](scale-witnesses/analysis.md) |
 | Concurrent BPF code allocations | 8 | 24 | [1 additional function](scale-jitpack/analysis.md) |
 | Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
 | Absolute monotonic timer requests | 8 | 24 | [1 additional function](scale-timers/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
 
-The newest broad comparison's ordinary file ratios are 1.038–1.392, pipe ratios
+The corrected narrow-result comparison's ordinary file ratios are 1.038–1.392, pipe ratios
 1.102–1.243, process-creation ratios 1.138–1.237 and BusyBox ratios 1.004–1.053.
 Other jobs and isolated controls retain large repeat variation and ranking
 reversals. All copies, windows and checked output hashes remain visible; no
@@ -54,6 +58,15 @@ work from unexplained delays; neither a small root nor subtracting a traced
 callee isolates ordinary binding cost. Each linked report gives the actual
 counts and the limits of its attribution.
 
+The [new witness comparison](scale-witnesses/analysis.md) adds group sorting and
+console palettes through normal Linux interfaces. All 1,536 group-sort requests,
+768 ramfs cycles and 768 palette readbacks pass, plus the ordinary workloads.
+Group medians are rounded 30/30 ns; palette medians stay around 2 ms, including
+actual I/O delays. Code inspection identifies two checked-read calls in the
+group root and four checked reads/four NULL guards/ten native boundaries in the
+palette root, with no loop-state sites in either. Six other new witnesses remain
+unpriced after explicit source-layout, argument-contract or load refusals.
+
 The [timer protocol](scale-timers/analysis.md) obtains 1,125 common real converter
 input classes during fixed absolute requests. This 250 Hz image does not deliver
 high-resolution timer events: none of those matched helper inputs equals an
@@ -62,7 +75,7 @@ late wakes stay explicit. Converter medians reverse 280/410→260/240 ns despite
 identical code; the two added JIT loop checks cannot be assigned the entire gap.
 The timer job's near-equal duration largely consists of waiting, not CPU work.
 
-Seventy functions lack common body prices without suspension: 59 inactive,
+Within the original 266-name scope, seventy functions lack common body prices without suspension: 59 inactive,
 seven without completed samples and four without common non-suspended classes.
 Two of those four have [15 matched suspended classes](scale-suspended/analysis.md)
 for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting

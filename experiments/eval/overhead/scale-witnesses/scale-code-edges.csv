@@ -1,0 +1,85 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+vga_set_palette,repeat-00,compiled-observed,native,0xffffffff8159c4f7,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-observed,native,0xffffffff8159c50f,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-observed,native,0xffffffff8159c520,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-observed,native,0xffffffff8159c531,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-observed,native,0xffffffff8159c541,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa0001186,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa000118b,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa00011ae,call   0xffffffffa00002e8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa00011bf,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa00011c4,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa00011da,call   0xffffffffa00002e8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa00011ee,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa00011f3,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa0001202,call   0xffffffffa00002e8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa0001216,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa000121b,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa0001226,call   0xffffffffa00002e8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa000123a,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-observed,compiled,0xffffffffa000123f,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-plain,native,0xffffffff8159c4f7,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-plain,native,0xffffffff8159c50f,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-plain,native,0xffffffff8159c520,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-plain,native,0xffffffff8159c531,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-plain,native,0xffffffff8159c541,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa000064a,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa000064f,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa0000672,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa0000683,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa0000688,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa000069e,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006b2,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006b7,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006c6,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006da,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006df,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006ea,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa00006fe,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-00,compiled-plain,compiled,0xffffffffa0000703,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-observed,native,0xffffffff8159c4f7,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-observed,native,0xffffffff8159c50f,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-observed,native,0xffffffff8159c520,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-observed,native,0xffffffff8159c531,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-observed,native,0xffffffff8159c541,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa00010ca,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa00010cf,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa00010f2,call   0xffffffffa000008c,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa0001103,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa0001108,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa000111e,call   0xffffffffa000008c,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa0001132,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa0001137,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa0001146,call   0xffffffffa000008c,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa000115a,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa000115f,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa000116a,call   0xffffffffa000008c,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa000117e,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-observed,compiled,0xffffffffa0001183,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-plain,native,0xffffffff8159c4f7,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-plain,native,0xffffffff8159c50f,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-plain,native,0xffffffff8159c520,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-plain,native,0xffffffff8159c531,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-plain,native,0xffffffff8159c541,call   ffffffff812ddbc0 <native_io_delay>,native_io_delay,0,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa0000716,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa000071b,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa000073e,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa000074f,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa0000754,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa000076a,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa000077e,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa0000783,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa0000792,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa00007a6,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa00007ab,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa00007b6,call   0xffffffffa00000a8,__ebpfos_read_8_a1,0,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa00007ca,call   0xffffffff81628c20,__outb,1,0,0
+vga_set_palette,repeat-01,compiled-plain,compiled,0xffffffffa00007cf,call   0xffffffff812ddbc0,native_io_delay,1,0,0
+gid_cmp,repeat-00,compiled-observed,compiled,0xffffffffa0000206,call   0xffffffffa000024c,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-00,compiled-observed,compiled,0xffffffffa0000211,call   0xffffffffa000024c,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-00,compiled-plain,compiled,0xffffffffa00001f2,call   0xffffffffa0000250,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-00,compiled-plain,compiled,0xffffffffa00001fd,call   0xffffffffa0000250,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-01,compiled-observed,compiled,0xffffffffa00001fa,call   0xffffffffa000024c,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-01,compiled-observed,compiled,0xffffffffa0000205,call   0xffffffffa000024c,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-01,compiled-plain,compiled,0xffffffffa00001e2,call   0xffffffffa0000254,__ebpfos_read_32_a4,0,0,0
+gid_cmp,repeat-01,compiled-plain,compiled,0xffffffffa00001ed,call   0xffffffffa0000254,__ebpfos_read_32_a4,0,0,0

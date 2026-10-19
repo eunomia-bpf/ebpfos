@@ -1,0 +1,9 @@
+repeat,function,form,context_switched,retained,median_ns,p95_ns,p99_ns,min_ns,max_ns
+repeat-00,gid_cmp,compiled,0,384,30.0,40,40,20,40
+repeat-00,gid_cmp,native,0,384,30.0,30,30,20,31
+repeat-00,vga_set_palette,compiled,0,25,2103714,2146486,2148436,1727407,2148436
+repeat-00,vga_set_palette,native,0,20,2043368.5,2111765,2119246,1698546,2119246
+repeat-01,gid_cmp,compiled,0,384,30.0,40,40,20,50
+repeat-01,gid_cmp,native,0,384,30.0,30,30,20,490
+repeat-01,vga_set_palette,compiled,0,18,2133894.0,2244307,2244307,2097244,2244307
+repeat-01,vga_set_palette,native,0,22,2135830.5,2177077,2234878,2083135,2234878

@@ -1,0 +1,13 @@
+repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,native_result_min,native_result_max,compiled_result_min,compiled_result_max,sampled_result_sets_equal
+repeat-00,gid_cmp,witnesses,10,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,1,4294967295,1,4294967295,1
+repeat-00,vga_set_palette,witnesses,10,0,0,9,6,1738107,1739587.0,1480.0,1.0008515010871022,1,1,0,0,0,0,0,0,0,1
+repeat-00,gid_cmp,witnesses,21,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,1,4294967295,1,4294967295,1
+repeat-00,vga_set_palette,witnesses,21,0,0,8,10,2086429.0,2111325.0,24896.0,1.011932349483256,1,1,0,0,0,0,0,0,0,1
+repeat-00,gid_cmp,witnesses,32,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,1,4294967295,1,4294967295,1
+repeat-00,vga_set_palette,witnesses,32,0,0,3,9,2044534,2108925,64391,1.0314942182423965,1,1,0,0,0,0,0,0,0,1
+repeat-01,gid_cmp,witnesses,10,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,1,4294967295,1,4294967295,1
+repeat-01,vga_set_palette,witnesses,10,0,0,6,5,2111010.0,2132134,21124.0,1.0100065845258905,1,1,0,0,0,0,0,0,0,1
+repeat-01,gid_cmp,witnesses,21,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,1,4294967295,1,4294967295,1
+repeat-01,vga_set_palette,witnesses,21,0,0,9,6,2141185,2144884.5,3699.5,1.001727781578892,1,1,0,0,0,0,0,0,0,1
+repeat-01,gid_cmp,witnesses,32,0,0,128,128,30.0,30.0,0.0,1.0,1,1,0,0,0,1,4294967295,1,4294967295,1
+repeat-01,vga_set_palette,witnesses,32,0,0,7,7,2166146,2145915,-20231,0.9906603709999233,1,1,0,0,0,0,0,0,0,1

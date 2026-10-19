@@ -21,6 +21,7 @@ def main():
     p.add_argument('--additional', action='append', default=[], metavar='LABEL=DIRECTORY',
                    help='another observation protocol, with separate price columns')
     p.add_argument('--suspended', type=Path, help='separate suspended-functions.csv; never pooled into body prices')
+    p.add_argument('--scope', type=Path, default=HERE/'scale-scope.csv')
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     tables = [{r['function']:r for r in read(path/'scale-functions.csv')} for path in [a.primary,a.supplement]]
@@ -32,10 +33,10 @@ def main():
         label, directory = value.split('=', 1)
         extra[label] = {r['function']:r for r in read(Path(directory)/'scale-functions.csv')}
     suspended = read(a.suspended) if a.suspended else []
-    scope = read(HERE/'scale-scope.csv')
+    scope = read(a.scope)
     values = []
     for original in scope:
-        name = original['function']; first, second = (t[name] for t in tables)
+        name = original['function']; first, second = (t.get(name,{}) for t in tables)
         control = controls.get(name,{})
         task = tasks.get(name,{})
         arrival = arrivals.get(name,{})
@@ -49,9 +50,9 @@ def main():
                   'active but no completed call sample' if active else 'not active in these runs')
         values.append(dict(function=name,module=original['module'],status=status,
             active=int(active),compiled_sampled=int(sampled),input_matched=int(matched),
-            primary_classes=first['matched_classes'],supplement_classes=second['matched_classes'],
-            primary_native_ns=first['native_class_median_ns'],primary_compiled_ns=first['compiled_class_median_ns'],
-            supplement_native_ns=second['native_class_median_ns'],supplement_compiled_ns=second['compiled_class_median_ns'],
+            primary_classes=first.get('matched_classes',''),supplement_classes=second.get('matched_classes',''),
+            primary_native_ns=first.get('native_class_median_ns',''),primary_compiled_ns=first.get('compiled_class_median_ns',''),
+            supplement_native_ns=second.get('native_class_median_ns',''),supplement_compiled_ns=second.get('compiled_class_median_ns',''),
             controls_classes=control.get('matched_classes',''),controls_native_ns=control.get('native_class_median_ns',''),
             controls_compiled_ns=control.get('compiled_class_median_ns',''),
             task_classes=task.get('matched_classes',''),task_native_ns=task.get('native_class_median_ns',''),

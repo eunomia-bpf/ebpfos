@@ -1,0 +1,9 @@
+function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+bpf_prog_load_check_attach,native,emit,emit: source_prototype_layout,,,
+copy_from_kernel_nofault_allowed,native,load,arg#0 reference UNKNOWN size cannot be determined: -22,,,
+gid_cmp,emitted,,,,,
+mprotect_folio_pte_batch,native,emit,native-entry: emitted_native_contract_argument_requirement_4,,,
+umount_check,native,load,replacement requires a scalar or void result,,,
+vga_set_palette,emitted,,,,,
+input_seq_stop,native,load,real native callee mutex_unlock is unregistered,,,
+rcu_softirq_qs,native,load,real native callee rcu_qs is unregistered,,,

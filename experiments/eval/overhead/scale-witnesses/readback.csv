@@ -1,0 +1,9 @@
+check,count,result
+report tables byte replay,14,pass
+old 266-name coverage tables byte replay,2,pass
+current witnessed ledger names agree,274,pass
+native/JIT roots decoded,16,pass
+distinct existing report controls,18,pass
+consumed input archives CRC,4,pass
+source annotations added,0,unchanged
+native/JIT table byte replay,2,pass
