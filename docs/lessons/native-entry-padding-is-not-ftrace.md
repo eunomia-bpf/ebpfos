@@ -45,3 +45,12 @@ Three selection controls and the real replay pass; no kernel or verifier
 permission was relaxed. The failed boot remains in the replay archives.
 
 The [October18 WK prefix entry checks](../history/wk-runs/wk-prefix-entry-check-20261018T1555Z/analysis.md) retain this distinction after five real admission gains. Three names were already linked;task_rq_unlock has a compatible native C/BTF interface butnormal shared preparation refuses no_entry_trace_site. Its .4934 clone refuses missing_source_or_native_entry. All five therefore add0links;there is no new KVM orswitch from these host checks. Existing authority rows andnative-site/context checks remain,withno manufactured reservation ortracing permission.
+
+The [October19 switch-pricing attempt](../../experiments/eval/entry-switch-trace/analysis.md)
+repeats this distinction for instrumentation:entry_switch andits native-entry
+publication routines have real ELF symbols butareabsent from the image's
+available_filter_functions list. The first real guest refuses before linking,
+not at a body verifier. Use the actual traceable-function list for a stock
+ftrace measurement. Stock stop_machine andmulti_cpu_stop remain observable;
+this doesnot make the L1 publication routines traceable ormeasure their whole
+uninstrumented pause. Preserve the failed setup alongside the corrected runs.

@@ -1,0 +1,2 @@
+original_packed_guest_outputs,primary_CSV_tables_replayed,byte_equal,compiler_calls,KVM_calls,scope
+9,21,1,0,0,archived shared reader plus public libtraceevent decoder;raw event timestamps retained

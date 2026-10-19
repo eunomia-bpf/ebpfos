@@ -230,3 +230,16 @@ the fixed evolution decision and future jobs. The reader checks each phase
 against its real preflight binding and labels `resident_compose_select`
 separately: view composition, selection and IPC/journal, with no fresh program
 load. It is not an isolated switching pause.
+
+Stock function-graph event readback is available through
+`runtime.kernel_trace.report_switch_trace(boot, events, cpus)`. The caller
+supplies public-libtraceevent-decoded per-CPU rows with `cpu`, `event_ns`,
+`event` (entry/return), `pid`, `function_ip` and `depth`, plus the actual guest
+formats, symbols, trace clock, loss counters and command table. The cold
+switch reader pairs raw monotonic endpoints and reports stock stop-machine
+spans and common CPU-stopper residence separately from API wall time.
+Function-graph pretty durations use a different local clock even when the
+trace clock is mono and cannot reconstruct matched mono endpoints. The
+[real run and capture/decoder](../experiments/eval/entry-switch-trace/analysis.md)
+retain that refusal, actual record-loss checks and tracing overhead. This is
+optional measurement, with no change to the ordinary linked call path.

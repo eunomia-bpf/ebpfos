@@ -791,3 +791,18 @@ path. Its two admitted replacement bodies therefore cannot establish proposal
 execution on that path. Real caller composition is required and retains its
 mutex argument rejection. Both native tuning and compiled execution must be
 measured before attributing application benefit to kernel replacement.
+
+The [October19 cold-switch trace](../../experiments/eval/entry-switch-trace/analysis.md)
+finds that trace_clock=mono changes graph-event timestamps but not the pretty
+function-graph duration's trace_clock_local() source. Leaf formatting also
+collapses the return record. Two actual parent durations disagree with mono
+endpoint deltas by3,885/2,766ns;the reader refuses that reconstruction. Decode
+separate original ring-buffer entry/return records with public libtraceevent,
+then pair the same task/depth using only mono timestamps. Forty real switching
+windows retain all160 CPU stopper spans andzero lost events. Their common
+3.5–3.9µs median residence has a1.052ms tail andisnot an uninstrumented IRQ-off
+orwhole text-patch pause;complete API walls remain milliseconds. Seven full
+workload boots/700 real crypto jobs preserve35.543% priced paired benefit,
+while native-only adverse controls remain visible. Twelve host reader/clock
+controls and21-table packed-output replay pass. Global restore/noop scope text
+also must not claim a fresh catalog load;this label repair changes no timing.

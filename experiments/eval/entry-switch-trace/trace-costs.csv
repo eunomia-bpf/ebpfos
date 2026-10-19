@@ -1,0 +1,13 @@
+boot,operation,metric,samples,median_ns,min_ns,max_ns,clock,scope
+traced-ns-0,link,stop_machine_ns,10,175690.5,151245,818597,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-0,link,common_stopper_residence_ns,10,3710.5,2150,98053,CLOCK_MONOTONIC,observed common CPU-stopper residence;not an uninstrumented IRQ-off interval or whole patch pause
+traced-ns-0,link,API_wall_ns,10,38724472.5,29979682,638957023,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-0,unlink,stop_machine_ns,10,175051.0,164556,292619,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-0,unlink,common_stopper_residence_ns,10,3475.0,2410,4280,CLOCK_MONOTONIC,observed common CPU-stopper residence;not an uninstrumented IRQ-off interval or whole patch pause
+traced-ns-0,unlink,API_wall_ns,10,76418452.5,17567065,169979686,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-1,link,stop_machine_ns,10,196739.5,141863,1436681,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-1,link,common_stopper_residence_ns,10,3730.0,3110,640314,CLOCK_MONOTONIC,observed common CPU-stopper residence;not an uninstrumented IRQ-off interval or whole patch pause
+traced-ns-1,link,API_wall_ns,10,40377982.5,32396549,706228559,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-1,unlink,stop_machine_ns,10,214789.5,168094,1460391,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price
+traced-ns-1,unlink,common_stopper_residence_ns,10,3890.0,2010,1052323,CLOCK_MONOTONIC,observed common CPU-stopper residence;not an uninstrumented IRQ-off interval or whole patch pause
+traced-ns-1,unlink,API_wall_ns,10,78955186.0,17708418,158968635,CLOCK_MONOTONIC,instrumented cold call or complete API wall;not a binding-only price

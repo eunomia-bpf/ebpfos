@@ -199,7 +199,7 @@ def report_versions(raw,out,plan):
    scope='resident task-view selection plus IPC/journal; no fresh program load; not isolated pause'if plan.get('resident_reuse')and kind=='resident_select'else'actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause'
    if plan.get('resident_reuse')and kind=='verify_materialize_link':scope='first command including service initialization, verify/materialize/link and IPC/journal; not isolated verifier cost'
    if kind=='resident_compose_select':scope='compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause'
-   if plan.get('scope')=='task'and kind in ['restore','native_noop']:scope='restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause'
+   if kind in ['restore','native_noop','restore_or_native_noop']:scope='restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause'
    costs.append(dict(arm=arm,kind=kind,requests=len(values),median_ns=statistics.median(values),min_ns=min(values),max_ns=max(values),scope=scope))
  for name,data in [('measurement-jobs',jobs),('measurement-commands',commands),('measurement-runs',runs),('measurement-phases',groups),('measurement-contrasts',contrasts),('measurement-command-costs',costs),('measurement-decisions',decisions),('measurement-task-engagement',engagement),('measurement-peers',peers)]:table(out,name,data)
  result=dict(boots=len(runs),jobs=len(jobs),commands=len(commands),keeps=sum(r['keep']=='1'for r in decisions),new_linked_names=0)

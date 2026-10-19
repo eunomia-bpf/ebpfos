@@ -1,0 +1,8 @@
+boot,paired_jobs,median_gain,wins_5pct,scope
+traced-v2,16,0.36332154071180334,16,control;not policy price
+native-before,16,-0.2499962062070793,2,control;not policy price
+counted,16,0.34417820597966836,16,control;not policy price
+priced,16,0.3554341973722252,16,priced
+native-after,16,-0.021336361807656412,0,control;not policy price
+traced-ns-0,16,0.3656780409971361,16,control;not policy price
+traced-ns-1,16,0.37176047843971216,16,control;not policy price

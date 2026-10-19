@@ -1,0 +1,7 @@
+question,result,evidence,limitation
+coverage,0 new linked names;current global union remains separately sourced,../../wk-whole-kernel/STATUS.md,seven workload boots reuse one already-linked component;not a whole-image census
+ordinary-call overhead,not isolated in this cohort,measurement-jobs.csv,whole subprocess jobs andAPI walls are not a binding-only orordinary native-call price
+switching,"40 raw monotonic stop-machine intervals;160 CPU stopper spans;common residence median3.5–3.9us,max1.052ms",stopper-overlap.csv,instrumented stopper residence;whole uninstrumented patch pause andIRQ-off interval not established
+safety,700 crypto jobs;1400 COW/2100 expected fault/700 authentication refusal/700 cleanup checks;105 entry checks,crypto-cases.csv;crypto-access.csv;crypto-cleanup.csv;entry-bytes.csv,bounded real effects andrestored code;not a source-equivalence orstate-rollback proof
+usefulness,35.543% priced paired full-job gain;16/16 wins versus native/unchanged,application-summary.csv;application-pairs.csv,"global,explicitly unlocked-buffer scope;native adverse controls retained"
+agent evolution,original cap64 keep decision replayed as unchanged retained proposal;no new decision,../agent-evolution-memory-20261018/analysis.md,5000 kept jobs andround time belong to original agent run;this cost study is not another evolution round

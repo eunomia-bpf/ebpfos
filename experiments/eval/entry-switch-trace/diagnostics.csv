@@ -1,0 +1,4 @@
+attempt,kind,detail,rc
+traced,KVM tracer setup refusal,entry_switch/native publication routines absent from actual traceable-function list,111
+traced-stock,KVM tracer setup refusal,function_graph options must follow selecting current_tracer,115
+traced-v2,host clock reconstruction refusal,pretty duration uses trace_clock_local;separate mono event endpoints required,reader refusal

@@ -1,0 +1,2 @@
+raw,real_KVM_boots,completed_workload_boots,setup_refused_boots,real_crypto_jobs,raw_endpoint_traced_boots,command_associated_stop_machine_spans,new_links,status
+results/wk-entry-switch-trace-20261019T020607Z,9,7,2,700,2,40,0,matched cold events andapp control complete;binding-only cost/whole uninstrumented pause/per-process memory route remain open

@@ -1080,7 +1080,7 @@ perf_mux_hrtimer_restart,entry_check,preparation,emit: physical_result_register,
 perf_mux_hrtimer_restart_ipi,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
 exclusive_event_installable,runtime_refusal,KVM_link,R7 invalid mem access 'scalar',batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,prepared,,1
 refcount_inc_not_zero,missing_native_entry,native_entry_report,no_entry_trace_site,,raw/native-sites-reserved629.json.gz,no_entry_trace_site,no_entry_trace_site,0
-perf_sample_event_took,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+perf_sample_event_took,runtime_refusal,KVM_link,runtime native kfunc is not registered for this compiled call,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 perf_addr_filter_vma_adjust,runtime_refusal,KVM_link,R1 invalid mem access 'scalar',batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 ktime_get_boottime_ns,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1
 ktime_get_clocktai_ns,linked,KVM_link,linked,reserved-02,experiments/rt-live/link-gap-data/reserved-02/link-outcomes.csv,prepared,,1

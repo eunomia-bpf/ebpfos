@@ -1,0 +1,5 @@
+tool,path,sha256
+libtraceevent,/usr/lib/x86_64-linux-gnu/libtraceevent.so.1.8.2,aaea15e052e86192f90a64fe03779c74ec5b41c59622c6e121d7c89d0d20e63c
+raw decoder,/workspaces/repository/.build/wk-whole-kernel/wk-entry-switch-trace-20261019T020607Z/decode,596d828af462a555b4ff159c9c245c5146a61fee9d24b6c01f19cf0d7499c48e
+raw guest capture,/workspaces/repository/.build/wk-whole-kernel/wk-entry-switch-trace-20261019T020607Z/capture,b4b73e85880358e643e5269488f66a77743a2dbe58ceff5c838454496112951e
+LLVM18,/usr/lib/llvm-18/bin/clang,8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45

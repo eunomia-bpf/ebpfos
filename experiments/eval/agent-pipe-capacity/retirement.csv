@@ -1,0 +1,7 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-agent-pipe-20261019T011132Z,completed;exact analysis/key CSV pushed;packed guest output retained,1888,58564608,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-pipe-20261019T011132Z/native-headroom/native-0,completed;exact analysis/key CSV pushed;packed guest output retained,114,471040,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-pipe-20261019T011132Z/native-headroom/native-1,completed;exact analysis/key CSV pushed;packed guest output retained,114,471040,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-pipe-20261019T011132Z/mutex-composed/verify/load-objects,completed;exact analysis/key CSV pushed;packed guest output retained,2,442368,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-pipe-20261019T011132Z/composed/verify/load-objects,completed;exact analysis/key CSV pushed;packed guest output retained,2,278528,"allocated path bytes,not unique storage or net reclamation"
+results/wk-agent-pipe-20261019T011132Z/verified/verify/load-objects,completed;exact analysis/key CSV pushed;packed guest output retained,4,188416,"allocated path bytes,not unique storage or net reclamation"
