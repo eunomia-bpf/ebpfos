@@ -1,0 +1,5 @@
+role,path,sha256
+epoch arg-packets,/workspaces/repository/.build/p-native-permissions-20261019/entry-refusals/arg-packets-before.so,67cf1a5abcd50f8700c83a2019cd30abe28998270ef4a16e76726b35681109cf
+landed arg-packets,/workspaces/repository/.build/p-native-permissions-20261019/rcu-field-duty/compiler/arg-packets.so,557646cb2b041dd7a87b28dceccd23883784ce4f40e78851977b62e59a61531c
+same image,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+same BTF,/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
