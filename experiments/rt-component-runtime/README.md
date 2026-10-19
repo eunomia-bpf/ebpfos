@@ -82,6 +82,14 @@ PIDs; counts from an unselected child do not establish an in-place function.
 Per-function equivalence and per-call cost remain unmeasured unless the run
 contains separate evidence for them.
 
+Task-view selection belongs to the calling Linux task (TID). A cooperative
+thread pool initializes a fresh owner in each selecting thread; changing one
+thread does not switch its existing siblings. The common task report retains
+individual TID counters and resolves ownership through the observer's TGID-keyed
+process ancestry. It still requires that session's actual exec receipt and
+offered versions; a known TID cannot supply missing process ancestry.
+[Threaded SQLite execution and native sibling control](../rt-live/sqlite-threads-20261019-01-analysis.md).
+
 This is the common entry point for global batches and caller-task versions.
 `source --through run` hands switching to this same `tools/rt.py batch` entry.
 Its `--memory-mib` setting also applies to both runtime guests (default4096),

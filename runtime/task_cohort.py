@@ -79,8 +79,11 @@ def checked_tables(directory):
         key=(int(r['session']),r['function'],r['version']);assert key in observed
         calls=int(r['calls']);assert calls>=0
         if calls:
-            session=int(r['session']);pid=int(r['pid']);assert int(r['tgid'])==pid
-            root=pid if (session,pid)in executing else descendant_root(pid,parents.get(session,{}),cooperative.get(session,set()))
+            session=int(r['session']);tgid=int(r['tgid']);assert tgid>0 and int(r['pid'])>0
+            # The observer's ancestry map is keyed by TGID. Keep individual
+            # thread counters, but join their process, not their TID, to the
+            # actual exec receipt and this session's offered capabilities.
+            root=tgid if (session,tgid)in executing else descendant_root(tgid,parents.get(session,{}),cooperative.get(session,set()))
             assert root is not None and (session,root)in executing
             assert r['function']in executing[(session,root)]
             expected=executing[(session,root)][r['function']]
@@ -129,7 +132,7 @@ def collect(run,directory):
     parent_maps={}
     for r in parents:
         m=parent_maps.setdefault(int(r['session']),{});pid=int(r['pid']);assert pid not in m;m[pid]=int(r['parent'])
-    def owned(r):return (int(r['session']),int(r['pid']))in executing or descendant_root(int(r['pid']),parent_maps.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))is not None
+    def owned(r):return (int(r['session']),int(r['tgid']))in executing or descendant_root(int(r['tgid']),parent_maps.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))is not None
     excluded=[r for r in counts if not owned(r)]
     counts=[r for r in counts if owned(r)]
     write(directory/'task-counts-excluded.csv',excluded,['session','function','version','tgid','pid','calls'])

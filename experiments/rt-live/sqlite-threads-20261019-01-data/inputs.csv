@@ -1,0 +1,13 @@
+name,path,bytes,sha256
+image,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/image-final/arch/x86/boot/bzImage,3027968,4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67
+controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/controller/controller,7168808,3470ce60879b9b1322f23fdbbd9785abf5e518be16e66d8cb82a8ff59214af07
+manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/controller/function_entries.bpf.o,18048,1e8a11c3130105b81e63aaf277fd0a8c4f6f1b7f3ea7ad820754f58f8286a113
+task-manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/controller/task_views.bpf.o,18728,f3d55d3629eb114320bc5be757b36e3acd07c3139325d01a28e6661c5be0f0d5
+sqlite-app,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-threads/application,2904912,61eb3a29be714f2a9993542d9a86d4887e8116cd6a0f1a9730f09b183b594381
+shared.db,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/shared.db,67268608,6d125d89d866200feb5ad4a99260d90bf1d5a1c64169b8fa3b1dca42e82decb4
+ld.so,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/guest-libraries/ld.so,236616,6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28
+libsqlite3.so.0,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/guest-libraries/libsqlite3.so.0,1468440,eac351cf84d688d1f9235e6165bd57555b31a491cd2f65e0dca67daa69036370
+libm.so.6,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/guest-libraries/libm.so.6,952616,f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7
+libc.so.6,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/guest-libraries/libc.so.6,2125328,511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0
+sample.json,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-threads/plan/sample.json,92,766fbda91edf215a91fe2c3acc63609ef605154dbb5586f73bf26449748658e7
+observer.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/sqlite-named/observer-final.o,15432,395d3c71dbb50a484885ef646a4bd22a50aae6b8035017f21d03e50aeb84b151

@@ -13,6 +13,19 @@ the six-argument provider automatically. No handwritten packet adapter is used.
 Actual executed arguments, source checks and component objects are retained
 under `results/rt-sqlite-named-20261019-01/`.
 
+Add `--worker-threads --blocks 1 --observer OBSERVER.o` to exercise the selected
+SQLite work on one pthread in each of the two process groups. Each thread
+creates its own cooperative owner. Its process leader keeps native selection
+and checks eight mmap calls at every idle boundary while the worker's view is
+active. This is task-local selection, not automatic process-wide selection of
+siblings. The common report retains TID counters and joins their kernel-observed
+TGID to the exec/ancestry receipts. See the [threaded run](../sqlite-threads-20261019-01-analysis.md).
+
+```sh
+python3 experiments/rt-live/sqlite-named/thread_analyze.py \
+  --raw results/rt-sqlite-threads-20261019-01 --out THREAD_DATA
+```
+
 Generate command data and use the same runner as other components:
 
 ```sh
