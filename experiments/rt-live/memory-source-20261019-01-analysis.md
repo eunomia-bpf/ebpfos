@@ -164,3 +164,10 @@ outputs.zip (55,608,678 bytes), after all 38 core CSVs reproduce exactly.
 Its analysis and extract remain committed and its inputs.zip remains; the old
 output archive is no longer available for a complete old report replay.
 This run retains its own complete outputs archive.
+
+On the subsequent controller-unlink step `526fc28b1`, retired this run's
+pushed outputs.zip (2,928,918 bytes), the largest inactive
+RT output archive, after31 core reader CSVs reproduced byte-for-byte. inputs.zip,
+analysis and committed extracts remain;earlier full output-replay statements
+describe the pre-retirement state. See the later
+[retirement receipt](memory-release-20261019-01-data/retirement.csv).

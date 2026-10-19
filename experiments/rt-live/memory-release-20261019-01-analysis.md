@@ -144,3 +144,13 @@ The input archive retains the final controller/source, candidate objects,
 application, DB, image, libraries and build headers/authority/libbpf. Actual
 commands, serials, replies and initial/final lifetime diagnostics remain in the
 output archive.
+
+Landed evidence: `526fc28b1`. After push, retired 3,849 own
+regular files/1 symlinks (60,333,590 logical bytes).
+All38 core CSVs reproduce byte-for-byte from member-SHA/CRC-checked outputs.zip
+before and after deletion, with zero new compiler/KVM calls. Both input/output
+archives remain. Two RT roots remain, each below3GB. The largest inactive RT
+output archive, prior memory-source outputs.zip (2,928,918
+bytes), was also retired after31 core CSVs reproduced exactly. Its analysis,
+extract and inputs.zip remain;complete old output replay is no longer available.
+[Retirement](memory-release-20261019-01-data/retirement.csv).
