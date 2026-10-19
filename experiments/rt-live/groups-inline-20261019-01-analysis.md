@@ -149,3 +149,10 @@ can regenerate these derived extracts. Do not treat a repeated extraction as
 another guest or observation. [Retirement](groups-inline-20261019-01-data/sample-retirement.csv);
 full path/hash inventory is raw sample-retirement.json.gz. Two RT roots remain
 below3GiB each.
+
+After710c00f54 is pushed,retire the repeat's9 duplicate expanded
+sample parts/8,453,409 logical bytes as well. The cumulative
+receipt is28 files/26,041,530 logical bytes,with original
+compressed request rows still retained. Correct the RT row's initial20-file
+wording to the actual receipt count19 plus these9. No execution or timing is
+added by this retention step.
