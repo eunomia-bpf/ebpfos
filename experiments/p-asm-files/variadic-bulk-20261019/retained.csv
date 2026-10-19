@@ -1,0 +1,3 @@
+path,bytes,members,sha256,readback,purpose
+.build/p-native-permissions-20261019/variadic-bulk/first-receipts.tar.gz,63612038,6493,46ac9268be1836552d4771660f3d7f50635c088e2c7d191b4edf77572156e457,all members match,"pushed raw,producer snapshot and59 exact selected C units"
+.build/p-native-permissions-20261019/variadic-bulk/baseline2/units,18558048,59,,active original inputs retained,next bulk checked-binding replay

@@ -1,0 +1,4 @@
+group,files,logical_bytes,publication
+results/p-variadic-bulk-20261019,4194,61608980,5e9fd6ae642b07313b206e6b1bec19d2043c3981
+.build/p-native-permissions-20261019/variadic-bulk/before,205,62653307,5e9fd6ae642b07313b206e6b1bec19d2043c3981
+.build/p-native-permissions-20261019/variadic-bulk/baseline,150,51933744,5e9fd6ae642b07313b206e6b1bec19d2043c3981
