@@ -1,0 +1,9 @@
+group,policy,windows,median_matched_native_ratio,min_ratio,max_ratio,scope
+0,scalar,2,0.9285367010212457,0.8838245140451648,0.9732488879973266,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+0,pairs,2,0.9097120502823531,0.8598598574060646,0.9595642431586416,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+0,mixed,2,1.0393904727524477,0.97760735072212,1.1011735947827754,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+0,opposite,2,1.1283040577498544,0.9948512514160952,1.2617568640836136,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+1,scalar,2,0.8835162265484597,0.8226206047173332,0.9444118483795862,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+1,pairs,2,0.9029568063765385,0.81076580542337,0.995147807329707,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+1,mixed,2,0.9986431186397948,0.9680266770036667,1.029259560275923,"whole BusyBox job; two chronological windows, not a causal benefit proof"
+1,opposite,2,1.1427539797078792,0.9897847717588688,1.2957231876568895,"whole BusyBox job; two chronological windows, not a causal benefit proof"

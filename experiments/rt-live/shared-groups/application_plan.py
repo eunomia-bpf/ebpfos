@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Describe the group clients for tools/rt.py run; no guest runner lives here."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+
+PHASES=[('00-native','native'),('01-scalar','scalar'),('02-pairs','pairs'),
+        ('03-mixed','mixed'),('04-opposite','opposite'),('05-native','native'),
+        ('06-opposite','opposite'),('07-mixed','mixed'),('08-pairs','pairs'),
+        ('09-scalar','scalar'),('10-copy','copy'),('11-native','native')]
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ['image','controller','manager','task-manager','application',
+                 'original','pairs','incompatible','out']:
+        p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--observer',type=Path)
+    p.add_argument('--groups',type=int,default=4097)
+    p.add_argument('--jobs',type=int,default=128)
+    a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    original=a.original.read_bytes()
+    rows=json.loads(gzip.decompress(original)if a.original.suffix=='.gz'else original)
+    function=rows[0]['function']
+    catalogs={key:str(getattr(a,key).resolve())for key in ['original','pairs','incompatible']}
+    files={'controller':str(a.controller.resolve()),'manager.o':str(a.manager.resolve()),
+           'task-manager.o':str(a.task_manager.resolve()),'group-app':str(a.application.resolve())}
+    if a.observer:
+        sample=out/'sample.json'
+        sample.write_text(json.dumps([dict(function=function,slot=0,result_bits=64,scalar_differential=False)]))
+        files.update({'observer.o':str(a.observer.resolve()),'sample.json':str(sample)})
+    sessions=[]
+    for group in range(2):
+        commands=[];selected=None;history=[];offered=set()
+        for phase,policy in PHASES:
+            target=(None if policy=='native'else 2 if policy=='copy'else 0 if policy=='scalar'
+                    else 1 if policy=='pairs'else 1-group if policy=='mixed'else group)
+            c=dict(op='unlink'if target is None else'link',functions=[function],require_all=True)
+            if target is not None:
+                if target not in offered:
+                    c['catalog']=catalogs['original'if target in (0,2)else'pairs'];offered.add(target)
+                else:c['candidates']={function:target}
+            if target!=selected:history.append(selected);selected=target
+            commands.append(c)
+            if phase=='03-mixed':
+                commands.append(dict(op='link',functions=[function],catalog=catalogs['incompatible'],
+                                     require_all=True,expect_errno=-125))
+            commands.append(dict(op='exec',argv=['/group-app',str(group),phase,str(a.groups),str(a.jobs)],
+                                 stdout=f'/output/g{group}-{phase}.csv'))
+        while history:commands.append(dict(op='rollback'));selected=history.pop()
+        assert selected is None
+        path=out/f'commands-{group}.jsonl'
+        path.write_text(''.join(json.dumps(c)+'\n'for c in commands))
+        session=dict(scope='task',catalog=catalogs['original'],commands=str(path))
+        if a.observer:session['environment']='RT_LINK_COUNT_PLAN=/sample.json RT_LINK_COUNT_OBJECT=/observer.o'
+        sessions.append(session)
+    native=[]
+    for phase,_ in PHASES:
+        for group in range(2):
+            native.extend([f'/group-app {group} {phase} {a.groups} {a.jobs} > /output/g{group}-{phase}.csv &',f'p{group}=$!'])
+        native.extend(['wait "$p0" || exit 1','wait "$p1" || exit 1'])
+    plan=dict(image=str(a.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',
+        launch_prefix=['/group-app','launch',str(a.groups)],memory_mib=4096,timeout_seconds=600,files=files,
+        native='\n'.join(native)+'\n',sessions=sessions,
+        compare=[dict(native=f'g{g}-{phase}.csv',compiled=f'g{g}-{phase}.csv')for phase,_ in PHASES for g in range(2)],
+        compare_tables=[dict(file=f'app-{g}-{phase}-jobs.csv',columns=['job','bytes','digest','correct','allow','deny'])
+                        for phase,_ in PHASES for g in range(2)],
+        table_checks=[dict(arm=arm,file=f'app-{g}-{phase}-process.csv',equals=dict(errors=0,jobs=a.jobs))
+                      for arm in ['native','compiled']for phase,_ in PHASES for g in range(2)])
+    (out/'plan.json').write_text(json.dumps(plan,indent=2))
+    print(out/'plan.json')
+
+if __name__=='__main__':main()

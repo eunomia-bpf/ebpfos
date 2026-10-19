@@ -1,0 +1,159 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Real BusyBox identity jobs, selected through the shared named task service. */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <grp.h>
+#include <sched.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+static uint64_t now(void)
+{
+ struct timespec t;
+ if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))abort();
+ return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
+}
+static int exchange(int fd,void *buffer,size_t bytes,int writing)
+{
+ char *p=buffer;
+ while(bytes){
+  ssize_t n=writing?write(fd,p,bytes):read(fd,p,bytes);
+  if(n<0&&errno==EINTR)continue;
+  if(n<=0)return -1;
+  p+=n;bytes-=n;
+ }
+ return 0;
+}
+static int rendezvous(const char *phase,unsigned group)
+{
+ char path[256],peer[256];
+ int mine=snprintf(path,sizeof(path),"/tmp/group-app-%s-%u",phase,group);
+ int other=snprintf(peer,sizeof(peer),"/tmp/group-app-%s-%u",phase,1-group);
+ if(mine<0||other<0||(size_t)mine>=sizeof(path)||(size_t)other>=sizeof(peer))return -1;
+ int fd=open(path,O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC,0600);
+ if(fd<0||close(fd))return -1;
+ uint64_t deadline=now()+120000000000ULL;
+ while(access(peer,F_OK)){
+  if(now()>deadline)return -1;
+  struct timespec delay={0,1000000};nanosleep(&delay,NULL);
+ }
+ return 0;
+}
+static unsigned checks,errors;
+static void check(const char *name,int okay)
+{
+ ++checks;if(!okay)++errors;
+ printf("check,%s,%d\n",name,!!okay);
+}
+static void compatibility(unsigned count)
+{
+ gid_t *ids=calloc(count+1,sizeof(*ids));if(!ids)abort();
+ check("count",syscall(SYS_getgroups,0,NULL)==count);
+ errno=0;check("negative-size",syscall(SYS_getgroups,-1,NULL)==-1&&errno==EINVAL);
+ errno=0;check("short-array",syscall(SYS_getgroups,count-1,ids)==-1&&errno==EINVAL);
+ errno=0;check("invalid-address",syscall(SYS_getgroups,count,(void*)1)==-1&&errno==EFAULT);
+ ids[count]=0x55aa;
+ check("larger-array",syscall(SYS_getgroups,count+1,ids)==count&&ids[count]==0x55aa);
+ int okay=1;for(unsigned i=0;i<count;++i)okay&=ids[i]==2*i+1;
+ check("all-ordered-values",okay);free(ids);
+ long page=sysconf(_SC_PAGESIZE);
+ for(unsigned prefix=255;prefix<=256;++prefix){
+  char *pages=mmap(NULL,page*2,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+  if(pages==MAP_FAILED||mprotect(pages+page,page,PROT_NONE))abort();
+  gid_t *partial=(void*)(pages+page-prefix*sizeof(gid_t));
+  errno=0;long result=syscall(SYS_getgroups,count,partial);
+  okay=result==-1&&errno==EFAULT;
+  for(unsigned i=0;i<prefix;++i)okay&=partial[i]==2*i+1;
+  check(prefix&1?"odd-fault-prefix":"even-fault-prefix",okay);
+  if(munmap(pages,page*2))abort();
+ }
+}
+struct job {pid_t child,pgid;uint64_t ns,digest;unsigned bytes,correct,allow,deny;};
+static struct job identity_job(unsigned count,unsigned group)
+{
+ struct job value={};int output[2],identity[2];uint64_t begin=now();
+ if(pipe2(output,O_CLOEXEC)||pipe2(identity,O_CLOEXEC))abort();
+ pid_t child=fork();if(child<0)abort();
+ if(!child){
+  close(output[0]);close(identity[0]);
+  pid_t process[2]={getpid(),getpgrp()};
+  if(exchange(identity[1],process,sizeof(process),1)||dup2(output[1],STDOUT_FILENO)<0)_exit(120);
+  close(identity[1]);close(output[1]);
+  execl("/bin/busybox","busybox","id","-G",(char*)0);
+  _exit(121);
+ }
+ close(output[1]);close(identity[1]);
+ pid_t process[2];if(exchange(identity[0],process,sizeof(process),0))abort();close(identity[0]);
+ size_t capacity=(size_t)(count+1)*16+32,length=0;char *buffer=malloc(capacity);if(!buffer)abort();
+ while(length<capacity-1){
+  ssize_t n=read(output[0],buffer+length,capacity-1-length);
+  if(n<0&&errno==EINTR)continue;
+  if(n<0)abort();if(!n)break;length+=n;
+ }
+ close(output[0]);buffer[length]=0;
+ int status;if(waitpid(child,&status,0)!=child)abort();
+ int okay=WIFEXITED(status)&&!WEXITSTATUS(status)&&process[0]==child&&process[1]==getpgrp();
+ uint64_t digest=1469598103934665603ULL;
+ for(size_t i=0;i<length;++i){digest^=(unsigned char)buffer[i];digest*=1099511628211ULL;}
+ char *cursor=buffer;unsigned seen=0;int allowed=0,forbidden=0;
+ while(*cursor){
+  while(*cursor==' '||*cursor=='\n'||*cursor=='\t')++cursor;
+  if(!*cursor)break;
+  char *end;errno=0;unsigned long id=strtoul(cursor,&end,10);
+  if(errno||end==cursor){okay=0;break;}
+  okay&=seen<=count&&id==(seen?2*(seen-1)+1:0);
+  allowed|=id==2*count-1;forbidden|=id==2*count;
+  ++seen;cursor=end;
+ }
+ okay&=seen==count+1&&allowed&&!forbidden;
+ /* The authorization client consumes the actual supplementary-group output;
+  * the inventory client retains its complete byte digest. Both check every ID. */
+ if(group==1)okay&=allowed&&!forbidden;
+ value=(struct job){child,process[1],now()-begin,digest,length,!!okay,!!allowed,!forbidden};
+ free(buffer);return value;
+}
+int main(int argc,char **argv)
+{
+ if(argc>=4&&!strcmp(argv[1],"launch")){
+  unsigned count=strtoul(argv[2],NULL,10);if(count<257||count>65536)return 2;
+  gid_t *ids=malloc(count*sizeof(*ids));if(!ids)return 2;
+  for(unsigned i=0;i<count;++i)ids[i]=2*i+1;
+  if(setgroups(count,ids)){perror("setgroups");return 2;}free(ids);
+  execvp(argv[3],argv+3);perror("exec launch");return 2;
+ }
+ if(argc!=5)return 2;
+ unsigned group=strtoul(argv[1],NULL,10),count=strtoul(argv[3],NULL,10),jobs=strtoul(argv[4],NULL,10);
+ const char *phase=argv[2];if(group>1||count<257||count>65536||!jobs||jobs>4096)return 2;
+ if(getpgrp()!=getpid()&&setpgid(0,0))return 2;
+ cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(group+1,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 2;
+ compatibility(count);if(errors)return 1;
+ for(unsigned i=0;i<4;++i)if(!identity_job(count,group).correct)return 1;
+ if(rendezvous(phase,group))return 2;
+ char path[256];snprintf(path,sizeof(path),"/output/app-%u-%s-jobs.csv",group,phase);
+ FILE *table=fopen(path,"w");if(!table)return 2;
+ fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny\n");
+ uint64_t begin=now(),digest=1469598103934665603ULL;
+ for(unsigned i=0;i<jobs;++i){
+  struct job value=identity_job(count,group);if(!value.correct)++errors;
+  digest^=value.digest;digest*=1099511628211ULL;
+  fprintf(table,"%u,%d,%d,%llu,%u,%llu,%u,%u,%u\n",i,value.child,value.pgid,
+    (unsigned long long)value.ns,value.bytes,(unsigned long long)value.digest,value.correct,value.allow,value.deny);
+ }
+ uint64_t end=now();if(fclose(table))return 2;
+ snprintf(path,sizeof(path),"/output/app-%u-%s-process.csv",group,phase);table=fopen(path,"w");if(!table)return 2;
+ fprintf(table,"group,pid,pgrp,begin_ns,end_ns,jobs,checks,errors\n%u,%d,%d,%llu,%llu,%u,%u,%u\n",
+   group,getpid(),getpgrp(),(unsigned long long)begin,(unsigned long long)end,jobs,checks,errors);
+ if(fclose(table))return 2;
+ printf("application,%s,groups,%u,jobs,%u,digest,%llu,errors,%u\n",
+    group?"membership-authorization":"group-inventory",count,jobs,(unsigned long long)digest,errors);
+ return errors?1:0;
+}

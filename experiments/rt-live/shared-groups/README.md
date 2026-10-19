@@ -46,3 +46,33 @@ python3 experiments/rt-live/shared-groups/analyze.py \
   --raw results/rt-distinct-components-20261018-01 \
   --out experiments/rt-live/distinct-components-20261018-01-data/groups
 ```
+
+The [application demonstration](../groups-demo-20261019-01-analysis.md) extends
+this case to two co-running clients of real BusyBox `id -G` jobs: a complete
+numeric group inventory and membership allow/deny decisions. Both inherit one
+4,097-ID group object. Uniform scalar, uniform paired, both mixed assignments,
+native restoration and a separately loaded scalar control run through the same
+named task service. These uniform choices cover the two selected process groups;
+they do not replace the component globally for all kernel callers.
+
+Prepare the original, paired and incompatible sources with the shared `source`
+command as above, and build the ordinary task controller with `tools/rt.py build`.
+The application fixture is a static userspace build of `application.c`.
+Generate the workload plan, then use the framework entry point:
+
+```sh
+python3 experiments/rt-live/shared-groups/application_plan.py \
+  --image BZIMAGE --controller CONTROLLER --manager FUNCTION_MANAGER \
+  --task-manager TASK_MANAGER --application APPLICATION \
+  --original ORIGINAL/prepared.json.gz --pairs PAIRS/prepared.json.gz \
+  --incompatible INCOMPATIBLE/prepared.json.gz --out BUILD/plan
+python3 tools/rt.py run --plan BUILD/plan/plan.json --work BUILD/run --out RESULTS/run
+```
+
+For the separate observed run add `--observer OBSERVER.o --jobs 8`; the ordinary
+plan defaults to128 jobs per client/window and has no observer. The final
+measurement checks complete fork/exec/output-validation jobs; it excludes
+client initialization, switch commands and final metadata export. It does not
+measure an isolated binding or per-call price. The current mixed assignment
+does not establish an application benefit or conflicting best policies;
+full acceptance remains open. Every result, native sham and tail is retained.

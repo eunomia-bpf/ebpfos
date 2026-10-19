@@ -1,0 +1,6 @@
+run,rc,seconds,new_links,scope
+observed,1,116.398813,0,"launch,guest execution and export;not application latency"
+observed-final,0,23.992826,0,"launch,guest execution and export;not application latency"
+cost-final,0,41.922046,0,"launch,guest execution and export;not application latency"
+observed-versions,0,24.990413,0,"launch,guest execution and export;not application latency"
+cost-versions,0,52.555468,0,"launch,guest execution and export;not application latency"

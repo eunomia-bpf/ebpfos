@@ -1,0 +1,487 @@
+session,phase,role,function,version,tgid,pid,tag,address
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,189,189,2,18446612686439814848
+0,09-scalar,client,__x64_sys_getgroups,1,299,299,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,255,255,2,18446612686388253632
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,338,338,2,18446612686437762944
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,130,130,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,268,268,2,18446612686466673856
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,260,260,2,18446612686389984064
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,297,297,2,18446612686390096640
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,291,291,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,182,182,2,18446612686372335616
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,182,182,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,340,340,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,130,130,2,18446612686467416640
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,241,241,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,264,264,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,338,338,3,18446744071592281216
+0,06-opposite,client,__x64_sys_getgroups,1,220,220,2,18446612686439541760
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,134,134,2,18446612686389056064
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,184,184,1,18446612686370144256
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,103,103,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,140,140,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,140,140,2,18446612686388624384
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,281,281,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,336,336,2,18446612686468821568
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,345,345,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,295,295,3,18446744071592281216
+0,04-opposite,client,__x64_sys_getgroups,1,169,169,1,18446612686370144256
+0,10-copy,client,__x64_sys_getgroups,3,323,323,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,266,266,1,18446612686370144256
+0,03-mixed,client,__x64_sys_getgroups,2,142,142,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,293,293,2,18446612686503577280
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,162,162,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,268,268,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,248,248,2,18446612686467117440
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,233,233,2,18446612686467518848
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,241,241,2,18446612686367776960
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,268,268,1,18446612686370144256
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,158,158,2,18446612686368794496
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,270,270,3,18446744071592281216
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,347,347,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,248,248,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,186,186,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,232,232,2,18446612686437539840
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,287,287,1,18446612686370144256
+0,10-copy,client,__x64_sys_getgroups,3,323,323,2,18446612686466778048
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,111,111,2,18446612686372512512
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,258,258,2,18446612686372665600
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,317,317,3,18446744071592281216
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,334,334,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,160,160,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,107,107,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,262,262,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,107,107,2,18446612686467174592
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,105,105,2,18446612686439741312
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,111,111,1,18446612686370144256
+0,08-pairs,client,__x64_sys_getgroups,2,273,273,2,18446612686466105344
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,103,103,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,309,309,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,336,336,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,134,134,3,18446744071592281216
+0,06-opposite,client,__x64_sys_getgroups,1,220,220,1,18446612686370144256
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,151,151,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,295,295,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,266,266,2,18446612686440394944
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,156,156,3,18446744071592281216
+0,07-mixed,client,__x64_sys_getgroups,2,250,250,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,311,311,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,315,315,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,293,293,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,239,239,2,18446612686450796800
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,229,229,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,311,311,2,18446612686387705728
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,127,127,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,285,285,1,18446612686370144256
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,151,151,2,18446612686438921728
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,193,193,2,18446612686387177920
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,138,138,3,18446744071592281216
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,336,336,1,18446612686370144256
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,109,109,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,313,313,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,319,319,1,18446612686370144256
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,186,186,2,18446612686466599552
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,113,113,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,239,239,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,232,232,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,340,340,2,18446612686503440576
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,162,162,2,18446612686390062272
+0,09-scalar,client,__x64_sys_getgroups,1,299,299,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,349,349,2,18446612686387369664
+0,02-pairs,client,__x64_sys_getgroups,2,120,120,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,264,264,2,18446612686371665408
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,166,166,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,164,164,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,347,347,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,289,289,2,18446612686465806528
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,313,313,2,18446612686436709696
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,164,164,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,241,241,1,18446612686370144256
+0,01-scalar,client,__x64_sys_getgroups,1,94,94,1,18446612686370144256
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,160,160,2,18446612686467420544
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,193,193,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,154,154,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,191,191,2,18446612686440091200
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,260,260,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,264,264,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,160,160,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,295,295,2,18446612686468477696
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,177,177,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,342,342,1,18446612686370144256
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,109,109,2,18446612686466937984
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,101,101,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,184,184,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,193,193,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,138,138,1,18446612686370144256
+0,07-mixed,client,__x64_sys_getgroups,2,250,250,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,262,262,1,18446612686370144256
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,309,309,2,18446612686465968384
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,342,342,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,105,105,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,334,334,2,18446612686438164544
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,334,334,1,18446612686370144256
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,307,307,2,18446612686369116544
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,125,125,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,189,189,3,18446744071592281216
+0,07-mixed,client,__x64_sys_getgroups,2,250,250,2,18446612686440227584
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,313,313,1,18446612686370144256
+0,01-scalar,client,__x64_sys_getgroups,1,94,94,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,166,166,2,18446612686388525120
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,287,287,2,18446612686367670464
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,158,158,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,113,113,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,151,151,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,289,289,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,244,244,1,18446612686370144256
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,101,101,1,18446612686370144256
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,180,180,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,317,317,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,255,255,1,18446612686370144256
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,107,107,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,291,291,2,18446612686389069696
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,349,349,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,132,132,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,156,156,2,18446612686440339712
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,307,307,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,291,291,1,18446612686370144256
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,186,186,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,103,103,2,18446612686465720704
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,136,136,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,340,340,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,321,321,2,18446612686438012608
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,270,270,2,18446612686466640320
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,158,158,1,18446612686370144256
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,177,177,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,182,182,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,319,319,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,105,105,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,127,127,2,18446612686439536320
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,180,180,2,18446612686387099328
+0,03-mixed,client,__x64_sys_getgroups,2,142,142,2,18446612686466780352
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,101,101,2,18446612686466703360
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,177,177,2,18446612686439227584
+0,04-opposite,client,__x64_sys_getgroups,1,169,169,2,18446612686440068608
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,281,281,2,18446612686389906432
+0,02-pairs,client,__x64_sys_getgroups,2,120,120,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,132,132,1,18446612686370144256
+0,10-copy,client,__x64_sys_getgroups,3,323,323,1,18446612686370144256
+0,02-pairs,client,__x64_sys_getgroups,2,120,120,2,18446612686388258880
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,321,321,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,293,293,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,236,236,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,99,99,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,232,232,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,140,140,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,297,297,1,18446612686370144256
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,184,184,2,18446612686387378240
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,111,111,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,109,109,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,345,345,2,18446612686439012224
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,127,127,1,18446612686370144256
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,307,307,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,309,309,3,18446744071592281216
+0,09-scalar,client,__x64_sys_getgroups,1,299,299,2,18446612686387454144
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,180,180,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,136,136,2,18446612686387156096
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,99,99,2,18446612686368196480
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,266,266,3,18446744071592281216
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,270,270,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,125,125,2,18446612686466589824
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,321,321,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,262,262,2,18446612686466665088
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,136,136,3,18446744071592281216
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,315,315,2,18446612686469647168
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,317,317,2,18446612686437867904
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,244,244,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,281,281,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,189,189,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,260,260,1,18446612686370144256
+0,04-opposite,client,__x64_sys_getgroups,1,169,169,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,156,156,1,18446612686370144256
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,162,162,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,164,164,2,18446612686388558272
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,236,236,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,258,258,3,18446744071592281216
+0,06-opposite,client,__x64_sys_getgroups,1,220,220,3,18446744071592281216
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,191,191,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,166,166,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,130,130,1,18446612686370144256
+0,08-pairs,client,__x64_sys_getgroups,2,273,273,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,125,125,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,134,134,1,18446612686370144256
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,311,311,1,18446612686370144256
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,99,99,1,18446612686370144256
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,138,138,2,18446612686465853504
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,229,229,2,18446612686388318208
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,285,285,3,18446744071592281216
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,248,248,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,229,229,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,345,345,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,244,244,2,18446612686466248704
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,236,236,2,18446612686387459968
+0,08-pairs,client,__x64_sys_getgroups,2,273,273,1,18446612686370144256
+0,01-scalar,client,__x64_sys_getgroups,1,94,94,2,18446612686440487168
+0,04-opposite,BusyBox child,__x64_sys_getgroups,1,191,191,1,18446612686370144256
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,315,315,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,289,289,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,347,347,2,18446612686504185600
+0,03-mixed,client,__x64_sys_getgroups,2,142,142,1,18446612686370144256
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,154,154,2,18446612686439664064
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,342,342,2,18446612686504104128
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,297,297,3,18446744071592281216
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,285,285,2,18446612686469413696
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,233,233,1,18446612686370144256
+0,09-scalar,BusyBox child,__x64_sys_getgroups,1,319,319,2,18446612686438006976
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,258,258,1,18446612686370144256
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,338,338,1,18446612686370144256
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,233,233,3,18446744071592281216
+0,02-pairs,BusyBox child,__x64_sys_getgroups,2,132,132,2,18446612686467554688
+0,10-copy,BusyBox child,__x64_sys_getgroups,3,349,349,1,18446612686370144256
+0,08-pairs,BusyBox child,__x64_sys_getgroups,2,287,287,3,18446744071592281216
+0,01-scalar,BusyBox child,__x64_sys_getgroups,1,113,113,2,18446612686440144064
+0,06-opposite,BusyBox child,__x64_sys_getgroups,1,239,239,3,18446744071592281216
+0,03-mixed,BusyBox child,__x64_sys_getgroups,2,154,154,1,18446612686370144256
+0,07-mixed,BusyBox child,__x64_sys_getgroups,2,255,255,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,290,290,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,292,292,2,18446612686372398400
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,337,337,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,106,106,2,18446612686466458176
+1,08-pairs,client,__x64_sys_getgroups,2,271,271,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,188,188,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,165,165,1,18446612686370144256
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,231,231,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,346,346,2,18446612686371856576
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,235,235,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,257,257,2,18446612686440081664
+1,07-mixed,client,__x64_sys_getgroups,1,243,243,2,18446612686466250432
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,159,159,1,18446612686370144256
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,316,316,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,100,100,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,314,314,3,18446744071592281216
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,126,126,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,282,282,2,18446612686372405824
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,139,139,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,131,131,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,261,261,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,256,256,2,18446612686388878144
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,283,283,2,18446612686436876480
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,240,240,2,18446612686436316480
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,343,343,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,283,283,3,18446744071592281216
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,179,179,1,18446612686370144256
+1,10-copy,client,__x64_sys_getgroups,3,328,328,2,18446612686386693056
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,110,110,2,18446612686439740352
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,100,100,1,18446612686370144256
+1,01-scalar,client,__x64_sys_getgroups,1,89,89,2,18446612686439854272
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,187,187,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,161,161,2,18446612686450222208
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,269,269,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,265,265,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,131,131,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,257,257,1,18446612686370144256
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,230,230,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,265,265,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,339,339,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,159,159,2,18446612686466861120
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,318,318,2,18446612686390161984
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,316,316,2,18446612686504447168
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,343,343,1,18446612686370144256
+1,02-pairs,client,__x64_sys_getgroups,2,115,115,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,343,343,2,18446612686372339712
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,133,133,1,18446612686370144256
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,320,320,1,18446612686370144256
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,235,235,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,286,286,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,104,104,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,179,179,2,18446612686372384128
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,129,129,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,114,114,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,344,344,2,18446612686438944768
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,238,238,1,18446612686370144256
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,312,312,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,153,153,2,18446612686466603840
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,286,286,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,346,346,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,259,259,2,18446612686440103296
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,344,344,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,108,108,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,178,178,2,18446612686368799744
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,235,235,2,18446612686389183424
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,131,131,2,18446612686387786688
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,190,190,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,185,185,2,18446612686466391040
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,308,308,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,104,104,2,18446612686439416000
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,346,346,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,234,234,2,18446612686440044608
+1,03-mixed,client,__x64_sys_getgroups,1,141,141,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,263,263,1,18446612686370144256
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,314,314,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,155,155,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,292,292,1,18446612686370144256
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,240,240,1,18446612686370144256
+1,09-scalar,client,__x64_sys_getgroups,1,296,296,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,259,259,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,163,163,2,18446612686388299648
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,178,178,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,234,234,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,104,104,3,18446744071592281216
+1,06-opposite,client,__x64_sys_getgroups,2,219,219,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,242,242,2,18446612686371571200
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,137,137,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,269,269,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,114,114,2,18446612686390053888
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,155,155,2,18446612686439646720
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,320,320,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,267,267,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,181,181,2,18446612686466413312
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,106,106,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,333,333,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,269,269,2,18446612686440117376
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,183,183,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,106,106,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,126,126,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,110,110,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,153,153,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,335,335,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,152,152,2,18446612686439232640
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,263,263,2,18446612686389384512
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,282,282,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,263,263,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,108,108,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,112,112,1,18446612686370144256
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,240,240,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,157,157,2,18446612686387404992
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,152,152,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,337,337,2,18446612686386969408
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,112,112,2,18446612686467088576
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,267,267,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,312,312,2,18446612686437330944
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,231,231,2,18446612686388851072
+1,03-mixed,client,__x64_sys_getgroups,1,141,141,1,18446612686370144256
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,322,322,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,314,314,2,18446612686439526592
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,126,126,2,18446612686369223232
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,137,137,2,18446612686370095296
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,333,333,2,18446612686466008960
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,341,341,1,18446612686370144256
+1,04-opposite,client,__x64_sys_getgroups,2,167,167,1,18446612686370144256
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,310,310,2,18446612686371611584
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,288,288,2,18446612686467971904
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,135,135,2,18446612686440181120
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,185,185,1,18446612686370144256
+1,03-mixed,client,__x64_sys_getgroups,1,141,141,2,18446612686372660160
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,242,242,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,155,155,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,139,139,3,18446744071592281216
+1,10-copy,client,__x64_sys_getgroups,3,328,328,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,161,161,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,286,286,2,18446612686503959552
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,237,237,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,237,237,2,18446612686437736832
+1,09-scalar,client,__x64_sys_getgroups,1,296,296,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,100,100,2,18446612686368197632
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,265,265,2,18446612686469608960
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,183,183,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,256,256,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,257,257,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,322,322,2,18446612686504503744
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,135,135,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,187,187,1,18446612686370144256
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,259,259,3,18446744071592281216
+1,09-scalar,client,__x64_sys_getgroups,1,296,296,2,18446612686465769664
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,310,310,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,161,161,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,238,238,3,18446744071592281216
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,181,181,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,178,178,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,129,129,2,18446612686466424000
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,308,308,2,18446612686388657920
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,102,102,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,284,284,2,18446612686469412736
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,341,341,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,312,312,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,261,261,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,335,335,2,18446612686467261184
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,128,128,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,337,337,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,256,256,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,288,288,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,261,261,2,18446612686389916416
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,339,339,2,18446612686437596352
+1,04-opposite,client,__x64_sys_getgroups,2,167,167,2,18446612686439670144
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,283,283,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,165,165,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,112,112,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,344,344,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,335,335,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,165,165,2,18446612686467409600
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,318,318,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,114,114,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,316,316,1,18446612686370144256
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,230,230,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,290,290,2,18446612686469664320
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,284,284,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,292,292,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,231,231,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,102,102,3,18446744071592281216
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,102,102,2,18446612686466785024
+1,01-scalar,client,__x64_sys_getgroups,1,89,89,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,284,284,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,137,137,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,152,152,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,308,308,3,18446744071592281216
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,339,339,3,18446744071592281216
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,181,181,3,18446744071592281216
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,185,185,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,242,242,1,18446612686370144256
+1,02-pairs,client,__x64_sys_getgroups,2,115,115,2,18446612686371663872
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,290,290,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,333,333,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,157,157,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,129,129,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,190,190,3,18446744071592281216
+1,01-scalar,client,__x64_sys_getgroups,1,89,89,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,322,322,1,18446612686370144256
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,153,153,1,18446612686370144256
+1,08-pairs,client,__x64_sys_getgroups,2,271,271,2,18446612686389232384
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,190,190,2,18446612686387644672
+1,06-opposite,client,__x64_sys_getgroups,2,219,219,2,18446612686467468480
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,237,237,1,18446612686370144256
+1,04-opposite,client,__x64_sys_getgroups,2,167,167,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,163,163,1,18446612686370144256
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,133,133,2,18446612686387404992
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,310,310,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,108,108,2,18446612686467077824
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,234,234,3,18446744071592281216
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,135,135,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,318,318,1,18446612686370144256
+1,07-mixed,client,__x64_sys_getgroups,1,243,243,3,18446744071592281216
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,128,128,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,288,288,1,18446612686370144256
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,294,294,1,18446612686370144256
+1,10-copy,BusyBox child,__x64_sys_getgroups,3,341,341,2,18446612686390116544
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,188,188,2,18446612686439265600
+1,06-opposite,client,__x64_sys_getgroups,2,219,219,1,18446612686370144256
+1,01-scalar,BusyBox child,__x64_sys_getgroups,1,110,110,1,18446612686370144256
+1,10-copy,client,__x64_sys_getgroups,3,328,328,3,18446744071592281216
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,159,159,3,18446744071592281216
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,133,133,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,294,294,3,18446744071592281216
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,282,282,3,18446744071592281216
+1,09-scalar,BusyBox child,__x64_sys_getgroups,1,320,320,2,18446612686436857920
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,188,188,3,18446744071592281216
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,238,238,2,18446612686387157824
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,128,128,2,18446612686439537472
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,163,163,3,18446744071592281216
+1,02-pairs,BusyBox child,__x64_sys_getgroups,2,139,139,2,18446612686387128192
+1,02-pairs,client,__x64_sys_getgroups,2,115,115,3,18446744071592281216
+1,07-mixed,client,__x64_sys_getgroups,1,243,243,1,18446612686370144256
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,179,179,3,18446744071592281216
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,187,187,2,18446612686467494272
+1,08-pairs,BusyBox child,__x64_sys_getgroups,2,294,294,2,18446612686465789120
+1,03-mixed,BusyBox child,__x64_sys_getgroups,1,157,157,3,18446744071592281216
+1,08-pairs,client,__x64_sys_getgroups,2,271,271,3,18446744071592281216
+1,07-mixed,BusyBox child,__x64_sys_getgroups,1,267,267,2,18446612686388812224
+1,06-opposite,BusyBox child,__x64_sys_getgroups,2,230,230,2,18446612686440045184
+1,04-opposite,BusyBox child,__x64_sys_getgroups,2,183,183,2,18446612686387907392

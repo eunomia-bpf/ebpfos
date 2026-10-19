@@ -30,6 +30,19 @@ public:
   for(auto &cfg:plan)if(cfg.name==name){
    unsigned slot=cfg.slot+(version==2?versionSlots:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{}};
    if(!rc){
+    // A third resident copy (or native+compiled observation) must not alias
+    // another version's counter. Resolve constant probe slots once, here.
+    auto known=std::find_if(slots.begin(),slots.end(),[&](auto &s){return s.name==name&&s.version==version;});
+    if(known!=slots.end())slot=known->key;
+    else{
+     auto *map=bpf_object__find_map_by_name(obj,countOnly?"calls":"samples");
+     unsigned capacity=map?bpf_map__max_entries(map):0;
+     auto occupied=[&](unsigned key){return std::any_of(slots.begin(),slots.end(),[&](auto &s){return s.key==key;});};
+     if(slot>=capacity||occupied(slot)){slot=0;while(slot<capacity&&occupied(slot))++slot;}
+     if(slot>=capacity)rc=-ENOSPC;
+    }
+   }
+   if(!rc){
     if(countOnly){if(entryCounts>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,"calls"),entryCounts);
      auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&pidCounts>=0)rc=bpf_map__reuse_fd(pid_map,pidCounts);
      auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(!rc&&objects&&objectIdentities>=0)rc=bpf_map__reuse_fd(objects,objectIdentities);}

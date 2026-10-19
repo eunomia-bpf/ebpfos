@@ -1,0 +1,4 @@
+version,compiled,complete_verdict,rc,field_records,source,source_sha256,reason
+original,True,admitted,0,0,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/source/kernel/groups.c,23a835b7f92621129ddd91d21c953e3d967789b81e1e57a70f620955bf56ee70,
+pairs,True,admitted,0,0,/workspaces/repository/experiments/rt-live/shared-groups/pairs.c,95c8d4dcda05d477869cfd5afdf9793f8f7392f645e87d58a31c938d79a5ae25,
+incompatible,True,verifier_failure,-13,8,/workspaces/repository/experiments/rt-live/shared-groups/incompatible.c,6df239c0fc98b0b630ac29571348fb9179c34076d47be5a7fae098a8fc3e3672,pointer store: destination is not writable

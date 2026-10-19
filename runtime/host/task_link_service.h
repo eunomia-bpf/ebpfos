@@ -14,6 +14,11 @@ class RtTaskLinkService {
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;
  std::vector<Saved> history;RtObserver observer;bool observing=false;unsigned serial=0;
  std::ofstream journal,selection_times;
+ unsigned version(size_t position)const{
+  unsigned value=0;for(size_t i=0;i<=position;++i)
+   value+=candidates[i].native_id==candidates[position].native_id;
+  return value;
+ }
  template<class Call>int timed_selection(bpf_object *control,const char *kind,Call call){
   int map=bpf_object__find_map_fd_by_name(control,"task_sel_times");unsigned key=0;
   rt_task_select_timing before{},after{};
@@ -40,8 +45,9 @@ class RtTaskLinkService {
   if(candidate.result){int rc=candidate.result;bool failed=candidate.program.rc;close(candidate.program);return refused(failed?rt_candidate_load_reason(rc):"entry_check","program_load",rc);}
   rt_task_request r{};r.operation=1;r.count=1;r.generation=serial;r.sources[0]={unsigned(candidate.program.fd),unsigned(candidate.native_id),unsigned(candidate.compiled_id)};
   int fd=request_view(r,"prepare-"+name);if(fd<0){close(candidate.program);return refused(reason(fd),"cold_link",fd);}::close(fd);
-  if(observing)observer.attach(candidate.program.fd,name,1);
-  position=candidates.size();candidates.push_back(candidate);return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","current_image_verified"},{"errno",0},{"applied",false}};
+  position=candidates.size();candidates.push_back(candidate);
+  if(observing)observer.attach(candidate.program.fd,name,version(position));
+  return llvm::json::Object{{"function",name},{"reason","ready"},{"stage","current_image_verified"},{"errno",0},{"applied",false}};
  }
  int publish(const Selection &next,bpf_object *control){
   if(next.size()>RT_TASK_EXPORTS)return -E2BIG;
@@ -116,7 +122,7 @@ public:
    }
   }else error=-EINVAL;
   if(error&&outcomes.empty()&&command.get("catalog")&&(op=="link"||op=="link_all"))outcomes=rt_catalog_request_refusals(command,error);
-  llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)}});}
+  llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});}
   return llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
    {"recovery_pending",bool(owner.active)},{"selection_known",!owner.active},{"recovered_pending",recovering&&!error},{"history_depth",int64_t(history.size())},{"partial",partial&&!error},{"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",std::move(outcomes)}};
  }

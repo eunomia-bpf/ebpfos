@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Check actual task versions, shared objects and complete BusyBox job results."""
+import argparse
+import csv
+import gzip
+import io
+import json
+import math
+import statistics
+from collections import Counter,defaultdict
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.measurement import table
+from runtime.pipeline import check_plan
+
+def read(path):return json.loads(gzip.decompress(path.read_bytes()))
+def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    a=p.parse_args();raw=a.raw.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    jobs=[];processes=[];overlap=[];commands=[];counts=[];objects=[];attachments=[];checks=[];arms=[]
+    states={};roots={};owners={};all_counts=Counter();used_counts=Counter()
+    for run in ['observed-versions','cost-versions']:
+        r=raw/run;plan=read(r/'plan.json.gz');check_plan(plan,r)
+        assert ('observer.o'in plan['files'])==(run=='observed-versions')
+        phases=[]
+        for session in range(2):
+            requests=[json.loads(x)for x in gzip.decompress((r/f'session-{session}-requests.jsonl.gz').read_bytes()).splitlines()]
+            replies=[json.loads(x)for x in gzip.decompress((r/'compiled'/f'session-{session}/commands.jsonl.gz').read_bytes()).splitlines()]
+            assert len(requests)==len(replies)
+            bindings=[]
+            for index,(request,reply)in enumerate(zip(requests,replies)):
+                commands.append(dict(run=run,session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
+                if request['op']=='exec':
+                    phase=request['argv'][2];pid=int(reply['pid']);assert reply['children_drained']
+                    states[run,session,phase]=bindings;roots[run,session,phase]=pid
+                    if session==0:phases.append(phase)
+                else:bindings=reply['bindings']
+            assert not bindings
+        for arm in ['native','compiled']:
+            for name in ['clock-before','clock-after']:
+                assert gzip.decompress((r/arm/(name+'.gz')).read_bytes()).strip()==b'tsc'
+            arms.append(dict(run=run,arm=arm,launch_rc=int(gzip.decompress((r/arm/'launch.rc.gz').read_bytes()))))
+            for phase in phases:
+                current=[]
+                for group in range(2):
+                    process=rows(r/arm/f'app-{group}-{phase}-process.csv.gz')[0]
+                    pid=int(process['pid']);assert pid==int(process['pgrp'])and process['errors']=='0'
+                    if arm=='compiled':assert pid==roots[run,group,phase]
+                    begin,end=int(process['begin_ns']),int(process['end_ns']);assert end>begin
+                    body=gzip.decompress((r/arm/f'g{group}-{phase}.csv.gz').read_bytes()).decode()
+                    observations=[x for x in body.splitlines()if x.startswith('check,')]
+                    assert len(observations)==int(process['checks'])and all(x.endswith(',1')for x in observations)
+                    checks.append(dict(run=run,arm=arm,phase=phase,group=group,checks=len(observations),errors=0))
+                    local=rows(r/arm/f'app-{group}-{phase}-jobs.csv.gz')
+                    assert len(local)==int(process['jobs'])and [int(x['job'])for x in local]==list(range(len(local)))
+                    bindings=states[run,group,phase]if arm=='compiled'else[]
+                    version=int(bindings[0]['version'])if bindings else 0
+                    for job in local:
+                        assert job['correct']==job['allow']==job['deny']=='1'and int(job['child_pgrp'])==pid
+                        child=int(job['child_pid']);assert int(job['elapsed_ns'])>0
+                        jobs.append(dict(run=run,arm=arm,phase=phase,group=group,version=version,**job))
+                        if run=='observed-versions'and arm=='compiled':owners[group,child]=(phase,version,'BusyBox child')
+                    if run=='observed-versions'and arm=='compiled':owners[group,pid]=(phase,version,'client')
+                    processes.append(dict(run=run,arm=arm,phase=phase,version=version,elapsed_ns=end-begin,**process))
+                    current.append((begin,end))
+                shared=min(x[1]for x in current)-max(x[0]for x in current)
+                assert shared>0
+                overlap.append(dict(run=run,arm=arm,phase=phase,overlap_ns=shared,
+                                    makespan_ns=max(x[1]for x in current)-min(x[0]for x in current)))
+    run=raw/'observed-versions/compiled'
+    for session in range(2):
+        local=rows(run/f'session-{session}/sample-attachments.csv.gz')
+        assert {int(x['version'])for x in local}=={1,2,3}
+        assert len({int(x['slot'])for x in local})==3 and all(x['rc']=='0'for x in local)
+        attachments.extend(dict(session=session,**x)for x in local)
+        for x in rows(run/f'session-{session}/call-counts-pid.csv.gz'):
+            version=int(x['version']);pid=int(x['pid']);calls=int(x['calls']);assert pid==int(x['tgid'])
+            all_counts[session,version]+=calls
+            if not calls or (session,pid)not in owners:continue
+            phase,expected,role=owners[session,pid]
+            assert version==expected and version>0,(session,pid,version,expected)
+            used_counts[session,version]+=calls
+            counts.append(dict(session=session,phase=phase,role=role,**x))
+        for x in rows(run/f'session-{session}/object-identities.csv.gz'):
+            pid=int(x['pid'])
+            if (session,pid)not in owners:continue
+            phase,expected,role=owners[session,pid]
+            assert int(x['version'])==expected and expected>0 and int(x['address'])!=0
+            objects.append(dict(session=session,phase=phase,role=role,**x))
+    for session in range(2):
+        for version in range(1,4):assert used_counts[session,version]>0
+    group_objects={x['address']for x in objects if x['tag']=='1'};assert len(group_objects)==1
+    for phase in ['03-mixed','04-opposite','06-opposite','07-mixed']:
+        assert {int(x['session'])for x in objects if x['phase']==phase and x['tag']=='1'}=={0,1}
+        assert {int(x['version'])for x in objects if x['phase']==phase and x['tag']=='1'}=={1,2}
+    distributions=[]
+    for arm in ['native','compiled']:
+        for group in range(2):
+            for phase in sorted({x['phase']for x in jobs}):
+                population=[int(x['elapsed_ns'])for x in jobs if x['run']=='cost-versions'and x['arm']==arm and x['group']==group and x['phase']==phase]
+                population.sort();assert len(population)==128
+                distributions.append(dict(arm=arm,group=group,phase=phase,samples=len(population),
+                    median_ns=statistics.median(population),p95_ns=population[math.ceil(.95*len(population))-1],
+                    p99_ns=population[math.ceil(.99*len(population))-1],max_ns=max(population)))
+    contrasts=[]
+    by={(x['arm'],x['group'],x['phase']):x for x in distributions}
+    for group in range(2):
+        for policy in ['scalar','pairs','mixed','opposite']:
+            phases=[x for x in sorted({v['phase']for v in distributions})if x.endswith('-'+policy)]
+            ratios=[by['compiled',group,x]['median_ns']/by['native',group,x]['median_ns']for x in phases]
+            contrasts.append(dict(group=group,policy=policy,windows=len(ratios),
+                median_matched_native_ratio=statistics.median(ratios),min_ratio=min(ratios),max_ratio=max(ratios),
+                scope='whole BusyBox job; two chronological windows, not a causal benefit proof'))
+    for name,data in [('jobs',jobs),('processes',processes),('overlap',overlap),('commands',commands),
+                      ('counts',counts),('objects',objects),('attachments',attachments),('checks',checks),
+                      ('arms',arms),('distributions',distributions),('contrasts',contrasts)]:table(out,name,data)
+    summary=dict(compiled_calls_attributed=sum(used_counts.values()),
+        other_calls_excluded=sum(all_counts.values())-sum(used_counts.values()),shared_group_info_objects=1,
+        workload_processes=len(processes),checked_jobs=len(jobs),compatibility_checks=sum(x['checks']for x in checks),
+        output_comparisons=48,distinct_algorithms=2,resident_copies_per_session=3,new_linked_names=0,
+        benefit='not established by this extraction; retain native shams and complete distributions')
+    table(out,'summary',[dict(metric=k,value=v)for k,v in summary.items()]);print(json.dumps(summary))
+
+if __name__=='__main__':main()
