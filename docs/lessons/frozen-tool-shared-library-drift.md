@@ -50,3 +50,6 @@ fields against exact symbols/extents and passes the unchanged strict finalizer.
 The five final KVM boots validate the scoped task-entry path, not arbitrary
 old objects against the relinked image or live-state migration. Exact native
 IR/machine/BTF and the encoder are retained in the run's checked replay ZIP.
+
+
+The October 19 [P native-alias replay/CSVs](../../experiments/p-asm-files/native-scalar-alias-20261019/analysis.md) finds an actual LLVM pass-DSO collision. The patched arg-packets.so works alone, but its nativeScalarAddressObservation inline helper resolves to older loop-counts.so in the ordinary multi-plugin command; LD_DEBUG binding records retain the exact producer paths. Giving this private header helper internal linkage restores the exact WK scalar-packet regression. All23 paired sources compile, complete admissions move0→1 with0 losses, and22 executable objects/all23 authority tables stay equal. A rebuilt DSO is not sufficient evidence that its exported inline implementation executed. Fresh-source diagnostics that passed both arms remain separate from the failing cached-source comparison. The shared KVM userspace ABI family checks4096 result/state pairs per window without claiming execution of the recovered BPF callback.

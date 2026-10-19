@@ -1,0 +1,2 @@
+selected,before_compiled,after_compiled,before_admitted,after_admitted,advanced,regressions_recovered,lost,unchanged_executable_objects,unchanged_authorities,new_linked,entry_stop,host_negative_and_positive_controls,family_pairs_per_execution
+23,23,23,0,1,1,1,0,22,23,0,six native arguments; native_register_limit,25,4096

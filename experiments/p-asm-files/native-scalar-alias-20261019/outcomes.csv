@@ -1,0 +1,24 @@
+function,input_sha256,before_admitted,after_admitted,lost,before_stop,after_stop,before_pc,after_pc,entry_status,entry_reason
+__alloc_pages_cpuset_fallback,155ed7bd7a76575e49acaea3355a001631b2d5be6b9aece71aa9591d18b6f668,0,0,0,R3 is not a scalar,R3 is not a scalar,8,8,native,R3 is not a scalar
+__apply_microcode,c208609486f80a209f936b9ec3f65b656534540b5f2ee32d10b2f9ca6e2c2f07,0,0,0,R2 is not a scalar,R2 is not a scalar,45,45,native,R2 is not a scalar
+__bpf_trace_sched_compute_energy_tp,c7967b8a9013349f392f3df55d07ebf69e7fd1de7f41dc7508722dbb2eed8f55,0,1,0,R2 is not a scalar,,45,,native,emit: 1
+__sched_fork,366e6c71fdef25f7b57a64bc36e963268a0cf0e559674267f275e3c7e7926012,0,0,0,R1 is not a scalar,R1 is not a scalar,2,2,native,R1 is not a scalar
+alloc_cpu_data,9f9270042b0e71b3a63298c646037ef244f24e4ec6c27aed1d3a3696bab3b580,0,0,0,R2 is not a scalar,R2 is not a scalar,3,3,native,R2 is not a scalar
+bpf_mprog_detach_empty,25087537eb4186915e2c9aa42c064fc185de73027fc548e6bf2ee082a549dde5,0,0,0,R1 is not a scalar,R1 is not a scalar,0,0,native,R1 is not a scalar
+check_attach_modify_return,e097a93bf8ec2e1c4248f1390b08546d27cc15810cbc383a13b4472f3cbef989,0,0,0,R1 is not a scalar,R1 is not a scalar,2,2,native,R1 is not a scalar
+do_getname_kernel,68c6a6ed8e4961a8999114d7776cd7e15a1f515531e53b7b554d1836a1234a4f,0,0,0,R2 is not a scalar,R2 is not a scalar,2,2,native,R2 is not a scalar
+find_irq_entry,7ddfdb705b3ec94a331fde36c3d213bf6185e1b7374b8c87400e61a51c85f90b,0,0,0,R3 is not a scalar,R3 is not a scalar,6,6,native,R3 is not a scalar
+ftrace_free_pages,7e54d35db21c04f6e736d39c7e83683b6fc8f3f9863eb9f54cac25699f47ea64,0,0,0,R1 is not a scalar,R1 is not a scalar,15,15,native,R1 is not a scalar
+memmap_init_reserved_range,5a4c7854cf518755b6ee7a78256c0f4931857839675dc09041c0ef82dd8c039e,0,0,0,R3 is not a scalar,R3 is not a scalar,6,6,native,R3 is not a scalar
+native_read_msr.844,700ecdbe83e10937cd193335a887839fac5cefdf039f3f666009514d4d62d5fd,0,0,0,R1 is not a scalar,R1 is not a scalar,0,0,native,R1 is not a scalar
+perf_mmap_alloc_page,99a0fb2754d0cd62f888e90d8eb58e84c55cff1573745a85a5e23bf5c10e9ddb,0,0,0,R1 is not a scalar,R1 is not a scalar,0,0,native,R1 is not a scalar
+perf_restore_debug_store,40b09ba146ecd099f1fbc1c1c67de3e289fd7b78211c5a36d213febffbb9679d,0,0,0,R2 is not a scalar,R2 is not a scalar,16,16,native,R2 is not a scalar
+sg_free_append_table,d0f7dbcd5bb375e40056937f81cb2d692ef95aa57621a98e421297d2d31d75e3,0,0,0,R1 is not a scalar,R1 is not a scalar,53,53,native,R1 is not a scalar
+sg_free_table,9930b6767d567a86419e5da1ac8fc3028fd2af0e83f13cf657608ada56c880ed,0,0,0,R1 is not a scalar,R1 is not a scalar,53,53,native,R1 is not a scalar
+simple_offset_remove,dfb64323dd13c33a415e9bcecf0c6de119fe7722a546a77ba529bcc9252950b0,0,0,0,R2 is not a scalar,R2 is not a scalar,12,12,native,R2 is not a scalar
+simple_offset_rename,8e13610d182bace45d9cdf74c134711cd7912699a013d7ec57ee4f4edb91d7d9,0,0,0,R2 is not a scalar,R2 is not a scalar,85,85,native,R2 is not a scalar
+simple_offset_rename_exchange,2dea4866c9c5030b050fd1d71df4542831ab30f6eb1578b9be8698adac7e069c,0,0,0,R2 is not a scalar,R2 is not a scalar,95,95,native,R2 is not a scalar
+topa_alloc,c267bfeae9458ddc00792ff4f89613ebf8bfec171282e96d02bdb9d17dbfc990,0,0,0,R1 is not a scalar,R1 is not a scalar,0,0,native,R1 is not a scalar
+trace_free_saved_cmdlines_buffer,a58880f4f4f7c383120a14174d0aa7981622506e2465f5bfd0316ee018a149e6,0,0,0,R1 is not a scalar,R1 is not a scalar,14,14,native,R1 is not a scalar
+tty_port_free_xmit_buf,4fc4dfd26b1816e5650c2ea529a944846d8541df12df0804fd5c08a29f4a0d02,0,0,0,R1 is not a scalar,R1 is not a scalar,22,22,native,R1 is not a scalar
+wrmsrq,b38c3e4cbc2974a584ccc36e6b91350e2da1f9be1203b59bf24e0858e2a9756d,0,0,0,R2 is not a scalar,R2 is not a scalar,3,3,native,R2 is not a scalar

@@ -1,0 +1,15 @@
+label,rc,stdout,stderr
+controls-build,0,,
+controls,0,"NATIVE_SCALAR_OBSERVATIONS cases=25 read_only_analysis=1
+","ADDRESS_VALUE_ARGUMENTS capture arguments=1 unused=0 read=0
+"
+packet,0,,"SCALAR_ARG_PACKETS functions=1 calls=1 parameter_projections=0 address_values=0
+"
+before-host-code,0,,
+before-symbols,0,,
+after-host-code,0,,
+after-symbols,0,,
+family-link,0,,
+family-host,0,"native_scalar_alias_pairs,4096
+differences,0
+",

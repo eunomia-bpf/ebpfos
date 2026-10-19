@@ -1,0 +1,2 @@
+function,native_arguments,native_pointees_restored,opaque_identity_formals,packet_allocas_remaining,packet_eliminated,packet_fields,private_packet_readers_inlined,status
+__bpf_trace_sched_compute_energy_tp,6,0,0,0,True,2,0,native_register_limit

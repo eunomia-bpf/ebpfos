@@ -67,7 +67,9 @@ inline bool scalarAddressObservationStore(llvm::User &user,llvm::Value &value,
 // the checked native boundary. It supplies no BPF pointer capability. Ordinary
 // extern declarations still need a closed numeric graph, and scalar results
 // must pass the same use walk below before they can escape this observation.
-inline bool nativeScalarAddressObservation(llvm::CallInst &call) {
+// Keep this header helper local to its producer. LLVM loads several pass DSOs
+// in one process; a different snapshot's exported inline must not replace it.
+static inline bool nativeScalarAddressObservation(llvm::CallInst &call) {
   using namespace llvm;
   auto *callee=call.getCalledFunction();
   if(!callee || !callee->isDeclaration() || callee->isVarArg() ||
@@ -76,7 +78,28 @@ inline bool nativeScalarAddressObservation(llvm::CallInst &call) {
   SmallVector<StringRef,16> kinds;call.getContext().getMDKindNames(kinds);
   for(unsigned kind=0;kind<kinds.size();++kind)if(kinds[kind]=="ebpfos.native.entry") {
     auto *entry=callee->getMetadata(kind);
-    return entry && call.getMetadata(kind)==entry;
+    auto *site=call.getMetadata(kind);
+    if(!entry || !site)return false;
+    if(site==entry)return true;
+    // NativeSet retains the source spelling at each call, while the imported
+    // declaration can name its generated packet/alias directly. Compare the
+    // checked target and its FUNC/FUNC_PROTO IDs, not that source spelling.
+    // This only recognizes the existing numeric use; it grants no pointer
+    // capability and the actual import is still checked against image BTF.
+    if(entry->getNumOperands()!=4 || site->getNumOperands()!=4)return false;
+    for(auto *binding:{entry,site}) {
+      auto *source=dyn_cast<MDString>(binding->getOperand(0));
+      auto *target=dyn_cast<MDString>(binding->getOperand(1));
+      if(!source || source->getString().empty() || !target || target->getString().empty())return false;
+      for(unsigned i:{2U,3U}) {
+        auto *metadata=dyn_cast<ConstantAsMetadata>(binding->getOperand(i));
+        auto *id=metadata?dyn_cast<ConstantInt>(metadata->getValue()):nullptr;
+        if(!id || !id->getType()->isIntegerTy(32) || id->isZero())return false;
+      }
+    }
+    for(unsigned i=1;i<4;++i)
+      if(entry->getOperand(i)!=site->getOperand(i))return false;
+    return true;
   }
   return false;
 }
