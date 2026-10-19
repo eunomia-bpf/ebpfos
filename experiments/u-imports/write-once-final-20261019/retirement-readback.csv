@@ -1,0 +1,15 @@
+check,value
+all_retained_artifacts_and_size_caps_match_origin_main,1
+live_checked_links,33
+live_entry_word_checks,165
+live_observed_calls,16
+uprobe-live_checked_links,5
+uprobe-live_entry_word_checks,25
+uprobe-live_observed_calls,0
+final_identical_program_triples,87
+final_complete_admissions,50
+odd_width_corrected_outputs,256
+original_prepared_source_read_contexts,2020
+retained_named_cohorts_read_after_retirement,2
+retired_paths_absent,2
+owned_build_trees_remaining,7

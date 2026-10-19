@@ -1,0 +1,3 @@
+path,files,links,logical_path_bytes,allocated_path_bytes,scope,pushed_evidence
+.build/u-write-once-final-20261019,20361,58,610311350,658198528,"consumed owned paths;path-byte sums,not unique physical recovery",827b492a4;a2022a76c
+results/u-write-once-final-20261019,10510,0,29587549,68550656,"consumed owned paths;path-byte sums,not unique physical recovery",827b492a4;a2022a76c
