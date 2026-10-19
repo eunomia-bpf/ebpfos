@@ -1,0 +1,6 @@
+category,functions
+source:emit,110
+source:offer,4
+program_load:native_call_permission,2
+source:image-link,1
+program_load:btf_prototype,1

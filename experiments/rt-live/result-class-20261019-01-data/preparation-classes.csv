@@ -1,0 +1,9 @@
+stage,reason,functions
+emit,native-entry: replacement_result_not_scalar_or_void,93
+emit,needs_register_abi_lowering,12
+offer,no current complete-admission offer,4
+emit,native-entry: no_entry_trace_site,2
+image-link,image-link: unmatched source storage type 72935 task_struct,1
+emit,missing_source_or_native_entry,1
+emit,native-entry: emitted_native_contract_argument_1,1
+emit,native-entry: emitted_native_contract_argument_requirement_2,1

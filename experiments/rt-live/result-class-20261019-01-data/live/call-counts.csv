@@ -1,0 +1,9 @@
+function,version,cpu,calls
+apply_microcode_late,1,0,0
+apply_microcode_late,1,1,0
+apply_microcode_late,1,2,0
+apply_microcode_late,1,3,0
+zstd_get_error_code,1,0,0
+zstd_get_error_code,1,1,0
+zstd_get_error_code,1,2,0
+zstd_get_error_code,1,3,0

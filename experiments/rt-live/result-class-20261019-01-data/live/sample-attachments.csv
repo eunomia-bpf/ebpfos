@@ -1,0 +1,3 @@
+function,version,slot,rc
+apply_microcode_late,1,0,0
+zstd_get_error_code,1,4,0

@@ -1,0 +1,11 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-apply_microcode_late,arch/x86/kernel/cpu/microcode,apply_microcode_late,1,18446744071581189332,975984927474256873,17958596305814707016,18446744072098939364,1,/output/candidate1
+link_all-zstd_get_error_code,lib/zstd,zstd_get_error_code,1,18446744071583749220,17868463761551204329,1119706921704632793,18446744072098940808,1,/output/candidate6
+unlink-apply_microcode_late,arch/x86/kernel/cpu/microcode,apply_microcode_late,0,18446744071581189332,975984794934714127,17958596305814707016,0,1,
+unlink-zstd_get_error_code,lib/zstd,zstd_get_error_code,0,18446744071583749220,17868463629666623247,1119706921704632793,0,1,
+recover-zstd_get_error_code,lib/zstd,zstd_get_error_code,1,18446744071583749220,17868463761551204329,1119706921704632793,18446744072098940808,1,/output/candidate6
+recover-apply_microcode_late,arch/x86/kernel/cpu/microcode,apply_microcode_late,1,18446744071581189332,975984927474256873,17958596305814707016,18446744072098939364,1,/output/candidate1
+recover-zstd_get_error_code,lib/zstd,zstd_get_error_code,0,18446744071583749220,17868463629666623247,1119706921704632793,0,1,
+recover-apply_microcode_late,arch/x86/kernel/cpu/microcode,apply_microcode_late,0,18446744071581189332,975984794934714127,17958596305814707016,0,1,
+shutdown-apply_microcode_late,arch/x86/kernel/cpu/microcode,apply_microcode_late,0,18446744071581189332,975984794934714127,17958596305814707016,0,1,
+shutdown-zstd_get_error_code,lib/zstd,zstd_get_error_code,0,18446744071583749220,17868463629666623247,1119706921704632793,0,1,
