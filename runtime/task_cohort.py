@@ -10,7 +10,7 @@ def checked_tables(directory):
     functions=rows(directory/'functions.csv');names={r['function']for r in functions}
     assert names and len(names)==len(functions)
     records=rows(directory/'named-commands.csv');sessions=sorted({int(r['session'])for r in records})
-    executing={};selected=set();verified=set();commands=0
+    executing={};selected=set();verified=set();commands=0;workload_failures=0
     for session in sessions:
         sequence=[r for r in records if int(r['session'])==session]
         assert [int(r['command'])for r in sequence]==list(range(len(sequence)))
@@ -20,9 +20,12 @@ def checked_tables(directory):
         active={}
         for request,reply in zip(requests,replies):
             if request['op']in ['exec','spawn']:
-                if reply['errno']:continue
-                pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
-                assert pid not in executing;executing[pid]=dict(active)
+                if not reply['errno']or(request['op']=='exec'and reply.get('pid')and reply.get('children_drained')is True):
+                    pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
+                    assert pid not in executing;executing[pid]=dict(active)
+                    workload_failures+=int(bool(reply['errno']))
+                undo=reply.get('failure_rollback')
+                if undo:active={r['function']:str(r['version'])if 'version'in r else None for r in undo['bindings']}
             elif request['op']not in ['join','job_status']:
                 active={r['function']:str(r['version'])if 'version'in r else None for r in reply['bindings']};selected.update(active)
                 verified.update(r['function']for r in reply.get('functions',[])
@@ -48,7 +51,7 @@ def checked_tables(directory):
     return functions,dict(functions=len(names),positive_compiled_calls=sum(hits.values()),
         named_commands=commands,workload_differentials=len(differentials),
         selected_workload_processes=sum(bool(v)for v in executing.values()),
-        native_workload_processes=sum(not v for v in executing.values()),forced_failure_guests=0)
+        native_workload_processes=sum(not v for v in executing.values()),workload_failures=workload_failures,forced_failure_guests=0)
 
 
 def collect(run,directory):
@@ -69,7 +72,7 @@ def collect(run,directory):
         for index,(request,reply)in enumerate(zip(requests,replies)):
             records.append(dict(scope='task',session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
             selected.update(reply.get('active',[]))
-            if request['op']in ['exec','spawn']and not reply['errno']:executing.add(int(reply['pid']))
+            if request['op']in ['exec','spawn']and(reply.get('pid')and(not reply['errno']or(request['op']=='exec'and reply.get('children_drained')is True))):executing.add(int(reply['pid']))
         for name,target in [('call-counts-pid.csv',counts),('sample-attachments.csv',attachments)]:
             path=run/'compiled'/(prefix+name+'.gz')
             if path.exists():target.extend(dict(session=session,**r)for r in table('compiled',prefix+name))

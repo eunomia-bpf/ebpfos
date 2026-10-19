@@ -1,0 +1,6 @@
+run,rc,start,end,role
+observed,1,2026-10-19 07:42:25.547402+00:00,2026-10-19 07:42:53.978618+00:00,excluded fixture argument-width failure
+observed-final,0,2026-10-19 07:44:11.206669+00:00,2026-10-19 07:44:42.697056+00:00,passing intermediate fixture before transaction-order export
+cost-final,0,2026-10-19 07:44:42.712697+00:00,2026-10-19 07:45:13.125360+00:00,passing intermediate fixture before transaction-order export
+observed-history,0,2026-10-19 07:46:16.492324+00:00,2026-10-19 07:46:52.994082+00:00,eligible final history and cost evidence
+cost-history,0,2026-10-19 07:46:53.009393+00:00,2026-10-19 07:47:25.466939+00:00,eligible final history and cost evidence

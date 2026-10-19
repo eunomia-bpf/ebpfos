@@ -3035,3 +3035,27 @@ checks that distinction with actual version observations, parent refusal/
 rollback, live request-loop brackets and complete descendant drain. It does
 not establish remote process-group switching or kernel-stack quiescence for an
 arbitrary interior function.
+
+
+For a task-scoped synchronous workload, request restoration of the preceding
+journaled selection if the workload fails:
+
+```json
+{"op":"exec","argv":["/client"],"stdout":"/output/client.stdout","rollback_on_failure":true,"expect_errno":-10}
+```
+
+The service drains the owned child tree before attempting one normal rollback.
+The outer reply retains the workload error and wait status; `failure_rollback`
+contains the actual ordinary rollback reply, including bindings, history and
+recovery state. A successful workload keeps its selection. The option is for
+synchronous task exec; global exec refuses -EOPNOTSUPP and spawn rejects it.
+`expect_errno` is the host reader's declared expectation, not an instruction to
+hide a failure. An unsuccessful restoration cannot be reported as a successful
+trial. Completed workload data effects remain committed; this option restores
+code bindings and does not implement state/effect undo or an in-guest native
+oracle. Cross-guest differentials continue through the same `run` command.
+
+The [shared mutable-file trial](../rt-live/file-trial-20261019-01-analysis.md)
+uses three original syscall entries and two same-source resident copies, with
+one inherited memfd/alias graph and separately run native Linux. It checks both
+failed-trial version attribution and subsequent restored-version execution.

@@ -1,0 +1,10 @@
+control,result,scope
+restore_actual_old_binding,pass,host receipt/PID/version control; no KVM execution claim
+reject_omitted_rollback,pass,host receipt/PID/version control; no KVM execution claim
+reject_live_descendants,pass,host receipt/PID/version control; no KVM execution claim
+reject_wrong_old_candidate,pass,host receipt/PID/version control; no KVM execution claim
+reject_failed_restore,pass,host receipt/PID/version control; no KVM execution claim
+reject_undo_after_success,pass,host receipt/PID/version control; no KVM execution claim
+global_scope_refuses,pass,host receipt/PID/version control; no KVM execution claim
+failed_trial_and_next_child_version_attribution,pass,host receipt/PID/version control; no KVM execution claim
+prior_task_workload_14,pass,host receipt/PID/version control; no KVM execution claim

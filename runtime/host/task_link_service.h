@@ -70,7 +70,21 @@ public:
   std::string op=command.getString("op").value_or("").str();int error=0;bool partial=false;llvm::json::Array outcomes;
   if(op=="join")return workload.join();
   if(op=="job_status")return workload.status();
-  if(op=="exec"||op=="spawn"){if(owner.active)return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"},{"recovery_pending",true},{"selection_known",false}};return workload.start(command,output,op=="spawn");}
+  if((op=="exec"||op=="spawn")&&command.get("rollback_on_failure")&&(op!="exec"||!command.getBoolean("rollback_on_failure")))
+   return llvm::json::Object{{"op",op},{"errno",-EINVAL},{"reason","rollback_requires_synchronous_exec"}};
+  if(op=="exec"||op=="spawn"){
+   if(owner.active)return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"},{"recovery_pending",true},{"selection_known",false}};
+   auto result=workload.start(command,output,op=="spawn");
+   // The workload owns all descendants until drain. Only then restore the
+   // preceding immutable view at the existing native bpf selection boundary.
+   // A failed restoration remains an ordinary pending journal, never success.
+   if(command.getBoolean("rollback_on_failure").value_or(false)&&result.getInteger("errno").value_or(0)){
+    if(result.get("pid")&&!result.getBoolean("children_drained").value_or(false))
+     result["failure_rollback"]=llvm::json::Object{{"op","rollback"},{"errno",-EBUSY},{"reason","workload_not_drained"}};
+    else result["failure_rollback"]=execute(llvm::json::Object{{"op","rollback"}});
+   }
+   return result;
+  }
   bool recovering=op=="rollback"&&owner.active;
   RtSelectionTransport transport(command,manager_path.c_str(),manager,output+"/transport"+std::to_string(++serial));
   error=transport.error;

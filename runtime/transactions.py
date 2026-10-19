@@ -44,7 +44,18 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    if job is not None and reply.get('errno')!=-16:raise RuntimeError('exec overlapped owned background process tree')
    if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')
-   continue
+   undo=reply.get('failure_rollback')
+   if undo is None:
+    if scope=='task'and command.get('rollback_on_failure')is True and reply.get('errno') and reply.get('errno')!=-130:
+     raise RuntimeError('failed workload omitted requested rollback')
+    continue
+   if scope!='task'or command.get('rollback_on_failure')is not True or not reply.get('errno'):
+    raise RuntimeError('unexpected workload rollback')
+   if reply.get('pid')and reply.get('children_drained')is not True:
+    raise RuntimeError('workload rollback before descendant drain')
+   if undo.get('op')!='rollback'or undo.get('errno')!=0:
+    raise RuntimeError('workload rollback did not restore selection: '+json.dumps(undo))
+   command={'op':'rollback'};reply=undo;op='rollback'
   recovery=reply.get('recovery_errno')if scope=='global'else reply.get('recovery_errno',0)
   after_pending=reply.get('recovery_pending')
   expected_pending=command.get('expect_recovery_pending',False)

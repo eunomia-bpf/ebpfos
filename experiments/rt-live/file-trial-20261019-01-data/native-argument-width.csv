@@ -1,0 +1,5 @@
+fixture,argument,instruction,machine_value,scope
+initial,ftruncate length,"mov edx,0xffffffff",4294967295,native caller disassembly before syscall wrapper
+initial,fallocate offset,"mov ecx,0xffffffff",4294967295,native caller disassembly before syscall wrapper
+final history,ftruncate length,"mov rdx,0xffffffffffffffff",-1,native caller disassembly before syscall wrapper
+final history,fallocate offset,"mov rcx,0xffffffffffffffff",-1,native caller disassembly before syscall wrapper

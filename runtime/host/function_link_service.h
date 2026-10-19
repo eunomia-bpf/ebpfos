@@ -161,6 +161,7 @@ public:
  bool observe(){auto *plan=getenv("RT_LINK_COUNT_PLAN"),*object=getenv("RT_LINK_COUNT_OBJECT");if(!plan&&!object)return true;if(!plan||!object)return false;
   std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(plan,object,true,output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
+  if(command.getString("op")=="exec"&&command.get("rollback_on_failure"))return llvm::json::Object{{"op","exec"},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes;int error=0,recovery=0;bool refused=false;
   if(op=="spawn"||op=="join"||op=="job_status")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   if(op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}

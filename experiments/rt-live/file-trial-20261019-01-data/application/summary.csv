@@ -1,0 +1,9 @@
+metric,value
+eligible_boots,4
+transactions,10240
+checks,212608
+stdout_comparisons,16
+automatic_rollbacks,2
+roots,3
+new_linked_names,0
+scope,same-source wrappers with checked native state-changing helpers; code rollback preserves committed file effects

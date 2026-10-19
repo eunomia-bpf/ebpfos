@@ -1,0 +1,5 @@
+phase,native_ns,compiled_ns,ratio,scope
+00-before,21009460,30420841,1.447959205043823,joint whole file transaction loops; lock waiting and checks included; excludes cold link/rollback and final child exit
+01-trial,20328346,10092549,0.4964766439925806,joint whole file transaction loops; lock waiting and checks included; excludes cold link/rollback and final child exit
+02-after,12626754,11781389,0.9330496974915327,joint whole file transaction loops; lock waiting and checks included; excludes cold link/rollback and final child exit
+03-native,13991113,13206213,0.9439001028724449,joint whole file transaction loops; lock waiting and checks included; excludes cold link/rollback and final child exit

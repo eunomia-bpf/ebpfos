@@ -1,0 +1,17 @@
+run,arm,phase,transactions,owner_switches,overlap_ns,makespan_ns,sequence
+observed-history,native,00-before,256,1,-1663450,5938943,256
+observed-history,native,01-trial,256,67,2230103,5704248,512
+observed-history,native,02-after,256,1,-1216599,3907694,768
+observed-history,native,03-native,256,5,71672,1620409,1024
+observed-history,compiled,00-before,256,121,4781460,9008258,256
+observed-history,compiled,01-trial,256,1,-2648305,4654938,512
+observed-history,compiled,02-after,256,139,5743951,7720491,768
+observed-history,compiled,03-native,256,103,7161650,9398717,1024
+cost-history,native,00-before,1024,541,12369189,21009460,1024
+cost-history,native,01-trial,1024,501,15555956,20328346,2048
+cost-history,native,02-after,1024,397,8419397,12626754,3072
+cost-history,native,03-native,1024,335,9288515,13991113,4096
+cost-history,compiled,00-before,1024,789,25701289,30420841,1024
+cost-history,compiled,01-trial,1024,239,5298726,10092549,2048
+cost-history,compiled,02-after,1024,225,6242008,11781389,3072
+cost-history,compiled,03-native,1024,527,9533306,13206213,4096
