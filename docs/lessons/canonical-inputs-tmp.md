@@ -1,5 +1,14 @@
 # Canonical inputs disappeared from /tmp
 
+The [October19 adjusted-view replay](../../experiments/v-verifier/TYPE-CLOSURE-REFRESH-20261019.md)
+names the retired `.build/kernel-x86_64/arch/x86/boot/bzImage` in its historical
+command. Compilation completes but image hashing fails before KVM. The runner
+now checks image/BTF existence before compilation; the retry explicitly records
+the borrowed image. Original canonical stock admission succeeds but its test-run
+returns errno524, so only the separate completed retry supplies execution
+credit. Preserve both failed preparation and failed execution, rather than
+silently substituting an image in the old result.
+
 SCH's [remaining-file run/CSVs](../../experiments/sch-file-link/rest-20261016/analysis.md)
 loses WK062409's loose typed units and compiler build during its file loop.
 The initial syscalls.c reader stops without a compiler verdict. Reading the

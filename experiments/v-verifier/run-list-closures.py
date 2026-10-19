@@ -116,6 +116,12 @@ def main():
     commands = []
     image = args.image.resolve() if args.image else canonical / "image.bzImage"
     btf = args.btf.resolve() if args.btf else canonical / "vmlinux"
+    # Historical reproductions can name retired build trees. Fail before
+    # compiling when an execution input is absent; a successful host build
+    # cannot stand in for either guest.
+    for path in (image, btf):
+        if not path.is_file():
+            parser.error(f"required guest input does not exist: {path}")
     if args.fixture == "lists":
         roots = ["is_mergeable_anon_vma", "reusable_anon_vma"]
         driver, entry, cases = "list_closure_driver.c", "list_closure_driver", [256, 512]

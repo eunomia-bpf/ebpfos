@@ -1,0 +1,6 @@
+check,source_functions,paired_cases,adjusted_byte_reads,differences,processed_instructions,limit,result
+without_scalar_range_recovery,4,0,0,,2919,1000000,unbounded memory access
+canonical_stock_admission,4,0,0,,5542,1000000,accepted; test_run errno 524
+current_image_separate_native_bpf,4,2048,448,0,5542,1000000,accepted and executed
+host_range_controls,0,8192,0,0,,,passed; no execution credit
+absent_image_preparation,0,0,0,,,,CLI rejects before compiling
