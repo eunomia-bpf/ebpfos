@@ -19,8 +19,13 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
  for name,roots in (object_imports or {}).items():wanted[name].update(roots)
  for rows in failures:
   for row in rows:
-   for match in re.finditer(r"failed to find BTF for extern '([^']+)'",row.get('reason','')):
-    wanted[match[1]].add(row['function'])
+   # A provider can have a FUNC/BTF identity yet lack kfunc registration.
+   # Selection does not authorize the call: keep the catalog's flags/tags,
+   # and let the ordinary verifier check the newly registered boundary.
+   reason=row.get('reason','')
+   for pattern in [r"failed to find BTF for extern '([^']+)'",
+                   r"calling kernel function ([A-Za-z_][A-Za-z_0-9.]*) is not allowed"]:
+    for match in re.finditer(pattern,reason):wanted[match[1]].add(row['function'])
  entries=defaultdict(list);parsed=list(records(catalog));already={p[0]for _,k,p in records(base)if k in REGISTRATIONS}
  for line,kind,parts in parsed:
   if kind in REGISTRATIONS:entries[parts[0]].append((line,kind,parts))

@@ -1,0 +1,4 @@
+attempt,result,boots
+initial source runtime request,"skipped because zero entries prepared;host skip retained,no KVM claimed",0
+shared handoff repair,26 host tests pass;both23-name catalogs reach actual named KVM service,4
+scoped before/after verification,15 compiled both;8 to12 own+complete admissions;all8 prior admissions retained,2

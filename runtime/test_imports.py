@@ -15,6 +15,28 @@ class Imports(unittest.TestCase):
  def test_already_declared_is_not_replaced_or_relaxed(self):
   base='NATIVE_FUNCTION(copy, copy, KF_SLEEPABLE)\n';result,rows=select_imports(base,'NATIVE_FUNCTION(copy, copy, 0)\n',self.failures('copy'),{'copy'})
   self.assertIn('KF_SLEEPABLE',result);self.assertNotIn(', 0)',result);self.assertEqual(rows[0]['status'],'already_declared')
+ def test_verifier_registration_refusals_keep_contracts_and_existing_restrictions(self):
+  base='NATIVE_FUNCTION(restricted, restricted, KF_SLEEPABLE)\n'
+  catalog=('NATIVE_FUNCTION(ps2_command, ps2_command, KF_DESTRUCTIVE | KF_SLEEPABLE)\n'
+           'NATIVE_ARG(ps2_command, 0, "arg:nonnull")\n'
+           'NATIVE_FUNCTION(restricted, restricted, 0)\n'
+           'NATIVE_FUNCTION(absent, absent, 0)\n')
+  failures=[[dict(function='first',reason='calling kernel function ps2_command is not allowed'),
+             dict(function='second',reason='calling kernel function ps2_command is not allowed'),
+             dict(function='first',reason='calling kernel function restricted is not allowed'),
+             dict(function='first',reason='calling kernel function absent is not allowed'),
+             dict(function='first',reason='calling kernel function unknown is not allowed')]]
+  result,rows=select_imports(base,catalog,failures,{'ps2_command','restricted'})
+  actual={row['function']:row for row in rows}
+  self.assertEqual(actual['ps2_command']['status'],'selected')
+  self.assertEqual(actual['ps2_command']['affected'],2)
+  self.assertIn('KF_DESTRUCTIVE | KF_SLEEPABLE',result)
+  self.assertIn('NATIVE_ARG(ps2_command, 0, "arg:nonnull")',result)
+  self.assertEqual(actual['restricted']['status'],'already_declared')
+  self.assertEqual(result.count('NATIVE_FUNCTION(restricted,'),1)
+  self.assertIn(base,result)
+  self.assertEqual(actual['absent']['status'],'checked_provider_not_in_current_image')
+  self.assertEqual(actual['unknown']['status'],'missing_checked_declaration')
  def test_only_actual_missing_imports_are_selected_and_roots_are_deduplicated(self):
   failures=self.failures('selected','selected');failures[0]+=[dict(function='other',reason='R1 invalid mem access'),dict(function='other',reason='missing_native_entry')]
   result,rows=select_imports('','NATIVE_FUNCTION(selected, selected, 0)\nNATIVE_FUNCTION(other, other, 0)\n',failures,{'selected','other'})

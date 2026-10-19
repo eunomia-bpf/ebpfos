@@ -1,0 +1,24 @@
+function,reason,source
+knc_pmu_disable_event,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/572.bc.gz
+p4_pmu_disable_event,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/624.bc.gz
+p6_pmu_disable_event,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/638.bc.gz
+tsc_restore_sched_clock_state,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1258.bc.gz
+disable_TSC,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1298.bc.gz
+enable_lass,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1495.bc.gz
+cr4_update_irqsoff,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1497.bc.gz
+cr4_init,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1499.bc.gz
+ap_starting,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/1924.bc.gz
+apic_is_x2apic_enabled,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/2234.bc.gz
+kthread_unuse_mm,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/3661.bc.gz
+unwind_deferred_request,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/6188.bc.gz
+tracing_record_cmdline,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/7564.bc.gz
+perf_sample_event_took,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/10571.bc.gz
+__wrmsr_on_cpu,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/15799.bc.gz
+get_therm_status,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/19884.bc.gz
+set_power_ctl_ee_state,entire saved17-root registration refusal class,/workspaces/repository/results/wk-open-image-20261018T152115Z/units/20118.bc.gz
+cpu_idle_poll,entire remaining6-root original-C return class;four recorded call-permission refusals,/workspaces/repository/.build/p-native-permissions-20261019/inputs/4562.bc
+perf_mux_hrtimer_restart,entire remaining6-root original-C return class;four recorded call-permission refusals,/workspaces/repository/.build/p-native-permissions-20261019/inputs/10490.bc
+atkbd_reset_state,entire remaining6-root original-C return class;four recorded call-permission refusals,/workspaces/repository/.build/p-native-permissions-20261019/inputs/19446.bc
+atkbd_set_leds,entire remaining6-root original-C return class;four recorded call-permission refusals,/workspaces/repository/.build/p-native-permissions-20261019/inputs/19459.bc
+trackpoint_sync,entire remaining6-root original-C return class;four recorded call-permission refusals,/workspaces/repository/.build/p-native-permissions-20261019/inputs/19633.bc
+trackpoint_update_bit,entire remaining6-root original-C return class;four recorded call-permission refusals,/workspaces/repository/.build/p-native-permissions-20261019/inputs/19639.bc

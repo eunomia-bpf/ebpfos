@@ -1,0 +1,4 @@
+function,roots,affected,status,entry,flags
+hrtimer_cb_get_time,perf_mux_hrtimer_restart,1,missing_checked_declaration,,
+ps2_command,atkbd_reset_state;atkbd_set_leds;trackpoint_update_bit,3,selected,ps2_command,KF_DESTRUCTIVE | KF_SLEEPABLE
+trackpoint_update_bit,trackpoint_sync,1,selected,trackpoint_update_bit,KF_DESTRUCTIVE | KF_SLEEPABLE

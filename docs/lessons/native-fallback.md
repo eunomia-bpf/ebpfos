@@ -159,3 +159,6 @@ The [two memory views KVM follow-up/CSVs](../../experiments/rt-live/memory-share
 
 
 The same replay’s final host controls encountered the concurrent runtime module move: `ondemand_run.py` became a compatibility entry without exporting `check_named`, yielding an actual ImportError. The controls now use the shared `runtime.batch` implementation when the shim exposes no reader. All seven protocol/differential controls pass again; this is host integration, not another KVM run or new admission. [Checks](../../experiments/p-asm-files/named-pipeline-20261018/checks.csv).
+
+
+The October19 [shared-source refusal replay/CSVs](../../experiments/p-asm-files/native-permissions-20261019/analysis.md) observes a requested runtime phase being skipped when preparation emits0,despite a nonempty refusal catalog. Explicit runtime inputs now forward that catalog to RT's existing named service. Actual before/after KVM pairs preserve every refusal and genuine empty-history rollback errors;12 native-equal workload windows with0 active entries prove stability only.26 host checks include the explicit all-refused handoff.

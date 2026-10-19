@@ -1,0 +1,5 @@
+function,stage,primary,optional_argument_note,raw
+atkbd_reset_state,actual runtime program load,sleepable global function atkbd_reset_state() called in non-sleepable prog,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/runtime/compiled/candidate1.verifier.gz
+atkbd_set_leds,actual runtime program load,sleepable global function atkbd_set_leds() called in non-sleepable prog,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/runtime/compiled/candidate2.verifier.gz
+trackpoint_sync,actual runtime program load,sleepable global function trackpoint_sync() called in non-sleepable prog,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/runtime/compiled/candidate3.verifier.gz
+trackpoint_update_bit,actual runtime program load,sleepable global function trackpoint_update_bit() called in non-sleepable prog,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/runtime/compiled/candidate4.verifier.gz

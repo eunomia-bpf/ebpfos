@@ -1,0 +1,7 @@
+source,provider,flags,declaration
+_raw_spin_unlock_irqrestore,_raw_spin_unlock_irqrestore,KF_DESTRUCTIVE,"NATIVE_FUNCTION(_raw_spin_unlock_irqrestore, _raw_spin_unlock_irqrestore, KF_DESTRUCTIVE)"
+_raw_spin_lock_irqsave,_raw_spin_lock_irqsave,KF_DESTRUCTIVE,"NATIVE_FUNCTION(_raw_spin_lock_irqsave, _raw_spin_lock_irqsave, KF_DESTRUCTIVE)"
+ps2_command,ps2_command,KF_DESTRUCTIVE | KF_SLEEPABLE,"NATIVE_FUNCTION(ps2_command, ps2_command, KF_DESTRUCTIVE | KF_SLEEPABLE)"
+hrtimer_start_range_ns,hrtimer_start_range_ns,KF_DESTRUCTIVE,"NATIVE_FUNCTION(hrtimer_start_range_ns, hrtimer_start_range_ns, KF_DESTRUCTIVE)"
+trackpoint_update_bit,trackpoint_update_bit,KF_DESTRUCTIVE | KF_SLEEPABLE,"NATIVE_FUNCTION(trackpoint_update_bit, trackpoint_update_bit, KF_DESTRUCTIVE | KF_SLEEPABLE)"
+hrtimer_forward,hrtimer_forward,KF_DESTRUCTIVE,"NATIVE_FUNCTION(hrtimer_forward, hrtimer_forward, KF_DESTRUCTIVE)"

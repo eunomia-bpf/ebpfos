@@ -1,0 +1,5 @@
+arm,guest,registered,registration_rc,replacement_rc,raw
+before,native,31,0,0,before/runtime/native/kernel.log.gz
+before,compiled,31,0,0,before/runtime/compiled/kernel.log.gz
+after,native,37,0,0,after/runtime/native/kernel.log.gz
+after,compiled,37,0,0,after/runtime/compiled/kernel.log.gz

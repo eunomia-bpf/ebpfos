@@ -5,6 +5,32 @@ from unittest.mock import patch
 from runtime import source
 
 class SourceHandoff(unittest.TestCase):
+ def test_explicit_runtime_request_forwards_the_entire_refused_catalog(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);out=root/'source';manifest=root/'names.json'
+   rows=[dict(id=1,function='blocked',source='retired.bc',ready=True,stage='ready',
+              verdict=dict(admitted=False,load_verification='verifier_failure',
+                           load_verifier_message='calling kernel function checked is not allowed'))]
+   manifest.write_text(json.dumps(rows));source.packed(out/'verified.json.gz',rows)
+   source.packed(out/'prepared.json.gz',[])
+   argv=['source','--manifest',str(manifest),'--work',str(root/'work'),'--out',str(out),
+         '--compiler-tools',str(root/'retired-tools'),'--runtime-tools',str(root/'retired-tools'),
+         '--btf',str(root/'vmlinux'),'--image',str(root/'bzImage'),
+         '--native-set',str(root/'native.def'),'--runtime-inputs',str(root/'inputs.json'),
+         '--scheduler-load',str(root/'app'),'--from-phase','run','--through','run']
+   def execute(receipt,command):
+    self.assertEqual(list(map(str,command))[1:3],[str(source.ROOT/'tools/rt.py'),'batch'])
+    # Host acknowledgement only; actual KVM must still validate the refusals
+    # and genuine empty-history rollback errors through the shared service.
+    source.packed(out/'runtime/compiled/named-summary.json.gz',
+                  dict(active=[[],[],[],[]],differential=True))
+   with patch('sys.argv',argv),patch.object(source,'configure',side_effect=AssertionError('retired compiler reopened')),patch.object(source,'execute',side_effect=execute)as called:
+    source.main()
+   self.assertEqual(called.call_count,1)
+   self.assertFalse((out/'runtime-skipped.json.gz').exists())
+   self.assertEqual(source.read(out/'prepared.json.gz')[0]['function'],'blocked')
+   self.assertEqual(source.read(out/'summary.json.gz')['runtime']['linked_here'],0)
+
  def test_resume_uses_shared_entry_with_complete_catalog_and_matched_memory(self):
   with tempfile.TemporaryDirectory()as temporary:
    root=Path(temporary);out=root/'source';run=root/'run';manifest=root/'names.json'

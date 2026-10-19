@@ -331,7 +331,10 @@ def main():
     if last==3:
         prepared=runtime_catalog(read(args.out/'prepared.json.gz'),rows)
         packed(args.out/'prepared.json.gz',prepared)
-        if any(r.get('status')=='emitted'for r in prepared):
+        # An explicit runtime request must reach the shared named service even
+        # when every offered entry refuses. Its real command/rollback receipts
+        # matter too; a nonempty refused catalog is not an empty request.
+        if any(r.get('status')=='emitted'for r in prepared)or(prepared and args.runtime_inputs):
             if not args.runtime_inputs or not args.scheduler_load:parser.error('runtime needs --runtime-inputs and --scheduler-load')
             runtime_out=args.runtime_out or args.out/'runtime'
             command=[sys.executable,ROOT/'tools/rt.py','batch','--interface','named',

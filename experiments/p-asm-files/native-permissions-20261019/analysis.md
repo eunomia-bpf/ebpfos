@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Select checked native registrations from verifier refusals;forward refused catalogs through the shared source service | Advanced4/scoped admitted4/lost0;linked0 | 26 host checks;two shared KVM pairs,12 equal BusyBox windows;0 active/calls |
+
+Raw:`results/p-native-permissions-20261019/`. [All17 saved registration refusals plus6 remaining C-return roots](scope.csv) run together:15 compile in each arm;own+complete admissions8→12. All8 prior admissions remain. Six catalogued providers register in one image;actual boots confirm31→37,registration/replacement rc0. Diagnostic-only selection advances0→2 providers;the existing ELF scan adds4 hidden imports. All old declaration text,flags and contracts remain. The missing hrtimer declaration stays refused. [Outcomes](outcomes.csv),[registrations](registration-boots.csv).
+
+The four new source offers all fail actual runtime loading:sleepable globals called from a non-sleepable diagnostic caller. Native caller execution-context compatibility remains unproved;neither load flags nor the kernel's sleepable-entry restriction changes. No new link,whole-image admission claim,individual differential,cost or PoC2/4 acceptance. Same kernel pin0b2271a7e;images/tools are recorded separately. [Entry stops](entry-stops.csv),[identities](identities.csv).
+
+An observed source-runner shortcut skipped explicit runtime requests when preparation emitted0. It now uses RT's existing all-refused named service;both catalogs retain their real failures and genuine empty-history rollback errors. Native-equal outputs with0 active entries establish workload stability only. [Before](before-live/readback.csv),[after](after-live/readback.csv). No separate whole-image batch,new KOperation,verifier/budget change or timing study. Raw remains until analysis and extracts are pushed.

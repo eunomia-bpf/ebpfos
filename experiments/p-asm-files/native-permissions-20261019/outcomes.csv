@@ -1,0 +1,24 @@
+function,new_scoped_admission,before_compiled,before_own,before_complete,before_entry,before_stop,after_compiled,after_own,after_complete,after_entry,after_stop
+knc_pmu_disable_event,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+p4_pmu_disable_event,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+tsc_restore_sched_clock_state,0,0,not checked,not checked,native,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73,0,not checked,not checked,native,image-link: missing native entry: __ebpfos_cpu_instance_637963326e73
+disable_TSC,0,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct
+enable_lass,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+p6_pmu_disable_event,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+cr4_update_irqsoff,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+ap_starting,0,0,not checked,not checked,native,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs,0,not checked,not checked,native,image-link: missing native entry: __ebpfos_native_abi_init_counter_refs
+cr4_init,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+kthread_unuse_mm,0,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct
+unwind_deferred_request,0,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct
+tracing_record_cmdline,0,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct
+apic_is_x2apic_enabled,0,1,admitted,admitted,native,native-entry: no_entry_trace_site,1,admitted,admitted,native,native-entry: no_entry_trace_site
+perf_sample_event_took,0,1,verifier_failure,verifier_failure,native,pointer store: field authority missing for func#1 type=24327 off=0 size=8,1,verifier_failure,verifier_failure,native,pointer store: field authority missing for func#1 type=23990 off=0 size=8
+__wrmsr_on_cpu,0,1,verifier_failure,verifier_failure,native,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,verifier_failure,verifier_failure,native,math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not allowed
+set_power_ctl_ee_state,0,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct,0,not checked,not checked,native,image-link: unmatched source storage type 72935 task_struct
+cpu_idle_poll,0,0,not checked,not checked,native,LLVM ERROR: native-set __ebpfos_native_unit_1ba232f83f37_trace_cpu_idle: missing or ambiguous matching-image FUNC,0,not checked,not checked,native,LLVM ERROR: native-set __ebpfos_native_unit_1ba232f83f37_trace_cpu_idle: missing or ambiguous matching-image FUNC
+get_therm_status,0,1,admitted,admitted,native,native-entry: emitted_native_contract_argument_requirement_0,1,admitted,admitted,native,native-entry: emitted_native_contract_argument_requirement_0
+atkbd_reset_state,1,1,verifier_failure,verifier_failure,native,calling kernel function ps2_command is not allowed,1,admitted,admitted,emitted,
+perf_mux_hrtimer_restart,0,1,libbpf_failure,libbpf_failure,native,libbpf: failed to find BTF for extern 'hrtimer_cb_get_time' [88] section: -2,1,libbpf_failure,libbpf_failure,native,libbpf: failed to find BTF for extern 'hrtimer_cb_get_time' [89] section: -2
+atkbd_set_leds,1,1,verifier_failure,verifier_failure,native,calling kernel function ps2_command is not allowed,1,admitted,admitted,emitted,
+trackpoint_sync,1,1,verifier_failure,verifier_failure,native,calling kernel function trackpoint_update_bit is not allowed,1,admitted,admitted,emitted,
+trackpoint_update_bit,1,1,verifier_failure,verifier_failure,native,calling kernel function ps2_command is not allowed,1,admitted,admitted,emitted,
