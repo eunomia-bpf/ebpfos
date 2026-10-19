@@ -179,3 +179,17 @@ unlink/rollback but have multiple visibility points,not one atomic cutover.
 Code rollback does not undo completed source-call effects;published graphs
 remain retained for suspended calls. All five final scoped KVM arms pass.
 Raw:`results/rt-link-interface-20261018-01/`.
+
+
+The October19 [RT failed automatic-restore case](../../experiments/rt-live/file-recovery-20261019-01-analysis.md)
+checks the distinction between recovering an interrupted selection attempt and
+undoing a committed history entry. Actual frozen/write-only map failures retain
+an unknown selection and block exec. Healthy recovery first acknowledges the
+pre-attempt version without popping history; a separate rollback selects the
+older committed version. The shared reader previously rejected the nested
+failure before it could check that recovery. Explicit expected-error readback
+now retains both transitions and still rejects failed restoration by default.
+Completed shared-file sequence/data changes remain, and no data inverse or
+physical code-retirement proof is inferred. Four KVM boots pass16,384 file
+transactions/340,096 checks,with36,864 observed compiled calls on three existing
+same-source entries;distinct mutable-policy usefulness remains open.

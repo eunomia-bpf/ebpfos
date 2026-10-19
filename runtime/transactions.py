@@ -61,9 +61,10 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     raise RuntimeError('unexpected workload rollback')
    if reply.get('pid')and reply.get('children_drained')is not True:
     raise RuntimeError('workload rollback before descendant drain')
-   if undo.get('op')!='rollback'or undo.get('errno')!=0:
+   expected_undo=command.get('expect_failure_rollback_errno',0)
+   if undo.get('op')!='rollback'or undo.get('errno')!=expected_undo:
     raise RuntimeError('workload rollback did not restore selection: '+json.dumps(undo))
-   command={'op':'rollback'};reply=undo;op='rollback'
+   command={'op':'rollback','expect_recovery_pending':command.get('expect_recovery_pending',False)};reply=undo;op='rollback'
   recovery=reply.get('recovery_errno')if scope=='global'else reply.get('recovery_errno',0)
   after_pending=reply.get('recovery_pending')
   expected_pending=command.get('expect_recovery_pending',False)

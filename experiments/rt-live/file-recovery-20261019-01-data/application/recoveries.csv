@@ -1,0 +1,3 @@
+run,session,command,history_depth,versions
+frozen,0,6,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"
+write-only,0,6,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"

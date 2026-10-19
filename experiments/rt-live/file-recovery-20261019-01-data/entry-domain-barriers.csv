@@ -1,0 +1,11 @@
+source,inspection_head,native_pointee,compiled_pointee,compiled_kind,compiled_bytes,has_patch_site,functions
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,bpf_raw_tp_link,4,96,False,141
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,bpf_raw_tp_link,4,96,True,26
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,,3,8,False,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,task_struct,4,2368,True,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,,3,8,True,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,msr_info,4,32,True,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,perf_cpu_pmu_context,4,256,True,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,pid,4,128,True,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,sys_off_handler,4,64,True,1
+experiments/p-asm-files/argzero-current-20261019/domain-groups.csv,6b7b19809fdd2c9092b50d00fb6016dbb8aad73c,void,workqueue_struct,4,320,True,1

@@ -1,0 +1,9 @@
+run,session,command,op,errno,pid,recovery_pending,recovered_pending,history_depth,bindings
+frozen,0,3,exec,-74,67,True,,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"
+frozen,0,4,status,0,,True,False,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"
+frozen,0,5,exec,-130,,True,,,[]
+frozen,0,6,rollback,0,,False,True,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"
+write-only,0,3,exec,-74,66,True,,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"
+write-only,0,4,status,0,,True,False,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"
+write-only,0,5,exec,-130,,True,,,[]
+write-only,0,6,rollback,0,,False,True,2,"[{""candidate"": 4, ""function"": ""__x64_sys_fallocate"", ""version"": 2}, {""candidate"": 5, ""function"": ""__x64_sys_fsync"", ""version"": 2}, {""candidate"": 3, ""function"": ""__x64_sys_ftruncate"", ""version"": 2}]"

@@ -1,0 +1,17 @@
+run,session,command,pid,actual_bytes,checked,equal,expected_bytes
+frozen,0,1,65,68,True,True,68
+frozen,0,3,67,68,True,False,68
+frozen,0,9,69,68,True,True,68
+frozen,0,11,71,69,True,True,69
+frozen,1,2,64,68,True,True,68
+frozen,1,3,66,68,True,True,68
+frozen,1,4,68,68,True,True,68
+frozen,1,6,70,69,True,True,69
+write-only,0,1,63,68,True,True,68
+write-only,0,3,66,68,True,False,68
+write-only,0,9,68,68,True,True,68
+write-only,0,11,70,69,True,True,69
+write-only,1,2,64,68,True,True,68
+write-only,1,3,65,68,True,True,68
+write-only,1,4,67,68,True,True,68
+write-only,1,6,69,69,True,True,69

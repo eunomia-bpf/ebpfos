@@ -1,0 +1,3 @@
+run,session,file,mode,map_flags,prepare_errno
+frozen,0,transport11.transport.csv.gz,frozen,0,0
+write-only,0,transport11.transport.csv.gz,write-only,16,0

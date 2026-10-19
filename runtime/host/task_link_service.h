@@ -81,7 +81,14 @@ public:
    if(command.getBoolean("rollback_on_failure").value_or(false)&&result.getInteger("errno").value_or(0)){
     if(result.get("pid")&&!result.getBoolean("children_drained").value_or(false))
      result["failure_rollback"]=llvm::json::Object{{"op","rollback"},{"errno",-EBUSY},{"reason","workload_not_drained"}};
-    else result["failure_rollback"]=execute(llvm::json::Object{{"op","rollback"}});
+    else{
+     llvm::json::Object rollback{{"op","rollback"}};
+     // Reuse the ordinary cold transport control for restoration diagnostics.
+     // Its real permission failure must retain the pending owner and both leases.
+     if(auto mode=command.getString("selection_transport"))rollback["selection_transport"]=mode->str();
+     else if(command.get("selection_transport"))rollback["selection_transport"]=false;
+     result["failure_rollback"]=execute(rollback);
+    }
    }
    return result;
   }

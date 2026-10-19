@@ -23,6 +23,24 @@ class FailureRollback(unittest.TestCase):
  def test_failed_restoration_is_not_success(self):
   self.replies[2]['failure_rollback']['errno']=-1
   with self.assertRaisesRegex(RuntimeError,'did not restore'):self.check()
+ def test_failed_automatic_restore_requires_barrier_recovery_then_history_undo(self):
+  command=self.commands[2];command.update(expect_failure_rollback_errno=-1,expect_recovery_pending=True)
+  failed=self.replies[2]['failure_rollback'];failed.update(errno=-1,recovery_pending=True,selection_known=False,history_depth=2)
+  failed['bindings'][0].update(candidate=1,version=2)
+  blocked=dict(op='exec',errno=-130,recovery_pending=True,selection_known=False)
+  recovered=reply('rollback',{'f':1},2,recovered_pending=True)
+  undo=reply('rollback',{'f':0},1)
+  self.commands[3:3]=[dict(op='exec',expect_errno=-130),dict(op='rollback'),dict(op='rollback')]
+  self.replies[3:3]=[blocked,recovered,undo]
+  self.assertEqual(self.check()['pending_recoveries'],1)
+  self.replies[3]['errno']=0
+  with self.assertRaisesRegex(RuntimeError,'named transition failed'):self.check()
+ def test_failed_automatic_restore_cannot_skip_pending_recovery(self):
+  self.commands[2].update(expect_failure_rollback_errno=-1,expect_recovery_pending=True)
+  failed=self.replies[2]['failure_rollback'];failed.update(errno=-1,recovery_pending=True,selection_known=False,history_depth=2)
+  failed['bindings'][0].update(candidate=1,version=2)
+  self.replies[3]=reply('rollback',{'f':0},1,recovered_pending=True)
+  with self.assertRaisesRegex(RuntimeError,'history depth'):self.check()
  def test_success_must_not_undo(self):
   self.commands[2]['expect_errno']=0;self.replies[2]['errno']=0
   with self.assertRaisesRegex(RuntimeError,'unexpected'):self.check()
@@ -43,4 +61,23 @@ class FailureRollback(unittest.TestCase):
     target=Path(tmp)/'data';shutil.copytree(source,target);counts=rows(target/'task-counts.csv')
     row=next(r for r in counts if int(r['pid'])==pid and int(r['calls'])>0);row['version']=incorrect;write(target/'task-counts.csv',counts)
     with self.assertRaises(AssertionError):checked_tables(target)
+class ActualPendingRollback(unittest.TestCase):
+ def test_both_permission_failures_replay_and_reject_false_restoration(self):
+  import json
+  from pathlib import Path
+  from runtime.task_cohort import checked_tables
+  from runtime.named_cohort import rows
+  source=Path(__file__).resolve().parents[1]/'experiments/rt-live/file-recovery-20261019-01-data'
+  for run in ['frozen','write-only']:
+   with self.subTest(run=run):
+    _,metrics=checked_tables(source/(run+'-live'));self.assertEqual(metrics['positive_compiled_calls'],18432)
+    records=[r for r in rows(source/(run+'-live/named-commands.csv'))if r['session']=='0']
+    commands=[json.loads(r['request'])for r in records];replies=[json.loads(r['reply'])for r in records]
+    self.assertEqual(check_replies(commands,replies,require_bindings=True,scope='task')['pending_recoveries'],1)
+    failed=next(i for i,r in enumerate(replies)if 'failure_rollback'in r)
+    altered=copy.deepcopy(commands);del altered[failed]['expect_failure_rollback_errno']
+    with self.assertRaisesRegex(RuntimeError,'did not restore'):check_replies(altered,replies,require_bindings=True,scope='task')
+    recovered=next(i for i,r in enumerate(replies)if r.get('recovered_pending'))
+    altered=copy.deepcopy(replies);altered[recovered]['history_depth']=1
+    with self.assertRaisesRegex(RuntimeError,'history depth'):check_replies(commands,altered,require_bindings=True,scope='task')
 if __name__=='__main__':unittest.main()

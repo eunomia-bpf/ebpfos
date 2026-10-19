@@ -1,0 +1,9 @@
+run,phase,native_ns,compiled_ns,ratio,scope
+frozen,00-before,23884792,24054998,1.0071261244393503,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+frozen,01-trial,19511766,10611073,0.5438294514192104,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+frozen,02-after,12157925,12515107,1.0293785329322231,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+frozen,03-native,13324381,7495457,0.5625369763893723,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+write-only,00-before,26687438,21847216,0.8186329463322781,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+write-only,01-trial,20949277,18567049,0.8862859085781337,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+write-only,02-after,13883146,10961013,0.7895193927946879,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"
+write-only,03-native,14826258,11417203,0.7700663916680797,"whole transaction loops; entry-count observer; includes contention/checks, excludes cold recovery; not binding cost or policy benefit"

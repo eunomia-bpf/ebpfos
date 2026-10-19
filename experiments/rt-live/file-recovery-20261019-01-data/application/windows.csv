@@ -1,0 +1,17 @@
+run,arm,phase,transactions,owner_switches,overlap_ns,makespan_ns,sequence
+frozen,native,00-before,1024,856,21771386,23884792,1024
+frozen,native,01-trial,1024,875,16707555,19511766,2048
+frozen,native,02-after,1024,595,9558369,12157925,3072
+frozen,native,03-native,1024,751,10446728,13324381,4096
+frozen,compiled,00-before,1024,725,20395041,24054998,1024
+frozen,compiled,01-trial,1024,291,5286426,10611073,2048
+frozen,compiled,02-after,1024,509,8809840,12515107,3072
+frozen,compiled,03-native,1024,1,-808035,7495457,4096
+write-only,native,00-before,1024,843,23870814,26687438,1024
+write-only,native,01-trial,1024,863,18185904,20949277,2048
+write-only,native,02-after,1024,891,12883904,13883146,3072
+write-only,native,03-native,1024,555,10054809,14826258,4096
+write-only,compiled,00-before,1024,730,19253543,21847216,1024
+write-only,compiled,01-trial,1024,804,17098339,18567049,2048
+write-only,compiled,02-after,1024,319,4957871,10961013,3072
+write-only,compiled,03-native,1024,295,4384900,11417203,4096

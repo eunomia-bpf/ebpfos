@@ -3087,3 +3087,25 @@ includes a deliberately wrong-reference negative control with successful process
 exit, actual restoration and subsequent shared-file work. Completed effects are
 retained. The control establishes the failure path, not an observed faulty
 compiled algorithm or a performance benefit.
+
+
+A failed automatic rollback can itself leave a pending selection. Its
+`failure_rollback` receipt remains an error and reports selection as unknown;
+new exec requests then return -EOWNERDEAD without creating a child. Retry an
+ordinary `rollback` with a healthy manager to recover the interrupted selection
+attempt. That recovery retains history; issue another ordinary `rollback` to
+undo the preceding committed view. Check the actual bindings and
+`recovered_pending`, rather than treating both operations as one history pop.
+
+For deliberate task-scoped restoration diagnostics, an exec with
+`rollback_on_failure:true` may carry the existing
+`selection_transport:"frozen"` or `"write-only"` control. It applies to the
+nested rollback only. These use real kernel map permissions: frozen refuses
+before dispatch; write-only loses the reply after program execution. The shared
+host reader accepts an expected nested failure only when explicitly declared
+with `expect_failure_rollback_errno:-1` and `expect_recovery_pending:true` on
+that exec; default readback still requires successful restoration. Later
+recovery, execution barriers, binding identities and history are checked
+normally. The [file-recovery KVM evidence](../rt-live/file-recovery-20261019-01-analysis.md)
+includes both faults, a peer that retains its view, and subsequent real file
+transactions. This restores code selection and preserves completed data effects.
