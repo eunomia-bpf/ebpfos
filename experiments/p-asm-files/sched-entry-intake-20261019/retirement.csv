@@ -1,0 +1,3 @@
+path,files_and_symlinks,logical_path_bytes,allocated_path_bytes,evidence_commit,open_readers
+results/p-sched-entry-intake-20261019,492,2214852,4026368,3049f3b249cd84afdf6c5b8b04b68f88fb28b7b6,0
+.build/p-native-permissions-20261019/sched-entry-intake,2635,37954402,43765760,3049f3b249cd84afdf6c5b8b04b68f88fb28b7b6,0
