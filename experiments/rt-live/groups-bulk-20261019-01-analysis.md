@@ -146,3 +146,13 @@ and full mutable PoC6 remain unaccepted. The next policy case must address
 this adaptive counterexample rather than reuse the favorable fixed-choice
 comparison as acceptance. Entry-refusal work remains the secondary task;
 this demonstration makes no headline or refusal-class gain claim.
+
+
+After analysis/data commit `de2ce1aa0` was pushed, inactive owned service raw
+outputs and superseded build work were retired: **5,303 files /
+54,231,781 bytes**. This includes the final and earlier service run
+outputs whose compact verdicts, counts and complete distributions are already
+pushed. The two retained roots remain below3GiB each; active matching images,
+SDKs, source/controller tools and prepared candidate objects remain. Current
+prepared catalogs, source snapshots and command/publication receipts survive
+in the raw root. [Retirement inventory](groups-bulk-20261019-01-data/retirement.csv).
