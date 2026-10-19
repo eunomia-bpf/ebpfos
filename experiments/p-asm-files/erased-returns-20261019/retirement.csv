@@ -1,0 +1,2 @@
+pushed_analysis_commit,removed_paths,logical_path_bytes,archive,archive_sha256,readback
+06a0439815779a02160a435a551301eb9ee9ddc4,588,17457518,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-returns-20261019/receipts.tar.gz,0f180883dc23e2a1c945e337e42698963e56c82d00d86f712d1c23f87b5c0248,14 selected sources;7 verdicts/1 admission per arm;1/0/1/0 active;48+8 controls;all members
