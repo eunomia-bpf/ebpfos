@@ -920,10 +920,10 @@ atomic_ptr_type_ok,entry_check,preparation,emit: source_prototype_layout,batch-0
 regs_refine_cond_op,entry_check,preparation,emit: logical_argument_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 linked_regs_pack,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 mark_ptr_not_null_reg,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
-__mark_reg_unknown,entry_check,preparation,emit: logical_argument_layout,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,0
+__mark_reg_unknown,entry_check,preparation,emit: logical_argument_layout,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,prepared,,1
 scalar32_min_max_add,entry_check,preparation,emit: source_prototype_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 scalar_min_max_add,entry_check,preparation,emit: source_prototype_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
-mark_reg_invalid,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
+mark_reg_invalid,entry_check,preparation,emit: logical_argument_layout,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,1
 set_timer_callback_state,entry_check,preparation,emit: source_prototype_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 set_loop_callback_state,entry_check,preparation,emit: source_prototype_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
 set_user_ringbuf_callback_state,entry_check,preparation,emit: logical_argument_layout,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0

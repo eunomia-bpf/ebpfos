@@ -1,0 +1,2 @@
+group,boot,host_elapsed_ns,clock,scope
+preflight,counted,18566647857,CLOCK_MONOTONIC_RAW,whole boot/work/export; not switch pause or decision-only cost

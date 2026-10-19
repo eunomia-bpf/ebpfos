@@ -1,0 +1,2 @@
+first_reference,final_commit,metrics_unchanged,new_compiler_calls,new_KVM_calls,scope
+origin/main,059eb2cca6d219bd2d39a551ce93dfd26191a717,1,0,0,resolve symbolic reference once before every Git show; original symbolic-label export retained only as diagnostic

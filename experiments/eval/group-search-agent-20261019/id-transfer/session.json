@@ -1,0 +1,37 @@
+{
+  "image": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/arch/x86/boot/bzImage",
+  "files": {
+    "v0.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/original/entry/1/component/component.o",
+    "v0.tsv": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/original/entry/1/component/fields.tsv",
+    "catalog-v0.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/catalog-v0.json",
+    "v1.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/bulk/source-private-tail/entry/1/component/component.o",
+    "v1.tsv": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/bulk/source-private-tail/entry/1/component/fields.tsv",
+    "catalog-v1.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/catalog-v1.json",
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/groups-init",
+    "function-measure-real": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/measurement/function-measure",
+    "getgroups-cost": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/getgroups-cost",
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/current-counter-controller/controller",
+    "manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/current-counter-controller/function_entries.bpf.o",
+    "task-manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/current-counter-controller/task_views.bpf.o",
+    "observer.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/observer.o",
+    "id": "/usr/bin/id",
+    "ld.so": "/lib64/ld-linux-x86-64.so.2",
+    "libselinux.so.1": "/lib/x86_64-linux-gnu/libselinux.so.1",
+    "libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/sample-plan.json",
+    "known-cost.ns": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/known-cost.ns",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/id-transfer/plan.json"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "task_manager": "task-manager.o",
+  "catalog": "catalog-v0.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 4096,
+  "timeout_seconds": 900
+}

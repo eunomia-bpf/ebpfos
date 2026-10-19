@@ -1,0 +1,2 @@
+CLI_KVM_boots,all_exploration_KVM_boots,validated_CLI_vectors,IDs_per_vector,counted_compiled_entries,timed_ordinary_syscalls,new_runnable_source_targets,new_linked_names,scope
+6,8,12076,4097,2056,931840,0,0,different image/application/clock scopes remain separate; no additional execution

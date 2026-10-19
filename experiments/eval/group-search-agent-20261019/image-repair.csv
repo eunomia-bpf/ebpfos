@@ -1,0 +1,2 @@
+previous_boot_image,borrowed_boot_image,failed_KVM_host_wall_ns,measured_repair_ns,charged_preparation_ns,clock,source_btf,new_source_variants,new_linked_names
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,/workspaces/repository/.build/p-native-permissions-20261019/integer-records/image-final/arch/x86/boot/bzImage,17531373137,17822721027,122371945503,CLOCK_MONOTONIC_RAW,unchanged aa8331; actual source-to-new-image field/entry relocation rerun,0,0

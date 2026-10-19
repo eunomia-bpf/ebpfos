@@ -1,5 +1,7 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The [October19 accounting cost intake](../../experiments/eval/group-search-agent-20261019/cost-intake-readback.csv) finds a moving-reference label in its helper: passing origin/main leaves that literal as the source identity for several git-show reads. Resolve it once to a commit before reading any table. The retained symbolic-label diagnostic and final fixed-tree export have identical metrics;no compiler,KVM orperformance delta isclaimed. The final intake separates196/266 frozen classes from208/274 current comparisons andexcludes live U drafts. Raw symbolic export: results/wk-group-search-agent-20261019T180640Z/cost-intake-symbolic-ref-diagnostic.csv.gz.
+
 The [October19 V entry readback](../../experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/analysis.md)
 finds all7 WK unsized-pointer regressions admit after fresh extraction,even
 with the old compiler. Those bytes differ from WK's incoming units. Resolve

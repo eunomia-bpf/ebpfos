@@ -1,0 +1,2 @@
+earlier_exploration_and_current_preparation_ns,counted_guest_round_ns,charged_known_ns,counted_full_host_wall_ns,clock,scope
+135451505963,1907869716,137359375679,19317686695,CLOCK_MONOTONIC; inherited exploration charge explicitly scoped,current successful guest work charged; boot/transport and historical construction excluded/unamortized

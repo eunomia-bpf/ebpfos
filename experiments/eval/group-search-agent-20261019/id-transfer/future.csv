@@ -1,0 +1,7 @@
+group,boot,jobs,actual_proposal_jobs,actual_native_jobs,native_peer_jobs,keep
+preflight,counted,8,0,8,8,0
+main,native-after,1024,0,1024,1024,0
+main,native-before,1024,0,1024,1024,0
+main,priced,1024,0,1024,1024,0
+main,priced-2,1024,0,1024,1024,0
+main,priced-3,1024,0,1024,1024,0

@@ -1,2 +1,2 @@
-phase,actual_KVM_boots,error,new_linked_names
-actual attempt stopped; diagnostic retained,1,RuntimeError('named measurement failed: counted rc=4'),0
+phase,actual_KVM_boots,eligible_KVM_boots,priced_copies,compiled_entries,eligible_for_pricing,keeps,new_source_variants,new_linked_names
+complete: no application engagement,2,1,0,0,0,0,1,0

@@ -1,0 +1,2 @@
+group,boot,round,sample,native_ns,original_ns,proposal_ns,unchanged_over_native,proposal_over_native,scope
+preflight,counted,0,0,895.1429443359375,892.542724609375,889.364013671875,0.997095190502237,0.9935441253258723,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"

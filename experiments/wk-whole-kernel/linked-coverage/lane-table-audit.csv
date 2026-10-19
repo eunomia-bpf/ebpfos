@@ -89,6 +89,7 @@ experiments/p-asm-files/semantic-source-scopes-20261017/scheduler-links.csv,link
 experiments/p-asm-files/sibling-parameter-contracts-20261018/live/candidates.csv,linked,2,2,,
 experiments/p-asm-files/sibling-parameter-contracts-20261018/live/functions.csv,linked,2,2,,
 experiments/p-asm-files/source-prototypes-20261018/live/functions.csv,linked,5,5,,
+experiments/p-asm-files/split-records-20261019/live/functions.csv,linked,9,9,,
 experiments/p-asm-files/stock-source-scopes-20261017/scheduler-links.csv,linked_together,9,9,,
 experiments/p-asm-files/unused-tail-20261018/entry-outcomes.csv,linked,33,33,,
 experiments/p-asm-files/unused-tail-20261018/live/functions.csv,linked,33,33,,
@@ -204,8 +205,8 @@ experiments/v-verifier/ENTRY-DOMAINS-20261019/nullable-after/live/functions.csv,
 experiments/v-verifier/ENTRY-DOMAINS-20261019/nullable-after/outcomes.csv,linked,2,2,,
 experiments/v-verifier/ENTRY-EXACT-STATE-20261019/runtime/live/functions.csv,linked,1,1,,
 experiments/v-verifier/ENTRY-EXACT-STATE-20261019/runtime/outcomes.csv,linked,1,1,,
-experiments/v-verifier/ENTRY-FIELD-LAYOUT-20261019/live/functions.csv,linked,2,0,__mark_reg_unknown;mark_reg_invalid,__mark_reg_unknown;mark_reg_invalid
-experiments/v-verifier/ENTRY-FIELD-LAYOUT-20261019/outcomes.csv,linked,2,0,__mark_reg_unknown;mark_reg_invalid,__mark_reg_unknown;mark_reg_invalid
+experiments/v-verifier/ENTRY-FIELD-LAYOUT-20261019/live/functions.csv,linked,2,2,,
+experiments/v-verifier/ENTRY-FIELD-LAYOUT-20261019/outcomes.csv,linked,2,2,,
 experiments/v-verifier/ENTRY-LOOP-BOUNDS-20261019/runtime/live/functions.csv,linked,2,2,,
 experiments/v-verifier/ENTRY-LOOP-BOUNDS-20261019/runtime/outcomes.csv,linked,2,2,,
 experiments/v-verifier/ENTRY-NULL-DEPENDENCIES-20261019/runtime/live/functions.csv,linked,2,2,,

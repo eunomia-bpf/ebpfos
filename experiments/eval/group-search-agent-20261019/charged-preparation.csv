@@ -1,0 +1,2 @@
+host_preparation_charge_ns,counted_guest_round_ns,charged_known_ns,counted_complete_host_wall_ns,scope
+122371945503,2589982643,124961928146,19461297937,first failed preparation UTC upper bound plus measured repairMONOTONIC; guest/application/API RAW; host boot/transport excluded from decision charge

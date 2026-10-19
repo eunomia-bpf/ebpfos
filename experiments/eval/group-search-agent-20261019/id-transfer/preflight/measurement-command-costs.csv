@@ -1,0 +1,5 @@
+arm,kind,requests,median_ns,min_ns,max_ns,scope
+counted,native_noop,3,27201,26621,29940,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,resident_compose_select,2,455099.0,424938,485260,compose/select a view of already verified resident candidates plus IPC/journal; no fresh program load; not isolated pause
+counted,restore,4,39886.0,35650,44561,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+counted,verify_materialize_link,2,712712754.0,638500751,786924757,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

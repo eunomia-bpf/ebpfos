@@ -1,0 +1,3 @@
+function,contains_group_binary_search,out_of_line_calls,groups_search_call_present,scope
+in_group_p,1,0,0,actual borrowed native ELF disassembly; source-level calls inline; no native body changed
+in_egroup_p,1,0,0,actual borrowed native ELF disassembly; source-level calls inline; no native body changed

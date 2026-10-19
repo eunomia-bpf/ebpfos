@@ -50,11 +50,14 @@ def main():
             counted_guest_round_ns=measured,charged_known_ns=known,
             counted_complete_host_wall_ns=time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)-start,
             scope='first failed preparation UTC upper bound plus measured repairMONOTONIC; guest/application/API RAW; host boot/transport excluded from decision charge')])
-        state.update(phase='counted admission/output preflight passed',actual_KVM_boots=1);STATE.write_text(json.dumps(state))
+        state.update(phase='counted admission/output preflight passed',actual_KVM_boots=1+state.get('failed_KVM_boots',0));STATE.write_text(json.dumps(state))
     else:
         assert gzip.decompress((raw/'preflight/kvm/counted/controller.rc.gz').read_bytes()).strip()==b'0','failed first attempt retained; repair explicitly before resuming'
     sys.path.insert(0,str(HERE));from report import readback
-    readback(raw,HERE)
+    outcome=readback(raw,HERE)
+    if not outcome['eligible_for_pricing']:
+        state.update(phase='complete: zero compiled application entries; no primary price or benefit credit',rc=0)
+        state.pop('error',None);STATE.write_text(json.dumps(state));return
     if sys.argv[1:]==['--preflight']:return
     for arm in ['native-before','priced','native-after','priced-2','priced-3']:
         boot=raw/'main/kvm'/arm
@@ -63,7 +66,7 @@ def main():
             state.update(phase='actual KVM running: '+arm,active=arm);STATE.write_text(json.dumps(state))
             run_plan(session,ROOT,work/'main-runs',raw/'main',arm)
         check_outputs(raw/'main',arm)
-        state['actual_KVM_boots']=1+sum((raw/'main/kvm'/name/'controller.rc.gz').exists()for name in ['native-before','priced','native-after','priced-2','priced-3'])
+        state['actual_KVM_boots']=1+state.get('failed_KVM_boots',0)+sum((raw/'main/kvm'/name/'controller.rc.gz').exists()for name in ['native-before','priced','native-after','priced-2','priced-3'])
         STATE.write_text(json.dumps(state));readback(raw,HERE)
     state.update(phase='six actual KVM boots complete; awaiting pushed evidence before retirement',rc=0);STATE.write_text(json.dumps(state))
 
@@ -72,7 +75,7 @@ if __name__=='__main__':
     try:main()
     except Exception as error:
         state=json.loads(STATE.read_text());raw=Path(state['raw']);state.update(phase='actual attempt stopped; diagnostic retained',error=repr(error),rc=1)
-        state['actual_KVM_boots']=sum((raw/p).exists()for p in ['preflight/kvm/counted','main/kvm/native-before','main/kvm/priced','main/kvm/native-after','main/kvm/priced-2','main/kvm/priced-3'])
+        state['actual_KVM_boots']=state.get('failed_KVM_boots',0)+sum((raw/p).exists()for p in ['preflight/kvm/counted','main/kvm/native-before','main/kvm/priced','main/kvm/native-after','main/kvm/priced-2','main/kvm/priced-3'])
         STATE.write_text(json.dumps(state));(raw/'run-failure.json.gz').write_bytes(gzip.compress(json.dumps(state).encode(),mtime=0))
         with(HERE/'analysis.md').open('a')as f:f.write('\nActual KVM/reader stop: `'+repr(error).replace('`','')+'`. Failed/unexecuted suffix receives no benefit or keep credit. Raw remains in the cited directory.\n')
         table(HERE,'progress',[dict(phase=state['phase'],actual_KVM_boots=state['actual_KVM_boots'],error=repr(error),new_linked_names=0)])

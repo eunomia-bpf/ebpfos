@@ -1,0 +1,3 @@
+group,boot,file,attempt,log_level,log_capacity,log_bytes,load_rc,program_fd,retry
+preflight,counted,candidate1.load-attempts.csv.gz,0,1,16777216,178,0,11,0
+preflight,counted,candidate3.load-attempts.csv.gz,0,1,16777216,178,0,30,0

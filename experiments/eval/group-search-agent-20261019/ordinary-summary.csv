@@ -1,0 +1,2 @@
+group,boot,pairs,unchanged_over_native,proposal_over_native,scope
+preflight,counted,1,0.997095190502237,0.9935441253258723,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"

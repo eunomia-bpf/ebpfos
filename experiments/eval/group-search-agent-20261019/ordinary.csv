@@ -1,0 +1,11 @@
+group,boot,job,variant,ns_per_call,scope
+preflight,counted,4,native,893.31787109375,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,5,native,902.76025390625,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,10,original,891.6490478515625,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,11,original,892.542724609375,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,16,native,897.1180419921875,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,17,native,895.1429443359375,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,22,proposal,890.0352783203125,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,23,proposal,889.364013671875,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,28,native,917.5517578125,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"
+preflight,counted,29,native,906.90087890625,"zero compiled engagement; diagnostic native-path timing only, no compiled/application/binding cost credit"

@@ -1,0 +1,2 @@
+arm,workload,round,sample,native_ns,reference_ns,proposal_ns,gain,scope
+counted,gnu-id,0,0,2262924,3515509,3209453,-0.4182769726247988,matched full subprocess windows; faster native phase and unchanged candidate required

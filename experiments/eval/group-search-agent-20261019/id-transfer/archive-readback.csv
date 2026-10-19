@@ -1,0 +1,5 @@
+archive,members,CRC_checked,scope
+failed-preflight-0/consumed-inputs.zip,31,1,retained actual KVM inputs; no new guest execution
+id-transfer/main/consumed-inputs.zip,29,1,retained actual KVM inputs; no new guest execution
+id-transfer/preflight/consumed-inputs.zip,29,1,retained actual KVM inputs; no new guest execution
+preflight/consumed-inputs.zip,31,1,retained actual KVM inputs; no new guest execution

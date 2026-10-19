@@ -1,0 +1,2 @@
+current_CLI_preparation_ns,all_six_CLI_host_invocation_ns,current_CLI_measured_wall_sum_ns,earlier_successful_host_minus_guest_unamortized_ns,current_counted_host_minus_guest_unamortized_ns,two_target_filesystem_wall_proxy_seconds,scope
+10489577817,329665499763,340155077580,16871315294,17409816979,1726.69437789917,CLI duration sum MONOTONIC;earlier RAW;no clock subtraction across domains;proxy UTC second-rounded start through last guest/export mtime includes authoring/gaps/controls/futures;not an instrumented proposal-to-decision timer or net profit

@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-task-select-timing-20261018T2008Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,245,18403328,"allocated path bytes,not unique storage or net reclamation"

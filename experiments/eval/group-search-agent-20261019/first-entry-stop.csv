@@ -1,0 +1,2 @@
+image,variant,complete_object_load_rc,processed_instructions,limit,entry_result,refusal,active_functions,application_jobs,actual_KVM_boots,measured_complete_host_wall_ns,clock,scope
+aa8331b8475b runtime358 L1,unchanged original,0,351,1000000,-91,entry_check,0,0,1,17531373137,CLOCK_MONOTONIC_RAW,typed-read helper safe; original root export present; no source proposal/app price/keep credited

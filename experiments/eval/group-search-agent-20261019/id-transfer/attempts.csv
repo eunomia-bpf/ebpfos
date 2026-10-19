@@ -1,0 +1,7 @@
+group,boot,elapsed_ns,clock
+preflight,counted,18464917534,CLOCK_MONOTONIC
+main,native-after,56400189451,CLOCK_MONOTONIC
+main,native-before,55762269158,CLOCK_MONOTONIC
+main,priced,72544896900,CLOCK_MONOTONIC
+main,priced-2,61359014194,CLOCK_MONOTONIC
+main,priced-3,65134212526,CLOCK_MONOTONIC

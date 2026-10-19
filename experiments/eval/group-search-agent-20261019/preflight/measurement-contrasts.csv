@@ -1,0 +1,2 @@
+arm,workload,round,sample,native_ns,reference_ns,proposal_ns,gain,scope
+counted,tar-hot,0,0,31605351,32192974,34659988,-0.096649361685621,matched full subprocess windows; faster native phase and unchanged candidate required

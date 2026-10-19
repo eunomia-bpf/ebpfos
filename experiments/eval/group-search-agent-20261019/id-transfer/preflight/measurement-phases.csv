@@ -1,0 +1,7 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+counted,gnu-id,native,3,3362016,2262924,3938877,complete subprocess wall; probe-free pricing is a separate arm
+counted,gnu-id,original,1,3515509,3515509,3515509,complete subprocess wall; probe-free pricing is a separate arm
+counted,gnu-id,proposal,1,3209453,3209453,3209453,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,native,3,36381160,36364020,39444699,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,original,1,51986834,51986834,51986834,complete subprocess wall; probe-free pricing is a separate arm
+counted,ordinary-getgroups,proposal,1,16720716,16720716,16720716,complete subprocess wall; probe-free pricing is a separate arm

@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-entry-switch-kfunc-20261019T023516Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,49,22462464,"allocated path bytes,not unique storage or net reclamation"

@@ -1,0 +1,3 @@
+group,boot,file,subprogram,function,own_body_admitted
+preflight,counted,candidate1.verifier.gz,2,__ebpfos_read_32_a4,1
+preflight,counted,candidate3.verifier.gz,2,__ebpfos_read_32_a4,1

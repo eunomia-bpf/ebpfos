@@ -1,0 +1,2 @@
+byte_identical_CSV_parts,actual_KVM_boots,new_KVM_calls,new_compiler_calls,source
+31,6,0,0,fresh common and workload readers over same compressed outputs; exact CSV byte comparison

@@ -1,10 +1,10 @@
 kind,metric,value,repeat,native_ns,compiled_ns,scope,source
 coverage,requested,266,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
 coverage,active,207,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
-coverage,compiled_sampled,196,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
-coverage,input_matched,191,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,compiled_sampled,200,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,input_matched,196,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
 coverage,suspended_only_matched,2,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
-coverage,any_matched_span,193,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
+coverage,any_matched_span,198,,,,source-scoped union;observed spans exclude binding jump;not all names concurrent,experiments/eval/overhead/scale-coverage-summary.csv
 ordinary workload,busybox,1.0041613184807834,repeat-00,590439307,592896313,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
 ordinary workload,devices,0.9855810732136534,repeat-00,60361774,59491422,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
 ordinary workload,files,1.0382698901992706,repeat-00,2990053,3104482,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
@@ -21,5 +21,12 @@ ordinary workload,perf,1.2055683483810016,repeat-01,9257359,11160379,unobserved 
 ordinary workload,pipes,1.2428743770450217,repeat-01,2321797,2885702,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
 ordinary workload,processes,1.2365089484692209,repeat-01,94794705,117214501,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
 ordinary workload,syscalls,1.5943343570367825,repeat-01,1583792,2525094,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
-published study,KVM boots,68,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
-published study,passing windows,1116,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
+published study,KVM boots,148,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
+published study,passing windows,2724,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
+current cohort,requested,274,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,active,219,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,compiled_sampled,213,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,input_matched,208,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,suspended_only_matched,2,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,any_matched_span,210,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+published source,commit,059eb2cca6d219bd2d39a551ce93dfd26191a717,,,,all intake rows read from this one committed tree; live uncommitted U edits excluded,git commit

@@ -1,0 +1,2 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+counted,proposal,original,gnu-id,0,1,-0.418277,8,0,135451505963,1878253799,137329759762,0,0,1,CLOCK_MONOTONIC

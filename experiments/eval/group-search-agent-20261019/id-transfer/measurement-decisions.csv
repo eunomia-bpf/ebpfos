@@ -1,0 +1,6 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+native-after,proposal,original,gnu-id,2,32,-0.0708377,1024,0,137359375679,6812394507,144171770186,0,1,0,CLOCK_MONOTONIC
+native-before,proposal,original,gnu-id,1,32,-0.0893691,1024,0,137359375679,6889834056,144249209735,0,1,0,CLOCK_MONOTONIC
+priced,proposal,original,gnu-id,4,32,-0.992411,1024,0,137359375679,13111772380,150471148059,0,0,0,CLOCK_MONOTONIC
+priced-2,proposal,original,gnu-id,0,32,-0.45829,1024,0,137359375679,9282757358,146642133037,0,0,0,CLOCK_MONOTONIC
+priced-3,proposal,original,gnu-id,8,32,-0.0688264,1024,0,137359375679,9528943834,146888319513,0,0,0,CLOCK_MONOTONIC

@@ -1,0 +1,39 @@
+group,boot,job,workload,variant,output,scope
+preflight,counted,0,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,1,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,2,tar-last,native,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,3,tar-last,native,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,4,permission-cost,native,COST 8192 7318060,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,5,permission-cost,native,COST 8192 7395412,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,6,tar-hot,original,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,7,tar-hot,original,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,8,tar-last,original,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,9,tar-last,original,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,10,permission-cost,original,COST 8192 7304389,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,11,permission-cost,original,COST 8192 7311710,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,12,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,13,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,14,tar-last,native,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,15,tar-last,native,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,16,permission-cost,native,COST 8192 7349191,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,17,permission-cost,native,COST 8192 7333011,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,18,tar-hot,proposal,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,19,tar-hot,proposal,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,20,tar-last,proposal,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,21,tar-last,proposal,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,22,permission-cost,proposal,COST 8192 7291169,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,23,permission-cost,proposal,COST 8192 7285670,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,24,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,25,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,26,tar-last,native,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,27,tar-last,native,TAR last 4198400 823a118f7faa25d6,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,28,permission-cost,native,COST 8192 7516584,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,29,permission-cost,native,COST 8192 7429332,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,30,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,31,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,32,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,33,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,34,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,35,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,36,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
+preflight,counted,37,tar-hot,native,TAR hot 4198400 568e3c2c594520a0,archive bytes/hash or8192 complete access syscalls; child checks4097 groups and nonmember denial before every job
