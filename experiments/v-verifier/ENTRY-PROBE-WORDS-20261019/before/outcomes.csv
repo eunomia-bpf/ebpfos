@@ -1,0 +1,263 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+2,__bpf_trace_sched_wake_idle_without_ipi,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+1,__bpf_trace_sched_wakeup_template,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+3,__bpf_trace_sched_process_template,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+4,__bpf_trace_sched_util_est_se_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+5,__bpf_trace_sched_util_est_cfs_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+6,__bpf_trace_sched_update_nr_running_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+7,__bpf_trace_sched_switch,kernel/sched,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+8,__bpf_trace_sched_stat_runtime,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+9,__bpf_trace_sched_set_need_resched_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+10,__bpf_trace_sched_process_wait,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+11,__bpf_trace_sched_process_fork,kernel/sched,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+12,__bpf_trace_sched_process_exit,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+13,__bpf_trace_sched_process_exec,kernel/sched,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+14,__bpf_trace_sched_prepare_exec,kernel/sched,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+15,__bpf_trace_sched_pi_setprio,kernel/sched,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+16,__bpf_trace_sched_overutilized_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+17,__bpf_trace_sched_migrate_task,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+18,__bpf_trace_sched_kthread_work_queue_work,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+19,__bpf_trace_sched_kthread_work_execute_start,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+20,__bpf_trace_sched_kthread_work_execute_end,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+21,__bpf_trace_sched_kthread_stop_ret,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+22,__bpf_trace_sched_kthread_stop,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+23,__bpf_trace_sched_exit_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+24,__bpf_trace_sched_entry_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+25,__bpf_trace_sched_dl_update_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+26,__bpf_trace_sched_dl_throttle_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+27,__bpf_trace_sched_dl_server_stop_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+28,__bpf_trace_sched_dl_server_start_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+29,__bpf_trace_sched_dl_replenish_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+30,__bpf_trace_sched_cpu_capacity_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+31,__bpf_trace_pelt_se_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+32,__bpf_trace_pelt_rt_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+33,__bpf_trace_pelt_irq_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+34,__bpf_trace_pelt_hw_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+35,__bpf_trace_pelt_dl_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+36,__bpf_trace_pelt_cfs_tp,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+37,__bpf_trace_ipi_send_cpumask,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+38,__bpf_trace_ipi_send_cpu,kernel/sched,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+39,min_vruntime_cb_rotate,kernel/sched,emitted,0,program_load,"invalid access to memory, mem_size=24 off=32 size=8",program_load:memory_bounds,-13,candidate1.verifier.gz
+40,idle_inject_timer_fn,kernel/sched,native,0,admission,libbpf: failed to find BTF for extern '__trace_set_need_resched' [514] section: -2,source:missing_native_import,-2,
+41,get_avenrun,kernel/sched,emitted,0,program_load,"invalid access to memory, mem_size=8 off=8 size=8",program_load:memory_bounds,-13,candidate2.verifier.gz
+42,__bpf_trace_initcall_start,init,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+43,__bpf_trace_initcall_level,init,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+44,__bpf_trace_initcall_finish,init,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+46,cmask_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=cmask_show
+47,inv_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=inv_show
+48,edge_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=edge_show
+49,umask_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=umask_show
+50,event_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=event_show
+45,__bpf_trace_emulate_vsyscall,arch/x86/entry/vsyscall,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+51,cnt_ctl_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate3.verifier.gz
+52,swfilt_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate4.verifier.gz
+54,pc_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=pc_show
+53,rand_en_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate5.verifier.gz
+55,acr_mask_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate6.verifier.gz
+56,metrics_clear_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate7.verifier.gz
+57,eq_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate8.verifier.gz
+58,snoop_rsp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate9.verifier.gz
+59,frontend_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate10.verifier.gz
+60,ldlat_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate11.verifier.gz
+61,offcore_rsp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate12.verifier.gz
+62,in_tx_cp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate13.verifier.gz
+63,in_tx_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate14.verifier.gz
+64,any_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate15.verifier.gz
+65,ht_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate16.verifier.gz
+66,escr_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate17.verifier.gz
+67,cccr_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=11 size=1",program_load:memory_bounds,-13,candidate18.verifier.gz
+68,psb_period_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate19.verifier.gz
+69,cyc_thresh_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate20.verifier.gz
+70,mtc_period_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate21.verifier.gz
+71,branch_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate22.verifier.gz
+72,ptw_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate23.verifier.gz
+73,noretcomp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate24.verifier.gz
+74,tsc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate25.verifier.gz
+75,mtc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate26.verifier.gz
+76,fup_on_ptw_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate27.verifier.gz
+77,notnt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate28.verifier.gz
+78,pwr_evt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate29.verifier.gz
+79,cyc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate30.verifier.gz
+80,pt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate31.verifier.gz
+81,__bpf_trace_x86_irq_vector,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+82,__bpf_trace_vector_teardown,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+83,__bpf_trace_vector_setup,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+84,__bpf_trace_vector_reserve,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+85,__bpf_trace_vector_free_moved,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+86,__bpf_trace_vector_activate,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+87,__bpf_trace_vector_config,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+88,__bpf_trace_vector_alloc_managed,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+89,__bpf_trace_vector_alloc,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+90,__bpf_trace_nmi_handler,arch/x86/kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+91,__bpf_trace_x86_fpu,arch/x86/kernel/fpu,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+92,io_apic_level_ack_pending,arch/x86/kernel/apic,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=io_apic_level_ack_pending
+93,__bpf_trace_tlb_flush,arch/x86/mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+94,ident_pmd_init,arch/x86/mm,emitted,0,program_load,"invalid access to memory, mem_size=8 off=4088 size=8",program_load:memory_bounds,-13,candidate32.verifier.gz
+96,pagerange_is_ram_callback,arch/x86/mm/pat,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+95,__bpf_trace_exceptions,arch/x86/mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+97,ex_handler_bpf,arch/x86/net,emitted,0,program_load,"invalid access to memory, mem_size=168 off=255 size=8",program_load:memory_bounds,-13,candidate33.verifier.gz
+98,__bpf_trace_task_rename,kernel,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+99,__bpf_trace_task_newtask,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+100,__bpf_trace_cpuhp_exit,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+101,__bpf_trace_cpuhp_enter,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+102,__bpf_trace_tasklet,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+103,__bpf_trace_softirq,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+104,__bpf_trace_irq_handler_exit,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+105,__bpf_trace_irq_handler_entry,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+106,__region_intersects,kernel,emitted,0,program_load,The sequence of 8193 jumps is too complex.,program_load:verifier_limit,-7,candidate34.verifier.gz
+108,__set_task_blocked,kernel,native,0,native-boundary,LLVM ERROR: native-set retarget_shared_pending.source-native-boundary: source ABI differs from matching-image FUNC_PROTO,source:native-boundary,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=__set_task_blocked
+107,__bpf_trace_signal_deliver,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+109,__bpf_trace_workqueue_queue_work,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+110,__bpf_trace_workqueue_execute_start,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+111,__bpf_trace_workqueue_execute_end,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+112,__bpf_trace_workqueue_activate_work,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+113,devm_workqueue_release,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+114,__bpf_trace_notifier_info,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+115,devm_unregister_sys_off_handler,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+116,__bpf_trace_contention_end,kernel/locking,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+117,__bpf_trace_contention_begin,kernel/locking,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+118,__bpf_trace_console,kernel/printk,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+119,__bpf_trace_irq_matrix_cpu,kernel/irq,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+120,__bpf_trace_irq_matrix_global,kernel/irq,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+121,__bpf_trace_irq_matrix_global_update,kernel/irq,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+122,__bpf_trace_rcu_utilization,kernel/rcu,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+123,__bpf_trace_rcu_stall_warning,kernel/rcu,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+124,__bpf_trace_dma_sync_single,kernel/dma,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+125,__bpf_trace_dma_sync_sg,kernel/dma,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+126,__bpf_trace_dma_free_sgt,kernel/dma,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+127,__bpf_trace_swiotlb_bounced,kernel/dma,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+128,__bpf_trace_sys_exit,kernel/entry,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+129,__bpf_trace_sys_enter,kernel/entry,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+130,__bpf_trace_timer_start,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+131,__bpf_trace_timer_class,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+132,__bpf_trace_timer_expire_entry,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+133,__bpf_trace_timer_base_idle,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+134,__bpf_trace_itimer_state,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+135,__bpf_trace_itimer_expire,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+136,__bpf_trace_hrtimer_start,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+137,__bpf_trace_hrtimer_setup,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+138,__bpf_trace_hrtimer_rearm,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+139,__bpf_trace_hrtimer_class,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+140,__bpf_trace_hrtimer_expire_entry,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+141,__bpf_trace_alarm_class,kernel/time,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+142,__bpf_trace_csd_queue_cpu,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+143,__bpf_trace_csd_function,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+144,event_release,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+145,perf_trace_buf_update,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+146,__bpf_trace_bpf_trace_printk,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+147,__bpf_trace_error_report_template,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+148,__bpf_trace_wakeup_source,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+149,__bpf_trace_suspend_resume,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+150,__bpf_trace_pm_qos_update,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+151,__bpf_trace_cpu_latency_qos_request,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+152,__bpf_trace_guest_halt_poll_ns,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+153,__bpf_trace_dev_pm_qos_request,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+154,__bpf_trace_cpu_idle_miss,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+155,__bpf_trace_cpu,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+156,__bpf_trace_cpu_frequency_limits,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+157,__bpf_trace_xdp_cpumap_enqueue,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+158,__bpf_trace_mem_disconnect,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+159,__bpf_trace_mem_connect,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+160,__bpf_trace_bpf_xdp_link_attach_failed,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+161,bpf_task_release_dtor,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+162,bpf_array_get_next_key,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+163,bpf_insn_array_release,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=320 off=320 size=4",program_load:memory_bounds,-13,candidate35.verifier.gz
+164,__range_it_augment_rotate,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=24 off=56 size=4",program_load:memory_bounds,-13,candidate36.verifier.gz
+165,bpf_struct_ops_map_get_next_key,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+166,static_call_site_swap,kernel,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+167,ref_ctr_offset_show,kernel/events,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate37.verifier.gz
+168,retprobe_show,kernel/events,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate38.verifier.gz
+169,perf_mux_hrtimer_restart_ipi,kernel/events,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+170,__bpf_trace_mm_filemap_op_page_cache_range,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+171,__bpf_trace_mm_filemap_fault,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+172,__bpf_trace_mm_filemap_op_page_cache,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+173,__bpf_trace_filemap_set_wb_err,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+174,mempool_free_pages,mm,native,0,admission,libbpf: failed to find BTF for extern '__free_pages' [39] section: -2,source:missing_native_import,-2,
+175,__bpf_trace_wake_reaper,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+176,__bpf_trace_start_task_reaping,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+177,__bpf_trace_skip_task_reaping,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+178,__bpf_trace_oom_score_adj_update,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+179,__bpf_trace_mark_victim,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+180,__bpf_trace_finish_task_reaping,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+181,__bpf_trace_page_cache_ra_op,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+182,__bpf_trace_page_cache_ra_unbounded,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+183,__bpf_trace_page_cache_ra_order,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+184,__bpf_trace_mm_lru_insertion,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+185,__bpf_trace_mm_lru_activate,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+186,__bpf_trace_mm_vmscan_write_folio,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+187,__bpf_trace_mm_vmscan_wakeup_kswapd,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+188,__bpf_trace_mm_vmscan_throttled,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+189,__bpf_trace_mm_vmscan_reclaim_pages,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+190,__bpf_trace_mm_vmscan_node_reclaim_begin,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+191,__bpf_trace_mm_vmscan_kswapd_wake,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+192,__bpf_trace_mm_vmscan_kswapd_sleep,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+193,__bpf_trace_mm_vmscan_kswapd_reclaim_fail,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+194,__bpf_trace_mm_vmscan_kswapd_clear_hopeless,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+195,__bpf_trace_percpu_destroy_chunk,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+196,__bpf_trace_percpu_create_chunk,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+197,__bpf_trace_percpu_alloc_percpu_fail,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+198,__bpf_trace_rss_stat,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+199,__bpf_trace_mm_setup_per_zone_wmarks,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+200,__bpf_trace_mm_setup_per_zone_lowmem_reserve,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+201,__bpf_trace_mm_page_pcpu_drain,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+202,__bpf_trace_mm_page_free_batched,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+203,__bpf_trace_mm_page_free,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+204,__bpf_trace_mm_page,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+205,__bpf_trace_mm_page_alloc,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+206,__bpf_trace_mm_calculate_totalreserve_pages,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+207,__bpf_trace_kmem_cache_free,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+208,__bpf_trace_kfree,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+209,vma_interval_tree_augment_rotate,mm,native,0,admission,access beyond struct rb_node at off 24 size 8,source:memory_bounds,-2,
+210,__bpf_trace_mmap_lock,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+211,__bpf_trace_mmap_lock_acquire_returned,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+212,__bpf_trace_vm_unmapped_area,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+213,__bpf_trace_exit_mmap,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+214,__bpf_trace_migration_pte,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+215,__bpf_trace_mm_migrate_pages_start,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+216,__bpf_trace_purge_vmap_area_lazy,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+217,__bpf_trace_free_vmap_area_noflush,mm,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+218,exact_lock,fs,native,0,admission,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+219,count_strings_kernel,fs,emitted,0,cold_link,entry_check,cold_link:entry_check,-91,candidate39.verifier.gz
+220,__bpf_trace_ctime,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+221,__bpf_trace_fill_mg_cmtime,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+222,__bpf_trace_ctime_ns_xchg,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+223,generic_encode_ino32_fh,fs,emitted,0,program_load,"invalid access to memory, mem_size=4 off=4 size=4",program_load:memory_bounds,-13,candidate41.verifier.gz
+224,__bpf_trace_writeback_work_class,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+225,__bpf_trace_writeback_write_inode_template,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+226,__bpf_trace_writeback_class,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+227,__bpf_trace_writeback_single_inode_template,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+228,__bpf_trace_writeback_sb_inodes_requeue,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+229,__bpf_trace_writeback_queue_io,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+230,__bpf_trace_writeback_pages_written,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+231,__bpf_trace_writeback_dirty_inode_template,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+232,__bpf_trace_writeback_inode_template,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+233,__bpf_trace_writeback_folio_template,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+234,__bpf_trace_writeback_bdi_register,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+235,__bpf_trace_wbc_class,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+236,__bpf_trace_global_dirty_state,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+237,__bpf_trace_bdi_dirty_ratelimit,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+238,pidfs_put_data,fs,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+239,show_map,fs/proc,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+240,set_tracefs_inode_owner,fs/tracefs,emitted,0,program_load,"invalid access to memory, mem_size=504 off=520 size=8",program_load:memory_bounds,-13,candidate42.verifier.gz
+242,lockref_put_return,lib,native,0,emit,native-entry: no_entry_trace_site,source:emit,-2,
+241,tracefs_drop_inode,fs/tracefs,emitted,0,program_load,"invalid access to memory, mem_size=504 off=520 size=8",program_load:memory_bounds,-13,candidate43.verifier.gz
+243,__wrmsr_safe_on_cpu,arch/x86/lib,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+244,__bpf_trace_msr_trace_class,arch/x86/lib,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+245,__bpf_trace_pcie_ltssm_state_transition,drivers/pci,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+246,__bpf_trace_pcie_link_event,drivers/pci,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+247,__bpf_trace_pci_hp_event,drivers/pci,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+248,acpi_check_serial_bus_slave,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+249,param_get_event_clearing,drivers/acpi,emitted,0,program_load,"invalid access to memory, mem_size=1 off=7 size=1",program_load:memory_bounds,-13,candidate44.verifier.gz
+250,ec_parse_io_ports,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+251,acpi_platform_resource_count,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+252,param_get_trace_state,drivers/acpi,emitted,0,program_load,"invalid access to memory, mem_size=1 off=7 size=1",program_load:memory_bounds,-13,candidate45.verifier.gz
+254,pnp_eisa_id_to_string,drivers/pnp,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/v-entry-probe-words-20261019/pipeline/verified.json.gz#function=pnp_eisa_id_to_string
+253,acpi_ns_get_max_depth,drivers/acpi/acpica,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+255,pnpacpi_count_resources,drivers/pnp/pnpacpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+256,getconsxy,drivers/tty/vt,emitted,0,program_load,"invalid access to memory, mem_size=1 off=1 size=1",program_load:memory_bounds,-13,candidate46.verifier.gz
+257,fast_mix,drivers/char,emitted,0,program_load,"invalid access to memory, mem_size=8 off=8 size=8",program_load:memory_bounds,-13,candidate47.verifier.gz
+258,internal_container_klist_get,drivers/base,native,0,admission,libbpf: failed to find BTF for extern 'get_device' [114] section: -2,source:missing_native_import,-2,
+259,__bpf_trace_thermal_zone_trip,drivers/thermal,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+260,__bpf_trace_thermal_temperature,drivers/thermal,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+261,__bpf_trace_cdev_update,drivers/thermal,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,
+262,__bpf_trace_amd_pstate_cppc_req2,drivers/cpufreq,native,0,emit,native-entry: emitted_native_contract_argument_0,source:emit,-2,

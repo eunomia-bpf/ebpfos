@@ -330,12 +330,15 @@ inline bool nullableReadOffsets(llvm::Argument &argument, llvm::DominatorTree &d
   return false;
 }
 
-inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false) {
+inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false,
+                                           llvm::Function *only = nullptr,
+                                           llvm::ArrayRef<unsigned> zeroExtentInputs = {}) {
   using namespace llvm;
   const auto &layout = module.getDataLayout();
   if (layout.getPointerSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0)) return 0;
   SmallVector<Function *, 16> functions;
-  for (Function &function : module) functions.push_back(&function);
+  for (Function &function : module)
+    if (!only || &function == only) functions.push_back(&function);
   // Prove index readers and recheck prepared reader slots before changing any
   // callee interface or outlining its loads. Keep only each owner's loads;
   // actual callees remain independently compiled and verified.
@@ -424,7 +427,8 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
           argument.getType()->isPointerTy() &&
           readAddressArgument(argument,reads,nullptr,nullptr,&returned) && returned;
       return argument.getType()->isPointerTy() &&
-          ((!old->isDeclaration() && unusedAddressArgument(argument)) ||
+          ((old==only && is_contained(zeroExtentInputs,argument.getArgNo())) ||
+           (!old->isDeclaration() && unusedAddressArgument(argument)) ||
            (descriptor.isStringAttribute() && descriptor.getValueAsString()=="unused") ||
            numericAddressArgument(argument) || checkedCodeValues.contains(&argument) ||
            (descriptor.isStringAttribute() && descriptor.getValueAsString()=="code") || (descriptor.isStringAttribute() &&
@@ -480,6 +484,12 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       SmallPtrSet<LoadInst *, 32> argumentReads;
       bool returned=false;
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
+      // A native entry with no compiled callers may already have a zero-size
+      // untrusted input contract. It grants no object capability; its address
+      // bits can cross the scalar ABI even through local loop-state transport.
+      // Keep all uses and reverify the resulting body normally. When the read
+      // graph is available, retain the existing independently checked readers.
+      numeric |= old==only && is_contained(zeroExtentInputs,argument.getArgNo()) && !read;
       bool returnedRead = !old->isDeclaration() &&
           readAddressArgument(argument,argumentReads,nullptr,nullptr,&returned) && returned;
       if(auto saved=checkedReturnedReaders.find(&argument);saved!=checkedReturnedReaders.end()) {
@@ -717,7 +727,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       // loads would bypass the checked source reads. Preserve the real compiled
       // forwarding call and its callee body rather than invoking late builtin
       // recognition on an interface whose memory arguments have changed.
-      if (!readers.empty())
+      if (!readers.empty() || (old==only && !zeroExtentInputs.empty()))
         for (Instruction &instruction : instructions(*old))
           if (auto *call = dyn_cast<CallInst>(&instruction);
               call && !call->isInlineAsm() && !isa<IntrinsicInst>(call))
@@ -747,14 +757,14 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     };
     for (Argument &argument : old->args())
       types.push_back(is_contained(selected, argument.getArgNo()) ? Type::getInt64Ty(module.getContext()) : argument.getType());
-    component_link::retainArgumentTransport(*old);
+    ::component_link::retainArgumentTransport(*old);
     auto *next = Function::Create(FunctionType::get(result, types, false), old->getLinkage(),
         old->getAddressSpace(), "", &module);
     next->copyAttributesFrom(old); next->setAttributes(reducedAttributes(old->getAttributes()));
     next->setCallingConv(old->getCallingConv());
     // Integer addresses no longer describe argmem to LLVM. Retain all actual
     // effects, widening the summary rather than claiming unrelated memory is free.
-    if (!readers.empty()) next->setMemoryEffects(MemoryEffects::unknown());
+    if (!readers.empty() || (old==only && !zeroExtentInputs.empty())) next->setMemoryEffects(MemoryEffects::unknown());
     next->setMetadata("ebpfos.source.value-abi", old->getMetadata("ebpfos.source.value-abi") ?
         old->getMetadata("ebpfos.source.value-abi") : MDNode::get(module.getContext(), {scope->getType()}));
     next->setMetadata("ebpfos.source.transport-abi",old->getMetadata("ebpfos.source.transport-abi"));
@@ -839,7 +849,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       auto *replacement = builder.CreateCall(next, values);
       replacement->setCallingConv(call->getCallingConv());
       replacement->setAttributes(reducedAttributes(call->getAttributes()));
-      if (!readers.empty()) replacement->setMemoryEffects(MemoryEffects::unknown());
+      if (!readers.empty() || (old==only && !zeroExtentInputs.empty())) replacement->setMemoryEffects(MemoryEffects::unknown());
       replacement->copyMetadata(*call); replacement->takeName(call);
       call->replaceAllUsesWith(replacement); call->eraseFromParent();
     }

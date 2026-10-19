@@ -1225,3 +1225,6 @@ October19 [scalar-store composition/CSVs](../../experiments/p-asm-files/entry-re
 
 
 October19 [scheduler entry intake/setup.csv](../../experiments/p-asm-files/sched-entry-intake-20261019/setup.csv):entry_points.cpp reaches kernel/kernel/ebpfos/entry_slot_instruction.h through a relative include;borrow the actual pinned kernel at framework/kernel. The host context-parity test needs userspace tools/include/uapi andtools/lib headers,not SDK kernel/include,which shadows BTF headers andfails on asm/bug.h. Both host failures precede the corrected270 parity controls andsupply no verifier outcome.
+
+
+The [October19 zero-extent entry build/CSVs](../../experiments/v-verifier/ENTRY-PROBE-WORDS-20261019/analysis.md) repeats namespace shadowing:including address_value_arguments.h after native-entry headers resolves component_link inside ebpfos;qualify the existing global retainArgumentTransport helper explicitly. A concurrently created candidate kit also resolves entry-abi before the owned baseline executable replaces its provider alias. Rebase that role to the completed baseline before any candidate preparation;allother consumer hashes match. Retain the failed build andinitial kit identities separately;the final header closure differs from HEAD only in the3 owned product paths.

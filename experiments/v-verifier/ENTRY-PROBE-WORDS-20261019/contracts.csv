@@ -1,0 +1,4 @@
+function,address_words,report,report_sha256
+bpf_array_get_next_key,1,/workspaces/repository/.build/v-entry-probe-words-20261019/word/entry/162/component/register-report-0.json,ef44dd78d5e2e57521bdf8a3487c765e8686bfa5536d9ab0f77064daff31f387
+bpf_struct_ops_map_get_next_key,1,/workspaces/repository/.build/v-entry-probe-words-20261019/word/entry/165/component/register-report-0.json,af649a0c5e7476b34f39b19eda7049e70d3762d172d38941ed73e3cc348ee68b
+count_strings_kernel,1,/workspaces/repository/.build/v-entry-probe-words-20261019/word/entry/219/component/register-report-0.json,09cdeb74779dc0c74d74c1a16061c3d3c51260ae60ee1733bc28fe3e6c51f2ac

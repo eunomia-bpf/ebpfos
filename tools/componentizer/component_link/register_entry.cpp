@@ -7,6 +7,7 @@
 #include "opaque_address.h"
 #include "../idioms/native_used_fields.h"
 #include "native_entry_pointees.h"
+#include "native_entry_addresses.h"
 #include "unused_native_tail.h"
 #include "native_entry_abi.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
@@ -328,7 +329,10 @@ int main(int argc,char **argv){
   unsigned pointees=function && (status=="registers_restored" || status=="already_registers") ?
       component_link::restoreNativePointees(*function,types):0;
   row["native_pointees_restored"]=int(pointees);
-  if(status=="registers_restored" || pointees)module=std::move(trial);
+  unsigned addresses=function && (status=="registers_restored" || status=="already_registers") ?
+      component_link::lowerNativeProbeAddresses(*function,types):0;
+  row["native_probe_address_words"]=int(addresses);
+  if(status=="registers_restored" || pointees || addresses)module=std::move(trial);
   failed|=status=="entry_inline_failed"||status=="entry_inline_retained_callers"||status=="packet_reader_inline_failed";
   row["status"]=status;rows.push_back(std::move(row));
  }

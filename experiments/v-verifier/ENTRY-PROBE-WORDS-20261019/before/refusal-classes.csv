@@ -1,0 +1,12 @@
+category,functions
+source:emit,202
+program_load:memory_bounds,44
+source:source-intake,6
+source:missing_native_import,3
+source:indirect_target_set,1
+program_load:verifier_limit,1
+source:native-boundary,1
+source:memory_bounds,1
+source:btf_prototype,1
+cold_link:entry_check,1
+source:unbound_native_storage,1

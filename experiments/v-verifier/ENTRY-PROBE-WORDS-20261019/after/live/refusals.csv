@@ -1,0 +1,308 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+__bpf_trace_sched_wake_idle_without_ipi,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_wakeup_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_process_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_util_est_se_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_util_est_cfs_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_update_nr_running_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_switch,not_verified_current_image,catalog,-2,False,0,emit: address_field_layout,emit
+__bpf_trace_sched_stat_runtime,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_set_need_resched_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_process_wait,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_process_fork,not_verified_current_image,catalog,-2,False,0,emit: address_field_layout,emit
+__bpf_trace_sched_process_exec,not_verified_current_image,catalog,-2,False,0,emit: address_field_layout,emit
+__bpf_trace_sched_process_exit,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_prepare_exec,not_verified_current_image,catalog,-2,False,0,emit: address_field_layout,emit
+__bpf_trace_sched_pi_setprio,not_verified_current_image,catalog,-2,False,0,emit: address_field_layout,emit
+__bpf_trace_sched_overutilized_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_migrate_task,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_kthread_work_queue_work,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_kthread_work_execute_start,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_kthread_work_execute_end,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_kthread_stop_ret,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_exit_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_kthread_stop,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_entry_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_dl_update_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_dl_throttle_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_dl_server_stop_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_dl_server_start_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_dl_replenish_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sched_cpu_capacity_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pelt_se_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pelt_rt_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pelt_irq_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pelt_hw_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pelt_dl_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pelt_cfs_tp,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_ipi_send_cpumask,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+min_vruntime_cb_rotate,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_ipi_send_cpu,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+get_avenrun,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_initcall_start,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_initcall_level,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_initcall_finish,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_emulate_vsyscall,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+cnt_ctl_show,not_verified_current_image,program_load,-13,False,0,,
+swfilt_show,not_verified_current_image,program_load,-13,False,0,,
+rand_en_show,not_verified_current_image,program_load,-13,False,0,,
+acr_mask_show,not_verified_current_image,program_load,-13,False,0,,
+metrics_clear_show,not_verified_current_image,program_load,-13,False,0,,
+eq_show,not_verified_current_image,program_load,-13,False,0,,
+snoop_rsp_show,not_verified_current_image,program_load,-13,False,0,,
+frontend_show,not_verified_current_image,program_load,-13,False,0,,
+ldlat_show,not_verified_current_image,program_load,-13,False,0,,
+offcore_rsp_show,not_verified_current_image,program_load,-13,False,0,,
+in_tx_cp_show,not_verified_current_image,program_load,-13,False,0,,
+in_tx_show,not_verified_current_image,program_load,-13,False,0,,
+any_show,not_verified_current_image,program_load,-13,False,0,,
+ht_show,not_verified_current_image,program_load,-13,False,0,,
+escr_show,not_verified_current_image,program_load,-13,False,0,,
+cccr_show,not_verified_current_image,program_load,-13,False,0,,
+psb_period_show,not_verified_current_image,program_load,-13,False,0,,
+cyc_thresh_show,not_verified_current_image,program_load,-13,False,0,,
+mtc_period_show,not_verified_current_image,program_load,-13,False,0,,
+branch_show,not_verified_current_image,program_load,-13,False,0,,
+ptw_show,not_verified_current_image,program_load,-13,False,0,,
+noretcomp_show,not_verified_current_image,program_load,-13,False,0,,
+tsc_show,not_verified_current_image,program_load,-13,False,0,,
+mtc_show,not_verified_current_image,program_load,-13,False,0,,
+fup_on_ptw_show,not_verified_current_image,program_load,-13,False,0,,
+notnt_show,not_verified_current_image,program_load,-13,False,0,,
+pwr_evt_show,not_verified_current_image,program_load,-13,False,0,,
+cyc_show,not_verified_current_image,program_load,-13,False,0,,
+pt_show,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_x86_irq_vector,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_teardown,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_setup,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_reserve,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_free_moved,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_activate,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_config,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_alloc_managed,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vector_alloc,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_nmi_handler,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_x86_fpu,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_tlb_flush,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+ident_pmd_init,not_verified_current_image,program_load,-13,False,0,,
+pagerange_is_ram_callback,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+ex_handler_bpf,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_exceptions,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_task_rename,not_verified_current_image,catalog,-2,False,0,emit: address_field_layout,emit
+__bpf_trace_task_newtask,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cpuhp_exit,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cpuhp_enter,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_tasklet,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_softirq,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_irq_handler_exit,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_irq_handler_entry,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__region_intersects,not_verified_current_image,program_load,-7,False,0,,
+__bpf_trace_signal_deliver,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_workqueue_queue_work,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_workqueue_execute_start,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_workqueue_execute_end,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_workqueue_activate_work,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+devm_workqueue_release,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_notifier_info,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+devm_unregister_sys_off_handler,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_contention_end,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_contention_begin,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_console,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_irq_matrix_cpu,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_irq_matrix_global,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_irq_matrix_global_update,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_rcu_utilization,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_rcu_stall_warning,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_dma_sync_single,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_dma_sync_sg,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_dma_free_sgt,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_swiotlb_bounced,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sys_exit,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_sys_enter,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_timer_start,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_timer_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_timer_expire_entry,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_timer_base_idle,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_itimer_state,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_itimer_expire,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_hrtimer_start,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_hrtimer_setup,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_hrtimer_rearm,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_hrtimer_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_hrtimer_expire_entry,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_alarm_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_csd_queue_cpu,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_csd_function,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+event_release,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+perf_trace_buf_update,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_bpf_trace_printk,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_error_report_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_wakeup_source,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_suspend_resume,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pm_qos_update,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cpu_latency_qos_request,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_guest_halt_poll_ns,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_dev_pm_qos_request,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cpu_idle_miss,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cpu,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cpu_frequency_limits,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_xdp_cpumap_enqueue,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mem_disconnect,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mem_connect,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_bpf_xdp_link_attach_failed,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+bpf_task_release_dtor,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+bpf_array_get_next_key,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+bpf_insn_array_release,not_verified_current_image,program_load,-13,False,0,,
+__range_it_augment_rotate,not_verified_current_image,program_load,-13,False,0,,
+bpf_struct_ops_map_get_next_key,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+static_call_site_swap,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+ref_ctr_offset_show,not_verified_current_image,program_load,-13,False,0,,
+retprobe_show,not_verified_current_image,program_load,-13,False,0,,
+perf_mux_hrtimer_restart_ipi,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_filemap_op_page_cache_range,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_filemap_fault,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_filemap_op_page_cache,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_filemap_set_wb_err,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_wake_reaper,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_start_task_reaping,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_skip_task_reaping,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_oom_score_adj_update,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mark_victim,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_finish_task_reaping,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_page_cache_ra_op,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_page_cache_ra_unbounded,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_page_cache_ra_order,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_lru_insertion,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_lru_activate,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_write_folio,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_wakeup_kswapd,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_throttled,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_reclaim_pages,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_node_reclaim_begin,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_kswapd_wake,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_kswapd_sleep,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_kswapd_reclaim_fail,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_vmscan_kswapd_clear_hopeless,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_percpu_destroy_chunk,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_percpu_create_chunk,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_percpu_alloc_percpu_fail,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_rss_stat,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_setup_per_zone_wmarks,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_setup_per_zone_lowmem_reserve,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_page_pcpu_drain,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_page_free_batched,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_page_free,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_page,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_page_alloc,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_calculate_totalreserve_pages,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_kmem_cache_free,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_kfree,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mmap_lock,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mmap_lock_acquire_returned,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_vm_unmapped_area,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_exit_mmap,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_migration_pte,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_mm_migrate_pages_start,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_purge_vmap_area_lazy,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_free_vmap_area_noflush,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_ctime,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_fill_mg_cmtime,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_ctime_ns_xchg,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+generic_encode_ino32_fh,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_writeback_work_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_write_inode_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_single_inode_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_sb_inodes_requeue,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_queue_io,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_pages_written,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_dirty_inode_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_inode_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_folio_template,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_writeback_bdi_register,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_wbc_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_global_dirty_state,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_bdi_dirty_ratelimit,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+pidfs_put_data,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+show_map,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+set_tracefs_inode_owner,not_verified_current_image,program_load,-13,False,0,,
+lockref_put_return,not_verified_current_image,catalog,-2,False,0,native-entry: no_entry_trace_site,emit
+tracefs_drop_inode,not_verified_current_image,program_load,-13,False,0,,
+__wrmsr_safe_on_cpu,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_msr_trace_class,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pcie_ltssm_state_transition,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pcie_link_event,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_pci_hp_event,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+acpi_check_serial_bus_slave,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+param_get_event_clearing,not_verified_current_image,program_load,-13,False,0,,
+ec_parse_io_ports,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+acpi_platform_resource_count,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+param_get_trace_state,not_verified_current_image,program_load,-13,False,0,,
+acpi_ns_get_max_depth,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_2,emit
+pnpacpi_count_resources,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_1,emit
+getconsxy,not_verified_current_image,program_load,-13,False,0,,
+fast_mix,not_verified_current_image,program_load,-13,False,0,,
+__bpf_trace_thermal_zone_trip,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_thermal_temperature,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_cdev_update,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+__bpf_trace_amd_pstate_cppc_req2,not_verified_current_image,catalog,-2,False,0,native-entry: emitted_native_contract_argument_0,emit
+idle_inject_timer_fn,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern '__trace_set_need_resched' [514] section: -2,admission
+cmask_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+inv_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+edge_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+umask_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+event_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+pc_show,not_verified_current_image,catalog,-2,False,0,ambiguous configured C source recipes,source-intake
+io_apic_level_ack_pending,not_verified_current_image,catalog,-2,False,0,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in io_apic_level_ack_pending: i32 (i32, i32) line=167
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":2,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""field_memory_operations"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",types
+__set_task_blocked,not_verified_current_image,catalog,-2,False,0,"Per-CPU original symbols: 0 matching storage layouts
+LLVM ERROR: native-set retarget_shared_pending.source-native-boundary: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-entry-probe-words-20261019/tools/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/v-entry-probe-words-20261019/pipeline/compile/108/source-control.bc -o /workspaces/repository/.build/v-entry-probe-words-20261019/pipeline/compile/108/native-boundary.bc
+ #0 0x0000795d4d29d3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000795d4d29b4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000795d4d29db00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x0000795d4c0a7330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000795d4c100b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x0000795d4c0a727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x0000795d4c08a8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000795d4d1f50c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000795d49a7e203 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x0000795d49a690ed llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x0000795d4d425261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005d8aee1c5a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005d8aee1d2411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x0000795d4c08c1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x0000795d4c08c28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005d8aee1bf705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",native-boundary
+mempool_free_pages,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern '__free_pages' [39] section: -2,admission
+vma_interval_tree_augment_rotate,not_verified_current_image,catalog,-2,False,0,access beyond struct rb_node at off 24 size 8,admission
+exact_lock,not_verified_current_image,catalog,-2,False,0,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,admission
+pnp_eisa_id_to_string,not_verified_current_image,catalog,-2,False,0,"{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""hex_asc""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-entry-probe-words-20261019/tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/v-entry-probe-words-20261019/pipeline/compile/254/constant-data.bc -o /workspaces/repository/.build/v-entry-probe-words-20261019/pipeline/compile/254/kernel-globals.bc
+ #0 0x00007e31b0e913bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007e31b0e8f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007e31b0e91b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007e31afc9b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007e31afcf4b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007e31afc9b27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007e31afc7e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007e31b0de90c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007e31b0de8efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007e31ad7cc7aa (/workspaces/repository/.build/v-entry-probe-words-20261019/tools/kernel-globals.so+0x307aa)
+#10 0x00007e31b1019261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00006077f3ec8a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00006077f3ed5411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007e31afc801ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007e31afc8028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00006077f3ec2705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",kernel-globals
+internal_container_klist_get,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'get_device' [114] section: -2,admission

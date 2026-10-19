@@ -1,0 +1,2 @@
+function,before_executable_slots,after_executable_slots,text_body_slots,text_body_sha256,text_body_identical,added_native_body_checks,extra_admission_wrapper_slots,per_call_cycles
+count_strings_kernel,125,126,120,4021e541aa1118d9da127e7e240e993b4bdd0a5f38ba3a612c6283b99cfd926f,True,0,1,unmeasured

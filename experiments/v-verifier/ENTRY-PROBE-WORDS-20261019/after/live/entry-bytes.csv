@@ -1,0 +1,6 @@
+phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix
+link_all-count_strings_kernel,fs,count_strings_kernel,1,18446744071582147860,5242243974627592169,17877269791178629,18446744072098939168,1,/output/candidate39
+unlink-count_strings_kernel,fs,count_strings_kernel,0,18446744071582147860,5242243842333482767,17877269791178629,0,1,
+recover-count_strings_kernel,fs,count_strings_kernel,1,18446744071582147860,5242243974627592169,17877269791178629,18446744072098939168,1,/output/candidate39
+recover-count_strings_kernel,fs,count_strings_kernel,0,18446744071582147860,5242243842333482767,17877269791178629,0,1,
+shutdown-count_strings_kernel,fs,count_strings_kernel,0,18446744071582147860,5242243842333482767,17877269791178629,0,1,
