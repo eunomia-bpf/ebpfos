@@ -1,0 +1,34 @@
+check,path,result
+pushed extract,experiments/u-imports/native-source-effects-20261018/analysis.md,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/code.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/compiler-identities.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/controls.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/counts.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/coverage.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/deduplication.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/hint-status.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/headline.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/call-counts.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/entry-bytes.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/functions.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/named-commands.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/named-outcomes.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/named-workload.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/readback.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/refusals.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/live/sample-attachments.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/outcomes.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/refusal-classes.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/throughput.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/live/workload-checks.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/paired.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/query.cpp,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/report-controls.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/scheduler-saved-classes.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/scheduler-scoped.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/scope.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/source-call-controls.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/source-effects.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/stops.csv,pass
+pushed extract,experiments/u-imports/native-source-effects-20261018/weak-provider-control.csv,pass
+shared named receipt replay,experiments/u-imports/native-source-effects-20261018/live/live,"pass:28 linked/restored,140 entry checks"
