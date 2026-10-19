@@ -1,0 +1,4 @@
+function,compiled,load_verification,instruction,component_imports,status,stage,reason
+set_current_groups,False,not attempted,,,native,kernel-globals,Per-CPU original symbols: 0 matching storage layouts
+set_groups,True,verifier_failure,19,refcount_warn_saturate,native,admission,pointer store: destination is not writable
+refcount_warn_saturate,True,admitted,,,native,emit,native-entry: no_entry_trace_site
