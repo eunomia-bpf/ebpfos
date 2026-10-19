@@ -1,0 +1,345 @@
+coverage_status,protocol,function,preparation_status,preparation_stage,preparation_reason,load_errnos,cold_errnos,observer_errnos
+not active in these runs,scale-primary,__do_softirq,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-primary,__file_ref_put,native,admission,libbpf: failed to find BTF for extern '__file_ref_put_badval' [21] section: -2,,,
+active but no completed call sample,scale-primary,__flush_tlb_all,emitted,,,,,
+not active in these runs,scale-primary,__kthread_bind_mask,native,emit,native-entry: emitted_native_contract_argument_requirement_2,,,
+active but no completed call sample,scale-primary,__x64_sys_dup3,native,admission,libbpf: failed to find BTF for extern 'ksys_dup3' [22] section: -2,,,
+not active in these runs,scale-primary,__x64_sys_exit,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_exit_group,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_getcpu,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_getegid,native,emit,emit: 1,,,
+not active in these runs,scale-primary,__x64_sys_geteuid,native,emit,emit: 1,,,
+not active in these runs,scale-primary,__x64_sys_getgid,native,emit,emit: 1,,,
+not active in these runs,scale-primary,__x64_sys_getgroups,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_getresgid,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_getresuid,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_getuid,native,emit,emit: 1,,,
+active but no completed call sample,scale-primary,__x64_sys_mseal,native,admission,libbpf: failed to find BTF for extern 'do_mseal' [24] section: -2,,,
+active but no completed call sample,scale-primary,__x64_sys_munmap,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2,,,
+not active in these runs,scale-primary,__x64_sys_pause,native,emit,emit: 1,,,
+active but no completed call sample,scale-primary,__x64_sys_personality,emitted,,,,,
+not active in these runs,scale-primary,__x64_sys_restart_syscall,native,emit,emit: 1,,,
+not active in these runs,scale-primary,__x64_sys_rt_sigsuspend,emitted,,,-22,,
+not active in these runs,scale-primary,__x64_sys_settimeofday,native,admission,libbpf: failed to find BTF for extern '_copy_from_user' [35] section: -2,,,
+not active in these runs,scale-primary,__x64_sys_time,emitted,,,-22,,
+active but no completed call sample,scale-primary,__x64_sys_unshare,emitted,,,,,
+not active in these runs,scale-primary,activate_task,native,emit,emit: 1,,,
+not active in these runs,scale-primary,amd_e400_c1e_apic_setup,native,admission,libbpf: failed to find BTF for extern '_printk' [12] section: -2,,,
+not active in these runs,scale-primary,arch_cpu_idle,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-primary,atime_needs_update,native,admission,libbpf: failed to find BTF for extern 'current_time' [170] section: -2,,,
+not active in these runs,scale-primary,build_open_flags,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-primary,can_vma_merge_left,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [27] section: -2,,,
+not active in these runs,scale-primary,can_vma_merge_right,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [27] section: -2,,,
+not active in these runs,scale-primary,complete_with_flags,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+not active in these runs,scale-primary,core_kernel_text,native,emit,native-entry: no_entry_trace_site,,,
+common sampled classes only across suspension,scale-primary,cpuhp_kick_ap,emitted,,,,,
+not active in these runs,scale-primary,default_idle_call,native,admission,libbpf: failed to find BTF for extern 'cond_tick_broadcast_enter' [4] section: -2,,,
+not active in these runs,scale-primary,default_send_IPI_single_phys,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+not active in these runs,scale-primary,disable_TSC,emitted,,,-2,,
+not active in these runs,scale-primary,do_sched_yield,native,emit,emit: 1,,,
+not active in these runs,scale-primary,drivers_autoprobe_store,native,admission,libbpf: failed to find BTF for extern 'bus_to_subsys' [446] section: -2,,,
+not active in these runs,scale-primary,end_local_APIC_setup,native,admission,libbpf: failed to find BTF for extern '_printk' [25] section: -2,,,
+not active in these runs,scale-primary,fpu__init_cpu_xstate,emitted,,,-2,,
+not active in these runs,scale-primary,generic_file_rw_checks,native,emit,emit: 1,,,
+not active in these runs,scale-primary,has_pid_permissions,native,admission,libbpf: failed to find BTF for extern 'in_group_p' [241] section: -2,,,
+not active in these runs,scale-primary,init_scattered_cpuid_features,emitted,,,-2,,
+not active in these runs,scale-primary,is_valid_gup_args,native,emit,native-entry: emitted_native_contract_argument_requirement_3,,,
+not active in these runs,scale-primary,kernel_fpu_end,emitted,,,-2,,
+active but no completed call sample,scale-primary,kernfs_activate_one,native,admission,libbpf: failed to find BTF for extern 'kernfs_active' [85] section: -2,,,
+not active in these runs,scale-primary,mmap_action_prepare,native,admission,libbpf: failed to find BTF for extern 'remap_pfn_range_prepare' [324] section: -2,,,
+not active in these runs,scale-primary,native_send_call_func_single_ipi,native,emit,native-entry: emitted_native_contract_argument_requirement_0,,,
+not active in these runs,scale-primary,native_smp_send_reschedule,native,emit,native-entry: emitted_native_contract_argument_requirement_0,,,
+not active in these runs,scale-primary,perf_swevent_overflow,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+common sampled classes only across suspension,scale-primary,preempt_schedule_irq,emitted,,,,,
+not active in these runs,scale-primary,rw_verify_area,native,emit,emit: 1,,,
+not active in these runs,scale-primary,sched_clock,native,emit,native-entry: no_entry_trace_site,,,
+active but no completed call sample,scale-primary,sched_clock_cpu,emitted,,,,,-95
+active but no completed call sample,scale-primary,sched_clock_tick,emitted,,,,,-95
+sampled inputs do not match,scale-primary,set_normalized_timespec64,emitted,,,,,
+not active in these runs,scale-primary,set_task_cpu,native,emit,emit: 1,,,
+not active in these runs,scale-primary,siginfo_layout,emitted,,,-22,,
+not active in these runs,scale-primary,switching_from_fair,native,emit,emit: 1,,,
+not active in these runs,scale-primary,sync_lazytime,native,admission,libbpf: failed to find BTF for extern '__do_trace_writeback_lazytime' [194] section: -2,,,
+not active in these runs,scale-primary,tick_nohz_user_enter_prepare,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-primary,tnum_step,emitted,,,,-91,
+not active in these runs,scale-primary,tty_lock,native,admission,libbpf: failed to find BTF for extern '__mutex_lock_slowpath' [94] section: -2,,,
+not active in these runs,scale-primary,tty_lock_interruptible,native,admission,libbpf: failed to find BTF for extern '__mutex_lock_interruptible_slowpath' [94] section: -2,,,
+not active in these runs,scale-primary,tty_unlock,native,admission,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [94] section: -2,,,
+not active in these runs,scale-primary,tty_unlock_slave,native,admission,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [94] section: -2,,,
+not active in these runs,scale-primary,tty_unthrottle,native,admission,libbpf: failed to find BTF for extern 'down_write' [94] section: -2,,,
+not active in these runs,scale-primary,tty_write_lock,native,admission,libbpf: failed to find BTF for extern 'mutex_trylock' [94] section: -2,,,
+not active in these runs,scale-primary,update_per_cpu_data_slice_size,native,admission,libbpf: failed to find BTF for extern 'last_level_cache_is_valid' [14] section: -2,,,
+not active in these runs,scale-primary,update_spec_ctrl,emitted,,,-2,,
+sampled inputs do not match,scale-primary,vruntime_eligible,emitted,,,,,
+not active in these runs,scale-supplement,__do_softirq,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-supplement,__file_ref_put,native,admission,libbpf: failed to find BTF for extern '__file_ref_put_badval' [21] section: -2,,,
+active but no completed call sample,scale-supplement,__flush_tlb_all,emitted,,,,,
+not active in these runs,scale-supplement,__kthread_bind_mask,native,emit,native-entry: emitted_native_contract_argument_requirement_2,,,
+active but no completed call sample,scale-supplement,__x64_sys_dup3,native,admission,libbpf: failed to find BTF for extern 'ksys_dup3' [22] section: -2,,,
+not active in these runs,scale-supplement,__x64_sys_exit,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_exit_group,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_getcpu,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_getegid,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,__x64_sys_geteuid,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,__x64_sys_getgid,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,__x64_sys_getgroups,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_getresgid,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_getresuid,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_getuid,native,emit,emit: 1,,,
+active but no completed call sample,scale-supplement,__x64_sys_mseal,native,admission,libbpf: failed to find BTF for extern 'do_mseal' [24] section: -2,,,
+active but no completed call sample,scale-supplement,__x64_sys_munmap,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2,,,
+not active in these runs,scale-supplement,__x64_sys_pause,native,emit,emit: 1,,,
+active but no completed call sample,scale-supplement,__x64_sys_personality,emitted,,,,,
+not active in these runs,scale-supplement,__x64_sys_restart_syscall,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,__x64_sys_rt_sigsuspend,emitted,,,-22,,
+not active in these runs,scale-supplement,__x64_sys_settimeofday,native,admission,libbpf: failed to find BTF for extern '_copy_from_user' [35] section: -2,,,
+not active in these runs,scale-supplement,__x64_sys_time,emitted,,,-22,,
+active but no completed call sample,scale-supplement,__x64_sys_unshare,emitted,,,,,
+not active in these runs,scale-supplement,activate_task,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,amd_e400_c1e_apic_setup,native,admission,libbpf: failed to find BTF for extern '_printk' [12] section: -2,,,
+not active in these runs,scale-supplement,arch_cpu_idle,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-supplement,atime_needs_update,native,admission,libbpf: failed to find BTF for extern 'current_time' [170] section: -2,,,
+not active in these runs,scale-supplement,build_open_flags,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-supplement,can_vma_merge_left,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [27] section: -2,,,
+not active in these runs,scale-supplement,can_vma_merge_right,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [27] section: -2,,,
+not active in these runs,scale-supplement,complete_with_flags,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+not active in these runs,scale-supplement,core_kernel_text,native,emit,native-entry: no_entry_trace_site,,,
+common sampled classes only across suspension,scale-supplement,cpuhp_kick_ap,emitted,,,,,
+not active in these runs,scale-supplement,default_idle_call,native,admission,libbpf: failed to find BTF for extern 'cond_tick_broadcast_enter' [4] section: -2,,,
+not active in these runs,scale-supplement,default_send_IPI_single_phys,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+not active in these runs,scale-supplement,disable_TSC,emitted,,,-2,,
+not active in these runs,scale-supplement,do_sched_yield,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,drivers_autoprobe_store,native,admission,libbpf: failed to find BTF for extern 'bus_to_subsys' [446] section: -2,,,
+not active in these runs,scale-supplement,end_local_APIC_setup,native,admission,libbpf: failed to find BTF for extern '_printk' [25] section: -2,,,
+not active in these runs,scale-supplement,fpu__init_cpu_xstate,emitted,,,-2,,
+not active in these runs,scale-supplement,generic_file_rw_checks,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,has_pid_permissions,native,admission,libbpf: failed to find BTF for extern 'in_group_p' [241] section: -2,,,
+not active in these runs,scale-supplement,init_scattered_cpuid_features,emitted,,,-2,,
+not active in these runs,scale-supplement,is_valid_gup_args,native,emit,native-entry: emitted_native_contract_argument_requirement_3,,,
+not active in these runs,scale-supplement,kernel_fpu_end,emitted,,,-2,,
+active but no completed call sample,scale-supplement,kernfs_activate_one,native,admission,libbpf: failed to find BTF for extern 'kernfs_active' [85] section: -2,,,
+not active in these runs,scale-supplement,mmap_action_prepare,native,admission,libbpf: failed to find BTF for extern 'remap_pfn_range_prepare' [324] section: -2,,,
+not active in these runs,scale-supplement,native_send_call_func_single_ipi,native,emit,native-entry: emitted_native_contract_argument_requirement_0,,,
+not active in these runs,scale-supplement,native_smp_send_reschedule,native,emit,native-entry: emitted_native_contract_argument_requirement_0,,,
+not active in these runs,scale-supplement,perf_swevent_overflow,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+common sampled classes only across suspension,scale-supplement,preempt_schedule_irq,emitted,,,,,
+not active in these runs,scale-supplement,rw_verify_area,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,sched_clock,native,emit,native-entry: no_entry_trace_site,,,
+active but no completed call sample,scale-supplement,sched_clock_cpu,emitted,,,,,-95
+active but no completed call sample,scale-supplement,sched_clock_tick,emitted,,,,,-95
+sampled inputs do not match,scale-supplement,set_normalized_timespec64,emitted,,,,,
+not active in these runs,scale-supplement,set_task_cpu,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,siginfo_layout,emitted,,,-22,,
+not active in these runs,scale-supplement,switching_from_fair,native,emit,emit: 1,,,
+not active in these runs,scale-supplement,sync_lazytime,native,admission,libbpf: failed to find BTF for extern '__do_trace_writeback_lazytime' [194] section: -2,,,
+not active in these runs,scale-supplement,tick_nohz_user_enter_prepare,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-supplement,tnum_step,emitted,,,,-91,
+not active in these runs,scale-supplement,tty_lock,native,admission,libbpf: failed to find BTF for extern '__mutex_lock_slowpath' [94] section: -2,,,
+not active in these runs,scale-supplement,tty_lock_interruptible,native,admission,libbpf: failed to find BTF for extern '__mutex_lock_interruptible_slowpath' [94] section: -2,,,
+not active in these runs,scale-supplement,tty_unlock,native,admission,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [94] section: -2,,,
+not active in these runs,scale-supplement,tty_unlock_slave,native,admission,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [94] section: -2,,,
+not active in these runs,scale-supplement,tty_unthrottle,native,admission,libbpf: failed to find BTF for extern 'down_write' [94] section: -2,,,
+not active in these runs,scale-supplement,tty_write_lock,native,admission,libbpf: failed to find BTF for extern 'mutex_trylock' [94] section: -2,,,
+not active in these runs,scale-supplement,update_per_cpu_data_slice_size,native,admission,libbpf: failed to find BTF for extern 'last_level_cache_is_valid' [14] section: -2,,,
+not active in these runs,scale-supplement,update_spec_ctrl,emitted,,,-2,,
+sampled inputs do not match,scale-supplement,vruntime_eligible,emitted,,,,,
+not active in these runs,scale-controls,__do_softirq,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-controls,__file_ref_put,native,admission,libbpf: failed to find BTF for extern '__file_ref_put_badval' [21] section: -2,,,
+active but no completed call sample,scale-controls,__flush_tlb_all,emitted,,,,,
+not active in these runs,scale-controls,__kthread_bind_mask,native,emit,native-entry: emitted_native_contract_argument_requirement_2,,,
+active but no completed call sample,scale-controls,__x64_sys_dup3,native,admission,libbpf: failed to find BTF for extern 'ksys_dup3' [22] section: -2,,,
+not active in these runs,scale-controls,__x64_sys_exit,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_exit_group,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_getcpu,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_getegid,native,emit,emit: 1,,,
+not active in these runs,scale-controls,__x64_sys_geteuid,native,emit,emit: 1,,,
+not active in these runs,scale-controls,__x64_sys_getgid,native,emit,emit: 1,,,
+not active in these runs,scale-controls,__x64_sys_getgroups,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_getresgid,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_getresuid,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_getuid,native,emit,emit: 1,,,
+active but no completed call sample,scale-controls,__x64_sys_mseal,native,admission,libbpf: failed to find BTF for extern 'do_mseal' [24] section: -2,,,
+active but no completed call sample,scale-controls,__x64_sys_munmap,native,admission,libbpf: failed to find BTF for extern '__vm_munmap' [26] section: -2,,,
+not active in these runs,scale-controls,__x64_sys_pause,native,emit,emit: 1,,,
+active but no completed call sample,scale-controls,__x64_sys_personality,emitted,,,,,
+not active in these runs,scale-controls,__x64_sys_restart_syscall,native,emit,emit: 1,,,
+not active in these runs,scale-controls,__x64_sys_rt_sigsuspend,emitted,,,-22,,
+not active in these runs,scale-controls,__x64_sys_settimeofday,native,admission,libbpf: failed to find BTF for extern '_copy_from_user' [35] section: -2,,,
+not active in these runs,scale-controls,__x64_sys_time,emitted,,,-22,,
+active but no completed call sample,scale-controls,__x64_sys_unshare,emitted,,,,,
+not active in these runs,scale-controls,activate_task,native,emit,emit: 1,,,
+not active in these runs,scale-controls,amd_e400_c1e_apic_setup,native,admission,libbpf: failed to find BTF for extern '_printk' [12] section: -2,,,
+not active in these runs,scale-controls,arch_cpu_idle,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-controls,atime_needs_update,native,admission,libbpf: failed to find BTF for extern 'current_time' [170] section: -2,,,
+not active in these runs,scale-controls,build_open_flags,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-controls,can_vma_merge_left,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [27] section: -2,,,
+not active in these runs,scale-controls,can_vma_merge_right,native,admission,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [27] section: -2,,,
+not active in these runs,scale-controls,complete_with_flags,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+not active in these runs,scale-controls,core_kernel_text,native,emit,native-entry: no_entry_trace_site,,,
+common sampled classes only across suspension,scale-controls,cpuhp_kick_ap,emitted,,,,,
+not active in these runs,scale-controls,default_idle_call,native,admission,libbpf: failed to find BTF for extern 'cond_tick_broadcast_enter' [4] section: -2,,,
+not active in these runs,scale-controls,default_send_IPI_single_phys,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+not active in these runs,scale-controls,disable_TSC,emitted,,,-2,,
+not active in these runs,scale-controls,do_sched_yield,native,emit,emit: 1,,,
+not active in these runs,scale-controls,drivers_autoprobe_store,native,admission,libbpf: failed to find BTF for extern 'bus_to_subsys' [446] section: -2,,,
+not active in these runs,scale-controls,end_local_APIC_setup,native,admission,libbpf: failed to find BTF for extern '_printk' [25] section: -2,,,
+not active in these runs,scale-controls,fpu__init_cpu_xstate,emitted,,,-2,,
+not active in these runs,scale-controls,generic_file_rw_checks,native,emit,emit: 1,,,
+not active in these runs,scale-controls,has_pid_permissions,native,admission,libbpf: failed to find BTF for extern 'in_group_p' [241] section: -2,,,
+not active in these runs,scale-controls,init_scattered_cpuid_features,emitted,,,-2,,
+not active in these runs,scale-controls,is_valid_gup_args,native,emit,native-entry: emitted_native_contract_argument_requirement_3,,,
+not active in these runs,scale-controls,kernel_fpu_end,emitted,,,-2,,
+active but no completed call sample,scale-controls,kernfs_activate_one,native,admission,libbpf: failed to find BTF for extern 'kernfs_active' [85] section: -2,,,
+not active in these runs,scale-controls,mmap_action_prepare,native,admission,libbpf: failed to find BTF for extern 'remap_pfn_range_prepare' [324] section: -2,,,
+not active in these runs,scale-controls,native_send_call_func_single_ipi,native,emit,native-entry: emitted_native_contract_argument_requirement_0,,,
+not active in these runs,scale-controls,native_smp_send_reschedule,native,emit,native-entry: emitted_native_contract_argument_requirement_0,,,
+not active in these runs,scale-controls,perf_swevent_overflow,native,emit,native-entry: emitted_native_contract_argument_requirement_1,,,
+common sampled classes only across suspension,scale-controls,preempt_schedule_irq,emitted,,,,,
+not active in these runs,scale-controls,rw_verify_area,native,emit,emit: 1,,,
+not active in these runs,scale-controls,sched_clock,native,emit,native-entry: no_entry_trace_site,,,
+active but no completed call sample,scale-controls,sched_clock_cpu,emitted,,,,,
+active but no completed call sample,scale-controls,sched_clock_tick,emitted,,,,,
+sampled inputs do not match,scale-controls,set_normalized_timespec64,emitted,,,,,
+not active in these runs,scale-controls,set_task_cpu,native,emit,emit: 1,,,
+not active in these runs,scale-controls,siginfo_layout,emitted,,,-22,,
+not active in these runs,scale-controls,switching_from_fair,native,emit,emit: 1,,,
+not active in these runs,scale-controls,sync_lazytime,native,admission,libbpf: failed to find BTF for extern '__do_trace_writeback_lazytime' [194] section: -2,,,
+not active in these runs,scale-controls,tick_nohz_user_enter_prepare,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-controls,tnum_step,emitted,,,,-91,
+not active in these runs,scale-controls,tty_lock,native,admission,libbpf: failed to find BTF for extern '__mutex_lock_slowpath' [94] section: -2,,,
+not active in these runs,scale-controls,tty_lock_interruptible,native,admission,libbpf: failed to find BTF for extern '__mutex_lock_interruptible_slowpath' [94] section: -2,,,
+not active in these runs,scale-controls,tty_unlock,native,admission,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [94] section: -2,,,
+not active in these runs,scale-controls,tty_unlock_slave,native,admission,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [94] section: -2,,,
+not active in these runs,scale-controls,tty_unthrottle,native,admission,libbpf: failed to find BTF for extern 'down_write' [94] section: -2,,,
+not active in these runs,scale-controls,tty_write_lock,native,admission,libbpf: failed to find BTF for extern 'mutex_trylock' [94] section: -2,,,
+not active in these runs,scale-controls,update_per_cpu_data_slice_size,native,admission,libbpf: failed to find BTF for extern 'last_level_cache_is_valid' [14] section: -2,,,
+not active in these runs,scale-controls,update_spec_ctrl,emitted,,,-2,,
+sampled inputs do not match,scale-controls,vruntime_eligible,emitted,,,,,
+not active in these runs,scale-task,__x64_sys_settimeofday,native,admission,Possibly NULL pointer passed to trusted arg1,,,
+active but no completed call sample,scale-arrivals,__x64_sys_mseal,emitted,,,,,
+active but no completed call sample,scale-arrivals,__x64_sys_dup3,emitted,,,,,
+active but no completed call sample,scale-arrivals,__x64_sys_munmap,emitted,,,,,
+not active in these runs,scale-arrivals,build_open_flags,native,emit,native-entry: no_entry_trace_site,,,
+not active in these runs,scale-arrivals,generic_file_rw_checks,native,emit,emit: 1,,,
+not active in these runs,scale-arrivals,has_pid_permissions,native,emit,native-entry: emitted_native_contract_argument_requirement_2,,,
+not active in these runs,scale-arrivals,is_valid_gup_args,native,emit,native-entry: emitted_native_contract_argument_requirement_3,,,
+not active in these runs,scale-arrivals,rw_verify_area,native,emit,emit: 1,,,
+not active in these runs,scale-arrivals,sync_lazytime,native,emit,emit: 1,,,
+active but no completed call sample,scale-kernfs,kernfs_activate_one,emitted,,,,,
+not active in these runs,scale-syscall-more,__x64_sys_geteuid,native,kernel-globals,"Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24310,""storage_view"":true,""symbol"":""overflowuid"",""value"":45294,""var"":49053},{""status"":""physical layout mismatch"",""symbol"":""init_task""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_stack""},{""status"":""typed kernel symbol"",""storage"":48012,""storage_view"":false,""symbol"":""init_mm"",""value"":48012,""var"":44913},{""status"":""typed kernel symbol"",""storage"":51059,""storage_view"":false,""symbol"":""init_struct_pid"",""value"":51059,""var"":44962},{""status"":""typed kernel symbol"",""storage"":55510,""storage_view"":false,""symbol"":""init_signals"",""value"":55510,""var"":44953},{""status"":""typed kernel symbol"",""storage"":38283,""storage_view"":false,""symbol"":""init_cred"",""value"":38283,""var"":44864},{""status"":""typed kernel symbol"",""storage"":43031,""storage_view"":false,""symbol"":""init_fs"",""value"":43031,""var"":44885},{""status"":""typed kernel symbol"",""storage"":42318,""storage_view"":false,""symbol"":""init_files"",""value"":42318,""var"":44882},{""status"":""typed kernel symbol"",""storage"":48851,""storage_view"":false,""symbol"":""init_nsproxy"",""value"":48851,""var"":44920},{""status"":""typed kernel symbol"",""storage"":55501,""storage_view"":false,""symbol"":""init_sighand"",""value"":55501,""var"":44951},{""status"":""missing or ambiguous image VAR"",""symbol"":""__top_init_kernel_stack""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_top_pgt""},{""status"":""typed kernel symbol"",""storage"":60455,""storage_view"":false,""symbol"":""init_user_ns"",""value"":60455,""var"":44977},{""status"":""typed kernel symbol"",""storage"":51071,""storage_view"":false,""symbol"":""init_pid_ns"",""value"":51071,""var"":44927},{""status"":""typed kernel symbol"",""storage"":60476,""storage_view"":false,""symbol"":""root_user"",""value"":60476,""var"":54163},{""status"":""typed kernel symbol"",""storage"":59886,""storage_view"":false,""symbol"":""init_ucounts"",""value"":59886,""var"":44971},{""status"":""typed kernel symbol"",""storage"":43936,""storage_view"":false,""symbol"":""init_groups"",""value"":43936,""var"":44892},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_uts_ns""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""__top_init_kernel_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_uts_ns""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3300/constant-data.bc -o /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3300/kernel-globals.bc
+ #0 0x000079e1185753bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000079e1185734f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000079e118575b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000079e11737f330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000079e1173d8b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000079e11737f27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000079e1173628ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000079e1184cd0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000079e1184ccefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000079e114eaf85a (/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so+0x3085a)
+#10 0x000079e1186fd261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005a9e9f43fa1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005a9e9f44c411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000079e1173641ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000079e11736428b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005a9e9f439705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,,
+not active in these runs,scale-syscall-more,__x64_sys_getegid,native,kernel-globals,"Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24310,""storage_view"":true,""symbol"":""overflowgid"",""value"":45294,""var"":49052},{""status"":""physical layout mismatch"",""symbol"":""init_task""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_stack""},{""status"":""typed kernel symbol"",""storage"":48012,""storage_view"":false,""symbol"":""init_mm"",""value"":48012,""var"":44913},{""status"":""typed kernel symbol"",""storage"":51059,""storage_view"":false,""symbol"":""init_struct_pid"",""value"":51059,""var"":44962},{""status"":""typed kernel symbol"",""storage"":55510,""storage_view"":false,""symbol"":""init_signals"",""value"":55510,""var"":44953},{""status"":""typed kernel symbol"",""storage"":38283,""storage_view"":false,""symbol"":""init_cred"",""value"":38283,""var"":44864},{""status"":""typed kernel symbol"",""storage"":43031,""storage_view"":false,""symbol"":""init_fs"",""value"":43031,""var"":44885},{""status"":""typed kernel symbol"",""storage"":42318,""storage_view"":false,""symbol"":""init_files"",""value"":42318,""var"":44882},{""status"":""typed kernel symbol"",""storage"":48851,""storage_view"":false,""symbol"":""init_nsproxy"",""value"":48851,""var"":44920},{""status"":""typed kernel symbol"",""storage"":55501,""storage_view"":false,""symbol"":""init_sighand"",""value"":55501,""var"":44951},{""status"":""missing or ambiguous image VAR"",""symbol"":""__top_init_kernel_stack""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_top_pgt""},{""status"":""typed kernel symbol"",""storage"":60455,""storage_view"":false,""symbol"":""init_user_ns"",""value"":60455,""var"":44977},{""status"":""typed kernel symbol"",""storage"":51071,""storage_view"":false,""symbol"":""init_pid_ns"",""value"":51071,""var"":44927},{""status"":""typed kernel symbol"",""storage"":60476,""storage_view"":false,""symbol"":""root_user"",""value"":60476,""var"":54163},{""status"":""typed kernel symbol"",""storage"":59886,""storage_view"":false,""symbol"":""init_ucounts"",""value"":59886,""var"":44971},{""status"":""typed kernel symbol"",""storage"":43936,""storage_view"":false,""symbol"":""init_groups"",""value"":43936,""var"":44892},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_uts_ns""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""__top_init_kernel_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_uts_ns""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3302/constant-data.bc -o /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3302/kernel-globals.bc
+ #0 0x00007cf246a103bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007cf246a0e4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007cf246a10b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007cf24581a330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007cf245873b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007cf24581a27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007cf2457fd8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007cf2469680c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007cf246967efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007cf24334a85a (/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so+0x3085a)
+#10 0x00007cf246b98261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x0000605fa0657a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x0000605fa0664411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007cf2457ff1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007cf2457ff28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x0000605fa0651705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,,
+not active in these runs,scale-syscall-more,__x64_sys_getgid,native,kernel-globals,"Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24310,""storage_view"":true,""symbol"":""overflowgid"",""value"":45294,""var"":49052},{""status"":""physical layout mismatch"",""symbol"":""init_task""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_stack""},{""status"":""typed kernel symbol"",""storage"":48012,""storage_view"":false,""symbol"":""init_mm"",""value"":48012,""var"":44913},{""status"":""typed kernel symbol"",""storage"":51059,""storage_view"":false,""symbol"":""init_struct_pid"",""value"":51059,""var"":44962},{""status"":""typed kernel symbol"",""storage"":55510,""storage_view"":false,""symbol"":""init_signals"",""value"":55510,""var"":44953},{""status"":""typed kernel symbol"",""storage"":38283,""storage_view"":false,""symbol"":""init_cred"",""value"":38283,""var"":44864},{""status"":""typed kernel symbol"",""storage"":43031,""storage_view"":false,""symbol"":""init_fs"",""value"":43031,""var"":44885},{""status"":""typed kernel symbol"",""storage"":42318,""storage_view"":false,""symbol"":""init_files"",""value"":42318,""var"":44882},{""status"":""typed kernel symbol"",""storage"":48851,""storage_view"":false,""symbol"":""init_nsproxy"",""value"":48851,""var"":44920},{""status"":""typed kernel symbol"",""storage"":55501,""storage_view"":false,""symbol"":""init_sighand"",""value"":55501,""var"":44951},{""status"":""missing or ambiguous image VAR"",""symbol"":""__top_init_kernel_stack""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_top_pgt""},{""status"":""typed kernel symbol"",""storage"":60455,""storage_view"":false,""symbol"":""init_user_ns"",""value"":60455,""var"":44977},{""status"":""typed kernel symbol"",""storage"":51071,""storage_view"":false,""symbol"":""init_pid_ns"",""value"":51071,""var"":44927},{""status"":""typed kernel symbol"",""storage"":60476,""storage_view"":false,""symbol"":""root_user"",""value"":60476,""var"":54163},{""status"":""typed kernel symbol"",""storage"":59886,""storage_view"":false,""symbol"":""init_ucounts"",""value"":59886,""var"":44971},{""status"":""typed kernel symbol"",""storage"":43936,""storage_view"":false,""symbol"":""init_groups"",""value"":43936,""var"":44892},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_uts_ns""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""__top_init_kernel_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_uts_ns""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3301/constant-data.bc -o /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3301/kernel-globals.bc
+ #0 0x00007b4eca5c13bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007b4eca5bf4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007b4eca5c1b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007b4ec93cb330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007b4ec9424b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007b4ec93cb27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007b4ec93ae8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007b4eca5190c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007b4eca518efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007b4ec6efb85a (/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so+0x3085a)
+#10 0x00007b4eca749261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000058ff09298a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000058ff092a5411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007b4ec93b01ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007b4ec93b028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000058ff09292705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,,
+not active in these runs,scale-syscall-more,__x64_sys_getuid,native,kernel-globals,"Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24310,""storage_view"":true,""symbol"":""overflowuid"",""value"":45294,""var"":49053},{""status"":""physical layout mismatch"",""symbol"":""init_task""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_stack""},{""status"":""typed kernel symbol"",""storage"":48012,""storage_view"":false,""symbol"":""init_mm"",""value"":48012,""var"":44913},{""status"":""typed kernel symbol"",""storage"":51059,""storage_view"":false,""symbol"":""init_struct_pid"",""value"":51059,""var"":44962},{""status"":""typed kernel symbol"",""storage"":55510,""storage_view"":false,""symbol"":""init_signals"",""value"":55510,""var"":44953},{""status"":""typed kernel symbol"",""storage"":38283,""storage_view"":false,""symbol"":""init_cred"",""value"":38283,""var"":44864},{""status"":""typed kernel symbol"",""storage"":43031,""storage_view"":false,""symbol"":""init_fs"",""value"":43031,""var"":44885},{""status"":""typed kernel symbol"",""storage"":42318,""storage_view"":false,""symbol"":""init_files"",""value"":42318,""var"":44882},{""status"":""typed kernel symbol"",""storage"":48851,""storage_view"":false,""symbol"":""init_nsproxy"",""value"":48851,""var"":44920},{""status"":""typed kernel symbol"",""storage"":55501,""storage_view"":false,""symbol"":""init_sighand"",""value"":55501,""var"":44951},{""status"":""missing or ambiguous image VAR"",""symbol"":""__top_init_kernel_stack""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_top_pgt""},{""status"":""typed kernel symbol"",""storage"":60455,""storage_view"":false,""symbol"":""init_user_ns"",""value"":60455,""var"":44977},{""status"":""typed kernel symbol"",""storage"":51071,""storage_view"":false,""symbol"":""init_pid_ns"",""value"":51071,""var"":44927},{""status"":""typed kernel symbol"",""storage"":60476,""storage_view"":false,""symbol"":""root_user"",""value"":60476,""var"":54163},{""status"":""typed kernel symbol"",""storage"":59886,""storage_view"":false,""symbol"":""init_ucounts"",""value"":59886,""var"":44971},{""status"":""typed kernel symbol"",""storage"":43936,""storage_view"":false,""symbol"":""init_groups"",""value"":43936,""var"":44892},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_uts_ns""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""__top_init_kernel_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_uts_ns""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3299/constant-data.bc -o /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/3299/kernel-globals.bc
+ #0 0x00007fb27cf763bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007fb27cf744f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007fb27cf76b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007fb27bd80330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007fb27bdd9b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007fb27bd8027e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007fb27bd638ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007fb27cece0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007fb27cecdefd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007fb2798b085a (/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so+0x3085a)
+#10 0x00007fb27d0fe261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005ced94474a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005ced94481411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007fb27bd651ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007fb27bd6528b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005ced9446e705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,,
+active but no completed call sample,scale-syscall-more,__x64_sys_personality,native,kernel-globals,"Per-CPU original symbols: 0 matching storage layouts
+{""bindings"":[{""status"":""physical layout mismatch"",""symbol"":""init_task""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_stack""},{""status"":""typed kernel symbol"",""storage"":48012,""storage_view"":false,""symbol"":""init_mm"",""value"":48012,""var"":44913},{""status"":""typed kernel symbol"",""storage"":51059,""storage_view"":false,""symbol"":""init_struct_pid"",""value"":51059,""var"":44962},{""status"":""typed kernel symbol"",""storage"":55510,""storage_view"":false,""symbol"":""init_signals"",""value"":55510,""var"":44953},{""status"":""typed kernel symbol"",""storage"":38283,""storage_view"":false,""symbol"":""init_cred"",""value"":38283,""var"":44864},{""status"":""typed kernel symbol"",""storage"":43031,""storage_view"":false,""symbol"":""init_fs"",""value"":43031,""var"":44885},{""status"":""typed kernel symbol"",""storage"":42318,""storage_view"":false,""symbol"":""init_files"",""value"":42318,""var"":44882},{""status"":""typed kernel symbol"",""storage"":48851,""storage_view"":false,""symbol"":""init_nsproxy"",""value"":48851,""var"":44920},{""status"":""typed kernel symbol"",""storage"":55501,""storage_view"":false,""symbol"":""init_sighand"",""value"":55501,""var"":44951},{""status"":""missing or ambiguous image VAR"",""symbol"":""__top_init_kernel_stack""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_top_pgt""},{""status"":""typed kernel symbol"",""storage"":60455,""storage_view"":false,""symbol"":""init_user_ns"",""value"":60455,""var"":44977},{""status"":""typed kernel symbol"",""storage"":51071,""storage_view"":false,""symbol"":""init_pid_ns"",""value"":51071,""var"":44927},{""status"":""typed kernel symbol"",""storage"":60476,""storage_view"":false,""symbol"":""root_user"",""value"":60476,""var"":54163},{""status"":""typed kernel symbol"",""storage"":59886,""storage_view"":false,""symbol"":""init_ucounts"",""value"":59886,""var"":44971},{""status"":""typed kernel symbol"",""storage"":43936,""storage_view"":false,""symbol"":""init_groups"",""value"":43936,""var"":44892},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_uts_ns""}],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""current_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_task""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""__top_init_kernel_stack""},{""status"":""live allocation is not bound to kernel storage"",""symbol"":""init_uts_ns""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/2778/constant-data.bc -o /workspaces/repository/.build/u-overhead-syscall-more-20261019/source/compile/2778/kernel-globals.bc
+ #0 0x0000769851bf43bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x0000769851bf24f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x0000769851bf4b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007698509fe330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x0000769850a57b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007698509fe27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007698509e18ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x0000769851b4c0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x0000769851b4befd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000076984e52e85a (/workspaces/repository/.build/u-overhead-task-20261019/compiler/kernel-globals.so+0x3085a)
+#10 0x0000769851d7c261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000060e2503c2a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000060e2503cf411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007698509e31ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007698509e328b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000060e2503bc705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",,,
+active but no completed call sample,scale-syscall-more,__x64_sys_unshare,native,admission,libbpf: failed to find BTF for extern 'ksys_unshare' [21] section: -2,,,
+active but no completed call sample,scale-isolated-core,__flush_tlb_all,emitted,,,,,

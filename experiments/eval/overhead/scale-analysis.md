@@ -1,15 +1,15 @@
 # RQ2: call costs across the witnessed functions
 
-**192/266 functions have common body classes without task suspension; two
+**194/266 functions have common body classes without task suspension; two
 further functions have matched wall spans across suspension. Compiled call
-samples cover 196 functions and active bindings cover 207. RQ2 remains
+samples cover 198 functions and active bindings cover 207. RQ2 remains
 incomplete.** [All 266 names and separate protocol prices](scale-coverage.csv),
 [counts](scale-coverage-summary.csv). Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **76 real KVM boots and
-1,140 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **84 real KVM boots and
+1,380 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -32,6 +32,7 @@ source input. Prices from different protocols are never pooled.
 | Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](scale-arrivals/analysis.md) |
 | Larger per-CPU allocations | 8 | 24 | [1 additional function](scale-percpu/analysis.md) |
 | Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
+| Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
 | Absolute monotonic timer requests | 8 | 24 | [1 additional function](scale-timers/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
@@ -55,24 +56,32 @@ late wakes stay explicit. Converter medians reverse 280/410→260/240 ns despite
 identical code; the two added JIT loop checks cannot be assigned the entire gap.
 The timer job's near-equal duration largely consists of waiting, not CPU work.
 
-Seventy-four functions lack common body prices without suspension: 59 inactive,
-11 without completed samples and four without common non-suspended classes.
+Seventy-two functions lack common body prices without suspension: 59 inactive,
+nine without completed samples and four without common non-suspended classes.
 Two of those four have [15 matched suspended classes](scale-suspended/analysis.md)
 for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting
-and other tasks' execution; they are kept separate from body prices. Thus 194
-functions have some matching observed span, while 72 lack even that comparison.
-[Every remaining name's actual per-protocol stops](scale-timers/remaining-stops.csv)
+and other tasks' execution; they are kept separate from body prices. Thus 196
+functions have some matching observed span, while 70 lack even that comparison.
+[Every remaining name's actual per-protocol stops](scale-isolated-core/remaining-stops.csv)
 retains entry-layout/argument/site refusals, missing native helper registrations
 and load failures. The three syscall wrappers that lack native-entry calls also
 refuse on the task image because their real native callees are unregistered in
 that context; no compiled workload or timing credit follows those refusals.
+
+The [isolated scheduler profile](scale-isolated-core/analysis.md) keeps callers
+native and recovers actual account_system_time and need_active_balance calls.
+The latter adds twelve NULL guards and five per-CPU/runqueue address-helper
+sites; its body medians vary 160/335→655/785 ns. This profile's BusyBox, file,
+pipe and process jobs pass, with ordinary ratios and probe disturbance retained.
+No timed __flush_tlb_all entry is obtained. Sparse classes and mutable scheduler
+state prevent a causal nanosecond cost per inserted check or helper.
 
 The task study exposed an unsound trap on a legal NULL source call. Its
 [generic compiler repair](task-null-contract/analysis.md) preserves the NULL
 path and obtains strict verifier refusal; containing WK acceptance is pending.
 Source annotations added: **0**; one existing observer-only type relocation
 attribute is reused. No verifier budget or native registration changes obtain
-these prices. Fourteen report controls pass; the new report/code/coverage
+these prices. Eighteen distinct report controls pass; the new report/code/coverage
 extracts replay exactly, with prior protocol price columns unchanged.
 
 The protocol details below retain their original cohort counts; the current

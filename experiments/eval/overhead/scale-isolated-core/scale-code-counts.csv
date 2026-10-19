@@ -1,0 +1,17 @@
+function,repeat,arm,form,machine_instructions,machine_bytes,call_instructions,native_boundary_edges,jit_loop_check_edges,outlined_loop_group_edges,conditional_branches,backward_branches,push_pop_instructions,stack_memory_instructions,root_ir_available,root_checked_read_calls,root_checked_write_calls,root_explicit_null_guards,root_loop_state_mentions,root_loop_frame_bytes,observed_class_delta_ns,observed_class_ratio
+need_active_balance,repeat-00,compiled-observed,native,70,275,2,0,0,0,11,1,6,0,,,,,,,35.0,1.1166666666666667
+need_active_balance,repeat-00,compiled-observed,compiled,351,1391,7,7,0,0,49,0,9,2,1,0,0,12,0,0,35.0,1.1166666666666667
+need_active_balance,repeat-00,compiled-plain,native,70,275,2,0,0,0,11,1,6,0,,,,,,,35.0,1.1166666666666667
+need_active_balance,repeat-00,compiled-plain,compiled,351,1391,7,7,0,0,49,0,9,2,1,0,0,12,0,0,35.0,1.1166666666666667
+need_active_balance,repeat-01,compiled-observed,native,70,275,2,0,0,0,11,1,6,0,,,,,,,35.0,1.1166666666666667
+need_active_balance,repeat-01,compiled-observed,compiled,351,1391,7,7,0,0,49,0,9,2,1,0,0,12,0,0,35.0,1.1166666666666667
+need_active_balance,repeat-01,compiled-plain,native,70,275,2,0,0,0,11,1,6,0,,,,,,,35.0,1.1166666666666667
+need_active_balance,repeat-01,compiled-plain,compiled,351,1391,7,7,0,0,49,0,9,2,1,0,0,12,0,0,35.0,1.1166666666666667
+account_system_time,repeat-00,compiled-observed,native,22,90,0,0,0,0,2,0,0,0,,,,,,,25.0,1.1785714285714286
+account_system_time,repeat-00,compiled-observed,compiled,62,242,1,0,0,0,4,0,7,0,1,0,0,0,0,0,25.0,1.1785714285714286
+account_system_time,repeat-00,compiled-plain,native,22,90,0,0,0,0,2,0,0,0,,,,,,,25.0,1.1785714285714286
+account_system_time,repeat-00,compiled-plain,compiled,62,242,1,0,0,0,4,0,7,0,1,0,0,0,0,0,25.0,1.1785714285714286
+account_system_time,repeat-01,compiled-observed,native,22,90,0,0,0,0,2,0,0,0,,,,,,,25.0,1.1785714285714286
+account_system_time,repeat-01,compiled-observed,compiled,62,242,1,0,0,0,4,0,7,0,1,0,0,0,0,0,25.0,1.1785714285714286
+account_system_time,repeat-01,compiled-plain,native,22,90,0,0,0,0,2,0,0,0,,,,,,,25.0,1.1785714285714286
+account_system_time,repeat-01,compiled-plain,compiled,62,242,1,0,0,0,4,0,7,0,1,0,0,0,0,0,25.0,1.1785714285714286

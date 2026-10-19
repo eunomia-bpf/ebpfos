@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[RQ2 isolated scheduler bodies](../eval/overhead/scale-isolated-core/analysis.md):8 KVM boots/240 checked windows,569 actual call samples/43 common classes/zero observer losses. account_system_time and need_active_balance add2 non-suspended comparisons;the latter has12 NULL guards and5 per-CPU/runqueue address-helper sites,with repeat span variation retained. __flush_tlb_all active/unobserved. Union194/266 common/198 sampled/207 active;196 with any matched span. Main comparisons84 boots/1380 windows;18 distinct report controls;annotations+0.
+
 
 [RQ2 timer converter](../eval/overhead/scale-timers/analysis.md):8 KVM boots/24 checked windows,1536 no-early requests/6144 call samples/1125 common classes/zero observer recursion loss. Actual inputs are periodic expiries on this 250Hz/non-high-resolution image,not direct matches to unrounded requested deadlines. Two added JIT loop-check calls and47→201 root instructions accompany reversing body medians280/410→260/240ns. Union192/266 common/196 sampled/207 active;194 with any matched span. Main comparisons76 boots/1140 windows;18 distinct report controls pass;annotations+0.
 

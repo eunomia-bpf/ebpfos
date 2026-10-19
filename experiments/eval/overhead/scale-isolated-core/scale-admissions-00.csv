@@ -1,0 +1,13 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,__flush_tlb_all,1,0,0,0,0,1
+repeat-00,compiled-observed,account_system_time,1,0,0,0,0,1
+repeat-00,compiled-observed,need_active_balance,1,0,0,0,0,1
+repeat-00,compiled-plain,__flush_tlb_all,1,0,0,0,0,1
+repeat-00,compiled-plain,account_system_time,1,0,0,0,0,1
+repeat-00,compiled-plain,need_active_balance,1,0,0,0,0,1
+repeat-01,compiled-observed,__flush_tlb_all,1,0,0,0,0,1
+repeat-01,compiled-observed,account_system_time,1,0,0,0,0,1
+repeat-01,compiled-observed,need_active_balance,1,0,0,0,0,1
+repeat-01,compiled-plain,__flush_tlb_all,1,0,0,0,0,1
+repeat-01,compiled-plain,account_system_time,1,0,0,0,0,1
+repeat-01,compiled-plain,need_active_balance,1,0,0,0,0,1

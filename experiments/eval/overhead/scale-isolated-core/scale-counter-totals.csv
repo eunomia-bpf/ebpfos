@@ -1,0 +1,13 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,__flush_tlb_all,0,0,0,0,0,0,0,0,0,0
+repeat-00,compiled-observed,account_system_time,100,100,100,100,0,0,0,0,0,100
+repeat-00,compiled-observed,need_active_balance,50,50,50,50,0,0,0,0,0,50
+repeat-00,native-observed,__flush_tlb_all,0,0,0,0,0,0,0,0,0,0
+repeat-00,native-observed,account_system_time,72,72,72,72,0,0,0,0,0,72
+repeat-00,native-observed,need_active_balance,31,31,31,31,0,0,0,0,0,31
+repeat-01,compiled-observed,__flush_tlb_all,0,0,0,0,0,0,0,0,0,0
+repeat-01,compiled-observed,account_system_time,176,176,176,176,0,0,0,0,0,176
+repeat-01,compiled-observed,need_active_balance,27,27,27,27,0,0,0,0,0,27
+repeat-01,native-observed,__flush_tlb_all,0,0,0,0,0,0,0,0,0,0
+repeat-01,native-observed,account_system_time,88,88,88,88,0,0,0,0,0,88
+repeat-01,native-observed,need_active_balance,25,25,25,25,0,0,0,0,0,25
