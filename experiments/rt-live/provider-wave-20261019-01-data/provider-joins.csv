@@ -1,0 +1,7 @@
+function,stage,reason,raw
+u2k_pipe_maxsz,compiled-imports,incompatible logical source prototype: round_pipe_size_ul physical=1 discarded=0 registers=1 complete=0 source=1,results/rt-provider-wave-20261019-01/pipeline/providers/1/compile/46/refusal.json.gz
+fifo_open,compiled-imports,incompatible logical source prototype: stream_open physical=0 discarded=0 registers=1 complete=1 source=0,results/rt-provider-wave-20261019-01/pipeline/providers/1/compile/16/refusal.json.gz
+pipe_double_lock,admission,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/rt-provider-wave-20261019-01/pipeline/providers/1/verified.json.gz
+pipe_wait_readable,admission,libbpf: failed to find BTF for extern 'init_wait_entry' [80] section: -2,results/rt-provider-wave-20261019-01/pipeline/providers/1/verified.json.gz
+pipe_wait_writable,admission,libbpf: failed to find BTF for extern 'init_wait_entry' [80] section: -2,results/rt-provider-wave-20261019-01/pipeline/providers/1/verified.json.gz
+wait_for_partner,admission,"arg#1 pointer type STRUCT wait_queue_entry must point to scalar, or struct with scalar",results/rt-provider-wave-20261019-01/pipeline/providers/1/verified.json.gz

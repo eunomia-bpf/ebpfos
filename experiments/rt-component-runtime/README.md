@@ -123,6 +123,15 @@ A nonempty catalog whose functions all refuse still runs the shared command
 service and reports each refusal. It publishes no entry; rollback returns
 `-ENOENT` when no successful transition created history.
 
+For missing external bodies in a scoped component, add
+`--provider-refusals PRIOR/verified.json.gz` to the same named-source command
+with `--component-closure`. It requests one finite wave of missing externs
+reported for the named callers, resolves their original configured C owners,
+and runs the same compile, complete verification, checked provider join and
+entry switch stages. The added names and callers are recorded in
+`source-provider-requests.json.gz`. Missing source, ABI and verifier refusals
+remain refusals; there is no recursive whole-image expansion or native fallback.
+
 For a functional component, add `source --component-closure`. The source
 importer prepares the configured TU, then standard `llvm-extract --recursive`
 keeps each selected root and its actual direct callees. After independent load

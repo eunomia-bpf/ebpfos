@@ -1,8 +1,32 @@
 """Resolve a named C cut through its retained Linux archive and Kbuild recipes."""
 import shlex
+import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+
+
+def missing_source_providers(names, failures):
+    """One finite wave from selected callers' actual missing-extern stops.
+
+    These are source requests, not native registrations or admission claims.
+    The ordinary archive intake, compiler, full load and ABI join still apply.
+    Do not recursively grow a scoped cut while the pipeline is running.
+    """
+    selected = set(names)
+    providers = defaultdict(set)
+    for row in failures:
+        if row.get('function') not in selected:
+            continue
+        verdict = row.get('verdict', {})
+        if verdict.get('load_verification') == 'admitted':
+            continue
+        reason = verdict.get('load_verifier_message', '')
+        for name in re.findall(r"failed to find BTF for extern '([^']+)'", reason):
+            if name not in selected:
+                providers[name].add(row['function'])
+    return [dict(function=name, callers=sorted(callers))
+            for name, callers in sorted(providers.items())]
 
 
 def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):

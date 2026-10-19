@@ -3,10 +3,21 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from runtime.source_names import source_manifest
+from runtime.source_names import source_manifest, missing_source_providers
 
 
 class SourceNameTests(unittest.TestCase):
+    def test_missing_provider_wave_is_scoped_deduplicated_and_nonrecursive(self):
+        def refused(caller, callee, load='libbpf_failure'):
+            return dict(function=caller, verdict=dict(load_verification=load,
+                load_verifier_message="libbpf: failed to find BTF for extern '"+callee+"' [7] section: -2"))
+        failures=[refused('a','helper'),refused('b','helper'),
+                  refused('a','b'),refused('helper','next'),
+                  refused('foreign','unselected'),refused('a','stale','admitted'),
+                  dict(function='a',diagnostic="failed to find BTF for extern 'compiler_text'")]
+        self.assertEqual(missing_source_providers(['a','b'],failures),
+                         [dict(function='helper',callers=['a','b'])])
+
     def test_archive_owner_and_recipes_resolve_header_defined_names(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

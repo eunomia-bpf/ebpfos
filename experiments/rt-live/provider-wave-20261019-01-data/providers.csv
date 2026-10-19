@@ -1,0 +1,9 @@
+function,callers,compiled,complete_verdict,reason
+__folio_lock,generic_pipe_buf_try_steal,1,verifier_failure,calling kernel function folio_wait_bit_common is not allowed
+__wake_up,pipe_release;pipe_resize_ring,1,verifier_failure,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+capable,pipe_fcntl;pipe_is_unprivileged_user,0,not_compiled,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO
+fasync_helper,pipe_fasync,1,verifier_failure,calling kernel function kmem_cache_alloc_noprof is not allowed
+free_frozen_pages,__free_slab,0,not_compiled,LLVM ERROR: native-set __SCT__tp_func_mm_page_free: missing or ambiguous matching-image FUNC
+get_unused_fd_flags,__do_pipe_flags,1,verifier_failure,calling kernel function alloc_fd is not allowed
+init_wait_entry,pipe_wait_readable;pipe_wait_writable,1,verifier_failure,pointer store: stored value is not a BTF pointer
+stream_open,fifo_open,1,admitted,
