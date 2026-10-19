@@ -9,6 +9,8 @@ class LaneUnion(unittest.TestCase):
         cases=[('Raw: results/u-source-effects-20261018/ (paired queries).','results/u-source-effects-20261018'),
                ('Raw:results/u-storage-layout-20261019/;captured compiler.','results/u-storage-layout-20261019'),
                ('Raw source/control commands and outputs: results/u-write-once-final-20261019/. Captured source.','results/u-write-once-final-20261019'),
+               ('Raw output was under results/retired-cohort/. Its analysis and extracts remain.','results/retired-cohort'),
+               ('Raw output was under `results/retired-cohort/`; retired after push.','results/retired-cohort'),
                ('Raw: `results/quoted/`.','results/quoted')]
         for text,expected in cases:
             with self.subTest(text=text):self.assertEqual(coverage.raw_reference(text),expected)

@@ -837,3 +837,5 @@ removes4,097 dynamic helper calls per successful query;the callback grows
 including with a different scalar peer active,but no mixed win over uniform
 paired. Keep duplicate observed evidence counted once andall native outliers;
 static call removal alone does not establish a general speed guarantee.
+
+The [October19 retired-citation repair](../../experiments/u-imports/entry-citation-20261019/analysis.md) finds the same editorial-label dependency after cleanup: “Raw output was under” withheld seven otherwise checked links. Accept that explicit quoted orplain run citation while retaining every activation,decoded-target,rollback andworkload check. Paired receipt-only readback restores3559→3566 andscheduler296→297;28 controls pass,with no new compiler orKVM execution. This restores earlier credit rather than adding seven more links.

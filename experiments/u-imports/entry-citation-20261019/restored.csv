@@ -1,0 +1,8 @@
+function,before,after,execution_credit,source
+__probestub_sched_compute_energy_tp,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
+__probestub_signal_generate,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
+__probestub_xdp_devmap_xmit,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
+__probestub_xdp_redirect,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
+__probestub_xdp_redirect_err,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
+bad_inode_rename2,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
+n_null_read,0,1,unchanged existing KVM receipts,experiments/u-imports/entry-registers-20261019/live-after/live/functions.csv
