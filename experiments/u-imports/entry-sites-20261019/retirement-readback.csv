@@ -1,0 +1,9 @@
+check,result,value
+pre-retirement class,pass,9
+pre-retirement combined,pass,17
+post-retirement class,pass,9
+post-retirement combined,pass,17
+retained file hashes,pass,146
+reusable object and authority hashes,pass,22
+retained prepared entries,pass,17
+shared whole-image reader after retirement,pass,3579
