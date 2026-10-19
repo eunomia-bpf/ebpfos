@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,select_idle_core,linked,current_image_verified,0,True,1
+0,fixup_vdso_exception,linked,current_image_verified,0,True,1
+1,fixup_vdso_exception,unlinked,resident,0,True,0
+1,select_idle_core,unlinked,resident,0,True,0

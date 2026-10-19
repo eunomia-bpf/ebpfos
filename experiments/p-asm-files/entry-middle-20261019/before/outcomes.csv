@@ -1,0 +1,100 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,select_idle_core,kernel/sched,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+2,cnt_ctl_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate1.verifier.gz
+3,swfilt_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate2.verifier.gz
+4,rand_en_show,arch/x86/events/amd,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate3.verifier.gz
+5,acr_mask_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate4.verifier.gz
+6,metrics_clear_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate5.verifier.gz
+7,eq_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate6.verifier.gz
+8,snoop_rsp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate7.verifier.gz
+9,frontend_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate8.verifier.gz
+10,ldlat_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate9.verifier.gz
+11,offcore_rsp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate10.verifier.gz
+12,in_tx_cp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate11.verifier.gz
+13,in_tx_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate12.verifier.gz
+14,any_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate13.verifier.gz
+15,ht_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate14.verifier.gz
+16,escr_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate15.verifier.gz
+17,cccr_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=11 size=1",program_load:memory_bounds,-13,candidate16.verifier.gz
+18,psb_period_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate17.verifier.gz
+19,cyc_thresh_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate18.verifier.gz
+20,mtc_period_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate19.verifier.gz
+21,branch_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate20.verifier.gz
+22,ptw_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate21.verifier.gz
+23,noretcomp_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate22.verifier.gz
+24,tsc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate23.verifier.gz
+25,mtc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate24.verifier.gz
+26,fup_on_ptw_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate25.verifier.gz
+27,notnt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate26.verifier.gz
+28,pwr_evt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate27.verifier.gz
+29,cyc_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate28.verifier.gz
+30,pt_show,arch/x86/events/intel,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate29.verifier.gz
+31,ident_pmd_init,arch/x86/mm,emitted,0,program_load,"invalid access to memory, mem_size=8 off=4088 size=8",program_load:memory_bounds,-13,candidate30.verifier.gz
+32,pagerange_is_ram_callback,arch/x86/mm/pat,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+33,ex_handler_bpf,arch/x86/net,emitted,0,program_load,"invalid access to memory, mem_size=168 off=255 size=8",program_load:memory_bounds,-13,candidate31.verifier.gz
+34,event_release,kernel/trace,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+35,bpf_array_get_next_key,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+36,bpf_struct_ops_map_get_next_key,kernel/bpf,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+37,bpf_cpumask_clear_cpu,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=16 off=536870904 size=8",program_load:memory_bounds,-13,candidate32.verifier.gz
+38,bpf_cpumask_set_cpu,kernel/bpf,emitted,0,program_load,"invalid access to memory, mem_size=16 off=536870904 size=8",program_load:memory_bounds,-13,candidate33.verifier.gz
+39,ref_ctr_offset_show,kernel/events,emitted,0,program_load,"invalid access to memory, mem_size=1 off=13 size=1",program_load:memory_bounds,-13,candidate34.verifier.gz
+40,retprobe_show,kernel/events,emitted,0,program_load,"invalid access to memory, mem_size=1 off=9 size=1",program_load:memory_bounds,-13,candidate35.verifier.gz
+41,generic_encode_ino32_fh,fs,emitted,0,program_load,"invalid access to memory, mem_size=4 off=4 size=4",program_load:memory_bounds,-13,candidate36.verifier.gz
+42,show_map,fs/proc,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+43,acpi_check_serial_bus_slave,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+44,acpi_platform_resource_count,drivers/acpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+45,acpi_ns_get_max_depth,drivers/acpi/acpica,native,0,emit,native-entry: emitted_native_contract_argument_2,source:emit,-2,
+46,pnpacpi_count_resources,drivers/pnp/pnpacpi,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+47,getconsxy,drivers/tty/vt,emitted,0,program_load,"invalid access to memory, mem_size=1 off=1 size=1",program_load:memory_bounds,-13,candidate37.verifier.gz
+48,cmask_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,
+49,inv_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,
+50,edge_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,
+51,umask_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,
+52,event_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,
+53,pc_show,,native,0,source-intake,ambiguous configured C source recipes,source:source-intake,-2,
+54,__set_task_blocked,kernel,native,0,native-boundary,"Per-CPU original symbols: 0 matching storage layouts
+LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-permissions-20261019/current-producer/compiler/types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/p-native-permissions-20261019/entry-middle/pipeline/compile/40/source-control.bc -o /workspaces/repository/.build/p-native-permissions-20261019/entry-middle/pipeline/compile/40/native-boundary.bc
+ #0 0x000076296e0e93bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000076296e0e74f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000076296e0e9b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000076296cef3330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000076296cf4cb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000076296cef327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000076296ced68ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000076296e0410c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000076296a87be33 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+ #9 0x000076296a866d1d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0
+#10 0x000076296e271261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000058a5781dca1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000058a5781e9411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000076296ced81ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000076296ced828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000058a5781d6705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:native-boundary,-2,
+55,exact_lock,fs,native,0,admission,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+56,ec_parse_io_ports,drivers/acpi,native,0,admission,pointer store: field authority missing for func#1 type=37528 off=16 size=8,source:field_authority,-2,
+57,pnp_eisa_id_to_string,drivers/pnp,native,0,kernel-globals,"{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""hex_asc""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-permissions-20261019/current-producer/compiler/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /workspaces/repository/.build/p-native-permissions-20261019/entry-middle/pipeline/compile/55/constant-data.bc -o /workspaces/repository/.build/p-native-permissions-20261019/entry-middle/pipeline/compile/55/kernel-globals.bc
+ #0 0x00007fdaaf4513bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007fdaaf44f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007fdaaf451b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007fdaae25b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007fdaae2b4b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007fdaae25b27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007fdaae23e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007fdaaf3a90c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007fdaaf3a8efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007fdaabd8c7aa (/workspaces/repository/.build/p-native-permissions-20261019/current-producer/compiler/kernel-globals.so+0x307aa)
+#10 0x00007fdaaf5d9261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x000064d614813a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x000064d614820411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x00007fdaae2401ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x00007fdaae24028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x000064d61480d705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",source:unbound_native_storage,-2,
+10000,fixup_vdso_exception,arch/x86/entry/vdso,emitted,1,linked,linked,linked,0,

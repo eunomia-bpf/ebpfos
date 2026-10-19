@@ -1,0 +1,3 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,select_idle_core,kernel/sched,emitted,1,linked,linked,linked,0,
+10000,fixup_vdso_exception,arch/x86/entry/vdso,emitted,1,linked,linked,linked,0,

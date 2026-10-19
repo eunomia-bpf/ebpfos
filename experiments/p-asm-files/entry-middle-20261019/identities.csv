@@ -1,0 +1,14 @@
+path,sha256
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/register-entry-after,4d1120673a814d6fe2668dafa7ad4e71003beb1eeb6e45c91cc99cbbfbc01e09
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/catalog.json,9905f52aa25b0de5c6d086e14f0aae717c41657fe7914c06a95f2c5bece99f6e
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/after-catalog.json,03954978b67de74af47ce62c3144ac38f5eae921b2997be434168f0d3eb1326f
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/after-live/runtime-build/controller,dbea50a9ec6bfd2ed638f1bbc8826f71e033102765ac284406c0ee83381f1026
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/after-live/runtime-build/function_entries.bpf.o,e41c6d4b3a133cdfa70cafcb88f7e769c474822bed1559bddc131c37ac670825
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/controls/native-family,2aac0f8dfe9cfad2a62d9db6e66417210fdbbf7ccf32b429f0e3c9a1a363754f
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/controls/restored-family,5995335e3c1f436ed973b932eb7b0bca852195738c724300e07ca8aaca9c40bb
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/pipeline/compile/1/percpu-bounds.bc,cd47cee9e38c5d061de1f7e586afdd93daf62be99ae38905151f3b3838d0b132
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/after/entry/1/component/component.o,c4352823aec875c798694e8154fb024c136c2fe01fef5090e7a3ed1a1e22edc6
+/workspaces/repository/.build/p-native-permissions-20261019/entry-middle/after/entry/1/component/fields.tsv,1398ce700e96b82a2287253eb187608aa9ef433b429d4daa0aa22bd6b86e8d75
+/workspaces/canonical/wk-live-20261017/runtime358/image/vmlinux,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0
+/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83
+/workspaces/canonical/wk-live-20261017/runtime358/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629

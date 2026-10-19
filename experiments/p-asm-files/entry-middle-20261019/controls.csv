@@ -1,0 +1,15 @@
+control,arm,status
+field-read,before,source_prototype_layout
+field-read,after,registers_restored
+volatile-read,before,source_prototype_layout
+volatile-read,after,registers_restored
+added-field,before,source_prototype_layout
+added-field,after,address_field_layout
+escape,before,source_prototype_layout
+escape,after,address_field_layout
+unknown-call,before,source_prototype_layout
+unknown-call,after,address_field_layout
+moved-field,before,source_prototype_layout
+moved-field,after,address_field_layout
+wrong-record,before,source_prototype_layout
+wrong-record,after,source_prototype_layout

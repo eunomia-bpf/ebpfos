@@ -1,0 +1,3 @@
+path,sha256
+tools/componentizer/component_link/register_entry.cpp,6c0dec1d1e13fc2c433560530e6e6d9b7108671b39e91e4f25c7a21ca8dad07d
+tools/componentizer/component_link/test_packet_field_addresses.py,320000d213776997355827f7299a44e1f7685365300ba96c21496904b3981a59

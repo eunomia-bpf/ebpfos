@@ -1,0 +1,8 @@
+category,functions
+program_load:memory_bounds,37
+source:emit,10
+source:source-intake,6
+source:native-boundary,1
+source:btf_prototype,1
+source:field_authority,1
+source:unbound_native_storage,1

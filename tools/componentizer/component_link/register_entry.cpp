@@ -122,14 +122,16 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    // same nominal address rule as entry-abi; the register-type and argument
    // contract checks below still reject used words and additional tags.
    if(unusedAddress)continue;
-   // Reconstruct the existing scalar address ABI before auditing its use
-   // graph. Its native pointee is not a new capability: the final word must
-   // prove every actual field offset, including through defined read bodies.
-   // A failed draft is never published, and ordinary verification follows.
-   if(i && addressWords[i-1] && ebpfos::objectParameterLayout(types,
-       btf_params(prototype)[i-1].type,
-       dyn_cast_or_null<DIType>(logical->getTypeArray()[i]),true)) {
-    fieldWords[i-1]=true;continue;
+   // A packed native pointer may retain only scalar field reads. Rebuild it
+   // as address bits, then audit every use after packet inlining below. The
+   // ordinary verifier still sees an integer, never a new object capability.
+   if(i && llvm::is_contained(plan.indices,i-1)) {
+    auto id=btf_params(prototype)[i-1].type;
+    auto *native=types.image.type(types.image.strip(id));
+    if(native && btf_is_ptr(native) && ebpfos::objectParameterLayout(types,id,
+        dyn_cast_or_null<DIType>(logical->getTypeArray()[i]),true)) {
+     addressWords[i-1]=true;fieldWords[i-1]=true;continue;
+    }
    }
    if(i && llvm::is_contained(plan.indices,i-1) &&
       ebpfos::component_link::opaqueAddressLayout(types,btf_params(prototype)[i-1].type,

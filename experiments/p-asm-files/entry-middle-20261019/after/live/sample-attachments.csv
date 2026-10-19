@@ -1,0 +1,3 @@
+function,version,slot,rc
+select_idle_core,1,1,0
+fixup_vdso_exception,1,0,0

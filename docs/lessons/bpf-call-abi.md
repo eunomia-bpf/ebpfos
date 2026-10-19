@@ -969,3 +969,8 @@ The [RQ2 sysfs counterexample and controls](../../experiments/eval/overhead/nati
 
 
 October19 [split-record ABI application/CSVs](../../experiments/p-asm-files/split-records-20261019/analysis.md): optimized by-value records describe adjacent physical words with complete64-bit debug fragments at offsets0/64. Reuse the complete source-layout/fragment proof before total-body inference;missing,partial,reordered,ambiguous orannotated descriptions remain refused. Real tnum exports rise1→13 of22 with unchanged originals;five caller codegen failures disappear andtwo complete loads pass. The one real-family KVM differential compares319,488 records. An uninitialized-spelling control loaded,andthe first C-subobject offset still addressed a valid16-byte BPF frame region (fp-16): neither is a valid negative. The corrected out-of-frame pointer is refused. Keep both failed controls;do not infer C allocation-bound tracking from stock stack checking.
+
+
+## Packed pointer fields at native entry, 2026-10-19
+
+The [57-name entry replay](../../experiments/p-asm-files/entry-middle-20261019/analysis.md) found that select_idle_core retained its task pointer in a scalar packet, so no ordinary pointer formal existed for the early field audit. Reconstruct address bits first, then apply the existing complete use/offset audit after inlining; do not invent a typed pointer. The same57 prepared names yield37→38 entries with all37 previous object/authority pairs identical;KVM links the scheduler entry,2 entries restore,and25,542 independent native/restored ABI pairs match. Replacement-root calls remain0 andindividual equivalence/cost unmeasured. Raw:`results/p-entry-middle-20261019/`.
