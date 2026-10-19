@@ -1,0 +1,3 @@
+function,version,slot,rc
+next_signal,1,3,0
+spurious_kernel_fault_check,1,1,0

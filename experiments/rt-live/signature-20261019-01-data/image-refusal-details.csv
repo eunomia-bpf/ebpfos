@@ -1,0 +1,12 @@
+category,reason,functions
+source:emit,native-entry: emitted_native_contract_argument_2,35
+source:emit,native-entry: replacement_result_not_scalar_or_void,30
+source:emit,native-entry: emitted_native_contract_argument_1,9
+source:emit,missing_source_or_native_entry,6
+source:image-link,image-link: 7,4
+program_load:memory_bounds,"invalid access to memory, mem_size=16 off=536870904 size=8",2
+source:source-fields,source-fields: 6,1
+source:emit,logical_result_layout,1
+program_load:memory_bounds,"invalid access to memory, mem_size=168 off=255 size=8",1
+program_load:memory_bounds,"invalid access to memory, mem_size=8 off=4088 size=8",1
+source:offer,no current complete-admission offer,1

@@ -1,0 +1,13 @@
+version,arm,completed_commands,checks,signal_deliveries,failures
+before,native,0,627,40128,0
+before,compiled,0,939,60096,0
+before,compiled,1,404,25856,0
+before,compiled,2,408,26112,0
+before,compiled,3,416,26624,0
+before,compiled,4,404,25856,0
+after,native,0,604,38656,0
+after,compiled,0,1133,72512,0
+after,compiled,1,674,43136,0
+after,compiled,2,402,25728,0
+after,compiled,3,680,43520,0
+after,compiled,4,418,26752,0

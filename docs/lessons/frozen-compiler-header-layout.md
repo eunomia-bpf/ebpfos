@@ -1132,3 +1132,17 @@ The October18 [poison-control source replay/CSVs](../../experiments/p-asm-files/
 The [October18 semantic-entry replay/CSVs](../../experiments/p-asm-files/semantic-entry-20261018/analysis.md) retains two setup recurrences. A scheduler-only snapshot misses `kernel/sched/../workqueue_internal.h`;include the same-revision kernel source dependencies. Starting a replay before its setup completes lets a directory rename invalidate Clang-extracted absolute unit paths,ending in FileNotFoundError. Preserve both failed attempts and rerun from an immutable setup;the final source comparison has33 complete intake records per arm. The live-orchestrator diagnostic is separate from the final frozen shared pipeline. The [context-transfer follow-up/CSVs](../../experiments/p-asm-files/context-transfer-20261018/analysis.md) also omits top-level kvm_guest from an initially frozen controller and references a retired runtime-inputs manifest;both fail before a guest. Freeze tracked tool scripts and stable runtime inputs. A git source SDK omits generated bpf_helper_defs.h even after native compilation succeeds. The common runtime builder now runs that SDK’s bpf_doc.py on its own UAPI into the build directory;three executable artifacts match the manual repair,and the final33-entry shared KVM regression passes without mutating the SDK. The [scalar-record entry replay/CSVs](../../experiments/p-asm-files/record-results-20261018/analysis.md) next finds source-control.so absent from the borrowed WK toolkit:12 host tool failures,not poisoned-source rejections. Use the complete retained compiler set and record its binary identities. A frozen image builder also needs its explicit tool-source option when git archive would resolve a build-relative path. The removable observer bypasses manager SDK generation;both now use sdk_includes. Three complete executables match with the same cwd;the first uncontrolled-cwd comparison is not credited. SDK files stay untouched.
 
 The [RT argument-contract class replay](../../experiments/rt-live/erased-entry-20261018-01-analysis.md) repeats flattened relative headers in a cold entry-tool snapshot,then inherits LLVM flags disabling exceptions used by the existing parser. Preserve the complete source/kernel relative tree and the parser's required exception flag in both arms;both corrected tools build. Failed commands remain in results/rt-erased-entry-20261018-01/entry-points-before-build*.json.gz and receive no KVM or verifier credit.
+
+
+The [October19 RT anonymous-address replay](../../experiments/rt-live/signature-20261019-01-analysis.md)
+first invokes the shared image command from a frozen compiler tree whose kernel
+SDK is not a Git repository. Kernel-pin lookup resolves the enclosing parent
+repository andfails before compilation. Run the image entry from the actual
+repository while passing its complete frozen linker tree explicitly;do not mix
+live headers into the measured compiler. The corrected image freezes bb9c7a44d,
+which is newer than the old baseline,so both before/after compiler arms receive
+fresh preparations andseparate native/replacement KVM boots on that same image.
+Preserve the failed command andunattributed interrupted link separately from
+the successful shared --resume receipt. The later object comparison also
+separates original .text from the verification-driver section:one changed
+driver address construction leaves the original body andauthority bytes intact.

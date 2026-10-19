@@ -74,3 +74,79 @@ passed explicitly;the failed command remains raw. The corrected build freezes
 current committed kernel bb9c7a44d atop0b2271a7e,so it also includes previously
 landed changes beyond the older baseline ed435a749. Subsequent KVM results must
 identify that image refresh rather than attribute everything to one patch.
+
+## Matched current-image KVM result
+
+The repaired image is built from kernel bb9c7a44d with1,011 native archive
+replacements and4 added L1 units. Its first controller disappears during linking
+without a final receipt;the cause is unknown(cumulative oom_kill28 does not
+attribute this event). The shared image command resumes the successful native
+compile receipts into a fresh output andfinishes. No whole-image eBPF batch runs.
+Both compiler arms then prepare the same92 retained offers against this one
+image,including its actual native_inline.o,andthe complete93-name catalogs
+keep exact_lock's missing-offer refusal. Each arm runs a separate native oracle
+andcompiled guest concurrently,with4GiB per guest.
+[Image identity](signature-20261019-01-data/image-identity.csv).
+
+The before arm reproduces all6 actual loader refusals:4 memory bounds and2
+anonymous BTF candidates. The repaired arm admits andlinks **next_signal and
+spurious_kernel_fault_check together**,through the shared named command:
+**2→0→2→0**. All10 entry-byte checks pass,all4 replacement targets decode,andboth
+original entry prefixes restore;controller errors0. Each arm has6 native-equal
+BusyBox workload windows. This checks the compiler repair on a matched new
+image;the older image baseline alone is not a causal one-kernel-patch comparison.
+[Pair](signature-20261019-01-data/image-pair.csv),
+[all93 repaired outcomes](signature-20261019-01-data/image-after/outcomes.csv),
+[checked readback](signature-20261019-01-data/image-after/live/readback.csv).
+
+**Checked linked union3,544→3,546;witnessed total stays260.** Scheduler296 and
+BusyBox-path160 remain unchanged;neither new name belongs to those cuts.
+Removable counters record0 calls for both symbols despite regular signal
+traffic. Ordinary-path execution,individual differential andper-call median/tail
+remain unmeasured. No native de-inlining or test-entry call is introduced.
+The workload differential does not establish equivalence of unexecuted bodies.
+[Per-function results](signature-20261019-01-data/image-after/live/functions.csv).
+
+The ordinary application blocks SIGUSR1 anduses64 one-at-a-time parent/child
+signal deliveries with pipe acknowledgements per completed round. Before:
+627 native plus2,571 compiled rounds pass. After:604 native plus3,307 compiled
+rounds pass,including every command phase;454,976 signal deliveries are checked
+across both pairs. All failures remain fatal to the background workload and
+the shared batch checker. This uses the common --background-workload and
+--workload-file interface,withno function-specific runtime configuration.
+[Background checks](signature-20261019-01-data/image-background-summary.csv).
+
+All6 candidate original .text sections andtheir authority tables are byte
+identical across the two preparations. next_signal's64-byte verification-driver
+section changes only argument construction:the old task-relative second
+argument becomes the existing argument-map address. Its192-byte original body
+is unchanged;the total executable extent stays256 bytes. The other5 complete
+executable images are unchanged. No call-path instructions are added by the
+cold binding rule. The36 single-scalar-record controls now also pass against
+the actual new kernel header;the earlier old-SDK compilation failure remains
+separate. [Object comparison](signature-20261019-01-data/image-object-comparison.csv),
+[controls](signature-20261019-01-data/scalar-record-current-controls.csv).
+
+The remaining91 outcomes are35 argument-two contracts,30 unsupported pointer
+results,9 argument-one contracts,6 unresolved source/native ABI identities,
+4 image-link stops,4 actual memory bounds,1 source-field stop,1 logical-result
+layout and1 unavailable offer. All6 unresolved identities have real ELF symbols;
+the combined source/native ABI reason does not justify calling them missing
+native entries or crediting them through callers. No additional caller coverage
+is established here. Stronger native input spans andpointer-result ownership
+remain required. [Detailed refusal groups](signature-20261019-01-data/image-refusal-details.csv),
+[native symbols](signature-20261019-01-data/native-entry-symbols.csv).
+
+The repaired guest pair takes20.379seconds:353 new links/hour for staging,
+boot,execution andexport only. Preparation plus the complete batch command is
+78.659seconds:91.5 new links/hour,excluding host tool builds,the native image
+refresh andthe other comparison arm. These are bounded scoped intervals,not
+sustained throughput or per-call costs.
+[Pipeline intervals](signature-20261019-01-data/image-pipeline-throughput.csv).
+
+PoC5,mutable-worker/IRQ compatibility andcomplete pipe/allocation units remain
+open;this generic runtime repair does not close them. Disk:six obsolete raw
+image files,242,770,816 logical bytes,are retired after their earlier analyses
+andCSV extracts are verified in origin/main andactive process/symlink references
+are excluded. Two RT build roots remain below3GiB.
+[Retirement](signature-20261019-01-data/retired-images.csv).

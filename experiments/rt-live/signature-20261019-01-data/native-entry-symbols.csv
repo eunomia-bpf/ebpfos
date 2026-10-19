@@ -1,0 +1,7 @@
+function,address,symbol_type
+cmask_show,ffffffff812106d0,t
+edge_show,ffffffff81210730,t
+event_show,ffffffff81210790,t
+inv_show,ffffffff81210700,t
+pc_show,ffffffff81215490,t
+umask_show,ffffffff81210760,t

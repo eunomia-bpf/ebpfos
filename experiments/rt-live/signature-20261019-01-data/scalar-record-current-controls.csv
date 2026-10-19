@@ -1,0 +1,2 @@
+family,cases,rc,scope
+single-scalar-record ABI,36,0,host versus actual bb9c7a44d kernel header; previous old-SDK failure preserved

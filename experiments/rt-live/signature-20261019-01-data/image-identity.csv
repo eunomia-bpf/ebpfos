@@ -1,0 +1,4 @@
+artifact,bytes,sha256,kernel,parent,native_replacements,native_extra_units,scope
+vmlinux,71432080,edf9cb791a654ed0c4806e46deba785de8b5d4569e9f686d31df3352b99a2864,bb9c7a44d9f55a9b57631b3026bc56f82400014d,3612aca9912ad68cd1cb1268b7aa9da00e42d19a,1011,4,one image shared by both compiler arms and their separate native oracle boots
+arch/x86/boot/bzImage,3036160,f6064cbe03309036290d775005227c45ba119b3bb671c0de4b42c62e8896ecbe,bb9c7a44d9f55a9b57631b3026bc56f82400014d,3612aca9912ad68cd1cb1268b7aa9da00e42d19a,1011,4,one image shared by both compiler arms and their separate native oracle boots
+kernel/ebpfos/native_inline.o,19548,b5dfa1670ed1e8dace9a3b44e25bf9b1fef983dbbe196834cc1132c5d3a4287c,bb9c7a44d9f55a9b57631b3026bc56f82400014d,3612aca9912ad68cd1cb1268b7aa9da00e42d19a,1011,4,one image shared by both compiler arms and their separate native oracle boots

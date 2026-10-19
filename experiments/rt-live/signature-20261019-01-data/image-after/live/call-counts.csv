@@ -1,0 +1,9 @@
+function,version,cpu,calls
+next_signal,1,0,0
+next_signal,1,1,0
+next_signal,1,2,0
+next_signal,1,3,0
+spurious_kernel_fault_check,1,0,0
+spurious_kernel_fault_check,1,1,0
+spurious_kernel_fault_check,1,2,0
+spurious_kernel_fault_check,1,3,0

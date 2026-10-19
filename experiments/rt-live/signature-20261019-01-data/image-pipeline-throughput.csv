@@ -1,0 +1,3 @@
+version,prepare_seconds,batch_command_seconds,prepare_plus_batch_seconds,new_links,new_links_per_hour,scope
+before,50.394255,26.283472,76.677727,0,0.0,"source preparation plus shared batch including runtime build; excludes host compiler build, image refresh and other control arm"
+after,50.310476,28.348268,78.658744,2,91.53464235330277,"source preparation plus shared batch including runtime build; excludes host compiler build, image refresh and other control arm"
