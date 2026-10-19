@@ -1,0 +1,2 @@
+stage,KVM_boots,charged_ns,clock,scope
+generated observer header missing,0,54000000000,"UTC filesystem upper bound, rounded up",conservative charge for first complete preparation; not an instrumented elapsed timer

@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-pipe-current-20261019T170051Z,completed pipe diagnostic; exact analyses/key CSVs pushed; no active readers,1554,755318784,"allocated path bytes,not unique storage or net reclamation"
+results/wk-pipe-current-20261019T170051Z,completed pipe diagnostic; exact analyses/key CSVs pushed; no active readers,1380,43319296,"allocated path bytes,not unique storage or net reclamation"

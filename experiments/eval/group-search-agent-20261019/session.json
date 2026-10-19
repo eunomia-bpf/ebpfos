@@ -1,0 +1,38 @@
+{
+  "image": "/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage",
+  "files": {
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/group-flow",
+    "function-measure-real": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/measurement/function-measure",
+    "group-flow": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/group-flow",
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/controller/controller",
+    "manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/controller/function_entries.bpf.o",
+    "observer.o": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/observer-repaired/observer.o",
+    "catalog-v0.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/catalog-v0.json",
+    "catalog-v1.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/catalog-v1.json",
+    "setpriv": "/usr/bin/setpriv",
+    "tar": "/usr/bin/tar",
+    "ld.so": "/lib64/ld-linux-x86-64.so.2",
+    "v0.o": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/entry-0/4117/component/component.o",
+    "v0.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/entry-0/4117/component/fields.tsv",
+    "v1.o": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/entry-1/4117/component/component.o",
+    "v1.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/entry-1/4117/component/fields.tsv",
+    "libcap-ng.so.0": "/lib/x86_64-linux-gnu/libcap-ng.so.0",
+    "libacl.so.1": "/lib/x86_64-linux-gnu/libacl.so.1",
+    "libselinux.so.1": "/lib/x86_64-linux-gnu/libselinux.so.1",
+    "libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/sample-plan.json",
+    "known-cost.ns": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/known-cost.ns",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/plan.json"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "catalog": "catalog-v0.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 4096,
+  "timeout_seconds": 1800
+}

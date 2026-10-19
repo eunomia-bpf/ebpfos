@@ -1,0 +1,2 @@
+charged_ns,failed_first_preparation_upper_bound_ns,measured_resume_ns,clock,new_source_variants,new_linked_names,scope
+87017851339,54000000000,33017851339,first UTC filesystem upper bound; resume CLOCK_MONOTONIC,1,0,"conservative current preparation charge, not an instrumented complete round timer; historic construction and untimed source work excluded"

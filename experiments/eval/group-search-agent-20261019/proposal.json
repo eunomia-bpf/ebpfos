@@ -1,0 +1,18 @@
+{
+  "function": "groups_search",
+  "already_linked": true,
+  "scope": "global internal helper; not private per-process selection",
+  "change": "probe the first element after the original NULL/count reads; return one on a hit; retain original binary-search fallback",
+  "source_contract": "native group_info vectors are sorted before publication; the original binary search already requires this invariant",
+  "application": "unmodified GNU tar and setpriv; 4096 eight-byte files at depth16, fsuid/fsgid1000,4097 supplementary groups",
+  "controls": "first-group files, last-group files, nonmember denial and unchanged compiled version; native-only shams",
+  "rounds": 4,
+  "samples": 8,
+  "minimum_gain": 0.05,
+  "qualifying_wins": 24,
+  "future_jobs": 512,
+  "primary_copies": 3,
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "new_linked_names": 0,
+  "source_equivalence": "not proved; bounded differential workloads and unchanged verifier checks"
+}

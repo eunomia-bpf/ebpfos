@@ -1,9 +1,10 @@
 scope,verdict,previous_cause,now_admitted,interpretation
-published prefix,own,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",30,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,own,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",32,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,own,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,same-name admission crosses this prior stop; recipe effects not isolated
-published prefix,own,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,same-name admission crosses this prior stop; recipe effects not isolated
-published prefix,complete,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",36,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,own,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,2,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,complete,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",38,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,2,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,complete,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,same-name admission crosses this prior stop; recipe effects not isolated
 BusyBox in prefix,own,field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,same-name admission crosses this prior stop; recipe effects not isolated
 BusyBox in prefix,complete,field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,same-name admission crosses this prior stop; recipe effects not isolated

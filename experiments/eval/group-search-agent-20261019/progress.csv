@@ -1,0 +1,2 @@
+phase,actual_KVM_boots,error,new_linked_names
+actual attempt stopped; diagnostic retained,1,RuntimeError('named measurement failed: counted rc=4'),0

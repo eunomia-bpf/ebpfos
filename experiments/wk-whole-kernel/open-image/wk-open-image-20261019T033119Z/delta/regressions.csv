@@ -129,3 +129,19 @@ acpi_fwnode_get_parent,complete,0,0,native-boundary: source ABI differs from mat
 is_acpi_data_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
 is_acpi_data_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
 tty_termios_encode_baud_rate,complete,0,0,"memory_bounds: invalid access to map value, value_size=# off=# size=#",122,V
+device_match_acpi_handle,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+device_match_acpi_handle,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+device_match_acpi_dev,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+device_match_acpi_dev,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+device_pm_move_to_tail,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+device_pm_move_to_tail,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+to_software_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+to_software_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+software_node_get_name,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+software_node_get_name,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+software_node_unregister,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+software_node_unregister,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+is_software_node,own,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+is_software_node,complete,0,0,native-boundary: source ABI differs from matching-image FUNC_PROTO,,P
+faux_bus_init,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+faux_bus_init,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V

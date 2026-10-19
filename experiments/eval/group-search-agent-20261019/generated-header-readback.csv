@@ -1,0 +1,3 @@
+path,bytes,sha256,same_source_sdk
+/workspaces/repository/.build/wk-whole-kernel/wk-group-search-agent-20261019T180640Z/controller/sdk-headers/bpf_helper_defs.h,176025,05e718b9297813159527482b0174fcb5a3e705a4bea836cd46af206857fd3697,1
+/workspaces/repository/.build/u-overhead-task-20261019/primary/sdk-headers/bpf_helper_defs.h,176025,05e718b9297813159527482b0174fcb5a3e705a4bea836cd46af206857fd3697,1
