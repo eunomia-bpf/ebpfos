@@ -96,3 +96,13 @@ python3 experiments/rt-live/owner-alias/analyze.py \
   --raw results/rt-owner-alias-20261019-01 \
   --out experiments/rt-live/owner-alias-20261019-01-data
 ```
+
+Landed runtime/evidence: `346d12a52`. After push, retired 7,588
+own regular files/4 symlinks (226,826,454 logical bytes).
+All 20 core CSVs reproduce exactly from SHA/CRC-checked outputs.zip before and
+after deletion with zero new compiler/KVM calls. Input/output bundles remain;
+two RT roots remain, each below 3GB. The largest inactive RT output archive,
+prior named-source outputs.zip (1,727,687 bytes), was
+also retired after 22 exact core CSV readbacks. Its inputs.zip,analysis and
+extract remain; complete prior raw-output replay is no longer available.
+[Retirement](owner-alias-20261019-01-data/retirement.csv).
