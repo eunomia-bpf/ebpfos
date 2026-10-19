@@ -1,0 +1,3 @@
+kind,path,regular_files,symlinks,logical_bytes,allocated_bytes,pushed_evidence
+build,.build/v-entry-regression-class-20261019,191,187,27751922,28205056,b1de10d467755e936533286829fc4a635375602c
+raw,results/v-entry-regression-class-20261019,235,0,561371,1413120,b1de10d467755e936533286829fc4a635375602c
