@@ -1,0 +1,3 @@
+path,files,symlinks,logical_bytes,allocated_bytes,evidence_commit,active_readers,removed
+.build/v-entry-null-20261019,932,119,67983504,70565888,91850c8a96f4d4f9dbcc7eec318a7818113e484e,0,1
+results/v-entry-null-20261019,1714,0,2621516,9015296,91850c8a96f4d4f9dbcc7eec318a7818113e484e,0,1

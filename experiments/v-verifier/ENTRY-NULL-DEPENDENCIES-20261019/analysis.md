@@ -9,3 +9,5 @@ LLVM18 hoisted base+1/base+706 above existing NULL guards. The passthrough trial
 Inserted NULL checks,including private readers:UTF8 3→3,each bit search3→3,palette6→5;new checks0. Identities emit no machine operation;total root slots change108→107 and62→65,so no zero-cost claim is made. Cycles are unmeasured. [Host controls](controls.csv) retain undefined-operand refusals,optional NULL observations,zero-offset aliases and repeat-pass stability.
 
 The shared named pipeline switches2→0→2→0,checks10 entry-byte records and restores both entries. The ordinary userspace VT workload enters through existing Linux ioctls;no kernel fixture or direct body call is added. Palette readback checks VT state,not hardware DAC contents. UTF8 has0 observed calls. [Workload checks](runtime/workload-checks.csv) retain all384 comparisons. Principal comparison:raw `baseline/` versus `release/`;other subdirectories retain diagnostic iterations.
+
+After91850c8a9 was pushed,retired the completed owned build and raw results;[counts](retirement.csv). No canonical input was copied or removed.
