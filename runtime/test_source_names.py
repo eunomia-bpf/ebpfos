@@ -3,10 +3,53 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from runtime.source_names import source_manifest, missing_source_providers
+from runtime.source_names import source_manifest, missing_source_providers, extend_source_manifest, resolve_source_manifest
 
 
 class SourceNameTests(unittest.TestCase):
+    def test_manifest_move_keeps_relative_source_and_build_targets(self):
+        roots=[dict(id=4,function='root',source='revised.c',
+                    source_build='../native',source_command='sub/.root.o.cmd'),
+               dict(id=8,function='peer',source='/already/peer.bc.gz')]
+        resolved=resolve_source_manifest(roots,Path('/original/manifest'))
+        self.assertEqual(resolved[0],dict(roots[0],source='/original/manifest/revised.c',
+                                         source_build='/original/native'))
+        self.assertEqual(resolved[1],roots[1])
+        self.assertEqual(roots[0]['source_build'],'../native')
+
+    def test_unavailable_native_calls_request_source_not_permission(self):
+        def refusal(caller, callee, admitted=False):
+            return dict(function=caller, verdict=dict(
+                load_verification='admitted' if admitted else 'verifier_failure',
+                load_verifier_message='calling kernel function '+callee+' is not allowed'))
+        rows=[refusal('root','alloc'),refusal('root','alloc'),
+              refusal('root','root'),refusal('root','stale',True),
+              refusal('alloc','next'),refusal('foreign','unselected'),
+              dict(function='root',diagnostic='calling kernel function diagnostic is not allowed')]
+        self.assertEqual(missing_source_providers(['root'],rows),
+                         [dict(function='alloc',callers=['root'])])
+
+    def test_explicit_versions_and_sparse_ids_survive_provider_extension(self):
+        roots=[dict(id=4,function='root',source='revised.c',source_command='sub/.root.o.cmd'),
+               dict(id=19,function='peer',source='peer.bc.gz',custom={'version':2})]
+        failures=[dict(function='root',verdict=dict(load_verification='verifier_failure',
+            load_verifier_message='calling kernel function alloc is not allowed'))]
+        provider=dict(id=1,function='alloc',source='/configured/alloc.c',source_build='/native')
+        with patch('runtime.source_names.source_manifest',return_value=[provider.copy()]) as resolve:
+            rows,requests=extend_source_manifest(roots,failures,Path('/native'),Path('/configured'))
+        self.assertEqual(rows[:2],roots)
+        self.assertEqual(rows[2],dict(provider,id=20))
+        self.assertEqual(requests,[dict(function='alloc',callers=['root'])])
+        self.assertEqual(roots[0]['source'],'revised.c')
+        self.assertEqual(provider['id'],1)
+        resolve.assert_called_once_with(['alloc'],Path('/native'),Path('/configured'))
+
+    def test_explicit_manifest_without_new_provider_needs_no_archive_scan(self):
+        roots=[dict(id=7,function='root',source='variant.c')]
+        with patch('runtime.source_names.source_manifest') as resolve:
+            self.assertEqual(extend_source_manifest(roots,[],Path('.'),Path('.')),(roots,[]))
+        resolve.assert_not_called()
+
     def test_missing_provider_wave_is_scoped_deduplicated_and_nonrecursive(self):
         def refused(caller, callee, load='libbpf_failure'):
             return dict(function=caller, verdict=dict(load_verification=load,

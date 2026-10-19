@@ -1,0 +1,4 @@
+function,callers,compiled,load,reason
+alloc_fd,get_unused_fd_flags,True,verifier_failure,R1 must be referenced or trusted
+folio_wait_bit_common,__folio_lock,True,libbpf_failure,libbpf: failed to find BTF for extern '__trace_set_current_state' [162] section: -2
+kmem_cache_alloc_noprof,fasync_helper,False,not_compiled,LLVM ERROR: native-set __SCT__tp_func_kmem_cache_alloc: missing or ambiguous matching-image FUNC

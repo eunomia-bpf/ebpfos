@@ -125,7 +125,9 @@ service and reports each refusal. It publishes no entry; rollback returns
 
 For missing external bodies in a scoped component, add
 `--provider-refusals PRIOR/verified.json.gz` to the same named-source command
-with `--component-closure`. It requests one finite wave of missing externs
+with `--component-closure`. Both `--functions-file` and explicit `--manifest`
+inputs use it. It requests one finite wave of missing externs or native calls
+rejected as “calling kernel function F is not allowed”
 reported for the named callers, resolves their original configured C owners,
 and runs the same compile, complete verification, checked provider join and
 entry switch stages. The added names and callers are recorded in
@@ -2973,3 +2975,10 @@ semantics as the named batch entry: ordinary traffic runs continuously on CPU1
 in both matched guests,drains after the last command,andits exit status is
 checked. Repeated `--workload-file` arguments install any application files that
 script needs. This forwarding adds no per-function setup or call-path work.
+
+Explicit source-version manifests retain their existing entries and IDs when
+`--provider-refusals` adds configured-C providers. Supply `--native-build` and
+`--source-tree` for those original bodies; relative source/build paths stay
+bound to the original manifest. This requests compilation, not permission to
+call the refused native function. The compiler, full verifier, source/ABI join
+and execution-context checks remain mandatory. [Scoped manifest replay](../rt-live/manifest-providers-20261019-01-analysis.md).

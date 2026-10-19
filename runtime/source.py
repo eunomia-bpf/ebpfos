@@ -300,7 +300,7 @@ def main():
                         help='real retained inline definitions for both lowering and entry preparation')
     parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU callees and link current-image verified providers from this cut, then verify complete graphs')
     parser.add_argument('--provider-refusals',type=Path,action='append',default=[],
-                        help='prior source verified.json[.gz]; add one finite wave of missing externs of the named callers as real source providers (needs --functions-file --component-closure)')
+                        help='prior source verified.json[.gz]; add one finite wave of unavailable native calls as real source providers (needs --component-closure --native-build --source-tree)')
     parser.add_argument('--source-scopes',type=Path,
                         help='explicit source-derived scope contracts; uses sibling source-context.so')
     parser.add_argument('--jobs',type=int,default=2)
@@ -317,23 +317,31 @@ def main():
     for directory in [args.work,args.out]:directory.mkdir(parents=True,exist_ok=True)
     phases=['compile','verify','prepare','run'];first=phases.index(args.from_phase);last=phases.index(args.through)
     if first>last:parser.error('--from-phase follows --through')
-    if args.provider_refusals and not(args.functions_file and args.component_closure):
-        parser.error('--provider-refusals needs --functions-file --component-closure')
-    if args.functions_file:
+    if args.provider_refusals and not args.component_closure:
+        parser.error('--provider-refusals needs --component-closure')
+    if args.functions_file or args.provider_refusals:
+        original_manifest=args.manifest
         args.manifest=args.out/'named-source-manifest.json.gz'
         if first==0:
             if not args.native_build or not args.source_tree:
-                parser.error('--functions-file compilation needs --native-build and --source-tree')
-            from runtime.source_names import source_manifest, missing_source_providers
-            names=[line.strip()for line in args.functions_file.read_text().splitlines()
-                   if line.strip()and not line.lstrip().startswith('#')]
+                parser.error('named/provider compilation needs --native-build and --source-tree')
+            from runtime.source_names import source_manifest, missing_source_providers, extend_source_manifest, resolve_source_manifest
+            if args.functions_file:
+                names=[line.strip()for line in args.functions_file.read_text().splitlines()
+                       if line.strip()and not line.lstrip().startswith('#')]
+            else:
+                rows=resolve_source_manifest(read(original_manifest),original_manifest.parent)
             if args.provider_refusals:
                 failures=[]
                 for path in args.provider_refusals:failures.extend(read(path))
-                providers=missing_source_providers(names,failures)
+                if args.functions_file:
+                    providers=missing_source_providers(names,failures)
+                    names.extend(row['function']for row in providers)
+                else:
+                    rows,providers=extend_source_manifest(rows,failures,args.native_build,args.source_tree)
                 packed(args.out/'source-provider-requests.json.gz',providers)
-                names.extend(row['function']for row in providers)
-            packed(args.manifest,source_manifest(names,args.native_build,args.source_tree))
+            if args.functions_file:rows=source_manifest(names,args.native_build,args.source_tree)
+            packed(args.manifest,rows)
     # Entry preparation and switching consume verified triples. They need no
     # source compiler/catalog setup, which may already have been retired.
     wk=configure(args)if first<=1 else None

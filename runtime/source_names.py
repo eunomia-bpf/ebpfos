@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def missing_source_providers(names, failures):
-    """One finite wave from selected callers' actual missing-extern stops.
+    """One finite wave from selected callers' unavailable native-call stops.
 
     These are source requests, not native registrations or admission claims.
     The ordinary archive intake, compiler, full load and ABI join still apply.
@@ -22,11 +22,36 @@ def missing_source_providers(names, failures):
         if verdict.get('load_verification') == 'admitted':
             continue
         reason = verdict.get('load_verifier_message', '')
-        for name in re.findall(r"failed to find BTF for extern '([^']+)'", reason):
+        unavailable = re.findall(r"failed to find BTF for extern '([^']+)'", reason)
+        unavailable += re.findall(r'calling kernel function (\S+) is not allowed', reason)
+        for name in unavailable:
             if name not in selected:
                 providers[name].add(row['function'])
     return [dict(function=name, callers=sorted(callers))
             for name, callers in sorted(providers.items())]
+
+
+def extend_source_manifest(rows, failures, build, source_tree):
+    """Retain explicit source versions and IDs while requesting real providers."""
+    providers = missing_source_providers([row['function'] for row in rows], failures)
+    result = [dict(row) for row in rows]
+    if providers:
+        added = source_manifest([row['function'] for row in providers], build, source_tree)
+        last = max((int(row['id']) for row in rows), default=0)
+        for index, row in enumerate(added, last + 1):
+            row['id'] = index
+        result.extend(added)
+    return result, providers
+
+
+def resolve_source_manifest(rows, directory):
+    """Move a manifest without retargeting relative source or Kbuild inputs."""
+    result = [dict(row) for row in rows]
+    for row in result:
+        for key in ['source', 'source_build']:
+            if key in row:
+                row[key] = str((Path(directory) / row[key]).resolve())
+    return result
 
 
 def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
