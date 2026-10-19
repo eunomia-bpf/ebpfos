@@ -1,0 +1,13 @@
+repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,native_result_min,native_result_max,compiled_result_min,compiled_result_max,sampled_result_sets_equal
+repeat-00,proc_tgid_stat,busybox,0,0,0,1,1,128393,7850,-120543,0.06114040485073174,1,1,1,1,0,0,0,0,0,1
+repeat-00,vmstat_cpu_down_prep,busybox,0,3,0,1,1,3650,2000,-1650,0.547945205479452,3,0,0,0,0,0,0,0,0,1
+repeat-00,proc_tgid_stat,busybox,8,0,0,1,1,6780,9470,2690,1.396755162241888,1,1,1,1,0,0,0,0,0,1
+repeat-00,vmstat_cpu_down_prep,busybox,8,3,0,1,1,3250,44001,40751,13.538769230769232,3,0,0,0,0,0,0,0,0,1
+repeat-00,proc_tgid_stat,busybox,16,0,0,1,1,7700,9671,1971,1.255974025974026,1,1,1,1,0,0,0,0,0,1
+repeat-00,vmstat_cpu_down_prep,busybox,16,3,0,1,1,3430,5051,1621,1.472594752186589,3,0,0,0,0,0,0,0,0,1
+repeat-01,proc_tgid_stat,busybox,0,0,0,1,1,8800,112363,103563,12.768522727272726,1,1,1,1,0,0,0,0,0,1
+repeat-01,vmstat_cpu_down_prep,busybox,0,3,0,1,1,5450,4270,-1180,0.7834862385321101,3,0,0,0,0,0,0,0,0,1
+repeat-01,proc_tgid_stat,busybox,8,0,0,1,1,6280,6050,-230,0.9633757961783439,1,1,1,1,0,0,0,0,0,1
+repeat-01,vmstat_cpu_down_prep,busybox,8,3,0,1,1,4350,3500,-850,0.8045977011494253,3,0,0,0,0,0,0,0,0,1
+repeat-01,proc_tgid_stat,busybox,16,0,0,1,1,6090,6430,340,1.0558292282430213,1,1,1,1,0,0,0,0,0,1
+repeat-01,vmstat_cpu_down_prep,busybox,16,3,0,1,1,4590,5111,521,1.113507625272331,3,0,0,0,0,0,0,0,0,1

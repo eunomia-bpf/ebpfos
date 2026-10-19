@@ -985,3 +985,14 @@ same static root size and100/100ns fixture body medians. Keep both copies,
 user-loop/entry/exit work and unmatched mutable kernel state explicit rather
 than subtracting these different brackets into a binding price. The newly
 refused legal-NULL wrapper remains an unpriced native functional control.
+
+The [two-root continuation](../../experiments/eval/overhead/scale-arrivals-boundary/analysis.md)
+retains24 actual parent/helper records from96 checked KVM windows. Its first
+summary grouped different roots together by child-call count; include the root
+function in that grouping key. proc_tgid_stat and vmstat_cpu_down_prep have
+different helper work and cannot share one median merely because both call a
+helper once. Root-specific residuals reverse between copies, and a128393ns
+native formatter outlier spends126643ns inside its helper while a44001ns
+compiled CPU-offline outlier spends42411ns outside the observed cancellation
+helper. Keep both observed causes and unexplained delays; neither a small root
+nor subtracting its traced helper establishes a production binding price.

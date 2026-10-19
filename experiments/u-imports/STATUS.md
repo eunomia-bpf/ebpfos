@@ -1,6 +1,8 @@
 # U — generic effect compiler rules
 
 
+[RQ2 helper diagnostic](../eval/overhead/scale-arrivals-boundary/analysis.md):4 KVM boots/96 checked windows,24 actual parent/helper records,zero observer recursion loss. Root-specific summaries retain real formatter/cancellation work and unexplained delays;no binding-only price. Main comparisons44 boots/948 windows,coverage185/266. Source annotations+0.
+
 [RQ2 new retained bodies](../eval/overhead/scale-arrivals/analysis.md):29 newly available WK bodies,23 emitted/active/restored,19 new common-class prices. Eight KVM boots/192 matching workload windows,54347 call samples/zero observer recursion loss;96 native/JIT roots inspected. Union185/266 common,191 sampled,205 active across separate protocols;81 unpriced. Main comparisons40 boots/852 passing windows;pilots/refusals separate. Source annotations+0.
 [RQ2 NULL-join repair](../eval/overhead/task-null-contract/analysis.md): a legal
 settimeofday(NULL,NULL) call traps in the frozen compiled wrapper. Generic

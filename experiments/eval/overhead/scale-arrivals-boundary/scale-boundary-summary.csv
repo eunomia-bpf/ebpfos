@@ -1,0 +1,9 @@
+repeat,function,form,child_calls,retained,parent_median_ns,child_median_ns,other_observed_median_ns
+repeat-00,proc_tgid_stat,compiled,1,3,9470,6880,2590
+repeat-00,proc_tgid_stat,native,1,3,7700,6240,1480
+repeat-00,vmstat_cpu_down_prep,compiled,1,3,5051,1590,2380
+repeat-00,vmstat_cpu_down_prep,native,1,3,3430,1700,1550
+repeat-01,proc_tgid_stat,compiled,1,3,6430,5020,1470
+repeat-01,proc_tgid_stat,native,1,3,6280,4770,1520
+repeat-01,vmstat_cpu_down_prep,compiled,1,3,4270,1920,2210
+repeat-01,vmstat_cpu_down_prep,native,1,3,4590,2830,1910

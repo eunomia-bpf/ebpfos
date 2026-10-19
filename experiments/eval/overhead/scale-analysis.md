@@ -10,6 +10,12 @@ use actual syscall words and checked fixed user-page contents; arbitrary mutable
 kernel objects remain unmatched. These descriptive body/callee spans do not
 establish a causal compiler tax for every source input.
 
+The [two-root call-tree diagnostic](scale-arrivals-boundary/analysis.md) adds
+four boots/96 matching windows, taking the main comparison/diagnostic total to
+44 boots/948 windows. Its 24 records distinguish the process formatter's real
+callee work from CPU-offline cancellation and retain unexplained outliers.
+Residual rankings change between repeats; they are not isolated binding prices.
+
 The [newly available body comparison](scale-arrivals/analysis.md) adds 19
 file, pipe and memory functions from 29 new retained WK bodies. All 23 emitted
 versions activate and restore; eight KVM boots pass 192 windows and retain 54,347

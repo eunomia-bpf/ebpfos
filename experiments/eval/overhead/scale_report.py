@@ -223,14 +223,14 @@ def main():
         write(a.out/'scale-boundary-samples.csv', boundaries, list(boundaries[0]))
         grouped = collections.defaultdict(list)
         for r in boundaries:
-            if r['context_switched'] == '0': grouped[r['repeat'],r['form'],int(r['child_calls'])].append(r)
+            if r['context_switched'] == '0': grouped[r['repeat'],r['function'],r['form'],int(r['child_calls'])].append(r)
         summary = []
-        for (repeat,form,child_calls), values in sorted(grouped.items()):
-            summary.append(dict(repeat=repeat,form=form,child_calls=child_calls,retained=len(values),
+        for (repeat,function,form,child_calls), values in sorted(grouped.items()):
+            summary.append(dict(repeat=repeat,function=function,form=form,child_calls=child_calls,retained=len(values),
                 parent_median_ns=statistics.median(int(r['ns']) for r in values),
                 child_median_ns=statistics.median(int(r['child_ns']) for r in values),
                 other_observed_median_ns=statistics.median(int(r['other_observed_ns']) for r in values)))
-        write(a.out/'scale-boundary-summary.csv', summary, ['repeat','form','child_calls','retained','parent_median_ns','child_median_ns','other_observed_median_ns'])
+        write(a.out/'scale-boundary-summary.csv', summary, ['repeat','function','form','child_calls','retained','parent_median_ns','child_median_ns','other_observed_median_ns'])
     aggregate = collections.defaultdict(collections.Counter)
     counters = ['entries','exits','selected','completed','overwritten','unpaired','migrated','read_failed','omitted','retained']
     for r in counts:
