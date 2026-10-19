@@ -1,0 +1,8 @@
+role,path,sha256
+borrowed loop compiler,/workspaces/repository/.build/p-native-permissions-20261019/rcu-field-duty/compiler/loop-counts.so,48eec94f418a2d012beab8c3bca68b751ccfa6fb7967dbc489a34ab0faf05699
+rebuilt current loop compiler,/workspaces/repository/.build/v-tty-bounds-20261019/loop-counts.so,558762e228f33390a02e7158681c1332716f317d47fe164ef0080b9f0933d70a
+shared terminal client,/workspaces/repository/.build/v-tty-bounds-20261019/terminal-speeds,c7a493fddafab9c6cbbd4eb205283e67c9397c5cd69ba57198c91bb7a83b9228
+shared workload,/workspaces/repository/.build/v-tty-bounds-20261019/terminal-speeds.sh,360d577febe36b0e75976029fd1551076be91e8f8577d94935a45e5a10d00a7d
+unchanged landed compiler source,/workspaces/repository/tools/componentizer/idioms/bounded_loop_callbacks.h,da1e19d7481bbca65715f33d00404d3c2f3dcd818a666aaa04171c2823a50bdd
+unchanged landed compiler source,/workspaces/repository/tools/componentizer/idioms/returning_loop_steps.h,6eae88bef252312df4cb198212ebe25ba31797be455437caf10652b7ebbb9607
+unchanged landed compiler source,/workspaces/repository/tools/componentizer/idioms/constant_loop_counts.cpp,7b12c89c7573b2bb7b331adcd318be2b70727613ac7b0fc50ae10e92ec0327dc

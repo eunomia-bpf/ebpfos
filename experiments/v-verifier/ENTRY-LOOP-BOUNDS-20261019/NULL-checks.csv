@@ -1,0 +1,15 @@
+arm,root,added_ir_comparisons,added_ir_conditional_branches,added_ir_terminal_calls,address_dependencies,argument_checks_before_scopes,function,inserted_checks,iterator_failure_releases,null_contract_conflicts,proven_nonnull_uses,runtime_cycles,sunk_address_computations,unresolved_iterator_failures
+before,tty_termios_encode_baud_rate,0,0,0,0,0,tty_termios_encode_baud_rate,0,0,0,31,,0,0
+before,tty_termios_encode_baud_rate,0,0,0,12,0,tty_termios_encode_baud_rate.bounded.step,0,0,0,61,,1,0
+before,tty_termios_encode_baud_rate,2,2,2,3,0,tty_termios_encode_baud_rate.bounded.callback,2,0,0,5,,0,0
+before,amd_pmu_lbr_hw_config,0,0,0,0,0,amd_pmu_lbr_hw_config,0,0,0,13,,0,0
+before,amd_pmu_lbr_hw_config,2,2,2,9,0,amd_pmu_lbr_hw_config.bounded.step,2,0,0,33,,1,0
+before,amd_pmu_lbr_hw_config,1,1,1,1,0,amd_pmu_lbr_hw_config.bounded.callback,1,0,0,1,,0,0
+before,amd_pmu_lbr_hw_config,0,0,0,0,0,__ebpfos_scalar_computation.amd_pmu_lbr_hw_config.bounded.step,0,0,0,0,,0,0
+after,tty_termios_encode_baud_rate,0,0,0,0,0,tty_termios_encode_baud_rate,0,0,0,31,,0,0
+after,tty_termios_encode_baud_rate,0,0,0,12,0,tty_termios_encode_baud_rate.bounded.step,0,0,0,61,,1,0
+after,tty_termios_encode_baud_rate,2,2,2,3,0,tty_termios_encode_baud_rate.bounded.callback,2,0,0,5,,0,0
+after,amd_pmu_lbr_hw_config,0,0,0,0,0,amd_pmu_lbr_hw_config,0,0,0,13,,0,0
+after,amd_pmu_lbr_hw_config,2,2,2,9,0,amd_pmu_lbr_hw_config.bounded.step,2,0,0,33,,1,0
+after,amd_pmu_lbr_hw_config,1,1,1,1,0,amd_pmu_lbr_hw_config.bounded.callback,1,0,0,1,,0,0
+after,amd_pmu_lbr_hw_config,0,0,0,0,0,__ebpfos_scalar_computation.amd_pmu_lbr_hw_config.bounded.step,0,0,0,0,,0,0

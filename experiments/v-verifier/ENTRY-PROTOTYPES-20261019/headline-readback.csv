@@ -1,0 +1,4 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+13184,lookup_one_common,fs,kernel-src/fs/namei.c,False,True,False,False,V-ENTRY-PROTOTYPES-20261019-after
+11414,shmem_create,mm,kernel-src/mm/shmem.c,False,False,False,True,V-ENTRY-PROTOTYPES-20261019-after
+13900,simple_setattr,fs,kernel-src/fs/libfs.c,False,True,True,False,V-ENTRY-PROTOTYPES-20261019-after

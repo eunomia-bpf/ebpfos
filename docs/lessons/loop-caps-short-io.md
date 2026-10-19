@@ -452,3 +452,5 @@ errors in separate native/compiled guests but records zero replacement calls:
 the individual body differential and cycle cost remain unmeasured. The function
 was already in the linked-name union,so this regression repair adds no headline
 name.
+
+The October19 [whole map-bound regression refresh/CSVs](../../experiments/v-verifier/ENTRY-LOOP-BOUNDS-20261019/analysis.md) adds tty_termios_encode_baud_rate to the AMD loss. Its frozen callback accesses offset248 in a248-byte map. Both current pipelines already admit both exact cached inputs;do not attribute that recovery to the interval codec alone. The rebuilt codec retains two umin(index,30) tty reloads and the existing umin(index,19) AMD reload. Shared switching retains both old links and observes64 compiled tty calls with160 native-matching speed readbacks;no new name or loop-completion cap is introduced.

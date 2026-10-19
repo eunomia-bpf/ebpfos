@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,tty_termios_encode_baud_rate,linked,current_image_verified,0,True,1
+0,amd_pmu_lbr_hw_config,linked,current_image_verified,0,True,1
+1,amd_pmu_lbr_hw_config,unlinked,resident,0,True,0
+1,tty_termios_encode_baud_rate,unlinked,resident,0,True,0

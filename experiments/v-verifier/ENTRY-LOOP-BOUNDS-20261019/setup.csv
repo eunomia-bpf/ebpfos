@@ -1,0 +1,3 @@
+attempt,result,raw
+stty saved-settings wrapper,native/inactive compiled workload rc1;no differential credit,after/runtime-initial/
+five-column successful client,API/workload passed;common CSV extractor counted0;final client uses shared four-column records,after/runtime-five-column/
