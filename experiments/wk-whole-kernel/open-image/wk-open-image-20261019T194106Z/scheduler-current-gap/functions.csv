@@ -385,7 +385,7 @@ dequeue_entities,0,0,0,0,0,,,,current per-function verifier/artifact receipt
 remove_entity_load_avg,1,0,0,0,1,other: # is ptr_<type> invalid negative access: off=-#,V,other: # is ptr_<type> invalid negative access: off=-#,current per-function verifier/artifact receipt
 sched_balance_find_dst_cpu,1,0,0,0,1,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,pointer_provenance: Possibly NULL pointer passed to trusted arg1,current per-function verifier/artifact receipt
 choose_idle_cpu,1,1,1,1,0,,,,current per-function verifier/artifact receipt
-select_idle_core,1,1,1,0,1,historical link refusal: entry_check,RT/P,native-entry: emitted_native_contract_argument_2,"current load admitted; earlier separate-artifact RT refusal, not a new link attempt"
+select_idle_core,1,1,1,1,0,,,,current per-function verifier/artifact receipt
 cpu_util,1,0,0,0,1,"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,"memory_bounds: invalid access to map value, value_size=# off=# size=#",current per-function verifier/artifact receipt
 __sched_balance_update_blocked_averages,1,0,0,0,1,ownership: # must be referenced or trusted,U,ownership: # must be referenced or trusted,current per-function verifier/artifact receipt
 sched_balance_rq,1,0,0,0,1,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",current per-function verifier/artifact receipt

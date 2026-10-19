@@ -5,6 +5,19 @@ from pathlib import Path
 import linked_coverage as coverage
 
 class LaneUnion(unittest.TestCase):
+    def test_one_protocol_runtime_refusal_keeps_other_checked_cohorts(self):
+        original=coverage.checked_cohort
+        bad=coverage.ROOT/'experiments/u-imports/union-pointer-writers-20261018/live/live'
+        def refused(path):
+            if path==bad:raise RuntimeError('rollback history depth differs')
+            return original(path)
+        with patch.object(coverage,'checked_cohort',refused):data=coverage.collect()
+        pending=[r for r in data['pending']if r['source']==str((bad/'functions.csv').relative_to(coverage.ROOT))]
+        self.assertTrue(any('rollback history depth differs'in r['detail']for r in pending))
+        names={r['function']for r in data['ledger']}
+        self.assertTrue({'bpf_cpumask_clear_cpu','bpf_cpumask_set_cpu'}<=names)
+        self.assertGreaterEqual(data['sources'][0]['linked_functions'],2481)
+
     def test_memory_path_price_excludes_counted_arm_and_retains_natural_path_scope(self):
         source=coverage.ROOT/'experiments/eval/mprotect-path-cost-20261019'
         value=coverage.memory_path_call_cost(source)

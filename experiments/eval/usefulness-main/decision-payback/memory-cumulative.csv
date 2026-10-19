@@ -1,0 +1,2 @@
+cumulative_measured_charge_seconds,kept_projected_credit_seconds,fixed_horizon,linear_minimum_horizon_at_kept_rate,whole_observed_study_wall_seconds,scope
+61.843874719,32.0082,5000,9661,1377.016537466,"cumulative charge is sum of both rounds,not an additional fee;whole study wall overlaps these charges;no overall research-net-profit claim"

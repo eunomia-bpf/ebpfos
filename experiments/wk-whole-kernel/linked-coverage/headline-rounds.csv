@@ -1,5 +1,5 @@
 before_reference,after_reference,before_linked,after_linked,linked_gained,linked_lost,before_witnessed,after_witnessed,witnesses_gained,witnesses_lost
-9eb98a497e6a297bc6eb499863a0c6458dead8b3,current checked receipts,3695,3696,1,0,279,279,0,0
+72c8ca0cd52dc2c4f2431fee9670adefdcc7dde4,current checked receipts,3696,3699,3,0,279,281,2,0
+9eb98a497e6a297bc6eb499863a0c6458dead8b3,72c8ca0cd52dc2c4f2431fee9670adefdcc7dde4,3695,3696,1,0,279,279,0,0
 84c70f4c9472940b324ee02d94c93aa6933a81a9,9eb98a497e6a297bc6eb499863a0c6458dead8b3,3688,3695,7,0,278,279,1,0
 de22600c3b36e6472a506f2bb228cdb1ca3de64b,84c70f4c9472940b324ee02d94c93aa6933a81a9,3686,3688,2,0,276,278,2,0
-fab9fe1c5dbe31d89eac7d3a2434b30d29aefcb7,de22600c3b36e6472a506f2bb228cdb1ca3de64b,3683,3686,3,0,274,276,2,0

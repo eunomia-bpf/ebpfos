@@ -1,0 +1,4 @@
+function,lane,witnessed,source_receipts
+bpf_cpumask_clear_cpu,V,True,V-ENTRY-RECORD-BOUNDS-20261019-after;V-ENTRY-RECORD-BOUNDS-20261019-first-after
+bpf_cpumask_set_cpu,V,True,V-ENTRY-RECORD-BOUNDS-20261019-after;V-ENTRY-RECORD-BOUNDS-20261019-first-after
+select_idle_core,P,False,P-entry-middle-20261019-after

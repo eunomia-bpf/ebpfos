@@ -24,10 +24,12 @@ Before all primary prices,the [plan](plan.json) sets only the outer guest wall t
 
 The first frozen standalone replay omits the common pipeline checker's dynamic `runtime.transactions` import and raises ModuleNotFoundError,withzero compiler/KVM calls. Its actual compressed refusal isretained as `packed-table-replay-initial-missing-transactions.log.gz`. Including the exact existing transaction reader in the bundle reproduces [all11 pilot table parts](packed-replay.csv) fromthe two original packed runtime guest outputs. The checker andraw inputs areunchanged;this isreader dependency closure,not a weaker check.
 <!-- SCAN HEAVY SUMMARY -->
-Completed probe-free pairs: **0/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Observed KVM boots: 5, including two native-default compatibility boots (one failed) and 1 interrupted primary copies without exit/output receipts; pilots and interruptions are not primary prices.
+Completed probe-free pairs: **0/3**. [Actual decisions](main-intake.csv), [all default/control attempts](setup-refusals.csv), [all query totals](functional.csv), [ordinary loops](ordinary-contrasts.csv), [worker API walls](selection-costs.csv), [future choices](future.csv). Completed or interrupted KVM boots: 6, including two native-default compatibility boots (one failed), 1 unpaired guest exports and 1 interrupted primary copies without exit/output receipts. Still-running guests are excluded; pilots, unpaired arms and interruptions are not primary prices.
 
 The 32-scan cohort is separate from the historical eight-scan population. No new source proposal, target or linked name is counted. Complete paired application wall, ordinary 128-cycle mmap/read/munmap loops and cooperative APIs retain separate CLOCK_MONOTONIC_RAW scopes; isolated binding/pause, private inner-helper selection, independent mutable algorithms and net research profit remain unproved.
 <!-- END SCAN HEAVY SUMMARY -->
+
+
 
 
 
@@ -47,3 +49,9 @@ Completed priced pairs:0/3;corrected counted pilot passes. Runtime native/compil
 Prices are complete paired application windows;[ordinary mapping cycles](ordinary-contrasts.csv) and[selection API walls](selection-api.csv) remain separate,all CLOCK_MONOTONIC_RAW. Ordinary rows contain128 cycles/256 syscalls,not128 syscalls. Counted-pilot prices are not primary estimates. All source/callee/native boundary limitations above remain.0 newlinked names;all-eBPF closure,private inner-helper process selection,isolated binding/pause andmutable algorithms remain unproved.
 
 <!-- END CURRENT KVM READBACK -->
+
+<!-- UNPAIRED NATIVE BASELINE -->
+The first surviving primary native arm (`priced-2`) completes **20,320 SQLite CLI jobs /1,341,120 checked queries**, including all 10,000 future native pairs. [Functional baseline](unpaired-native-functional.csv),[native-only windows](unpaired-native-windows.csv),[packed member readback](unpaired-native-readback.csv) retain the immutable database hash, zero application/control errors and actual source version0 in both groups. All five policy labels in this native guest are native controls. This native-only readback receives zero paired price, gain or keep credit; the study reports paired decisions separately. Raw:`results/wk-sqlite-scan-heavy-agent-20261019T202539Z/priced-2/native-output.tar.gz` and`results/wk-sqlite-scan-heavy-agent-20261019T202539Z/unpaired-native-readback.json.gz`. No new guest or compiler is started by this readback.
+<!-- END UNPAIRED NATIVE BASELINE -->
+
+During the long primary trial, [inactive WK raw retirement](inactive-raw-retirement.csv) removes eleven older scoped corpora, largest first: 37031936 allocated regular-file path bytes after each primary analysis andkey data matched origin/main andno active reader remained. Individual removal receipts arecompressed under this active raw root as `retired-*.json.gz`;the source analyses carry their own retirement notices andcommitted extracts. The two newest full corpora,active census/SQLite build inputs andcanonical assets remain. Path allocations are not net reclaimed bytes.0newcompiler/KVM calls.

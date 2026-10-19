@@ -1,6 +1,6 @@
 cause,functions,owner
 btf_prototype: native argument pointee must be scalar or a scalar-only struct,90,V
-historical link refusal: entry_check,44,RT/P
+historical link refusal: entry_check,43,RT/P
 ownership: # must be referenced or trusted,33,U
 other: # type=scalar expected=fp,20,V
 historical link refusal: missing_native_entry,19,RT/P

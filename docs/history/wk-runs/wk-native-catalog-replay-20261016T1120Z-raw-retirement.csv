@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-native-catalog-replay-20261016T1120Z,inactive published native-catalog replay raw;all existing analysis/data artifacts exactly pushed,32,827392,"allocated path bytes,not unique storage or net reclamation"

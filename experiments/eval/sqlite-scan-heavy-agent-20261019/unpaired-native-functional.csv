@@ -1,0 +1,3 @@
+run,arm,group,units_per_CLI_job,CLI_jobs,queries,future_CLI_jobs,ordinary_cycles,ordinary_syscalls,successful_control_API_requests,errors,source_version_in_all_jobs,paired_price_credit
+priced-2,native,0,32,10160,325120,10000,1280,2560,10170,0,0,0
+priced-2,native,1,100,10160,1016000,10000,1280,2560,10170,0,0,0

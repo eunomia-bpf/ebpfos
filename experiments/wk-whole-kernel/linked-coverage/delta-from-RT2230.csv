@@ -333,6 +333,8 @@ addition,bp_constraints_is_locked,False,False,False,P-binding-tail-20261018;RT-n
 addition,bpf_allow_tail_call_in_subprogs,False,False,False,P-ignored-imports-20261019;P-readonly-imports-20261019;P-record-imports-20261019;P-scalar-rollout-20261019;P-value-imports-20261019,former RT2230 headline
 addition,bpf_attach_type_to_tramp,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
 addition,bpf_cpumask_any_distribute,False,False,False,RT-batch-38,former RT2230 headline
+addition,bpf_cpumask_clear_cpu,False,False,False,V-ENTRY-RECORD-BOUNDS-20261019-after;V-ENTRY-RECORD-BOUNDS-20261019-first-after,former RT2230 headline
+addition,bpf_cpumask_set_cpu,False,False,False,V-ENTRY-RECORD-BOUNDS-20261019-after;V-ENTRY-RECORD-BOUNDS-20261019-first-after,former RT2230 headline
 addition,bpf_cpumask_weight,False,False,False,RT-batch-38,former RT2230 headline
 addition,bpf_disable_instrumentation,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_dummy_read,False,False,False,WK-entry-abi-refresh,former RT2230 headline
@@ -606,7 +608,7 @@ addition,filter_irq_stacks,False,False,False,RT-batch-38,former RT2230 headline
 addition,find_equiv_id,False,False,False,RT-named-erased-entry-20261018-01-data-after;RT-named-erased-entry-20261018-01-data-before,former RT2230 headline
 addition,finish_no_open,False,True,False,P-entry-rest-20261019,former RT2230 headline
 addition,first_iovec_segment,False,False,False,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019,former RT2230 headline
-addition,fixup_vdso_exception,False,False,False,P-argzero-current-20261019;P-entry-rest-20261019,former RT2230 headline
+addition,fixup_vdso_exception,False,False,False,P-argzero-current-20261019;P-entry-middle-20261019-after;P-entry-middle-20261019-before;P-entry-rest-20261019,former RT2230 headline
 addition,flush_tlb_one_kernel,False,False,False,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
 addition,flush_tlb_one_user,False,False,True,RT-named-instruction-context-20261018-01-data;RT-named-source-refresh-20261018-01-data,former RT2230 headline
 addition,fn_lastcons,False,False,False,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
@@ -1192,6 +1194,7 @@ addition,schedule_timeout_killable,False,False,False,RT-batch-38,former RT2230 h
 addition,schedule_timeout_uninterruptible,False,False,False,RT-batch-38,former RT2230 headline
 addition,select_comparison_fn,False,False,False,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019,former RT2230 headline
 addition,select_estimate_accuracy,False,True,False,RT-batch-38,former RT2230 headline
+addition,select_idle_core,True,False,False,P-entry-middle-20261019-after,former RT2230 headline
 addition,seq_put_decimal_ull,False,True,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,serial8250_em485_start_tx,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,serial8250_fifo_wait_for_lsr_thre,False,False,False,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline

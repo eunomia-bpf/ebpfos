@@ -1,0 +1,6 @@
+application,priced_decisions,keeps,gain_failures,consistency_failures,payback_failures,fixed_horizon,horizon_unit,linear_minimum_horizon_min,linear_minimum_horizon_max,decisions_with_no_positive_credit
+Bounded unlocked libsodium client,2,1,0,0,1,5000,jobs,2296,7460,0
+CPython provided credential client,3,0,0,0,3,1024,jobs,6624,8393,0
+Packaged GNU id CLI,3,0,3,3,3,1024,jobs,,,3
+Packaged Git CLI,3,0,3,3,3,256,jobs,4193739,4193739,2
+Packaged SQLite CLI 8scan/100lookup,3,0,0,3,3,10000,pairs,85955,115834,0

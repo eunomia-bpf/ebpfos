@@ -65,6 +65,10 @@ def main():
  with locked(ROOT)as phase:
   table(HERE,'retirement',records);table(HERE,'retirement-readback',[dict(exact_pushed_analyses_and_CSV_parts=len(checked),new_compiler_calls=0,new_KVM_calls=0,raw_replay_now_available=0)])
   p=HERE/'analysis.md';p.write_text(p.read_text()+'\nAfter exact origin/main readback ofall '+str(len(checked))+' analyses/key CSV parts,[retirement](retirement.csv) removes the finished build/raw. Earlier packed replay isnow historical;fresh raw replay isunavailable. Canonical assets,two full corpora andthe active census remain. Allocated path bytes arenot net storage reclamation.\n');submit_locked(ROOT,phase,[p,HERE/'retirement.csv',HERE/'retirement-readback.csv'],note='WK removed pushed completed scan-heavy SQLite build/raw:'+str(sum(r['allocated_regular_file_path_bytes']for r in records))+' allocated path bytes;all recursive analysis/CSV bytes checked,no active readers,canonical/two full corpora/active census retained.')
+ # The derived economic table reads committed CSVs only; it needs no raw or
+ # repeat guest and keeps missing/interrupted prices out of the denominator.
+ command=[sys.executable,str(ROOT/'experiments/eval/usefulness-main/decision_payback.py'),'--pin',commit]
+ subprocess.run(command,cwd=ROOT,check=True)
  s=json.loads(STATE.read_text());s.update(phase='pushed;finished scan-heavy study build/raw retired;receipt queued',rc=0);STATE.write_text(json.dumps(s));print(commit,flush=True)
 
 if __name__=='__main__':main()

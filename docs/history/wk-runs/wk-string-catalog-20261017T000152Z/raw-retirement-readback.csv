@@ -1,0 +1,2 @@
+pushed_analysis_and_CSVs,raw_directory,active_readers,new_compiler_calls,new_KVM_calls,scope
+5,results/wk-string-catalog-20261017T000152Z,0,0,0,exact origin/main byte readback before deletion;historical packed replay data remains committed;raw replay now unavailable

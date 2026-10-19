@@ -388,7 +388,6 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3928,sched_use_asym_prio,1,admitted,0,,,,,,,
 3828,schedule_tail,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,37,37,V,,,
 3734,select_fallback_rq,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',364,364,U / V,,,
-3923,select_idle_core,1,admitted,0,,,,,native_entry: argument contract unavailable,P/V,results/wk-ready-entry-round7-20261017T213730Z/prepare
 3729,select_task_rq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",173,173,U / V,,,
 4064,select_task_rq_dl,1,admitted,-13,,,551,,,,
 3889,select_task_rq_fair,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",184,184,U / V,,,

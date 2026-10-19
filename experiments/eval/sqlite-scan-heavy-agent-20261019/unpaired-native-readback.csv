@@ -1,0 +1,2 @@
+run,completed_native_KVM_exports,paired_prices_credited_by_this_reader,future_native_pairs,actual_native_CLI_jobs,exact_checked_queries,database_hash_unchanged,packed_member_byte_readbacks,new_compiler_calls,new_KVM_calls,scope
+priced-2,1,0,10000,20320,1341120,1,23,0,0,readback of already executed exported native arm only;paired prices are separate

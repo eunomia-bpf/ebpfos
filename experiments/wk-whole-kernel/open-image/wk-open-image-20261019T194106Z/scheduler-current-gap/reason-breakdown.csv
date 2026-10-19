@@ -35,7 +35,6 @@ btf_metadata: pointer store: incompatible BTF pointee,btf_metadata: pointer stor
 field_authority: pointer store: field authority missing for func## type=# off=# size=#,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1
 historical link refusal: entry_check,emit: native_register_limit,RT/P,1
 historical link refusal: entry_check,emit: physical_result_register,RT/P,1
-historical link refusal: entry_check,native-entry: emitted_native_contract_argument_2,RT/P,1
 historical link refusal: runtime_refusal,Attaching tracing programs to function 'migrate_disable' is rejected.,RT/P,1
 historical link refusal: runtime_refusal,Attaching tracing programs to function 'migrate_enable' is rejected.,RT/P,1
 historical link refusal: runtime_refusal,Caller passes invalid args into func#1 ('__wait_on_bit'),RT/P,1

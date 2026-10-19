@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-btf-finalized-cpu-image-20261016T0307Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,48,4202496,"allocated path bytes,not unique storage or net reclamation"

@@ -282,6 +282,8 @@ bdi_set_max_ratio_no_scale,11096,kernel-src/mm/page-writeback.c,False,False,Fals
 bp_constraints_is_locked,10746,kernel-src/kernel/events/hw_breakpoint.c,False,False,False,other module,P-binding-tail-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 bpf_allow_tail_call_in_subprogs,8617,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-ignored-imports-20261019;P-readonly-imports-20261019;P-record-imports-20261019;P-scalar-rollout-20261019;P-value-imports-20261019
 bpf_attach_type_to_tramp,9553,kernel-src/kernel/bpf/trampoline.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
+bpf_cpumask_clear_cpu,9953,kernel-src/kernel/bpf/cpumask.c,False,False,False,other module,V-ENTRY-RECORD-BOUNDS-20261019-after;V-ENTRY-RECORD-BOUNDS-20261019-first-after
+bpf_cpumask_set_cpu,9967,kernel-src/kernel/bpf/cpumask.c,False,False,False,other module,V-ENTRY-RECORD-BOUNDS-20261019-after;V-ENTRY-RECORD-BOUNDS-20261019-first-after
 bpf_disable_instrumentation,8490,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_dummy_read,8447,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,WK-entry-abi-refresh
 bpf_dummy_write,8448,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,WK-entry-abi-refresh
@@ -507,7 +509,7 @@ fill_mg_cmtime,13005,kernel-src/fs/stat.c,False,True,False,other module,P-bindin
 find_equiv_id,1772,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,False,False,other module,RT-named-erased-entry-20261018-01-data-after;RT-named-erased-entry-20261018-01-data-before
 finish_no_open,12787,kernel-src/fs/open.c,False,True,False,other module,P-entry-rest-20261019
 first_iovec_segment,15211,kernel-src/lib/iov_iter.c,False,False,False,other module,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019
-fixup_vdso_exception,133,kernel-src/arch/x86/entry/vdso/extable.c,False,False,False,other module,P-argzero-current-20261019;P-entry-rest-20261019
+fixup_vdso_exception,133,kernel-src/arch/x86/entry/vdso/extable.c,False,False,False,other module,P-argzero-current-20261019;P-entry-middle-20261019-after;P-entry-middle-20261019-before;P-entry-rest-20261019
 flush_tlb_one_kernel,2529,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 flush_tlb_one_user,2521,kernel-src/arch/x86/mm/tlb.c,False,False,True,other module,RT-named-instruction-context-20261018-01-data;RT-named-source-refresh-20261018-01-data
 fn_lastcons,17944,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -969,6 +971,7 @@ sched_setattr_nocheck,4539,kernel-src/kernel/sched/syscalls.c,True,False,False,s
 sched_setscheduler,4722,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 sched_setscheduler_nocheck,4724,kernel-src/kernel/sched/syscalls.c,True,False,False,scheduler logic and initialization,P-source-prototypes-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 select_comparison_fn,7830,kernel-src/kernel/trace/trace_events_filter.c,False,False,False,other module,P-entry-argument-layout-20261019;P-entry-reservations-20261019;P-entry-site-selection-20261019;P-pointer-entry-20261019;P-split-records-20261019
+select_idle_core,4501,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-entry-middle-20261019-after
 serial8250_em485_start_tx,18359,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,other module,RT-gap-batch-05
 serial8250_fifo_wait_for_lsr_thre,18357,kernel-src/drivers/tty/serial/8250/8250_port.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 serial8250_pnp_exit,18284,kernel-src/drivers/tty/serial/8250/8250_pnp.c,False,False,False,other module,RT-gap-batch-05

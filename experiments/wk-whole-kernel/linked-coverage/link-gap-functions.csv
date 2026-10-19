@@ -53,7 +53,7 @@ __pick_first_entity,runtime_refusal,KVM_link,replacement requires a scalar or vo
 __pick_last_entity,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 pick_next_task_fair,entry_check,preparation,emit: poison_control,batch-01,experiments/rt-live/link-gap-data/batch-01/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 min_vruntime_cb_rotate,entry_check,preparation,native-entry: emitted_native_contract_argument_0,batch-04,experiments/rt-live/link-gap-data/batch-04/link-outcomes.csv,prepared,,0
-select_idle_core,entry_check,preparation,native-entry: emitted_native_contract_argument_2,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,0
+select_idle_core,entry_check,preparation,native-entry: emitted_native_contract_argument_2,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 fair_server_pick_task,entry_check,preparation,emit: poison_control,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 sched_setattr_nocheck,entry_check,preparation,emit: provider logical source prototype,batch-05,experiments/rt-live/link-gap-data/batch-05/link-outcomes.csv,prepared,,1
 task_rq_unlock.4934,missing_native_entry,native_entry_report,native_symbol,,raw/native-sites-reserved629.json.gz,native_symbol,,0
@@ -1043,8 +1043,8 @@ bpf_struct_ops_map_link_fill_link_info,entry_check,preparation,emit: source_prot
 bpf_struct_ops_link_release,entry_check,preparation,emit: logical_argument_layout,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_struct_ops_map_get_next_key,entry_check,preparation,native-entry: emitted_native_contract_argument_2,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
 bpf_struct_ops_map_lookup_elem,entry_check,preparation,native-entry: emitted_native_contract_result,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
-bpf_cpumask_clear_cpu,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
-bpf_cpumask_set_cpu,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,0
+bpf_cpumask_clear_cpu,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
+bpf_cpumask_set_cpu,entry_check,preparation,native-entry: emitted_native_contract_argument_1,batch-02,experiments/rt-live/link-gap-data/batch-02/link-outcomes.csv,prepared,,1
 bpf_iter_kmem_cache,missing_native_entry,native_entry_report,outside_live_core_text,,raw/native-sites-reserved629.json.gz,outside_live_core_text,outside_live_core_text,0
 ebpfos_binding_descriptor,runtime_refusal,KVM_link,replacement requires a scalar or void result,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0
 ebpfos_binding_prog,entry_check,preparation,emit: source_prototype_layout,batch-03,experiments/rt-live/link-gap-data/batch-03/link-outcomes.csv,replacement_result_not_scalar_or_void,replacement_result_not_scalar_or_void,0

@@ -1,0 +1,2 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-btf-finalized-callback-image-20261016T1052Z,inactive published image/bootstrap raw;all four existing analysis/data artifacts exactly pushed,56,4280320,"allocated path bytes,not unique storage or net reclamation"

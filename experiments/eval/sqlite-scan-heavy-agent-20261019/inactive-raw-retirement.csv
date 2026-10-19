@@ -1,0 +1,12 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-btf-finalized-callback-image-20261016T1052Z,inactive published image/bootstrap raw;all four existing analysis/data artifacts exactly pushed,56,4280320,"allocated path bytes,not unique storage or net reclamation"
+results/wk-btf-finalized-cpu-image-20261016T0307Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,48,4202496,"allocated path bytes,not unique storage or net reclamation"
+results/wk-context-readmission-20261018T230626Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,882,19439616,"allocated path bytes,not unique storage or net reclamation"
+results/wk-current-native-exports-20261016T135856Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,203,1413120,"allocated path bytes,not unique storage or net reclamation"
+results/wk-dispatch-catalog-20261016T143517Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,48,671744,"allocated path bytes,not unique storage or net reclamation"
+results/wk-final-storage-catalog-20261016T213741Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,27,544768,"allocated path bytes,not unique storage or net reclamation"
+results/wk-formatter-catalog-20261017T005847Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,30,565248,"allocated path bytes,not unique storage or net reclamation"
+results/wk-native-catalog-replay-20261016T1120Z,inactive published native-catalog replay raw;all existing analysis/data artifacts exactly pushed,32,827392,"allocated path bytes,not unique storage or net reclamation"
+results/wk-string-catalog-20261017T000152Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,30,565248,"allocated path bytes,not unique storage or net reclamation"
+results/wk-task-agent-20261017T100419Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,3,2928640,"allocated path bytes,not unique storage or net reclamation"
+results/wk-typed-boundary-entries-20261017T211034Z,inactive scoped raw;all analyses andrecursive key CSVs exactly pushed;committed extracts retained,79,1593344,"allocated path bytes,not unique storage or net reclamation"

@@ -1,0 +1,6 @@
+run,arm,cell_label,actual_source_version,samples,upper_median_ns,minimum_ns,maximum_ns,clock,scope
+priced-2,native,native,native in both groups,32,165248861,152661037,571109551,CLOCK_MONOTONIC_RAW,"native-only control labels;no compiled gain,keep orpaired price"
+priced-2,native,unchanged,native in both groups,32,163743719,152348501,510824209,CLOCK_MONOTONIC_RAW,"native-only control labels;no compiled gain,keep orpaired price"
+priced-2,native,eager,native in both groups,32,164619618,154660749,270122137,CLOCK_MONOTONIC_RAW,"native-only control labels;no compiled gain,keep orpaired price"
+priced-2,native,per-process,native in both groups,32,162774348,155282262,222898318,CLOCK_MONOTONIC_RAW,"native-only control labels;no compiled gain,keep orpaired price"
+priced-2,native,reverse,native in both groups,32,162693078,152770960,243249984,CLOCK_MONOTONIC_RAW,"native-only control labels;no compiled gain,keep orpaired price"

@@ -456,8 +456,8 @@ def historical_rt_witnesses(paths,linked_names,observed):
             candidates&=set(linked_names)-covered
             if not candidates:continue
             functions,metrics=checked_cohort(path)
-        except (OSError,ValueError,KeyError,AssertionError)as e:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused historical witness; no execution credit',detail=type(e).__name__));continue
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused historical witness; no execution credit',detail=type(e).__name__+': '+str(e)));continue
         relative=path.relative_to(ROOT/'experiments/rt-live/image-intake-data').as_posix()
         source='RT-'+relative.replace('/','-')
         for r in functions:
@@ -589,8 +589,8 @@ def collect():
     accepted=None
     for path in sorted((ROOT/'experiments/rt-live/image-intake-data').glob('batch-*'),reverse=True):
         try:functions,metrics=checked_cohort(path)
-        except (OSError,ValueError,KeyError,AssertionError)as e:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused; no replacement of last complete cohort',detail=type(e).__name__));continue
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused; no replacement of last complete cohort',detail=type(e).__name__+': '+str(e)));continue
         accepted=path;break
     assert accepted is not None
     rt_names={r['function']for r in functions}
@@ -599,8 +599,8 @@ def collect():
     # Scoped arrival batches add names without replacing RT's common cohort.
     for path in sorted((ROOT/'experiments/rt-live/link-gap-data').glob('*/functions.csv')):
         try:ff,mm=checked_cohort(path.parent)
-        except (OSError,ValueError,KeyError,AssertionError)as e:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused RT arrival batch',detail=type(e).__name__));continue
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused RT arrival batch',detail=type(e).__name__+': '+str(e)));continue
         add('RT-gap-'+path.parent.name,'RT',path,ROOT/'experiments/rt-live/link-gap-analysis.md',
             'results/rt-link-gap-20261018-01/'+path.parent.name,ff,mm,
             [r['function']for r in ff if r.get('execution_hits','').isdigit()and int(r['execution_hits'])>0])
@@ -614,13 +614,13 @@ def collect():
             ff,mm=checked_cohort(path.parent)
             run=raw_reference(analysis.read_text())
             if run is None:raise ValueError('missing raw run citation')
-        except (OSError,ValueError,KeyError,AssertionError)as e:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused RT named source cohort',detail=type(e).__name__));continue
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused RT named source cohort',detail=type(e).__name__+': '+str(e)));continue
         add('RT-named-'+cohort,'RT',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
     for name,path,analysis in named_lane_sources(ROOT/'experiments/u-imports'):
         try:ff,mm=checked_cohort(path.parent)
-        except (OSError,ValueError,KeyError,AssertionError)as e:
-            pending.append(dict(source=str(path.relative_to(ROOT)),status='not a complete checked real-entry cohort',detail=type(e).__name__));continue
+        except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as e:
+            pending.append(dict(source=str(path.relative_to(ROOT)),status='not a complete checked real-entry cohort',detail=type(e).__name__+': '+str(e)));continue
         run=cohort_run(analysis,path,pending)
         if run is None:continue
         add('U-'+name,'U',path,analysis,run,ff,mm,named_cohort_observations(path.parent,ff))
@@ -636,8 +636,8 @@ def collect():
     for lane,prefix in [('wk-whole-kernel','WK'),('p-asm-files','P'),('v-verifier','V'),('eval','WK-EV')]:
         for name,path,analysis in named_lane_sources(ROOT/'experiments'/lane):
             try:ff,mm=checked_cohort(path.parent)
-            except (OSError,ValueError,KeyError,AssertionError)as e:
-                pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused '+prefix+' runtime cohort',detail=type(e).__name__));continue
+            except (OSError,ValueError,KeyError,AssertionError,RuntimeError)as e:
+                pending.append(dict(source=str(path.relative_to(ROOT)),status='incomplete/refused '+prefix+' runtime cohort',detail=type(e).__name__+': '+str(e)));continue
             run=cohort_run(analysis,path,pending)
             if run is None:continue
             add(prefix+'-'+name,prefix,path,analysis,run,ff,mm,
@@ -972,7 +972,8 @@ def refresh(commit=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args()
     readers=[Path(__file__),Path(__file__).with_name('headline_changes.py'),
-             ROOT/'runtime/named_cohort.py']
+             ROOT/'runtime/named_cohort.py',ROOT/'runtime/task_cohort.py',
+             ROOT/'runtime/transactions.py',Path(__file__).with_name('headline_attribution.py')]
     def reader_version():return tuple((p.stat().st_mtime_ns,p.stat().st_size)for p in readers)
     loaded=reader_version()
     while True:

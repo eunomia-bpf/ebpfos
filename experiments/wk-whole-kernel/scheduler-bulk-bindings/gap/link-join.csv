@@ -627,7 +627,7 @@ id,function,compiled,own_body_verdict,load_rc,cause,instruction,load_instruction
 3828,schedule_tail,1,rejected,-13,pointer_provenance: Possibly NULL pointer passed to trusted arg2,37,37,V,False,False
 4343,sd_degenerate,1,admitted,0,,,,,True,True
 3734,select_fallback_rq,1,rejected,-13,pointer_provenance: # invalid mem access 'scalar',364,364,U / V,False,False
-3923,select_idle_core,1,admitted,0,,,,,False,False
+3923,select_idle_core,1,admitted,0,,,,,True,False
 3729,select_task_rq,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",173,173,U / V,False,False
 4064,select_task_rq_dl,1,admitted,-13,,,551,,False,False
 3889,select_task_rq_fair,1,rejected,-13,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",184,184,U / V,False,False

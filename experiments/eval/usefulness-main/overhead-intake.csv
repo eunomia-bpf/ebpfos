@@ -21,12 +21,12 @@ ordinary workload,perf,1.2055683483810016,repeat-01,9257359,11160379,unobserved 
 ordinary workload,pipes,1.2428743770450217,repeat-01,2321797,2885702,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
 ordinary workload,processes,1.2365089484692209,repeat-01,94794705,117214501,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
 ordinary workload,syscalls,1.5943343570367825,repeat-01,1583792,2525094,unobserved full workload;separate boot/copy;not body orbinding price,experiments/eval/overhead/scale-arrivals/scale-workload-ratios.csv
-published study,KVM boots,188,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
-published study,passing windows,4068,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
+published study,KVM boots,196,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
+published study,passing windows,4308,,,,U primary and helper diagnostics;pilots/admissions/refusals excluded;not new WK execution,experiments/eval/overhead/scale-analysis.md
 current cohort,requested,279,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
-current cohort,active,227,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
-current cohort,compiled_sampled,221,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
-current cohort,input_matched,217,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,active,228,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,compiled_sampled,222,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+current cohort,input_matched,218,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
 current cohort,suspended_only_matched,2,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
-current cohort,any_matched_span,219,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
-published source,commit,40c13eaa4d59ee824ec0c3f4d179171cdd426e72,,,,all intake rows read from this one committed tree; live uncommitted U edits excluded,git commit
+current cohort,any_matched_span,220,,,,published current cohort; separate from frozen common classes; not new WK execution,experiments/eval/overhead/scale-current-coverage-summary.csv
+published source,commit,cc26e08df43ae2ec5862326be7c72040a23c2e63,,,,all intake rows read from this one committed tree; live uncommitted U edits excluded,git commit
