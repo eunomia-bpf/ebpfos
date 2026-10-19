@@ -1,0 +1,9 @@
+repeat,arm,passing_windows,admission_windows,submitted_programs,accepted,rejected,tnum_step_entries,retained,read_failed,argument_register_words,third_word_mask
+repeat-00,compiled-observed,33,3,1248,672,576,22752,384,0,3,18446744073709551615
+repeat-00,compiled-plain,33,3,1248,672,576,0,0,0,3,18446744073709551615
+repeat-00,native-observed,33,3,1248,672,576,22752,384,0,3,18446744073709551615
+repeat-00,native-plain,33,3,1248,672,576,0,0,0,3,18446744073709551615
+repeat-01,compiled-observed,33,3,1248,672,576,22752,384,0,3,18446744073709551615
+repeat-01,compiled-plain,33,3,1248,672,576,0,0,0,3,18446744073709551615
+repeat-01,native-observed,33,3,1248,672,576,22752,384,0,3,18446744073709551615
+repeat-01,native-plain,33,3,1248,672,576,0,0,0,3,18446744073709551615

@@ -1,0 +1,9 @@
+repeat,arm,form,region,start_offset,end_offset,machine_bytes,machine_instructions,conditional_branches
+repeat-00,compiled-observed,compiled,highest-set-bit computation,81,346,265,70,12
+repeat-00,compiled-observed,native,highest-set-bit computation,38,49,11,3,0
+repeat-00,compiled-plain,compiled,highest-set-bit computation,81,346,265,70,12
+repeat-00,compiled-plain,native,highest-set-bit computation,38,49,11,3,0
+repeat-01,compiled-observed,compiled,highest-set-bit computation,81,346,265,70,12
+repeat-01,compiled-observed,native,highest-set-bit computation,38,49,11,3,0
+repeat-01,compiled-plain,compiled,highest-set-bit computation,81,346,265,70,12
+repeat-01,compiled-plain,native,highest-set-bit computation,38,49,11,3,0

@@ -1,0 +1,13 @@
+study,repeat,arm,retained_samples,invalid_set_representations,result_mismatches,oracle
+pilot,repeat-00,compiled-observed,128,0,0,smallest unsigned set member greater than z; clamp at maximum
+pilot,repeat-00,compiled-plain,0,0,0,smallest unsigned set member greater than z; clamp at maximum
+pilot,repeat-00,native-observed,128,0,0,smallest unsigned set member greater than z; clamp at maximum
+pilot,repeat-00,native-plain,0,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-00,compiled-observed,384,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-00,compiled-plain,0,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-00,native-observed,384,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-00,native-plain,0,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-01,compiled-observed,384,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-01,compiled-plain,0,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-01,native-observed,384,0,0,smallest unsigned set member greater than z; clamp at maximum
+primary,repeat-01,native-plain,0,0,0,smallest unsigned set member greater than z; clamp at maximum

@@ -1,0 +1,9 @@
+function,repeat,arm,form,machine_instructions,machine_bytes,call_instructions,native_boundary_edges,jit_loop_check_edges,outlined_loop_group_edges,conditional_branches,backward_branches,push_pop_instructions,stack_memory_instructions,root_ir_available,root_checked_read_calls,root_checked_write_calls,root_explicit_null_guards,root_loop_state_mentions,root_loop_frame_bytes,observed_class_delta_ns,observed_class_ratio
+tnum_step,repeat-00,compiled-observed,native,25,74,0,0,0,0,2,0,0,0,,,,,,,0.0,1.0
+tnum_step,repeat-00,compiled-observed,compiled,108,382,0,0,0,0,14,0,9,5,1,0,0,0,0,0,0.0,1.0
+tnum_step,repeat-00,compiled-plain,native,25,74,0,0,0,0,2,0,0,0,,,,,,,0.0,1.0
+tnum_step,repeat-00,compiled-plain,compiled,108,382,0,0,0,0,14,0,9,5,1,0,0,0,0,0,0.0,1.0
+tnum_step,repeat-01,compiled-observed,native,25,74,0,0,0,0,2,0,0,0,,,,,,,0.0,1.0
+tnum_step,repeat-01,compiled-observed,compiled,108,382,0,0,0,0,14,0,9,5,1,0,0,0,0,0,0.0,1.0
+tnum_step,repeat-01,compiled-plain,native,25,74,0,0,0,0,2,0,0,0,,,,,,,0.0,1.0
+tnum_step,repeat-01,compiled-plain,compiled,108,382,0,0,0,0,14,0,9,5,1,0,0,0,0,0,0.0,1.0

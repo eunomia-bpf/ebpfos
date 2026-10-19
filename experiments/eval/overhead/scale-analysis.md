@@ -1,26 +1,26 @@
 # RQ2: call costs across the witnessed functions
 
-**216/279 witnessed functions have common body classes without task suspension;
+**217/279 witnessed functions have common body classes without task suspension;
 two further functions have matched wall spans across suspension. Compiled call
-samples cover 220 functions and active bindings cover 226. RQ2 remains
+samples cover 221 functions and active bindings cover 227. RQ2 remains
 incomplete.** [Current prices](scale-current-coverage.csv),
 [counts](scale-current-coverage-summary.csv), [scope](scale-scope-summary.csv).
 The original 266-name reports remain frozen at 196 common, 200 sampled and 207
 active. [Historical prices](scale-coverage.csv), [historical counts](scale-coverage-summary.csv).
 The latest committed ledger adds [thirteen witnesses](scale-scope-additions.csv),
-eight with new body comparisons and five still unpriced. Sixty-three names
+eight with new body comparisons and five still unpriced. Sixty-two names
 in the current task scope lack a body price.
-[The attribution summary](scale-attribution.md) and [86 repeat/code rows](scale-attribution.csv)
+[The attribution summary](scale-attribution.md) and [88 repeat/code rows](scale-attribution.csv)
 put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
-[Recorded stops and observation gaps](scale-current-stops.csv) retain 284 rows covering every one
-of the 63 remaining names, retaining source and protocol distinctions.
+[Recorded stops and observation gaps](scale-current-stops.csv) retain 280 rows covering every one
+of the 62 remaining names, retaining source and protocol distinctions.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
 cost is claimed.
 
-The main comparisons and helper diagnostics comprise **180 real KVM boots and
-3,804 passing workload windows**, with native Linux booted separately for each
+The main comparisons and helper diagnostics comprise **188 real KVM boots and
+4,068 passing workload windows**, with native Linux booted separately for each
 comparison. Pilots, admissions and refused attempts are additional, excluded
 records. Both forms use one monotonic clock, checked against the TSC clocksource
 before and after each boot. Ordinary workload boots have no call probes;
@@ -58,8 +58,17 @@ source input. Prices from different protocols are never pooled.
 | Verifier register-state helpers | 8 | 264 | [2 additional functions; fixed initializer widths and bounded BPF-load differential](scale-verifier-state/analysis.md) |
 | Further witnessed verifier initializer | 8 | 264 | [1 additional function; two original-body controls unchanged](scale-reg-not-init/analysis.md) |
 | Signal layout and source-based unmount argument roles | 8 | 288 | [2 additional functions; same unmount object and authority](scale-signal-layout/analysis.md) |
+| Scalar record in the verifier | 8 | 264 | [1 additional function; all three machine argument words retained](scale-tnum/analysis.md) |
 | Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
 | Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
+
+The [scalar-record comparison](scale-tnum/analysis.md) adds tnum_step after
+264 passing windows and 1,536 samples. Both repeats round to30→30ns despite
+25→108 instructions; the highest-set-bit calculation alone expands3→70
+instructions, with no memory guards, native calls or saved loop state.
+All9,984 program-load decisions and1,792 retained mathematical set results
+including the pilot agree. The observer now retains all three machine argument
+words; the prior216 priced functions have no affected multiword records.
 
 The [signal/unmount comparison](scale-signal-layout/analysis.md) adds two body
 prices after 288 passing windows and 1,344 samples. Both repeat orders agree on

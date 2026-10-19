@@ -1,0 +1,14 @@
+check,count,result
+main report byte replay,14,pass
+actual native/JIT root copies byte replay,8,pass
+previous body names and new control audited on both native images,434,pass
+source requests sampled differential audits and code regions byte replay,7,pass
+unchanged report controls; preceding 22 distinct cases,49,pass
+unchanged dual-IR argument role host controls,18,pass
+native argument register host controls,5,pass
+attribution rows replay and equal source repeats,88,pass
+remaining-name rows byte replay,280,pass
+missing names retain recorded outcomes,62,pass
+current coverage table byte replay,2,pass
+consumed pilot derived and report archive CRC,5,pass
+borrowed frozen compiler source archive full read,1,pass

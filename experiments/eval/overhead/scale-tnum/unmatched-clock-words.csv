@@ -1,0 +1,5 @@
+repeat,function,native_retained,compiled_retained,common_scalar_classes_ignoring_first_address,new_KVM_executions
+repeat-00,set_normalized_timespec64,693,672,0,0
+repeat-00,vruntime_eligible,1405,1283,0,0
+repeat-01,set_normalized_timespec64,731,680,0,0
+repeat-01,vruntime_eligible,1400,1242,0,0
