@@ -1,0 +1,1 @@
+Matched scalar-store after:raw `results/p-entry-record-callers-20261019/live/`;12 offered,3 final loads,2 existing names linked/reactivated/restored,10 byte checks,new names0. fixup_vdso_exception refuses execution_context. See [paired analysis](../analysis.md).

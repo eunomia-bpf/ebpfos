@@ -1,0 +1,9 @@
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Split coalesced integer stores at proven scalar field boundaries | Advanced1;admitted0;newly linked0;lost0 in matched scope | 16 new/20 legacy host controls;196,608 KVM full-record store pairs match |
+
+Raw:`results/p-entry-record-callers-20261019/`. All11 saved record-call/codegen candidates plus one prior control pass through the shared source/verify/named pipeline. Matched current compiler graphs differ only in this header:12 compile,3 admit in both arms. init_func_state clears its eight-byte callback range authority failure and reaches a later bitfield writer check. [Outcomes](outcomes.csv),[all arms](all-arms.csv),[counts](counts.csv),[graph delta](graph-delta.csv).
+
+Both named cohorts link the same2 existing names,reactivate andrestore them,with20 total byte checks. fixup_vdso_exception refuses execution_context on this image in both arms. Whole-image new names0;scheduler linked in place+0. The family executes original/split x86 LLVM in KVM and compares complete records/canaries;it is not replacement-root equivalence. Root execution/per-call cost remain unmeasured. [Before](before/live/readback.csv),[after](after/live/readback.csv),[family](family.csv),[headline](headline.csv).
+
+Only non-atomic,non-volatile,fully scalar source-written spans split;pointer,padding,bitfield,unknown-layout and out-of-bounds cases retain their checks. Source writer ownership,alignment andendianness survive. No kernel/verifier/budget ornew operation change;PoCs2/4 remain unaccepted. Linux7.1.8/LLVM18.1.3;borrowed native119 image,kernel pin3280041e0 unchanged. Initial stale-class replay andsnapshot/tool mismatches receive no gain credit. [Controls](controls.csv),[legacy](legacy-controls.csv),[identities](identities.csv),[tested code](tested-code.csv),[attempts](setup.csv),[regressions](regressions.csv). Canonical inputs were borrowed;raw retained until evidence push.

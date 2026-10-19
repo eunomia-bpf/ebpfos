@@ -1,0 +1,5 @@
+category,functions
+source:field_authority,5
+source:missing_native_import,3
+cold_link:execution_context,1
+source:memory_bounds,1

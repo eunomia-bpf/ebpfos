@@ -1,0 +1,13 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1,fixup_vdso_exception,arch/x86/entry/vdso,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate1.verifier.gz
+2,__update_reg32_bounds,kernel/bpf,emitted,1,linked,linked,linked,0,
+3,zext_32_to_64,kernel/bpf,emitted,1,linked,linked,linked,0,
+4,__reg_deduce_bounds,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2,source:missing_native_import,-2,
+5,coerce_reg_to_size_sx,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,source:missing_native_import,-2,
+6,coerce_subreg_to_size_sx,kernel/bpf,native,0,admission,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,source:missing_native_import,-2,
+7,map_set_for_each_callback_args,kernel/bpf,native,0,admission,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,source:memory_bounds,-2,
+8,init_func_state,kernel/bpf,native,0,admission,pointer store: field authority missing for func#1 type=33710 off=1131 size=1,source:field_authority,-2,
+9,set_task_work_schedule_callback_state,kernel/bpf,native,0,admission,pointer store: field authority missing for func#1 type=33710 off=123 size=1,source:field_authority,-2,
+10,regs_refine_cond_op,kernel/bpf,native,0,admission,pointer store: field authority missing for func#1 type=35084 off=80 size=8,source:field_authority,-2,
+11,set_timer_callback_state,kernel/bpf,native,0,admission,pointer store: field authority missing for func#1 type=33710 off=123 size=1,source:field_authority,-2,
+12,set_user_ringbuf_callback_state,kernel/bpf,native,0,admission,pointer store: field authority missing for func#1 type=33710 off=135 size=1,source:field_authority,-2,

@@ -1,0 +1,73 @@
+arm,function,compiled,verdict,cause
+pipeline,__reg_deduce_bounds,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2
+pipeline,__update_reg32_bounds,True,admitted,
+pipeline,coerce_reg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+pipeline,coerce_subreg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+pipeline,map_set_for_each_callback_args,True,verifier_failure,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+pipeline,init_func_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=1248 size=8
+pipeline,regs_refine_cond_op,True,verifier_failure,pointer store: field authority missing for func#1 type=35084 off=80 size=8
+pipeline,set_task_work_schedule_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+pipeline,set_timer_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+pipeline,set_user_ringbuf_callback_state,True,verifier_failure,R6 invalid mem access 'trusted_ptr_or_null_'
+pipeline,fixup_vdso_exception,True,admitted,
+pipeline,zext_32_to_64,True,admitted,
+after,__update_reg32_bounds,True,admitted,
+after,__reg_deduce_bounds,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2
+after,coerce_reg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+after,coerce_subreg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+after,init_func_state,True,verifier_failure,access beyond the end of member type (mend:4) in struct bpf_reg_state with off 0 size 8
+after,map_set_for_each_callback_args,True,verifier_failure,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+after,regs_refine_cond_op,True,verifier_failure,pointer store: field authority missing for func#1 type=35084 off=80 size=8
+after,set_task_work_schedule_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+after,set_timer_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+after,set_user_ringbuf_callback_state,True,verifier_failure,R6 invalid mem access 'trusted_ptr_or_null_'
+after,fixup_vdso_exception,True,admitted,
+after,zext_32_to_64,True,admitted,
+current-before,__update_reg32_bounds,True,admitted,
+current-before,__reg_deduce_bounds,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2
+current-before,coerce_reg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+current-before,coerce_subreg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+current-before,map_set_for_each_callback_args,True,verifier_failure,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+current-before,init_func_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=1248 size=8
+current-before,set_task_work_schedule_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+current-before,regs_refine_cond_op,True,verifier_failure,pointer store: field authority missing for func#1 type=35084 off=80 size=8
+current-before,set_timer_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+current-before,set_user_ringbuf_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=135 size=1
+current-before,fixup_vdso_exception,True,admitted,
+current-before,zext_32_to_64,True,admitted,
+current,__update_reg32_bounds,True,admitted,
+current,__reg_deduce_bounds,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2
+current,coerce_reg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+current,coerce_subreg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+current,map_set_for_each_callback_args,True,verifier_failure,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+current,init_func_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=1131 size=1
+current,regs_refine_cond_op,True,verifier_failure,pointer store: field authority missing for func#1 type=35084 off=80 size=8
+current,set_task_work_schedule_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+current,set_timer_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+current,set_user_ringbuf_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=135 size=1
+current,fixup_vdso_exception,True,admitted,
+current,zext_32_to_64,True,admitted,
+coherent-before,__update_reg32_bounds,True,admitted,
+coherent-before,__reg_deduce_bounds,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2
+coherent-before,coerce_reg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+coherent-before,coerce_subreg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+coherent-before,map_set_for_each_callback_args,True,verifier_failure,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+coherent-before,init_func_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=1248 size=8
+coherent-before,regs_refine_cond_op,True,verifier_failure,pointer store: field authority missing for func#1 type=35084 off=80 size=8
+coherent-before,set_task_work_schedule_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+coherent-before,set_timer_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+coherent-before,set_user_ringbuf_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=135 size=1
+coherent-before,fixup_vdso_exception,True,admitted,
+coherent-before,zext_32_to_64,True,admitted,
+coherent-after,__reg_deduce_bounds,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2
+coherent-after,__update_reg32_bounds,True,admitted,
+coherent-after,coerce_reg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+coherent-after,coerce_subreg_to_size_sx,True,libbpf_failure,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2
+coherent-after,map_set_for_each_callback_args,True,verifier_failure,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8
+coherent-after,init_func_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=1131 size=1
+coherent-after,set_task_work_schedule_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+coherent-after,regs_refine_cond_op,True,verifier_failure,pointer store: field authority missing for func#1 type=35084 off=80 size=8
+coherent-after,set_timer_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=123 size=1
+coherent-after,set_user_ringbuf_callback_state,True,verifier_failure,pointer store: field authority missing for func#1 type=33710 off=135 size=1
+coherent-after,fixup_vdso_exception,True,admitted,
+coherent-after,zext_32_to_64,True,admitted,

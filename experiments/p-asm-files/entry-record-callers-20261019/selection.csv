@@ -1,0 +1,12 @@
+id,function,module,previous_class,compiled,driver_admitted,prepared,cold_status,first_reason,advanced,linked,execution_hits
+45,__reg_deduce_bounds,kernel/bpf,emit: logical_argument_layout,False,False,native,,/workspaces/repository/kernel/kernel/bpf/verifier.c:2327:18: in function __reg_deduce_bounds void (ptr): only small returns supported,False,False,not measured
+49,__update_reg32_bounds,kernel/bpf,emit: logical_argument_layout,False,False,native,,/workspaces/repository/kernel/kernel/bpf/verifier.c:1952:26: in function __update_reg32_bounds void (ptr): only small returns supported,False,False,not measured
+88,coerce_reg_to_size_sx,kernel/bpf,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [42] section: -2,False,False,not measured
+89,coerce_subreg_to_size_sx,kernel/bpf,emit: logical_argument_layout,False,False,native,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:6434:17: in function coerce_subreg_to_size_sx void (ptr, i32): only small returns supported",False,False,not measured
+128,init_func_state,kernel/bpf,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [163] section: -2,False,False,not measured
+141,map_set_for_each_callback_args,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [49] section: -2,False,False,not measured
+187,regs_refine_cond_op,kernel/bpf,emit: logical_argument_layout,False,False,native,,"/workspaces/repository/kernel/kernel/bpf/verifier.c:4310:34: in function regs_refine_cond_op void (ptr, ptr, i8, i1): only small returns supported",False,False,not measured
+197,set_task_work_schedule_callback_state,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,False,False,not measured
+198,set_timer_callback_state,kernel/bpf,emit: source_prototype_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [48] section: -2,False,False,not measured
+199,set_user_ringbuf_callback_state,kernel/bpf,emit: logical_argument_layout,True,False,native,,libbpf: failed to find BTF for extern 'tnum_const' [164] section: -2,False,False,not measured
+253,zext_32_to_64,kernel/bpf,emit: logical_argument_layout,False,False,native,,/workspaces/repository/kernel/kernel/bpf/verifier.c:6308:17: in function zext_32_to_64 void (ptr): only small returns supported,False,False,not measured

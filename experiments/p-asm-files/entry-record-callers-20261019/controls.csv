@@ -1,0 +1,17 @@
+control,changed
+root,True
+half,True
+single,False
+gap,False
+pointer,False
+bits,False
+overlay,False
+atomic,False
+vol,False
+opaque,False
+overrun,False
+dynamic,False
+foreign,False
+idempotence,False
+source writer retained on both stores,True
+big-endian high word first,True

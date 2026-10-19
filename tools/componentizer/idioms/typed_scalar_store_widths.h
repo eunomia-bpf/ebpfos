@@ -106,11 +106,64 @@ inline unsigned preserveTypedScalarStoreWidths(Module &module,ImageTypes &types,
     const DenseMap<Value *,unsigned> &storageRoots=DenseMap<Value *,unsigned>()) {
   struct Write {StoreInst *store;Value *base;unsigned root;int64_t offset;unsigned bytes;};
   SmallPtrSet<StoreInst *,16> retain;
+  unsigned split=0;
   for(Function &function:module) {
     if(function.isDeclaration())continue;
     DenseMap<Value *,unsigned> roots(storageRoots);
     for(Argument &argument:function.args())
       if(unsigned root=sourceArgumentStorage(argument,types,true))roots[&argument]=root;
+    // The native frontend may already have combined a record assignment into
+    // an integer store. Recover only scalar field boundaries of that exact
+    // source-written span. Every byte must belong to a scalar leaf: padding,
+    // pointer slots, pointer-bearing unions, bitfields and unknown roots keep the old store.
+    SmallVector<StoreInst *,8> combined;
+    for(Instruction &instruction:instructions(function))
+      if(auto *store=dyn_cast<StoreInst>(&instruction))combined.push_back(store);
+    for(StoreInst *store:combined) {
+      auto *integer=dyn_cast<IntegerType>(store->getValueOperand()->getType());
+      if(!integer || (integer->getBitWidth()!=16 && integer->getBitWidth()!=32 &&
+          integer->getBitWidth()!=64) || store->isVolatile() || store->isAtomic() ||
+          store->getPointerAddressSpace())continue;
+      int64_t offset=0;
+      Value *base=GetPointerBaseWithConstantOffset(store->getPointerOperand(),offset,types.layout);
+      unsigned root=roots.lookup(base),bytes=integer->getBitWidth()/8;
+      int64_t size=root ? btf__resolve_size(types.image.data,root):0;
+      if(offset<0 || size<=0 || uint64_t(offset)>uint64_t(size) ||
+          bytes>uint64_t(size)-offset)continue;
+      std::set<unsigned> active;
+      if(scalarWriteRegion(types.image,root,offset,bytes,active))continue;
+      bool scalar=true;
+      for(unsigned at=0;at<bytes;++at) {
+        active.clear();
+        scalar &= scalarWriteRegion(types.image,root,offset+at,1,active);
+      }
+      if(!scalar)continue;
+      SmallVector<std::pair<unsigned,unsigned>,8> pieces;
+      for(unsigned at=0;at<bytes;) {
+        unsigned width=bytes;
+        while(width>bytes-at || width>commonAlignment(store->getAlign(),at).value())width/=2;
+        while(width) {
+          active.clear();
+          if(scalarWriteRegion(types.image,root,offset+at,width,active))break;
+          width/=2;
+        }
+        assert(width);pieces.push_back({at,width});at+=width;
+      }
+      IRBuilder<> ir(store);ir.SetCurrentDebugLocation(store->getDebugLoc());
+      for(auto [at,width]:pieces) {
+        unsigned shift=8*(types.layout.isLittleEndian()?at:bytes-at-width);
+        Value *value=store->getValueOperand();
+        if(shift)value=ir.CreateLShr(value,shift);
+        value=ir.CreateTrunc(value,ir.getIntNTy(width*8));
+        auto *address=ir.CreateGEP(ir.getInt8Ty(),store->getPointerOperand(),ir.getInt64(at));
+        auto *part=ir.CreateStore(value,address);
+        part->setAlignment(commonAlignment(store->getAlign(),at));
+        part->setVolatile(true);
+        if(auto *owner=store->getMetadata("ebpfos.source.write.function"))
+          part->setMetadata("ebpfos.source.write.function",owner);
+      }
+      store->eraseFromParent();++split;
+    }
     for(BasicBlock &block:function) {
       SmallVector<Write,8> writes;
       for(Instruction &instruction:block)if(auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -138,6 +191,6 @@ inline unsigned preserveTypedScalarStoreWidths(Module &module,ImageTypes &types,
     }
   }
   for(StoreInst *store:retain)store->setVolatile(true);
-  return retain.size();
+  return retain.size()+split;
 }
 } // namespace ebpfos

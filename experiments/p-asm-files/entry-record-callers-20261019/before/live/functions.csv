@@ -1,0 +1,3 @@
+function,module,linked,first_target,trace_address,jit_version,execution_hits,per_function_differential,per_call_median_ns,per_call_tail_ns
+__update_reg32_bounds,kernel/bpf,1,18446744072098941728,18446744071580978100,1,not measured,not measured,,
+zext_32_to_64,kernel/bpf,1,18446744072098939884,18446744071580988260,1,not measured,not measured,,

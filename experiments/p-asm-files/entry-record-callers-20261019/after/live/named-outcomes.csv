@@ -1,0 +1,16 @@
+command,function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+0,fixup_vdso_exception,execution_context,cold_link,-95,False,0,,
+0,__update_reg32_bounds,linked,current_image_verified,0,True,1,,
+0,zext_32_to_64,linked,current_image_verified,0,True,1,,
+0,__reg_deduce_bounds,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_range' [43] section: -2,admission
+0,coerce_reg_to_size_sx,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,admission
+0,coerce_subreg_to_size_sx,not_verified_current_image,catalog,-2,False,0,libbpf: failed to find BTF for extern 'tnum_range' [50] section: -2,admission
+0,map_set_for_each_callback_args,not_verified_current_image,catalog,-2,False,0,access beyond the end of member precise (mend:105) in struct bpf_reg_state with off 104 size 8,admission
+0,init_func_state,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=33710 off=1131 size=1,admission
+0,set_task_work_schedule_callback_state,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=33710 off=123 size=1,admission
+0,regs_refine_cond_op,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=35084 off=80 size=8,admission
+0,set_timer_callback_state,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=33710 off=123 size=1,admission
+0,set_user_ringbuf_callback_state,not_verified_current_image,catalog,-2,False,0,pointer store: field authority missing for func#1 type=33710 off=135 size=1,admission
+1,__update_reg32_bounds,unlinked,resident,0,True,0,,
+1,fixup_vdso_exception,not_owned,selection,0,False,0,,
+1,zext_32_to_64,unlinked,resident,0,True,0,,

@@ -1,0 +1,3 @@
+path,sha256
+tools/componentizer/idioms/typed_scalar_store_widths.h,52366e2108ab898fba7d3bab5f9babb041d9bc24b32ed670aea046759d9b0d5d
+tools/componentizer/idioms/test_coalesced_scalar_stores.py,517be0ab31409f66ed994563ab0502af32e5a306ddc5cdf20555d478a026a4db
