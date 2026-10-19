@@ -1,0 +1,5 @@
+command,applied,errno,function,reason,stage,candidate,preparation_reason,preparation_stage
+3,False,-17,__x64_sys_mmap,ambiguous_candidate,catalog,,,
+3,False,-125,__x64_sys_munmap,component_incomplete,current_image_verified,4,,
+5,False,-2,__x64_sys_mmap,not_verified_current_image,catalog,,Unreleased reference id=3 alloc_insn=7,admission
+5,False,-125,__x64_sys_munmap,component_incomplete,current_image_verified,5,,

@@ -7,8 +7,9 @@ from runtime.catalogs import component_names
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ['image','controller','manager','task-manager','application','database','original','eager','out']:
+    for name in ['image','controller','manager','task-manager','application','database','out']:
         parser.add_argument('--'+name,type=Path,required=True)
+    for name in ['original','eager','catalog-index']:parser.add_argument('--'+name,type=Path)
     parser.add_argument('--observer',type=Path)
     parser.add_argument('--blocks',type=int,choices=[1,32],default=32)
     parser.add_argument('--worker-threads',action='store_true')
@@ -17,10 +18,13 @@ def main():
     parser.add_argument('--retire-views',action='store_true',help='retire offered slots while fork/exec CLI children retain their selected versions')
     parser.add_argument('--sqlite-cli',type=Path,help='unchanged packaged sqlite3 executable; fork/exec from each selected process-group owner')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
+    if not args.catalog_index and not(args.original and args.eager):parser.error('provide --catalog-index or both --original and --eager')
+    catalogs=([dict(index=str(args.catalog_index.resolve()),version=v)for v in ['original','eager']]
+              if args.catalog_index else[str(args.original.resolve()),str(args.eager.resolve())])
     files={'controller':str(args.controller.resolve()),'manager.o':str(args.manager.resolve()),'task-manager.o':str(args.task_manager.resolve()),'sqlite-app':str(args.application.resolve()),'shared.db':str(args.database.resolve())}
     for name,host in [('ld.so','/lib64/ld-linux-x86-64.so.2'),('libsqlite3.so.0','/usr/lib/x86_64-linux-gnu/libsqlite3.so.0'),('libm.so.6','/lib/x86_64-linux-gnu/libm.so.6'),('libc.so.6','/lib/x86_64-linux-gnu/libc.so.6')]:files[name]=str(Path(host).resolve())
-    names=component_names([args.original,args.eager])
-    commands=[dict(op='link',functions=names,catalog=str(args.original.resolve()),require_all=True),dict(op='link',functions=names,catalog=str(args.eager.resolve()),require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
+    names=component_names(catalogs)
+    commands=[dict(op='link',functions=names,catalog=catalogs[0],require_all=True),dict(op='link',functions=names,catalog=catalogs[1],require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
     if args.open_retry:commands[2]['argv'].append('--open-retry')
     if args.worker_threads:commands[2]['argv'].append('--worker-threads')
     if args.recover_views:commands[2]['argv'].append('--recover-views')
@@ -33,7 +37,7 @@ def main():
         files['sqlite3']=str(args.sqlite_cli.resolve())
         for library in ['libz.so.1','libreadline.so.8','libtinfo.so.6']:files[library]=str((Path('/lib/x86_64-linux-gnu')/library).resolve())
     path=args.out/'commands.jsonl';path.write_text(''.join(json.dumps(row)+'\n'for row in commands))
-    session=dict(scope='task',catalog=str(args.original.resolve()),commands=str(path.resolve()))
+    session=dict(scope='task',catalog=catalogs[0],commands=str(path.resolve()))
     if args.observer:
         sample=args.out/'sample.json';sample.write_text(json.dumps([dict(function=name,slot=slot,result_bits=64,scalar_differential=False)for slot,name in enumerate(names)]))
         files.update({'sample.json':str(sample.resolve()),'observer.o':str(args.observer.resolve())})

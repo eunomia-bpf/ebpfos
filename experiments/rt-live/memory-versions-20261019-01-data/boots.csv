@@ -1,0 +1,9 @@
+phase,arm,accepted,receipt
+source,source,True,source/source-providers/verify/kvm/named-source-list.serial.gz
+source,source,True,source/verify/kvm/named-source-list.serial.gz
+unannotated-final,native,False,unannotated-final/native-command.json.gz
+unannotated-final,compiled,False,unannotated-final/compiled-command.json.gz
+final,native,True,final/native-command.json.gz
+final,compiled,True,final/compiled-command.json.gz
+price/observed,native,True,price/observed/native-command.json.gz
+price/observed,compiled,True,price/observed/compiled-command.json.gz

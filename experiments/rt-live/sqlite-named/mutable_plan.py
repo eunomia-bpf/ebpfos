@@ -8,14 +8,16 @@ from runtime.catalogs import component_names
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['inputs','application','database','out']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--catalog-index',type=Path,help='source versions.json.gz; resolve original/eager through the shared catalogue interface')
  p.add_argument('--crash-writer',action='store_true',help='kill a spilled writer while the other version waits, then recover its hot journal')
  p.add_argument('--effect-trials',action='store_true',help='journal trial-owned aliases/fds; recover a refused code restoration after resource undo')
  p.add_argument('--inverse-failures',action='store_true',help='retry a real middle-unmap failure under a temporarily lowered guest VMA limit')
  p.add_argument('--memory-unmap',action='store_true',help='check rejected and middle-page unmaps under each live trial view')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);inputs=a.inputs.resolve()
- catalogs=[inputs/(v+'.json.gz')for v in ['original','eager']]
+ catalogs=([dict(index=str(a.catalog_index.resolve()),version=v)for v in ['original','eager']]
+           if a.catalog_index else[inputs/(v+'.json.gz')for v in ['original','eager']])
  names=component_names(catalogs)
- commands=[dict(op='link',functions=names,catalog=str(path),require_all=True)for path in catalogs]
+ commands=[dict(op='link',functions=names,catalog=path if isinstance(path,dict)else str(path),require_all=True)for path in catalogs]
  argv=['/mutable-app']+(['--crash-writer']if a.crash_writer else[])+(['--effect-trials']if a.effect_trials else[])+(['--inverse-failures']if a.inverse_failures else[])+(['--memory-unmap']if a.memory_unmap else[])
  commands.extend([dict(op='exec',argv=argv,inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')])
  command=a.out/'commands.jsonl';command.write_text(''.join(json.dumps(r)+'\n'for r in commands))
@@ -35,7 +37,7 @@ def main():
  if a.inverse_failures:checks.extend(dict(arm=arm,file=f'inverse-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
  if a.memory_unmap:checks.extend(dict(arm=arm,file=f'unmap-{g}.csv',equals=dict(errors=0))for arm in ['native','compiled']for g in range(2))
  plan=dict(image=str(inputs/'bzImage'),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,
-  sessions=[dict(scope='task',catalog=str(catalogs[0]),commands=str(command.resolve()),environment='RT_LINK_COUNT_PLAN=/sample.json RT_LINK_COUNT_OBJECT=/observer.o')],
+  sessions=[dict(scope='task',catalog=catalogs[0]if isinstance(catalogs[0],dict)else str(catalogs[0]),commands=str(command.resolve()),environment='RT_LINK_COUNT_PLAN=/sample.json RT_LINK_COUNT_OBJECT=/observer.o')],
   native=' '.join(argv)+' > /output/workload.stdout\n',compare=[dict(native='workload.stdout',compiled='workload.stdout')],
   compare_tables=tables,table_checks=checks,memory_mib=4096,timeout_seconds=180,
   policy_oracle='Same writable SQLite inode,normal unix VFS and rollback-journal transactions. Native Linux is a separate boot. Mapping policy resource work may differ; no isolated timing or independent compiled writer claim.')

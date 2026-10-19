@@ -1,0 +1,2 @@
+KVM_boots,source_boots,accepted_workload_boots,unannotated_workload_boots,source_instances,admitted_instances,new_names,compiled_calls,CLI_calls,new_timing_study,BPF_same_name_update
+8,2,4,2,5,4,0,1506,1267,False,host fixture only;KVM uses original-C joins

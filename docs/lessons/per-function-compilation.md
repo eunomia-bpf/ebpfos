@@ -964,3 +964,18 @@ can grow with newly admitted providers,but a failed complete verification keeps
 the previous admitted graph. Final objects contain the real compiled helper,
 and separate-native/compiled KVM workloads pass. This is compiled-callee growth,
 not a new own-entry link:the helper's standalone register ABI still refuses.
+
+## Same-name versions lost instance identity, 2026-10-19
+
+The [RT version handoff/CSVs](../../experiments/rt-live/memory-versions-20261019-01-analysis.md)
+reproduce two distinct losses:a prepared function-name set hides a refused
+same-name version,and the BPF provider updater changes caller IDs1,2 into2,2
+in a host fixture. Preparation now retains actual IDs/versions;merging and
+updates preserve each source instance. Dependency selection chooses the explicit
+local version before shared providers,including local refusals. The source
+interface exports complete version catalogues directly to the ordinary named
+loader. Four accepted native/compiled KVM workload boots preserve old bindings
+through ambiguous/unverified offers and execute both useful versions. The BPF
+update regression remains host-fixture evidence;those KVM graphs use C joins.
+These identities select real implementations and do not supply argument or
+shared-state compatibility authority. New own-entry names remain zero.

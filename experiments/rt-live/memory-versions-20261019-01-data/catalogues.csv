@@ -1,0 +1,7 @@
+catalog_version,id,function,source_version,status,reason
+eager,5,__x64_sys_mmap,eager,emitted,
+eager,2,__x64_sys_munmap,shared,emitted,
+leak,7,__x64_sys_mmap,leak,native,Unreleased reference id=3 alloc_insn=7
+leak,2,__x64_sys_munmap,shared,emitted,
+original,1,__x64_sys_mmap,original,emitted,
+original,2,__x64_sys_munmap,shared,emitted,

@@ -1,0 +1,6 @@
+id,function,version,compiled,admitted,imports,entry_status,reason
+2,__x64_sys_munmap,shared,True,True,,emitted,
+1,__x64_sys_mmap,original,True,True,ksys_mmap_pgoff,emitted,
+5,__x64_sys_mmap,eager,True,True,ksys_mmap_pgoff,emitted,
+3,ksys_mmap_pgoff,shared,True,True,,native,emit: native_register_limit
+7,__x64_sys_mmap,leak,True,False,,native,Unreleased reference id=3 alloc_insn=7

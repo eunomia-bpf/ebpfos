@@ -1,0 +1,3 @@
+command,cases,passed
+python3 -m unittest discover -s runtime -p test_source*.py,52,True
+python3 -m unittest runtime.test_component_names,5,True

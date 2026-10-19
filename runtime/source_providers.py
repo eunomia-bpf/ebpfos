@@ -10,6 +10,7 @@ import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from runtime.source_versions import provider_for
 
 
 def admitted(row):
@@ -33,8 +34,7 @@ def link_source_providers(wk, args, rows):
     from runtime.source import compile_one, packed, verify
     providers = {}
     for row in rows:
-        if row.get('source_provider') and not row.get('source_error'):
-            providers.setdefault(row['function'], []).append(row)
+        providers.setdefault(row['function'], []).append(row)
     current = copy.copy(args)
     current.work = args.work / 'source-providers'
     current.out = args.out / 'source-providers'
@@ -56,6 +56,11 @@ def link_source_providers(wk, args, rows):
             return None
         if ident in products:
             return products[ident]
+        if not original.get('source_provider') or original.get('source_error'):
+            attempts.append(dict(id=ident,function=original['function'],stage='source-dependency',
+                                 rc=1,reason='source_provider_unavailable'))
+            products[ident]=None
+            return None
         work = current.work / 'join' / str(ident)
         out = current.out / 'join' / str(ident)
         work.mkdir(parents=True, exist_ok=True)
@@ -77,15 +82,21 @@ def link_source_providers(wk, args, rows):
         dependencies = []
         transitive = set()
         for name in needed:
-            for provider in providers[name]:
-                product = compose(provider, (*active, ident))
-                if product is None:
-                    attempts.append(dict(function=original['function'], providers=needed,
-                                         stage='source-dependency', rc=1, dependency=provider['id']))
-                    products[ident] = None
-                    return None
-                dependencies.append(product[0])
-                transitive.update(product[1])
+            try:
+                provider = provider_for(original, providers[name])
+            except ValueError as error:
+                attempts.append(dict(id=ident,function=original['function'],provider=name,
+                                     stage='provider-selection',rc=1,reason=str(error)))
+                products[ident] = None
+                return None
+            product = compose(provider, (*active, ident))
+            if product is None:
+                attempts.append(dict(function=original['function'], providers=needed,
+                                     stage='source-dependency', rc=1, dependency=provider['id']))
+                products[ident] = None
+                return None
+            dependencies.append(product[0])
+            transitive.update(product[1])
         joined = work / 'component.bc'
         command = list(map(str, [args.runtime_tools / 'compiled-imports', '--source-closure', unit, joined,
                                 *dependencies]))
@@ -103,7 +114,6 @@ def link_source_providers(wk, args, rows):
         products[ident] = (joined, sorted(set(imports) | transitive)) if imports else (unit, [])
         return products[ident]
 
-    admitted_names = {row['function'] for row in rows if admitted(row)}
     for original in rows:
         if not original.get('source_provider') or original.get('source_error'):
             continue
@@ -111,9 +121,13 @@ def link_source_providers(wk, args, rows):
         if product is None or not product[1]:
             continue
         joined, imports = product
-        if admitted(original) and not (set(imports) & admitted_names -
-                                      set(original.get('component_imports', []))):
-            continue
+        if admitted(original):
+            eligible=set()
+            for name in imports:
+                try:
+                    if admitted(provider_for(original,providers[name])):eligible.add(name)
+                except ValueError:pass
+            if not (eligible-set(original.get('component_imports', []))):continue
         row = copy.deepcopy(original)
         for key in ['verdict', 'terminal', 'object', 'fields', 'diagnostic', 'component_imports']:
             row.pop(key, None)
@@ -139,7 +153,8 @@ def link_verified_providers(wk, args, rows):
     attempted = set()
     round_number = 0
     while True:
-        providers = {row['function']: row for row in rows if admitted(row)}
+        providers = {}
+        for row in rows:providers.setdefault(row['function'],[]).append(row)
         candidates = []
         round_number += 1
         work = args.work / 'providers' / str(round_number)
@@ -174,11 +189,21 @@ def link_verified_providers(wk, args, rows):
                              if line.split()} & (providers.keys() - {row['function']}))
             if not needed:
                 continue
-            dependencies = [providers[name] for name in needed]
-            fingerprint = (row['function'], hashlib.sha256(
+            dependencies=[]
+            for name in needed:
+                try:provider=provider_for(row,providers[name])
+                except ValueError as error:
+                    packed(logs/'provider-selection.json.gz',dict(id=row['id'],function=row['function'],provider=name,reason=str(error)))
+                    break
+                if not admitted(provider):
+                    packed(logs/'provider-selection.json.gz',dict(id=row['id'],function=row['function'],provider=name,provider_id=provider['id'],reason='provider_not_admitted'))
+                    break
+                dependencies.append(provider)
+            if len(dependencies)!=len(needed):continue
+            fingerprint = (row['id'], hashlib.sha256(
                 Path(row['terminal']).read_bytes()).hexdigest(), tuple(
-                    (name, hashlib.sha256(Path(providers[name]['terminal']).read_bytes()).hexdigest())
-                    for name in needed))
+                    (provider['id'], hashlib.sha256(Path(provider['terminal']).read_bytes()).hexdigest())
+                    for provider in dependencies))
             if fingerprint in attempted:
                 continue
             attempted.add(fingerprint)
@@ -220,10 +245,10 @@ def link_verified_providers(wk, args, rows):
         # actual graph, rather than leaving its old native-call refusal as the
         # apparent current blocker. An admitted caller still retains its old
         # version when a speculative joined graph fails.
-        previous = {row['function'] for row in rows if admitted(row)}
-        updates = {row['function']: row for row in checked
-                   if admitted(row) or row['function'] not in previous}
-        rows = [updates.get(row['function'], row) for row in rows]
+        previous = {row['id'] for row in rows if admitted(row)}
+        updates = {row['id']: row for row in checked
+                   if admitted(row) or row['id'] not in previous}
+        rows = [updates.get(row['id'], row) for row in rows]
         if not any(admitted(row) for row in checked):
             break
     return rows

@@ -8,6 +8,45 @@ from runtime import source, source_providers
 
 
 class ProviderSelection(unittest.TestCase):
+    def test_failed_local_source_provider_does_not_fall_back_to_shared(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);rows=[]
+            for ident,name,version in [(1,'caller','a'),(2,'provider','')]:
+                unit=root/(name+'.bc');unit.write_bytes(name.encode())
+                rows.append(dict(id=ident,function=name,version=version,source_provider=str(unit),ready=True))
+            rows.append(dict(id=3,function='provider',version='a',ready=False,source_error='frontend refusal'))
+            args=SimpleNamespace(work=root/'work',out=root/'out',btf=root/'image',runtime_tools=root/'tools',jobs=1)
+            def command(argv,**kwargs):
+                self.assertEqual(argv[0],'llvm-nm-18')
+                return SimpleNamespace(returncode=0,stdout=b'provider U\n'if Path(argv[-1]).name=='caller.bc'else b'',stderr=b'')
+            with patch.object(source_providers.subprocess,'run',side_effect=command),patch.object(source,'compile_one')as compile:
+                self.assertEqual(source_providers.link_source_providers(None,args,rows),rows)
+            compile.assert_not_called()
+
+    def test_bpf_join_keeps_both_same_name_versions_and_ids(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);rows=[]
+            for ident,name,version in [(1,'caller','a'),(2,'caller','b'),(3,'provider','')]:
+                terminal=root/(str(ident)+'.bc');terminal.write_bytes(str(ident).encode())
+                fields=root/(str(ident)+'.fields');fields.write_text('function\tbtf_id\toffset\tsize\n')
+                rows.append(dict(id=ident,function=name,version=version,ready=True,source=str(terminal),
+                                 terminal=str(terminal),fields=str(fields),verdict=dict(admitted=True,load_verification='admitted')))
+            args=SimpleNamespace(work=root/'work',out=root/'out',btf=root/'image',runtime_tools=root/'tools')
+            def command(argv,**kwargs):
+                if argv[0]=='llvm-nm-18':
+                    text='provider U 0 0\n'if Path(argv[-1]).name in ['1.bc','2.bc']else''
+                else:Path(argv[4]).write_bytes(b'checked host fixture');text='compiled_import provider\n'
+                return SimpleNamespace(returncode=0,stdout=text.encode(),stderr=b'')
+            def load(args,row,source,terminal,*unused):return dict(row,ready=True,terminal=str(terminal))
+            with patch.object(source_providers.subprocess,'run',side_effect=command),\
+                 patch.object(source,'load_unit',side_effect=load),\
+                 patch.object(source,'verify',side_effect=lambda wk,args,rows:rows):
+                result=source_providers.link_verified_providers(None,args,rows)
+            self.assertEqual([r['id']for r in result],[1,2,3])
+            self.assertEqual([r['version']for r in result],['a','b',''])
+            self.assertNotEqual(result[0]['terminal'],result[1]['terminal'])
+            self.assertTrue(all(r.get('component_imports')==['provider']for r in result[:2]))
+
     def source_replay(self, *, join=True, compiled=True, accepted=False, prior=False, versions=False,
                       provider_admitted=False):
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)

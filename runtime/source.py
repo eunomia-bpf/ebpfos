@@ -303,6 +303,7 @@ def prepare(args,rows):
             status='retained',ir_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
             source_btf=str(args.btf),source_authority=row['fields'],
             component_imports=row.get('component_imports',[])))
+        if 'version'in row:offers[-1]['version']=row['version']
     packed(args.out/'entry-offers.json.gz',offers)
     if not offers:return []
     tools=args.runtime_tools.resolve();compiler=args.compiler_tools.resolve()
@@ -323,16 +324,22 @@ def prepare(args,rows):
 
 def runtime_catalog(prepared,rows):
     """Keep earlier compiler/load stops in the named offer list as refusals."""
-    catalog=list(prepared);retained={row['function']for row in prepared}
-    for row in rows:
-        if row['function']in retained:continue
-        verdict=row.get('verdict',{});stage=row.get('stage','prepare')
-        if stage=='ready':stage=verdict.get('compiler_stage')or('prepare'if verdict.get('admitted')else'admission')
-        reason=(row.get('diagnostic')or verdict.get('load_verifier_message')or
-                verdict.get('verifier_message')or verdict.get('diagnostic')or'entry not prepared')
-        catalog.append(dict(function=row['function'],module=row.get('module',''),
-                            status='native',stage=stage,reason=reason.strip()))
-    return catalog
+    from runtime.source_versions import entry_catalog
+    return entry_catalog(prepared,rows)
+
+def publish_versions(args,catalog):
+    from runtime.source_versions import split_catalog
+    exports=None
+    if args.export_functions_file:
+        exports=[line.strip()for line in args.export_functions_file.read_text().splitlines()
+                 if line.strip()and not line.lstrip().startswith('#')]
+    index=[]
+    for number,(version,selected)in enumerate(split_catalog(catalog,exports)):
+        path=args.out/'catalogs'/('version-'+str(number)+'.json.gz')
+        packed(path,selected)
+        index.append(dict(version=version,catalog=str(path.relative_to(args.out))))
+    packed(args.out/'versions.json.gz',index)
+    return index
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__,epilog=
@@ -364,6 +371,8 @@ def main():
     parser.add_argument('--native-inline-ir',type=Path,
                         help='real retained inline definitions for both lowering and entry preparation')
     parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU callees and link current-image verified providers from this cut, then verify complete graphs')
+    parser.add_argument('--export-functions-file',type=Path,help='named public exports for every version; other selected functions remain checked providers')
+    parser.add_argument('--runtime-version',help='select one emitted source version for the named batch runtime; all versions are exported for rt.py run plans')
     parser.add_argument('--provider-refusals',type=Path,action='append',default=[],
                         help='prior source verified.json[.gz]; add one finite wave of unavailable native calls as real source providers (needs --component-closure --native-build --source-tree)')
     parser.add_argument('--source-scopes',type=Path,
@@ -416,6 +425,8 @@ def main():
     # source compiler/catalog setup, which may already have been retired.
     wk=configure(args)if first<=1 else None
     rows=read(args.manifest)
+    for row in rows:
+        if not isinstance(row.get('version',''),str):parser.error('source version must be a string')
     for row in rows:row['source']=str((args.manifest.parent/row['source']).resolve())
     if wk is not None and wk.NATIVE_UNITS:wk.NATIVE_UNITS.names={int(r['id']):r['function']for r in rows}
     packed(args.out/'selection.json.gz',rows)
@@ -445,11 +456,17 @@ def main():
             rows=link_verified_providers(wk,args,rows)
             rows=link_source_providers(wk,args,rows)
         packed(args.out/'verified.json.gz',rows)
-    if first<=2<=last:prepared=runtime_catalog(prepare(args,rows),rows);packed(args.out/'prepared.json.gz',prepared)
+    if first<=2<=last:
+        prepared=runtime_catalog(prepare(args,rows),rows);packed(args.out/'prepared.json.gz',prepared)
+        publish_versions(args,prepared)
     runtime_summary=None
     if last==3:
         prepared=runtime_catalog(read(args.out/'prepared.json.gz'),rows)
         packed(args.out/'prepared.json.gz',prepared)
+        versions=publish_versions(args,prepared)
+        chosen=[row for row in versions if row['version']==args.runtime_version]if args.runtime_version is not None else versions
+        if len(chosen)!=1:parser.error('runtime needs one --runtime-version from versions.json.gz')
+        selected_catalog=args.out/chosen[0]['catalog'];prepared=read(selected_catalog)
         # An explicit runtime request must reach the shared named service even
         # when every offered entry refuses. Its real command/rollback receipts
         # matter too; a nonempty refused catalog is not an empty request.
@@ -458,7 +475,7 @@ def main():
             runtime_out=args.runtime_out or args.out/'runtime'
             command=[sys.executable,ROOT/'tools/rt.py','batch','--interface','named',
                 '--work',args.work/runtime_out.name,'--out',runtime_out,'--native-image',args.image,
-                '--image',args.image,'--snapshot',args.out/'prepared.json.gz',
+                '--image',args.image,'--snapshot',selected_catalog,
                 '--build-inputs',args.runtime_inputs,'--scheduler-load',args.scheduler_load,
                 '--guest-memory-mib',str(args.memory_mib),'--retire-staging']
             if args.commands:command+=['--commands',args.commands]

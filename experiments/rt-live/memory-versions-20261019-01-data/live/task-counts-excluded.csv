@@ -1,0 +1,5 @@
+session,function,version,tgid,pid,calls
+0,__x64_sys_mmap,2,61,61,10
+0,__x64_sys_munmap,1,61,61,6
+0,__x64_sys_mmap,1,61,61,10
+0,__x64_sys_munmap,2,61,61,6

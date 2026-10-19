@@ -3415,3 +3415,39 @@ The existing source ABI exporter then uses reviewed declarations,including
 acquire/release and nullability flags. Successful admission still does not
 establish a native entry ABI:the mmap helper runs inside the linked callers
 while its own entry refuses `native_register_limit`.
+
+Source manifests may label each implementation with `version`;untagged rows
+provide shared exports/bodies. Preparation preserves the existing source `id`
+and version on success and refusal. The shared pipeline exports one complete
+catalogue per version plus an index:
+
+```sh
+python3 tools/rt.py source --manifest versions.json.gz --component-closure \
+  --export-functions-file exports.txt --through prepare [source/image/tool options]
+```
+
+`exports.txt` is the ordinary newline-separated public function list. Other
+selected functions still compile/verify as providers and retain their own-entry
+refusals in prepared.json.gz. The generated `versions.json.gz` names the
+catalogues with paths relative to its directory. Both task/global sessions and
+individual named command streams can select a catalogue through the index:
+
+```json
+{"op":"link_all","catalog":{"index":"source/versions.json.gz","version":"eager"},"require_all":true}
+```
+
+A session's initial `catalog` accepts that same object. Command index paths
+resolve relative to the command file;session index paths resolve relative to
+the plan. Cold staging passes ordinary catalogue paths to the existing service.
+For source's direct named-batch handoff,use `--runtime-version eager`. The two
+SQLite plan producers also accept `--catalog-index SOURCE/versions.json.gz`,
+preserving their original/eager policy roles without copying function catalogues.
+
+The current version's provider takes precedence over an explicitly shared
+provider,including when the local provider refuses. Missing/ambiguous providers
+stay diagnostic refusals. Prepared same-name families require actual instance
+IDs;unique-name historical receipts remain readable. The
+[version handoff KVM case](../rt-live/memory-versions-20261019-01-analysis.md)
+checks both catalogue ambiguity and an unverified version while useful views
+remain selected,then runs the real workload and rolls back. These are cold
+selection changes;existing per-call dispatch costs remain unmeasured.

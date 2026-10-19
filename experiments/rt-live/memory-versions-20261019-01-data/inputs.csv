@@ -1,0 +1,17 @@
+input,path,bytes,sha256
+controller,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/controller,7173120,c7cd6097613ecfc00096b3ea105c0f3ff51cec933729007f8b82cdcf390c4156
+manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/manager.o,18048,1e8a11c3130105b81e63aaf277fd0a8c4f6f1b7f3ea7ad820754f58f8286a113
+task-manager.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/task-manager.o,18728,f3d55d3629eb114320bc5be757b36e3acd07c3139325d01a28e6661c5be0f0d5
+ld.so,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/ld.so,236616,6222a16be7f2d458d6870efe6e715fc0c8d45766fb79cf7dcc3125538d703e28
+libsqlite3.so.0,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/libsqlite3.so.0,1468440,eac351cf84d688d1f9235e6165bd57555b31a491cd2f65e0dca67daa69036370
+libm.so.6,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/libm.so.6,952616,f06f2ce1f1833df5f41cf13b6447ff07bea993ad9b27297d3428c2f70ab3f0e7
+libc.so.6,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/libc.so.6,2125328,511f825ee075610ac9c0f7f91e2c13de2000d0f7b859f6461137e809a0a009d0
+sqlite3,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/sqlite3,327872,04d261a472c6838700310da6c8abaec05534945c6fe1a2b3353e945313fc20b4
+libz.so.1,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/libz.so.1,113000,86200da370f20476a2507e9097a789b5ef97269b4ca8d5e164ad82dab9d99892
+libreadline.so.8,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/libreadline.so.8,344096,0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc
+libtinfo.so.6,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/libtinfo.so.6,208328,e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306
+observer.o,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/live-inputs/observer.o,15432,395d3c71dbb50a484885ef646a4bd22a50aae6b8035017f21d03e50aeb84b151
+mutable-app,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/mutable-application,2964160,7ffd011fffe1d348d48362e821936211536f099da71109a4d4230d5313f2726e
+shared.db,/workspaces/repository/.build/rt-distinct-components-image-20261018-01/memory-versions/mutable-shared.db,8409088,b861f6260d292caeed239ca0107851daffaf76a52436300cf6d8518b1745dc89
+sample.json,/workspaces/repository/results/rt-memory-versions-20261019-01/plan/sample.json,186,5d46272067534b646a6aa27c85e5a401314592d8e7c7ffc78388fd0732376320
+versions,/workspaces/repository/results/rt-memory-versions-20261019-01/source/versions.json.gz,97,0a1e11edff9cce2d41319dd7cccb00aeb659bde2e4de69d318a4e52548eae9bc
