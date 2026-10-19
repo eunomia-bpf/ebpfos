@@ -39,6 +39,14 @@ __attribute__((weak,noinline)) void required(struct object *p
   *(volatile word *)&p->value=1;
 }
 void known_null_call(void) { required((struct object *)0); }
+void joined_null_call(struct object *p, int choose) { required(choose ? p : 0); }
+void joined_nonnull_call(struct object *p, struct object *q, int choose) {
+  required(choose ? p : q);
+}
+void guarded_join_call(struct object *p, int choose) {
+  struct object *value = choose ? p : 0;
+  if (value) required(value);
+}
 void *remote_cpu(void *p,unsigned cpu) {
   return ((void *(*)(void *,unsigned))153)(p,cpu);
 }
@@ -205,7 +213,8 @@ def main():
     rows={row['function']:row for row in result['functions']}
     expected={'join':0,'open_join':1,'unproved':1,'source_guard':0,'checked':0,
         'trusted':0,'nullable':1,'optimizer_only':1,'literal_null':1,'required':0,
-        'known_null_call':0,'remote_cpu':1,'current_cpu':1,
+        'known_null_call':0,'joined_null_call':0,'joined_nonnull_call':1,
+        'guarded_join_call':0,'remote_cpu':1,'current_cpu':1,
         'checked_cpu':0,'wrong_cpu_abi':0,'transitive':0}
     for name,count in expected.items():
         assert rows[name]['inserted_checks']==count,(name,rows[name])
@@ -214,6 +223,43 @@ def main():
         assert rows[name]['added_ir_terminal_calls']==count,rows[name]
     assert rows['literal_null']['added_ir_comparisons']==0,rows['literal_null']
     assert rows['known_null_call']['null_contract_conflicts']==1,rows['known_null_call']
+    assert rows['joined_null_call']['null_contract_conflicts']==1,rows['joined_null_call']
+    assert rows['joined_nonnull_call']['null_contract_conflicts']==0,rows['joined_nonnull_call']
+    assert rows['guarded_join_call']['null_contract_conflicts']==0,rows['guarded_join_call']
+    # Keep select and cyclic PHI spellings explicit: the real syscall failure
+    # carries one NULL argument in each form before the native boundary.
+    null_joins = args.out/'null-joins.ll'
+    null_joins.write_text('''
+declare void @required(ptr)
+define void @select_null_call(ptr %p, i1 %choose) {
+  %value = select i1 %choose, ptr %p, ptr null
+  call void @required(ptr %value)
+  ret void
+}
+define void @dead_null_arm(ptr %p) {
+  %value = select i1 true, ptr %p, ptr null
+  call void @required(ptr %value)
+  ret void
+}
+define void @cyclic_null_call(ptr %p, i1 %again) {
+entry:
+  br label %loop
+loop:
+  %value = phi ptr [ null, %entry ], [ %p, %next ]
+  call void @required(ptr %value)
+  br i1 %again, label %next, label %done
+next:
+  br label %loop
+done:
+  ret void
+}
+''')
+    run('null-join-link',['llvm-link-18',args.out/'input.bc',null_joins,'-o',args.out/'null-joins.bc'])
+    joins=json.loads(run('null-join-guards',[*command,args.out/'null-joins.bc','-o',args.out/'null-join-guards.bc']))
+    joined={row['function']:row for row in joins['functions']}
+    for name in ['select_null_call','cyclic_null_call']:
+        assert joined[name]['inserted_checks']==0 and joined[name]['null_contract_conflicts']==1,joined[name]
+    assert joined['dead_null_arm']['inserted_checks']==1 and joined['dead_null_arm']['null_contract_conflicts']==0,joined['dead_null_arm']
     assert sum(row['inserted_checks']for row in rows.values())==result['checked_null_uses']
     repeat=json.loads(run('repeat',[*command,args.out/'guards.bc','-o',args.out/'repeat.bc']))
     assert repeat['checked_null_uses']==0,repeat

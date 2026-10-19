@@ -86,6 +86,32 @@ bool unreachableByConstantBranch(Instruction &use,DominatorTree &dominance) {
   }
   return false;
 }
+// NULL is a source value even when an optimizer carries it through a join.
+// A boundary check must not replace that live call/store with an exception.
+// Keep the operation for the ordinary contract checker to refuse. This is
+// deliberately a witness search, not an inference that other pointers are
+// non-NULL; cycles and unknown producers supply no fact.
+bool explicitNullArm(Value *pointer,DominatorTree &dominance,
+                     SmallPtrSetImpl<Value *> &visited) {
+  pointer=pointer->stripPointerCasts();
+  if (isa<ConstantPointerNull>(pointer))return true;
+  if (!visited.insert(pointer).second)return false;
+  if (auto *select=dyn_cast<SelectInst>(pointer)) {
+    if (auto *condition=dyn_cast<ConstantInt>(select->getCondition()))
+      return explicitNullArm(condition->isZero() ? select->getFalseValue() :
+          select->getTrueValue(),dominance,visited);
+    return explicitNullArm(select->getTrueValue(),dominance,visited) ||
+        explicitNullArm(select->getFalseValue(),dominance,visited);
+  }
+  if (auto *phi=dyn_cast<PHINode>(pointer))
+    for (unsigned i=0;i<phi->getNumIncomingValues();++i) {
+      auto *block=phi->getIncomingBlock(i);
+      if (dominance.isReachableFromEntry(block) &&
+          !unreachableByConstantBranch(*block->getTerminator(),dominance) &&
+          explicitNullArm(phi->getIncomingValue(i),dominance,visited))return true;
+    }
+  return false;
+}
 bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &types) {
   // The existing decoders identify the actual memory operand of mandatory
   // atomic instructions. Their compiler NULL check belongs before the proof
@@ -264,10 +290,10 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
         continue;
       }
       if (sourceNonnull(pointer,*use,*tree)) {++proven[function];continue;}
-      // A source operation deliberately supplying NULL conflicts with this
-      // nonnullable contract. Keep the operation/checker refusal visible;
-      // an always-trapping replacement would conceal a live source operation.
-      if (isa<ConstantPointerNull>(pointer) && contract) {
+      // The same conflict can be carried by a select or PHI, including a
+      // loop-carried join. A trapping NULL arm still changes source behavior.
+      SmallPtrSet<Value *,32> nullArms;
+      if (contract && explicitNullArm(pointer,*tree,nullArms)) {
         ++conflicts;++conflicting[function];continue;
       }
       Instruction *guard=argumentGuardPoint(*use,pointer,types);

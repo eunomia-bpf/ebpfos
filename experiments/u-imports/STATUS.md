@@ -1,5 +1,12 @@
 # U — generic effect compiler rules
 
+[RQ2 NULL-join repair](../eval/overhead/task-null-contract/analysis.md): a legal
+settimeofday(NULL,NULL) call traps in the frozen compiled wrapper. Generic
+select/PHI NULL-conflict handling preserves the source call for strict refusal;
+matched22-source KVM admission22→21,other21 emitted ELFs exact,annotations+0.
+Four corrected task timing pilots pass20 workload windows;containing WK pending.
+RQ2 remains the standing task;the existing266-name scale report stays incomplete.
+
 [Checked source aliases](checked-alias-contracts-20261019/analysis.md): both
 current WK U regressions recover: lapic_timer_broadcast and
 nmi_raise_cpu_backtrace, 0→2 own/body complete loads, lost0 in matched KVM.

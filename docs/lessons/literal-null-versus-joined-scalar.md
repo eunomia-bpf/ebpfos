@@ -29,3 +29,22 @@ September 25 adopted ZERO and the byte-level fixtures; the PLAIN/ZERO join remai
 ## Notice it early
 
 Inspect the fact at every incoming edge before inserting a representation-changing cast. Include zero/nonzero joins, both worklist orders, scalar-plus-zero and frame-plus-zero controls; proposed controls are not executed evidence. Compare the actual source caller's valid node classes, then test native and compiled fault outcomes separately from cast placement. The [original fixture](https://github.com/eunomia-bpf/ebpfos/blob/6858d31497d36a4659de5448469571c1bdd1f2bd/tests/target-upstream-jit-request/test_arena_address_space_cast.py) covers direct literal zero and arithmetic, not the zero/nonzero join or native fault outcome.
+
+## A joined NULL argument became a trap, October 19
+
+The [RQ2 counterexample and CSV](../../experiments/eval/overhead/task-null-contract/analysis.md)
+executes `settimeofday(NULL, NULL)` in separate native/compiled KVM guests:
+native returns zero; compiled faults at its inserted UD2. Both optional source
+arguments reach the native call through joins. Recognizing only a direct NULL
+constant allowed the guard pass to hide the boundary's missing nullable
+contract by trapping a legal source operation.
+
+The compiler now preserves explicit NULL arms through reachable PHIs and
+selects for the ordinary contract checker. The matching image refuses the
+wrapper, while all 21 other emitted ELFs remain byte identical in the matched
+22-source comparison. Three explicit select/cyclic-PHI controls and the existing
+47 ordinary/scope/iterator/undefined/unobserved cases pass; repetition adds no
+guards. Four corrected KVM pilot arms complete 20 workload windows, retaining
+the refused wrapper as a native functional control with no compiled cost.
+No nullable annotation or verifier relaxation is inferred from source shape.
+The actual optional-callee closure and containing WK acceptance remain open.
