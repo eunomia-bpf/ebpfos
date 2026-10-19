@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[RQ2 TLB flush](../eval/overhead/scale-jitpack/analysis.md):holding128 programs/4196352 JIT bytes live reaches the real __flush_tlb_all entry. Eight KVM boots/24 checked windows/3072 program results pass;660 samples/24 common classes/zero observer losses. Body medians reverse26663/26738.5→26610.5/25847.75ns;privileged flush work and interrupt-helper boundaries remain inseparable. Union195/266 common/199 sampled/207 active;197 with any matched span. Main comparisons92 boots/1404 windows;18 distinct report controls;annotations+0.
+
 [RQ2 isolated scheduler bodies](../eval/overhead/scale-isolated-core/analysis.md):8 KVM boots/240 checked windows,569 actual call samples/43 common classes/zero observer losses. account_system_time and need_active_balance add2 non-suspended comparisons;the latter has12 NULL guards and5 per-CPU/runqueue address-helper sites,with repeat span variation retained. __flush_tlb_all active/unobserved. Union194/266 common/198 sampled/207 active;196 with any matched span. Main comparisons84 boots/1380 windows;18 distinct report controls;annotations+0.
 
 

@@ -1,0 +1,29 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+__flush_tlb_all,repeat-00,compiled-observed,native,0xffffffff8121fc20,jmp    ffffffff82131d7e <_einittext+0x97>,0xffffffff82131d7e,0,0,0
+__flush_tlb_all,repeat-00,compiled-observed,native,0xffffffff8121fc61,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-00,compiled-observed,native,0xffffffff8121fc69,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-00,compiled-observed,compiled,0xffffffffa0000076,call   0xffffffff816289b0,native_irq_disable,1,0,0
+__flush_tlb_all,repeat-00,compiled-observed,compiled,0xffffffffa0000097,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-00,compiled-observed,compiled,0xffffffffa000009f,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-00,compiled-observed,compiled,0xffffffffa00000b0,call   0xffffffff816289a0,native_irq_enable,1,0,0
+__flush_tlb_all,repeat-00,compiled-plain,native,0xffffffff8121fc20,jmp    ffffffff82131d7e <_einittext+0x97>,0xffffffff82131d7e,0,0,0
+__flush_tlb_all,repeat-00,compiled-plain,native,0xffffffff8121fc61,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-00,compiled-plain,native,0xffffffff8121fc69,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-00,compiled-plain,compiled,0xffffffffa000012e,call   0xffffffff816289b0,native_irq_disable,1,0,0
+__flush_tlb_all,repeat-00,compiled-plain,compiled,0xffffffffa000014f,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-00,compiled-plain,compiled,0xffffffffa0000157,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-00,compiled-plain,compiled,0xffffffffa0000168,call   0xffffffff816289a0,native_irq_enable,1,0,0
+__flush_tlb_all,repeat-01,compiled-observed,native,0xffffffff8121fc20,jmp    ffffffff82131d7e <_einittext+0x97>,0xffffffff82131d7e,0,0,0
+__flush_tlb_all,repeat-01,compiled-observed,native,0xffffffff8121fc61,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-01,compiled-observed,native,0xffffffff8121fc69,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-01,compiled-observed,compiled,0xffffffffa0000126,call   0xffffffff816289b0,native_irq_disable,1,0,0
+__flush_tlb_all,repeat-01,compiled-observed,compiled,0xffffffffa0000147,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-01,compiled-observed,compiled,0xffffffffa000014f,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-01,compiled-observed,compiled,0xffffffffa0000160,call   0xffffffff816289a0,native_irq_enable,1,0,0
+__flush_tlb_all,repeat-01,compiled-plain,native,0xffffffff8121fc20,jmp    ffffffff82131d7e <_einittext+0x97>,0xffffffff82131d7e,0,0,0
+__flush_tlb_all,repeat-01,compiled-plain,native,0xffffffff8121fc61,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-01,compiled-plain,native,0xffffffff8121fc69,call   ffffffff8121fc80 <native_write_cr4>,native_write_cr4,0,0,0
+__flush_tlb_all,repeat-01,compiled-plain,compiled,0xffffffffa000012a,call   0xffffffff816289b0,native_irq_disable,1,0,0
+__flush_tlb_all,repeat-01,compiled-plain,compiled,0xffffffffa000014b,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-01,compiled-plain,compiled,0xffffffffa0000153,call   0xffffffff8121fc80,native_write_cr4,1,0,0
+__flush_tlb_all,repeat-01,compiled-plain,compiled,0xffffffffa0000164,call   0xffffffff816289a0,native_irq_enable,1,0,0
