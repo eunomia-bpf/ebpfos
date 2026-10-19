@@ -163,3 +163,19 @@ All58 core CSVs total68,545 bytes; each is below1MB. Output-only replay needs
 no compiler or guest. Execution replay restores the scoped source/tools/image,
 public catalogue/index, actual programs, applications and databases at the
 recorded paths, preserving archive symlink/executable modes.
+
+Landed evidence: `744dfba4c`. After push, retired 15,394 own
+completed regular files/29 symlinks, 439,455,615 logical
+bytes. All 58 core CSVs reproduce byte-for-byte from CRC/member-SHA-checked
+outputs.zip before and after deletion, with zero new compiler/KVM calls.
+inputs.zip retains the scoped image/source/tools, programs, applications,
+databases and plans;source-forms.zip retains before/executed/final code.
+Two RT roots remain, each below 3 GB.
+[Retirement](memory-versions-20261019-01-data/retirement.csv).
+
+Largest inactive RT output archive retired first: the preceding memory-imports
+outputs.zip (36,146,634 bytes), after all 61 core CSVs reproduce exactly.
+Its inputs.zip and source-versions.zip remain;complete old output replay is no
+longer available. The next __vm trust/callback diagnostic receipts are retained
+as explicitly older next-step inputs in this run. The earlier memory-source
+archive still reproduces all 31 core CSVs exactly.

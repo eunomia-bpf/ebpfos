@@ -178,3 +178,11 @@ Its analysis, extract, inputs and earlier-receipt archive remain;its complete
 output archive is no longer available. The previous memory-source output
 archive also reproduces all 31 core CSVs exactly with the updated reader,
 including its historical pre-fix host fixture.
+
+On the subsequent version-handoff step `744dfba4c`, retired this run's pushed
+outputs.zip (36,146,634 bytes) after all 61 core CSVs reproduced byte-for-byte.
+The analysis, extract, inputs.zip and source-versions.zip remain. Earlier complete
+output-replay statements describe the pre-retirement state;this old outputs.zip
+is no longer present. Selected __vm trust/callback diagnostics remain as older
+next-step inputs in the later run. See its
+[retirement receipt](memory-versions-20261019-01-data/retirement.csv).
