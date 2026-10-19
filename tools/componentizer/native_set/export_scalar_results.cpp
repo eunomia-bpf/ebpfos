@@ -36,10 +36,12 @@ int main(int argc, char **argv) {
   DIBuilder debug(*module, true); json::Array rows; unsigned exported = 0; std::string name;
   while (std::getline(requests, name)) {
     if (name.empty()) continue;
+    ebpfos::native_set::ScalarShiftBounds shiftBounds;
     if(inferred) {
       auto *candidate=module->getFunction(name);
+      if(candidate)shiftBounds=ebpfos::native_set::scalarShiftBounds(*candidate);
       std::string reason=list.sources.count(name)?"already declared; retain its existing contracts":
-          !candidate?"no native source body":ebpfos::native_set::scalarBoundaryRefusal(*candidate,true);
+          !candidate?"no native source body":ebpfos::native_set::scalarBoundaryRefusal(*candidate,true,{},shiftBounds);
       if(!reason.empty()) {
         rows.push_back(json::Object{{"function",name},{"status","refused"},{"reason",reason}});continue;
       }
@@ -111,9 +113,14 @@ int main(int argc, char **argv) {
       auto *original = arg.getArgNo() < count ? variables[arg.getArgNo()] : nullptr;
       arg.setName(original ? original->getName().str() +
           (split.count(origins[arg.getArgNo()]) ? "_word" + std::to_string(arg.getArgNo()) : "") : "__result");
+      SmallVector<Metadata *,4> annotations;
+      if(original)for(auto *annotation:original->getAnnotations())annotations.push_back(annotation);
+      if(auto bound=shiftBounds.find(arg.getArgNo());bound!=shiftBounds.end())
+        annotations.push_back(MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),
+            MDString::get(context,"arg:max:"+std::to_string(bound->second))}));
       auto *variable = DILocalVariable::get(context, entryScope, arg.getName(), scope->getFile(), scope->getLine(),
           cast<DIType>(descriptions[arg.getArgNo() + 1]), arg.getArgNo() + 1, DINode::FlagArtificial, 0,
-          original ? original->getAnnotations() : DINodeArray());
+          debug.getOrCreateArray(annotations));
       retained.push_back(variable);
       debug.insertDbgValueIntrinsic(&arg, variable, debug.createExpression(), location, builder.GetInsertBlock());
       if (original) inputs.push_back(&arg);
@@ -123,6 +130,12 @@ int main(int argc, char **argv) {
     call->setAttributes(body->getAttributes()); builder.CreateStore(call, entry->getArg(count)); builder.CreateRetVoid();
     appendToCompilerUsed(*module, {entry});
     fragment << "NATIVE_FUNCTION(" << name << ", " << target << ", " << list.entries.at(mapping->second).arguments.back() << ")\n";
+    json::Array bounds;
+    for(auto [argument,maximum]:shiftBounds) {
+      fragment << "NATIVE_ARG(" << target << ", " << argument << ", \"arg:max:" << maximum << "\")\n";
+      bounds.push_back(json::Object{{"argument",int(argument)},{"maximum",int64_t(maximum)}});
+    }
+    if(!bounds.empty())row["scalar_shift_bounds"]=std::move(bounds);
     for (const auto &contract : list.contracts) if (contract.arguments[0] == mapping->second) {
       fragment << contract.macro << '(' << target;
       for (unsigned i = 1; i < contract.arguments.size(); ++i)

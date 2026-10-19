@@ -27,14 +27,14 @@ int main(int argc,char **argv) {
  if(argc!=4)return 2;
  ebpfos::ImageTypes types(argv[1],DataLayout("e-p:64:64"));if(!types.image.data)return 3;
  Types generator(types.image);std::ifstream names(argv[2]);std::string name;
- std::string declarations,oracle,cases,negative;unsigned operation=0;
+ std::string declarations,oracle,cases,negative,unbounded;unsigned operation=0;
  while(std::getline(names,name)) {
   if(name.empty())continue;auto ids=types.image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)return 4;
   auto *proto=types.image.type(types.image.type(ids[0])->type);SmallVector<unsigned,2> fields;
   if(!proto || !btf_is_func_proto(proto) || !ebpfos::native_set::scalarResultFields(types,proto->type,fields))return 4;
   if(btf_dump__dump_type(generator.dump,types.image.type(ids[0])->type))return 4;
   declarations+="extern "+generator.declaration(types.image.type(ids[0])->type,name)+";\n";
-  std::string local,physical,logical;unsigned input=0;
+  std::string local,physical,logical;std::vector<std::string> words;unsigned input=0;
   for(unsigned i=0;i<btf_vlen(proto);++i) {
    unsigned id=btf_params(proto)[i].type;auto *t=types.image.type(types.image.strip(id));
    if(i)logical+=", ";auto var="p"+std::to_string(i);logical+=var;
@@ -45,19 +45,31 @@ int main(int argc,char **argv) {
     local+="{"+source+", sample->inputs["+std::to_string(input+1)+"]};\n";
     for(unsigned field=0;field<2;++field) {
      if(input+field)physical+=", ";
-     physical+=var+"."+btf__name_by_offset(types.image.data,btf_members(t)[field].name_off);
+     auto word=var+"."+btf__name_by_offset(types.image.data,btf_members(t)[field].name_off);
+     physical+=word;words.push_back(word);
     }
     input+=2;
    } else {
     if(!t || (!btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t)) || !t->size || t->size>8)return 4;
-    local+=source+";\n";if(input)physical+=", ";physical+=var;++input;
+    local+=source+";\n";if(input)physical+=", ";physical+=var;words.push_back(var);++input;
    }
   }
   if(input>4)return 4;
   std::string helper="__ebpfos_native_result_"+name;
-  cases+="case "+std::to_string(operation)+": {\n"+local;
-  negative+="case "+std::to_string(operation)+": {\n"+local;
-  oracle+="case "+std::to_string(operation)+": {\n"+local;
+  std::string domain;
+  auto helpers=types.image.find(BTF_KIND_FUNC,helper);
+  if(helpers.size()==1)for(unsigned id=1;auto *tag=types.image.type(id);++id) {
+   if(!btf_is_decl_tag(tag) || tag->type!=helpers[0])continue;
+   StringRef text=btf__name_by_offset(types.image.data,tag->name_off);
+   if(!text.consume_front("arg:max:"))continue;
+   unsigned argument=btf_decl_tag(tag)->component_idx;uint64_t maximum;
+   if(argument>=input || text.getAsInteger(10,maximum) || maximum==UINT64_MAX)return 4;
+   domain+=words[argument]+" = (unsigned long long)"+words[argument]+" % "+std::to_string(maximum+1)+"ULL;\n";
+  }
+  cases+="case "+std::to_string(operation)+": {\n"+local+domain;
+  negative+="case "+std::to_string(operation)+": {\n"+local+domain;
+  unbounded+="case "+std::to_string(operation)+": {\n"+local;
+  oracle+="case "+std::to_string(operation)+": {\n"+local+domain;
   // The result type and both field names come from the actual original BTF.
   auto *result=types.image.type(types.image.strip(proto->type));
   std::string resultDecl=generator.declaration(proto->type,"value");
@@ -65,12 +77,13 @@ int main(int argc,char **argv) {
   cases+=resultDecl+" = {0};\n"+helper+"("+physical+(physical.empty()?"":", ")+"&value);\n";
   negative+=resultDecl+" = {0};\n"+helper+"("+physical+(physical.empty()?"":", ")+
       "(__typeof__(&value))((char *)&value + 512));\n";
+  unbounded+=resultDecl+" = {0};\n"+helper+"("+physical+(physical.empty()?"":", ")+"&value);\n";
   for(unsigned field=0;field<2;++field) {
    auto assignment="sample->output["+std::to_string(field)+"] = value."+
        btf__name_by_offset(types.image.data,btf_members(result)[field].name_off)+";\n";
-   oracle+=assignment;cases+=assignment;negative+=assignment;
+   oracle+=assignment;cases+=assignment;negative+=assignment;unbounded+=assignment;
   }
-  oracle+="return 0;}\n";cases+="return 0;}\n";negative+="return 0;}\n";
+  oracle+="return 0;}\n";cases+="return 0;}\n";negative+="return 0;}\n";unbounded+="return 0;}\n";
   // Use exact original scalar field types for the helper's physical words.
   std::string prototype="extern void "+helper+"(";unsigned word=0;
   for(unsigned i=0;i<btf_vlen(proto);++i) {
@@ -98,5 +111,6 @@ int main(int argc,char **argv) {
   <<body<<"default:return 1;}}\nchar _license[] SEC(\"license\")=\"GPL\";\n";
  };
  emit("/family.bpf.c",cases);emit("/family-negative.bpf.c",negative);
+ emit("/family-unbounded.bpf.c",unbounded);
  return 0;
 }

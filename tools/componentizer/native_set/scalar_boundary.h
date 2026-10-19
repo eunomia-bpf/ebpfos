@@ -4,6 +4,7 @@
 #include "scalar_result_layout.h"
 #include "scalar_result_arguments.h"
 #include "scalar_input_layout.h"
+#include "scalar_shift_domain.h"
 #include <llvm/ADT/STLFunctionalExtras.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Analysis/InstructionSimplify.h>
@@ -36,13 +37,16 @@ inline bool scalarBoundaryUnusedPointer(llvm::Argument &argument) {
       llvm::all_of(argument.users(),[](llvm::User *user){return llvm::isa<llvm::DbgInfoIntrinsic>(user);});
 }
 // A missing declaration is recoverable without guessing an ambient context
-// only for a total, finite integer computation over scalar input records.
+// only for a finite integer computation over checked scalar input domains.
+// Inferred shift bounds are published as ordinary kfunc argument contracts;
+// they are requirements on callers, never facts granted to an unchecked call.
 // Normal kfunc checks retain each input's type, extent and lifetime. This does not bless
 // memory(none) calls: inspect every instruction, poison-producing flag and
 // source annotation, then let the ordinary ABI exporter and verifier check
 // the actual interface. No source body is rewritten here.
 inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = false,
-    llvm::function_ref<bool(llvm::Type *,llvm::DIType *)> sourceValue = {}) {
+    llvm::function_ref<bool(llvm::Type *,llvm::DIType *)> sourceValue = {},
+    const ScalarShiftBounds &shiftBounds = {}) {
   using namespace llvm;
   auto scalar=[](Type *t) { return t->isIntegerTy(1) || t->isIntegerTy(8) || t->isIntegerTy(16) || t->isIntegerTy(32) || t->isIntegerTy(64); };
   if(f.isDeclaration() || f.isVarArg() || f.hasFnAttribute(Attribute::NoReturn) || f.arg_size()>5 ||
@@ -215,7 +219,9 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
     if(!i.getType()->isIntegerTy() || i.getType()->getIntegerBitWidth()>64)
       return "memory, pointer or aggregate operation";
     if(auto *extend=dyn_cast<ZExtInst>(&i)) {
-      if(extend->hasNonNeg() && !computeKnownBits(extend->getOperand(0),dl).isNonNegative())
+      unsigned width=extend->getSrcTy()->getIntegerBitWidth();
+      if(extend->hasNonNeg() && !computeKnownBits(extend->getOperand(0),dl).isNonNegative() &&
+          !scalarShiftBounded(extend->getOperand(0),uint64_t(1)<<(width-1),shiftBounds))
         return "unproved nonnegative integer contract";
       continue;
     }
@@ -248,11 +254,13 @@ inline std::string scalarBoundaryRefusal(llvm::Function &f, bool recordResult = 
       break;
     case Instruction::Shl: case Instruction::LShr: case Instruction::AShr: {
       auto *shift=dyn_cast<ConstantInt>(c);
-      if(!shift || shift->getValue().uge(op->getType()->getIntegerBitWidth()))return "unproved shift domain";
+      if(shift ? shift->getValue().uge(op->getType()->getIntegerBitWidth()) :
+          !scalarShiftBounded(c,op->getType()->getIntegerBitWidth(),shiftBounds))
+        return "unproved shift domain";
       if(op->getOpcode()==Instruction::Shl && (op->hasNoUnsignedWrap() || op->hasNoSignedWrap()))
         return "shift overflow contract needs a declaration";
       if(op->getOpcode()!=Instruction::Shl && op->isExact() &&
-         computeKnownBits(a,dl).countMinTrailingZeros()<shift->getZExtValue())
+         (!shift || computeKnownBits(a,dl).countMinTrailingZeros()<shift->getZExtValue()))
         return "unproved exact shift contract";
       break;
     }

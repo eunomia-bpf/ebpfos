@@ -1,0 +1,4 @@
+function,native_symbol,bounds,member
+tnum_arshift,__ebpfos_native_result_tnum_arshift,"[{""argument"": 2, ""maximum"": 31}]",kernel/bpf/tnum.o
+tnum_lshift,__ebpfos_native_result_tnum_lshift,"[{""argument"": 2, ""maximum"": 63}]",kernel/bpf/tnum.o
+tnum_rshift,__ebpfos_native_result_tnum_rshift,"[{""argument"": 2, ""maximum"": 63}]",kernel/bpf/tnum.o

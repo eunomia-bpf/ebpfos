@@ -1,0 +1,3 @@
+attempt,result,repair
+initial u8 shift control,unproved nonnegative integer contract,prove retained zext nneg from the same published maximum; no flag removed
+signed C left-shift negative fixture,Clang emits plain shl without nsw; fixture was accepted,retain a signed multiply overflow after shifting; emitted nsw now discriminates the negative

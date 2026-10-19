@@ -1,0 +1,5 @@
+control,outcome,scope
+exact maximum replay,pass,real LLVM exports; original body unchanged
+changed maximum,refused,C++ composer refuses complete contract-set mismatch
+other parameter contract,withheld,trusted requirement retained; no inferred replacement
+existing native interface regressions,2 tests pass,"real ELF imports, original declarations and retained adapters"

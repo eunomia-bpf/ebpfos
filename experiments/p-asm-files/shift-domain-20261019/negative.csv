@@ -1,0 +1,5 @@
+arm,raw,diagnostic,refused_windows
+native,results/p-shift-domain-20261019/live/native/record-family-negative.log.gz,stack,1
+native,results/p-shift-domain-20261019/live/native/record-family-domain-negative.log.gz,scalar exceeds declared maximum,1
+compiled,results/p-shift-domain-20261019/live/compiled/record-family-negative.log.gz,stack,5
+compiled,results/p-shift-domain-20261019/live/compiled/record-family-domain-negative.log.gz,scalar exceeds declared maximum,5

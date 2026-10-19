@@ -5,6 +5,45 @@ from runtime.native_abi import export_interfaces,export_scalar_imports
 
 
 class NativeInterfaces(unittest.TestCase):
+ def test_bounded_result_projection_is_reproved_without_changing_contracts(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);base=root/'base';source=root/'source';out=root/'out'
+   for p in [base,source,out]:p.mkdir()
+   (base/'source').symlink_to(source,target_is_directory=True)
+   code=source/'provider.c';code.write_text('''struct pair { unsigned long a,b; };
+__attribute__((noinline)) struct pair shift(unsigned long x,unsigned char n) {
+ return (struct pair){x<<n,x>>n}; }
+''')
+   unit=base/'provider.o'
+   subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',code,'-o',unit],check=True,capture_output=True)
+   (base/'.provider.o.cmd').write_text('saved := clang-18 -O2 -g -emit-llvm -c -o provider.o '+str(code)+'\nsource_provider.o := '+str(code)+'\n')
+   subprocess.run(['llvm-ar-18','cDPrST',base/'vmlinux.a',unit],check=True,capture_output=True)
+   image=root/'image';subprocess.run(['clang-18','-O2','-nostdlib','-static','-Wl,-e,shift',code,'-o',image],check=True,capture_output=True)
+   registry=root/'old.def';original='NATIVE_FUNCTION(shift, __ebpfos_native_result_shift, KF_DESTRUCTIVE)\nNATIVE_ARG(__ebpfos_native_result_shift, 1, "arg:max:63")\n'
+   registry.write_text(original)
+   helper=Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
+   cached={}
+   def run(label,argv):
+    # Compiler artifacts may be reused only for these identical tools in this
+    # one test. Every exporter/composer invocation still executes on real IR.
+    if label.startswith('native-abi-tool-') and label in cached:
+     Path(argv[-1]).write_bytes(cached[label]);Path(argv[-1]).chmod(0o755);return b''
+    result=subprocess.check_output(list(map(str,argv)),stderr=subprocess.PIPE)
+    if label.startswith('native-abi-tool-'):cached[label]=Path(argv[-1]).read_bytes()
+    return result
+   def refresh(name):
+    return export_scalar_imports(receipts=[],registry=registry,image=image,base=base,
+       source=source,work=root/name,out=out,helper=helper,replacements=[],run=run)
+   native,replacements=refresh('good');self.assertEqual(native.read_text(),original)
+   written=Path(replacements[0].split('=',1)[1])
+   subprocess.run(['llvm-diff-18',unit,written,'shift'],check=True,capture_output=True)
+   registry.write_text(original.replace('arg:max:63','arg:max:7'))
+   with self.assertRaises(subprocess.CalledProcessError)as refused:refresh('changed')
+   self.assertIn(b'changed argument contracts',refused.exception.stderr)
+   registry.write_text(original.replace('arg:max:63','arg:trusted'))
+   withheld,none=refresh('other-contract');self.assertEqual(none,[])
+   self.assertEqual(withheld.read_text(),registry.read_text())
+
  def test_c_interface_overflow_composes_checked_scalar_packet(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);base=root/'base';source=root/'source';out=root/'out'

@@ -1,0 +1,10 @@
+function,source_sha256,compiled_before,compiled_after,before_small_return_errors,after_small_return_errors,before_dynamic_stack_errors,after_dynamic_stack_errors,before_admission,after_admission,entry,next_stop,new_compilation
+scalar32_min_max_lsh,debab29f0e06d0a95c397378da2697b09ca7c6e68b3d68d107726bd3c973379c,0,1,1,0,0,0,not reached,libbpf_failure,native,libbpf: failed to find BTF for extern '__update_reg32_bounds' [78] section: -2,1
+adjust_scalar_min_max_vals,c38e53a2188a786676888f8009a20e65bb443a96ecc496b699d5cf713188c6d6,0,0,1,1,19,19,not reached,not reached,native,"<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",0
+scalar_min_max_lsh,83b13113e6afa47ddc464e2d4e6c3ac7bbbeca68bf78bfc054ffa112b3658387,0,1,1,0,0,0,not reached,libbpf_failure,native,libbpf: failed to find BTF for extern '__update_reg_bounds' [75] section: -2,1
+scalar32_min_max_rsh,3c72bef11d5618684e17d14271a7631344f37f9257d00c36410c637b9a68bb61,0,1,1,0,0,0,not reached,libbpf_failure,native,libbpf: failed to find BTF for extern '__update_reg32_bounds' [78] section: -2,1
+scalar_min_max_rsh,f692dc56a05b0c30c261aed8590e89d6bafdf7fe9105c45c0c9fd6f51b14fe11,0,1,1,0,0,0,not reached,libbpf_failure,native,libbpf: failed to find BTF for extern '__update_reg_bounds' [75] section: -2,1
+scalar32_min_max_arsh,a65c8eb6c9b675cd1d15832946237869560ba355a6175f03e7cb8de84c4ec91b,0,1,1,0,0,0,not reached,libbpf_failure,native,libbpf: failed to find BTF for extern '__update_reg32_bounds' [78] section: -2,1
+scalar_min_max_arsh,f16ac45e15b730df1fc7e7a9cec433102bce34f2c867e13fb6932fc9c2a330db,0,1,1,0,0,0,not reached,libbpf_failure,native,libbpf: failed to find BTF for extern '__update_reg_bounds' [75] section: -2,1
+__update_reg32_bounds,0a6822a97cb764cdbd574ce65415979cd815428551dc0ebb146647efea56bed5,1,1,0,0,0,0,admitted,admitted,emitted,,0
+zext_32_to_64,f3f1fe01bb35e3e35ed4d36fa67b244754bc46fe18da0037cccaa429417e8be2,1,1,0,0,0,0,admitted,admitted,emitted,,0

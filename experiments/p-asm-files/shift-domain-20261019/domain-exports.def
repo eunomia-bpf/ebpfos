@@ -1,0 +1,6 @@
+NATIVE_FUNCTION(tnum_lshift, __ebpfos_native_result_tnum_lshift, KF_DESTRUCTIVE)
+NATIVE_ARG(__ebpfos_native_result_tnum_lshift, 2, "arg:max:63")
+NATIVE_FUNCTION(tnum_rshift, __ebpfos_native_result_tnum_rshift, KF_DESTRUCTIVE)
+NATIVE_ARG(__ebpfos_native_result_tnum_rshift, 2, "arg:max:63")
+NATIVE_FUNCTION(tnum_arshift, __ebpfos_native_result_tnum_arshift, KF_DESTRUCTIVE)
+NATIVE_ARG(__ebpfos_native_result_tnum_arshift, 2, "arg:max:31")

@@ -1,0 +1,11 @@
+control,exported,maximum,reason
+left,1,63,
+right,1,63,
+signed_right,1,63,
+mixed_width,1,31,
+extended,1,63,
+arithmetic,0,,unproved shift domain
+truncated,0,,unproved shift domain
+overflowing,0,,unproved integer overflow contract
+divide,0,,potentially trapping integer operation
+call,0,,noninteger or undefined operand

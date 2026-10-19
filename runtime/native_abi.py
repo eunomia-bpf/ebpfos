@@ -113,14 +113,23 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
     declarations = list(records(Path(registry).read_text()))
     known = {part for _, kind, parts in declarations
              if kind in REGISTRATIONS or kind == 'NATIVE_ALIAS' for part in parts[:2]}
-    contracted = {parts[0] for _, kind, parts in declarations
-                  if kind not in REGISTRATIONS | {'NATIVE_ALIAS', 'NATIVE_PROTOTYPE'}}
+    contracts = defaultdict(list)
+    for _, kind, parts in declarations:
+        if kind not in REGISTRATIONS | {'NATIVE_ALIAS', 'NATIVE_PROTOTYPE'}:
+            contracts[parts[0]].append((kind, parts))
     # A fresh native TU does not contain yesterday's generated adapter. Reprove
-    # contract-free pure projections from their original source bodies; never
-    # reverse or erase parameter/reference/context declarations here.
+    # pure projections from their original source bodies. Scalar maxima may
+    # be rederived; the C++ composer requires the complete original and new
+    # contract sets to match exactly. Other declarations stay outside inference.
+    def reprovable(target):
+        return all(kind == 'NATIVE_ARG' and len(parts) == 3 and
+                   parts[2].startswith('arg:max:') and
+                   parts[2].removeprefix('arg:max:').isascii() and
+                   parts[2].removeprefix('arg:max:').isdecimal()
+                   for kind, parts in contracts[target])
     projections = {parts[0]: parts[1] for _, kind, parts in declarations
                    if kind == 'NATIVE_FUNCTION' and parts[2] == 'KF_DESTRUCTIVE'
-                   and parts[0] not in contracted and parts[1] not in contracted
+                   and not contracts[parts[0]] and reprovable(parts[1])
                    and parts[1] in {'__ebpfos_native_abi_'+parts[0],
                                     '__ebpfos_native_result_'+parts[0]}}
     projected_sources = {target: name for name, target in projections.items()}
