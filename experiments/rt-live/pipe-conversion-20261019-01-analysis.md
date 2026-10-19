@@ -112,7 +112,11 @@ image hashes are extracted beside the analysis.
 [Identities](pipe-conversion-20261019-01-data/identities.csv),
 [actual intervals](pipe-conversion-20261019-01-data/interval.csv).
 
-The raw inputs/outputs are archived with checked ZIP readback before retirement;
-expanded outputs and this step's own build subtree retire only after this
-analysis and CSVs are pushed. Borrowed images/compiler inputs and the two active
-RT SDK roots remain. [Archives](pipe-conversion-20261019-01-data/archives.csv).
+After analysis/CSV commit `552547886` was pushed, exact archive-to-file checks
+preceded retirement of1,544 own files/28 symlinks/46,121,910 logical bytes from
+the step's build subtree and eight expanded result directories. Borrowed
+images/compiler inputs and the two active RT SDK roots remain. Both ZIPs and
+top-level logs/commands/publication records remain. Restore outputs.zip from
+the repository root before re-extraction; inputs.zip retains the selected
+source/build products. [Archives](pipe-conversion-20261019-01-data/archives.csv),
+[retirement](pipe-conversion-20261019-01-data/retirement.csv).

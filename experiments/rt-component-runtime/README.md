@@ -3137,7 +3137,8 @@ The source declaration collector also retains real callback-address prototypes,
 without relaxing unsupported annotation handling. This path adds no per-call
 runtime operation. The eight-name scoped example and callback workload are in
 `experiments/rt-live/pipe-conversion/`; it does not implement per-process routing
-for an interior callback. Re-extract the committed evidence with:
+for an interior callback. After retirement,restore `outputs.zip` from the
+repository root before re-extracting the committed evidence with:
 
 ```sh
 python3 experiments/rt-live/pipe-conversion/analyze.py \

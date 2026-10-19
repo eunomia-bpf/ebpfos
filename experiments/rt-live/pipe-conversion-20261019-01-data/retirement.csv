@@ -1,0 +1,10 @@
+path,files,symlinks,logical_bytes,archive,readback
+.build/rt-signature-20261019-01/functional-provider-class/pipe-conversion,314,28,43336799,inputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/before,327,0,891699,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/after,158,0,180293,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/retained,391,0,976493,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/before-run,73,0,150055,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/after-run,73,0,149831,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/retained-run,79,0,154974,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/callback-run,50,0,132695,outputs.zip,exact bytes pass
+results/rt-pipe-conversion-20261019-01/callback-checked-run,79,0,149071,outputs.zip,exact bytes pass
