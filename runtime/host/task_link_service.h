@@ -85,11 +85,22 @@ class RtTaskLinkService {
   if(command.get("keep_observer")){auto value=command.getBoolean("keep_observer");if(!value)return -EINVAL;keep=*value;}
   std::set<std::string> names;
   for(auto &value:*list){auto name=value.getAsString();if(!name)return -EINVAL;names.insert(name->str());}
+  auto *choices=command.getObject("candidates");
+  if(command.get("candidates")&&(!choices||choices->size()!=names.size()))return -EINVAL;
+  // Reuse link's stable resident handles. Restricting retirement to one
+  // generation must never turn a malformed selector into "all generations".
+  if(choices)for(auto &name:names)if(!choices->getInteger(name))return -EINVAL;
+  std::map<std::string,std::vector<size_t>> targets;
   bool refused=false;
   for(auto &name:names){
    int error=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC)>0?0:-ENOENT;
-   for(size_t i=0;i<candidates.size();++i)if(candidate_name(i)==name&&protected_candidate(i))error=-EBUSY;
-   outcomes.push_back(llvm::json::Object{{"function",name},{"errno",error},{"reason",error==-EBUSY?"candidate_in_use":error?"missing_native_entry":"ready"},{"stage","retirement"},{"applied",false}});
+   if(!error&&choices){
+    auto index=*choices->getInteger(name);
+    if(index<0||uint64_t(index)>=candidates.size()||candidate_name(index)!=name)error=-EINVAL;
+    else targets[name].push_back(index);
+   }else if(!choices)for(size_t i=0;i<candidates.size();++i)if(candidate_name(i)==name)targets[name].push_back(i);
+   for(auto index:targets[name])if(protected_candidate(index))error=-EBUSY;
+   outcomes.push_back(llvm::json::Object{{"function",name},{"errno",error},{"reason",error==-EBUSY?"candidate_in_use":error==-EINVAL?"invalid_resident_candidate":error?"missing_native_entry":"ready"},{"stage","retirement"},{"applied",false}});
    refused|=bool(error);
   }
   // Closing a candidate is irreversible for this resident handle. Check the
@@ -100,7 +111,7 @@ class RtTaskLinkService {
   }
   for(auto &name:names){
    bool changed=false;
-   for(size_t i=0;i<candidates.size();++i)if(candidate_name(i)==name){
+   for(auto i:targets[name]){
     if(!keep)detached+=observer.detach(name,version(i));
     if(candidates[i].program.fd<0)continue;
     close(candidates[i].program);changed=true;
@@ -198,6 +209,14 @@ public:
    if(owner.active)error=timed_selection(transport.control,"recover",[&]{return rt_task_view_trial_finish(&owner,transport.control,0);});
    else if(history.empty())error=-ENOENT;
    else{auto &saved=history.back();error=timed_selection(transport.control,"resident_select",[&]{return rt_task_view_owner_choose(&owner,transport.control,saved.descriptor);});if(!error){selected=saved.bindings;if(saved.descriptor>=0)::close(saved.descriptor);history.pop_back();}}
+  }else if(op=="commit"){
+   if(owner.active)error=-EOWNERDEAD;
+   else{
+    // Acceptance drops this controller's undo capabilities only. The current
+    // selection, exported views and running tasks keep independent leases.
+    for(auto &saved:history)if(saved.descriptor>=0)::close(saved.descriptor);
+    history.clear();
+   }
   }else if(op=="status"){}
   else if(op=="retire")error=retire(command,outcomes,retired,detached);
   else if(op=="link"||op=="unlink"||op=="link_all"){

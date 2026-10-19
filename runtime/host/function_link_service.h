@@ -164,7 +164,7 @@ public:
  llvm::json::Object execute(const llvm::json::Object &command){
   if(command.getString("op")=="exec"&&command.get("rollback_on_failure"))return llvm::json::Object{{"op","exec"},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes;int error=0,recovery=0;bool refused=false;
-  if(op=="spawn"||op=="join"||op=="job_status"||op=="retire")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
+  if(op=="spawn"||op=="join"||op=="job_status"||op=="retire"||op=="commit")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   if(op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}
   if(op=="status"){for(auto &[name,m]:members){error=query(*m,"status-"+name);if(error)break;}}
   else if(op=="rollback"){

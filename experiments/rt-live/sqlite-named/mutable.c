@@ -18,6 +18,7 @@ static int effect_trials;
 static int inverse_failures;
 static int memory_unmap;
 static int controller_unlink;
+static int controller_generation;
 struct channels {int command[2],reply[2];};
 static int byte(int fd,char *value,int sending){
  ssize_t n;do{n=sending?write(fd,value,1):read(fd,value,1);}while(n<0&&errno==EINTR);return n!=1;
@@ -131,7 +132,13 @@ static int released_controller(int fd,pid_t holder,pid_t waiter,int compiled){
  const char *text=getenv("RT_WORKLOAD_READY_FD");char *end=NULL;errno=0;
  long ready=text?strtol(text,&end,10):-1;int64_t pid=getpid();
  RELEASE_CHECK("ready-handoff",compiled&&(!text||errno||end==text||*end||ready<0||ready>INT_MAX||rt_view_write(ready,&pid,sizeof(pid))||close(ready)));
- RELEASE_CHECK("native-view-after-controller-history-drain",compiled&&(rt_cooperative_receive(&views,&index)||index!=3||views.descriptors[index]!=-1));
+ RELEASE_CHECK(controller_generation?"accepted-view-after-controller-history-drain":"native-view-after-controller-history-drain",compiled&&(rt_cooperative_receive(&views,&index)||index!=3||(controller_generation?views.descriptors[index]<0:views.descriptors[index]!=-1)));
+ if(controller_generation){
+  RELEASE_CHECK("accepted-generation-selected",compiled&&select_view(&views,index,1));
+  void *alias=mmap(NULL,4096,PROT_READ,MAP_SHARED,fd,0);
+  RELEASE_CHECK("accepted-generation-maps-shared-inode",alias==MAP_FAILED||alias_check(fd,alias,alias));
+  RELEASE_CHECK("accepted-generation-unmaps",munmap(alias,4096));
+ }
  RELEASE_CHECK("root-offers-retired",compiled&&(rt_cooperative_retire(&views,1)||rt_cooperative_retire(&views,2)));
  RELEASE_CHECK("root-owner-closed",compiled&&rt_cooperative_close(&views));
  struct flock lock={.l_type=F_WRLCK,.l_whence=SEEK_SET,.l_start=0x40000001,.l_len=1};
@@ -142,7 +149,7 @@ done:
 #undef RELEASE_CHECK
 }
 int main(int argc,char **argv){
- for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--crash-writer"))crash_writer=1;else if(!strcmp(argv[i],"--effect-trials"))effect_trials=1;else if(!strcmp(argv[i],"--inverse-failures"))inverse_failures=1;else if(!strcmp(argv[i],"--memory-unmap"))memory_unmap=1;else if(!strcmp(argv[i],"--controller-unlink"))controller_unlink=1;else return 1;}
+ for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--crash-writer"))crash_writer=1;else if(!strcmp(argv[i],"--effect-trials"))effect_trials=1;else if(!strcmp(argv[i],"--inverse-failures"))inverse_failures=1;else if(!strcmp(argv[i],"--memory-unmap"))memory_unmap=1;else if(!strcmp(argv[i],"--controller-unlink"))controller_unlink=1;else if(!strcmp(argv[i],"--controller-generation"))controller_generation=controller_unlink=1;else return 1;}
  int fd=open("/shared.db",O_RDWR|O_CLOEXEC);if(fd<0)return 1;
  struct channels channels[2];pid_t owners[2],children[2];for(unsigned g=0;g<2;++g)if(pipe2(channels[g].command,O_CLOEXEC)||pipe2(channels[g].reply,O_CLOEXEC))return 2;
  int compiled=getenv("RT_WORKLOAD_VIEW_FDS")!=NULL;

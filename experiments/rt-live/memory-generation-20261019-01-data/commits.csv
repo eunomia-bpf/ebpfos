@@ -1,0 +1,9 @@
+phase,command,errno,history_depth,pending,bindings
+bare,12,0,0,False,"{""__x64_sys_mmap"": 4, ""__x64_sys_munmap"": 5}"
+bare,13,0,0,False,"{""__x64_sys_mmap"": 4, ""__x64_sys_munmap"": 5}"
+bare,18,-130,1,True,"{""__x64_sys_mmap"": 6, ""__x64_sys_munmap"": 7}"
+bare,45,0,0,False,{}
+observed-final,12,0,0,False,"{""__x64_sys_mmap"": 4, ""__x64_sys_munmap"": 5}"
+observed-final,13,0,0,False,"{""__x64_sys_mmap"": 4, ""__x64_sys_munmap"": 5}"
+observed-final,18,-130,1,True,"{""__x64_sys_mmap"": 6, ""__x64_sys_munmap"": 7}"
+observed-final,47,0,0,False,{}

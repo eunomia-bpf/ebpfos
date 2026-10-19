@@ -1,0 +1,17 @@
+phase,command,candidate,function,program_id,version
+bare,31,0,__x64_sys_mmap,6,1
+bare,31,1,__x64_sys_munmap,8,1
+bare,32,2,__x64_sys_mmap,10,2
+bare,32,3,__x64_sys_munmap,12,2
+bare,33,6,__x64_sys_mmap,27,4
+bare,33,7,__x64_sys_munmap,29,4
+bare,46,4,__x64_sys_mmap,23,3
+bare,46,5,__x64_sys_munmap,25,3
+observed-final,31,0,__x64_sys_mmap,6,1
+observed-final,31,1,__x64_sys_munmap,11,1
+observed-final,32,2,__x64_sys_mmap,15,2
+observed-final,32,3,__x64_sys_munmap,19,2
+observed-final,33,6,__x64_sys_mmap,40,4
+observed-final,33,7,__x64_sys_munmap,44,4
+observed-final,48,4,__x64_sys_mmap,32,3
+observed-final,48,5,__x64_sys_munmap,36,3

@@ -24,8 +24,8 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   if reply.get('op')!=command['op']or reply.get('errno')!=expected:
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
-  if op=='retire'and scope!='task':
-   if reply.get('errno')!=-95:raise RuntimeError('retirement allowed outside task scope')
+  if op in ['retire','commit']and scope!='task':
+   if reply.get('errno')!=-95:raise RuntimeError('retirement/commit allowed outside task scope')
    continue
   if command.get('require_all') is True and not reply.get('errno'):
    if reply.get('partial') or any(r.get('errno') for r in reply.get('functions',[])):
@@ -111,6 +111,8 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   before=dict(selected)
   if reply.get('errno'):
    if any(row.get('applied')for row in reply.get('functions',[])):raise RuntimeError('refused command reported applied changes')
+  elif op=='commit':
+   history.clear()
   elif op=='rollback':
    if pending:
     if after_pending or reply.get('recovered_pending')is not True:raise RuntimeError('pending recovery not acknowledged')
@@ -133,6 +135,8 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     name=row.get('function');candidate=row.get('candidate');key=(name,candidate)
     if name not in command.get('functions',[])or type(candidate)is not int or candidate<0 or key in retired:
      raise RuntimeError('invalid retired resident candidate')
+    if 'candidates'in command and command['candidates'].get(name)!=candidate:
+     raise RuntimeError('retired a different resident candidate')
     if any(view.get(name)==candidate for view in [selected,*history]):
      raise RuntimeError('retired a candidate required by selection or rollback')
     retired.add(key)
@@ -155,7 +159,11 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
      versions[key]=row['version']
   if not reply.get('errno')and 'candidates'in command:
    choices=command['candidates']
-   if op!='link'or not isinstance(choices,dict):raise RuntimeError('unsupported resident selector acknowledged')
+   if op not in ['link','retire']or not isinstance(choices,dict):raise RuntimeError('unsupported resident selector acknowledged')
+   if op=='retire':
+    if set(choices)!=set(command.get('functions',[]))or any(type(v)is not int or v<0 for v in choices.values()):
+     raise RuntimeError('invalid resident retirement selector acknowledged')
+    continue
    for name in set(command.get('functions',[])):
     outcomes=[r for r in reply.get('functions',[])if r.get('function')==name and r.get('reason')!='duplicate_request']
     if not outcomes:raise RuntimeError('missing resident selection outcome')

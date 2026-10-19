@@ -17,9 +17,11 @@ def main():
  p.add_argument('--retire-candidates',action='store_true',help='retire unused controller candidates while groups retain their views; check protected/stale handles and fresh reload')
  p.add_argument('--keep-retired-observer',action='store_true',help='retain removable probes until join, then detach them with a second retirement')
  p.add_argument('--no-observer',action='store_true',help='exercise code-graph lifetime without removable probe references; no execution-count credit')
+ p.add_argument('--commit-generation',action='store_true',help='accept a fresh generation and retire exact obsolete candidates while that generation stays selected')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);inputs=a.inputs.resolve()
  if a.retire_candidates and not a.controller_unlink:p.error('--retire-candidates needs --controller-unlink')
  if a.keep_retired_observer and not a.retire_candidates:p.error('--keep-retired-observer needs --retire-candidates')
+ if a.commit_generation and not a.retire_candidates:p.error('--commit-generation needs --retire-candidates')
  catalogs=([dict(index=str(a.catalog_index.resolve()),version=v)for v in ['original','eager']]
            if a.catalog_index else[inputs/(v+'.json.gz')for v in ['original','eager']])
  names=component_names(catalogs)
@@ -44,6 +46,27 @@ def main():
     dict(op='link',functions=names,catalog=catalogs[0]if isinstance(catalogs[0],dict)else str(catalogs[0]),require_all=True),dict(op='status',lifetimes=True),
     dict(op='retire',functions=names,expect_errno=-125),dict(op='rollback'),dict(op='retire',functions=names),dict(op='status',lifetimes=True,lifetime_wait_ms=5000),stale])
  else:commands.extend([dict(op='exec',argv=argv,inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')])
+ if a.commit_generation:
+  # Keep both original worker views alive, but accept a fresh controller
+  # generation. Every request below goes through the same named service.
+  argv.append('--controller-generation')
+  def link(which):return dict(op='link',functions=names,catalog=catalogs[which]if isinstance(catalogs[which],dict)else str(catalogs[which]),require_all=True)
+  def retire(offset,**extra):return dict(op='retire',functions=names,candidates={name:offset+i for i,name in enumerate(names)},**extra)
+  commands=commands[:next(i for i,c in enumerate(commands)if c['op']=='spawn')+1]
+  commands.extend([dict(op='unlink',functions=names,require_all=True),*[dict(op='rollback')for _ in range(3)],link(0),dict(op='commit'),dict(op='commit'),dict(op='rollback',expect_errno=-2),link(1),
+   retire(4,expect_errno=-125),dict(op='rollback',selection_transport='write-only',expect_errno=-1,expect_recovery_pending=True),
+   dict(op='commit',expect_errno=-130,expect_recovery_pending=True),dict(op='rollback'),dict(op='rollback'),dict(op='status',lifetimes=True),
+   dict(op='retire',functions=names,expect_errno=-125),retire(4,expect_errno=-125),
+   dict(op='retire',functions=names,candidates={names[0]:0,names[1]:5},expect_errno=-125)])
+  for choices in [{},{names[0]:False,names[1]:1},{names[0]:0,names[1]:-1},{names[0]:1,names[1]:0},{names[0]:0,names[1]:1,'extra':0}]:
+   commands.append(dict(op='retire',functions=names,candidates=choices,expect_errno=-22 if not choices or any(type(v)is not int for v in choices.values())or len(choices)!=len(names)else-125))
+  commands.extend([dict(op='status',lifetimes=True),*[retire(offset,keep_observer=a.keep_retired_observer)for offset in [0,2,6]],dict(op='status',lifetimes=True),
+   dict(op='link',functions=names,candidates={name:i for i,name in enumerate(names)},require_all=True,expect_errno=-125)])
+  if not a.no_observer:commands.append(dict(op='status',counts=True))
+  commands.extend([dict(op='offer_view',history=0),dict(op='join')])
+  if not a.no_observer:commands.append(dict(op='status',counts=True))
+  commands.extend([*[retire(offset)for offset in [0,2,6]],dict(op='status',lifetimes=True,lifetime_wait_ms=5000),dict(op='rollback',expect_errno=-2),
+   dict(op='unlink',functions=names,require_all=True),retire(4,expect_errno=-125),dict(op='commit'),retire(4),dict(op='status',lifetimes=True,lifetime_wait_ms=5000)])
  command=a.out/'commands.jsonl';command.write_text(''.join(json.dumps(r)+'\n'for r in commands))
  files={name:str(inputs/name)for name in ['controller','manager.o','task-manager.o','ld.so','libsqlite3.so.0','libm.so.6','libc.so.6','sqlite3','libz.so.1','libreadline.so.8','libtinfo.so.6','observer.o']}
  files.update({'mutable-app':str(a.application.resolve()),'shared.db':str(a.database.resolve())})

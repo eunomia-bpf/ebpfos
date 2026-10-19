@@ -179,3 +179,15 @@ two-export component is not reduced to a one-function count. The
 `--crash-writer --effect-trials --inverse-failures --memory-unmap`;normal
 execution is `python3 tools/rt.py run --plan PLAN --work BUILD --out RUN
 --guest-jobs 2`. Runtime views retain their documented syscall-entry scope.
+
+Add `--commit-generation` to the existing mutable plan with
+`--controller-unlink --retire-candidates` to accept a fresh producer generation
+while both old process groups retain their views. The plan uses shared `commit`
+and exact-handle `retire` commands, tests rollback back to the accepted generation,
+and offers that generation to the workload root at its idle boundary. The root
+maps/unmaps the same writable inode before closing its view. Worker/CLI versions
+remain unchanged. Old roots drain while the accepted producer stays selected;
+explicit unlink, commit and retirement release the final generation. Combine
+`--keep-retired-observer` with a functional run; use `--no-observer` separately
+for task-only ownership. This adds no component-call operation or new timing
+study. [Receipts](../memory-generation-20261019-01-analysis.md).

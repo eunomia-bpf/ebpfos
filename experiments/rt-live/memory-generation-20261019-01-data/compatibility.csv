@@ -1,0 +1,8 @@
+obligation,checked,limit
+representation,same current-image admitted original/eager source graphs;unchanged shared inode/native layouts,not independent compiled mutable VM algorithms
+synchronization and lock order,held writer/waiter boundary persists across controller acceptance and exact retirement;separate-native checks pass,native VM and SQLite locks;bounded interleaving
+ownership and lifetimes,current/history candidate refusals atomic;four roots survive through groups;old IDs exhaust while accepted current remains selected;all eight later exhaust,"program-ID exhaustion,not direct physical-page measurement"
+callbacks,observer detach separate from task-only leases,queued callback replacement untested
+in-flight work,groups continue unchanged versions;workload root separately executes accepted version after explicit handoff,no remote retargeting or deliberately suspended compiled kernel frame
+migration,no layout change,migration unexercised
+rollback,later rollback restores accepted generation;commit refuses during uncertain restoration;partial resource inverse/recovery regressions pass,acceptance intentionally drops old controller undo points;shared SQL-write undo native

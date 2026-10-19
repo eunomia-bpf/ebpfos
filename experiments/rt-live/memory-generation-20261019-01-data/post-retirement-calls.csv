@@ -1,0 +1,9 @@
+function,version,after_retirement_calls
+__x64_sys_mmap,1,71
+__x64_sys_munmap,1,53
+__x64_sys_mmap,2,34
+__x64_sys_munmap,2,51
+__x64_sys_mmap,3,1
+__x64_sys_munmap,3,1
+__x64_sys_mmap,4,0
+__x64_sys_munmap,4,0

@@ -1,0 +1,3 @@
+function,calls,CLI_calls,CLI_processes
+__x64_sys_mmap,186,117,3
+__x64_sys_munmap,111,14,3

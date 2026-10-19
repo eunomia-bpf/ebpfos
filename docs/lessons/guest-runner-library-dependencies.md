@@ -21,3 +21,5 @@ repeats the static libelf `ZSTD_*` link failure. Retaining `-lzstd` after
 libelf builds the real loader; its KVM run executes the new checked native
 entry. The failed and corrected link commands are retained with the family
 raw, separately from the later intentional wrong-prototype refusal.
+
+The [October19 accepted-generation run](../../experiments/rt-live/memory-generation-20261019-01-analysis.md) repeats this with a dynamically linked application and absent libelf/libzstd in the guest. Native exits127;the whole initial pair gets no execution credit. The application was also rebuilt during active staging and restored,so its attempt remains diagnostic regardless of individual outputs. Retain both binaries and launch commands,and start the corrected static application in fresh work/output paths. The final fixed pairs pass;no verifier or kernel change was needed.

@@ -1,0 +1,2 @@
+KVM_boots,accepted_boots,diagnostic_boots,old_worker_roots,accepted_current_roots,total_released_root_IDs_per_compiled_guest,compiled_workload_calls,CLI_calls,fresh_root_workload_calls,post_retirement_old_version_calls,exports,new_names,per_call_cost,full_PoCs_5_6
+6,4,2,4,2,8,297,131,2,209,2,0,unmeasured,unaccepted

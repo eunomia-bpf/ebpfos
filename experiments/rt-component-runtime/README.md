@@ -3497,3 +3497,29 @@ IDs;unique-name historical receipts remain readable. The
 checks both catalogue ambiguity and an unverified version while useful views
 remain selected,then runs the real workload and rolls back. These are cold
 selection changes;existing per-call dispatch costs remain unmeasured.
+
+Task-scoped acceptance and exact candidate retirement use the same named
+command stream as linking:
+
+```json
+{"op":"commit"}
+{"op":"retire","functions":["__x64_sys_mmap","__x64_sys_munmap"],"candidates":{"__x64_sys_mmap":0,"__x64_sys_munmap":1}}
+```
+
+`commit` accepts the current controller selection by closing its saved rollback
+views. It changes no binding and drops no resident candidate, worker capability
+or task lease. Subsequent rollback stops at that accepted generation; with no
+new transition it returns ENOENT. Session shutdown still restores native.
+Commit is idempotent and refuses EOWNERDEAD during uncertain restoration.
+Global scope returns EOPNOTSUPP: this does not establish global-frame quiescence.
+
+`retire` without `candidates` retains its all-generations behavior. With that
+map, every requested function must have exactly one integer resident handle;
+only those handles are considered. Current/history references still refuse
+atomically, even in a mixed request containing an otherwise unused candidate.
+Wrong-function handles refuse; malformed maps cannot broaden to all versions.
+Retirement does not reuse handles or change their version numbers. This allows
+an accepted generation to remain selected while obsolete producer handles are
+retired and older workers finish through independent leases. Commit knowingly
+discards those controller undo points; it neither undoes shared-state effects
+nor asserts that any worker has drained. [KVM evidence and limits](../rt-live/memory-generation-20261019-01-analysis.md).
