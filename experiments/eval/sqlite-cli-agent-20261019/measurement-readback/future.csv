@@ -3,3 +3,5 @@ counted,0,5000,native,40000,actual output-checked global selection;no per-proces
 native-after,0,5000,native,40000,actual output-checked global selection;no per-process claim orper-job execution counter
 native-before,0,5000,native,40000,actual output-checked global selection;no per-process claim orper-job execution counter
 priced,0,5000,native,40000,actual output-checked global selection;no per-process claim orper-job execution counter
+priced-2,0,5000,native,40000,actual output-checked global selection;no per-process claim orper-job execution counter
+priced-3,0,5000,native,40000,actual output-checked global selection;no per-process claim orper-job execution counter

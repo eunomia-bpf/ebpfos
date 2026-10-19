@@ -8,7 +8,7 @@ The separately frozen [global plan](plan.json) uses unchanged Ubuntu `sqlite3`3.
 
 No primary timing preceded the global plan. It retains32 matched scan pairs (4rounds×8samples),reverse phase order onodd rounds,5%median gain,atleast24/32 qualifying wins,andprojected savings over5,000 actual future jobs exceeding known measured preparation plusguest qualification. Otherwise native isrestored before those5,000 jobs. Native Linux andunchanged compiled code are required references. Indexed lookups are a separate global negative control,not an unselected concurrent process. This is **global specialization for a scan workload**,not evidence for private per-process selection orshared-state compatibility. CLOCK_MONOTONIC measures complete job,ordinary loop andselection API in distinct scopes;binding-only cost andisolated switching pause remain unmeasured.
 
-The already measured bounded-bit LLVM composer adds onlyMAP_POPULATE(0x8000) when protection/flags areexactly PROT_READ/MAP_SHARED;19 existing compiler controls pass. Original Linux mmap validation andnative mapping backend remain. Original/policy both receive ordinary O2/BPFv4. The scoped real native boundary isnot a placeholder body;all-eBPF closure andsource equivalence remain unproved. Tools reuseRT0d3c5f9ab+NULL64391e131 with60dbe85f4 source/import localization. The borrowed current aa8331 image runs4CPUs/4096MiB withunchanged1M instruction budget,inherited2048-subprogram allowance versusupstream256. No verifier,kernel,KOperation orbudget change ismade.
+The already measured bounded-bit LLVM composer adds onlyMAP_POPULATE(0x8000) when protection/flags areexactly PROT_READ/MAP_SHARED;19 existing compiler controls pass. Original Linux mmap validation andnative mapping backend remain. Original/policy both receive ordinary O2/BPFv4. The scoped real native boundary isnot a placeholder body;all-eBPF closure andsource equivalence remain unproved. Source-qualification tools reuseRT0d3c5f9ab+NULL64391e131 with60dbe85f4 source/import localization. The borrowed current aa8331 image runs4CPUs/4096MiB withunchanged1M instruction budget,inherited2048-subprogram allowance versusupstream256. No verifier,kernel,KOperation orbudget change ismade.
 
 Known pre-primary charge is108.147954s fromactual source qualification,package intake,composer/client/database builds andallpilot VM/transport walls,including both refused routes. Untimed reasoning,archive intake andhistorical compiler/runtime/image construction remain excluded andunamortized;this is a lower bound. Other primary control/replica rounds willbe reported separately asstudy costs. The native pilot/global reader mistakenly expected a peer andthe cost reader attempted gzip onplain CSV;both retained host readback failures are repaired againstexisting data with0 new KVM calls. [Charged preparation](charged-preparation.csv).
 
@@ -18,18 +18,34 @@ The whole-image batch continues independently atits twice-daily cadence. This re
 
 [Count-unit correction](count-units.csv):the first functional extract called23,040 mapping cycles syscalls. Each cycle hasboth mmap andmunmap,so the corrected total is46,080 syscalls perprimary boot. The raw128-loop output andtiming ratios stay unchanged. The old extract isretained compressed;0 additional KVM/compiler calls.
 
-[Shared-row host controls](publication-controls.csv):four real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another lane orcapturing its draft. These arehost Git controls,not execution evidence.
+[Shared-row host controls](publication-controls.csv):five real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another lane orcapturing its draft. These arehost Git controls,not execution evidence.
+
+
+
+Aggregate observers do not record the protection/flags predicate;live branch-level policy engagement isunmeasured,so application differences are not a proof ofthat mechanism.
+
+[Blocking callee ranking](blocking-callees.csv):fdc2 has no real compiled ksys_mmap_pgoff body orchecked declared binding,so its one root isdependency not compiled/own-body not checked. The original libbpf failure isretained. aa8331 supplies the declared packet binding;that satisfies this open-boundary load,not compiled/source closure.
+
+The global controller/manager/aggregate observer are the exact retained aa8331-compatible bytes borrowed fromthe earlier application cohort;the current static measurement client isbuilt separately. Their actual ELF/input hashes matchthe primary consumed-inputs archive ([inputs](inputs.csv));the source-qualification compiler pins above do not identify this separate retained controller.
+
+
+
+[Contract scope correction](scope-correction.csv):the preparation-era sibling column isretained in task-application-contract.csv;the actual primary contract nowdescribes the frozen global/serial plan. No native sibling ran inthese primary arms,andno plan,input,timing orselection changed.
 
 <!-- CLI RESULTS -->
 ## Checked current measurement
 
-Completed primary boots:4/6;**22,160 exact-output jobs**,165,760 scan connections,72,000 indexed queries,92,160 ordinary mapping cycles (184,320 syscalls). Counted/native control prices remain separate fromthe probe-free priced arms. [Every job anddecision](measurement-readback/measurement-runs.csv),[functional totals](measurement-readback/functional.csv),[future choices](measurement-readback/future.csv).
+Completed primary boots:6/6;**33,240 exact-output jobs**,248,640 scan connections,108,000 indexed queries,138,240 ordinary mapping cycles (276,480 syscalls). Counted/native control prices remain separate fromthe probe-free priced arms. [Every job anddecision](measurement-readback/measurement-runs.csv),[functional totals](measurement-readback/functional.csv),[future choices](measurement-readback/future.csv).
 
 | Probe-free copy | Conservative scan gain | Wins | Decision | Charged / projected credit | Lookup/native | Ordinary unchanged / policy/native |
 |---|---:|---:|---|---:|---:|---:|
 |priced|-4.162%|5/32|rollback|129.665s / 0.000s|1.832×|1.125 / 1.005×|
+|priced-2|-4.211%|5/32|rollback|128.703s / 0.000s|1.826×|1.095 / 1.026×|
+|priced-3|-3.256%|4/32|rollback|129.847s / 0.000s|1.833×|1.125 / 1.053×|
 
 Scan andlookup prices are complete CLI subprocess windows. Ordinary prices are matched128-cycle mmap/read/munmap loop medians (256syscalls),including user loop andclock;they are not application orbinding-only gains. [All32 contrasts perarm/workload](measurement-readback/matched-pairs.csv),[summary](measurement-readback/application-summary.csv),[selection API](measurement-readback/measurement-command-costs.csv),[study cost](measurement-readback/study-cost.csv). Both real candidate loads pass ineach compiled boot. Aggregate removable counts include non-application entries andcannot establish per-job/PID lifetime orcandidate-version engagement. No per-process claim follows. [Loads](measurement-readback/loads.csv),[aggregate counts](measurement-readback/global-counts.csv).
 
-The remaining primary arms are pending;this prefix is not the completed study.
+Allsix primary boots are complete;allthree predeclared probe-free copies andtheir fullfuture workloads are retained.
 <!-- END CLI RESULTS -->
+
+All18 primary tables reproduce byte forbyte fromthe original packed KVM exports andfrozen readers with0 new compiler/KVM calls. [Packed replay](packed-replay.csv). Derived per-function objects/source andgenerated application inputs are compressed;canonical IR/BTF/images are not archived. Retirement waits for exact analysis/CSV push.

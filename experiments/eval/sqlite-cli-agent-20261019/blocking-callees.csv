@@ -1,0 +1,3 @@
+image,callee,functions_blocked,blocked_root,real_compiled_callee_body,declared_available_native_binding,own_body_verdict,raw_stage,reason
+fdc2a01f8a48,ksys_mmap_pgoff,1,__x64_sys_mmap,0,0,not_checked,libbpf object open,selected source has onlyexternal declaration andimage/cut provides nochecked native binding;no placeholder supplied
+aa8331b8475b,__ebpfos_native_packet_ksys_mmap_pgoff,0,,0,1,admitted,actual L1 verifier load,explicit existing canonical native binding satisfied;complete load isnot all-eBPF/source closure

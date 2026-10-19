@@ -5,3 +5,9 @@ counted,verify_materialize_link,2,543414374.0,457189784,629638964,actual catalog
 priced,resident_entry_select,8,1410021.0,1317729,1610635,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
 priced,restore_or_native_noop,16,26928963.5,34520,126817762,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
 priced,verify_materialize_link,2,554691022.0,349256636,760125408,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-2,resident_entry_select,8,1646506.0,1288475,3641960,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+priced-2,restore_or_native_noop,16,27340282.5,17831,40393072,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-2,verify_materialize_link,2,479256123.0,462974077,495538169,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause
+priced-3,resident_entry_select,8,1563195.5,1348376,3543150,select an already owned verified function version through its entry journal plus IPC/readback; no fresh program load; not isolated pause orordinary-call price
+priced-3,restore_or_native_noop,16,27636978.0,50181,38511771,restore native selection or leave it unchanged plus IPC/journal; no fresh program load; not isolated pause
+priced-3,verify_materialize_link,2,964977329.5,543290606,1386664053,actual catalog re-offer/load plus IPC/journal; not warm selection or isolated pause

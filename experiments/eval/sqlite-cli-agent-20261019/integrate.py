@@ -1,6 +1,6 @@
 """Fold all three actual CLI copies into the main result and owned status lines."""
 from pathlib import Path
-import csv,io,json,subprocess,sys
+import csv,difflib,io,json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import table_rows,table
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from owned_rows import replace_row,publish
@@ -62,8 +62,18 @@ This reuses the existing bounded MAP_POPULATE policy andadds0 original source ta
  ordinary_paths.update(str(p.relative_to(ROOT))for p in [main/'RESULTS.md',main/'results.csv',main/'research-questions.csv'])
  # The shared helper itself has already passed real local-Git controls.
  ordinary_paths.update(['experiments/wk-whole-kernel/owned_rows.py','experiments/wk-whole-kernel/test_owned_rows.py'])
- note='WK applies the complete agent loop to an unchanged packaged SQLite CLI using real mmap bodies;'+statement+' Allthree copies/fullfuture workloads,ordinary cycle/API costs andboth refused task routes retained.0new targets/names. Minimal generic cached-index owned-line publisher avoids waiting for another lane andpreserves its staged/working rows;four local-Git controls pass. Explicit evidence pathspecs only.'
- commit=publish(ROOT,sorted(ordinary_paths),edits,note,pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',))
+ # Isolate this multiline lesson addition as a standard three-way Git patch;
+ # another lane may have added its own paragraphs meanwhile.
+ lesson='docs/lessons/performance-attribution.md';base=subprocess.check_output(['git','show','HEAD:'+lesson],cwd=ROOT).decode()
+ block="The same study's preparation-era contract still called indexed work a native\nsibling after the task route closed. The frozen primary plan always ran that\nwork as a separate serial global control. Its [scope correction](../../experiments/eval/sqlite-cli-agent-20261019/scope-correction.csv)\npreserves the old task contract andupdates only the current metadata;no\nexecution plan,timing orselection changes. Regenerate descriptive contracts\nfrom the actual frozen plan when a route changes,as well as input hashes.\n"
+ patches={}
+ if block not in base:
+  anchor='retains the old label/count and0 additional KVM/compiler calls.\n';assert base.count(anchor)==1
+  updated=base.replace(anchor,anchor+block)
+  oldid=subprocess.check_output(['git','hash-object','--stdin'],cwd=ROOT,input=base.encode()).decode().strip();newid=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=ROOT,input=updated.encode()).decode().strip()
+  patches[lesson]=('diff --git a/'+lesson+' b/'+lesson+'\nindex '+oldid+'..'+newid+' 100644\n'+''.join(difflib.unified_diff(base.splitlines(keepends=True),updated.splitlines(keepends=True),fromfile='a/'+lesson,tofile='b/'+lesson))).encode()
+ note='WK applies the complete agent loop to an unchanged packaged SQLite CLI using real mmap bodies;'+statement+' Allthree copies/fullfuture workloads,ordinary cycle/API costs andboth refused task routes retained.0new targets/names. Minimal generic cached-index owned-line/hunk publisher avoids waiting for another lane andpreserves its staged/working paragraphs;five local-Git controls pass. Explicit evidence pathspecs only.'
+ commit=publish(ROOT,sorted(ordinary_paths),edits,note,pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',),patch_edits=patches)
  state_path=ROOT/'.build/wk-whole-kernel/sqlite-cli-current.json';s=json.loads(state_path.read_text());s.update(phase='six primary KVM/packed replay andmain integration pushed;retirement pending',integrated_commit=commit);state_path.write_text(json.dumps(s));print(commit,flush=True)
 
 if __name__=='__main__':main()

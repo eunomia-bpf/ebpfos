@@ -1,2 +1,2 @@
-application,database_bytes,rows,payload_bytes,scan_connections_per_job,indexed_native_sibling_queries_per_job,future_jobs,qualified_samples,gain_threshold_percent,minimum_wins,clock,storage
-unchanged Ubuntu sqlite3 CLI3.45.1-1ubuntu2.8,67268608,16384,3500,8,100,5000,32,5,24,CLOCK_MONOTONIC,RAM-backed initramfs;immutable read-only unix-none;no durability ordevice claim
+application,database_bytes,rows,payload_bytes,scan_connections_per_job,indexed_control_queries_per_job,workload_scope,future_jobs,qualified_samples,gain_threshold_percent,minimum_wins,clock,storage
+unchanged Ubuntu sqlite3 CLI3.45.1-1ubuntu2.8,67268608,16384,3500,8,100,"global;indexed workload is a separate serial control,not native sibling",5000,32,5,24,CLOCK_MONOTONIC,RAM-backed initramfs;immutable read-only unix-none;no durability ordevice claim

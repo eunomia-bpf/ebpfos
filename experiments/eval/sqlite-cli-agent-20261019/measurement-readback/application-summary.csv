@@ -11,3 +11,9 @@ native-before,ordinary-mmap,32,1.0390748258695799,1.0555732528211026,-7.85856290
 priced,sqlite-scan,32,1.0737805258465496,1.037421168898691,-4.161544166407937,5,complete controlled CLI subprocess wall;faster matched native andunchanged body references
 priced,sqlite-lookup,32,1.0324003357665175,1.8315035797477552,-84.39163820690607,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
 priced,ordinary-mmap,32,1.124913205881104,1.0048802977514892,-0.48802977514893486,10,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only
+priced-2,sqlite-scan,32,1.0560001107333008,1.0177246207049973,-4.211330986220785,5,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced-2,sqlite-lookup,32,1.032268366792539,1.8255149963532973,-85.03035471004631,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced-2,ordinary-mmap,32,1.0948021950586062,1.0263330460724247,-3.3282421324115075,4,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only
+priced-3,sqlite-scan,32,1.17721709616669,1.0117916947190695,-3.256103332033211,4,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced-3,sqlite-lookup,32,1.0197812906664472,1.8333644717165527,-84.35780703270478,0,complete controlled CLI subprocess wall;faster matched native andunchanged body references
+priced-3,ordinary-mmap,32,1.1253716506637297,1.053169169790719,-5.316916979071906,0,128-mapping-cycle loop ns/cycle incl mmap/read/munmap/user loop/clock;256syscalls;not binding-only

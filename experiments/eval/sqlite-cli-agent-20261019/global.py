@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,json,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/sqlite-cli-current.json';s=json.loads(state_path.read_text());w=Path(s['build']);r=Path(s['raw'])
@@ -23,6 +23,11 @@ def main():
   for name in ['function-link','manager.o','observer.o']:
    p=w/('aa8331-'+name);p.write_bytes(z.read('build/'+name));p.chmod(0o755);files[name]=str(p)
  (HERE/'session.json').write_text(json.dumps(session,indent=2)+'\n')
+ # Metadata follows the actual changed route,not its former native sibling.
+ contract=HERE/'application-contract.csv';prior=HERE/'task-application-contract.csv'
+ if not prior.exists():prior.write_bytes(contract.read_bytes())
+ description=table_rows(HERE,'application-contract')[0];description['indexed_control_queries_per_job']=description.pop('indexed_native_sibling_queries_per_job',100);description['workload_scope']='global;indexed workload is a separate serial control,not native sibling'
+ table(HERE,'application-contract',[description])
  s.update(phase='task route closed unaccepted;separate global CLI plan before pricing',task_route_accepted=False);state_path.write_text(json.dumps(s))
  print(s['phase'],flush=True)
 

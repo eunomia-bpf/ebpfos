@@ -70,3 +70,17 @@ __bpf_trace_kmem_cache_alloc,own,0,0,btf_prototype: arg## reference type('<symbo
 __bpf_trace_kmem_cache_alloc,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,10,V
 __bpf_trace_kmalloc,own,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,V
 __bpf_trace_kmalloc,complete,0,0,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,11,V
+list_lru_del_obj,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+list_lru_del_obj,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+list_lru_add_obj,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+list_lru_add_obj,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+count_shadow_nodes,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+count_shadow_nodes,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+workingset_update_node,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+workingset_update_node,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+get_locked_pte,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+get_locked_pte,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+handle_pte_marker,own,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+handle_pte_marker,complete,0,0,types: checked NULL use: undefined pointer requires a defined source operand,,V
+remap_pfn_range_complete,own,0,0,ownership: # must be referenced or trusted,68,U
+remap_pfn_range_complete,complete,0,0,ownership: # must be referenced or trusted,68,U

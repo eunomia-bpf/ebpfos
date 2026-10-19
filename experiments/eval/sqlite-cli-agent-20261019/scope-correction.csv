@@ -1,0 +1,2 @@
+previous_column,actual_column,actual_frozen_scope,peer_argv_present,reason,new_compiler_calls,new_KVM_calls
+indexed_native_sibling_queries_per_job,indexed_control_queries_per_job,global,0,first task-preparation contract persisted after route closed;actual primary plan always serial/global,0,0
