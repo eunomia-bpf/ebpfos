@@ -102,3 +102,10 @@ mapping-control.json.gz checks old/new mapping equality for both actual candidat
 sets. Raw retains all source/ABI/compiler/load failures andnative/compiled
 outputs. Key CSVs are each below1MB. Two RT build roots remain below3GiB each;
 old owned outputs are retired only after their analysis/extract push.
+
+After60dbe85f4 andthe callback-source predecessor analysis/CSVs are confirmed
+pushed,retire2979 own inactive predecessor files/139,287,429 logical bytes.
+Keep baseline manifests/verdicts,typed refusals andearlier metadata diagnostics;
+all current79-member source inputs andboth KVM pairs remain. No foreign files
+are removed. [Retirement](source-closure-20261019-01-data/retirement.csv);full
+path/hash inventory is raw retirement.json.gz.
