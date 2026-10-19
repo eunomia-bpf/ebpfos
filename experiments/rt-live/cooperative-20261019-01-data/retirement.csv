@@ -1,0 +1,7 @@
+path,files,symlinks,logical_bytes,archive,readback
+.build/rt-distinct-components-image-20261018-01/cooperative,2018,0,25859092,inputs.zip,exact bytes pass
+results/rt-cooperative-20261019-01/build,4,0,46397,outputs.zip,exact bytes pass
+results/rt-cooperative-20261019-01/run,83,0,59731,outputs.zip,exact bytes pass
+results/rt-cooperative-20261019-01/final,83,0,60059,outputs.zip,exact bytes pass
+results/rt-cooperative-20261019-01/overlap,83,0,61597,outputs.zip,exact bytes pass
+results/rt-cooperative-20261019-01/settled,83,0,61608,outputs.zip,exact bytes pass

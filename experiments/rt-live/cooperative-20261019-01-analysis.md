@@ -142,7 +142,11 @@ frozen-framework path and an initial edit assertion stop setup before build;
 the archived runtime snapshot supplies the corrected build.
 [All boots](cooperative-20261019-01-data/arms.csv).
 
-Inputs and raw outputs are archived with checked readback. Retire this step's
-expanded result directories and build subtree only after the analysis/CSV push;
-two RT SDK roots and borrowed active inputs remain.
-[Archives](cooperative-20261019-01-data/archives.csv).
+After analysis/CSV commit `1e23c4ccb` was pushed, exact archive-to-file
+readback preceded retirement of2,354 own files/26,148,484 logical bytes from
+the cooperative build subtree and five expanded output directories. Checked
+ZIPs and top-level source,build/run logs and publication records remain;two
+RT SDK roots and borrowed active inputs remain. Restore outputs.zip from the
+repository root to re-extract. inputs.zip retains controller/application/manager
+products and exact candidate objects. [Archives](cooperative-20261019-01-data/archives.csv),
+[retirement](cooperative-20261019-01-data/retirement.csv).
