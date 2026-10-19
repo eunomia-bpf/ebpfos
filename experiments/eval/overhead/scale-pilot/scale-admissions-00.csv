@@ -1,0 +1,9 @@
+repeat,arm,function,prepared,load_rc,cold_rc,switch_rc,observer_rc,active
+repeat-00,compiled-observed,arch_align_stack,1,0,0,0,0,1
+repeat-00,compiled-observed,cputime_adjust,1,0,0,0,0,1
+repeat-00,compiled-observed,is_mergeable_anon_vma,1,0,0,0,0,1
+repeat-00,compiled-observed,update_curr_fair,1,0,0,0,0,1
+repeat-00,compiled-plain,arch_align_stack,1,0,0,0,0,1
+repeat-00,compiled-plain,cputime_adjust,1,0,0,0,0,1
+repeat-00,compiled-plain,is_mergeable_anon_vma,1,0,0,0,0,1
+repeat-00,compiled-plain,update_curr_fair,1,0,0,0,0,1

@@ -1,0 +1,10 @@
+repeat,function,job,window,cpu,context_switched,native_samples,compiled_samples,native_median_ns,compiled_median_ns,delta_ns,ratio,arg0,arg1,arg2,arg3,arg4,result
+repeat-00,cputime_adjust,busybox,0,0,0,29,22,90,120.0,30.0,1.3333333333333333,1,1,1,1,0,0
+repeat-00,is_mergeable_anon_vma,busybox,0,0,0,18,13,125.0,210,85.0,1.68,1,0,0,0,0,1
+repeat-00,is_mergeable_anon_vma,pipes,2,0,0,1,1,100,220,120,2.2,1,0,0,0,0,1
+repeat-00,cputime_adjust,processes,3,0,0,16,15,110.0,160,50.0,1.4545454545454546,1,1,1,1,0,0
+repeat-00,is_mergeable_anon_vma,processes,3,0,0,21,21,120,210,90,1.75,1,0,0,0,0,1
+repeat-00,is_mergeable_anon_vma,memory,4,0,0,61,70,30,30.0,0.0,1.0,1,1,0,0,0,1
+repeat-00,is_mergeable_anon_vma,memory,4,0,0,67,58,30,30.0,0.0,1.0,1,0,0,0,0,1
+repeat-00,cputime_adjust,syscalls,5,0,0,35,30,40,50.0,10.0,1.25,1,1,1,1,0,0
+repeat-00,update_curr_fair,syscalls,5,0,0,35,23,30,50,20,1.6666666666666667,1,0,0,0,0,0
