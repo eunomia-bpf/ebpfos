@@ -1,0 +1,4 @@
+path,bytes,members,sha256,purpose
+.build/p-native-permissions-20261019/variadic-bulk/second-receipts.tar.gz,56883367,5934,83b2f5d299cac199402f20acaf4f740a816382f710419e1d16834e32763c090c,"all raw,producer fix,59 exact source units,generated native exports andall66 compiled triplets;every member hashes back"
+.build/p-native-permissions-20261019/variadic-bulk/final-receipts/fixed/prepared.json.gz,7354,59,,standard shared RT snapshot;all seven prepared object/authority paths remain
+.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed,74483808,2,,current133-registration native image:actual ELF/BTF andbzImage retained

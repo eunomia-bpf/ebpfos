@@ -1,0 +1,119 @@
+function,before_parameter_names,after_parameter_names,equal
+native_read_cr4,[[]],[[]],True
+native_write_cr4,"[[""val""]]","[[""val""]]",True
+__rdmsr,"[[""msr""]]","[[""msr""]]",True
+native_irq_disable,[[]],[[]],True
+native_irq_enable,[[]],[[]],True
+__wrmsrq,"[[""msr"", ""val""]]","[[""msr"", ""val""]]",True
+preempt_schedule_thunk,[[]],[[]],True
+xsetbv,"[[""index"", ""value""]]","[[""index"", ""value""]]",True
+_raw_spin_unlock,"[[""lock""]]","[[""lock""]]",True
+_raw_spin_lock,"[[""lock""]]","[[""lock""]]",True
+__mutex_lock_slowpath,"[[""lock""]]","[[""lock""]]",True
+__local_bh_enable_ip,"[[""ip"", ""cnt""]]","[[""ip"", ""cnt""]]",True
+__do_trace_write_msr,"[[""msr"", ""val"", ""failed""]]","[[""msr"", ""val"", ""failed""]]",True
+__mmdrop,"[[""mm""]]","[[""mm""]]",True
+rcu_qs,[[]],[[]],True
+__do_trace_read_msr,"[[""msr"", ""val"", ""failed""]]","[[""msr"", ""val"", ""failed""]]",True
+irq_work_queue,"[[""work""]]","[[""work""]]",True
+task_work_add,"[[""task"", ""work"", ""notify""]]","[[""task"", ""work"", ""notify""]]",True
+handle_softirqs,"[[""ksirqd""]]","[[""ksirqd""]]",True
+perf_clear_dirty_counters,[[]],[[]],True
+rcu_momentary_eqs,[[]],[[]],True
+sched_clock,[[]],[[]],True
+tsc_verify_tsc_adjust,"[[""resume""]]","[[""resume""]]",True
+end_local_APIC_setup,[[]],[[]],True
+identify_secondary_cpu,"[[""cpu""]]","[[""cpu""]]",True
+msr_clear_bit,"[[""msr"", ""bit""]]","[[""msr"", ""bit""]]",True
+msr_set_bit,"[[""msr"", ""bit""]]","[[""msr"", ""bit""]]",True
+notify_cpu_starting,"[[""cpu""]]","[[""cpu""]]",True
+set_cpu_sibling_map,"[[""cpu""]]","[[""cpu""]]",True
+setup_local_APIC,[[]],[[]],True
+trace_save_cmdline,"[[""tsk""]]","[[""tsk""]]",True
+_raw_spin_unlock_irqrestore,"[[""lock"", ""flags""]]","[[""lock"", ""flags""]]",True
+_raw_spin_lock_irqsave,"[[""lock""]]","[[""lock""]]",True
+ps2_command,"[[""ps2dev"", ""param"", ""command""]]","[[""ps2dev"", ""param"", ""command""]]",True
+hrtimer_start_range_ns,"[[""timer"", ""tim"", ""delta_ns"", ""mode""]]","[[""timer"", ""tim"", ""delta_ns"", ""mode""]]",True
+trackpoint_update_bit,"[[""ps2dev"", ""loc"", ""mask"", ""value""]]","[[""ps2dev"", ""loc"", ""mask"", ""value""]]",True
+hrtimer_forward,"[[""timer"", ""now"", ""interval""]]","[[""timer"", ""now"", ""interval""]]",True
+native_save_fl,[[]],[[]],True
+pte_offset_map_lock,"[[""mm"", ""pmd"", ""addr"", ""ptlp""]]","[[""mm"", ""pmd"", ""addr"", ""ptlp""]]",True
+__pte_alloc,"[[""mm"", ""pmd""]]","[[""mm"", ""pmd""]]",True
+kmem_cache_alloc_lru_noprof,"[[""s"", ""lru"", ""gfpflags""]]","[[""s"", ""lru"", ""gfpflags""]]",True
+list_lru_del,"[[""lru"", ""item"", ""nid"", ""memcg""]]","[[""lru"", ""item"", ""nid"", ""memcg""]]",True
+switch_mm_irqs_off,"[[""unused"", ""next"", ""tsk""]]","[[""unused"", ""next"", ""tsk""]]",True
+__filemap_get_folio_mpol,"[[""mapping"", ""index"", ""fgp_flags"", ""gfp"", ""policy""]]","[[""mapping"", ""index"", ""fgp_flags"", ""gfp"", ""policy""]]",True
+list_lru_add,"[[""lru"", ""item"", ""nid"", ""memcg""]]","[[""lru"", ""item"", ""nid"", ""memcg""]]",True
+pick_task_fair,"[[""rq"", ""rf""]]","[[""rq"", ""rf""]]",True
+generic_pipe_buf_try_steal,"[[""pipe"", ""buf""]]","[[""pipe"", ""buf""]]",True
+list_lru_count_one,"[[""lru"", ""nid"", ""memcg""]]","[[""lru"", ""nid"", ""memcg""]]",True
+retrigger_next_event,"[[""arg""]]","[[""arg""]]",True
+stop_this_cpu,"[[""dummy""]]","[[""dummy""]]",True
+walk_to_pmd,"[[""mm"", ""addr""]]","[[""mm"", ""addr""]]",True
+__rhashtable_init_noprof,"[[""ht"", ""params"", ""key""]]","[[""ht"", ""params"", ""key""]]",True
+__ebpfos_native_literal_words_2_none_bi_seq_printf,"[[""fixed0""]]","[[""fixed0""]]",True
+__ebpfos_native_literal_words_2_none_fuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuwqu_seq_printf,"[[""fixed0""]]","[[""fixed0""]]",True
+__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevghkcq_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevsau_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevwgicq_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevwgyzak_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraevwhkcq_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sw_eaqc4jjngmyhgoraev2qu_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sw_euwtinlthistemkmmqfa_seq_printf,"[[""fixed0"", ""text2__str"", ""word3""]]","[[""fixed0"", ""text2__str"", ""word3""]]",True
+__ebpfos_native_literal_words_2_sww_eaqc4jjngmyhgoraevggiibievscaytjorzsscq_seq_printf,"[[""fixed0"", ""text2__str"", ""word3"", ""word4""]]","[[""fixed0"", ""text2__str"", ""word3"", ""word4""]]",True
+__ebpfos_native_literal_words_2_sww_eaqc4jjngmyhgoraevggilrfga3gyzak_seq_printf,"[[""fixed0"", ""text2__str"", ""word3"", ""word4""]]","[[""fixed0"", ""text2__str"", ""word3"", ""word4""]]",True
+__ebpfos_native_literal_words_2_sww_euwtinlthistcncmmqxckmbwnrsau_seq_printf,"[[""fixed0"", ""text2__str"", ""word3"", ""word4""]]","[[""fixed0"", ""text2__str"", ""word3"", ""word4""]]",True
+__ebpfos_native_literal_words_2_w_mnthgx3sofnskzc5hifa_seq_printf,"[[""fixed0"", ""word2""]]","[[""fixed0"", ""word2""]]",True
+__ebpfos_native_literal_words_2_w_mrwf64trlmswixj2bi_seq_printf,"[[""fixed0"", ""word2""]]","[[""fixed0"", ""word2""]]",True
+__ebpfos_native_literal_words_2_w_oj2f64trlmswixj2bi_seq_printf,"[[""fixed0"", ""word2""]]","[[""fixed0"", ""word2""]]",True
+__ebpfos_native_literal_words_1_none_aezuevkhhiqgc4tdnaqhi33qn5wg6z3zebrg64tlmvxau__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_aezukussj5jduiden5wwc2lofu7go4tpovyhgiden5sxgidon52ca3lborrwqiden5wwc2lofu7gg2djnrsau__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_aezukussj5jduidhojxxk4dtebsg63rhoqqhg4dbnyqgi33nmfuw4lj6onygc3qk__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_aezukussj5jduidqmfzgk3tuebzxayloebuxgidon52cayjaon2xazlsonsxiidpmyqgi33nmfuw4lj6onygc3qk__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_aezweylehiqhgy3imvshk3djnztsaztsn5wsa5dimuqgszdmmuqhi2dsmvqwiiik__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2egt2oizeuox2tineekrc7kbje6wczl5cvqrkdhvxcyidtn4qgs5bamnqw43tpoqqgezjamvxgcytmmvsca33sebsgs43bmjwgkzbamf2caytpn52ca5djnvsqu__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2eq33vonswwzlfobuw4zz2ebxg62d2eb2w443vobyg64tumvsc4iccovuwyzbao5uxi2bainhu4rsji5pu4t27jbnf6rsvjrgau__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2eq33vonswwzlfobuw4zz2ebxg62d2l5thk3dmhuqg25ltoqqg2ylumnuca2ltn5wgg4dvom6qu__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2eq33vonswwzlfobuw4zz2ebxg62d2l5thk3dmhuqg64ranfzw63ddob2xgpjanfxgg33sojswg5bainifkidsmfxgozik__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2esz3on5zgs3theb2gqzjamrsxa4tfmnqxizleebzwg2dfmrpxi2dfojwwc3c7mrswgylzl5zwq2lgoq6sa33qoruw63qk__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2fiu2debtg65lomqqhk3ttorqwe3dfebqwm5dfoiqge33poqwca3lpon2ca3djnnswy6jamr2wkidun4qge4tpnnsw4iccjfhvglrakvzwkibhorzwgplvnzzxiylcnrssolqk__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2fk3tbmjwgkidun4qhgzluebzgk3dbpbpwi33nmfuw4x3mmv3gk3ak__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_ae2fk3tbmjwgkidun4qhgzluebzgk43dnbswix3mmf2gk3tdpfpxoylsnzpw24yk__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_afrqu__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_afrsaidsovxg42lom4qhiyltnmqcaiba__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_afrsa7i__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_afrsy__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_none_afrs2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2ljnfuws2lik__printk,[[]],[[]],True
+__ebpfos_native_literal_words_1_s_ae2ck4z2ebtgc2lmmvsca5dpebzwk5baknbuqrkel5cekqkejreu4rik__printk,"[[""text1__str""]]","[[""text1__str""]]",True
+__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqcktdvbi__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqckzak__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck3debi__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck3dmmqfa__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck3dvbi__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sw_afrsaiboeuwtgmdthiqck5ik__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sw_afrskljugvztujjsgfggicq__printk,"[[""text1__str"", ""word2""]]","[[""text1__str"", ""word2""]]",True
+__ebpfos_native_literal_words_1_sww_afrsaiboeuwtgmdthiqcktdeeauckzbamjuxi4zjbi__printk,"[[""text1__str"", ""word2"", ""word3""]]","[[""text1__str"", ""word2"", ""word3""]]",True
+__ebpfos_native_literal_words_1_sww_afrsaiboeuwtgmdthiqcktdefystantmmqfa__printk,"[[""text1__str"", ""word2"", ""word3""]]","[[""text1__str"", ""word2"", ""word3""]]",True
+__ebpfos_native_literal_words_1_sww_afrskljugvztujjrgrggilrfga3gyzak__printk,"[[""text1__str"", ""word2"", ""word3""]]","[[""text1__str"", ""word2"", ""word3""]]",True
+__ebpfos_native_literal_words_1_sww_evzugucvevscazloof2wk5lfmqqhiyltnnzsakbfouqhi33umfwcsoqk__printk,"[[""text1__str"", ""word2"", ""word3""]]","[[""text1__str"", ""word2"", ""word3""]]",True
+__ebpfos_native_literal_words_1_w_aezukussj5jduiden5wwc2lofu7go4tpovyhgiden5sxgidon52cay3pnz2gc2loebbvavjfmqfa__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_aezukussj5jduiden5wwc2lofu7hg4dbnyqgi33fomqg433uebrw63tumfuw4icdkbkskzak__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_aezws3tjoruwc3djpjqxi2lpnyqgmyljnrswiibimvzhe33seaswikik__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_ae2eq33vonswwzlfobuw4zz2ebwxk43uebuw4y3movsgkidpnzssa4dsmvzwk3tuebbvavjmeb2xg2lom4qge33poqqegucvhiswicq__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_ae3ugucvevscayluorqwg2djnztsatsvjrgca43dnbswillen5wwc2lofyfa__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_ae3ugucvevscayluorqwg2djnztsa43dnbswillen5wwc2lofbzssoqk__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_afrsay3boa6sk3dv__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_afrwgzttl5zhcwzfmrotucq__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_afrwi3c7ojyvwjlelu5au__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_w_afrxe5c7ojyvwjlelu5au__printk,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_1_www_aezxgy3imvsduicdkbksajleebxgkzlel5zgk43dnbswiidtmv2caztpoiqd4ibfnrwhkidoomqcqjleeb2gsy3lomusa53jorug65luebzwg2dfmr2wyzik__printk,"[[""word1"", ""word2"", ""word3""]]","[[""word1"", ""word2"", ""word3""]]",True
+__ebpfos_native_literal_words_1_wwww_ae3hgy3imvsf6y3mn5rwworajvqxe23jnztsa43umfrgyzjafaswy3defqqck3dmmqus2prievwgyzbmeaswy3defefa__printk,"[[""word1"", ""word2"", ""word3"", ""word4""]]","[[""word1"", ""word2"", ""word3"", ""word4""]]",True
+__ebpfos_native_literal_words_1_wwww_ae3hgy3imvsf6y3mn5rwworajvqxe23jnztsa5loon2gcytmmuqcqjlmnrscyibfnrwgikj4fuuck3dmmqwcajlmnrscscq__printk,"[[""word1"", ""word2"", ""word3"", ""word4""]]","[[""word1"", ""word2"", ""word3"", ""word4""]]",True
+__ebpfos_native_literal_words_1_none_onrwqzlehiqeitbaojsxa3dfnzuxg2banrqwoz3fmqqhi33pebwxky3ibi__printk_deferred,[[]],[[]],True
+__ebpfos_native_literal_words_1_w_onrwqzlehiqeitbamrss2ytpn5zxizleeb2gc43lebiesrbaevsduicsivieyrkojfjuqidgnrqwoidnnfzxg2lom4fa__printk_deferred,"[[""word1""]]","[[""word1""]]",True
+__ebpfos_native_literal_words_2_w_mnyhkpjfmqfa_trace_event_printf,"[[""fixed0"", ""word2""]]","[[""fixed0"", ""word2""]]",True
+__ebpfos_native_literal_words_2_w_ojsxipjfmqfa_trace_event_printf,"[[""fixed0"", ""word2""]]","[[""fixed0"", ""word2""]]",True
+_printk,"[[""fmt"", """"]]","[[""fmt"", """"]]",True
+_printk_deferred,"[[""fmt"", """"]]","[[""fmt"", """"]]",True
+seq_printf,"[[""m"", ""f"", """"]]","[[""m"", ""f"", """"]]",True
+trace_event_printf,"[[""iter"", ""fmt"", """"]]","[[""iter"", ""fmt"", """"]]",True

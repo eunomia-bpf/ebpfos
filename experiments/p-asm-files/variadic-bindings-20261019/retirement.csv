@@ -1,2 +1,12 @@
 group,files,logical_bytes,publication,reason
 results/p-variadic-bulk-20261019,4,9281,cb562b387dc6cbb5a51eb8c7a0002aca968459a6,pushed selection receipts;archived byte-for-byte
+.build/p-native-permissions-20261019/variadic-bulk/image-build,12180,698700743,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/variadic-bulk/binding-image,53,418706767,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/variadic-bulk/binding-fresh-after,366,79896959,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/variadic-bulk/binding-fresh-before,294,74782932,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/binding-followup/image-build,2,74490112,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/image-build,2,74452776,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/variadic-bulk/baseline2,217,71127631,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/variadic-bulk/after2,227,56215352,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+results/p-variadic-bindings-20261019,5672,37404517,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
+.build/p-native-permissions-20261019/variadic-bulk/binding-image-fixed intermediates,51,344212618,7cc28ed2c310accca3dc2b709f9221e48e73f6a2,
