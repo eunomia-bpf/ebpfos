@@ -1146,3 +1146,12 @@ Preserve the failed command andunattributed interrupted link separately from
 the successful shared --resume receipt. The later object comparison also
 separates original .text from the verification-driver section:one changed
 driver address construction leaves the original body andauthority bytes intact.
+
+
+The same [October19 RT result](../../experiments/rt-live/signature-20261019-01-analysis.md)
+exposes a resident-consumer variant:WK's already-running collector caches the
+older shared named-cohort module andstill crashes at Python's128KiB field limit
+after the current module has gained its complete-field reader. Include that
+shared reader in the watcher's existing reload dependencies. A fresh collection
+andresident refresh then agree at3,547 linked;the5 existing receipt controls
+pass. The stale traceback is not evidence that the newly installed reader fails.

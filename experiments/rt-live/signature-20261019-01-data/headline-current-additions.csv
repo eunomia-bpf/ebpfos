@@ -1,0 +1,4 @@
+id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evidence_sources
+13591,__file_ref_put_badval,fs,kernel-src/fs/file.c,False,True,False,False,P-erased-returns-20261019
+3198,next_signal,kernel,kernel-src/kernel/signal.c,False,False,False,False,RT-named-signature-20261019-01-data-image-after
+2441,spurious_kernel_fault_check,arch/x86/mm,kernel-src/arch/x86/mm/fault.c,False,False,False,False,RT-named-signature-20261019-01-data-image-after

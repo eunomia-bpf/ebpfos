@@ -150,3 +150,37 @@ image files,242,770,816 logical bytes,are retired after their earlier analyses
 andCSV extracts are verified in origin/main andactive process/symlink references
 are excluded. Two RT build roots remain below3GiB.
 [Retirement](signature-20261019-01-data/retired-images.csv).
+
+## Shared headline refresh and completed-output retirement
+
+KVM result **b27d36992** is pushed. The resident WK headline had remained3,544
+because its cached older runtime.named_cohort reader still used Python's128KiB
+CSV field limit. Its actual traceback is retained in completed.tar.gz;the current
+shared reader already supports complete command fields below the existing1MB
+CSV table bound. RT makes the minimal generic reader fix directly:the watcher
+now reloads when runtime/named_cohort.py changes,as it already does for its own
+source. Five existing shared-cohort controls pass,including large actual-table
+fields andfalse receipt negatives. No function acceptance rule changes.
+
+A fresh read-only collection andthe resident refresh now both produce
+**3,547 linked/260 witnessed**:our2 new names plus P's concurrent
+__file_ref_put_badval. Scheduler296,BusyBox160 andVFS211 remain separate cuts.
+The3,546 matched-pair total above intentionally uses its frozen baseline;
+there is no additional RT link gain in the reader repair.
+[Current scopes](signature-20261019-01-data/headline-current-scopes.csv),
+[three additions](signature-20261019-01-data/headline-current-additions.csv).
+
+After the KVM analysis andextracts land,5,630 completed build files totaling
+652,264,456 logical path bytes are removed. The new actual boot image,BTF,
+native_inline.o,compiler tools andsource SDK remain as next-step inputs;the
+older image/SDK still serves shared consumers. Two RT roots remain:287MiB and
+698MiB,both below3GiB. No canonical input or other lane's tree is removed.
+[Build retirement](signature-20261019-01-data/retired-builds.csv).
+
+The completed raw directory is packed into results/rt-signature-20261019-01/
+completed.tar.gz(44,030,175 bytes);9,994 expanded raw files totaling54,865,140
+logical bytes are removed. Eight selected archive readbacks retain all93
+manifest rows,both93-name catalogs,the4 commands with2 publications andfinal
+restoration,three passing host control families andthe actual kernel pin.
+The full compressed KVM/load/compiler receipts remain available in that archive.
+[Expanded-output retirement](signature-20261019-01-data/retired-expanded-raw.csv).

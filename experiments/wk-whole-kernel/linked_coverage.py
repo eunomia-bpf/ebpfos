@@ -951,7 +951,8 @@ def refresh(commit=False):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args()
-    readers=[Path(__file__),Path(__file__).with_name('headline_changes.py')]
+    readers=[Path(__file__),Path(__file__).with_name('headline_changes.py'),
+             ROOT/'runtime/named_cohort.py']
     def reader_version():return tuple((p.stat().st_mtime_ns,p.stat().st_size)for p in readers)
     loaded=reader_version()
     while True:

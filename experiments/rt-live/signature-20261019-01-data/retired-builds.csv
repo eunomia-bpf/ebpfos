@@ -1,0 +1,12 @@
+path,files,logical_bytes,reason
+.build/rt-signature-20261019-01/prepare,937,30210014,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/prepare-image-before,937,30210166,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/prepare-image-after,937,30210022,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/batch,10,7372719,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/batch-image-before,10,7372765,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/batch-image-after,10,7372765,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/image-interrupted,20,2811631,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/image-work,0,0,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/image-work-final/objects,1015,180235596,pushed completed scoped step; regenerable native/RT build intermediates
+.build/rt-signature-20261019-01/image-work-final/tools,1699,13720511,pushed completed scoped step; regenerable native/RT build intermediates
+".build/rt-signature-20261019-01/image/* except retained vmlinux,bzImage,native_inline.o",55,342748267,retain actual KVM/BTF/native-inline inputs; remove completed link intermediates
