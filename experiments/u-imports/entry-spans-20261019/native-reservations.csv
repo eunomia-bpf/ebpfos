@@ -1,0 +1,15 @@
+body_instructions_preserved,body_preserved,calling_convention,calling_convention_after,closed_calling_convention_restored,entry_padding_after,entry_padding_before,fentry_before,fentry_preserved,function,native_calls_retagged,prefix_before,prefix_preserved,section,status
+True,True,0,0,False,5,,,True,_find_first_and_and_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_first_and_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_first_andnot_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_next_and_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_next_andnot_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_next_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_next_or_bit,0,,True,,reserved
+True,True,0,0,False,5,,,True,_find_next_zero_bit,0,,True,,reserved
+True,False,8,0,True,5,,,True,_raw_spin_rq_lock_irqsave,1,,True,,reserved
+True,True,0,0,False,,,,,local_clock_noinstr,0,,,.noinstr.text,native_entry_context
+True,False,8,0,True,5,,,True,move_queued_task_locked,2,,True,,reserved
+True,False,8,0,True,5,,,True,replenish_dl_new_period,1,,True,,reserved
+True,True,0,0,False,,,,,running_clock,0,,,,replaceable_definition
+True,True,0,0,False,5,,,True,sg_nents_for_dma,0,,True,,reserved

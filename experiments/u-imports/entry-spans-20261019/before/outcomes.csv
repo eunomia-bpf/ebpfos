@@ -1,0 +1,24 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1000,sg_nents_for_dma,lib,emitted,1,linked,linked,linked,0,
+1001,_find_next_bit,lib,emitted,1,linked,linked,linked,0,
+1002,_find_next_zero_bit,lib,emitted,1,linked,linked,linked,0,
+1003,_find_next_or_bit,lib,emitted,1,linked,linked,linked,0,
+1004,_find_next_andnot_bit,lib,emitted,1,linked,linked,linked,0,
+1005,_find_next_and_bit,lib,emitted,1,linked,linked,linked,0,
+1006,_find_first_andnot_bit,lib,emitted,1,linked,linked,linked,0,
+1007,_find_first_and_bit,lib,emitted,1,linked,linked,linked,0,
+1008,_find_first_and_and_bit,lib,emitted,1,linked,linked,linked,0,
+1009,__probestub_signal_generate,kernel,emitted,1,linked,linked,linked,0,
+1010,__probestub_sched_compute_energy_tp,kernel/sched,emitted,1,linked,linked,linked,0,
+1011,__probestub_xdp_redirect_err,kernel/bpf,emitted,1,linked,linked,linked,0,
+1012,bad_inode_rename2,fs,emitted,1,linked,linked,linked,0,
+1013,__probestub_xdp_redirect,kernel/bpf,emitted,1,linked,linked,linked,0,
+1014,__probestub_xdp_devmap_xmit,kernel/bpf,emitted,1,linked,linked,linked,0,
+1015,n_null_read,drivers/tty,emitted,1,linked,linked,linked,0,
+1016,lruvec_lru_size,mm,emitted,1,linked,linked,linked,0,
+9336,array_of_map_gen_lookup,,emitted,0,program_load,"invalid access to memory, mem_size=8 off=12 size=4",program_load:memory_bounds,-13,candidate37.verifier.gz
+9309,percpu_array_map_gen_lookup,,emitted,0,program_load,"invalid access to memory, mem_size=8 off=12 size=4",program_load:memory_bounds,-13,candidate36.verifier.gz
+9291,array_map_gen_lookup,,emitted,0,program_load,"invalid access to memory, mem_size=8 off=12 size=4",program_load:memory_bounds,-13,candidate35.verifier.gz
+14804,kernfs_encode_fh,,emitted,0,program_load,"invalid access to memory, mem_size=4 off=0 size=8",program_load:memory_bounds,-13,candidate38.verifier.gz
+14273,nsfs_encode_fh,,emitted,0,program_load,"invalid access to memory, mem_size=4 off=0 size=8",program_load:memory_bounds,-13,candidate39.verifier.gz
+14393,pidfs_encode_fh,,emitted,0,program_load,"invalid access to memory, mem_size=4 off=0 size=8",program_load:memory_bounds,-13,candidate40.verifier.gz

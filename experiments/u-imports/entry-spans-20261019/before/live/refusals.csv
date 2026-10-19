@@ -1,0 +1,7 @@
+function,reason,stage,errno,applied,candidate
+array_map_gen_lookup,not_verified_current_image,program_load,-13,False,0
+percpu_array_map_gen_lookup,not_verified_current_image,program_load,-13,False,0
+array_of_map_gen_lookup,not_verified_current_image,program_load,-13,False,0
+kernfs_encode_fh,not_verified_current_image,program_load,-13,False,0
+nsfs_encode_fh,not_verified_current_image,program_load,-13,False,0
+pidfs_encode_fh,not_verified_current_image,program_load,-13,False,0

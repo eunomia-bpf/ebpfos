@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include <llvm/BinaryFormat/Dwarf.h>
+#include <llvm/IR/IntrinsicInst.h>
+#include <llvm/IR/DebugInfoMetadata.h>
+#include <llvm/IR/Module.h>
+#include <llvm/TargetParser/Triple.h>
+
+namespace ebpfos::native_set {
+// Rewrite a closed native definition and all its calls together. This is an
+// ABI change in the native compilation, not permission to call fastcc as C.
+// Keeping its address in the subsequent reservation table prevents IPO from
+// specializing the public entry again.
+struct NativeEntryConvention {
+  llvm::Function *function = nullptr;
+  llvm::SmallVector<llvm::CallBase *, 8> calls;
+
+  static bool sourceRegister(llvm::Type *physical, llvm::DIType *source) {
+    using namespace llvm;
+    for (unsigned depth = 0; source && depth < 32; ++depth) {
+      auto *derived = dyn_cast<DIDerivedType>(source);
+      if (!derived || !(derived->getTag() == dwarf::DW_TAG_typedef ||
+          derived->getTag() == dwarf::DW_TAG_const_type ||
+          derived->getTag() == dwarf::DW_TAG_volatile_type ||
+          derived->getTag() == dwarf::DW_TAG_restrict_type)) break;
+      source = derived->getBaseType();
+    }
+    if (physical->isVoidTy()) return !source;
+    if (!source) return false;
+    if (physical->isPointerTy()) {
+      auto *pointer = dyn_cast<DIDerivedType>(source);
+      return physical->getPointerAddressSpace() == 0 && pointer &&
+          pointer->getTag() == dwarf::DW_TAG_pointer_type &&
+          pointer->getSizeInBits() == 64 &&
+          pointer->getAnnotations().empty() &&
+          (!pointer->getDWARFAddressSpace() || !*pointer->getDWARFAddressSpace());
+    }
+    if (!physical->isIntegerTy() || physical->getIntegerBitWidth() > 64)
+      return false;
+    if (auto *basic = dyn_cast<DIBasicType>(source)) {
+      unsigned encoding = basic->getEncoding();
+      bool integer = encoding == dwarf::DW_ATE_signed ||
+          encoding == dwarf::DW_ATE_unsigned ||
+          encoding == dwarf::DW_ATE_signed_char ||
+          encoding == dwarf::DW_ATE_unsigned_char ||
+          encoding == dwarf::DW_ATE_boolean;
+      return integer && (source->getSizeInBits() == physical->getIntegerBitWidth() ||
+          (encoding == dwarf::DW_ATE_boolean && physical->isIntegerTy(1)));
+    }
+    auto *enumeration = dyn_cast<DICompositeType>(source);
+    return enumeration && enumeration->getTag() == dwarf::DW_TAG_enumeration_type &&
+        enumeration->getSizeInBits() == physical->getIntegerBitWidth();
+  }
+
+  bool plan(llvm::Function &candidate) {
+    using namespace llvm;
+    function = nullptr; calls.clear();
+    Triple target(candidate.getParent()->getTargetTriple());
+    auto *scope = candidate.getSubprogram();
+    auto *signature = scope ? scope->getType() : nullptr;
+    if (target.getArch() != Triple::x86_64 || !target.isOSLinux() ||
+        candidate.getParent()->getDataLayout().getPointerSizeInBits() != 64 ||
+        candidate.isDeclaration() || !candidate.hasLocalLinkage() ||
+        candidate.getCallingConv() != CallingConv::Fast || candidate.isVarArg() ||
+        candidate.getAddressSpace() || candidate.arg_size() > 6 || !signature ||
+        (signature->getCC() && signature->getCC() != dwarf::DW_CC_normal) ||
+        signature->getTypeArray().size() != candidate.arg_size() + 1)
+      return false;
+    auto types = signature->getTypeArray();
+    if (!sourceRegister(candidate.getReturnType(), dyn_cast_or_null<DIType>(types[0])))
+      return false;
+    for (Argument &argument : candidate.args()) {
+      if (!sourceRegister(argument.getType(),
+                          dyn_cast_or_null<DIType>(types[argument.getArgNo()+1])))
+        return false;
+      for (auto kind : {Attribute::ByVal, Attribute::ByRef, Attribute::StructRet,
+          Attribute::InAlloca, Attribute::Preallocated, Attribute::InReg,
+          Attribute::Nest, Attribute::SwiftSelf, Attribute::SwiftError,
+          Attribute::SwiftAsync})
+        if (argument.hasAttribute(kind)) return false;
+      // A matching arity does not establish original argument order. Require
+      // the frontend's direct entry binding for each original formal too.
+      bool bound = false;
+      for (Instruction &instruction : candidate.getEntryBlock()) {
+        auto inspect = [&](DILocalVariable *variable, DIExpression *expression,
+                           Value *value) {
+          if (variable->getScope() == scope &&
+              variable->getArg() == argument.getArgNo()+1 &&
+              expression->getNumElements() == 0 && value == &argument)
+            bound = true;
+        };
+        if (auto *value = dyn_cast<DbgValueInst>(&instruction);
+            value && value->getNumVariableLocationOps() == 1)
+          inspect(value->getVariable(), value->getExpression(),
+                  value->getVariableLocationOp(0));
+        for (DPValue &value : instruction.getDbgValueRange())
+          if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
+            inspect(value.getVariable(), value.getExpression(),
+                    value.getVariableLocationOp(0));
+        if (!isa<DbgInfoIntrinsic>(instruction)) break;
+      }
+      if (!bound) return false;
+    }
+    // Inspect uses, rather than just known callers: an address escape, alias,
+    // cast, operand bundle or incompatible call leaves the whole ABI intact.
+    for (Use &use : candidate.uses()) {
+      auto *call = dyn_cast<CallBase>(use.getUser());
+      if (!call || &use != &call->getCalledOperandUse() ||
+          call->getCalledOperand() != &candidate || call->hasOperandBundles() ||
+          call->getFunctionType() != candidate.getFunctionType() ||
+          call->getCallingConv() != CallingConv::Fast ||
+          (isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall())) {
+        calls.clear(); return false;
+      }
+      calls.push_back(call);
+    }
+    function = &candidate; return true;
+  }
+
+  void apply() const {
+    function->setCallingConv(llvm::CallingConv::C);
+    for (auto *call : calls) call->setCallingConv(llvm::CallingConv::C);
+  }
+  void undo() const {
+    function->setCallingConv(llvm::CallingConv::Fast);
+    for (auto *call : calls) call->setCallingConv(llvm::CallingConv::Fast);
+  }
+};
+}

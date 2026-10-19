@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Prepare native entry space for a measured class; no source body is rewritten.
 #include "native_entry_padding.h"
+#include "native_entry_convention.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
@@ -46,6 +48,7 @@ int main(int argc,char **argv) {
       if(missing)unique.insert(function->str());
     }
   }
+  unsigned conventions=0,callSites=0;std::set<Function *> changedBodies;
   for(const auto &name:unique) {
     auto *function=module->getFunction(name);json::Object row{{"function",name}};
     if(!function){row["status"]="native_symbol_absent";rows.push_back(std::move(row));continue;}
@@ -55,13 +58,40 @@ int main(int argc,char **argv) {
     row["prefix_before"]=text(function->getFnAttribute("patchable-function-prefix"));
     row["fentry_before"]=text(function->getFnAttribute("fentry-call"));
     row["section"]=function->getSection();row["calling_convention"]=int(function->getCallingConv());
+    ebpfos::native_set::NativeEntryConvention convention;
+    bool closed=convention.plan(*function);
     ValueToValueMapTy mapping;auto *original=CloneFunction(function,mapping);
+    // CloneFunction leaves direct recursive calls referring to the source.
+    // Make the comparison clone self-contained before ABI normalization.
+    for(auto &instruction:instructions(original))if(auto *call=dyn_cast<CallBase>(&instruction))
+      if(call->getCalledFunction()==function)call->setCalledFunction(original);
     auto reason=ebpfos::native_set::reserveNativeEntryPadding(*function);
+    bool normalized=false;
+    if(reason=="native_calling_convention" && closed) {
+      convention.apply();reason=ebpfos::native_set::reserveNativeEntryPadding(*function);
+      if(reason.empty())normalized=true;else convention.undo();
+    }
     auto reservedAttributes=function->getAttributes();function->setAttributes(attributes);
+    // Compare the payload under its original calling convention. Report the
+    // coupled definition/call-site ABI changes separately from instructions.
+    if(normalized) {
+      function->setCallingConv(CallingConv::Fast);
+      for(auto *call:convention.calls)if(call->getFunction()==function)
+        call->setCallingConv(CallingConv::Fast);
+    }
     GlobalNumberState numbers;bool unchanged=FunctionComparator(function,original,&numbers).compare()==0;
+    if(normalized)convention.apply();
     function->setAttributes(reservedAttributes);original->eraseFromParent();
     if(!unchanged){errs()<<"reservation changed native body "<<name<<'\n';return 4;}
-    row["body_preserved"]=true;
+    row["body_preserved"]=!normalized;
+    row["body_instructions_preserved"]=true;
+    row["calling_convention_after"]=int(function->getCallingConv());
+    row["closed_calling_convention_restored"]=normalized;
+    row["native_calls_retagged"]=normalized?convention.calls.size():0;
+    if(normalized) {
+      ++conventions;callSites+=convention.calls.size();
+      for(auto *call:convention.calls)changedBodies.insert(call->getFunction());
+    }
     row["status"]=reason.empty()?"reserved":reason;
     if(reason.empty()) {
       prepared.push_back(function);row["entry_padding_after"]="5";
@@ -78,5 +108,7 @@ int main(int argc,char **argv) {
   if(verifyModule(*module,&errs()))return 4;
   std::error_code ec;raw_fd_ostream output(argv[argc-1],ec);if(ec)return 5;WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"selected",unique.size()},{"reserved",prepared.size()},
-    {"functions",std::move(rows)},{"bodies_changed",0},{"publication_permission",false}})<<'\n';
+    {"functions",std::move(rows)},{"bodies_changed",changedBodies.size()},
+    {"native_calling_conventions_restored",conventions},{"native_calls_retagged",callSites},
+    {"instructions_added",0},{"publication_permission",false}})<<'\n';
 }
