@@ -925,3 +925,16 @@ Identical numbers in independent receipts remain distinct, while reused roots
 within one session still refuse without lifetime evidence. The new two-session
 KVM control observes 28 calls per session and passes separate native comparisons;
 it neither demonstrates real PID recycling nor reopens the closed policy prices.
+
+
+The [RT threaded SQLite continuation](../../experiments/rt-live/sqlite-threads-20261019-01-analysis.md)
+finds a second attribution mismatch: the observer records TID/TGID counters
+and TGID parent edges, while the shared task reader follows TID ancestry and
+requires TID==TGID. The real KVM run succeeds but the old report silently
+discards452 worker-thread calls and credits only18 setup calls. Resolve process
+ownership from the kernel-observed TGID in that session, preserving each TID
+and its offered-version check. The same completed pair then credits470 calls;
+unknown groups, missing/conflicting parents and cross-session/version claims
+still refuse. Native sibling leaders share the selected workers’ mm but receive
+no compiled hits. This is calling-task selection, not process-wide sibling
+replacement; it adds no component-call routing or new linked name.

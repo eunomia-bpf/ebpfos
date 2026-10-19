@@ -100,6 +100,9 @@ kernel pin is not modified by this run. Exact bytes and loaded candidates are
 retained, including the input image SHA in the CSV.
 
 ```sh
+unzip results/rt-sqlite-named-20261019-01/inputs.zip -d .
+unzip results/rt-sqlite-threads-20261019-01/inputs.zip -d .
+unzip results/rt-sqlite-threads-20261019-01/outputs.zip -d .
 python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/sqlite-threads/plan/plan.json \
   --work .build/rt-distinct-components-image-20261018-01/sqlite-threads/replay \
   --out results/rt-sqlite-threads-replay --guest-jobs 1
@@ -112,3 +115,15 @@ The prior compact replay ZIP supplies unchanged source/image inputs; this run's
 plan and application are retained separately. Committed CSVs are all below1MB.
 No raw input/output is removed before its corresponding analysis and extract
 have reached origin/main.
+
+After `7cca1465d` reached origin/main, CRC/SHA-checked replay ZIPs retain the
+exact raw evidence and new client/plan. Retire **231 owned expanded files /
+162,740,597 logical bytes**, including the restored predecessor inputs and
+two runtime-generated publication-contract logs. The initial empty-directory
+cleanup correctly refuses those two retained logs; archive and verify them
+before removing their directories. A replay after expanded-original retirement
+reproduces all **20 guest-data CSVs byte-for-byte**, with zero compiler or KVM
+calls. Two additional CSVs retain host-control and retirement counts. Both RT
+build roots remain below3GiB (763MiB and1.2GiB), with no threaded-run tree left.
+[Retirement/readback](sqlite-threads-20261019-01-data/retirement.csv),
+[host controls](sqlite-threads-20261019-01-data/host-controls.csv).
