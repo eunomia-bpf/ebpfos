@@ -274,6 +274,7 @@ def main():
     for name in ['native-units','callsite-types','runtime-inputs','scheduler-load','commands','runtime-out','workload']:
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--workload-file',type=Path,action='append',default=[])
+    parser.add_argument('--background-workload',type=Path,help='continuous ordinary workload during named switches; forwarded to the shared batch entry')
     parser.add_argument('--source-btf',type=Path,help='BTF for image-local bindings already retained in bitcode; relocate before lowering')
     parser.add_argument('--source-tree',type=Path,
                         help='Refresh saved source/include paths to this tree; keep the configured build headers')
@@ -345,6 +346,7 @@ def main():
             if args.commands:command+=['--commands',args.commands]
             if args.sample_size:command+=['--sample-size',str(args.sample_size),'--count-only']
             if args.workload:command+=['--workload',args.workload]
+            if args.background_workload:command+=['--background-workload',args.background_workload]
             for path in args.workload_file:command+=['--workload-file',path]
             execute(runtime_out/'source-command.json.gz',command)
             checked=read(runtime_out/'compiled/named-summary.json.gz')

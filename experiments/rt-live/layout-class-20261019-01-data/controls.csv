@@ -1,0 +1,4 @@
+family,cases,rc,scope
+framework source/background/report,17,0,host controls on frozen snapshot plus source background forwarding
+structured native root exclusion,2,0,host controls; parallel roots retain original bodies and real support
+complete structured catalog records,1,0,all normalized declarations/flags/aliases/contracts unchanged; seven original prototypes retained

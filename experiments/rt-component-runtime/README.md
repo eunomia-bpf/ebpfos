@@ -87,7 +87,8 @@ python3 tools/rt.py source --functions-file FUNCTIONS.txt --native-build LINUX_B
   --source-tree SOURCE_TREE --source-plugin COMPILER/source-boundaries.so \
   --compiler-tools COMPILER --runtime-tools ENTRY_TOOLS \
   --btf VMLINUX --image BZIMAGE --native-set DECLARED.def \
-  --runtime-inputs INPUTS.json --scheduler-load APP --through run \
+  --runtime-inputs INPUTS.json --scheduler-load APP \
+  --background-workload experiments/rt-live/workloads/process-census.sh --through run \
   --work .build/RT/names --out results/RT-names
 ```
 
@@ -2916,3 +2917,9 @@ input from an unqualified native pointer. This input has zero extent and
 probe-only access; it grants no writable memory or object lifetime. Typed
 outputs, qualified address spaces and additional preconditions keep their
 normal checks.
+
+The source command accepts optional `--background-workload` with the same
+semantics as the named batch entry: ordinary traffic runs continuously on CPU1
+in both matched guests,drains after the last command,andits exit status is
+checked. Repeated `--workload-file` arguments install any application files that
+script needs. This forwarding adds no per-function setup or call-path work.

@@ -918,3 +918,15 @@ The [printk entry replay/CSVs](../history/wk-runs/wk-printk-entry-check-20261018
 The [seven later source-gain entry offers](../history/wk-runs/wk-prefix-seven-entry-check-20261018T1825Z/analysis.md) retain needs_register_abi_lowering in their initial closure-selection diagnostics,butthe common pipeline actually attempts register lowering. Its register_refusals identify opaque_address_access forbtf_type_name andsource_prototype_layout forbpf_find_linfo. Rank those actual terminal refusals;the adaptation request isnot the final stop. Allseven source-complete inputs still emit0entry objects,andno extra KVM isrun.
 
 The RT [source refresh](../../experiments/rt-live/source-refresh-20261018-01-analysis.md) exposes a per-TU input distinction:retained whole-image IR carries global definitions' source descriptions,but fresh C units often contain only extern LLVM globals with no DIGlobalVariable. Storage binding must not manufacture pointer/record contracts from image bits. The frontend now retains the actual C extern types and tags in temporary records;the source LLVM pass transfers that declaration metadata and removes those records before ordinary binding. Initial0/5 fresh-C attempts remain diagnostics;host controls preserve machine code and source tags. The final scoped replay admits53/61,including the refreshed trace body,but it has no native patch site;44 existing names revalidate with no new link. Explicit native lists must protect the measured root just as census catalogs do;real LLVM controls reproduce body removal and the shared per-root context repairs it.
+
+
+The [October19 RT layout-class replay](../../experiments/rt-live/layout-class-20261019-01-analysis.md)
+first supplies the real quoted native catalog to an older bare-identifier
+root selector. The root remains marked native;the existing graph guard aborts
+before admission,so the attempt cannot earn compiled or execution credit.
+The existing structured-catalog writer correctly excludes roots while retaining
+all actual flags,aliases andcontracts. Preserve the text file's seven original
+prototype rows when representing it structurally;the complete normalized
+records match. Reusing the exact28 configured C units then compiles64/admit18
+andlinks2 from all71 selected names. This metadata repair does not establish
+new body admission relative to a matched canonical-source compiler baseline.
