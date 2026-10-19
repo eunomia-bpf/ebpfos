@@ -12,4 +12,6 @@ Regressions first: the newly reported `device_pm_move_to_tail` loss clears its u
 
 Raw: `results/v-entry-layout-proof-20261019/`. Canonical IR/BTF/images are borrowed. Hints remain paused; inferred/source-annotation/proposed hints: 0/0/0. No verifier, limit, kernel, KOperation or per-CPU changes.
 
-Rule landed as `ece6f89cc`. All borrowed kit binaries match their saved pre-run hashes;[kit](baseline-kit-binaries.csv),[readback](borrowed-tool-readback.csv). Completed owned scratch retirement follows this evidence push.
+Rule landed as `ece6f89cc`. All borrowed kit binaries match their saved pre-run hashes;[kit](baseline-kit-binaries.csv),[readback](borrowed-tool-readback.csv). Completed owned scratch was retired after this evidence push.
+
+After ece6f89cc/088f1af0f and all32 report artifacts matched origin/main,retired the completed owned build/raw roots: 8092 regular files,82 symlinks,188157952 allocated path bytes(not net free space). No active reader or canonical input removed;owned build roots0. [Retirement](retirement.csv),[pushed readback](retirement-readback.csv).
