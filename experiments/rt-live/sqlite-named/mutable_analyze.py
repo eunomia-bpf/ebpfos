@@ -65,6 +65,9 @@ def main():
    attempts.append(dict(phase=phase,arm=arm,purpose=purpose,launch_rc=rc,image_sha256=command['image_sha256']))
  write(a.out/'attempts.csv',attempts)
  write(a.out/'inputs.csv',read(a.raw/'final-inputs.json.gz'))
+ config=read(a.raw/'configuration.json.gz')
+ assert config['removed']==['# CONFIG_FILE_LOCKING is not set']and config['added']==['CONFIG_FILE_LOCKING=y']
+ write(a.out/'configuration.csv',[{**config,'removed':';'.join(config['removed']),'added':';'.join(config['added'])}])
  summary=dict(successful_KVM_boots=2,source_admission_KVM_boots=2,total_KVM_boots=10,failed_prerequisite_KVM_boots=2,failed_wait_observation_KVM_boots=2,native_only_control_boots=2,checks=len(checks),lock_conflicts=len(locks),
   compiled_owner_rollbacks=8,commits_across_successful_boots=16,aborts_across_successful_boots=16,
   compiled_calls=metrics['positive_compiled_calls'],CLI_calls=sum(int(r['calls'])for r in cli),

@@ -1,0 +1,2 @@
+before_sha256,after_sha256,removed,added,scope
+758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,a86f83742257a4ed3a587843eb4284ab832255443df400f8213dbe06fc89cd1e,# CONFIG_FILE_LOCKING is not set,CONFIG_FILE_LOCKING=y,boot-time configuration; no live layout transition

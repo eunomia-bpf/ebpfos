@@ -71,7 +71,8 @@ from its two checked catalogues; there is no new per-function runtime handling.
 The first pair failed at the prerequisite: the older retained image disables
 FILE_LOCKING, so normal SQLite VFS reads fail with database-is-locked errors.
 Both versions had linked, but that failed application gets no compatibility
-credit. A fresh native base changes exactly CONFIG_FILE_LOCKING from n to y.
+credit. A fresh native base changes exactly CONFIG_FILE_LOCKING from n to y
+([configuration extract](mutable-cli-20261019-01-data/configuration.csv)).
 That is a boot-time configuration change,not a live data-layout transition.
 The common image builder refreshes its substrate at kernel28f4a530b0 and exports
 the existing checked six-argument mmap helper. An initial native-only control
