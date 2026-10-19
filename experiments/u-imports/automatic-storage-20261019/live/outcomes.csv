@@ -1,0 +1,177 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+4316,__resched_curr,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_ipi_send_cpu: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__resched_curr
+4503,__sched_balance_update_blocked_averages,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__sched_balance_update_blocked_averages
+4718,__x64_sys_nice,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__x64_sys_nice
+4699,__dl_server_attach_root,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4717,can_nice,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=can_nice
+4508,detach_task,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=detach_task
+4702,dl_add_task_root_domain,,native,0,admission,calling kernel function _raw_spin_lock_irqsave is not allowed,source:native_call_permission,-2,
+4546,dl_rq_change_utilization,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=dl_rq_change_utilization
+4713,dl_bw_manage,,native,0,admission,calling kernel function _raw_spin_lock_irqsave is not allowed,source:native_call_permission,-2,
+4694,dl_server_start,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_sched_dl_server_start_tp: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=dl_server_start
+4693,dl_server_update,,native,0,admission,calling kernel function update_curr_dl_se is not allowed,source:native_call_permission,-2,
+4692,dl_server_update_idle,,native,0,admission,calling kernel function update_curr_dl_se is not allowed,source:native_call_permission,-2,
+4698,dl_server_apply_params,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4443,dump_cpu_task,,native,0,admission,libbpf: failed to find BTF for extern 'nmi_raise_cpu_backtrace' [11] section: -2,source:missing_native_import,-2,
+4336,finish_task_switch,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=finish_task_switch
+4377,dup_user_cpus_ptr,,native,0,admission,calling kernel function __kmalloc_cache_node_noprof is not allowed,source:native_call_permission,-2,
+4809,housekeeping_any_cpu,,native,0,admission,calling kernel function cpumask_any_and_distribute is not allowed,source:native_call_permission,-2,
+4851,get_next_freq,,native,0,admission,calling kernel function __resolve_freq is not allowed,source:native_call_permission,-2,
+4927,housekeeping_update,,native,0,admission,calling kernel function __kmalloc_cache_noprof is not allowed,source:native_call_permission,-2,
+4643,migrate_task_rq_dl,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=migrate_task_rq_dl
+4465,put_prev_task_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=put_prev_task_fair
+4935,put_prev_task_stop,,native,0,admission,calling kernel function update_se is not allowed,source:native_call_permission,-2,
+4917,sched_init_domains,,native,0,admission,calling kernel function asym_cpu_capacity_scan is not allowed,source:native_call_permission,-2,
+4544,sched_dl_overflow,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+4466,set_next_task_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=set_next_task_fair
+4476,switched_from_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=switched_from_fair
+4665,task_non_contending,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=task_non_contending
+4852,sugov_kthread_stop,,native,0,admission,calling kernel function kthread_flush_worker is not allowed,source:native_call_permission,-2,
+4472,task_tick_fair,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=task_tick_fair
+4328,task_rq_unlock,,native,0,admission,calling kernel function _raw_spin_unlock_irqrestore is not allowed,source:native_call_permission,-2,
+4543,task_rq_unlock.4934,,native,0,admission,calling kernel function _raw_spin_unlock_irqrestore is not allowed,source:native_call_permission,-2,
+4688,thread_group_cputime_adjusted,,native,0,admission,calling kernel function thread_group_cputime is not allowed,source:native_call_permission,-2,
+4518,update_curr_common,,native,0,admission,calling kernel function update_se is not allowed,source:native_call_permission,-2,
+4655,update_curr_dl,,native,0,admission,calling kernel function update_se is not allowed,source:native_call_permission,-2,
+2480,___p4d_free_tlb,,native,0,admission,math between mem pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+4604,update_curr_rt,,native,0,admission,calling kernel function update_se is not allowed,source:native_call_permission,-2,
+2395,__kernel_physical_mapping_init,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__kernel_physical_mapping_init
+2478,___pmd_free_tlb,,native,0,admission,math between mem pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+2479,___pud_free_tlb,,native,0,admission,math between mem pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+12545,__page_frag_alloc_align,,native,0,admission,libbpf: failed to find BTF for extern '__page_frag_cache_refill' [16] section: -2,source:missing_native_import,-2,
+11969,__p4d_alloc,,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+12016,__pte_alloc_kernel,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__pte_alloc_kernel
+11971,__pmd_alloc,,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+10707,__rb_free_aux,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__rb_free_aux
+12680,__rcu_free_sheaf_prepare,,native,0,admission,access beyond struct slab_sheaf at off 32 size 8,source:memory_bounds,-2,
+11970,__pud_alloc,,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+2557,alloc_pmd_page,,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+11635,arch_setup_zero_pages,,native,0,admission,math between ptr_ pointer and 2147483648 is not allowed,source:other,-2,
+2352,early_alloc_pgt_buf,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=early_alloc_pgt_buf
+2562,alloc_pte_page,,native,0,admission,Possibly NULL pointer passed to trusted arg3,source:pointer_provenance,-2,
+12669,free_deferred_objects,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_free_to_partial_list: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=free_deferred_objects
+12656,build_detached_freelist,,native,0,admission,"R4 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",source:other,-2,
+12011,follow_pfnmap_start,,native,0,types,error: checked NULL use: follow_pfnmap_start: undefined pointer requires a defined source operand,source:types,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=follow_pfnmap_start
+12482,free_pages,,native,0,admission,calling kernel function ___free_pages is not allowed,source:native_call_permission,-2,
+3047,free_resource,,native,0,admission,Caller passes invalid args into func#1 ('__wk_btf_667265655f7265736f75726365'),source:btf_prototype,-2,
+12635,kfree,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_kfree: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=kfree
+12667,kfree_nolock,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_free_to_pcs: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=kfree_nolock
+12657,kmem_cache_free,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_kmem_cache_free: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=kmem_cache_free
+12694,kvfree_rcu_cb,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_slab_free: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=kvfree_rcu_cb
+15223,iov_iter_extract_kvec_pages,,native,0,admission,libbpf: failed to find BTF for extern 'want_pages_array' [113] section: -2,source:missing_native_import,-2,
+12632,krealloc_node_align_noprof,,native,0,admission,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+12559,memblock_free,,native,0,admission,libbpf: failed to find BTF for extern 'memblock_phys_free' [14] section: -2,source:missing_native_import,-2,
+12486,make_alloc_exact,,native,0,admission,R8 invalid mem access 'scalar',source:pointer_provenance,-2,
+11718,per_cpu_ptr_to_phys,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=per_cpu_ptr_to_phys
+12543,page_frag_cache_drain,,native,0,admission,libbpf: failed to find BTF for extern '__page_frag_cache_drain' [42] section: -2,source:missing_native_import,-2,
+12542,page_frag_free,,native,0,admission,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+2482,pgd_alloc,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=pgd_alloc
+10721,perf_mmap_to_page,,native,0,admission,R1 invalid mem access 'scalar',source:pointer_provenance,-2,
+2396,phys_p4d_init,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=phys_p4d_init
+2398,phys_pmd_init,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=phys_pmd_init
+2397,phys_pud_init,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=phys_pud_init
+2483,pgd_free,,native,0,admission,R1 must be referenced or trusted,source:ownership,-2,
+10718,rb_alloc,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=rb_alloc
+10717,rb_alloc_aux,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=rb_alloc_aux
+2497,pud_free_pmd_page,,native,0,admission,calling kernel function get_free_pages_noprof is not allowed,source:native_call_permission,-2,
+12721,sparse_buffer_alloc,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=sparse_buffer_alloc
+10720,rb_free,,native,0,admission,R8 invalid mem access 'scalar',source:pointer_provenance,-2,
+7081,ring_buffer_free_read_page,,native,0,admission,R2 invalid mem access 'scalar',source:pointer_provenance,-2,
+2473,valid_phys_addr_range,,emitted,1,linked,linked,linked,0,
+2555,__cpa_process_fault,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_packet___ebpfos_native_abi_populate_pmd: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__cpa_process_fault
+2561,try_to_free_pmd_page,,native,0,admission,"invalid access to memory, mem_size=8 off=8 size=8",source:memory_bounds,-2,
+718,__early_make_pgtable,,native,0,native-boundary,LLVM ERROR: native-set __native_read_cr3: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__early_make_pgtable
+12739,vmemmap_pgd_populate,,native,0,admission,At subprogram exit the register R0 is not a scalar value (ptr_),source:return_abi,-2,
+2293,__initstub__kmod_uprobes__436_908_arch_uprobes_init7,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__initstub__kmod_uprobes__436_908_arch_uprobes_init7
+2528,__get_current_cr3_fast,,native,0,admission,math between ptr_ pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+2391,__init_extra_mapping,,native,0,admission,"R8 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",source:other,-2,
+1191,__text_poke,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=__text_poke
+7132,__rb_map_vma,,native,0,admission,libbpf: failed to find BTF for extern 'vm_insert_pages' [215] section: -2,source:missing_native_import,-2,
+2560,__unmap_pmd_range,,native,0,admission,R2 invalid mem access 'scalar',source:pointer_provenance,-2,
+2504,__virt_addr_valid,,native,0,admission,R9 invalid mem access 'scalar',source:pointer_provenance,-2,
+1854,acpi_mp_setup_reset,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=acpi_mp_setup_reset
+9909,btf_sysfs_vmlinux_mmap,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=btf_sysfs_vmlinux_mmap
+527,ds_update_cea,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_set_pte_vaddr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=ds_update_cea
+11728,bpf_get_kmem_cache,,native,0,admission,calling kernel function __virt_addr_valid is not allowed,source:native_call_permission,-2,
+1000,early_reserve_memory,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=early_reserve_memory
+496,bts_buffer_setup_aux,,native,0,admission,R6 invalid mem access 'scalar',source:pointer_provenance,-2,
+2375,ident_p4d_init,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=ident_p4d_init
+2376,ident_pud_init,,native,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,source:indirect_target_set,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=ident_pud_init
+816,idt_setup_apic_and_irq_gates,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=idt_setup_apic_and_irq_gates
+2517,initialize_tlbstate_and_flush,,native,0,native-boundary,LLVM ERROR: native-set __native_read_cr3: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=initialize_tlbstate_and_flush
+2374,kernel_ident_mapping_init,,native,0,admission,libbpf: failed to find BTF for extern 'ident_p4d_init' [27] section: -2,source:missing_native_import,-2,
+12634,ksize,,native,0,admission,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+531,init_arch_pebs_on_cpu,,native,0,admission,libbpf: failed to find BTF for extern '__wrmsr_on_cpu' [6] section: -2,source:missing_native_import,-2,
+153,map_vsyscall,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi_native_set_fixmap: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=map_vsyscall
+10416,perf_prepare_sample,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=perf_prepare_sample
+11968,pmd_install,,native,0,admission,R1 bitwise operator &= on pointer prohibited,source:pointer_provenance,-2,
+12157,move_pgt_entry,,native,0,admission,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+670,pt_config_buffer,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_write_msr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=pt_config_buffer
+11891,pmd_lock,,native,0,admission,"invalid access to map value, value_size=1 off=0 size=1216",source:memory_bounds,-2,
+2565,set_memory_uc,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=set_memory_uc
+1005,reserve_brk,,native,0,admission,libbpf: failed to find BTF for extern '__memblock_reserve' [10] section: -2,source:missing_native_import,-2,
+717,set_real_mode_permissions,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=set_real_mode_permissions
+656,pt_buffer_setup_aux,,native,0,admission,libbpf: failed to find BTF for extern 'topa_alloc' [221] section: -2,source:missing_native_import,-2,
+716,setup_real_mode,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_read_msr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=setup_real_mode
+1002,setup_kernel_resources,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=setup_kernel_resources
+2570,set_memory_wc,,native,0,admission,calling kernel function _set_memory_wc is not allowed,source:native_call_permission,-2,
+15300,setup_sgl_buf,,native,0,emit,needs_register_abi_lowering,source:emit,-2,
+15176,sg_init_one,,native,0,admission,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+12728,sparse_buffer_fini,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=sparse_buffer_fini
+12727,sparse_buffer_init,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=sparse_buffer_init
+2506,switch_mm_irqs_off,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_tlb_flush: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=switch_mm_irqs_off
+11868,shadow_lru_isolate,,native,0,admission,libbpf: failed to find BTF for extern 'xa_delete_node' [96] section: -2,source:missing_native_import,-2,
+7229,tracing_buffers_splice_read,,native,0,native-boundary,LLVM ERROR: native-set __ebpfos_native_abi___mutex_unlock_slowpath: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=tracing_buffers_splice_read
+662,topa_insert_table,,native,0,admission,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",source:other,-2,
+8517,unpin_uptr_kaddr,,native,0,admission,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,source:btf_prototype,-2,
+129,vdso_fault,,native,0,admission,R1 invalid mem access 'scalar',source:pointer_provenance,-2,
+12738,vmemmap_p4d_populate,,native,0,admission,libbpf: failed to find BTF for extern 'vmemmap_alloc_block' [12] section: -2,source:missing_native_import,-2,
+12736,vmemmap_pmd_populate,,native,0,admission,libbpf: failed to find BTF for extern 'vmemmap_alloc_block' [9] section: -2,source:missing_native_import,-2,
+12735,vmemmap_pte_populate,,native,0,admission,libbpf: failed to find BTF for extern 'vmemmap_alloc_block_buf' [16] section: -2,source:missing_native_import,-2,
+2409,vmemmap_set_pmd,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=vmemmap_set_pmd
+721,x86_64_start_kernel,,native,0,native-boundary,LLVM ERROR: native-set native_write_cr3: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=x86_64_start_kernel
+12737,vmemmap_pud_populate,,native,0,admission,libbpf: failed to find BTF for extern 'vmemmap_alloc_block' [9] section: -2,source:missing_native_import,-2,
+15491,vvar_fault,,native,0,admission,math between ptr_ pointer and register with unbounded min value is not allowed,source:offset_bounds,-2,
+11528,__mod_zone_page_state,,native,0,admission,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",source:other,-2,
+443,__icl_update_topdown_event,,emitted,1,linked,linked,linked,0,
+3929,__ns_common_init,,native,0,prepare,calling kernel function ida_alloc_range is not allowed,source:native_call_permission,-2,
+5301,_prb_read_valid,,native,0,admission,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [43] section: -2,source:missing_native_import,-2,
+1796,acpi_unmap_cpu,,emitted,1,linked,linked,linked,0,
+2916,boot_cpu_hotplug_init,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+2915,boot_cpu_init,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+10141,bpf_ebpfos_effect_cpu_feature,,native,0,emit,missing_source_or_native_entry,source:emit,-2,
+1452,cache_ap_offline,,emitted,1,linked,linked,linked,0,
+1267,detect_art,,native,0,native-boundary,LLVM ERROR: native-set __SCT__tp_func_read_msr: missing or ambiguous matching-image FUNC,source:native-boundary,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=detect_art
+10693,cpu_clock_event_update,,native,0,admission,calling kernel function local_clock is not allowed,source:native_call_permission,-2,
+2861,cpuhp_kick_ap,,native,0,admission,calling kernel function __cpuhp_kick_ap is not allowed,source:native_call_permission,-2,
+16296,ec_parse_io_ports,,native,0,emit,native-entry: emitted_native_contract_argument_1,source:emit,-2,
+2257,ftrace_call_replace,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=ftrace_call_replace
+601,intel_pmu_lbr_init_core,,native,0,emit,native-entry: outside_live_core_text,source:emit,-2,
+6419,ktime_get_coarse_ts64,,native,0,admission,calling kernel function set_normalized_timespec64 is not allowed,source:native_call_permission,-2,
+565,intel_perf_event_update_pmc,,emitted,1,linked,linked,linked,0,
+6466,ntp_adjtimex,,emitted,1,linked,linked,linked,0,
+331,msr_event_init,,emitted,0,cold_link,execution_context,cold_link:execution_context,-95,candidate13.verifier.gz
+2904,notify_cpu_starting,,native,0,admission,calling kernel function rcutree_report_cpu_starting is not allowed,source:native_call_permission,-2,
+6460,ntp_clear,,emitted,1,linked,linked,linked,0,
+11698,pcpu_next_md_free_region,,emitted,1,linked,linked,linked,0,
+11697,pcpu_chunk_refresh_hint,,native,0,admission,libbpf: failed to find BTF for extern 'pcpu_block_update' [36] section: -2,source:missing_native_import,-2,
+2350,pgprot2cachemode,,emitted,1,linked,linked,linked,0,
+13094,put_pipe_info,,native,0,admission,calling kernel function free_pipe_info is not allowed,source:native_call_permission,-2,
+10402,perf_swevent_event,,native,0,admission,calling kernel function __perf_event_overflow is not allowed,source:native_call_permission,-2,
+1787,release_evntsel_nmi,,emitted,1,linked,linked,linked,0,
+1786,release_perfctr_nmi,,emitted,1,linked,linked,linked,0,
+1785,reserve_evntsel_nmi,,emitted,1,linked,linked,linked,0,
+1784,reserve_perfctr_nmi,,emitted,1,linked,linked,linked,0,
+13344,select_collect2,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=select_collect2
+2913,set_cpu_online,,emitted,1,linked,linked,linked,0,
+2914,set_cpu_possible,,emitted,1,linked,linked,linked,0,
+15764,task_current_syscall,,native,0,kernel-globals,LLVM ERROR: live Linux allocation lacks real kernel storage,source:unbound_native_storage,-2,results/u-storage-declarations-20261019/after/verified.json.gz#function=task_current_syscall
+10681,task_clock_event_update,,emitted,1,linked,linked,linked,0,
+6596,tick_check_replacement,,native,0,admission,calling kernel function irq_can_set_affinity is not allowed,source:native_call_permission,-2,
+1682,topology_hotunplug_apic,,emitted,1,linked,linked,linked,0,
+17819,tty_encode_baud_rate,,native,0,admission,calling kernel function tty_termios_encode_baud_rate is not allowed,source:native_call_permission,-2,
+2370,update_cache_mode_entry,,emitted,1,linked,linked,linked,0,
+11871,workingset_eviction,,native,0,emit,native-entry: replacement_result_not_scalar_or_void,source:emit,-2,
+11872,workingset_test_recent,,emitted,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,program_load:btf_prototype,-22,candidate41.verifier.gz
+1843,x86_default_set_root_pointer,,emitted,1,linked,linked,linked,0,
+2349,x86_has_pat_wp,,emitted,1,linked,linked,linked,0,

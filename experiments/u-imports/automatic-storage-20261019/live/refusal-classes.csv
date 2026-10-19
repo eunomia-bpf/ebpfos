@@ -1,0 +1,17 @@
+category,functions
+source:native_call_permission,30
+source:unbound_native_storage,25
+source:native-boundary,21
+source:missing_native_import,17
+source:indirect_target_set,14
+source:pointer_provenance,14
+source:btf_prototype,7
+source:emit,7
+source:offset_bounds,5
+source:other,5
+source:ownership,4
+source:memory_bounds,3
+source:types,1
+source:return_abi,1
+cold_link:execution_context,1
+program_load:btf_prototype,1

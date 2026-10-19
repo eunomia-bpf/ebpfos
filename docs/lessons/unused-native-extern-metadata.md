@@ -101,3 +101,5 @@ kernel. Anonymous immutable literal bytes are the limited private-constant
 case; named source variables do not qualify just because LLVM marks their
 addresses unobservable. Raw failures and positive/negative controls are under
 `results/rt-live-20261015-01/` and the numbered preflight roots cited there.
+
+The October19 [automatic native scalar descriptions](../../experiments/u-imports/automatic-storage-20261019/analysis.md) separates the metadata encoder from executable imports. Removing declaration witnesses before -Os DCE also erases unused extern C types needed by the native encoder. Its metadata-only -O0 capture retains them;that code is never linked,and the scalar allocation/contract checks still decide which VARs qualify. A native description for an unused extern creates0 live imports in the control. The selected registration header must precede fallback source headers:a real32-bit-versus64-bit control catches the wrong search order. All80 reached missing-VAR cases disappear without retaining executable dead dependencies.

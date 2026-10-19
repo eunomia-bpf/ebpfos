@@ -1,0 +1,3 @@
+function,version,slot,rc
+valid_phys_addr_range,1,1,0
+pgprot2cachemode,1,0,0

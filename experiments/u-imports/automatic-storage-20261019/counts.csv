@@ -1,0 +1,6 @@
+group,functions,advanced,before_compiled,after_compiled,before_own,after_own,before_complete,after_complete,new_admissions,lost
+all selected,176,61,60,115,28,30,27,29,2,0
+automatic native scalar storage,98,61,0,55,0,2,0,2,2,0
+scheduler control,35,0,21,21,0,0,0,0,0,0
+prior complete admission,40,0,36,36,28,28,27,27,0,0
+hub control,3,0,3,3,0,0,0,0,0,0

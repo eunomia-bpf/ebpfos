@@ -1,0 +1,7 @@
+reason,functions
+native call permission,17
+unresolved indirect call,9
+unbound native storage,3
+pointer trust,3
+source/native prototype,2
+missing native BTF,1

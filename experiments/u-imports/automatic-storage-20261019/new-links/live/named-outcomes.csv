@@ -1,0 +1,5 @@
+command,function,reason,stage,errno,applied,candidate
+0,valid_phys_addr_range,linked,current_image_verified,0,True,1
+0,pgprot2cachemode,linked,current_image_verified,0,True,1
+1,pgprot2cachemode,unlinked,resident,0,True,0
+1,valid_phys_addr_range,unlinked,resident,0,True,0

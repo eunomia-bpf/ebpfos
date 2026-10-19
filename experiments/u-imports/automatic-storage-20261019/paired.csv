@@ -1,0 +1,177 @@
+id,function,group,before_compiled,after_compiled,before_own,after_own,before_admitted,after_admitted,advanced,before_stage,after_stage,before_stop,after_stop,before_pc,after_pc
+4316,__resched_curr,scheduler control,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+4503,__sched_balance_update_blocked_averages,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4718,__x64_sys_nice,scheduler control,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+4699,__dl_server_attach_root,scheduler control,1,1,0,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted,30,30
+4717,can_nice,scheduler control,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+4508,detach_task,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4546,dl_rq_change_utilization,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4702,dl_add_task_root_domain,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function _raw_spin_lock_irqsave is not allowed,calling kernel function _raw_spin_lock_irqsave is not allowed,9,9
+4713,dl_bw_manage,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function _raw_spin_lock_irqsave is not allowed,calling kernel function _raw_spin_lock_irqsave is not allowed,43,43
+4694,dl_server_start,scheduler control,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+4698,dl_server_apply_params,scheduler control,1,1,0,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted,62,62
+4693,dl_server_update,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function update_curr_dl_se is not allowed,calling kernel function update_curr_dl_se is not allowed,21,21
+4692,dl_server_update_idle,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function update_curr_dl_se is not allowed,calling kernel function update_curr_dl_se is not allowed,24,24
+4443,dump_cpu_task,scheduler control,1,1,0,0,0,0,0,ready,ready,libbpf: failed to find BTF for extern 'nmi_raise_cpu_backtrace' [11] section: -2,libbpf: failed to find BTF for extern 'nmi_raise_cpu_backtrace' [11] section: -2,,
+4336,finish_task_switch,scheduler control,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+4377,dup_user_cpus_ptr,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function __kmalloc_cache_node_noprof is not allowed,calling kernel function __kmalloc_cache_node_noprof is not allowed,22,22
+4809,housekeeping_any_cpu,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function cpumask_any_and_distribute is not allowed,calling kernel function cpumask_any_and_distribute is not allowed,72,72
+4851,get_next_freq,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function __resolve_freq is not allowed,calling kernel function __resolve_freq is not allowed,37,37
+4927,housekeeping_update,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function __kmalloc_cache_noprof is not allowed,calling kernel function __kmalloc_cache_noprof is not allowed,13,13
+4643,migrate_task_rq_dl,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4465,put_prev_task_fair,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4935,put_prev_task_stop,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function update_se is not allowed,calling kernel function update_se is not allowed,19,19
+4917,sched_init_domains,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function asym_cpu_capacity_scan is not allowed,calling kernel function asym_cpu_capacity_scan is not allowed,18,18
+4544,sched_dl_overflow,scheduler control,1,1,0,0,0,0,0,ready,ready,R1 must be referenced or trusted,R1 must be referenced or trusted,52,52
+4466,set_next_task_fair,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4476,switched_from_fair,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4665,task_non_contending,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4852,sugov_kthread_stop,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function kthread_flush_worker is not allowed,calling kernel function kthread_flush_worker is not allowed,14,14
+4472,task_tick_fair,scheduler control,0,0,0,0,0,0,0,types,types,,,,
+4328,task_rq_unlock,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function _raw_spin_unlock_irqrestore is not allowed,calling kernel function _raw_spin_unlock_irqrestore is not allowed,25,25
+4543,task_rq_unlock.4934,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function _raw_spin_unlock_irqrestore is not allowed,calling kernel function _raw_spin_unlock_irqrestore is not allowed,25,25
+4688,thread_group_cputime_adjusted,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function thread_group_cputime is not allowed,calling kernel function thread_group_cputime is not allowed,17,17
+4518,update_curr_common,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function update_se is not allowed,calling kernel function update_se is not allowed,12,12
+2480,___p4d_free_tlb,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,math between mem pointer and register with unbounded min value is not allowed,,26
+4655,update_curr_dl,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function update_se is not allowed,calling kernel function update_se is not allowed,21,21
+2478,___pmd_free_tlb,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,math between mem pointer and register with unbounded min value is not allowed,,26
+2479,___pud_free_tlb,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,math between mem pointer and register with unbounded min value is not allowed,,26
+2395,__kernel_physical_mapping_init,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+4604,update_curr_rt,scheduler control,1,1,0,0,0,0,0,ready,ready,calling kernel function update_se is not allowed,calling kernel function update_se is not allowed,17,17
+11969,__p4d_alloc,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,Possibly NULL pointer passed to trusted arg3,,35
+12545,__page_frag_alloc_align,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern '__page_frag_cache_refill' [16] section: -2,,
+11971,__pmd_alloc,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,Possibly NULL pointer passed to trusted arg3,,35
+12016,__pte_alloc_kernel,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+11970,__pud_alloc,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,Possibly NULL pointer passed to trusted arg3,,35
+10707,__rb_free_aux,automatic native scalar storage,0,0,0,0,0,0,1,kernel-globals,types,,,,
+12680,__rcu_free_sheaf_prepare,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,access beyond struct slab_sheaf at off 32 size 8,,149
+2557,alloc_pmd_page,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,Possibly NULL pointer passed to trusted arg3,,9
+11635,arch_setup_zero_pages,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,math between ptr_ pointer and 2147483648 is not allowed,,9
+2562,alloc_pte_page,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,Possibly NULL pointer passed to trusted arg3,,9
+12656,build_detached_freelist,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,"R4 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,
+2352,early_alloc_pgt_buf,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+12669,free_deferred_objects,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+12011,follow_pfnmap_start,automatic native scalar storage,0,0,0,0,0,0,1,kernel-globals,types,,,,
+12482,free_pages,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,calling kernel function ___free_pages is not allowed,,35
+3047,free_resource,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,Caller passes invalid args into func#1 ('__wk_btf_667265655f7265736f75726365'),,
+12635,kfree,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+15223,iov_iter_extract_kvec_pages,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'want_pages_array' [113] section: -2,,
+12667,kfree_nolock,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+12657,kmem_cache_free,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+12694,kvfree_rcu_cb,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+12632,krealloc_node_align_noprof,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,
+12486,make_alloc_exact,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R8 invalid mem access 'scalar',,39
+12559,memblock_free,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'memblock_phys_free' [14] section: -2,,
+12543,page_frag_cache_drain,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern '__page_frag_cache_drain' [42] section: -2,,
+12542,page_frag_free,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,
+11718,per_cpu_ptr_to_phys,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+10721,perf_mmap_to_page,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R1 invalid mem access 'scalar',,52
+2482,pgd_alloc,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+2483,pgd_free,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R1 must be referenced or trusted,,11
+2396,phys_p4d_init,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+2398,phys_pmd_init,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+2397,phys_pud_init,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+2497,pud_free_pmd_page,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,calling kernel function get_free_pages_noprof is not allowed,,24
+10717,rb_alloc_aux,automatic native scalar storage,0,0,0,0,0,0,1,kernel-globals,types,,,,
+10720,rb_free,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R8 invalid mem access 'scalar',,69
+10718,rb_alloc,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+12721,sparse_buffer_alloc,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+7081,ring_buffer_free_read_page,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R2 invalid mem access 'scalar',,46
+2561,try_to_free_pmd_page,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,"invalid access to memory, mem_size=8 off=8 size=8",,15
+2473,valid_phys_addr_range,automatic native scalar storage,0,1,0,1,0,1,1,kernel-globals,ready,,,,
+12739,vmemmap_pgd_populate,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,At subprogram exit the register R0 is not a scalar value (ptr_),,20
+718,__early_make_pgtable,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2555,__cpa_process_fault,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2528,__get_current_cr3_fast,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,math between ptr_ pointer and register with unbounded min value is not allowed,,28
+2391,__init_extra_mapping,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,"R8 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",,85
+2293,__initstub__kmod_uprobes__436_908_arch_uprobes_init7,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+7132,__rb_map_vma,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'vm_insert_pages' [215] section: -2,,
+1191,__text_poke,automatic native scalar storage,0,0,0,0,0,0,1,kernel-globals,types,,,,
+2560,__unmap_pmd_range,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R2 invalid mem access 'scalar',,41
+2504,__virt_addr_valid,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R9 invalid mem access 'scalar',,64
+1854,acpi_mp_setup_reset,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+11728,bpf_get_kmem_cache,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,calling kernel function __virt_addr_valid is not allowed,,6
+527,ds_update_cea,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+9909,btf_sysfs_vmlinux_mmap,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+496,bts_buffer_setup_aux,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R6 invalid mem access 'scalar',,64
+1000,early_reserve_memory,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+816,idt_setup_apic_and_irq_gates,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2375,ident_p4d_init,automatic native scalar storage,0,0,0,0,0,0,1,kernel-globals,types,,,,
+2376,ident_pud_init,automatic native scalar storage,0,0,0,0,0,0,1,kernel-globals,types,,,,
+2517,initialize_tlbstate_and_flush,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2374,kernel_ident_mapping_init,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'ident_p4d_init' [27] section: -2,,
+531,init_arch_pebs_on_cpu,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern '__wrmsr_on_cpu' [6] section: -2,,
+12634,ksize,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,
+153,map_vsyscall,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+12157,move_pgt_entry,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,,
+11968,pmd_install,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R1 bitwise operator &= on pointer prohibited,,36
+11891,pmd_lock,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,"invalid access to map value, value_size=1 off=0 size=1216",,
+10416,perf_prepare_sample,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+656,pt_buffer_setup_aux,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'topa_alloc' [221] section: -2,,
+670,pt_config_buffer,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2565,set_memory_uc,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+1005,reserve_brk,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern '__memblock_reserve' [10] section: -2,,
+717,set_real_mode_permissions,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2570,set_memory_wc,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,calling kernel function _set_memory_wc is not allowed,,35
+716,setup_real_mode,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+1002,setup_kernel_resources,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+15300,setup_sgl_buf,automatic native scalar storage,0,1,0,1,0,1,1,kernel-globals,ready,,,,
+15176,sg_init_one,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,
+12728,sparse_buffer_fini,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+11868,shadow_lru_isolate,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'xa_delete_node' [96] section: -2,,
+12727,sparse_buffer_init,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+2506,switch_mm_irqs_off,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+662,topa_insert_table,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,
+7229,tracing_buffers_splice_read,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+8517,unpin_uptr_kaddr,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,
+129,vdso_fault,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,R1 invalid mem access 'scalar',,25
+12738,vmemmap_p4d_populate,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'vmemmap_alloc_block' [12] section: -2,,
+12736,vmemmap_pmd_populate,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'vmemmap_alloc_block' [9] section: -2,,
+12735,vmemmap_pte_populate,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'vmemmap_alloc_block_buf' [16] section: -2,,
+12737,vmemmap_pud_populate,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,libbpf: failed to find BTF for extern 'vmemmap_alloc_block' [9] section: -2,,
+2409,vmemmap_set_pmd,automatic native scalar storage,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+721,x86_64_start_kernel,automatic native scalar storage,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+15491,vvar_fault,automatic native scalar storage,0,1,0,0,0,0,1,kernel-globals,ready,,math between ptr_ pointer and register with unbounded min value is not allowed,,38
+443,__icl_update_topdown_event,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+11528,__mod_zone_page_state,hub control,1,1,0,0,0,0,0,ready,ready,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_","R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",23,23
+3929,__ns_common_init,prior complete admission,1,1,1,1,0,0,0,ready,ready,,,,
+5301,_prb_read_valid,hub control,1,1,0,0,0,0,0,ready,ready,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [43] section: -2,libbpf: failed to find BTF for extern 'desc_read_finalized_seq' [43] section: -2,,
+2916,boot_cpu_hotplug_init,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1796,acpi_unmap_cpu,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+2915,boot_cpu_init,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+10141,bpf_ebpfos_effect_cpu_feature,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1452,cache_ap_offline,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1267,detect_art,prior complete admission,0,0,0,0,0,0,0,native-boundary,native-boundary,,,,
+2861,cpuhp_kick_ap,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function __cpuhp_kick_ap is not allowed,calling kernel function __cpuhp_kick_ap is not allowed,68,68
+16296,ec_parse_io_ports,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+10693,cpu_clock_event_update,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function local_clock is not allowed,calling kernel function local_clock is not allowed,5,5
+2257,ftrace_call_replace,prior complete admission,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+601,intel_pmu_lbr_init_core,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+6419,ktime_get_coarse_ts64,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function set_normalized_timespec64 is not allowed,calling kernel function set_normalized_timespec64 is not allowed,33,33
+565,intel_perf_event_update_pmc,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+331,msr_event_init,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+6466,ntp_adjtimex,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+2904,notify_cpu_starting,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function rcutree_report_cpu_starting is not allowed,calling kernel function rcutree_report_cpu_starting is not allowed,19,19
+6460,ntp_clear,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+11697,pcpu_chunk_refresh_hint,hub control,1,1,0,0,0,0,0,ready,ready,libbpf: failed to find BTF for extern 'pcpu_block_update' [36] section: -2,libbpf: failed to find BTF for extern 'pcpu_block_update' [36] section: -2,,
+11698,pcpu_next_md_free_region,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+2350,pgprot2cachemode,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+10402,perf_swevent_event,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function __perf_event_overflow is not allowed,calling kernel function __perf_event_overflow is not allowed,54,54
+13094,put_pipe_info,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function free_pipe_info is not allowed,calling kernel function free_pipe_info is not allowed,44,44
+1787,release_evntsel_nmi,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1786,release_perfctr_nmi,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1785,reserve_evntsel_nmi,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1784,reserve_perfctr_nmi,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+13344,select_collect2,prior complete admission,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+2913,set_cpu_online,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+2914,set_cpu_possible,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+15764,task_current_syscall,prior complete admission,0,0,0,0,0,0,0,kernel-globals,kernel-globals,,,,
+10681,task_clock_event_update,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+6596,tick_check_replacement,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function irq_can_set_affinity is not allowed,calling kernel function irq_can_set_affinity is not allowed,464,464
+1682,topology_hotunplug_apic,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+17819,tty_encode_baud_rate,prior complete admission,1,1,0,0,0,0,0,ready,ready,calling kernel function tty_termios_encode_baud_rate is not allowed,calling kernel function tty_termios_encode_baud_rate is not allowed,13,13
+2370,update_cache_mode_entry,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+11871,workingset_eviction,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+1843,x86_default_set_root_pointer,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+11872,workingset_test_recent,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,
+2349,x86_has_pat_wp,prior complete admission,1,1,1,1,1,1,0,ready,ready,,,,

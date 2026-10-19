@@ -1,0 +1,36 @@
+function,reason,stage,stop
+__resched_curr,source/native prototype,native-boundary,
+__sched_balance_update_blocked_averages,unresolved indirect call,types,
+__x64_sys_nice,unbound native storage,kernel-globals,
+__dl_server_attach_root,pointer trust,ready,R1 must be referenced or trusted
+can_nice,unbound native storage,kernel-globals,
+detach_task,unresolved indirect call,types,
+dl_rq_change_utilization,unresolved indirect call,types,
+dl_add_task_root_domain,native call permission,ready,calling kernel function _raw_spin_lock_irqsave is not allowed
+dl_bw_manage,native call permission,ready,calling kernel function _raw_spin_lock_irqsave is not allowed
+dl_server_start,source/native prototype,native-boundary,
+dl_server_apply_params,pointer trust,ready,R1 must be referenced or trusted
+dl_server_update,native call permission,ready,calling kernel function update_curr_dl_se is not allowed
+dl_server_update_idle,native call permission,ready,calling kernel function update_curr_dl_se is not allowed
+dump_cpu_task,missing native BTF,ready,libbpf: failed to find BTF for extern 'nmi_raise_cpu_backtrace' [11] section: -2
+finish_task_switch,unbound native storage,kernel-globals,
+dup_user_cpus_ptr,native call permission,ready,calling kernel function __kmalloc_cache_node_noprof is not allowed
+housekeeping_any_cpu,native call permission,ready,calling kernel function cpumask_any_and_distribute is not allowed
+get_next_freq,native call permission,ready,calling kernel function __resolve_freq is not allowed
+housekeeping_update,native call permission,ready,calling kernel function __kmalloc_cache_noprof is not allowed
+migrate_task_rq_dl,unresolved indirect call,types,
+put_prev_task_fair,unresolved indirect call,types,
+put_prev_task_stop,native call permission,ready,calling kernel function update_se is not allowed
+sched_init_domains,native call permission,ready,calling kernel function asym_cpu_capacity_scan is not allowed
+sched_dl_overflow,pointer trust,ready,R1 must be referenced or trusted
+set_next_task_fair,unresolved indirect call,types,
+switched_from_fair,unresolved indirect call,types,
+task_non_contending,unresolved indirect call,types,
+sugov_kthread_stop,native call permission,ready,calling kernel function kthread_flush_worker is not allowed
+task_tick_fair,unresolved indirect call,types,
+task_rq_unlock,native call permission,ready,calling kernel function _raw_spin_unlock_irqrestore is not allowed
+task_rq_unlock.4934,native call permission,ready,calling kernel function _raw_spin_unlock_irqrestore is not allowed
+thread_group_cputime_adjusted,native call permission,ready,calling kernel function thread_group_cputime is not allowed
+update_curr_common,native call permission,ready,calling kernel function update_se is not allowed
+update_curr_dl,native call permission,ready,calling kernel function update_se is not allowed
+update_curr_rt,native call permission,ready,calling kernel function update_se is not allowed
