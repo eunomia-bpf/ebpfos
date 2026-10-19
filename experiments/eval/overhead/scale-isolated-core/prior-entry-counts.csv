@@ -1,0 +1,15 @@
+function,protocol,entry_kind,native_entries,native_completions,compiled_entries,compiled_completions,image_kprobes
+__flush_tlb_all,scale-primary,fentry,0,0,0,0,0
+__x64_sys_personality,scale-primary,fentry,0,0,0,0,0
+__x64_sys_unshare,scale-primary,fentry,0,0,0,0,0
+account_system_time,scale-primary,fentry,311,41,0,0,0
+need_active_balance,scale-primary,fentry,1,0,1,0,0
+__flush_tlb_all,scale-supplement,fentry,0,0,0,0,0
+__x64_sys_personality,scale-supplement,fentry,0,0,0,0,0
+__x64_sys_unshare,scale-supplement,fentry,0,0,0,0,0
+account_system_time,scale-supplement,fentry,829,829,0,0,0
+need_active_balance,scale-supplement,fentry,13,13,0,0,0
+__x64_sys_dup3,scale-arrivals,fentry,0,0,0,0,0
+__x64_sys_mseal,scale-arrivals,fentry,0,0,0,0,0
+__x64_sys_munmap,scale-arrivals,fentry,0,0,0,0,0
+kernfs_activate_one,scale-kernfs,fentry,0,0,0,0,0

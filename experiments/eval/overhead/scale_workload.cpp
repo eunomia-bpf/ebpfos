@@ -228,6 +228,46 @@ static int timers() {
  puts("timers 64 absolute monotonic deadlines at 2 ms intervals; no early wakeups");
  return errors?1:0;
 }
+static int jit() {
+ const char license[]="GPL";
+ bpf_insn code[]={{__u8(BPF_ALU64|BPF_MOV|BPF_K),BPF_REG_0,0,0,0},
+                  {__u8(BPF_JMP|BPF_EXIT),0,0,0,0}};
+ for(unsigned i=0;i<128;++i) {
+  union bpf_attr attr{}; attr.prog_type=BPF_PROG_TYPE_SYSCALL;
+  attr.insn_cnt=2; attr.insns=(uintptr_t)code; attr.license=(uintptr_t)license;
+  attr.prog_flags=BPF_F_SLEEPABLE;
+  int fd=syscall(SYS_bpf,BPF_PROG_LOAD,&attr,sizeof(attr)); if(fd<0) return 1;
+  attr={}; attr.test.prog_fd=fd;
+  int rc=syscall(SYS_bpf,BPF_PROG_TEST_RUN,&attr,sizeof(attr));
+  int closed=close(fd);
+  if(rc || attr.test.retval || closed) return 1;
+ }
+ puts("jit 128 two-instruction syscall programs loaded, run and closed; every result checked");
+ return 0;
+}
+static int balance() {
+ pid_t children[4]; unsigned made=0;
+ for(;made<4;++made) {
+  pid_t p=fork(); if(p<0) break;
+  if(!p) {
+   cpu_set_t one,all; CPU_ZERO(&one); CPU_SET(0,&one); CPU_ZERO(&all);
+   for(unsigned cpu=0;cpu<4;++cpu) CPU_SET(cpu,&all);
+   if(sched_setaffinity(0,sizeof(one),&one)) _exit(2);
+   volatile uint64_t sum=0;
+   for(unsigned phase=0;phase<64;++phase) {
+    if(!made && sched_setaffinity(0,sizeof(all),&all)) _exit(3);
+    for(uint64_t i=0;i<2000000;++i) sum+=i;
+    if(!made && sched_setaffinity(0,sizeof(one),&one)) _exit(4);
+   }
+   _exit(sum==UINT64_C(127999936000000)?0:5);
+  }
+  children[made]=p;
+ }
+ unsigned errors=made!=4;
+ for(unsigned i=0;i<made;++i) errors+=waited(children[i]);
+ if(!errors) puts("balance four workers, one alternating CPU affinity; every checksum and exit checked");
+ return errors?1:0;
+}
 int main(int argc, char **argv) {
  if (argc != 2) return 2;
  if (!strcmp(argv[1], "files")) return files();
@@ -240,5 +280,7 @@ int main(int argc, char **argv) {
  if (!strcmp(argv[1], "controls")) return controls();
  if (!strcmp(argv[1], "percpu")) return percpu();
  if (!strcmp(argv[1], "timers")) return timers();
+ if (!strcmp(argv[1], "jit")) return jit();
+ if (!strcmp(argv[1], "balance")) return balance();
  return 2;
 }

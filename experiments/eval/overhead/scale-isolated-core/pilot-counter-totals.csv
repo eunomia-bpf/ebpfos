@@ -1,0 +1,7 @@
+repeat,arm,function,entries,exits,selected,completed,overwritten,unpaired,migrated,read_failed,omitted,retained
+repeat-00,compiled-observed,__flush_tlb_all,0,0,0,0,0,0,0,0,0,0
+repeat-00,compiled-observed,account_system_time,27,27,27,27,0,0,0,0,0,27
+repeat-00,compiled-observed,need_active_balance,4,4,4,4,0,0,0,0,0,4
+repeat-00,native-observed,__flush_tlb_all,0,0,0,0,0,0,0,0,0,0
+repeat-00,native-observed,account_system_time,59,59,59,59,0,0,0,0,0,59
+repeat-00,native-observed,need_active_balance,14,14,14,14,0,0,0,0,0,14
