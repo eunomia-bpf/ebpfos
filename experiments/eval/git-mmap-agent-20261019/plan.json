@@ -1,0 +1,66 @@
+{
+  "scope": "task",
+  "resident_versions": true,
+  "functions": [
+    "__x64_sys_mmap"
+  ],
+  "clock": "CLOCK_MONOTONIC",
+  "rounds": 4,
+  "samples": 8,
+  "warmups": 1,
+  "reverse_rounds": true,
+  "phases": [
+    {
+      "name": "native"
+    },
+    {
+      "name": "original",
+      "catalog": "/catalog-v0.json"
+    },
+    {
+      "name": "native"
+    },
+    {
+      "name": "proposal",
+      "catalog": "/catalog-v1.json"
+    },
+    {
+      "name": "native"
+    }
+  ],
+  "workloads": [
+    {
+      "name": "git-grep",
+      "argv": [
+        "/ld.so",
+        "--library-path",
+        "/",
+        "/git",
+        "--git-dir=/fixture.git",
+        "-c",
+        "grep.threads=1",
+        "grep",
+        "-c",
+        "--no-color",
+        "WK_NEEDLE",
+        "HEAD"
+      ]
+    },
+    {
+      "name": "mapping-cost",
+      "argv": [
+        "/mapping-cost"
+      ]
+    }
+  ],
+  "evolution": {
+    "proposal": "proposal",
+    "reference": "original",
+    "workload": "git-grep",
+    "future_jobs": 256,
+    "minimum_gain": 0.05,
+    "minimum_win_fraction": 0.75,
+    "known_cost_file": "/known-cost.ns"
+  },
+  "native_peer": true
+}

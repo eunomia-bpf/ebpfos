@@ -1,0 +1,11 @@
+boot,job,variant,successful_exact_private_read_calls,scope
+counted,4,native,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,5,native,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,10,original,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,11,original,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,16,native,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,17,native,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,22,proposal,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,23,proposal,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,28,native,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"
+counted,29,native,2,"counted diagnostic only;syscall arguments,notper-mapping compiledhitcounter"

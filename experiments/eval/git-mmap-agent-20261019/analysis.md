@@ -1,0 +1,25 @@
+# Git file-mapping agent proposal: preparation pending
+
+Raw: `results/wk-git-mmap-agent-20261019T193030Z/`. The predeclared [proposal](proposal.json) generalizes an existing read-only shared-mapping policy toexactprivate mappings for the unmodified Git CLI. Source/entry metadata andexisting real native-callee contracts remain;the LLVM proposal changes only its flags predicate andthe population-bit OR. No placeholder,verifier change,budget change orkernel rebuild. Source equivalence/all-eBPF closure remain unproved. Native Linux,unchanged compiled code andan unselected native sibling remain. App,ordinary-loop andcooperativeAPI scopes use CLOCK_MONOTONIC separately.32samples,5% gain,24wins,256actualfuturejobs andthreepricedcopies precede timing;counted preflight andtwo native shams remain. No application benefit,admission ornewtarget/name isclaimed at preparation. This reuses the already-linked mmap function,not a fifth source-function target. Prior untimed candidate research/historical construction isexcluded/unamortized,not free. The same image config andlimits remain.
+
+The host candidate audit excludes file_ra_state_init as a block-I/O policy target:the borrowed census image hasCONFIG_BLOCK disabled andthe permitted measurements retain its configuration. This ishost diagnosis,not a KVM result. The new mapping proposal retains the current checked Linux mapping backend andchanges residency/work intentionally;matching outputs will not establish equal resource consumption.
+
+Actual host preparation stop: `RuntimeError('codegen-0: unsupported codegen argument: /workspaces/repository/.build/wk-whole-kernel/wk-git-mmap-agent-20261019T193030Z/v0.o\n')`. No admission/application/keep credit.
+
+Actual host preparation stop: `RuntimeError('codegen-0: unsupported codegen argument: --output=/workspaces/repository/.build/wk-whole-kernel/wk-git-mmap-agent-20261019T193030Z/v0.o\n')`. No admission/application/keep credit.
+
+Actual attempt stop: `ImportError("cannot import name 'readback' from 'report' (/workspaces/repository/experiments/wk-whole-kernel/report.py)")`. No failed/unexecuted suffix result credited.
+<!-- ACTUAL GIT -->
+Actual KVM boots:2;probe-free prices:0/3. [Application prices](application-summary.csv),[all Git outputs](functional.csv),[real body loads](loads.csv),[ordinary loops/PTEs](ordinary.csv),[actual future choices](future.csv),[task entry counts](preflight/measurement-task-engagement.csv),[Git mmap arguments](Git-mapping-traces.csv).
+
+Complete jobs include launch/protocol/output/wait. Ordinary mapping loops andAPI costs remain separate. No isolated binding/pause,per-process necessity,source equivalence,all-eBPF closure ornet study profit isclaimed. All current authoring/setup costs remain charged;historical construction/prior research andouterboot/export stay unamortized. New policy graph,existing mmap source-function target;0newlinkednames.
+<!-- END ACTUAL GIT -->
+
+
+
+
+Before the first probe-free price,[cost update](pre-price-cost-update.csv) conservatively increases the fee to the full observed MONOTONIC host prefix wall once,including all current authoring/fixture/failed backend invocations/counting/reader repair/boot/export. This replaces rather than double-counts the earlier setup-plus-guest fee;all32samples/5%24wins/256future/threecopies andworkload inputs remain. Historical construction/prior candidate research remains excluded/unamortized;later primary host boot/export/study validation stays separate fromeach decision. The counted guest itself passes;an unqualified report import initially selected WK's census module afterthat boot. An explicit file-scoped reader repairs reporting without repeating it. Both initial backend output-option refusals remain ashost diagnostics;the ordinary backend uses -o. No verifier setting orsource policy was changed for these repairs.
+
+Actual attempt stop: `AssertionError(('native-before', {'job': '63', 'round': '0', 'phase': '3', 'linked': '0', 'workload': 'mapping-cost', 'warmup': '1', 'begin_ns': '18726018266', 'end_ns': '18729688198', 'elapsed_ns': '3669932', 'exit_status': '0', 'clock': 'CLOCK_MONOTONIC', 'variant': 'proposal', 'pid': '251', 'scope': 'task'}, 'selected', ['MAPPING', '256', '2367927', '266240', '0']))`. No failed/unexecuted suffix result credited.
+
+The native-before KVM also returns0;the host PTE reader first expects proposal PTEs from a nominal proposal phase even though its actual linked flag is0 in this native-only sham. The corrected readback joins the installed-state flag andretains0 PTEs for every native sham/native sibling. It reuses the successful guest. This reader repair occurs afterprimary inputs were frozen;its host work isexcluded/unamortized fromthe decision fee andincluded inwhole study wall. The second reader failure overwrote the initial fixed-name exception JSON;the original import error remains verbatim inthis analysis/its compressed diagnostic-history snapshot andthe actual KVM archives remain complete. Later exceptions use unique filenames;no recreated JSON isclaimed asoriginal raw evidence.

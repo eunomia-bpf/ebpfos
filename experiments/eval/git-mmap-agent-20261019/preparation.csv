@@ -1,0 +1,2 @@
+elapsed_ns,clock,scope,image_sha256,canonical_inputs_copied,new_source_function_targets
+239511825418,CLOCK_MONOTONIC,whole current source proposal/fixture/runtime preparation fromfirststate;historical construction/prior research excluded unamortized,4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67,0,0

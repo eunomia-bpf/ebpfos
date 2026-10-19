@@ -1,0 +1,2 @@
+cases,result,scope,raw
+1048579,pass,native host flag/protection fragment only;private remains private;no verifier/KVM credit,host-flag-controls.log.gz

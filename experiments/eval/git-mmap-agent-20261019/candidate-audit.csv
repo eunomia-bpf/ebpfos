@@ -1,0 +1,3 @@
+function,linked,witnessed,observation,source,decision
+file_ra_state_init,True,False,CONFIG_BLOCK isnot set,/workspaces/canonical/wk-live-20261017/runtime358/image/.config:713,no block-I/O performance trial;configuration unchanged
+__x64_sys_mmap,True,True,existing policy guards flags==MAP_SHARED exactly,experiments/rt-live/sqlite-named/eager.c,propose exactMAP_PRIVATE extension andcounted Git preflight

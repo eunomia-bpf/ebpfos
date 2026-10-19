@@ -1,0 +1,7 @@
+arm,workload,variant,jobs,median_ns,min_ns,max_ns,scope
+native-before,git-grep,native,96,362572805.5,359495171,404842095,complete subprocess wall; probe-free pricing is a separate arm
+native-before,git-grep,original,32,367179395.5,360145044,593238809,complete subprocess wall; probe-free pricing is a separate arm
+native-before,git-grep,proposal,32,362835946.0,360117683,388006777,complete subprocess wall; probe-free pricing is a separate arm
+native-before,mapping-cost,native,96,3381455.5,2136221,9219049,complete subprocess wall; probe-free pricing is a separate arm
+native-before,mapping-cost,original,32,3281249.0,2161923,7878204,complete subprocess wall; probe-free pricing is a separate arm
+native-before,mapping-cost,proposal,32,3276699.0,2345015,16034593,complete subprocess wall; probe-free pricing is a separate arm

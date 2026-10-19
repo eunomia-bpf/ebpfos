@@ -316,7 +316,7 @@ bpf_link_is_iter,9114,kernel-src/kernel/bpf/bpf_iter.c,False,False,False,other m
 bpf_map_fd_sys_lookup_elem,9368,kernel-src/kernel/bpf/map_in_map.c,False,False,False,other module,V-ENTRY-ADDRESS-CLASS-20261019-after;V-ENTRY-ADDRESS-CLASS-20261019-readback
 bpf_map_offload_map_free,8524,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_map_offload_map_mem_usage,8526,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
-bpf_mark_reg_not_init,8596,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before
+bpf_mark_reg_not_init,8596,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 bpf_mark_reg_unknown_imprecise,8595,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-entry-rest-20261019
 bpf_prog_get_ok,8567,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
 bpf_prog_get_stats,8493,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
@@ -778,7 +778,7 @@ nr_free_buffer_pages,12435,kernel-src/mm/page_alloc.c,False,False,False,other mo
 ns2usecs,7343,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
 nsecs_to_usecs,7354,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
-nsfs_get_root,14258,kernel-src/fs/nsfs.c,False,True,False,other module,V-ENTRY-BULK-NULL-20261019-after
+nsfs_get_root,14258,kernel-src/fs/nsfs.c,False,True,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 ntp_adjtimex,6466,kernel-src/kernel/time/ntp.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 ntp_clear,6460,kernel-src/kernel/time/ntp.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 null_lseek,18380,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical
@@ -809,7 +809,7 @@ pgprot_writethrough,2612,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,
 phys_mem_access_prot,2628,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-integer-record-entry-20261019;RT-named-layout-class-20261019-01-data;RT-named-layout-class-20261019-01-data-quoted
 phys_mem_access_prot_allowed,2629,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 pid_nr_ns,3545,kernel-src/kernel/pid.c,False,False,False,other module,RT-named-erased-entry-20261018-01-data-after;RT-named-erased-entry-20261018-01-data-before
-pidfs_get_root,14365,kernel-src/fs/pidfs.c,False,True,False,other module,V-ENTRY-BULK-NULL-20261019-after
+pidfs_get_root,14365,kernel-src/fs/pidfs.c,False,True,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 pipe_clear_nowait,14187,kernel-src/fs/splice.c,False,True,False,other module,RT-named-entry-classes-20261018-02-data-logical
 pipe_double_lock,13086,kernel-src/fs/pipe.c,False,True,False,other module,U-object-writers-20261018
 pipe_lock,13076,kernel-src/fs/pipe.c,False,True,True,other module,RT-named-file-abi-data;RT-named-file-arrivals-data
@@ -866,7 +866,7 @@ ramfs_show_options,15000,kernel-src/fs/ramfs/inode.c,False,False,False,other mod
 random_online_cpu,18430,kernel-src/drivers/char/random.c,False,False,False,other module,RT-gap-batch-05
 random_prepare_cpu,18426,kernel-src/drivers/char/random.c,False,False,False,other module,RT-gap-batch-05
 random_write_iter,18434,kernel-src/drivers/char/random.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-range_tree_init,9883,kernel-src/kernel/bpf/range_tree.c,False,False,False,other module,V-ENTRY-BULK-NULL-20261019-after
+range_tree_init,9883,kernel-src/kernel/bpf/range_tree.c,False,False,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 range_within,9524,kernel-src/kernel/bpf/states.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
 raw_tp_prog_is_valid_access,8051,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
 raw_tp_writable_prog_is_valid_access,8053,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,WK-entry-reserved-source
@@ -991,7 +991,7 @@ set_callee_state,8791,kernel-src/kernel/bpf/verifier.c,False,False,False,other m
 set_cpu_online,2913,kernel-src/kernel/cpu.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 set_cpu_possible,2914,kernel-src/kernel/cpu.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 set_cpuid_faulting,1302,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-source-refresh-20261018-01-data
-set_loop_callback_state,8726,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before
+set_loop_callback_state,8726,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 set_named_trigger_data,7879,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
 set_origin,17997,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
 sg_miter_stop,15164,kernel-src/lib/scatterlist.c,False,False,False,other module,RT-gap-reserved-03

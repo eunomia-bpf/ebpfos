@@ -608,7 +608,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3804,__x64_sys_migrate_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 12052,__x64_sys_mlock,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-task-catalog-20261018-01-data
 12057,__x64_sys_mlock2,mm,kernel-src/mm/mlock.c,False,False,False,True,RT-named-cow-policy-20261019-01-data;RT-named-residency-policy-20261019-01-data-application;RT-named-session-ownership-20261019-01-data;RT-named-task-catalog-20261018-01-data
-1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-named-cli-retirement-20261019-01-data;RT-named-cooperative-recovery-20261019-01-data;RT-named-crash-cli-20261019-01-data;RT-named-effect-cli-20261019-01-data;RT-named-inverse-cli-20261019-01-data;RT-named-memory-component-20261019-01-data;RT-named-memory-helper-20261019-01-data;RT-named-memory-source-20261019-01-data;RT-named-mutable-cli-20261019-01-data;RT-named-owner-open-20261019-01-data;RT-named-sqlite-cli-20261019-01-data;RT-named-sqlite-named-20261019-01-data;RT-named-sqlite-threads-20261019-01-data;RT-named-task-route-reason-20261019-01-data;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
+1070,__x64_sys_mmap,arch/x86,kernel-src/arch/x86/kernel/sys_x86_64.c,False,False,True,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-named-cli-retirement-20261019-01-data;RT-named-cooperative-recovery-20261019-01-data;RT-named-crash-cli-20261019-01-data;RT-named-effect-cli-20261019-01-data;RT-named-inverse-cli-20261019-01-data;RT-named-memory-component-20261019-01-data;RT-named-memory-helper-20261019-01-data;RT-named-memory-imports-20261019-01-data;RT-named-memory-imports-20261019-01-data-price;RT-named-memory-source-20261019-01-data;RT-named-memory-versions-20261019-01-data;RT-named-memory-versions-20261019-01-data-observed;RT-named-mutable-cli-20261019-01-data;RT-named-owner-open-20261019-01-data;RT-named-sqlite-cli-20261019-01-data;RT-named-sqlite-named-20261019-01-data;RT-named-sqlite-threads-20261019-01-data;RT-named-task-route-reason-20261019-01-data;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare;SCH-cpu-offset-joins;WK-EV364;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
 12093,__x64_sys_mmap_pgoff,mm,kernel-src/mm/mmap.c,False,False,False,False,WK-ready-entry-round2
 3838,__x64_sys_modify_ldt,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 3805,__x64_sys_move_pages,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
@@ -626,7 +626,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3756,__x64_sys_msgget,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 3759,__x64_sys_msgrcv,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 3760,__x64_sys_msgsnd,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
-12103,__x64_sys_munmap,mm,kernel-src/mm/mmap.c,False,False,False,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-named-memory-component-20261019-01-data;RT-named-memory-helper-20261019-01-data;RT-named-memory-source-20261019-01-data;RT-named-task-route-reason-20261019-01-data;RT-personality;RT-task-derive;RT-unshare;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
+12103,__x64_sys_munmap,mm,kernel-src/mm/mmap.c,False,False,False,True,RT-batch-38;RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-named-memory-component-20261019-01-data;RT-named-memory-helper-20261019-01-data;RT-named-memory-imports-20261019-01-data;RT-named-memory-imports-20261019-01-data-price;RT-named-memory-source-20261019-01-data;RT-named-memory-versions-20261019-01-data;RT-named-memory-versions-20261019-01-data-observed;RT-named-task-route-reason-20261019-01-data;RT-personality;RT-task-derive;RT-unshare;WK-task-agent-cold-horizon;WK-task-agent-component;WK-task-agent-demand;WK-task-agent-live;WK-task-agent-preflight;WK-task-agent-profile-size;WK-task-agent-transport
 3822,__x64_sys_name_to_handle_at,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 3863,__x64_sys_nanosleep_time32,kernel,kernel-src/kernel/sys_ni.c,False,False,False,False,RT-batch-38
 1320,__x64_sys_ni_syscall,arch/x86/kernel,kernel-src/arch/x86/kernel/process.c,False,False,False,False,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-01;RT-named-unused-marker-data
@@ -1270,7 +1270,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 9131,bpf_map_sum_elem_count,kernel/bpf,kernel-src/kernel/bpf/map_iter.c,False,False,False,False,RT-batch-38
 8543,bpf_map_write_active,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,RT-batch-38
 8542,bpf_map_write_active_dec,kernel/bpf,kernel-src/kernel/bpf/syscall.c,False,False,False,False,RT-batch-38
-8596,bpf_mark_reg_not_init,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,True,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before
+8596,bpf_mark_reg_not_init,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,True,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 8595,bpf_mark_reg_unknown_imprecise,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,P-entry-rest-20261019
 9814,bpf_mem_alloc_check_size,kernel/bpf,kernel-src/kernel/bpf/memalloc.c,False,False,False,False,RT-batch-38
 8371,bpf_opcode_in_insntable,kernel/bpf,kernel-src/kernel/bpf/core.c,False,False,False,False,RT-batch-38
@@ -2557,7 +2557,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 6205,nsecs_to_jiffies64,kernel/time,kernel-src/kernel/time/time.c,False,False,False,False,RT-batch-38
 7354,nsecs_to_usecs,kernel/trace,kernel-src/kernel/trace/trace.c,False,False,False,False,RT-gap-reserved-02
 14275,nsfs_export_permission,fs,kernel-src/fs/nsfs.c,False,True,False,False,RT-batch-38
-14258,nsfs_get_root,fs,kernel-src/fs/nsfs.c,False,True,False,False,V-ENTRY-BULK-NULL-20261019-after
+14258,nsfs_get_root,fs,kernel-src/fs/nsfs.c,False,True,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 6466,ntp_adjtimex,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 6460,ntp_clear,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 6462,ntp_get_next_leap,kernel/time,kernel-src/kernel/time/ntp.c,False,False,False,False,RT-batch-38
@@ -2674,7 +2674,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 3558,pid_table_root_set_ownership,kernel,kernel-src/kernel/pid.c,False,False,False,False,RT-batch-38
 14547,pid_update_inode,fs/proc,kernel-src/fs/proc/base.c,False,False,False,False,RT-batch-38;WK-ready-entry-round4
 14395,pidfs_export_permission,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-38
-14365,pidfs_get_root,fs,kernel-src/fs/pidfs.c,False,True,False,False,V-ENTRY-BULK-NULL-20261019-after
+14365,pidfs_get_root,fs,kernel-src/fs/pidfs.c,False,True,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 14366,pidfs_prepare_pid,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-38;WK-ready-entry-round4
 14387,pidfs_setattr,fs,kernel-src/fs/pidfs.c,False,True,False,False,RT-batch-38
 14187,pipe_clear_nowait,fs,kernel-src/fs/splice.c,False,True,False,False,RT-named-entry-classes-20261018-02-data-logical
@@ -2830,7 +2830,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 11506,randomize_page,mm,kernel-src/mm/util.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 11505,randomize_stack_top,mm,kernel-src/mm/util.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 9875,range_tree_find,kernel/bpf,kernel-src/kernel/bpf/range_tree.c,False,False,False,False,RT-batch-38
-9883,range_tree_init,kernel/bpf,kernel-src/kernel/bpf/range_tree.c,False,False,False,False,V-ENTRY-BULK-NULL-20261019-after
+9883,range_tree_init,kernel/bpf,kernel-src/kernel/bpf/range_tree.c,False,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 9524,range_within,kernel/bpf,kernel-src/kernel/bpf/states.c,False,False,False,False,RT-named-entry-classes-20261018-02-data
 6145,raw_irqentry_exit_cond_resched,kernel/entry,kernel-src/kernel/entry/common.c,False,False,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
 8051,raw_tp_prog_is_valid_access,kernel/trace,kernel-src/kernel/trace/bpf_trace.c,False,False,False,False,WK-entry-reserved-source
@@ -3112,7 +3112,7 @@ id,function,module,source,scheduler,VFS_core,BusyBox,observed_compiled_entry,evi
 2602,set_direct_map_invalid_noflush,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,False,RT-batch-38
 2606,set_direct_map_valid_noflush,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,False,RT-batch-38
 13054,set_dumpable,fs,kernel-src/fs/exec.c,False,True,True,True,RT-batch-38;SCH-cpu-offset-joins;WK-EV364
-8726,set_loop_callback_state,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before
+8726,set_loop_callback_state,kernel/bpf,kernel-src/kernel/bpf/verifier.c,False,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before
 2573,set_memory_decrypted,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,False,RT-batch-38
 2572,set_memory_encrypted,arch/x86/mm/pat,kernel-src/arch/x86/mm/pat/set_memory.c,False,False,False,False,RT-batch-38
 7879,set_named_trigger_data,kernel/trace,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,False,RT-gap-reserved-03

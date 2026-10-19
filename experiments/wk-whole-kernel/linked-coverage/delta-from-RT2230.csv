@@ -371,7 +371,7 @@ addition,bpf_map_offload_map_free,False,False,False,RT-gap-reserved-01,former RT
 addition,bpf_map_offload_map_mem_usage,False,False,False,RT-gap-reserved-01,former RT2230 headline
 addition,bpf_map_put_with_uref,False,False,False,RT-batch-38,former RT2230 headline
 addition,bpf_map_sum_elem_count,False,False,False,RT-batch-38,former RT2230 headline
-addition,bpf_mark_reg_not_init,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before,former RT2230 headline
+addition,bpf_mark_reg_not_init,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before,former RT2230 headline
 addition,bpf_mark_reg_unknown_imprecise,False,False,False,P-entry-rest-20261019,former RT2230 headline
 addition,bpf_prog_get_ok,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
 addition,bpf_prog_get_stats,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
@@ -946,7 +946,7 @@ addition,nr_free_buffer_pages,False,False,False,P-binding-next-20261018;RT-named
 addition,ns2usecs,False,False,False,RT-gap-reserved-02,former RT2230 headline
 addition,ns_match,False,True,False,WK-ready-entry-round4,former RT2230 headline
 addition,nsecs_to_usecs,False,False,False,RT-gap-reserved-02,former RT2230 headline
-addition,nsfs_get_root,False,True,False,V-ENTRY-BULK-NULL-20261019-after,former RT2230 headline
+addition,nsfs_get_root,False,True,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before,former RT2230 headline
 addition,ntp_adjtimex,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
 addition,ntp_clear,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
 addition,null_lseek,False,False,False,RT-named-entry-classes-20261018-02-data-logical,former RT2230 headline
@@ -995,7 +995,7 @@ addition,phys_mem_access_prot_allowed,False,False,False,RT-named-file-entry-2026
 addition,phys_package_first_cpu,False,False,False,RT-batch-38,former RT2230 headline
 addition,pid_nr_ns,False,False,False,RT-named-erased-entry-20261018-01-data-after;RT-named-erased-entry-20261018-01-data-before,former RT2230 headline
 addition,pid_update_inode,False,False,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
-addition,pidfs_get_root,False,True,False,V-ENTRY-BULK-NULL-20261019-after,former RT2230 headline
+addition,pidfs_get_root,False,True,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before,former RT2230 headline
 addition,pidfs_prepare_pid,False,True,False,RT-batch-38;WK-ready-entry-round4,former RT2230 headline
 addition,pipe_clear_nowait,False,True,False,RT-named-entry-classes-20261018-02-data-logical,former RT2230 headline
 addition,pipe_double_lock,False,True,False,U-object-writers-20261018,former RT2230 headline
@@ -1064,7 +1064,7 @@ addition,ramfs_show_options,False,False,False,P-variadic-bulk-20261018;RT-named-
 addition,random_online_cpu,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,random_prepare_cpu,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,random_write_iter,False,False,False,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial,former RT2230 headline
-addition,range_tree_init,False,False,False,V-ENTRY-BULK-NULL-20261019-after,former RT2230 headline
+addition,range_tree_init,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before,former RT2230 headline
 addition,range_within,False,False,False,RT-named-entry-classes-20261018-02-data,former RT2230 headline
 withdrawal,raw_spin_rq_lock_nested,True,False,False,,former RT2230 headline
 withdrawal,raw_spin_rq_trylock,True,False,False,,former RT2230 headline
@@ -1218,7 +1218,7 @@ addition,set_cpu_online,False,False,False,U-automatic-storage-20261019-live;U-gl
 addition,set_cpu_possible,False,False,False,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live,former RT2230 headline
 addition,set_cpuid_faulting,False,False,False,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-source-refresh-20261018-01-data,former RT2230 headline
 addition,set_default_d_op,False,True,False,RT-batch-38,former RT2230 headline
-addition,set_loop_callback_state,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before,former RT2230 headline
+addition,set_loop_callback_state,False,False,False,V-ENTRY-BULK-NULL-20261019-after;V-ENTRY-BULK-NULL-20261019-before;V-ENTRY-FIELD-MEMORY-20261019-after;V-ENTRY-FIELD-MEMORY-20261019-before,former RT2230 headline
 addition,set_named_trigger_data,False,False,False,RT-gap-reserved-03,former RT2230 headline
 addition,set_origin,False,False,False,RT-gap-batch-05,former RT2230 headline
 addition,sg_miter_stop,False,False,False,RT-gap-reserved-03,former RT2230 headline

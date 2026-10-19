@@ -1,5 +1,14 @@
 # Testing rules with no expected admission gain
 
+The [October19 Git target audit/CSV](../../experiments/eval/git-mmap-agent-20261019/candidate-audit.csv)
+excludes file_ra_state_init as a block-I/O optimization on the current census
+image: CONFIG_BLOCK is disabled. A linked function name alone does not supply
+the backing subsystem needed by a performance hypothesis. Keep the permitted
+configuration fixed and select an exercised path;the resulting Git trial uses
+the already-linked mmap wrapper,with counted entry,private-read caller and
+resident-PTE controls before pricing. This host target exclusion supplies no
+new admission,application benefit orsource-function target.
+
 The [remaining-binding comparison/CSVs](../../experiments/p-asm-files/remaining-bindings-bulk-20261014.md)
 initially uses a candidate definition overwritten by a negative selector
 control. Its paired compilation counts are unchanged, but neither new import

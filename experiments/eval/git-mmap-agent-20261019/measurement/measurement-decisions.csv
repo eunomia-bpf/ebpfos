@@ -1,0 +1,2 @@
+arm,proposal,reference,workload,wins,samples,median_gain,future_jobs,projected_credit_ns,known_cost_ns,predecision_guest_ns,charged_cost_ns,keep,native,observed,clock
+native-before,proposal,original,git-grep,0,32,-0.0044902,256,0,553920970784,67536321597,621457292381,0,1,0,CLOCK_MONOTONIC

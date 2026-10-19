@@ -1,0 +1,21 @@
+{
+  "function": "__x64_sys_mmap",
+  "change": "existing PROT_READ andflags==MAP_SHARED policy extends toexactMAP_PRIVATE;OR MAP_POPULATE preserving original flags",
+  "application": "unmodified git grep -c WK_NEEDLE HEAD in generated64MiB packed repository",
+  "qualification_samples": 32,
+  "minimum_gain": 0.05,
+  "minimum_win_fraction": 0.75,
+  "future_jobs": 256,
+  "priced_copies": 3,
+  "native_shams": 2,
+  "counted_pilot": "1round1sample8future;separate Git mapping trace andordinary mmap/PTE control",
+  "clock": "CLOCK_MONOTONIC",
+  "cpus": 4,
+  "memory_MiB": 4096,
+  "instruction_budget": 1000000,
+  "inherited_subprogram_limit": 2048,
+  "upstream_subprogram_limit": 256,
+  "deadline_UTC": "2026-10-20T01:30:30Z",
+  "decision_cost": "all current measured preparation andcounted guest qualification;untimed preceding research/historical tool construction excluded andunamortized",
+  "scope": "task-scoped public runtime;unselected native sibling;not proof thatper-process selection isnecessary"
+}

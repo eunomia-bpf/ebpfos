@@ -1,5 +1,15 @@
 # Call-shape and noisy timings did not establish product speed
 
+The [October19 Git policy study](../../experiments/eval/git-mmap-agent-20261019/analysis.md)
+retains a successful native-only sham whose logical phase is named proposal
+butwhose actual linked flag is0. The first PTE readback incorrectly expects
+16 resident pages fromthat label;the corrected reader uses installed state
+andretains0 fornative shams/siblings. The saved guest isnot repeated andits
+proposal-named timing isnot compiled-policy performance. [Reader refusals](../../experiments/eval/git-mmap-agent-20261019/setup-refusals.csv)
+and[ordinary/PTE data](../../experiments/eval/git-mmap-agent-20261019/ordinary.csv)
+preserve the difference. Host work afterprimary inputs were frozen remains
+excluded/unamortized fromthe fixed decision fee andreported inwhole study wall.
+
 The [October19 packaged SQLite study](../../experiments/eval/sqlite-cli-agent-20261019/analysis.md)
 repeats the unit problem in a syscall-loop extract. Its128 iterations each
 perform mmap,read andmunmap:128 mapping cycles are256 syscalls. The first

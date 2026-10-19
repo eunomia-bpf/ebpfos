@@ -1,5 +1,14 @@
 # A shared helper search path selected the wrong audit module
 
+The [October19 Git policy study](../../experiments/eval/git-mmap-agent-20261019/analysis.md)
+repeats the basename collision after one successful counted KVM boot. Adding
+WK helpers to sys.path makes `from report import readback` select the census
+report.py,which has no such reader. An explicit file-scoped import repairs
+the saved-archive readback without repeating the guest or changing either
+loaded graph. [Setup refusals](../../experiments/eval/git-mmap-agent-20261019/setup-refusals.csv)
+retain both this post-KVM host error and earlier backend CLI output-option
+refusals;those host failures are not verifier rejections oradditional boots.
+
 An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../experiments/proto/archive/loops/loop-counter-direction/README.md).
 
 ## What happened

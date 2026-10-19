@@ -21,25 +21,25 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,481 +1214 distinct scoped lane names;scheduler +27 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **4,572 own admitted /10,956 compiled /20,544 completed of20,965**;421 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T033119Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: all20,965 originals **pending**; [live analysis/RT list](open-image/wk-open-image-20261019T194106Z/analysis.md). Latest committed compiler;checked native callees;P9 caches;4CPU/4GiB,limits unchanged.
 
-unverified: hint-able 2,815 / not hint-able 3,135 / unknown 434; hint ceiling 2,815 additional (conditional upper bound; later stops censored; 20,544/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T033119Z-hint-triage/analysis.md).
+unverified: hint-able 2,900 / not hint-able 3,242 / unknown 444; hint ceiling 2,900 additional (conditional upper bound; later stops censored; 20,965/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T033119Z-hint-triage/analysis.md).
 
-Current emitted closure: [completed 20,965-name census](open-image/wk-open-image-20261018T152115Z/closure-completed/analysis.md) establishes1,585 artifact closures;1,585 exact-receipt reuse/0 fresh audits. Source equivalence and linked-artifact closure remain unproved;0 new links.
+Current emitted closure: [completed 20,965-name census](open-image/wk-open-image-20261019T033119Z/closure-completed/analysis.md) establishes1,599 artifact closures;1,429 exact-receipt reuse/170 fresh audits. Source equivalence and linked-artifact closure remain unproved;0 new links.
 
-[P9 epoch delta](open-image/wk-open-image-20261019T033119Z/delta/analysis.md): **Current epoch prefix: 20,544/20,965;10,956 compiled/4,572 own/4,500 complete loads.** Matched compiled -15;own +44/−75,complete +51/−77;408 position changes. Scheduler logic +0/−3;trace wrappers +0/−1. [Losses/stops/owners](open-image/wk-open-image-20261019T033119Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 421 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T033119Z/delta/cache-use.csv):4,319 reused/6,635 fresh verdicts;2 stop before load.
+[P9 epoch delta](open-image/wk-open-image-20261019T033119Z/delta/analysis.md): **Completed epoch: 20,965/20,965;11,229 compiled/4,643 own/4,570 complete loads.** Matched compiled -18;own +46/−75,complete +53/−77;416 position changes. Scheduler logic +0/−3;trace wrappers +0/−1. [Losses/stops/owners](open-image/wk-open-image-20261019T033119Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. Canonical inputs unchanged;next compiler epoch uses P9 unit/verdict reuse. [P9 load use](open-image/wk-open-image-20261019T033119Z/delta/cache-use.csv):4,419 reused/6,808 fresh verdicts;2 stop before load.
 
-[Current complete-object first causes](open-image/wk-open-image-20261019T033119Z/delta/complete-first-causes.csv),16,044 measured failures;ranked by normalized cause;idioms only a breakdown:
+[Current complete-object first causes](open-image/wk-open-image-20261019T033119Z/delta/complete-first-causes.csv),16,395 measured failures;ranked by normalized cause;idioms only a breakdown:
 
 | Cause | Functions | Owner |
 |---|---:|---|
-| Missing checked outside-original binding | 5695 | P |
-| Source/native FUNC_PROTO ABI mismatch | 2258 | P |
-| Native pointee restriction | 1098 | V |
-| Live allocation lacks kernel storage | 1061 | U |
-| Reference/trust obligation | 932 | U |
-| Native reference size unavailable | 447 | V |
-| Inline asm | 106 | P |
+| Missing checked outside-original binding | 5793 | P |
+| Source/native FUNC_PROTO ABI mismatch | 2278 | P |
+| Native pointee restriction | 1123 | V |
+| Live allocation lacks kernel storage | 1078 | U |
+| Reference/trust obligation | 937 | U |
+| Native reference size unavailable | 473 | V |
+| Inline asm | 108 | P |
 | Unimplemented opcode | 4 | U |
 | Dependency not compiled | 0 | P/U/V/SC (callees) |
 

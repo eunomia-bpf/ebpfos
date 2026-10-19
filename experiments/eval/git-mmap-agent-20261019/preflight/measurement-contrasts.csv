@@ -1,0 +1,2 @@
+arm,workload,round,sample,native_ns,reference_ns,proposal_ns,gain,scope
+counted,git-grep,0,0,361211568,367940732,361634198,-0.0011700345100797982,matched full subprocess windows; faster native phase and unchanged candidate required

@@ -1,0 +1,3 @@
+group,boot,elapsed_ns,clock
+preflight,counted,30635437832,CLOCK_MONOTONIC
+main,native-before,182230649734,CLOCK_MONOTONIC

@@ -1,0 +1,5 @@
+stage,receipt,rc,actual_KVM_boots,interpretation
+host backend CLI,codegen-0.json.gz,2,0,incorrect output option;ordinary backend -o repair;not a compiler/verifier failure
+host backend CLI,codegen-0-2.json.gz,2,0,incorrect output option;ordinary backend -o repair;not a compiler/verifier failure
+post-counted host reader import,"diagnostic-history-analysis.md.gz;firstexceptionJSONsuperseded,recordedverbatimerrorretained",ImportError,1,"counted guest/output controls already pass;explicit file-scoped readback,0guest reruns"
+native-only sham PTE readback,run-failure.json.gz,AssertionError,2,nativebeforeguestreturns0;logicalproposalphasehaslinked0;correctinstalledstatecheck;0guest reruns
