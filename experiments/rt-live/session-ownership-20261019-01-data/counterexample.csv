@@ -1,0 +1,2 @@
+scope,source,pid,calls,actual_session,relabeled_session,old_reader_accepted,fixed_reader_accepted
+host mutation of retained KVM receipts,experiments/rt-live/groups-inflight-20261019-01-data/live,110,48,0,1,True,False

@@ -3224,7 +3224,7 @@ inherit its selected view. Copied live owners still refuse reuse. Optional
 `process-parents.csv` / `task-parents.csv` observations let `report-task` follow
 kernel-observed parent edges back to that exec root. The default observer
 records up to three edges per call and permanently marks conflicting edges
-unknown. Missing/cyclic edges and multiple exec lifetimes earn no descendant
+unknown. Missing/cyclic edges and multiple exec lifetimes within one session earn no descendant
 credit. This is removable measurement, with no unobserved call-path addition;
 it is not durable PID identity or general thread attribution.
 
@@ -3234,3 +3234,14 @@ native/page/hash checks pass and its full job/version observations now use
 the shared reader. The fixed mixed-policy usefulness criterion fails; neither
 helper-mediated native policy work nor a fast subset is promoted to full
 component acceptance.
+
+Root ownership, offered versions and parent joins are scoped by `(session, PID)`.
+A root observed by another session cannot authorize these calls. Identical PID
+numbers in independent sessions stay separate; repeated root PIDs within one
+session still refuse as ambiguous. This does not add durable PID identity.
+The [two-session KVM control](../rt-live/session-ownership-20261019-01-analysis.md)
+uses the same data-only COW plan generator with `--sessions 2 --jobs 1 1`, then
+`python3 tools/rt.py run --plan PLAN --work BUILD/run --out RESULTS/run` and
+`python3 tools/rt.py report-task --run RESULTS/run --out TABLES/live`.
+Its four worker groups use private rendezvous directories and separate output
+paths. The small control supplies correctness evidence, not a new policy price.

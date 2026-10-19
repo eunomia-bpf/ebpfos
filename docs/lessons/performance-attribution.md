@@ -905,3 +905,14 @@ The convenience launcher mislabeled two runs;captured plans showed observer-free
 full workloads. They remain in prices instead of being discarded. A run label
 cannot establish observation mode or workload volume;the actual shared plan
 and output do. The common runtime already takes that explicit plan.
+
+The [RT session-ownership follow-up](../../experiments/rt-live/session-ownership-20261019-01-analysis.md)
+finds that the task reader scoped observer attachments by session but looked up
+workload roots by PID alone. A host mutation of retained KVM receipts moved
+48 actual root calls from session 0 to session 1 and the old reader accepted
+them. Scope both root lookup and count collection by `(session, PID)`;
+missing parent edges in one session cannot borrow another session's ancestry.
+Identical numbers in independent receipts remain distinct, while reused roots
+within one session still refuse without lifetime evidence. The new two-session
+KVM control observes 28 calls per session and passes separate native comparisons;
+it neither demonstrates real PID recycling nor reopens the closed policy prices.

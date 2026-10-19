@@ -1,0 +1,5 @@
+arm,session,begin_ns,end_ns,worker_groups,completed_timed_jobs
+native,0,3017526361,6026055152,2,16
+native,1,3044915890,6025333327,2,16
+compiled,0,9190974253,10296423807,2,16
+compiled,1,8640514586,10304277187,2,16

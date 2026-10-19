@@ -37,21 +37,24 @@ def checked_tables(directory):
                     pid=int(reply['pid']);assert reply['children_drained']==(request['op']=='exec')
                     started.add(pid)
                     if request['op']=='spawn':job=pid
-                    assert pid not in executing;executing[pid]=dict(active)
+                    # Observer maps and offered capabilities belong to this
+                    # session. A root from another session grants no credit.
+                    identity=(session,pid)
+                    assert identity not in executing;executing[identity]=dict(active)
                     if 'inherited_views'in reply:
                         cooperative.setdefault(session,set()).add(pid)
                         allowed={name:{value}for name,value in active.items()}
                         for view in reply['inherited_views']:
                             for binding in view['bindings']:
                                 allowed.setdefault(binding['function'],set()).add(str(binding['version']))
-                        executing[pid]=allowed
+                        executing[identity]=allowed
                     workload_failures+=int(bool(reply['errno']))
                 undo=reply.get('failure_rollback')
                 if undo:active={r['function']:str(r['version'])if 'version'in r else None for r in undo['bindings']}
             elif request['op']=='offer_view':
                 if not reply['errno']:
                     assert job==int(reply['pid'])
-                    allowed=executing[job]
+                    allowed=executing[(session,job)]
                     for binding in reply['offered_view']['bindings']:
                         previous=allowed.get(binding['function'],set())
                         if not isinstance(previous,set):previous={previous}
@@ -76,10 +79,11 @@ def checked_tables(directory):
         key=(int(r['session']),r['function'],r['version']);assert key in observed
         calls=int(r['calls']);assert calls>=0
         if calls:
-            pid=int(r['pid']);assert int(r['tgid'])==pid
-            root=pid if pid in executing else descendant_root(pid,parents.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))
-            assert root is not None and r['function']in executing[root]
-            expected=executing[root][r['function']]
+            session=int(r['session']);pid=int(r['pid']);assert int(r['tgid'])==pid
+            root=pid if (session,pid)in executing else descendant_root(pid,parents.get(session,{}),cooperative.get(session,set()))
+            assert root is not None and (session,root)in executing
+            assert r['function']in executing[(session,root)]
+            expected=executing[(session,root)][r['function']]
             if isinstance(expected,set):assert r['version']in expected
             elif expected is not None:assert r['version']==expected
             hits[r['function']]+=calls
@@ -113,7 +117,7 @@ def collect(run,directory):
         for index,(request,reply)in enumerate(zip(requests,replies)):
             records.append(dict(scope='task',session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
             selected.update(reply.get('active',[]))
-            if request['op']in ['exec','spawn']and(reply.get('pid')and(not reply['errno']or(request['op']=='exec'and reply.get('children_drained')is True))):executing.add(int(reply['pid']));started.add(int(reply['pid']))
+            if request['op']in ['exec','spawn']and(reply.get('pid')and(not reply['errno']or(request['op']=='exec'and reply.get('children_drained')is True))):executing.add((session,int(reply['pid'])));started.add(int(reply['pid']))
             if request['op']in ['exec','spawn']and reply.get('pid')and 'inherited_views'in reply:cooperative.setdefault(session,set()).add(int(reply['pid']))
         for name,target in [('call-counts-pid.csv',counts),('sample-attachments.csv',attachments)]:
             path=run/'compiled'/(prefix+name+'.gz')
@@ -125,7 +129,7 @@ def collect(run,directory):
     parent_maps={}
     for r in parents:
         m=parent_maps.setdefault(int(r['session']),{});pid=int(r['pid']);assert pid not in m;m[pid]=int(r['parent'])
-    def owned(r):return int(r['pid'])in executing or descendant_root(int(r['pid']),parent_maps.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))is not None
+    def owned(r):return (int(r['session']),int(r['pid']))in executing or descendant_root(int(r['pid']),parent_maps.get(int(r['session']),{}),cooperative.get(int(r['session']),set()))is not None
     excluded=[r for r in counts if not owned(r)]
     counts=[r for r in counts if owned(r)]
     write(directory/'task-counts-excluded.csv',excluded,['session','function','version','tgid','pid','calls'])

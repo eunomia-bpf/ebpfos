@@ -18,6 +18,8 @@
 #define SIZE (16UL<<20)
 #define PAGES (SIZE/4096)
 #define MAXJOBS 512
+static char rendezvous[]="/tmp/rt-cow-XXXXXX";
+static const char *output_directory="/output";
 static const char *phases[]={"00-demand","01-eager","02-mixed","03-reverse","04-demand","05-mixed","06-eager","07-native"};
 struct summary {uint64_t digest;unsigned jobs,errors;};
 struct shared {uint64_t pfn[2];struct summary results[2][8];};
@@ -28,7 +30,7 @@ static int exact(int fd,void *data,size_t size,int writing){char *p=data;while(s
 static unsigned long locked(void){FILE *f=fopen("/proc/self/status","r");char line[256];unsigned long n=~0UL;if(!f)exit(91);while(fgets(line,sizeof(line),f))if(sscanf(line,"VmLck: %lu kB",&n)==1)break;fclose(f);return n;}
 static uint64_t fault_count(void){struct rusage r;if(getrusage(RUSAGE_SELF,&r))exit(92);return r.ru_minflt;}
 static unsigned exclusive(void *base,uint64_t *first){uint64_t data[PAGES];int fd=open("/proc/self/pagemap",O_RDONLY|O_CLOEXEC);if(fd<0||pread(fd,data,sizeof(data),(uintptr_t)base/4096*8)!=sizeof(data))exit(93);close(fd);unsigned count=0;for(unsigned i=0;i<PAGES;++i)count+=(data[i]>>56)&1;*first=data[0]&((1ULL<<55)-1);return count;}
-static void barrier(unsigned group,unsigned phase,const char *tag){char own[160],peer[160];snprintf(own,sizeof(own),"/tmp/cow-%u-%s-%u",phase,tag,group);snprintf(peer,sizeof(peer),"/tmp/cow-%u-%s-%u",phase,tag,1-group);int fd=open(own,O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0||close(fd))exit(94);for(unsigned n=0;n<120000;++n){if(!access(peer,F_OK))return;usleep(1000);}exit(95);}
+static void barrier(unsigned group,unsigned phase,const char *tag){char own[160],peer[160];snprintf(own,sizeof(own),"%s/%u-%s-%u",rendezvous,phase,tag,group);snprintf(peer,sizeof(peer),"%s/%u-%s-%u",rendezvous,phase,tag,1-group);int fd=open(own,O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0||close(fd))exit(94);for(unsigned n=0;n<120000;++n){if(!access(peer,F_OK))return;usleep(1000);}exit(95);}
 static void hash_snapshot(void *base,unsigned group,unsigned job,unsigned char *digest){
  if(!group){for(unsigned i=0;i<PAGES;++i)((uint64_t*)base)[i*512]^=0x123456789abcdef0ULL;if(SHA256(base,SIZE,digest)!=digest)exit(98);}
  else{SHA256_CTX context;SHA256_Init(&context);for(unsigned i=0;i<8;++i)SHA256_Update(&context,(char*)base+((job*17+i*509)%PAGES)*4096,4096);SHA256_Final(digest,&context);}
@@ -50,9 +52,9 @@ static int worker(void *base,struct shared *state,unsigned group,unsigned jobs,c
  if(compiled&&rt_cooperative_open(&views,"/task-manager.o"))return 33;
  uint64_t first=0;if(exclusive(base,&first)||!first)return 34;state->pfn[group]=first;
  barrier(group,0,"shared");if(state->pfn[0]!=state->pfn[1])return 35;
- char path[160];snprintf(path,sizeof(path),"/output/jobs-%u.csv",group);FILE *table=fopen(path,"w");if(!table)return 36;
+ char path[4096];if(snprintf(path,sizeof(path),"%s/jobs-%u.csv",output_directory,group)>=sizeof(path))return 36;FILE *table=fopen(path,"w");if(!table)return 36;
  fprintf(table,"phase,job,pid,elapsed_ns,minor_faults,digest,errors\n");
- snprintf(path,sizeof(path),"/output/process-%u.csv",group);FILE *process=fopen(path,"w");if(!process)return 36;
+ if(snprintf(path,sizeof(path),"%s/process-%u.csv",output_directory,group)>=sizeof(path))return 36;FILE *process=fopen(path,"w");if(!process)return 36;
  fprintf(process,"phase,group,pid,pgrp,jobs,eager,errors,begin_ns,end_ns,digest,shared_pfn,probe_pfn,exclusive_before,exclusive_after\n");
  for(unsigned phase=0;phase<8;++phase){
   int target=phase==7?0:phase==0||phase==4?1:phase==1||phase==6?2:phase==3?(group?2:1):(group?1:2);
@@ -82,7 +84,7 @@ static int worker(void *base,struct shared *state,unsigned group,unsigned jobs,c
  fclose(table);fclose(process);return 0;
 }
 int main(int argc,char **argv){
- if(argc!=3)return 2;unsigned jobs[2]={atoi(argv[1]),atoi(argv[2])};if(!jobs[0]||!jobs[1]||jobs[0]>MAXJOBS||jobs[1]>MAXJOBS)return 2;
+ if(argc!=3&&argc!=4)return 2;if(argc==4)output_directory=argv[3];if(!mkdtemp(rendezvous))return 2;unsigned jobs[2]={atoi(argv[1]),atoi(argv[2])};if(!jobs[0]||!jobs[1]||jobs[0]>MAXJOBS||jobs[1]>MAXJOBS)return 2;
  uint64_t *base=mmap(0,SIZE,PROT_READ|PROT_WRITE,MAP_ANONYMOUS|MAP_PRIVATE,-1,0);struct shared *state=mmap(0,4096,PROT_READ|PROT_WRITE,MAP_ANONYMOUS|MAP_SHARED,-1,0);
  if(base==MAP_FAILED||state==MAP_FAILED||sysconf(_SC_PAGESIZE)!=4096)return 3;
  for(size_t i=0;i<SIZE/8;++i)base[i]=word(i);

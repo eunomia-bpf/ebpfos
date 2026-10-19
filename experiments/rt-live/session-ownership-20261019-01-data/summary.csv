@@ -1,0 +1,2 @@
+kvm_boots,sessions_per_compiled_guest,worker_groups_per_guest,completed_jobs_both_guests,compiled_calls,selected_timed_job_calls,diagnostic_calls,new_linked_names,per_call_cost,usefulness
+2,2,4,128,56,28,28,0,not measured,not remeasured; previous fixed case closed negative

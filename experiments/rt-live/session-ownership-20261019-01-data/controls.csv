@@ -1,0 +1,2 @@
+scope,tests,result,raw,sha256
+host controls,37,pass,results/rt-session-ownership-20261019-01/controls-final.log,d0927b55612e767ed1f93086efe5bc3791ed77fbd916829b1c5f892363f35eae

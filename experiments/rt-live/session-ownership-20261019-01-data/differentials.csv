@@ -1,0 +1,3 @@
+native,compiled,equal,native_sha256,compiled_sha256
+cow-0/workload.csv,cow-0/workload.csv,True,1b54acfad2c0136c20b314f7e6cec32935bd0c8f11b03f86a81b9c2988e1a01b,1b54acfad2c0136c20b314f7e6cec32935bd0c8f11b03f86a81b9c2988e1a01b
+cow-1/workload.csv,cow-1/workload.csv,True,1b54acfad2c0136c20b314f7e6cec32935bd0c8f11b03f86a81b9c2988e1a01b,1b54acfad2c0136c20b314f7e6cec32935bd0c8f11b03f86a81b9c2988e1a01b
