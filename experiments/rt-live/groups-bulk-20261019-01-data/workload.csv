@@ -1,0 +1,9 @@
+key,value
+groups,4097
+formats,"[""8-byte aligned count/serial header,full GID vector"", ""1-byte packed record tag,full GID vector""]"
+algorithms,"[""paired stores"", ""8-ID batched copy with scalar unaligned path""]"
+observed_jobs,"[64, 64]"
+cost_jobs,"[1280, 1024]"
+cost_repeats,2
+decision,"""5:4 inventory/auth workload fixed before runtime;compare all uniform,mixed,reverse,native shams andscalar-copy control;no favorable-only rerun"""
+identity,"""same image-imports71 ed435;no new registration,verifier budget orper-call selection operation"""

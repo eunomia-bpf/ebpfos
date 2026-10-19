@@ -76,6 +76,25 @@ static void compatibility(unsigned count)
   check(prefix&1?"odd-fault-prefix":"even-fault-prefix",okay);
   if(munmap(pages,page*2))abort();
  }
+ /* Compare the complete writable byte prefix with native Linux, including
+  * a fault inside a GID. Read unaligned IDs with memcpy, not a C dereference. */
+ const unsigned byte_prefixes[]={1,2,3,31,32,33,1021,1022,1023};
+ for(unsigned test=0;test<sizeof(byte_prefixes)/sizeof(byte_prefixes[0]);++test){
+  unsigned prefix=byte_prefixes[test];
+  char *pages=mmap(NULL,page*2,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+  if(pages==MAP_FAILED)abort();memset(pages,0xa5,page);
+  if(mprotect(pages+page,page,PROT_NONE))abort();
+  unsigned char *partial=(void*)(pages+page-prefix);
+  errno=0;long result=syscall(SYS_getgroups,count,partial);int saved=errno;
+  okay=result==-1&&saved==EFAULT;uint64_t hash=1469598103934665603ULL;
+  for(unsigned i=0;i<prefix/sizeof(gid_t);++i){
+   gid_t id;memcpy(&id,partial+i*sizeof(id),sizeof(id));okay&=id==2*i+1;
+  }
+  for(unsigned i=0;i<prefix;++i){hash^=partial[i];hash*=1099511628211ULL;}
+  check("byte-fault-prefix",okay);
+  printf("fault-prefix,%u,%ld,%d,%llu\n",prefix,result,saved,(unsigned long long)hash);
+  if(munmap(pages,page*2))abort();
+ }
 }
 struct job {pid_t child,pgid;uint64_t ns,digest;unsigned bytes,correct,allow,deny;};
 static struct job identity_job(unsigned count,unsigned group)
@@ -123,21 +142,30 @@ static struct job identity_job(unsigned count,unsigned group)
 }
 struct request {unsigned serial,gid;};
 struct response {unsigned count,match,correct,reserved;uint64_t digest;};
-static uint64_t group_digest(const gid_t *ids,unsigned count,int *okay)
+static gid_t group_value(const void *ids,unsigned index)
+{
+ gid_t value;memcpy(&value,(const unsigned char*)ids+index*sizeof(value),sizeof(value));return value;
+}
+static uint64_t group_digest(const void *ids,unsigned count,int *okay)
 {
  uint64_t value=1469598103934665603ULL;
  for(unsigned i=0;i<count;++i){
-  *okay&=ids[i]==2*i+1;value^=ids[i];value*=1099511628211ULL;
+  gid_t id=group_value(ids,i);*okay&=id==2*i+1;value^=id;value*=1099511628211ULL;
  }
  return value;
 }
 /* Persistent inventory/authorization service. A client sends real requests over
  * pipes; the selected server refreshes credentials for every request. */
-static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned group)
+static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned group,int wire)
 {
  gid_t *ids=malloc(count*sizeof(*ids));if(!ids)abort();
  for(unsigned i=0;i<count;++i)ids[i]=2*i+1;
  int okay=1;uint64_t expected=group_digest(ids,count,&okay);
+ /* Inventory uses an aligned count/serial header. Authorization uses a
+  * packed one-byte record tag. Both send the complete credential vector;
+  * the syscall writes directly into the outgoing record without a copy. */
+ size_t header=group?1:8,wire_bytes=header+(size_t)count*sizeof(gid_t);
+ unsigned char *record=wire?malloc(wire_bytes):NULL;if(wire&&!record)abort();
  int input[2],output[2];if(pipe2(input,O_CLOEXEC)||pipe2(output,O_CLOEXEC)||fflush(table))abort();
  fflush(stdout);pid_t child=fork();if(child<0)abort();
  if(!child){
@@ -146,32 +174,47 @@ static uint64_t service_jobs(FILE *table,unsigned count,unsigned jobs,unsigned g
    struct request request={i,group&&i%2?2*count:2*count-1};
    struct response response={};uint64_t first=now();
    if(exchange(input[1],&request,sizeof(request),1)||exchange(output[0],&response,sizeof(response),0))_exit(122);
+   if(wire&&exchange(output[0],record,wire_bytes,0))_exit(124);
    unsigned match=request.gid&1;
    unsigned correct=response.correct&&response.count==count&&response.digest==expected&&response.match==match;
+   if(wire){
+    int valid=1;uint64_t digest=group_digest(record+header,count,&valid);unsigned found=0;
+    for(unsigned j=0;j<count;++j)found|=group_value(record+header,j)==request.gid;
+    if(group)valid&=record[0]==0x47;
+    else{unsigned fields[2];memcpy(fields,record,sizeof(fields));valid&=fields[0]==count&&fields[1]==i;}
+    correct&=valid&&digest==expected&&found==match&&response.reserved==i;
+   }
    uint64_t last=now();failed+=!correct;
    fprintf(table,"%u,%d,%d,%llu,%zu,%llu,%u,%u,%u,%u,%u\n",i,getpid(),getpgrp(),
-     (unsigned long long)(last-first),sizeof(response),(unsigned long long)response.digest,
+     (unsigned long long)(last-first),sizeof(response)+(wire?wire_bytes:0),(unsigned long long)response.digest,
      correct,response.match==match,response.digest==expected,request.gid,response.match);
   }
-  if(fclose(table))_exit(123);close(input[1]);close(output[0]);free(ids);_exit(failed?1:0);
+  if(fclose(table))_exit(123);close(input[1]);close(output[0]);free(record);free(ids);_exit(failed?1:0);
  }
  close(input[1]);close(output[0]);uint64_t digest=1469598103934665603ULL;
  for(unsigned i=0;i<jobs;++i){
   struct request request;
   if(exchange(input[0],&request,sizeof(request),0))abort();
   /* A missing/partial kernel copy must not pass on a previous good response. */
-  memset(ids,0xa5,count*sizeof(*ids));
-  okay=request.serial==i&&syscall(SYS_getgroups,count,ids)==count;
+  void *destination=wire?(void*)(record+header):(void*)ids;
+  memset(destination,0xa5,count*sizeof(*ids));
+  okay=request.serial==i&&syscall(SYS_getgroups,count,destination)==count;
   struct response response={count,0,0,0,0};
-  response.digest=group_digest(ids,count,&okay);
-  for(unsigned j=0;j<count;++j)response.match|=ids[j]==request.gid;
+  response.digest=group_digest(destination,count,&okay);
+  for(unsigned j=0;j<count;++j)response.match|=group_value(destination,j)==request.gid;
+  if(wire){
+   response.reserved=i;
+   if(group)record[0]=0x47;
+   else{unsigned fields[2]={count,i};memcpy(record,fields,sizeof(fields));}
+  }
   response.correct=!!okay;errors+=!okay;
   digest^=response.digest;digest*=1099511628211ULL;
   if(exchange(output[1],&response,sizeof(response),1))abort();
+  if(wire&&exchange(output[1],record,wire_bytes,1))abort();
  }
  close(input[0]);close(output[1]);int status;
  if(waitpid(child,&status,0)!=child||!WIFEXITED(status)||WEXITSTATUS(status))++errors;
- free(ids);return digest;
+ free(record);free(ids);return digest;
 }
 int main(int argc,char **argv)
 {
@@ -182,7 +225,7 @@ int main(int argc,char **argv)
   if(setgroups(count,ids)){perror("setgroups");return 2;}free(ids);
   execvp(argv[3],argv+3);perror("exec launch");return 2;
  }
- if(argc!=5&&!(argc==6&&!strcmp(argv[5],"service")))return 2;
+ if(argc!=5&&!(argc==6&&(!strcmp(argv[5],"service")||!strcmp(argv[5],"wire"))))return 2;
  unsigned group=strtoul(argv[1],NULL,10),count=strtoul(argv[3],NULL,10),jobs=strtoul(argv[4],NULL,10);
  const char *phase=argv[2];if(group>1||count<257||count>65536||!jobs||jobs>4096)return 2;
  if(getpgrp()!=getpid()&&setpgid(0,0))return 2;
@@ -194,7 +237,7 @@ int main(int argc,char **argv)
  FILE *table=fopen(path,"w");if(!table)return 2;
  fprintf(table,"job,child_pid,child_pgrp,elapsed_ns,bytes,digest,correct,allow,deny,input_gid,decision\n");
  uint64_t begin=now(),digest=1469598103934665603ULL;
- if(argc==6)digest=service_jobs(table,count,jobs,group);
+ if(argc==6)digest=service_jobs(table,count,jobs,group,!strcmp(argv[5],"wire"));
  else for(unsigned i=0;i<jobs;++i){
    struct job value=identity_job(count,group);if(!value.correct)++errors;
    digest^=value.digest;digest*=1099511628211ULL;

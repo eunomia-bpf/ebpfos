@@ -22,7 +22,7 @@ def main():
     p.add_argument('--observed',default='observed-versions');p.add_argument('--cost',default='cost-versions')
     a=p.parse_args();raw=a.raw.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     jobs=[];processes=[];overlap=[];commands=[];counts=[];objects=[];attachments=[];checks=[];arms=[]
-    states={};roots={};owners={};all_counts=Counter();used_counts=Counter();kinds={}
+    states={};roots={};owners={};all_counts=Counter();used_counts=Counter();kinds={};expected_versions={}
     for run in [a.observed,a.cost]:
         r=raw/run;plan=read(r/'plan.json.gz');check_plan(plan,r)
         assert ('observer.o'in plan['files'])==(run==a.observed)
@@ -35,12 +35,15 @@ def main():
             for index,(request,reply)in enumerate(zip(requests,replies)):
                 commands.append(dict(run=run,session=session,command=index,request=json.dumps(request),reply=json.dumps(reply)))
                 if request['op']=='exec':
-                    kinds[run]='credential-service request'if request['argv'][-1]=='service'else'BusyBox job'
+                    kinds[run]=('credential-wire request'if request['argv'][-1]=='wire'else
+                                'credential-service request'if request['argv'][-1]=='service'else'BusyBox job')
                     phase=request['argv'][2];pid=int(reply['pid']);assert reply['children_drained']
                     states[run,session,phase]=bindings;roots[run,session,phase]=pid
                     if session==0:phases.append(phase)
                 else:bindings=reply['bindings']
             assert not bindings
+            expected_versions[run,session]={int(b['version'])for key,value in states.items()
+                if key[0]==run and key[1]==session for b in value}
         for arm in ['native','compiled']:
             for name in ['clock-before','clock-after']:
                 assert gzip.decompress((r/arm/(name+'.gz')).read_bytes()).strip()==b'tsc'
@@ -77,8 +80,8 @@ def main():
     run=raw/a.observed/'compiled'
     for session in range(2):
         local=rows(run/f'session-{session}/sample-attachments.csv.gz')
-        assert {int(x['version'])for x in local}=={1,2,3}
-        assert len({int(x['slot'])for x in local})==3 and all(x['rc']=='0'for x in local)
+        assert {int(x['version'])for x in local}==expected_versions[a.observed,session]
+        assert len({int(x['slot'])for x in local})==len(expected_versions[a.observed,session]) and all(x['rc']=='0'for x in local)
         attachments.extend(dict(session=session,**x)for x in local)
         for x in rows(run/f'session-{session}/call-counts-pid.csv.gz'):
             version=int(x['version']);pid=int(x['pid']);calls=int(x['calls']);assert pid==int(x['tgid'])
@@ -95,7 +98,7 @@ def main():
             assert int(x['version'])==expected and expected>0 and int(x['address'])!=0
             objects.append(dict(session=session,phase=phase,role=role,**x))
     for session in range(2):
-        for version in range(1,4):assert used_counts[session,version]>0
+        for version in expected_versions[a.observed,session]:assert used_counts[session,version]>0
     group_objects={x['address']for x in objects if x['tag']=='1'};assert len(group_objects)==1
     for phase in ['03-mixed','04-opposite','06-opposite','07-mixed']:
         assert {int(x['session'])for x in objects if x['phase']==phase and x['tag']=='1'}=={0,1}
@@ -111,10 +114,11 @@ def main():
                     p99_ns=population[math.ceil(.99*len(population))-1],max_ns=max(population)))
     contrasts=[]
     by={(x['arm'],x['group'],x['phase']):x for x in distributions}
+    uniform_policies=[phase.split('-',1)[1]for phase in phases if phase.startswith(('01-','02-'))]
     for group in range(2):
-        for policy in ['scalar','pairs','mixed','opposite']:
-            phases=[x for x in sorted({v['phase']for v in distributions})if x.endswith('-'+policy)]
-            ratios=[by['compiled',group,x]['median_ns']/by['native',group,x]['median_ns']for x in phases]
+        for policy in [*uniform_policies,'mixed','opposite']:
+            policy_phases=[x for x in sorted({v['phase']for v in distributions})if x.endswith('-'+policy)]
+            ratios=[by['compiled',group,x]['median_ns']/by['native',group,x]['median_ns']for x in policy_phases]
             contrasts.append(dict(group=group,policy=policy,windows=len(ratios),
                 median_matched_native_ratio=statistics.median(ratios),min_ratio=min(ratios),max_ratio=max(ratios),
                 scope='whole '+kinds[a.cost]+'; two chronological windows, not a causal benefit proof'))
@@ -129,7 +133,8 @@ def main():
     summary=dict(compiled_calls_attributed=sum(used_counts.values()),
         other_calls_excluded=sum(all_counts.values())-sum(used_counts.values()),shared_group_info_objects=1,
         workload_processes=len(processes),checked_jobs=len(jobs),compatibility_checks=sum(x['checks']for x in checks),
-        output_comparisons=48,distinct_algorithms=2,resident_copies_per_session=3,new_linked_names=0,
+        output_comparisons=len(phases)*4,distinct_algorithms=len(plan.get('algorithm_labels',['scalar','pairs'])),
+        resident_copies_per_session=len(expected_versions[a.observed,0]),new_linked_names=0,
         benefit='not established by this extraction; retain native shams and complete distributions')
     table(out,'summary',[dict(metric=k,value=v)for k,v in summary.items()]);print(json.dumps(summary))
 

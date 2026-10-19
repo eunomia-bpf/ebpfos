@@ -1,0 +1,5 @@
+run,phase,native_ms,mixed_ms,matched_native_ratio,uniform_pairs_ms,uniform_bulk_ms,uniform_adaptive_ms,mixed_pairs_ratio,mixed_bulk_ratio,mixed_adaptive_ratio,scope
+first,03-mixed,126.815646,85.157132,0.6715033569280561,109.31927,122.988109,81.956672,0.7789764055321629,0.6924013442632897,1.03905063397401,separate chronological windows; not randomized or simultaneous alternatives
+first,07-mixed,122.473423,81.330508,0.6640665869198413,104.095776,110.560337,75.662514,0.7813045939539371,0.7356210211262291,1.0749115209150994,separate chronological windows; not randomized or simultaneous alternatives
+repeat,03-mixed,125.866716,85.533283,0.6795544185009165,115.507144,119.519543,94.556874,0.7405021026231936,0.7156426543565348,0.9045696984441343,separate chronological windows; not randomized or simultaneous alternatives
+repeat,07-mixed,122.401433,84.347499,0.689105486207829,113.524244,116.960482,78.772288,0.7429910654150668,0.7211623751687344,1.0707762988933367,separate chronological windows; not randomized or simultaneous alternatives

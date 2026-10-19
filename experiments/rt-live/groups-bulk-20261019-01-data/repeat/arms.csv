@@ -1,0 +1,5 @@
+run,arm,launch_rc
+observed-adaptive,native,0
+observed-adaptive,compiled,0
+cost-repeat,native,0
+cost-repeat,compiled,0

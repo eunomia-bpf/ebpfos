@@ -4,8 +4,10 @@ This fixture uses the shared `tools/rt.py source` and `tools/rt.py run` commands
 The accepted baseline is unmodified `kernel/groups.c`, selected by name through
 the configured Kbuild recipe; `scalar.c` is an earlier prototype. `pairs.c`
 gathers two converted IDs into one native little-endian64-bit user write, with
-an odd scalar tail and ordered scalar retry on pair faults. `batched.c` records the earlier stack-buffer experiment;
-its native bounds/stack-identity/verifier limits are not bypassed. The intentionally
+an odd scalar tail and ordered scalar retry on pair faults. `batched.c` now keeps
+each eight-ID scratch buffer inside a private helper, with a separate bounded
+tail helper. `adaptive.c` is the uniform control: batched aligned copies and
+paired unaligned copies. All use the unchanged verifier. The intentionally
 incompatible source writes `group_info.ngroups`, violating the original read-only
 capability. Its actual current-image admission refuses before selection.
 
@@ -115,3 +117,35 @@ The independent2:1 repeat retains a mixed joint ratio1.737 despite the paired
 client's faster median. Whole-batch benefit is therefore not stable. The report
 keeps all four mixed windows and native-restored shams;neither a favorable
 median nor changing request volume closes conflicting-policy acceptance.
+
+
+The [wire-record experiment](../groups-bulk-20261019-01-analysis.md) sends the
+entire refreshed vector over the request/response pipe. Inventory uses an
+aligned eight-byte count/serial header; authorization uses a packed one-byte
+tag. Both clients validate every returned ID and decision. The chosen
+getgroups implementation writes directly into the outgoing record. This is a
+local service fixture, not a third-party production workload.
+
+For that case, generate the same shared-runner plan with:
+
+```sh
+python3 experiments/rt-live/shared-groups/application_plan.py \
+  --image BZIMAGE --controller CONTROLLER --manager FUNCTION_MANAGER \
+  --task-manager TASK_MANAGER --application APPLICATION \
+  --first-catalog PAIRS/prepared.json.gz --second-catalog BULK/prepared.json.gz \
+  --algorithms pairs bulk --adaptive-catalog ADAPTIVE/prepared.json.gz \
+  --incompatible INCOMPATIBLE/prepared.json.gz --groups 4097 \
+  --transport wire --jobs-per-group 1280 1024 --out BUILD/plan
+python3 tools/rt.py run --plan BUILD/plan/plan.json --work BUILD/run --out RESULTS/run
+```
+
+The optional third algorithm adds two uniform adaptive windows and preserves
+the separately loaded first-algorithm copy. Use a separate observed plan with
+`--observer OBSERVER.o --jobs-per-group 64 64`; cost plans omit the observer.
+The original options/default plan still produce identical command files.
+Extract each observer-free repeat against the same observed pair with
+`application_analyze.py --raw RESULTS --observed observed-adaptive --cost cost
+--out EXTRACT` (use `--cost cost-repeat` for the repeat). Do not count the
+shared observed pair twice. Mixed selection beats both fixed choices in this
+case; the adaptive uniform control wins three of four joint windows. Benefit
+over all uniform choices and mutable-writer acceptance remain open.

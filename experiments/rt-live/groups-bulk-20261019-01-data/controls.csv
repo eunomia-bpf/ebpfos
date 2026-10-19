@@ -1,0 +1,8 @@
+control,result
+rc,0
+normalized_legacy_plan_equal,True
+command_files_identical,True
+invalid_algorithm_rc,2
+adaptive_name_collision_rc,2
+adaptive_phases_per_session,14
+differential_output_files,28

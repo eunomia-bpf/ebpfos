@@ -28,3 +28,13 @@ Test every readable prefix length and capture destination bytes plus native unco
 
 The separate [bounded string lesson](user-string-termination-and-tail.md)
 records [7e279586's October 10 entry control](https://github.com/eunomia-bpf/ebpfos/commit/7e279586c84e9f78c5a31e56bf312e434e86d349): failed string helpers repeat the lost-prefix issue, while successful tails and final-slot NUL ambiguity need their own byte/return contract. Whole-buffer equality on successful cases does not repair the failed-prefix mismatch. [153-case analysis and adjacent CSV](../../experiments/proto/archive/native-abi/syscall-user-strings/README.md).
+
+
+The October19 [wire-service follow-up](../../experiments/rt-live/groups-bulk-20261019-01-analysis.md)
+checks writable prefixes of1/2/3/31/32/33/1021/1022/1023 bytes, including faults
+inside a32-bit GID. It compares the entire writable-prefix hash against separate
+native Linux, rather than matching only EFAULT and complete IDs. The batch-copy
+version uses scalar stores on unaligned destinations; its aligned short-copy
+retry and a separate adaptive paired version pass these bounded checks in
+all final windows. This extends fault evidence for the immutable getgroups
+case; it does not establish arbitrary mapping-race or mutable-state equivalence.
