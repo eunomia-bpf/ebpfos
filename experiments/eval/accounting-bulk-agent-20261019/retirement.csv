@@ -1,0 +1,8 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+results/wk-accounting-bulk-20261019T064028Z/kvm/counted,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,17116,156454912,"allocated path bytes,not unique storage or net reclamation"
+results/wk-accounting-bulk-20261019T064028Z/kvm/priced-2,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,17109,156430336,"allocated path bytes,not unique storage or net reclamation"
+results/wk-accounting-bulk-20261019T064028Z/kvm/priced-3,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,17109,156430336,"allocated path bytes,not unique storage or net reclamation"
+results/wk-accounting-bulk-20261019T064028Z/kvm/priced,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,17109,156430336,"allocated path bytes,not unique storage or net reclamation"
+results/wk-accounting-bulk-20261019T064028Z/kvm/native-after,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,17093,156323840,"allocated path bytes,not unique storage or net reclamation"
+results/wk-accounting-bulk-20261019T064028Z/kvm/native-before,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,17093,156323840,"allocated path bytes,not unique storage or net reclamation"
+.build/wk-whole-kernel/wk-accounting-bulk-20261019T064028Z,completed;exact analysis/key CSV pushed;compressed actual inputs andoriginal packed outputs retained,9,5722112,"allocated path bytes,not unique storage or net reclamation"

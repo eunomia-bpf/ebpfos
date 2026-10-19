@@ -126,14 +126,23 @@ int main(int argc,char **argv){
   auto label=w.getString("name");auto *args=w.getArray("argv");if(!label||!args||args->empty()||label->contains(','))return false;
   for(int sample=0;sample<warmups+count;++sample){
    unsigned job=serial++;std::string prefix=std::string(argv[4])+"/job-"+std::to_string(job);std::vector<std::string> strings;
-   for(auto &arg:*args){auto s=arg.getAsString();if(!s)return false;strings.push_back(s->str()=="@OUTPUT@"?prefix:s->str());}
+   auto arguments=[&](const llvm::json::Array &input,const std::string &output,std::vector<std::string> &result){
+    for(auto &arg:input){auto value=arg.getAsString();if(!value)return false;
+     result.push_back(*value=="@OUTPUT@"?output:*value=="@JOB@"?"job-"+std::to_string(job):value->str());
+    }return !result.empty();
+   };
+   if(!arguments(*args,prefix,strings))return false;
+   std::vector<std::string> peer_strings;
+   if(auto *peer_args=w.getArray("peer_argv")){if(!task||!plan->getBoolean("native_peer").value_or(false)||!arguments(*peer_args,prefix+"-peer",peer_strings))return false;}
+   else if(w.get("peer_argv"))return false;
    std::vector<char*> command;for(auto &s:strings)command.push_back(s.data());command.push_back(nullptr);
    // The unselected sibling is forked by this client, which never selects a
    // task view. The service alone forks selected descendants through exec.
    pid_t peer=-1;
    if(task&&plan->getBoolean("native_peer").value_or(false)){
     peer=fork();if(!peer){cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(1,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))_exit(125);
-     auto peer_prefix=prefix+"-peer";std::vector<std::string> pp=strings;for(auto &arg:pp)if(arg==prefix)arg=peer_prefix;
+     auto peer_prefix=prefix+"-peer";std::vector<std::string> pp=peer_strings.empty()?strings:peer_strings;
+     if(peer_strings.empty())for(auto &arg:pp)if(arg==prefix)arg=peer_prefix;
      std::vector<char*> aa;for(auto &arg:pp)aa.push_back(arg.data());aa.push_back(nullptr);
      auto start=now();pid_t p=fork();if(!p){int fd=open((peer_prefix+".log").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(fd<0||dup2(fd,1)<0||dup2(fd,2)<0)_exit(126);close(fd);execv(aa[0],aa.data());_exit(127);}
      int rc=p<0?255:waited(p);auto end=now();std::ofstream(peer_prefix+"-receipt.csv")<<"pid,begin_ns,end_ns,elapsed_ns,exit_status,clock\n"<<p<<','<<start<<','<<end<<','<<end-start<<','<<rc<<','<<timing_name<<'\n';_exit(rc);

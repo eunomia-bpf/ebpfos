@@ -19,7 +19,9 @@
 static uint64_t now(void)
 {
  struct timespec t;
- if(clock_gettime(CLOCK_MONOTONIC_RAW,&t))abort();
+ const char *clock=getenv("RT_MEASURE_CLOCK");
+ clockid_t selected=clock&&!strcmp(clock,"CLOCK_MONOTONIC")?CLOCK_MONOTONIC:CLOCK_MONOTONIC_RAW;
+ if(clock_gettime(selected,&t))abort();
  return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
 }
 static int exchange(int fd,void *buffer,size_t bytes,int writing)

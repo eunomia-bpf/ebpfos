@@ -35,9 +35,14 @@ and executable argument vectors:
 }
 ```
 
-`@OUTPUT@` is replaced with a unique per-job output prefix. Commands execute
+`@OUTPUT@` is replaced with a unique per-job output prefix. `@JOB@` supplies
+its basename (`job-N`) for applications with their own output naming. A task
+workload may specify `peer_argv` alongside `native_peer`: both processes receive
+the same job tag for rendezvous, and distinct `@OUTPUT@` prefixes. Omit it to
+run the same argv in the native sibling. This supports co-running applications
+with different client roles without an extra guest runner. Commands execute
 directly through `execv`; no shell parsing or function-specific adapter is used.
-The client pins itself and its children to CPU0. Cold verification/link and
+The client initially pins itself and selected children to CPU0; a native sibling starts on CPU1. Workloads may explicitly change their own affinity. Cold verification/link and
 restoration precede measured rounds. Every round runs native, linked and native
 phases with identical argv, recording warmups separately. Native neighbors
 retain the same loaded controller and program bodies. Refusals or incomplete

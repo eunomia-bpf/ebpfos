@@ -29,6 +29,11 @@ experiments/p-asm-files/entry-pointee-20261018/before-stable/functions.csv,linke
 experiments/p-asm-files/entry-pointee-20261018/live/functions.csv,linked,4,4,,
 experiments/p-asm-files/entry-refusals-20261019/live/functions.csv,linked,1,1,,
 experiments/p-asm-files/entry-refusals-20261019/outcomes.csv,linked,1,1,,
+experiments/p-asm-files/entry-rest-20261019/advanced.csv,linked,17,17,,
+experiments/p-asm-files/entry-rest-20261019/entry-load-stops.csv,linked,18,18,,
+experiments/p-asm-files/entry-rest-20261019/live/functions.csv,linked,18,18,,
+experiments/p-asm-files/entry-rest-20261019/outcomes.csv,linked,18,18,,
+experiments/p-asm-files/entry-rest-20261019/regression-control.csv,linked,1,1,,
 experiments/p-asm-files/entry-tags-20261018/baseline/functions.csv,linked,4,4,,
 experiments/p-asm-files/entry-tags-20261018/live/functions.csv,linked,4,4,,
 experiments/p-asm-files/entry-writer-20261018/baseline/functions.csv,linked,4,4,,
@@ -77,10 +82,10 @@ experiments/u-imports/allocator-entry-20261018/live/candidates.csv,linked,2,2,,
 experiments/u-imports/allocator-entry-20261018/live/functions.csv,linked,2,2,,
 experiments/u-imports/array-access-20261018/live/functions.csv,linked,10,10,,
 experiments/u-imports/array-access-20261018/outcomes.csv,linked,10,10,,
-experiments/u-imports/automatic-storage-20261019/live/live/functions.csv,linked,20,18,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
-experiments/u-imports/automatic-storage-20261019/live/outcomes.csv,linked,20,18,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
-experiments/u-imports/automatic-storage-20261019/new-links/live/functions.csv,linked,2,0,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
-experiments/u-imports/automatic-storage-20261019/new-links/outcomes.csv,linked,2,0,pgprot2cachemode;valid_phys_addr_range,pgprot2cachemode;valid_phys_addr_range
+experiments/u-imports/automatic-storage-20261019/live/live/functions.csv,linked,20,20,,
+experiments/u-imports/automatic-storage-20261019/live/outcomes.csv,linked,20,20,,
+experiments/u-imports/automatic-storage-20261019/new-links/live/functions.csv,linked,2,2,,
+experiments/u-imports/automatic-storage-20261019/new-links/outcomes.csv,linked,2,2,,
 experiments/u-imports/entry-address-words-20261019/after/live/functions.csv,linked,1,1,,
 experiments/u-imports/entry-address-words-20261019/after/outcomes.csv,linked,1,1,,
 experiments/u-imports/entry-address-words-20261019/combined/live/functions.csv,linked,8,8,,

@@ -131,16 +131,16 @@ __trace_graph_retaddr_entry,7646,kernel-src/kernel/trace/trace_functions_graph.c
 __vma_link_file,12389,kernel-src/mm/vma.c,False,False,True,other module,P-native-conditional-20261017
 __x64_sys_exit,2934,kernel-src/kernel/exit.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-snapshot-fork;RT-file-threadbase
 __x64_sys_exit_group,2936,kernel-src/kernel/exit.c,False,False,True,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-snapshot-fork;RT-file-threadbase
-__x64_sys_fallocate,12802,kernel-src/fs/open.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-task-catalog-20261018-01-data
+__x64_sys_fallocate,12802,kernel-src/fs/open.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-file-trial-20261019-01-data;RT-named-task-catalog-20261018-01-data
 __x64_sys_fchown,12824,kernel-src/fs/open.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-task-catalog-20261018-01-data
 __x64_sys_fdatasync,14208,kernel-src/fs/sync.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-task-catalog-20261018-01-data
-__x64_sys_fsync,14206,kernel-src/fs/sync.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-task-catalog-20261018-01-data
-__x64_sys_ftruncate,12800,kernel-src/fs/open.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-task-catalog-20261018-01-data
+__x64_sys_fsync,14206,kernel-src/fs/sync.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-file-trial-20261019-01-data;RT-named-task-catalog-20261018-01-data
+__x64_sys_ftruncate,12800,kernel-src/fs/open.c,False,True,False,other module,P-live-prototype-bulk-20261018;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-file-trial-20261019-01-data;RT-named-task-catalog-20261018-01-data
 __x64_sys_getcpu,3339,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
 __x64_sys_getegid,3302,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_geteuid,3300,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
 __x64_sys_getgid,3301,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-effects;RT-file-exit;RT-file-flags;RT-file-handover;RT-file-journal;RT-file-owner-fork;RT-file-resize;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-memory-shared;RT-personality;RT-task-derive;RT-task-sleeping;RT-unshare
-__x64_sys_getgroups,4112,kernel-src/kernel/groups.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-distinct-components-20261018-01-data-groups
+__x64_sys_getgroups,4112,kernel-src/kernel/groups.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase;RT-named-distinct-components-20261018-01-data-groups;RT-named-groups-inflight-20261019-01-data;RT-named-groups-uniform-20261019-01-data
 __x64_sys_getpgid,3305,kernel-src/kernel/sys.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 __x64_sys_getresgid,3291,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
 __x64_sys_getresuid,3288,kernel-src/kernel/sys.c,False,False,False,other module,RT-file-exit;RT-file-handover;RT-file-owner-fork;RT-file-sleepable;RT-file-snapshot-fork;RT-file-threadbase
@@ -197,7 +197,7 @@ acpi_reboot,16007,kernel-src/drivers/acpi/reboot.c,False,False,False,other modul
 acpi_reconfig_notifier_register,16125,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017
 acpi_reconfig_notifier_unregister,16124,kernel-src/drivers/acpi/scan.c,False,False,False,other module,U-ownership-extension-20261017
 acpi_register_gsi,1798,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,other module,U-ownership-class-20261017
-acpi_unmap_cpu,1796,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+acpi_unmap_cpu,1796,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 add_encrypt_protection_map,2543,kernel-src/arch/x86/mm/pgprot.c,False,False,False,other module,RT-gap-reserved-01
 add_wait_queue,4827,kernel-src/kernel/sched/wait.c,True,False,True,scheduler logic and initialization,U-loop-pointer-origins-20261017
 add_wait_queue_priority,4825,kernel-src/kernel/sched/wait.c,True,False,False,scheduler logic and initialization,U-loop-pointer-origins-20261017
@@ -244,13 +244,16 @@ array_map_meta_equal,9297,kernel-src/kernel/bpf/arraymap.c,False,False,False,oth
 assign_scalar_id_before_mov,8658,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical
 atkbd_attr_is_visible,19413,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-gap-batch-01
 atkbd_pre_receive_byte,19445,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,P-enum-entry-20261018
+atkbd_reset_state,19430,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,P-entry-rest-20261019
 atkbd_set_force_release,19438,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
+atkbd_set_leds,19443,kernel-src/drivers/input/keyboard/atkbd.c,False,False,False,other module,P-entry-rest-20261019
 atom_get_max_pstate,20142,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 atom_get_min_pstate,20143,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 atom_get_turbo_pstate,20144,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 atom_get_val,20146,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-gap-batch-01
 atom_get_vid,20147,kernel-src/drivers/cpufreq/intel_pstate.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 attach_type_to_prog_type,8489,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical
+auxv_open,14592,kernel-src/fs/proc/base.c,False,False,False,other module,P-entry-rest-20261019
 bad_chained_irq,5455,kernel-src/kernel/irq/chip.c,False,False,False,other module,P-enum-entry-20261018
 bad_file_open,13544,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
 bad_inode_atomic_open,13563,kernel-src/fs/bad_inode.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-gap-data-batch-02;RT-named-unused-marker-data
@@ -293,6 +296,7 @@ bpf_link_init,8570,kernel-src/kernel/bpf/syscall.c,False,False,False,other modul
 bpf_link_is_iter,9114,kernel-src/kernel/bpf/bpf_iter.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
 bpf_map_offload_map_free,8524,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
 bpf_map_offload_map_mem_usage,8526,kernel-src/include/linux/bpf.h,False,False,False,other module,RT-gap-reserved-01
+bpf_mark_reg_unknown_imprecise,8595,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-entry-rest-20261019
 bpf_prog_get_ok,8567,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
 bpf_prog_get_stats,8493,kernel-src/kernel/bpf/syscall.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
 bpf_prog_has_kfunc_call,8607,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data
@@ -328,7 +332,7 @@ btf_types_are_same,9735,kernel-src/kernel/bpf/btf.c,False,False,False,other modu
 build_open_flags,12790,kernel-src/fs/open.c,False,True,False,other module,RT-gap-reserved-01
 bus_register_notifier,18680,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-02
 bus_unregister_notifier,18676,kernel-src/drivers/base/bus.c,False,False,False,other module,RT-gap-batch-02
-cache_ap_offline,1452,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+cache_ap_offline,1452,kernel-src/arch/x86/kernel/cpu/cacheinfo.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 call_depth_return_thunk,1610,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-01
 can_vma_merge_left,12382,kernel-src/mm/vma.c,False,False,True,other module,WK-EV-agent-evolution-memory-20261018-callers
 can_vma_merge_right,12383,kernel-src/mm/vma.c,False,False,True,other module,WK-EV-agent-evolution-memory-20261018-callers
@@ -429,6 +433,7 @@ enable_percpu_nmi,5426,kernel-src/kernel/irq/manage.c,False,False,False,other mo
 enable_trace_buffered_event,7370,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-01
 end_local_APIC_setup,2032,kernel-src/arch/x86/kernel/apic/apic.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 entry_run,7676,kernel-src/kernel/trace/fgraph.c,False,False,False,other module,RT-gap-reserved-01
+environ_open,14594,kernel-src/fs/proc/base.c,False,False,False,other module,P-entry-rest-20261019
 eoi_ioapic_pin,2212,kernel-src/arch/x86/kernel/apic/io_apic.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 eprobe_dyn_event_is_busy,7916,kernel-src/kernel/trace/trace_eprobe.c,False,False,False,other module,RT-gap-reserved-01
 eprobe_trigger_cmd_parse,7924,kernel-src/kernel/trace/trace_eprobe.c,False,False,False,other module,RT-gap-reserved-01
@@ -457,7 +462,8 @@ fileattr_fill_flags,14401,kernel-src/fs/file_attr.c,False,True,False,other modul
 fileattr_fill_xflags,14400,kernel-src/fs/file_attr.c,False,True,False,other module,WK-ready-entry-round4
 fill_mg_cmtime,13005,kernel-src/fs/stat.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 find_equiv_id,1772,kernel-src/arch/x86/kernel/cpu/microcode/amd.c,False,False,False,other module,RT-named-erased-entry-20261018-01-data-after;RT-named-erased-entry-20261018-01-data-before
-fixup_vdso_exception,133,kernel-src/arch/x86/entry/vdso/extable.c,False,False,False,other module,P-argzero-current-20261019
+finish_no_open,12787,kernel-src/fs/open.c,False,True,False,other module,P-entry-rest-20261019
+fixup_vdso_exception,133,kernel-src/arch/x86/entry/vdso/extable.c,False,False,False,other module,P-argzero-current-20261019;P-entry-rest-20261019
 flush_tlb_one_kernel,2529,kernel-src/arch/x86/mm/tlb.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 flush_tlb_one_user,2521,kernel-src/arch/x86/mm/tlb.c,False,False,True,other module,RT-named-instruction-context-20261018-01-data;RT-named-source-refresh-20261018-01-data
 fn_lastcons,17944,kernel-src/drivers/tty/vt/keyboard.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -499,6 +505,7 @@ generic_file_readonly_mmap_prepare,10901,kernel-src/mm/filemap.c,False,False,Fal
 generic_file_rw_checks,12845,kernel-src/fs/read_write.c,False,True,False,other module,RT-named-file-abi-data
 generic_fill_statx_atomic_writes,13013,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
 generic_fill_statx_attr,13012,kernel-src/fs/stat.c,False,True,False,other module,WK-ready-entry-round4
+generic_llseek_cookie,12861,kernel-src/fs/read_write.c,False,True,False,other module,P-entry-rest-20261019
 generic_read_dir,13922,kernel-src/fs/libfs.c,False,True,False,other module,WK-entry-abi-refresh
 get_cpu_idle_time,19892,kernel-src/drivers/cpufreq/cpufreq.c,False,False,False,other module,RT-gap-batch-03;RT-gap-batch-03-cost
 get_dynptr_type_flag,8771,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-enum-entry-20261018
@@ -562,7 +569,7 @@ intel_pebs_aliases_core2,356,kernel-src/arch/x86/events/intel/core.c,False,False
 intel_pebs_aliases_ivb,363,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_skl,368,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
 intel_pebs_aliases_snb,362,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,U-field-writer-spans-20261017
-intel_perf_event_update_pmc,565,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-fields-20261018;U-write-once-final-20261019-live;WK-local-atomic-authority
+intel_perf_event_update_pmc,565,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,U-array-access-20261018;U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-fields-20261018;U-write-once-final-20261019-live;WK-local-atomic-authority
 intel_pmu_assign_event,394,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 intel_pmu_disable_bts,534,kernel-src/arch/x86/events/intel/ds.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 intel_pmu_enable_acr,361,kernel-src/arch/x86/events/intel/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -651,6 +658,8 @@ lruvec_lru_size,11353,kernel-src/mm/vmscan.c,False,False,False,other module,U-en
 m_stop,13768,kernel-src/fs/namespace.c,False,True,False,other module,WK-ready-entry-round4
 make_vfsgid,14351,kernel-src/fs/mnt_idmapping.c,False,True,False,other module,P-integer-record-entry-20261019;P-record-results-20261018
 make_vfsuid,14350,kernel-src/fs/mnt_idmapping.c,False,True,False,other module,P-integer-record-entry-20261019;P-record-results-20261018
+map_lsapic_id,16253,kernel-src/drivers/acpi/processor_core.c,False,False,False,other module,P-entry-rest-20261019
+mark_ptr_not_null_reg,8687,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-entry-rest-20261019
 mask_8259A,1033,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-04
 mask_8259A_irq,1031,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,RT-gap-batch-04
 mask_and_ack_8259A,1044,kernel-src/arch/x86/kernel/i8259.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -660,6 +669,7 @@ maximum_alignment,14451,kernel-src/fs/binfmt_elf.c,False,True,False,other module
 may_open_dev,13246,kernel-src/fs/namei.c,False,True,False,other module,WK-ready-entry-round4
 may_write_xattr,13827,kernel-src/fs/xattr.c,False,True,False,other module,WK-ready-entry-round4
 mem_lseek,14541,kernel-src/fs/proc/base.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical
+mem_open,14579,kernel-src/fs/proc/base.c,False,False,False,other module,P-entry-rest-20261019
 memory_block_size_bytes,2408,kernel-src/arch/x86/mm/init_64.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 microcode_bsp_syscore_resume,1734,kernel-src/arch/x86/kernel/cpu/microcode/core.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 misc_minor_alloc,18441,kernel-src/drivers/char/misc.c,False,False,False,other module,RT-gap-batch-04
@@ -699,8 +709,8 @@ nr_free_buffer_pages,12435,kernel-src/mm/page_alloc.c,False,False,False,other mo
 ns2usecs,7343,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
 ns_match,14266,kernel-src/fs/nsfs.c,False,True,False,other module,WK-ready-entry-round4
 nsecs_to_usecs,7354,kernel-src/kernel/trace/trace.c,False,False,False,other module,RT-gap-reserved-02
-ntp_adjtimex,6466,kernel-src/kernel/time/ntp.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
-ntp_clear,6460,kernel-src/kernel/time/ntp.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+ntp_adjtimex,6466,kernel-src/kernel/time/ntp.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+ntp_clear,6460,kernel-src/kernel/time/ntp.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 null_lseek,18380,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-entry-classes-20261018-02-data-logical
 oom_killer_enable,11036,kernel-src/mm/oom_kill.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 oops_begin,963,kernel-src/arch/x86/kernel/dumpstack.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -708,6 +718,7 @@ p4d_set_huge,2491,kernel-src/arch/x86/mm/pgtable.c,False,False,False,other modul
 p6_pmu_disable_all,635,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 p6_pmu_enable_all,636,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
 p6_pmu_enable_event,637,kernel-src/arch/x86/events/intel/p6.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-runtime-refusal-20261018-01-data-fixed;RT-named-source-refresh-20261018-01-data
+pagemap_open,14494,kernel-src/fs/proc/task_mmu.c,False,False,False,other module,P-entry-rest-20261019
 paravirt_set_sched_clock,1251,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-02
 path_noexec,13061,kernel-src/fs/exec.c,False,True,False,other module,WK-ready-entry-round4
 pci_biosrom_size,1065,kernel-src/arch/x86/kernel/probe_roms.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -722,6 +733,7 @@ perf_sample_event_took,10563,kernel-src/kernel/events/core.c,False,False,False,o
 perf_swevent_event,10402,kernel-src/kernel/events/core.c,False,False,False,other module,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-fields-20261018;U-write-once-final-20261019-live;WK-local-atomic-followup
 perf_swevent_overflow,10412,kernel-src/kernel/events/core.c,False,False,False,other module,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-ownership-class-20261018;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-fresh-live;U-scalar-linker-aliases-20261019-fresh-samples-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live
 pfnmap_untrack,2632,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
+pgprot2cachemode,2350,kernel-src/arch/x86/mm/init.c,False,False,False,other module,U-automatic-storage-20261019-live;U-automatic-storage-20261019-new-links
 pgprot_writecombine,2613,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-record-results-20261018
 pgprot_writethrough,2612,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-record-results-20261018
 phys_mem_access_prot,2628,kernel-src/arch/x86/mm/pat/memtype.c,False,False,False,other module,P-integer-record-entry-20261019;RT-named-layout-class-20261019-01-data;RT-named-layout-class-20261019-01-data-quoted
@@ -818,12 +830,12 @@ register_syscore,18749,kernel-src/drivers/base/syscore.c,False,False,False,other
 register_vmap_purge_notifier,12344,kernel-src/mm/vmalloc.c,False,False,False,other module,U-ownership-extension-20261017
 register_vt_notifier,17995,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 release_child_resources,3062,kernel-src/kernel/resource.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
-release_evntsel_nmi,1787,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
-release_perfctr_nmi,1786,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+release_evntsel_nmi,1787,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+release_perfctr_nmi,1786,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 remap_pfn_range_complete,12029,kernel-src/mm/memory.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 remap_verify_area,14360,kernel-src/fs/remap_range.c,False,True,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
-reserve_evntsel_nmi,1785,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
-reserve_perfctr_nmi,1784,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+reserve_evntsel_nmi,1785,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+reserve_perfctr_nmi,1784,kernel-src/arch/x86/kernel/cpu/perfctr-watchdog.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 retbleed_return_thunk,1614,kernel-src/arch/x86/include/asm/nospec-branch.h,False,False,False,other module,RT-gap-reserved-02
 return_run,7675,kernel-src/kernel/trace/fgraph.c,False,False,False,other module,RT-gap-reserved-02
 rgb_background,18081,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
@@ -895,8 +907,9 @@ serio_disconnect_driver,19172,kernel-src/drivers/input/serio/serio.c,False,False
 serio_open,19183,kernel-src/drivers/input/serio/serio.c,False,False,False,other module,RT-gap-batch-05
 serio_reconnect_port,19160,kernel-src/drivers/input/serio/serio.c,False,False,False,other module,RT-gap-batch-05
 serio_unregister_port,19177,kernel-src/drivers/input/serio/serio.c,False,False,False,other module,RT-gap-batch-05
-set_cpu_online,2913,kernel-src/kernel/cpu.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
-set_cpu_possible,2914,kernel-src/kernel/cpu.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+set_callee_state,8791,kernel-src/kernel/bpf/verifier.c,False,False,False,other module,P-entry-rest-20261019
+set_cpu_online,2913,kernel-src/kernel/cpu.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+set_cpu_possible,2914,kernel-src/kernel/cpu.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 set_cpuid_faulting,1302,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-source-refresh-20261018-01-data
 set_named_trigger_data,7879,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
 set_origin,17997,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-gap-batch-05
@@ -913,8 +926,10 @@ silvermont_get_scaling,20148,kernel-src/drivers/cpufreq/intel_pstate.c,False,Fal
 simple_ioremap_prepare,12030,kernel-src/mm/memory.c,False,False,False,other module,U-field-writer-spans-20261017
 simple_offset_destroy,13960,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
 simple_offset_init,13955,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
+simple_open,13913,kernel-src/fs/libfs.c,False,True,False,other module,P-entry-rest-20261019
 simple_rmdir,13901,kernel-src/fs/libfs.c,False,True,False,other module,P-live-prototype-bulk-20261018
 simple_statfs,13898,kernel-src/fs/libfs.c,False,True,False,other module,WK-ready-entry-round4
+simple_transaction_release,13893,kernel-src/fs/libfs.c,False,True,False,other module,P-entry-rest-20261019
 smp_kick_mwait_play_dead,1943,kernel-src/arch/x86/kernel/smpboot.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 smp_shutdown_nonboot_cpus,2903,kernel-src/kernel/cpu.c,False,False,False,other module,P-variadic-bulk-20261018
 speculation_ctrl_update,1300,kernel-src/arch/x86/kernel/process.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -955,7 +970,7 @@ tnum_in,9039,kernel-src/kernel/bpf/tnum.c,False,False,False,other module,P-recor
 tnum_is_aligned,9038,kernel-src/kernel/bpf/tnum.c,False,False,False,other module,P-record-registers-20261018
 tnum_overlap,9035,kernel-src/kernel/bpf/tnum.c,False,False,False,other module,P-record-registers-20261018
 tnum_step,9048,kernel-src/kernel/bpf/tnum.c,False,False,False,other module,P-record-registers-20261018
-topology_hotunplug_apic,1682,kernel-src/arch/x86/kernel/cpu/topology.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+topology_hotunplug_apic,1682,kernel-src/arch/x86/kernel/cpu/topology.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 topology_is_visible,18957,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 topology_set_cpu_scale,18975,kernel-src/drivers/base/topology.c,False,False,False,other module,RT-gap-batch-06
 total_mapping_size,14450,kernel-src/fs/binfmt_elf.c,False,True,False,other module,WK-ready-entry-round4
@@ -1012,6 +1027,8 @@ tracing_stop,7365,kernel-src/kernel/trace/trace.c,False,False,False,other module
 tracing_stop_cmdline_record,7547,kernel-src/kernel/trace/trace_sched_switch.c,False,False,False,other module,RT-gap-reserved-03
 tracing_stop_tgid_record,7550,kernel-src/kernel/trace/trace_sched_switch.c,False,False,False,other module,RT-gap-reserved-03
 trackpoint_is_attr_visible,19619,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,other module,RT-gap-batch-06
+trackpoint_sync,19617,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,other module,P-entry-rest-20261019
+trackpoint_update_bit,19623,kernel-src/drivers/input/mouse/trackpoint.c,False,False,False,other module,P-entry-rest-20261019
 trie_check_btf,9359,kernel-src/kernel/bpf/lpm_trie.c,False,False,False,other module,RT-gap-reserved-03
 trie_mem_usage,9360,kernel-src/kernel/bpf/lpm_trie.c,False,False,False,other module,RT-gap-reserved-03
 trigger_stop,7909,kernel-src/kernel/trace/trace_events_trigger.c,False,False,False,other module,RT-gap-reserved-03
@@ -1048,16 +1065,18 @@ unregister_trace_event,7410,kernel-src/kernel/trace/trace_output.c,False,False,F
 unregister_vmap_purge_notifier,12340,kernel-src/mm/vmalloc.c,False,False,False,other module,U-ownership-extension-20261017
 unregister_vt_notifier,17991,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after;RT-named-file-entry-20261018-02-data-before;RT-named-gap-data-all;RT-named-unused-marker-data
 unwind_deferred_request,6182,kernel-src/kernel/unwind/deferred.c,False,False,False,other module,RT-named-provider-class-20261019-01-data;RT-named-registration-class-20261019-01-data
-update_cache_mode_entry,2370,kernel-src/arch/x86/mm/init.c,False,False,False,other module,U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+update_cache_mode_entry,2370,kernel-src/arch/x86/mm/init.c,False,False,False,other module,U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-scalar-linker-aliases-20261019-live;U-source-static-uses-20261018-live;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 update_cfs_rq_load_avg,4494,kernel-src/kernel/sched/fair.c,True,False,False,scheduler logic and initialization,P-cold-entry-selection-20261017
 update_region,17986,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 update_spec_ctrl,1565,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-source-refresh-20261018-01-data
 update_spec_ctrl_cond,1554,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,RT-named-instruction-context-20261018-01-data;RT-named-percpu-context-20261018-01-data;RT-named-percpu-context-20261018-01-data-framework;RT-named-source-refresh-20261018-01-data
 update_stibp_msr,1568,kernel-src/arch/x86/kernel/cpu/bugs.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 uprobe_multi_link_filter,8039,kernel-src/kernel/trace/bpf_trace.c,False,False,False,other module,RT-gap-reserved-03
+user_page_pipe_buf_try_steal,14190,kernel-src/fs/splice.c,False,True,False,other module,P-entry-rest-20261019
 using_native_sched_clock,1250,kernel-src/arch/x86/kernel/tsc.c,False,False,False,other module,RT-gap-reserved-03
 uuid_gen,15194,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-03
 uuid_is_valid,15193,kernel-src/lib/uuid.c,False,False,False,other module,RT-gap-reserved-03
+valid_phys_addr_range,2473,kernel-src/arch/x86/mm/mmap.c,False,False,False,other module,U-automatic-storage-20261019-live;U-automatic-storage-20261019-new-links
 vcs_scr_writew,18093,kernel-src/drivers/tty/vt/vt.c,False,False,False,other module,P-binding-final-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 vfs_fileattr_get,14399,kernel-src/fs/file_attr.c,False,True,False,other module,U-object-layout-application-20261017
 vfs_get_fsid,14243,kernel-src/fs/statfs.c,False,True,False,other module,P-binding-next-20261018;P-live-prototype-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
@@ -1079,8 +1098,8 @@ will_become_orphaned_pgrp,2923,kernel-src/kernel/exit.c,False,False,False,other 
 write_full,18381,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after
 write_iter_null,18385,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-gap-batch-06
 write_null,18384,kernel-src/drivers/char/mem.c,False,False,False,other module,RT-named-file-entry-20261018-02-data-after
-x86_default_set_root_pointer,1843,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,other module,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
-x86_has_pat_wp,2349,kernel-src/arch/x86/mm/init.c,False,False,False,other module,U-array-access-20261018;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+x86_default_set_root_pointer,1843,kernel-src/arch/x86/kernel/acpi/boot.c,False,False,False,other module,U-array-access-20261018;U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-store-widths-20261018;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
+x86_has_pat_wp,2349,kernel-src/arch/x86/mm/init.c,False,False,False,other module,U-array-access-20261018;U-automatic-storage-20261019-live;U-global-spans-20261018;U-native-source-effects-20261018-live;U-pointer-observations-20261018;U-scalar-linker-aliases-20261019-live;U-scalar-observations-20261018;U-source-static-uses-20261018-live;U-typed-words-20261018;U-union-pointer-writers-20261018-live;U-write-once-final-20261019-live
 x86_init_rdrand,1530,kernel-src/arch/x86/kernel/cpu/rdrand.c,False,False,False,other module,P-variadic-bulk-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 x86_match_min_microcode_rev,1531,kernel-src/arch/x86/kernel/cpu/match.c,False,False,False,other module,P-binding-class-20261018;RT-named-guest-throughput-20261018-01-data-parallel;RT-named-guest-throughput-20261018-01-data-serial
 x86_pmu_aux_output_match,187,kernel-src/arch/x86/events/core.c,False,False,False,other module,WK-open-entry-wave

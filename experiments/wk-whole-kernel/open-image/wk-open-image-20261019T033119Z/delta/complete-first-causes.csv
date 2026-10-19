@@ -1,37 +1,37 @@
 cause,functions,owner
-native-boundary: outside original function lacks a checked native binding,1147,P
-native-boundary: source ABI differs from matching-image FUNC_PROTO,838,P
-btf_prototype: native argument pointee must be scalar or a scalar-only struct,320,V
-kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,290,U
-ownership: # must be referenced or trusted,267,U
-btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,132,V
-other: pointer store: destination is not writable,94,V
-unresolved_symbol: unresolved extern or call binding,77,P
+native-boundary: outside original function lacks a checked native binding,1236,P
+native-boundary: source ABI differs from matching-image FUNC_PROTO,892,P
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,361,V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,305,U
+ownership: # must be referenced or trusted,285,U
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,139,V
+other: pointer store: destination is not writable,97,V
+unresolved_symbol: unresolved extern or call binding,85,P
+other: # type=scalar expected=fp,76,V
 assembly: inline asm,73,P
 pointer_provenance: # invalid mem access 'scalar',70,V
-other: # type=scalar expected=fp,69,V
-"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",61,V
-btf_prototype: Caller passes invalid args into func## ('<symbol>'),50,V
-offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,44,V
-other: # cannot write into rdonly_untrusted_mem,38,V
-"memory_bounds: invalid access to memory, mem_size=# off=# size=#",31,V
+"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",64,V
+offset_bounds: math between percpu_untrusted_ptr_ pointer and register with unbounded min value is not al,57,V
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),55,V
+other: # cannot write into rdonly_untrusted_mem,41,V
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",33,V
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",31,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg1,31,V
+btf_metadata: pointer store: stored value is not a BTF pointer,29,V
 codegen: unsupported argument ABI,29,V
-btf_metadata: pointer store: stored value is not a BTF pointer,27,V
-"memory_write_authority: write into map forbidden, value_size=# off=# size=#",27,V
-memory_bounds: access beyond BTF type bounds,26,V
-"memory_bounds: invalid access to map value, value_size=# off=# size=#",26,V
+memory_bounds: access beyond BTF type bounds,29,V
+"memory_write_authority: write into map forbidden, value_size=# off=# size=#",28,V
+types: checked NULL use: undefined pointer requires a defined source operand,23,V
 other: # is ptr_<type> invalid negative access: off=-#,22,V
-types: checked NULL use: undefined pointer requires a defined source operand,22,V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",21,V
 return_abi: At subprogram exit the register # is not a scalar value (ptr_),21,V
-"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg0,20,V
 pointer_provenance: Possibly NULL pointer passed to trusted arg2,18,V
 other: pointer store: stored value is untrusted or expired,17,V
 offset_bounds: value -# makes ptr_ pointer be out of bounds,15,V
 other: # is not a scalar,15,V
-field_authority: pointer store: field authority missing for func## type=# off=# size=#,12,U
-pointer_provenance: # invalid mem access '<symbol>',12,V
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,14,U
+pointer_provenance: # invalid mem access '<symbol>',14,V
 offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,11,V
 return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),9,V
 btf_metadata: pointer store: incompatible BTF pointee,7,V
@@ -53,15 +53,16 @@ return_abi: At subprogram exit the register # is not a scalar value (untrusted_p
 types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4,SC
 verifier_limit: The sequence of # jumps is too complex.,4,U
 btf_prototype: arg## scalar exceeds declared maximum #,3,V
+offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,3,V
 other: math between trusted_ptr_ pointer and # is not allowed,3,V
 other: pointer store: immediate is not a nullable null pointer,3,V
 pointer_provenance: # bitwise operator |= on pointer prohibited,3,V
 return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),3,V
+codegen: only small returns supported,2,V
 memory_bounds: access beyond the end of member cntr (mend:#) in struct p4_event_bind with off # size #,2,V
 "memory_bounds: invalid access to memory, mem_size=# off=-# size=#",2,V
 native-reconcile: unresolved compiler packet ABI at native boundary,2,V
 no_diagnostic,2,V
-offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,V
 "other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",2,V
 other: # pointer |= pointer prohibited,2,V
 "other: # type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",2,V
@@ -79,10 +80,10 @@ return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem_
 return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),2,V
 return_abi: At subprogram exit the register # is not a scalar value (scalar_or_null),2,V
 stack: invalid write to stack # off=# size=#,2,U
+btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,1,V
 btf_prototype: Arg## type UNION in <function>() is not supported yet.,1,V
 call_structure: recursive call,1,SC
 codegen: aggregate returns are not supported,1,V
-codegen: only small returns supported,1,V
 global_linkage: callback function not static,1,V
 instruction: last insn is not an exit or jmp,1,U
 lock_state: kernel function __wake_up_common_lock args## pointer type UNKNOWN  is not supported,1,U
@@ -91,6 +92,7 @@ memory_bounds: access beyond the end of member flags (mend:#) in struct kthread_
 memory_bounds: access beyond the end of member inv_weight (mend:#) in struct load_weight with off # size ,1,V
 memory_bounds: access beyond the end of member microcode (mend:#) in struct cpuinfo_x86 with off # size #,1,V
 memory_bounds: access beyond the end of member util_est (mend:#) in struct sched_avg with off # size #,1,V
+memory_bounds: access beyond the end of member wd_cpu (mend:#) in struct clocksource with off # size #,1,V
 offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,V
 offset_bounds: value -# makes trusted_ptr_ pointer be out of bounds,1,V
 other: # cannot write into rdonly_mem,1,V
@@ -105,7 +107,10 @@ other: kernel function _find_next_bit args## pointer type INT unsigned long is n
 other: kernel function bitmap_parselist args## pointer type INT unsigned long is not supported,1,V
 other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,1,V
 other: kernel function free_percpu args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function kstrtoll args## pointer type INT long long is not supported,1,V
+other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,1,V
 other: kernel function per_cpu_ptr_to_phys args## pointer type UNKNOWN  is not supported,1,V
+other: kernel function sized_strscpy args## pointer type INT char is not supported,1,V
 other: kernel function tlb_remove_table args## pointer type UNKNOWN  is not supported,1,V
 other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V
 other: math between mem pointer and # is not allowed,1,V
@@ -119,5 +124,6 @@ pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1
 stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U
 types: error: checked NULL use: arch_stack_walk_reliable: undefined pointer requires a defined so,1,U
 types: error: checked NULL use: rcutree_report_cpu_dead: undefined pointer requires a defined sou,1,V
+verifier_limit: BPF program is too large. Processed # insn,1,U
 codegen: unimplemented opcode,0,U
 dependency not compiled,0,P/U/V/SC (callees)

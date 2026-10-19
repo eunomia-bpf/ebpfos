@@ -32,7 +32,8 @@ class LaneUnion(unittest.TestCase):
                ('Raw source/control commands and outputs: results/u-write-once-final-20261019/. Captured source.','results/u-write-once-final-20261019'),
                ('Raw output was under results/retired-cohort/. Its analysis and extracts remain.','results/retired-cohort'),
                ('Raw output was under `results/retired-cohort/`; retired after push.','results/retired-cohort'),
-               ('Raw: `results/quoted/`.','results/quoted')]
+               ('Raw: `results/quoted/`.','results/quoted'),
+               ('Commands,raw compiler/KVM receipts and link outputs:results/u-storage-declarations-20261019/. The owned active tree is .build/example/.','results/u-storage-declarations-20261019')]
         for text,expected in cases:
             with self.subTest(text=text):self.assertEqual(coverage.raw_reference(text),expected)
         self.assertIsNone(coverage.raw_reference('An unrelated results/example/ path is not a raw citation.'))

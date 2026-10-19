@@ -6,28 +6,27 @@ missing_native_entry,native_symbol,79
 missing_native_entry,no_entry_trace_site,62
 entry_check,emit: native_register_limit,43
 entry_check,native-entry: emitted_native_contract_argument_2,42
-entry_check,emit: logical_argument_layout,37
 entry_check,native-entry: emitted_native_contract_result,32
-entry_check,emit: source_prototype_layout,31
 entry_check,emit: native_omits_used_formal,30
-entry_check,emit: poison_control,30
+entry_check,emit: poison_control,29
+entry_check,emit: source_prototype_layout,29
 entry_check,replacement_result_not_scalar_or_void,29
+entry_check,emit: logical_argument_layout,28
 entry_check,native-boundary: -6,16
 entry_check,native-entry: emitted_native_contract_argument_1,15
 entry_check,native-text-variants: 1,15
 runtime_refusal,runtime native kfunc is not registered for this compiled call,14
 linked,linked,8
 entry_check,emit: nonregister_argument,7
-entry_check,emit: physical_result_register,6
 runtime_refusal,R6 min value is outside of the allowed memory range,6
 entry_check,emit: argument_register_type,3
 entry_check,emit: logical_result_layout,3
 entry_check,emit: opaque_address_access,3
 runtime_refusal,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",3
 runtime_refusal,math between mem pointer and register with unbounded min value is not allowed,3
+entry_check,emit: physical_result_register,2
 entry_check,emit: no closed roots remain,1
 entry_check,emit: outer emit rc1; inner command rc0; root cause unresolved,1
-entry_check,emit: result_register_type,1
 entry_check,image-link: 7,1
 runtime_refusal,Attaching fexit/fsession/fmod_ret to __noreturn function 'kthread_complete_and_exit' is rejected.,1
 runtime_refusal,Attaching tracing programs to function 'migrate_disable' is rejected.,1

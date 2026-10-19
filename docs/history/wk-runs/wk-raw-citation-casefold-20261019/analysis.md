@@ -1,0 +1,5 @@
+# A lowercase raw citation hid two checked U links
+
+Raw: `results/wk-open-image-20261019T033119Z/raw-citation-casefold-before.json.gz` and`raw-citation-casefold-after.json.gz`;the paired host readback runs the previous b6f9a241a citation parser andthe repaired parser against actual named cohort tables. The source analysis already says “Commands,raw compiler/KVM receipts and link outputs:results/u-storage-declarations-20261019/.” Only lowercase `raw` was ignored. Parse that existing descriptive citation case-insensitively;retain all common current-image load/entry/byte/rollback/workload checks andall pending/refused sources. No source analysis edit ornew execution isclaimed.
+
+[Counts](counts.csv):3597→3599 linked names,+2/−0;[names](functions.csv) are pgprot2cachemode andvalid_phys_addr_range,owned byU. These restore existing checked links rather thannew admission orexecution credit. All29 host controls pass,including rejection of an unrelated results path. Zero compiler/KVM calls. The already published P cut contributes17 distinct links independently;the overall STATUS comparison uses its last distinct published set.

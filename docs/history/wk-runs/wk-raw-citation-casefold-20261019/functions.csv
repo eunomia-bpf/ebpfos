@@ -1,0 +1,3 @@
+function,lane,change,source_run,cause,new_compiler_calls,new_KVM_calls
+pgprot2cachemode,U,restored existing checked link,results/u-storage-declarations-20261019,valid lowercase raw compiler/KVM citation was ignored,0,0
+valid_phys_addr_range,U,restored existing checked link,results/u-storage-declarations-20261019,valid lowercase raw compiler/KVM citation was ignored,0,0
