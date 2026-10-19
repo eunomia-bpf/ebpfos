@@ -1,0 +1,267 @@
+function,module,status,active,native_retained,compiled_retained,matched_classes,native_class_median_ns,compiled_class_median_ns,delta_ns,ratio,pointer_mask
+__do_softirq,kernel,not active on this image,0,0,0,0,,,,,0
+__file_ref_put,fs,not active on this image,0,0,0,0,,,,,1
+__finish_swait,kernel/sched,matched sampled call classes,1,14,12,8,132.5,112.5,-20.0,0.8490566037735849,3
+__flush_tlb_all,arch/x86/mm,no completed compiled sample,1,0,0,0,,,,,0
+__kernfs_setattr,fs/kernfs,not active on this image,0,0,0,0,,,,,3
+__kthread_bind_mask,kernel,not active on this image,0,0,0,0,,,,,3
+__local_bh_enable_ip,kernel,no completed compiled sample,1,0,0,0,,,,,0
+__remove_shared_vm_struct,mm,not active on this image,0,0,0,0,,,,,3
+__set_cpus_allowed_ptr,kernel/sched,matched sampled call classes,1,16,15,10,1060.0,1472.5,412.5,1.3891509433962264,3
+__sysvec_call_function_single,arch/x86/kernel,matched sampled call classes,1,82,102,23,18120.5,19320,1199.5,1.0661957451505202,1
+__try_to_del_timer_sync,kernel/time,matched sampled call classes,1,130,145,16,180.0,170.0,-10.0,0.9444444444444444,1
+__vma_link_file,mm,not active on this image,0,0,0,0,,,,,3
+__x64_sys_arch_prctl,arch/x86/kernel,matched sampled call classes,1,307,341,22,235.0,260.0,25.0,1.1063829787234043,1
+__x64_sys_dup3,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_exit,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_exit_group,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fallocate,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fchown,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fdatasync,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_fsync,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_ftruncate,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getcpu,kernel,not active on this image,0,300,0,0,,,,,1
+__x64_sys_getegid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_geteuid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_getgid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_getgroups,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_getresgid,kernel,not active on this image,0,352,0,0,,,,,1
+__x64_sys_getresuid,kernel,not active on this image,0,306,0,0,,,,,1
+__x64_sys_getuid,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_ioperm,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_iopl,arch/x86/kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_mlock,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_mlock2,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_mmap,arch/x86,no common sampled input class,1,2,3,0,,,,,1
+__x64_sys_mprotect,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_mseal,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_munmap,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_pause,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_personality,kernel,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_pkey_mprotect,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_readahead,mm,not active on this image,0,0,0,0,,,,,1
+__x64_sys_restart_syscall,kernel,not active on this image,0,0,0,0,,,,,0
+__x64_sys_rseq,kernel,matched sampled call classes,1,335,327,21,100.0,100.0,0.0,1.0,1
+__x64_sys_rt_sigsuspend,kernel,not active on this image,0,35,0,0,,,,,1
+__x64_sys_sched_get_priority_max,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_sched_get_priority_min,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+__x64_sys_sched_getscheduler,kernel/sched,matched sampled call classes,1,9,9,3,140,80,-60,0.5714285714285714,1
+__x64_sys_setfsgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setfsuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setregid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setresgid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setresuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setreuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_settimeofday,kernel/time,not active on this image,0,0,0,0,,,,,1
+__x64_sys_setuid,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_sync_file_range,fs,not active on this image,0,0,0,0,,,,,1
+__x64_sys_tgkill,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_time,kernel/time,not active on this image,0,0,0,0,,,,,1
+__x64_sys_tkill,kernel,not active on this image,0,0,0,0,,,,,1
+__x64_sys_unshare,kernel,no completed compiled sample,1,0,0,0,,,,,1
+_raw_read_lock,kernel/locking,matched sampled call classes,1,1991,2007,39,40,40,0,1.0,1
+_raw_read_unlock,kernel/locking,matched sampled call classes,1,2068,2022,38,40.0,30.0,-10.0,0.75,1
+account_process_tick,kernel/sched,matched sampled call classes,1,881,902,98,100.0,130.0,30.0,1.3,1
+account_system_time,kernel/sched,no completed compiled sample,1,41,0,0,,,,,1
+activate_task,kernel/sched,not active on this image,0,0,0,0,,,,,3
+add_wait_queue,kernel/sched,matched sampled call classes,1,720,674,21,100.0,110,10.0,1.1,3
+amd_e400_c1e_apic_setup,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+apic_ack_irq,arch/x86,no completed compiled sample,1,0,0,0,,,,,1
+arch_align_stack,arch/x86/kernel,no common sampled input class,1,625,625,0,,,,,0
+arch_cpu_idle,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+arch_cpu_idle_exit,kernel/sched,matched sampled call classes,1,676,792,74,92.5,90.0,-2.5,0.972972972972973,0
+arch_cpu_idle_prepare,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+arch_pick_mmap_layout,arch/x86/mm,matched sampled call classes,1,295,309,24,220.0,240.0,20.0,1.0909090909090908,3
+arch_scale_freq_tick,arch/x86,matched sampled call classes,1,878,882,76,90.0,90.0,0.0,1.0,0
+arch_setup_new_exec,arch/x86/kernel,matched sampled call classes,1,352,322,23,100,90,-10,0.9,0
+atime_needs_update,fs,not active on this image,0,0,0,0,,,,,3
+avg_vruntime,kernel/sched,matched sampled call classes,1,2666,1647,64,40.0,72.5,32.5,1.8125,1
+balance_push_set,kernel/sched,matched sampled call classes,1,2,4,1,180,590,410,3.2777777777777777,0
+balance_stop,kernel/sched,no common sampled input class,1,7,1,0,,,,,7
+bpf_get_current_pid_tgid,kernel/bpf,matched sampled call classes,1,7737,7559,202,30.0,30.0,0.0,1.0,0
+bprm_stack_limits,fs,matched sampled call classes,1,304,319,22,90.0,120.0,30.0,1.3333333333333333,1
+build_open_flags,fs,not active on this image,0,0,0,0,,,,,3
+cache_ap_offline,arch/x86/kernel/cpu,no completed compiled sample,1,2,0,0,,,,,0
+calc_global_load,kernel/sched,matched sampled call classes,1,205,237,21,115.0,210,95.0,1.826086956521739,0
+calc_global_load_tick,kernel/sched,matched sampled call classes,1,882,892,87,90,115.0,25.0,1.2777777777777777,1
+call_function_single_prep_ipi,kernel/sched,matched sampled call classes,1,95,82,22,265.0,352.5,87.5,1.330188679245283,0
+can_vma_merge_left,mm,not active on this image,0,0,0,0,,,,,1
+can_vma_merge_right,mm,not active on this image,0,0,0,0,,,,,1
+chacha_permute,kernel-src/lib/crypto,matched sampled call classes,1,888,842,40,220.0,460.0,240.0,2.090909090909091,1
+check_same_owner,kernel/sched,no completed compiled sample,1,0,2,0,,,,,1
+choose_idle_cpu,kernel/sched,matched sampled call classes,1,115,148,30,100.0,337.5,237.5,3.375,2
+clear_inode,fs,not active on this image,0,0,0,0,,,,,1
+complete_all,kernel/sched,no common sampled input class,1,1,1,0,,,,,1
+complete_with_flags,kernel/sched,not active on this image,0,0,0,0,,,,,1
+core_kernel_text,kernel,not active on this image,0,0,0,0,,,,,0
+cpuhp_kick_ap,kernel,no completed compiled sample,1,0,3,0,,,,,2
+cputime_adjust,kernel/sched,matched sampled call classes,1,754,789,30,70.0,112.5,42.5,1.6071428571428572,15
+create_init_stack_vma,mm,not active on this image,0,0,0,0,,,,,7
+current_save_fsgs,arch/x86/kernel,matched sampled call classes,1,434,446,21,110,220,110,2.0,0
+d_flags_for_inode,fs,matched sampled call classes,1,1002,1010,32,70.0,85.0,15.0,1.2142857142857142,1
+d_op_flags,fs,matched sampled call classes,1,660,650,23,90.0,60.0,-30.0,0.6666666666666666,1
+deactivate_super,fs,matched sampled call classes,1,334,320,20,85.0,110.0,25.0,1.2941176470588236,1
+default_idle_call,kernel/sched,not active on this image,0,0,0,0,,,,,0
+default_send_IPI_single_phys,arch/x86,not active on this image,0,0,0,0,,,,,0
+dequeue_task_fair,kernel/sched,matched sampled call classes,1,1227,1254,78,1097.5,1405.0,307.5,1.2801822323462415,3
+dequeue_task_stop,kernel/sched,no common sampled input class,1,1,5,0,,,,,3
+disable_TSC,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+dl_server_stop,kernel/sched,no completed compiled sample,1,1,0,0,,,,,1
+dl_task_check_affinity,kernel/sched,no completed compiled sample,1,0,2,0,,,,,3
+do_proc_uint_conv_pipe_maxsz,fs,no completed compiled sample,1,0,0,0,,,,,11
+do_sched_yield,kernel/sched,not active on this image,0,0,0,0,,,,,0
+dput,fs,not active on this image,0,0,0,0,,,,,1
+drivers_autoprobe_store,drivers/base,not active on this image,0,0,0,0,,,,,3
+dup_mm_exe_file,kernel,matched sampled call classes,1,439,465,21,160,220,60,1.375,3
+end_local_APIC_setup,arch/x86/kernel/apic,not active on this image,0,0,0,0,,,,,0
+enqueue_task_stop,kernel/sched,matched sampled call classes,1,5,7,1,30,40,10,1.3333333333333333,3
+fault_in_kernel_space,arch/x86,matched sampled call classes,1,3116,3139,767,30,30,0,1.0,0
+finish_rcuwait,kernel/rcu,matched sampled call classes,1,5436,5309,87,30.0,30.0,0.0,1.0,1
+finish_swait,kernel/sched,matched sampled call classes,1,135,135,13,110.0,180.0,70.0,1.6363636363636365,3
+finish_wait,kernel/sched,matched sampled call classes,1,208,193,15,30,30.0,0.0,1.0,3
+flush_smp_call_function_queue,kernel,matched sampled call classes,1,190,196,30,110.0,110.0,0.0,1.0,0
+flush_tlb_batched_pending,mm,not active on this image,0,0,0,0,,,,,1
+fpstate_reset,arch/x86/kernel/fpu,matched sampled call classes,1,747,847,28,60.0,110.0,50.0,1.8333333333333333,1
+fpu__init_cpu_xstate,kernel-src/arch/x86/kernel/fpu,not active on this image,0,2,0,0,,,,,0
+futex_cleanup,kernel/futex,matched sampled call classes,1,755,741,24,175.0,207.5,32.5,1.1857142857142857,1
+futex_exec_release,kernel/futex,matched sampled call classes,1,337,317,23,865.0,930.0,65.0,1.0751445086705202,1
+futex_exit_release,kernel/futex,matched sampled call classes,1,466,439,23,735.0,850,115.0,1.1564625850340136,1
+generic_file_rw_checks,fs,not active on this image,0,0,0,0,,,,,3
+generic_update_time,fs,not active on this image,0,0,0,0,,,,,1
+generic_write_checks,fs,not active on this image,0,0,0,0,,,,,3
+get_next_ino,fs,matched sampled call classes,1,648,644,20,35.0,100.0,65.0,2.857142857142857,0
+get_rr_interval_fair,kernel/sched,matched sampled call classes,1,2,3,1,300,470,170,1.5666666666666667,3
+get_rr_interval_rt,kernel/sched,matched sampled call classes,1,8,14,2,150.0,685.0,535.0,4.566666666666666,3
+has_pid_permissions,fs/proc,not active on this image,0,0,0,0,,,,,3
+hrtimer_active,kernel/time,matched sampled call classes,1,50,50,16,135.0,397.5,262.5,2.9444444444444446,1
+init_scattered_cpuid_features,arch/x86/kernel/cpu,not active on this image,0,2,0,0,,,,,1
+inode_just_drop,fs,matched sampled call classes,1,1030,1028,33,30,30,0,1.0,1
+inode_update_time,fs,not active on this image,0,0,0,0,,,,,1
+intel_unlock_cpuid_leafs,arch/x86/kernel/cpu,no common sampled input class,1,1,1,0,,,,,1
+internal_add_timer,kernel/time,matched sampled call classes,1,144,130,16,120.0,180.0,60.0,1.5,3
+io_serial_in,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+io_serial_out,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+irq_enter_rcu,kernel,no completed compiled sample,1,0,0,0,,,,,0
+irq_fpu_usable,arch/x86,matched sampled call classes,1,174,180,20,100.0,110.0,10.0,1.1,0
+is_mergeable_anon_vma,mm,matched sampled call classes,1,1600,1632,41,100,190,90,1.9,1
+is_valid_gup_args,mm,not active on this image,0,0,0,0,,,,,7
+kernel_fpu_end,kernel-src/arch/x86/kernel/fpu,not active on this image,0,151,0,0,,,,,0
+kernfs_activate_one,fs/kernfs,not active on this image,0,0,0,0,,,,,1
+kernfs_active,fs/kernfs,matched sampled call classes,1,297,300,20,30.0,30.0,0.0,1.0,1
+ktime_expiry_to_cycles,kernel/time,no common sampled input class,1,842,879,0,,,,,4
+ktime_get_coarse_real_ts64_mg,kernel/time,matched sampled call classes,1,3926,3906,56,30.0,40.0,10.0,1.3333333333333333,1
+local_clock,kernel/sched,matched sampled call classes,1,5,5,3,130,730,600,5.615384615384615,0
+lock_vector_lock,arch/x86/kernel/apic,matched sampled call classes,1,2,3,1,330,450,120,1.3636363636363635,0
+lru_add_drain,mm,matched sampled call classes,1,748,724,30,925.25,992.5,67.25,1.072683058632802,0
+memalloc_apply_gfp_scope,mm,matched sampled call classes,1,38,50,9,55.0,90,35.0,1.6363636363636365,0
+migrate_task_rq_fair,kernel/sched,no common sampled input class,1,1,1,0,,,,,1
+mlock_drain_local,mm,not active on this image,0,0,0,0,,,,,0
+mlock_drain_remote,mm,not active on this image,0,0,0,0,,,,,0
+mmap_action_prepare,mm,not active on this image,0,0,0,0,,,,,1
+mmap_read_lock_maybe_expand,mm,not active on this image,0,0,0,0,,,,,3
+name_to_int,fs/proc,matched sampled call classes,1,329,332,20,115.0,400.0,285.0,3.4782608695652173,1
+native_send_call_func_single_ipi,arch/x86,not active on this image,0,0,0,0,,,,,0
+native_smp_send_reschedule,arch/x86,not active on this image,0,0,0,0,,,,,0
+need_active_balance,kernel/sched,no completed compiled sample,1,0,0,0,,,,,1
+noop_dirty_folio,mm,matched sampled call classes,1,693,712,20,52.5,50.0,-2.5,0.9523809523809523,3
+notify_cpu_starting,kernel,no common sampled input class,1,1,1,0,,,,,0
+pcpu_block_update,mm,no common sampled input class,1,2294,2319,0,,,,,1
+pcpu_next_fit_region,mm,matched sampled call classes,1,787,779,32,90.0,390.0,300.0,4.333333333333333,25
+pcpu_next_md_free_region,mm,matched sampled call classes,1,5,4,3,35.0,410.0,375.0,11.714285714285714,7
+perf_event_validate_size,whole-image prefix admission gains,no completed compiled sample,1,0,0,0,,,,,1
+perf_swevent_overflow,kernel/events,not active on this image,0,0,0,0,,,,,13
+pid_child_should_wake,kernel,matched sampled call classes,1,372,363,20,150.0,140.0,-10.0,0.9333333333333333,3
+pid_delete_dentry,fs/proc,matched sampled call classes,1,482,440,22,85.0,145.0,60.0,1.7058823529411764,1
+pipe_lock,fs,not active on this image,0,0,0,0,,,,,1
+pipe_unlock,fs,not active on this image,0,0,0,0,,,,,1
+place_entity,kernel/sched,matched sampled call classes,1,866,900,88,507.5,192.5,-315.0,0.3793103448275862,3
+post_init_entity_util_avg,kernel/sched,matched sampled call classes,1,459,429,21,90,190.0,100.0,2.111111111111111,1
+prb_next_seq,kernel/printk,no completed compiled sample,1,0,0,0,,,,,1
+preempt_schedule_irq,kernel/sched,no completed compiled sample,1,1,0,0,,,,,0
+prepare_to_swait_event,kernel/sched,matched sampled call classes,1,244,253,18,115.0,220.0,105.0,1.9130434782608696,3
+prepare_to_wait_event,kernel/sched,matched sampled call classes,1,191,217,13,40,50,10,1.25,3
+prio_changed_fair,kernel/sched,matched sampled call classes,1,9,12,3,100,40,-60,0.4,3
+prio_changed_stop,kernel/sched,no common sampled input class,1,2,1,0,,,,,3
+proc_tgid_stat,fs/proc,not active on this image,0,0,0,0,,,,,15
+ptrace_may_access,kernel,matched sampled call classes,1,456,491,23,120.0,130.0,10.0,1.0833333333333333,1
+push_rt_tasks,kernel/sched,matched sampled call classes,1,181,167,9,50,50,0,1.0,1
+put_pipe_info,fs,not active on this image,0,0,0,0,,,,,3
+put_prev_task_idle,kernel/sched,matched sampled call classes,1,165,166,29,140,150,10,1.0714285714285714,7
+random_online_cpu,drivers/char,no completed compiled sample,1,0,2,0,,,,,0
+randomize_page,mm,matched sampled call classes,1,348,313,22,100.0,135.0,35.0,1.35,0
+randomize_stack_top,mm,matched sampled call classes,1,326,350,21,120,100.0,-20.0,0.8333333333333334,0
+raw_irqentry_exit_cond_resched,kernel/entry,matched sampled call classes,1,1675,1704,51,40,90.0,50.0,2.25,0
+rcu_core_si,kernel/rcu,matched sampled call classes,1,1625,1545,71,1150.0,1405.0,255.0,1.2217391304347827,0
+rcu_gp_slow,kernel/rcu,matched sampled call classes,1,322,327,18,30.0,40.0,10.0,1.3333333333333333,0
+rcu_gpnum_ovf,kernel/rcu,matched sampled call classes,1,574,547,69,100,135.0,35.0,1.35,3
+rcu_is_cpu_rrupt_from_idle,kernel/rcu,matched sampled call classes,1,2078,2242,119,30,30.0,0.0,1.0,0
+read_null,drivers/char,no completed compiled sample,1,0,0,0,,,,,11
+recalc_sigpending_tsk,kernel,matched sampled call classes,1,1623,1608,22,30.0,40.0,10.0,1.3333333333333333,1
+rq_offline_fair,kernel/sched,matched sampled call classes,1,11,11,6,30.0,40.0,10.0,1.3333333333333333,1
+rq_online_fair,kernel/sched,matched sampled call classes,1,14,17,7,30,50.0,20.0,1.6666666666666667,1
+rw_verify_area,fs,not active on this image,0,0,0,0,,,,,6
+sched_balance_trigger,kernel/sched,matched sampled call classes,1,874,890,87,100.0,150,50.0,1.5,1
+sched_clock,arch/x86/kernel,not active on this image,0,0,0,0,,,,,0
+sched_clock_cpu,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+sched_clock_tick,kernel/sched,no completed compiled sample,1,0,0,0,,,,,0
+sched_cpu_starting,kernel/sched,no completed compiled sample,1,2,0,0,,,,,0
+schedule,kernel/sched,matched sampled call classes,1,1872,1874,31,330.0,340.0,10.0,1.0303030303030303,0
+sd_degenerate,kernel/sched,matched sampled call classes,1,20,17,8,32.5,42.5,10.0,1.3076923076923077,1
+set_cpu_online,kernel,matched sampled call classes,1,2,1,1,540,590,50,1.0925925925925926,0
+set_cpus_allowed_common,kernel/sched,matched sampled call classes,1,11,4,2,40.0,575.0,535.0,14.375,3
+set_cpus_allowed_fair,kernel/sched,matched sampled call classes,1,9,10,5,665.0,40.0,-625.0,0.06015037593984962,3
+set_dumpable,fs,matched sampled call classes,1,317,335,22,100.0,110.0,10.0,1.1,1
+set_next_task_idle,kernel/sched,matched sampled call classes,1,168,189,32,100.0,130.0,30.0,1.3,3
+set_next_task_stop,kernel/sched,no common sampled input class,1,2,8,0,,,,,3
+set_normalized_timespec64,kernel/time,no common sampled input class,1,2332,2237,0,,,,,1
+set_task_cpu,kernel/sched,not active on this image,0,0,0,0,,,,,1
+shmem_truncate_range,mm,matched sampled call classes,1,688,673,30,920.25,937.5,17.25,1.0187449062754685,1
+sigaction_compat_abi,kernel,matched sampled call classes,1,867,883,43,30,30.0,0.0,1.0,3
+siginfo_layout,kernel,not active on this image,0,30,0,0,,,,,0
+signal_setup_done,kernel,matched sampled call classes,1,227,217,10,275.0,345.0,70.0,1.2545454545454546,2
+signal_wake_up_state,kernel,matched sampled call classes,1,271,252,10,3275.5,3815.25,539.75,1.1647840024423752,1
+slub_cpu_dead,mm,not active on this image,0,0,0,0,,,,,0
+slub_cpu_setup,mm,not active on this image,0,0,0,0,,,,,0
+swake_up_one,kernel/sched,matched sampled call classes,1,91,87,21,44361,31531.0,-12830.0,0.7107819931922184,1
+switching_from_fair,kernel/sched,not active on this image,0,0,0,0,,,,,3
+sync_lazytime,fs,not active on this image,0,0,0,0,,,,,1
+task_dead_fair,kernel/sched,matched sampled call classes,1,446,448,21,120,180.0,60.0,1.5,1
+task_fork_fair,kernel/sched,matched sampled call classes,1,421,477,21,100,130,30,1.3,1
+task_tick_idle,kernel/sched,matched sampled call classes,1,668,669,70,137.5,170.0,32.5,1.2363636363636363,3
+task_tick_stop,kernel/sched,no completed compiled sample,1,2,0,0,,,,,3
+task_woken_rt,kernel/sched,matched sampled call classes,1,14,22,4,80.0,80.0,0.0,1.0,3
+tick_handle_periodic,kernel/time,matched sampled call classes,1,852,922,82,20826.0,22180.75,1354.75,1.0650508979160664,1
+tick_nohz_user_enter_prepare,arch/x86/entry,not active on this image,0,0,0,0,,,,,0
+tnum_step,kernel/bpf,not active on this image,0,0,0,0,,,,,0
+topology_is_visible,drivers/base,matched sampled call classes,1,11,4,2,65.0,350.0,285.0,5.384615384615385,3
+truncate_inode_pages_final,mm,matched sampled call classes,1,613,669,23,40.0,45.0,5.0,1.125,1
+ttwu_queue_wakelist,kernel/sched,matched sampled call classes,1,438,449,65,120,145.0,25.0,1.2083333333333333,1
+tty_lock,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_lock_interruptible,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_port_default_wakeup,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+tty_unlock,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_unlock_slave,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_unthrottle,drivers/tty,not active on this image,0,0,0,0,,,,,1
+tty_write_lock,drivers/tty,not active on this image,0,0,0,0,,,,,1
+uart_flush_chars,drivers/tty,no completed compiled sample,1,0,0,0,,,,,1
+unlock_vector_lock,arch/x86/kernel/apic,no completed compiled sample,1,0,3,0,,,,,0
+update_curr_fair,kernel/sched,matched sampled call classes,1,307,287,10,165.0,180.0,15.0,1.0909090909090908,1
+update_curr_idle,kernel/sched,no common sampled input class,1,1,1,0,,,,,1
+update_deadline,kernel/sched,matched sampled call classes,1,3326,3276,79,30,30,0,1.0,3
+update_other_load_avgs,kernel/sched,matched sampled call classes,1,151,133,35,360,340.0,-20.0,0.9444444444444444,1
+update_per_cpu_data_slice_size,drivers/base,not active on this image,0,0,0,0,,,,,4
+update_process_times,kernel/time,matched sampled call classes,1,915,869,96,6992.5,7607.75,615.25,1.0879871290668572,0
+update_rq_clock,kernel/sched,matched sampled call classes,1,4582,4672,123,130,185.0,55.0,1.4230769230769231,1
+update_spec_ctrl,kernel-src/arch/x86/kernel/cpu,not active on this image,0,0,0,0,,,,,0
+update_vsyscall,kernel/time,matched sampled call classes,1,211,227,23,140,460,320,3.2857142857142856,1
+uprobe_munmap,kernel/events,matched sampled call classes,1,3558,3506,185,30,30.0,0.0,1.0,1
+vfs_statx_path,fs,matched sampled call classes,1,341,340,23,180,270,90,1.5,5
+vm_stat_account,mm,matched sampled call classes,1,3900,3912,255,35.0,40.0,5.0,1.1428571428571428,1
+vm_unmapped_area,mm,matched sampled call classes,1,339,312,25,320,340,20,1.0625,1
+vmstat_cpu_down_prep,mm,not active on this image,0,0,0,0,,,,,0
+vruntime_eligible,kernel/sched,no common sampled input class,1,3029,3102,0,,,,,1
+wakeup_preempt_idle,kernel/sched,matched sampled call classes,1,184,189,35,250.0,240,-10.0,0.96,3
+workingset_activation,mm,matched sampled call classes,1,916,963,35,60.0,80,20.0,1.3333333333333333,1
+write_full,drivers/char,no completed compiled sample,1,0,0,0,,,,,11
+write_null,drivers/char,no completed compiled sample,1,0,0,0,,,,,11

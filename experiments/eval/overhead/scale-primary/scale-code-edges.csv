@@ -1,0 +1,317 @@
+function,repeat,arm,form,address,instruction,target,native_boundary,loop_check,outlined_loop_group
+tick_handle_periodic,repeat-00,compiled-observed,native,0xffffffff812b7c14,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-00,compiled-observed,native,0xffffffff812b7c2e,call   ffffffff812b7940 <clockevents_program_event>,clockevents_program_event,0,0,0
+tick_handle_periodic,repeat-00,compiled-observed,native,0xffffffff812b7c37,call   ffffffff812b7dc0 <timekeeping_valid_for_hres>,timekeeping_valid_for_hres,0,0,0
+tick_handle_periodic,repeat-00,compiled-observed,native,0xffffffff812b7c42,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-00,compiled-observed,compiled,0xffffffffa0083061,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-00,compiled-observed,compiled,0xffffffffa008307d,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-00,compiled-observed,compiled,0xffffffffa008308d,call   0xffffffff812b7dc0,timekeeping_valid_for_hres,1,0,0
+tick_handle_periodic,repeat-00,compiled-observed,compiled,0xffffffffa0083099,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-00,compiled-observed,compiled,0xffffffffa00830a6,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-00,compiled-observed,compiled,0xffffffffa00830c8,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+tick_handle_periodic,repeat-00,compiled-plain,native,0xffffffff812b7c14,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-00,compiled-plain,native,0xffffffff812b7c2e,call   ffffffff812b7940 <clockevents_program_event>,clockevents_program_event,0,0,0
+tick_handle_periodic,repeat-00,compiled-plain,native,0xffffffff812b7c37,call   ffffffff812b7dc0 <timekeeping_valid_for_hres>,timekeeping_valid_for_hres,0,0,0
+tick_handle_periodic,repeat-00,compiled-plain,native,0xffffffff812b7c42,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-00,compiled-plain,compiled,0xffffffffa002d9a1,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-00,compiled-plain,compiled,0xffffffffa002d9bd,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-00,compiled-plain,compiled,0xffffffffa002d9cd,call   0xffffffff812b7dc0,timekeeping_valid_for_hres,1,0,0
+tick_handle_periodic,repeat-00,compiled-plain,compiled,0xffffffffa002d9d9,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-00,compiled-plain,compiled,0xffffffffa002d9e6,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-00,compiled-plain,compiled,0xffffffffa002da08,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+tick_handle_periodic,repeat-01,compiled-observed,native,0xffffffff812b7c14,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-01,compiled-observed,native,0xffffffff812b7c2e,call   ffffffff812b7940 <clockevents_program_event>,clockevents_program_event,0,0,0
+tick_handle_periodic,repeat-01,compiled-observed,native,0xffffffff812b7c37,call   ffffffff812b7dc0 <timekeeping_valid_for_hres>,timekeeping_valid_for_hres,0,0,0
+tick_handle_periodic,repeat-01,compiled-observed,native,0xffffffff812b7c42,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-01,compiled-observed,compiled,0xffffffffa0083165,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-01,compiled-observed,compiled,0xffffffffa0083181,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-01,compiled-observed,compiled,0xffffffffa0083191,call   0xffffffff812b7dc0,timekeeping_valid_for_hres,1,0,0
+tick_handle_periodic,repeat-01,compiled-observed,compiled,0xffffffffa008319d,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-01,compiled-observed,compiled,0xffffffffa00831aa,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-01,compiled-observed,compiled,0xffffffffa00831cc,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+tick_handle_periodic,repeat-01,compiled-plain,native,0xffffffff812b7c14,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-01,compiled-plain,native,0xffffffff812b7c2e,call   ffffffff812b7940 <clockevents_program_event>,clockevents_program_event,0,0,0
+tick_handle_periodic,repeat-01,compiled-plain,native,0xffffffff812b7c37,call   ffffffff812b7dc0 <timekeeping_valid_for_hres>,timekeeping_valid_for_hres,0,0,0
+tick_handle_periodic,repeat-01,compiled-plain,native,0xffffffff812b7c42,call   ffffffff812b7d50 <tick_periodic>,tick_periodic,0,0,0
+tick_handle_periodic,repeat-01,compiled-plain,compiled,0xffffffffa002d9a1,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-01,compiled-plain,compiled,0xffffffffa002d9bd,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-01,compiled-plain,compiled,0xffffffffa002d9cd,call   0xffffffff812b7dc0,timekeeping_valid_for_hres,1,0,0
+tick_handle_periodic,repeat-01,compiled-plain,compiled,0xffffffffa002d9d9,call   0xffffffff812b7d50,tick_periodic,1,0,0
+tick_handle_periodic,repeat-01,compiled-plain,compiled,0xffffffffa002d9e6,call   0xffffffff812b7940,clockevents_program_event,1,0,0
+tick_handle_periodic,repeat-01,compiled-plain,compiled,0xffffffffa002da08,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+__sysvec_call_function_single,repeat-00,compiled-observed,native,0xffffffff813e3ae9,call   ffffffff816344e8 <__SCT__apic_call_eoi>,__SCT__apic_call_eoi,0,0,0
+__sysvec_call_function_single,repeat-00,compiled-observed,native,0xffffffff813e3b03,call   ffffffff812334a0 <__flush_smp_call_function_queue>,__flush_smp_call_function_queue,0,0,0
+__sysvec_call_function_single,repeat-00,compiled-observed,native,0xffffffff813e3b16,call   ffffffff8161bea0 <__do_trace_call_function_single_entry>,__do_trace_call_function_single_entry,0,0,0
+__sysvec_call_function_single,repeat-00,compiled-observed,compiled,0xffffffffa0003e69,call   0xffffffff816344e8,__SCT__apic_call_eoi,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-observed,compiled,0xffffffffa0003ea4,call   0xffffffff81345e57,__ebpfos_native_abi___do_trace_call_function_single_entry,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-observed,compiled,0xffffffffa0003ece,call   0xffffffff812334a0,__flush_smp_call_function_queue,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-observed,compiled,0xffffffffa0003f09,call   0xffffffff8136d0b0,__ebpfos_native_abi___do_trace_call_function_single_exit,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,native,0xffffffff813e3ae9,call   ffffffff816344e8 <__SCT__apic_call_eoi>,__SCT__apic_call_eoi,0,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,native,0xffffffff813e3b03,call   ffffffff812334a0 <__flush_smp_call_function_queue>,__flush_smp_call_function_queue,0,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,native,0xffffffff813e3b16,call   ffffffff8161bea0 <__do_trace_call_function_single_entry>,__do_trace_call_function_single_entry,0,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,compiled,0xffffffffa00013f5,call   0xffffffff816344e8,__SCT__apic_call_eoi,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,compiled,0xffffffffa0001430,call   0xffffffff81345e57,__ebpfos_native_abi___do_trace_call_function_single_entry,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,compiled,0xffffffffa000145a,call   0xffffffff812334a0,__flush_smp_call_function_queue,1,0,0
+__sysvec_call_function_single,repeat-00,compiled-plain,compiled,0xffffffffa0001495,call   0xffffffff8136d0b0,__ebpfos_native_abi___do_trace_call_function_single_exit,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,native,0xffffffff813e3ae9,call   ffffffff816344e8 <__SCT__apic_call_eoi>,__SCT__apic_call_eoi,0,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,native,0xffffffff813e3b03,call   ffffffff812334a0 <__flush_smp_call_function_queue>,__flush_smp_call_function_queue,0,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,native,0xffffffff813e3b16,call   ffffffff8161bea0 <__do_trace_call_function_single_entry>,__do_trace_call_function_single_entry,0,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,compiled,0xffffffffa0003e6d,call   0xffffffff816344e8,__SCT__apic_call_eoi,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,compiled,0xffffffffa0003ea8,call   0xffffffff81345e57,__ebpfos_native_abi___do_trace_call_function_single_entry,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,compiled,0xffffffffa0003ed2,call   0xffffffff812334a0,__flush_smp_call_function_queue,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-observed,compiled,0xffffffffa0003f0d,call   0xffffffff8136d0b0,__ebpfos_native_abi___do_trace_call_function_single_exit,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,native,0xffffffff813e3ae9,call   ffffffff816344e8 <__SCT__apic_call_eoi>,__SCT__apic_call_eoi,0,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,native,0xffffffff813e3b03,call   ffffffff812334a0 <__flush_smp_call_function_queue>,__flush_smp_call_function_queue,0,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,native,0xffffffff813e3b16,call   ffffffff8161bea0 <__do_trace_call_function_single_entry>,__do_trace_call_function_single_entry,0,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,compiled,0xffffffffa00013ed,call   0xffffffff816344e8,__SCT__apic_call_eoi,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,compiled,0xffffffffa0001428,call   0xffffffff81345e57,__ebpfos_native_abi___do_trace_call_function_single_entry,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,compiled,0xffffffffa0001452,call   0xffffffff812334a0,__flush_smp_call_function_queue,1,0,0
+__sysvec_call_function_single,repeat-01,compiled-plain,compiled,0xffffffffa000148d,call   0xffffffff8136d0b0,__ebpfos_native_abi___do_trace_call_function_single_exit,1,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7e99,call   ffffffff812b7f20 <account_process_tick>,account_process_tick,0,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7ea6,call   ffffffff812b7fb0 <hrtimer_run_queues>,hrtimer_run_queues,0,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7ed9,call   ffffffff812b8130 <rcu_sched_clock_irq>,rcu_sched_clock_irq,0,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7eec,call   ffffffff812b84c0 <irq_work_tick>,irq_work_tick,0,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7ef4,jmp    ffffffff812b8510 <sched_tick>,sched_tick,0,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7f0d,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-00,compiled-observed,native,0xffffffff812b7f19,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d7c3,call   0xffffffff812b7f20,account_process_tick,1,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d7de,call   0xffffffff812b7fb0,hrtimer_run_queues,1,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d8b6,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d8e8,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d911,call   0xffffffff812b8130,rcu_sched_clock_irq,1,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d92f,call   0xffffffff812b84c0,irq_work_tick,1,0,0
+update_process_times,repeat-00,compiled-observed,compiled,0xffffffffa008d934,call   0xffffffff812b8510,sched_tick,1,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7e99,call   ffffffff812b7f20 <account_process_tick>,account_process_tick,0,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7ea6,call   ffffffff812b7fb0 <hrtimer_run_queues>,hrtimer_run_queues,0,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7ed9,call   ffffffff812b8130 <rcu_sched_clock_irq>,rcu_sched_clock_irq,0,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7eec,call   ffffffff812b84c0 <irq_work_tick>,irq_work_tick,0,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7ef4,jmp    ffffffff812b8510 <sched_tick>,sched_tick,0,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7f0d,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-00,compiled-plain,native,0xffffffff812b7f19,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa003153f,call   0xffffffff812b7f20,account_process_tick,1,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa003155a,call   0xffffffff812b7fb0,hrtimer_run_queues,1,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa0031632,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa0031664,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa003168d,call   0xffffffff812b8130,rcu_sched_clock_irq,1,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa00316ab,call   0xffffffff812b84c0,irq_work_tick,1,0,0
+update_process_times,repeat-00,compiled-plain,compiled,0xffffffffa00316b0,call   0xffffffff812b8510,sched_tick,1,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7e99,call   ffffffff812b7f20 <account_process_tick>,account_process_tick,0,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7ea6,call   ffffffff812b7fb0 <hrtimer_run_queues>,hrtimer_run_queues,0,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7ed9,call   ffffffff812b8130 <rcu_sched_clock_irq>,rcu_sched_clock_irq,0,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7eec,call   ffffffff812b84c0 <irq_work_tick>,irq_work_tick,0,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7ef4,jmp    ffffffff812b8510 <sched_tick>,sched_tick,0,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7f0d,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-01,compiled-observed,native,0xffffffff812b7f19,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d837,call   0xffffffff812b7f20,account_process_tick,1,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d852,call   0xffffffff812b7fb0,hrtimer_run_queues,1,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d92a,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d95c,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d985,call   0xffffffff812b8130,rcu_sched_clock_irq,1,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d9a3,call   0xffffffff812b84c0,irq_work_tick,1,0,0
+update_process_times,repeat-01,compiled-observed,compiled,0xffffffffa008d9a8,call   0xffffffff812b8510,sched_tick,1,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7e99,call   ffffffff812b7f20 <account_process_tick>,account_process_tick,0,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7ea6,call   ffffffff812b7fb0 <hrtimer_run_queues>,hrtimer_run_queues,0,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7ed9,call   ffffffff812b8130 <rcu_sched_clock_irq>,rcu_sched_clock_irq,0,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7eec,call   ffffffff812b84c0 <irq_work_tick>,irq_work_tick,0,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7ef4,jmp    ffffffff812b8510 <sched_tick>,sched_tick,0,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7f0d,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-01,compiled-plain,native,0xffffffff812b7f19,call   ffffffff81216ea0 <__do_trace_softirq_raise>,__do_trace_softirq_raise,0,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa0031537,call   0xffffffff812b7f20,account_process_tick,1,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa0031552,call   0xffffffff812b7fb0,hrtimer_run_queues,1,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa003162a,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa003165c,call   0xffffffff81216ea0,__do_trace_softirq_raise,1,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa0031685,call   0xffffffff812b8130,rcu_sched_clock_irq,1,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa00316a3,call   0xffffffff812b84c0,irq_work_tick,1,0,0
+update_process_times,repeat-01,compiled-plain,compiled,0xffffffffa00316a8,call   0xffffffff812b8510,sched_tick,1,0,0
+local_clock,repeat-00,compiled-observed,native,0xffffffff812405f0,call   ffffffff81629770 <local_clock_noinstr>,local_clock_noinstr,0,0,0
+local_clock,repeat-00,compiled-observed,native,0xffffffff812405ff,call   ffffffff81202150 <preempt_schedule_notrace_thunk>,preempt_schedule_notrace_thunk,0,0,0
+local_clock,repeat-00,compiled-observed,compiled,0xffffffffa004469f,call   0xffffffff81629770,local_clock_noinstr,1,0,0
+local_clock,repeat-00,compiled-observed,compiled,0xffffffffa00446d3,call   0xffffffff81202150,preempt_schedule_notrace_thunk,1,0,0
+local_clock,repeat-00,compiled-plain,native,0xffffffff812405f0,call   ffffffff81629770 <local_clock_noinstr>,local_clock_noinstr,0,0,0
+local_clock,repeat-00,compiled-plain,native,0xffffffff812405ff,call   ffffffff81202150 <preempt_schedule_notrace_thunk>,preempt_schedule_notrace_thunk,0,0,0
+local_clock,repeat-00,compiled-plain,compiled,0xffffffffa0018eb3,call   0xffffffff81629770,local_clock_noinstr,1,0,0
+local_clock,repeat-00,compiled-plain,compiled,0xffffffffa0018ee7,call   0xffffffff81202150,preempt_schedule_notrace_thunk,1,0,0
+local_clock,repeat-01,compiled-observed,native,0xffffffff812405f0,call   ffffffff81629770 <local_clock_noinstr>,local_clock_noinstr,0,0,0
+local_clock,repeat-01,compiled-observed,native,0xffffffff812405ff,call   ffffffff81202150 <preempt_schedule_notrace_thunk>,preempt_schedule_notrace_thunk,0,0,0
+local_clock,repeat-01,compiled-observed,compiled,0xffffffffa004974b,call   0xffffffff81629770,local_clock_noinstr,1,0,0
+local_clock,repeat-01,compiled-observed,compiled,0xffffffffa004977f,call   0xffffffff81202150,preempt_schedule_notrace_thunk,1,0,0
+local_clock,repeat-01,compiled-plain,native,0xffffffff812405f0,call   ffffffff81629770 <local_clock_noinstr>,local_clock_noinstr,0,0,0
+local_clock,repeat-01,compiled-plain,native,0xffffffff812405ff,call   ffffffff81202150 <preempt_schedule_notrace_thunk>,preempt_schedule_notrace_thunk,0,0,0
+local_clock,repeat-01,compiled-plain,compiled,0xffffffffa0018eaf,call   0xffffffff81629770,local_clock_noinstr,1,0,0
+local_clock,repeat-01,compiled-plain,compiled,0xffffffffa0018ee3,call   0xffffffff81202150,preempt_schedule_notrace_thunk,1,0,0
+signal_wake_up_state,repeat-00,compiled-observed,native,0xffffffff8122c406,call   ffffffff8120ed70 <try_to_wake_up>,try_to_wake_up,0,0,0
+signal_wake_up_state,repeat-00,compiled-observed,native,0xffffffff8122c415,jmp    ffffffff8122c4e0 <kick_process>,kick_process,0,0,0
+signal_wake_up_state,repeat-00,compiled-observed,compiled,0xffffffffa0078b14,call   0xffffffff8120ed70,try_to_wake_up,1,0,0
+signal_wake_up_state,repeat-00,compiled-observed,compiled,0xffffffffa0078b20,call   0xffffffff8122c4e0,kick_process,1,0,0
+signal_wake_up_state,repeat-00,compiled-plain,native,0xffffffff8122c406,call   ffffffff8120ed70 <try_to_wake_up>,try_to_wake_up,0,0,0
+signal_wake_up_state,repeat-00,compiled-plain,native,0xffffffff8122c415,jmp    ffffffff8122c4e0 <kick_process>,kick_process,0,0,0
+signal_wake_up_state,repeat-00,compiled-plain,compiled,0xffffffffa002bb14,call   0xffffffff8120ed70,try_to_wake_up,1,0,0
+signal_wake_up_state,repeat-00,compiled-plain,compiled,0xffffffffa002bb20,call   0xffffffff8122c4e0,kick_process,1,0,0
+signal_wake_up_state,repeat-01,compiled-observed,native,0xffffffff8122c406,call   ffffffff8120ed70 <try_to_wake_up>,try_to_wake_up,0,0,0
+signal_wake_up_state,repeat-01,compiled-observed,native,0xffffffff8122c415,jmp    ffffffff8122c4e0 <kick_process>,kick_process,0,0,0
+signal_wake_up_state,repeat-01,compiled-observed,compiled,0xffffffffa0079b58,call   0xffffffff8120ed70,try_to_wake_up,1,0,0
+signal_wake_up_state,repeat-01,compiled-observed,compiled,0xffffffffa0079b64,call   0xffffffff8122c4e0,kick_process,1,0,0
+signal_wake_up_state,repeat-01,compiled-plain,native,0xffffffff8122c406,call   ffffffff8120ed70 <try_to_wake_up>,try_to_wake_up,0,0,0
+signal_wake_up_state,repeat-01,compiled-plain,native,0xffffffff8122c415,jmp    ffffffff8122c4e0 <kick_process>,kick_process,0,0,0
+signal_wake_up_state,repeat-01,compiled-plain,compiled,0xffffffffa002bb18,call   0xffffffff8120ed70,try_to_wake_up,1,0,0
+signal_wake_up_state,repeat-01,compiled-plain,compiled,0xffffffffa002bb24,call   0xffffffff8122c4e0,kick_process,1,0,0
+set_cpus_allowed_common,repeat-00,compiled-observed,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-00,compiled-observed,compiled,0xffffffffa0073f86,jmp    0xffffffffa0074074,0xffffffffa0074074,0,0,0
+set_cpus_allowed_common,repeat-00,compiled-plain,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-00,compiled-plain,compiled,0xffffffffa0028cf2,jmp    0xffffffffa0028de0,0xffffffffa0028de0,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-observed,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-observed,compiled,0xffffffffa00740de,jmp    0xffffffffa00741cc,0xffffffffa00741cc,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-plain,native,0xffffffff81260a94,call   ffffffff81206f40 <__sw_hweight64>,__sw_hweight64,0,0,0
+set_cpus_allowed_common,repeat-01,compiled-plain,compiled,0xffffffffa0028cca,jmp    0xffffffffa0028db8,0xffffffffa0028db8,0,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-observed,native,0xffffffff81279d87,call   ffffffff81222580 <_task_rq_lock>,_task_rq_lock,0,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-observed,native,0xffffffff81279dcc,call   ffffffff81279de0 <__set_cpus_allowed_ptr_locked>,__set_cpus_allowed_ptr_locked,0,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-observed,compiled,0xffffffffa0002ed5,call   0xffffffff81222580,_task_rq_lock,1,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-observed,compiled,0xffffffffa0002f93,call   0xffffffff81279de0,__set_cpus_allowed_ptr_locked,1,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-plain,native,0xffffffff81279d87,call   ffffffff81222580 <_task_rq_lock>,_task_rq_lock,0,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-plain,native,0xffffffff81279dcc,call   ffffffff81279de0 <__set_cpus_allowed_ptr_locked>,__set_cpus_allowed_ptr_locked,0,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-plain,compiled,0xffffffffa0000f11,call   0xffffffff81222580,_task_rq_lock,1,0,0
+__set_cpus_allowed_ptr,repeat-00,compiled-plain,compiled,0xffffffffa0000fcf,call   0xffffffff81279de0,__set_cpus_allowed_ptr_locked,1,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-observed,native,0xffffffff81279d87,call   ffffffff81222580 <_task_rq_lock>,_task_rq_lock,0,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-observed,native,0xffffffff81279dcc,call   ffffffff81279de0 <__set_cpus_allowed_ptr_locked>,__set_cpus_allowed_ptr_locked,0,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-observed,compiled,0xffffffffa0002ed1,call   0xffffffff81222580,_task_rq_lock,1,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-observed,compiled,0xffffffffa0002f8f,call   0xffffffff81279de0,__set_cpus_allowed_ptr_locked,1,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-plain,native,0xffffffff81279d87,call   ffffffff81222580 <_task_rq_lock>,_task_rq_lock,0,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-plain,native,0xffffffff81279dcc,call   ffffffff81279de0 <__set_cpus_allowed_ptr_locked>,__set_cpus_allowed_ptr_locked,0,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-plain,compiled,0xffffffffa0000f0d,call   0xffffffff81222580,_task_rq_lock,1,0,0
+__set_cpus_allowed_ptr,repeat-01,compiled-plain,compiled,0xffffffffa0000fcb,call   0xffffffff81279de0,__set_cpus_allowed_ptr_locked,1,0,0
+balance_push_set,repeat-00,compiled-observed,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-00,compiled-observed,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001ab99,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001aba7,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001abdd,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001ac42,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-00,compiled-observed,compiled,0xffffffffa001ac57,call   0xffffffff816289a0,native_irq_enable,1,0,0
+balance_push_set,repeat-00,compiled-plain,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-00,compiled-plain,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008bd1,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008bdf,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008c15,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008c7a,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-00,compiled-plain,compiled,0xffffffffa0008c8f,call   0xffffffff816289a0,native_irq_enable,1,0,0
+balance_push_set,repeat-01,compiled-observed,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-01,compiled-observed,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001abbd,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001abcb,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001ac01,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001ac66,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-01,compiled-observed,compiled,0xffffffffa001ac7b,call   0xffffffff816289a0,native_irq_enable,1,0,0
+balance_push_set,repeat-01,compiled-plain,native,0xffffffff81283cae,call   ffffffff816337f0 <_raw_spin_lock>,_raw_spin_lock,0,0,0
+balance_push_set,repeat-01,compiled-plain,native,0xffffffff81283ce8,call   ffffffff81633820 <_raw_spin_unlock>,_raw_spin_unlock,0,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008b75,call   0xffffffff8137e460,__ebpfos_cpu_instance_72756e717565756573,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008b83,call   0xffffffff816289b0,native_irq_disable,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008bb9,call   0xffffffff816337f0,_raw_spin_lock,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008c1e,call   0xffffffff81633820,_raw_spin_unlock,1,0,0
+balance_push_set,repeat-01,compiled-plain,compiled,0xffffffffa0008c33,call   0xffffffff816289a0,native_irq_enable,1,0,0
+pcpu_next_md_free_region,repeat-00,compiled-observed,compiled,0xffffffffa0054690,call   0xffffffffa0050054,pcpu_next_md_free_region.bounded.group1,0,0,1
+pcpu_next_md_free_region,repeat-00,compiled-plain,compiled,0xffffffffa001d1cc,call   0xffffffffa001d214,pcpu_next_md_free_region.bounded.group1,0,0,1
+pcpu_next_md_free_region,repeat-01,compiled-observed,compiled,0xffffffffa0054598,call   0xffffffffa00545d0,pcpu_next_md_free_region.bounded.group1,0,0,1
+pcpu_next_md_free_region,repeat-01,compiled-plain,compiled,0xffffffffa001d1cc,call   0xffffffffa001d218,pcpu_next_md_free_region.bounded.group1,0,0,1
+update_vsyscall,repeat-00,compiled-observed,compiled,0xffffffffa008fdd9,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-00,compiled-observed,compiled,0xffffffffa008fde4,jmp    0xffffffffa008ff3a,0xffffffffa008ff3a,0,0,0
+update_vsyscall,repeat-00,compiled-observed,compiled,0xffffffffa008ff2b,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-00,compiled-plain,compiled,0xffffffffa0032735,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-00,compiled-plain,compiled,0xffffffffa0032740,jmp    0xffffffffa0032896,0xffffffffa0032896,0,0,0
+update_vsyscall,repeat-00,compiled-plain,compiled,0xffffffffa0032887,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-observed,compiled,0xffffffffa008fe3d,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-observed,compiled,0xffffffffa008fe48,jmp    0xffffffffa008ff9e,0xffffffffa008ff9e,0,0,0
+update_vsyscall,repeat-01,compiled-observed,compiled,0xffffffffa008ff8f,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-plain,compiled,0xffffffffa0032729,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+update_vsyscall,repeat-01,compiled-plain,compiled,0xffffffffa0032734,jmp    0xffffffffa003288a,0xffffffffa003288a,0,0,0
+update_vsyscall,repeat-01,compiled-plain,compiled,0xffffffffa003287b,call   0xffffffff81203360,arch_bpf_timed_may_goto,0,1,0
+dequeue_task_fair,repeat-00,compiled-observed,native,0xffffffff8120fcce,call   ffffffff8133d210 <dequeue_entities>,dequeue_entities,0,0,0
+dequeue_task_fair,repeat-00,compiled-observed,native,0xffffffff8120fce5,call   ffffffff81340630 <__do_trace_sched_util_est_cfs_tp>,__do_trace_sched_util_est_cfs_tp,0,0,0
+dequeue_task_fair,repeat-00,compiled-observed,compiled,0xffffffffa002c189,call   0xffffffff81340630,__do_trace_sched_util_est_cfs_tp,1,0,0
+dequeue_task_fair,repeat-00,compiled-observed,compiled,0xffffffffa002c1a4,call   0xffffffff8133d210,dequeue_entities,1,0,0
+dequeue_task_fair,repeat-00,compiled-plain,native,0xffffffff8120fcce,call   ffffffff8133d210 <dequeue_entities>,dequeue_entities,0,0,0
+dequeue_task_fair,repeat-00,compiled-plain,native,0xffffffff8120fce5,call   ffffffff81340630 <__do_trace_sched_util_est_cfs_tp>,__do_trace_sched_util_est_cfs_tp,0,0,0
+dequeue_task_fair,repeat-00,compiled-plain,compiled,0xffffffffa000ede5,call   0xffffffff81340630,__do_trace_sched_util_est_cfs_tp,1,0,0
+dequeue_task_fair,repeat-00,compiled-plain,compiled,0xffffffffa000ee00,call   0xffffffff8133d210,dequeue_entities,1,0,0
+dequeue_task_fair,repeat-01,compiled-observed,native,0xffffffff8120fcce,call   ffffffff8133d210 <dequeue_entities>,dequeue_entities,0,0,0
+dequeue_task_fair,repeat-01,compiled-observed,native,0xffffffff8120fce5,call   ffffffff81340630 <__do_trace_sched_util_est_cfs_tp>,__do_trace_sched_util_est_cfs_tp,0,0,0
+dequeue_task_fair,repeat-01,compiled-observed,compiled,0xffffffffa002c1d1,call   0xffffffff81340630,__do_trace_sched_util_est_cfs_tp,1,0,0
+dequeue_task_fair,repeat-01,compiled-observed,compiled,0xffffffffa002c1ec,call   0xffffffff8133d210,dequeue_entities,1,0,0
+dequeue_task_fair,repeat-01,compiled-plain,native,0xffffffff8120fcce,call   ffffffff8133d210 <dequeue_entities>,dequeue_entities,0,0,0
+dequeue_task_fair,repeat-01,compiled-plain,native,0xffffffff8120fce5,call   ffffffff81340630 <__do_trace_sched_util_est_cfs_tp>,__do_trace_sched_util_est_cfs_tp,0,0,0
+dequeue_task_fair,repeat-01,compiled-plain,compiled,0xffffffffa000edb1,call   0xffffffff81340630,__do_trace_sched_util_est_cfs_tp,1,0,0
+dequeue_task_fair,repeat-01,compiled-plain,compiled,0xffffffffa000edcc,call   0xffffffff8133d210,dequeue_entities,1,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0045634,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa004564a,call   0xffffffffa0042850,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0045659,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa004566f,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa004567e,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00456ad,call   0xffffffffa004578c,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00456c7,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00456da,jmp    0xffffffffa0045769,0xffffffffa0045769,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00456e6,call   0xffffffffa0042850,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa00456fa,call   0xffffffffa004578c,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0045710,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa004572b,call   0xffffffffa0042850,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa004573f,call   0xffffffffa004578c,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-observed,compiled,0xffffffffa0045753,call   0xffffffffa0040a68,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001752c,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017542,call   0xffffffffa0017724,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017551,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017567,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017576,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175a5,call   0xffffffffa00177a0,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175bf,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175d2,jmp    0xffffffffa0017661,0xffffffffa0017661,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175de,call   0xffffffffa0017724,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa00175f2,call   0xffffffffa00177a0,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017608,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017623,call   0xffffffffa0017724,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa0017637,call   0xffffffffa00177a0,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-00,compiled-plain,compiled,0xffffffffa001764b,call   0xffffffffa00176a8,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0045598,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa00455ae,call   0xffffffffa004579c,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa00455bd,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa00455d3,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa00455e2,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0045611,call   0xffffffffa0045814,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa004562b,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa004563e,jmp    0xffffffffa00456cd,0xffffffffa00456cd,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa004564a,call   0xffffffffa004579c,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa004565e,call   0xffffffffa0045814,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa0045674,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa004568f,call   0xffffffffa004579c,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa00456a3,call   0xffffffffa0045814,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-observed,compiled,0xffffffffa00456b7,call   0xffffffffa004570c,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017504,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001751a,call   0xffffffffa0017710,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017529,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001753f,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001754e,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001757d,call   0xffffffffa0017794,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017597,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175aa,jmp    0xffffffffa0017639,0xffffffffa0017639,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175b6,call   0xffffffffa0017710,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175ca,call   0xffffffffa0017794,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175e0,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa00175fb,call   0xffffffffa0017710,__ebpfos_read_64_a64,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa001760f,call   0xffffffffa0017794,__ebpfos_read_64_a8_volatile,0,0,0
+is_mergeable_anon_vma,repeat-01,compiled-plain,compiled,0xffffffffa0017623,call   0xffffffffa00176ac,__ebpfos_read_64_a8,0,0,0
+cputime_adjust,repeat-00,compiled-observed,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-00,compiled-observed,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-00,compiled-observed,compiled,0xffffffffa00275b8,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-00,compiled-observed,compiled,0xffffffffa00277d0,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-00,compiled-observed,compiled,0xffffffffa00277fa,jmp    0xffffffffa0027775,0xffffffffa0027775,0,0,0
+cputime_adjust,repeat-00,compiled-plain,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-00,compiled-plain,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-00,compiled-plain,compiled,0xffffffffa000d2d4,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-00,compiled-plain,compiled,0xffffffffa000d4ec,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-00,compiled-plain,compiled,0xffffffffa000d516,jmp    0xffffffffa000d491,0xffffffffa000d491,0,0,0
+cputime_adjust,repeat-01,compiled-observed,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-01,compiled-observed,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-01,compiled-observed,compiled,0xffffffffa0027568,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-01,compiled-observed,compiled,0xffffffffa0027780,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-01,compiled-observed,compiled,0xffffffffa00277aa,jmp    0xffffffffa0027725,0xffffffffa0027725,0,0,0
+cputime_adjust,repeat-01,compiled-plain,native,0xffffffff812d5339,call   ffffffff816335b0 <_raw_spin_lock_irqsave>,_raw_spin_lock_irqsave,0,0,0
+cputime_adjust,repeat-01,compiled-plain,native,0xffffffff812d53cb,jmp    ffffffff816335e0 <_raw_spin_unlock_irqrestore>,_raw_spin_unlock_irqrestore,0,0,0
+cputime_adjust,repeat-01,compiled-plain,compiled,0xffffffffa000d2e8,call   0xffffffff816335b0,_raw_spin_lock_irqsave,1,0,0
+cputime_adjust,repeat-01,compiled-plain,compiled,0xffffffffa000d500,call   0xffffffff816335e0,_raw_spin_unlock_irqrestore,1,0,0
+cputime_adjust,repeat-01,compiled-plain,compiled,0xffffffffa000d52a,jmp    0xffffffffa000d4a5,0xffffffffa000d4a5,0,0,0
