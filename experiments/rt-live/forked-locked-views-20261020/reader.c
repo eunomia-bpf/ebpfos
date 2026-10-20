@@ -87,7 +87,11 @@ static int fork_locked(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint6
  }
  long after=locked_kb();LOCKFORK_CHECK("parent lock accounting unchanged",after==before);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);
- int log=open("/output/lockfork-parents.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log)||munmap(all,4096))return 252;return errors?1:0;
+ int log=open("/output/lockfork-parents.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 252;
+#ifdef RT_LOCKFORK_AFTER
+ if(!errors){int executed=RT_LOCKFORK_AFTER(source,moved,oldshared,newshared,sequence,slot);if(executed)return executed;}
+#endif
+ if(munmap(all,4096))return 252;return errors?1:0;
 }
 #undef LOCKFORK_CHECK
 static int audit_lockfork(void)
@@ -102,5 +106,8 @@ static int audit_lockfork(void)
  printf("windows,participants,stages,errors\n%u,2,4,%d\n",count,errors);
  if(munmap(all,4096))return 252;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LOCKFORK_MAIN
+#define RT_LOCKFORK_MAIN __wrap_main
+#endif
+int RT_LOCKFORK_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--lockfork-audit")?audit_lockfork():retained_locked_main(argc,argv);}

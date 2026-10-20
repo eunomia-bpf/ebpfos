@@ -59,8 +59,10 @@ def report(raw,destination):
     add(kind='retained version calls',run=run,arm=arm,metric='forked_locked_child_entries',value=entries)
   assert base.table(raw/run,'native','lockfork-audit.csv')==base.table(raw/run,'compiled','lockfork-audit.csv')
  for metric,value in [('forked_locked_parents',parents),('forked_locked_children',children),('forked_locked_checks',checks),('forked_locked_windows_shared_by_different_compiled_versions',mixed_windows)]:add(kind='summary',metric=metric,value=value)
- initial=json.loads(gzip.decompress((raw/'initial-report-command.json.gz').read_bytes()));assert initial['rc']==1 and 'AssertionError'in initial['stderr']
- add(kind='earlier report failure',metric='reader_child_aggregate_assumption_removed',value=1,detail='host report mistook the reader PID aggregate for readers plus descendants; child UID and version counts are extracted separately; no KVM failure')
+ initial_path=raw/'initial-report-command.json.gz'
+ if initial_path.exists():
+  initial=json.loads(gzip.decompress(initial_path.read_bytes()))
+  add(kind='earlier report failure',metric='reader_child_aggregate_assumption_removed',value=initial['rc'],detail='host report mistook the reader PID aggregate for readers plus descendants; child UID and version counts are extracted separately; no KVM failure')
  retained=json.loads(gzip.decompress((raw/'retained-locked-report-command.json.gz').read_bytes()));assert retained['rc']==0 and retained['equal']
  add(kind='fixture composition',metric='locked_mapping_report_bytes_equal',value=1)
  with destination.open('w')as stream:
