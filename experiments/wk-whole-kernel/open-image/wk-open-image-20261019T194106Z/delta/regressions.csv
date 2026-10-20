@@ -7,3 +7,5 @@ bpf_prog_load_check_attach,own,0,0,btf_prototype: Caller passes invalid args int
 bpf_prog_load_check_attach,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
 bpf_ebpfos_effect_cpu_feature,own,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
 bpf_ebpfos_effect_cpu_feature,complete,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
+perf_event_set_output,own,0,0,pointer_provenance: Possibly NULL pointer passed to trusted arg1,87,V
+perf_event_set_output,complete,0,0,pointer_provenance: Possibly NULL pointer passed to trusted arg1,87,V

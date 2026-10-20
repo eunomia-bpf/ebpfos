@@ -1,7 +1,7 @@
 # Whole-image independent-body open boundary
 
-**2,907 own-body admitted / 5,862 compiled / 10,688 completed of20,965; 10,277 pending.**
-2,871 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
+**3,055 own-body admitted / 6,304 compiled / 11,392 completed of20,965; 9,573 pending.**
+3,017 complete objects admit. Entry execution and per-call cost are unmeasured in this census.
 Compiler `6d05236c6479e21f4c52bbb7d2548ac6862e1adb`, image `aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83`;4 CPUs,4,096MiB,unchanged limits.
 The inherited L1 subprogram cap is2048 versus upstream256; no budget was changed for this run.
 
