@@ -118,6 +118,7 @@ int main(int argc,char **argv) {
  b.SetInsertPoint(missing);b.CreateRet(b.getInt32(-22));retain(*native,{"wk_scalar_native_invoke"});
  // Source modules request the kernel's 8-byte stack boundary. This native
  // userspace oracle calls a libc clock and must obey its 16-byte SysV ABI.
+ for(auto &function:*native)function.removeFnAttr("fentry-call");
  native->setModuleFlag(Module::Error,"override-stack-alignment",ConstantAsMetadata::get(b.getInt32(16)));
  return write(*native,std::string(argv[3])+"/native.bc")?0:5;
 }

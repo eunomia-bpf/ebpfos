@@ -16,7 +16,7 @@ def command(out,args,name):
  if p.returncode:raise RuntimeError(name+': '+p.stderr.decode(errors='replace')[-2500:])
  return p.stdout
 
-def guest(out,w,image,files,launch,label):
+def guest(out,w,image,files,launch,label,*,timeout=240):
  fs=w/(label+'-guest/fs');fs.mkdir(parents=True)
  for name in ['bin','dev','proc','sys','output']:(fs/name).mkdir()
  shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -45,10 +45,10 @@ echo PROTO_COMPLETE
  packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
  serial=fs.parent/'serial.log'
  with serial.open('wb') as stream:
-  p=GuestProcess(args,timeout=240,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
+  p=GuestProcess(args,timeout=timeout,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
   packed(out/(label+'-owned-command.json.gz'),json.dumps(dict(argv=p.args)).encode())
   try:
-   while p.poll() is None and time.monotonic()-start<240:
+   while p.poll() is None and time.monotonic()-start<timeout:
     with serial.open('rb') as f:f.seek(max(0,serial.stat().st_size-8192));tail=f.read()
     if b'PROTO_COMPLETE' in tail:break
     time.sleep(.5)

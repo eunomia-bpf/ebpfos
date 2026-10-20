@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Rerun WK's clean-native scalar, witnessed-call and application evaluations."""
+import argparse,gzip,json,subprocess,sys,time
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path)
+ p.add_argument('--jobs',type=int,default=8);p.add_argument('--dry-run',action='store_true')
+ a=p.parse_args();compiler=a.compiler
+ if compiler is None:
+  snapshots=[entry for entry in(ROOT/'.build/wk-whole-kernel').iterdir()if entry.is_dir()and(ROOT/'results'/('wk-'+entry.name)/'identity.json.gz').is_file()]
+  compiler=max(snapshots,key=lambda entry:entry.name)
+ steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('application','openssl-batch-20261020')]
+ commands=[]
+ for label,folder in steps:
+  command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label),'--compiler',str(compiler.resolve())]
+  if label!='application':command+=['--jobs',str(a.jobs)]
+  commands.append((label,command))
+ if a.dry_run:
+  print(json.dumps(dict(compiler=str(compiler),commands=commands),indent=2));return
+ out=a.out.resolve();out.mkdir(parents=True);receipts=[]
+ # Keep studies sequential so their timed guest windows do not compete.
+ for label,command in commands:
+  print(label+' starting',flush=True);started=time.monotonic();log=out/(label+'.log')
+  with log.open('wb')as stream:result=subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT,cwd=ROOT)
+  (out/(label+'.log.gz')).write_bytes(gzip.compress(log.read_bytes()));log.unlink()
+  receipts.append(dict(study=label,command=command,returncode=result.returncode,seconds=time.monotonic()-started))
+  (out/'orchestration.json.gz').write_bytes(gzip.compress(json.dumps(receipts,indent=2).encode()))
+  if result.returncode:raise SystemExit(label+' failed; see '+str(out/(label+'.log.gz')))
+  print(label+' complete',flush=True)
+if __name__=='__main__':main()

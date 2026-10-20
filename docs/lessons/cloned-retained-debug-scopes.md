@@ -1,5 +1,12 @@
 # Cloned retained debug variables still belonged to the original function
 
+The [October 20 WK witnessed-call fixture/CSV](../../experiments/eval/witnessed-pure-20261020/analysis.md)
+repeats this during separate caller/body compilation: deleting a definition
+also clears its source/transport metadata, while reusing definition-only
+`AllCallsDescribed` on a declaration invalidates debug info. The fixture
+preserves those records and creates a prototyped declaration scope. Typed
+imports still refuse the one incomplete source contract; no check is bypassed.
+
 Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
 
 The [October 20 SHA layout migration](../../experiments/rt-component-runtime/sha-init/layout-analysis.md)

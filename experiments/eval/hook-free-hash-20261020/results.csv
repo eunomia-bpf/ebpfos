@@ -105,3 +105,4 @@ count,,,,,,,,,,,current and earlier completed search runs; excluded clock boots 
 count,,,,,,,,,,,current and earlier completed search runs; excluded clock boots are separate,,,,,,search_decisions,4,,,,
 count,,,,,,,,,,,current and earlier completed search runs; excluded clock boots are separate,,,,,,search_keeps,0,,,,
 count,,,,,,,,,,,current and earlier completed search runs; excluded clock boots are separate,,,,,,search_future_compiled_original_jobs,4000,,,,
+native_oracle_diagnostic,,,,,,,,,,,native source objects retain inherited profiling; earlier native ratios are diagnostic,,,,,,fentry_relocations,3,,,,

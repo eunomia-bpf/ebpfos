@@ -69,7 +69,7 @@ def report(raw,prior_runs=()):
   if(prior/'report.csv.gz').exists():
    with gzip.open(prior/'report.csv.gz','rt')as stream:
     for result in csv.DictReader(stream):
-     if result['kind']in ('price','clock_control'):result.update(kind='earlier_'+result['kind'],raw=str(prior.relative_to(ROOT)));rows.append(result)
+     if result['kind']in ('price','clock_control'):result.update(kind='earlier_'+result['kind'],raw=str(prior.relative_to(ROOT)),native_profiled=int(not(prior/'native-no-fentry.json.gz').exists()));rows.append(result)
   old_sets=[]
   for label in ('compiled-1','compiled-2'):
    if(prior/label/'admission.csv.gz').exists():old_sets.append({r['id']for r in records(prior,label+'/admission.csv')if r['status']=='admitted'})
@@ -78,14 +78,19 @@ def report(raw,prior_runs=()):
    rows.append(dict(kind='batch_binding_delta',metric='gained_admissions',value=len(gained),reason='; '.join(r['function']for r in manifest if r['id']in gained),scope='same compiler and runtime image; assembly KOperations rebound to executing image BTF, not a compiler-rule gain',raw=str(prior.relative_to(ROOT))))
  command=json.loads(gzip.decompress((raw/'compiled-1-command.json.gz').read_bytes()))
  rows.append(dict(kind='image',metric='actual_guest_image_sha256',value=command['image_sha256'],scope='same image for native/compiled pricing; source cap2048 versus upstream256'))
+ if(raw/'native-no-fentry.json.gz').exists():
+  clean=json.loads(gzip.decompress((raw/'native-no-fentry.json.gz').read_bytes()));rows.append(dict(kind='native_oracle',metric='fentry_relocations',value=clean['fentry_relocations'],scope=clean['scope']))
+ if(raw/'oracle-change-objects.json.gz').exists():
+  change=json.loads(gzip.decompress((raw/'oracle-change-objects.json.gz').read_bytes()));rows.append(dict(kind='oracle_change',metric='identical_BPF_objects',value=change['identical'],scope=change['scope'],raw='results/'+change['earlier']))
  fields=list(dict.fromkeys(field for row in rows for field in row))
  with(HERE/'results.csv').open('w',newline='')as stream:
   writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  ratio_text=f'{min(ratios):.3f}–{max(ratios):.3f}x native (median {statistics.median(ratios):.3f}x)' if ratios else 'no common admitted function'
+ native_profile_scope='without inherited fentry-call profiling' if (raw/'native-no-fentry.json.gz').exists() else 'with inherited fentry-call profiling (diagnostic only)'
  text=(f'Four separate native/BPF KVM boots price {len(common)}/{source_bodies} original scalar Linux bodies from {len(manifest)} candidate names in both repeats, with {matched:,} matching request results. '
        f'At 4,096 calls per batch, inclusive per-call cost is {ratio_text}; [CSV](results.csv) retains every function, instruction/JIT sizes, refusals, 64/256-call batches and zero-call controls. '
-       'Native uses the same IR bodies in a separate userspace oracle; BPF executes via the test API. Prices include input construction, loop, accumulation and HPET brackets; isolated body/binding costs and application overhead remain unmeasured. '
-       f'Original bodies remain separately checked global functions; inputs respect calendar/nonzero bit-count domains. Pricing uses the existing aa8331 runtime image; earlier images, prices and setup failures stay separate in CSV. Raw `{raw.relative_to(ROOT)}/`.\n')
+       f'Native uses the same IR bodies {native_profile_scope} in a separate userspace oracle; BPF executes via the test API. Prices include input construction, loop, accumulation and HPET brackets; isolated body/binding costs and application overhead remain unmeasured. '
+       f'Original bodies remain separately checked global functions; inputs respect calendar/nonzero bit-count domains. Pricing uses the existing aa8331 runtime image; earlier instrumented-native prices and setup failures stay separate in CSV. Raw `{raw.relative_to(ROOT)}/`.\n')
  (HERE/'analysis.md').write_text(text);(raw/'report.csv.gz').write_bytes(gzip.compress((HERE/'results.csv').read_bytes()));(raw/'analysis.md.gz').write_bytes(gzip.compress(text.encode()));(raw/'report-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(prior_runs=list(map(str,prior_runs)))).encode()));print(text)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);args=p.parse_args();report(args.raw.resolve(),args.prior_run)

@@ -16,7 +16,7 @@ def main():
  p.add_argument('--prior-run',type=Path,action='append',default=[])
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
  a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
- census=ROOT/'results/wk-20261020T070321Z';identity=json.loads(gzip.decompress((census/'identity.json.gz').read_bytes()));stages=identity['lowering_stages']
+ census=ROOT/'results'/('wk-'+a.compiler.name);identity=json.loads(gzip.decompress((census/'identity.json.gz').read_bytes()));stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
  packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,image=str(a.image),assembly_btf=str(image_btf),scope='separately verified global scalar bodies on the existing runtime image; fixed input recipes, inclusive batch cost; no native-entry bindings'),indent=2).encode())
  for name in ('driver.cpp','control.cpp','functions.txt','run.py','report.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
@@ -57,6 +57,9 @@ def main():
   writer=csv.DictWriter(stream,fieldnames=['id','function','entry','status','reason'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
  packed(out/'manifest.csv.gz',(work/'manifest.csv').read_bytes())
  command(out,['clang-18','-O2','-c',drivers/'native.bc','-o',work/'native.o'],'native-source')
+ native_relocations=command(out,['llvm-readelf-18','--relocs',work/('native-source.o' if (work/'native-source.o').exists() else 'native.o')],'native-relocations')
+ if b'__fentry__' in native_relocations:raise RuntimeError('native oracle still contains profiling entry calls')
+ packed(out/'native-no-fentry.json.gz',json.dumps(dict(fentry_relocations=0,scope='removed inherited native fentry-call attribute; source IR instructions unchanged')).encode())
  includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',work/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'],'control')
  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('wk_scalar_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)

@@ -4,6 +4,14 @@ A saved native Kbuild command contains both the source's compilation environment
 
 ## What happened
 
+The [October 20 WK clean-native evaluations/CSV](../../experiments/eval/witnessed-pure-20261020/analysis.md)
+find the same backend distinction in an oracle: inherited `fentry-call` emits
+`__fentry__` calls when canonical kernel IR is rebuilt as userspace code,
+while BPF omits them. Relocations exposed 18 such calls in the scalar oracle.
+Removing that native profiling attribute changes no source IR instructions;
+24/24 scalar BPF objects remain byte-identical. Real KVM reruns use zero-entry-probe
+native objects; earlier prices remain explicitly instrumented diagnostics.
+
 The [October 12 skipped-interval prototype/CSVs](../../experiments/proto/archive/loops/percpu-zero-area-verified-steps/analysis.md)
 omitted the kernel's `-fms-extensions` from a focused Clang source compile.
 Four header errors report missing anonymous structure members and a failed

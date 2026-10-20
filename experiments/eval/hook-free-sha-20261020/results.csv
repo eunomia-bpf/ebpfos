@@ -49,3 +49,4 @@ count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limi
 failed_preparation,,,,,,,,,,,results/wk-hook-free-sha-20261020-01/; retained archive omitted helper executables; filesystem lower bound charged,,,,,,KVM_boots,0
 failed_preparation,,,,,,,,,,,results/wk-hook-free-sha-20261020-02/; C++ struct tag hidden by same-named global; filesystem lower bound charged,,,,,,KVM_boots,0
 cost_scope,,,,,,,,,,,"charged values are measured current prefixes plus filesystem lower bounds, not net research profit",,,,,,excluded_costs,untimed authoring and historical compiler/source/kernel construction
+native_oracle_diagnostic,,,,,,,,,,,native source objects retain inherited profiling; earlier native ratios are diagnostic,,,,,,fentry_relocations,2
