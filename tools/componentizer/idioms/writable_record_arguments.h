@@ -120,7 +120,8 @@ template<class ScalarSpan,class PointerSpan,class ForwardView,class NullSlotSpan
 inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
                                     PointerSpan pointerSpan,ForwardView forwardView,NullSlotSpan nullSlotSpan,
                                     bool optional=false,
-                                    std::function<bool(llvm::Value *)> defaultObject={}) {
+                                    std::function<bool(llvm::Value *)> defaultObject={},
+                                    std::function<bool(uint64_t,uint64_t)> numericReadSpan={}) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
@@ -391,12 +392,16 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
            incomingAddressCopyValue(*store->getValueOperand()) ||
            mutableAddressCopy(*store->getValueOperand()));
       // Compare a complete unowned address slot as integer bits only when
-      // every use stays numeric. Reconstructing/dereferencing an address,
+      // every use stays numeric. A separate read span allows this observation
+      // without permitting live pointer stores or checked pointee accesses.
+      // Reconstructing/dereferencing an address,
       // unknown calls and escapes establish no writer contract. Caller
       // reference obligations and typed pointer spills remain stock checks.
       auto *read=dyn_cast<LoadInst>(user);
       bool numericSlotRead=read && !read->isAtomic() && scalar->isIntegerTy() &&
-          range.low==range.high && pointerSpan(offset,bytes.getFixedValue()) &&
+          range.low==range.high &&
+          (pointerSpan(offset,bytes.getFixedValue()) ||
+           (numericReadSpan && numericReadSpan(offset,bytes.getFixedValue()))) &&
           numericAddressUses(*read);
       auto *exchange=dyn_cast<AtomicRMWInst>(user);
       bool numericExchange=exchange && exchange->getOperation()==AtomicRMWInst::Xchg &&
@@ -411,7 +416,9 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
         bool numericRead=load && !load->isAtomic() && numericPointerRead(*load) &&
-            writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
+            writerPointerSlots(range,value,bytes.getFixedValue(),layout,
+                [&](uint64_t at,uint64_t width) {return pointerSpan(at,width) ||
+                    (numericReadSpan && numericReadSpan(at,width));});
         // Only numeric representations can use a bounded slot sequence.
         // A checked pointee-read graph keeps its existing fixed-slot rule.
         bool checkedRead=load && !load->isAtomic() && range.low==range.high &&

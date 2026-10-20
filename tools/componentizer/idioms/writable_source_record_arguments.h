@@ -335,10 +335,17 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
       },
       [&](uint64_t offset,uint64_t bytes) {
         // Full-slot NULL stores erase representation only. Live pointer
-        // reads/copies still require pointerSpan above and remain excluded.
+        // copies and pointee reads still require pointerSpan above.
         return (!scalarStorageOnly || allowNullSlots) && pointerSourceSpan(record,offset,bytes,
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0),true);
-      },optional,defaultObject);
+      },optional,defaultObject,
+      [&](uint64_t offset,uint64_t bytes) {
+        // Read only complete unowned address representations whose actual
+        // users stay numeric. This view cannot authorize pointer writes,
+        // atomics, dereferences or loads from RCU/owned/qualified slots.
+        return scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
+            argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
+      });
 }
 // A source container_of view may extend beyond its declared member pointee.
 // Retained value descriptions identify the enclosing record and displacement;

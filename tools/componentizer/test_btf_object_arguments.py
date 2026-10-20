@@ -159,8 +159,9 @@ def main():
             if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
     # A nominal writer imposes an independently checked caller interface.
-    # Its indexed offsets, loaded pointers and allocation results still have
-    # to pass body verification; they cannot force this interface into bytes.
+    # Indexed offsets and loaded pointers used as addresses still need their
+    # nominal input checks. A numeric returned representation can instead
+    # retain complete memory bounds; it supplies no result pointee authority.
     writers = r'''typedef unsigned long word;
 struct node { struct node *next; word value; };
 struct leaf { word value; };
@@ -181,9 +182,12 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
     run('writer-native',['clang-18','-O2','-g','-target','bpf','-c',
         a.out/'writer-native.c','-o',a.out/'writer-native.o'])
     _,writer_tags,writer_before,writer_after=lower('writer-inputs',writers,a.out/'writer-native.o')
-    for name in ('indexed_writer','loaded_indexed_writer','returning_writer'):
+    for name in ('indexed_writer','loaded_indexed_writer'):
         assert (name,'arg:trusted',0) in writer_tags,name
         assert body(writer_before,name)==body(writer_after,name),name
+    assert ('returning_writer','arg:nonnull',0) in writer_tags
+    assert ('returning_writer','arg:trusted',0) not in writer_tags
+    assert body(writer_before,'returning_writer')==body(writer_after,'returning_writer')
     assert ('allocated_writer','arg:nonnull',0) in writer_tags
     assert ('allocated_writer','arg:trusted',0) not in writer_tags
     assert body(writer_before,'allocated_writer')==body(writer_after,'allocated_writer')

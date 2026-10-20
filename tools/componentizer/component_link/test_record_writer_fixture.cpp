@@ -24,7 +24,14 @@ int main(int argc,char **argv) {
   uint64_t extent=record ? record->getSizeInBits()/8 : 0;
   if(!extent || extent>1024*1024)return 6;
   auto *result=function->getReturnType();
-  if(!result->isVoidTy() && (!result->isIntegerTy() || result->getIntegerBitWidth()>64))return 7;
+  // Observe the original pointer result only as address bits. This test
+  // creates no result pointee capability and never dereferences those bits.
+  bool addressResult=result->isPointerTy() && !result->getPointerAddressSpace() &&
+      !module->getDataLayout().isNonIntegralPointerType(result) &&
+      module->getDataLayout().getPointerSizeInBits(0)==64 &&
+      ebpfos::addressRepresentationResult(*function);
+  if(!result->isVoidTy() && !addressResult &&
+      (!result->isIntegerTy() || result->getIntegerBitWidth()>64))return 7;
   for(unsigned i=1;i<function->arg_size();++i)
     if(!function->getArg(i)->getType()->isIntegerTy() ||
         function->getArg(i)->getType()->getIntegerBitWidth()>64)return 8;
@@ -51,7 +58,8 @@ int main(int argc,char **argv) {
     arguments.push_back(builder.CreateTruncOrBitCast(builder.CreateLoad(word,address),function->getArg(i)->getType()));
   }
   auto *call=builder.CreateCall(function,arguments);call->setCallingConv(function->getCallingConv());
-  Value *value=result->isVoidTy() ? builder.getInt64(0) : builder.CreateZExtOrBitCast(call,word);
+  Value *value=result->isVoidTy() ? builder.getInt64(0) :
+      addressResult ? builder.CreatePtrToInt(call,word) : builder.CreateZExtOrBitCast(call,word);
   builder.CreateStore(value,builder.CreateStructGEP(state,io,1));builder.CreateRet(builder.getInt32(0));
   debug.finalize();
   auto write=[&](const char *path) {

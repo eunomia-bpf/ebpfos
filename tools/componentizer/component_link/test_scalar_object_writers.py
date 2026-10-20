@@ -58,21 +58,37 @@ N word union_writer(number_alias *p,word x) {p->a=x;return x;}
 union mixed {word a;struct node *next;};
 N word union_pointer(union mixed *p,word x) {p->next=(void *)x;return x;}
 N word union_partial(union mixed *p,word x) {p->a=(unsigned)x;return x;}
+N word numeric_read_write(struct node *p,word x) {word y=p->next!=0;p->value=x;return y;}
+N word integer_read_clear(struct node *p,word x) {word y=*(word *)&p->next;p->next=0;return (y==0)+x;}
+N word volatile_read_clear(struct node *p,word x) {struct node *y=*(struct node *volatile *)&p->next;p->next=0;return (y==0)+x;}
+N word unused_pointer_read(struct node *p,word x) {(void)*(struct node *volatile *)&p->next;p->value=x;return x;}
+N word atomic_read_clear(struct node *p,word x) {struct node *y=__atomic_load_n(&p->next,__ATOMIC_RELAXED);p->next=0;return (y==0)+x;}
+N word dereference_clear(struct node *p,word x) {word y=p->next->value;p->next=0;return y+x;}
+extern void consume(struct node *);
+N word escaping_read_clear(struct node *p,word x) {consume(p->next);p->next=0;return x;}
+N word rebuild_read_clear(struct node *p,word x) {word y=((struct node *)*(word *)&p->next)->value;p->next=0;return y+x;}
+N word optional_read_clear(struct node *p,word x) {if(p){word y=p->next==0;p->next=0;return y+x;}return x;}
+N word owned_numeric_read(struct tagged_node *p,word x) {word y=p->next!=0;p->value=x;return y;}
+N word const_numeric_read(struct protected_node *p,word x) {word y=p->next!=0;p->value=x;return y;}
+struct rcu_node {struct node __attribute__((btf_type_tag("rcu"))) *next;word value;};
+N word rcu_numeric_read(struct rcu_node *p,word x) {word y=p->next!=0;p->value=x;return y;}
+N word copy_loaded_pointer(struct node *p,word x) {struct node *q=p->next;*(struct node *volatile *)&p->next=q;p->value=x;return q!=0;}
+N word typed_numeric_caller(struct node *p,word x) {return loaded_clear(p,x);}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 '''
 (a.out/'source.c').write_text(source)
 run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
-text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear'}
+text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read','atomic_read_clear','dereference_clear','escaping_read_clear','rebuild_read_clear','optional_read_clear','owned_numeric_read','const_numeric_read','rcu_numeric_read','copy_loaded_pointer','typed_numeric_caller','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear','loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
 for n in names:
- if n not in ['explicit','scalar','typed_caller','typed_clear_caller']:
+ if n not in ['explicit','scalar','typed_caller','typed_clear_caller','typed_numeric_caller']:
   text,c=re.subn(r'(^define[^\n]*@'+n+r'\(ptr)',r'\1 "ebpfos.typed.object"',text,flags=re.M);assert c==1,n
 for n,scope in scopes.items():
  if n=='scalar':continue
- tag='!900006'if n in ['typed_caller','typed_clear_caller']else'!900004'if n=='unknown_tag'else'!900005'if n=='already_required'else'!900000'
+ tag='!900006'if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']else'!900004'if n=='unknown_tag'else'!900005'if n=='already_required'else'!900000'
  text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
 text+='\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n!900003 = !{!"btf_decl_tag",!"arg:readonly"}\n!900004 = !{!900001,!900002,!900003}\n!900005 = !{!900001}\n!900006 = !{!900001,!900007}\n!900007 = !{!"btf_decl_tag",!"arg:nonnull"}\n'
 (a.out/'input.ll').write_text(text);run('assemble',['llvm-as-18',a.out/'input.ll','-o',a.out/'input.bc']);(a.out/'members').write_text('\n'.join(names)+'\n')
@@ -82,17 +98,18 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else selected-{'alias_writer','alias_clear'}),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else selected-{'loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
 for n in names:
- if n in ['typed_caller','typed_clear_caller']:continue
+ if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']:continue
  run('same-'+n,['llvm-diff-18',a.out/'before.bc',a.out/'after.bc',n])
 def body(ir,name):return re.search(r'^define[^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',ir,re.M|re.S)[1]
 assert '@required('not in body(texts['before'],'typed_caller')
 assert '@required('not in body(texts['after'],'typed_caller') and 'store i64'in body(texts['after'],'typed_caller')
 assert '@zero_pointer('not in body(texts['after'],'typed_clear_caller') and 'store ptr null'in body(texts['after'],'typed_clear_caller')
+assert '@loaded_clear('not in body(texts['after'],'typed_numeric_caller') and 'store ptr null'in body(texts['after'],'typed_numeric_caller')
 # Replay the actual compiled linker: no second strengthening or source rewrite.
 for n in names:run('again-extract-'+n,['llvm-extract-18','--func='+n,a.out/'after.bc','-o',a.out/('again-'+n+'.bc')])
 (a.out/'again-units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/('again-'+n+'.bc')).resolve())+'\n'for n in names))
@@ -100,5 +117,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected),unchanged_profiles=len(names)-len(selected),source_bodies_unchanged=len(names)-2,typed_caller_store_exposed=2,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected),unchanged_profiles=len(names)-len(selected),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
