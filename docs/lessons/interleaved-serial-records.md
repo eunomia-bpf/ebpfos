@@ -4,6 +4,8 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+The [October 20 pointer-result fixture/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) retains two transport failures: an exact power-off notice inserted into base64, and buffered stdout split by the runner's stderr summary. The decoding view removes only that observed notice and validates the complete gzip stream. Flushing stdout before the summary gives all 257 intact native/BPF pairs in a fresh run; the damaged attempt remains separate in `results/p-pointer-results-20261020/`. Its larger clock-verifier export also loses the tail before the end marker; the fresh export delays power-off after sync, and the incomplete stream supplies no verdict.
+
 The [October18 complete-global differential/CSVs](../../experiments/u-imports/record-pointer-choices-20261018/analysis.md) completes its native operation but exports tar's leading-slash warning inside the payload marker. Strict decoding initially refuses. Recovery accepts the exact observed warning prefix, then checks strict base64, full gzip CRC, the expected member and all2,048 comparison rows; raw output and initial failure stay retained. The compiled guest uses relative tar paths and exports intact data. This is a specific transport recovery, not general console filtering or a repeated native run.
 
 U's [October18 alias-writer differential](../../experiments/u-imports/writer-aliases-20261018/analysis.md)

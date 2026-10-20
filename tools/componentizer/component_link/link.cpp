@@ -872,6 +872,7 @@ int main(int argc, char **argv) {
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) { return definitions.contains(value); });
   if (!Component.empty() && !plan.annotate(*module, names)) return 1;
   component_scopes::Analysis effects(*module);
+  SmallPtrSet<Function *, 32> privatePointerResults;
   for (Function &function : *module) {
     if (function.isDeclaration()) continue;
     bool local = statics.count(function.getName().str());
@@ -882,9 +883,14 @@ int main(int argc, char **argv) {
     if (Triple(module->getTargetTriple()).isBPF() &&
         !entries.count(function.getName().str()) &&
         !plan.exportsSymbol(Component, function.getName()) &&
-        component_link::hasContextualArguments(function)) {
+        (component_link::hasContextualArguments(function) ||
+         component_link::hasContextualResult(function))) {
       local = true;
-      outs() << "static_argument_context " << function.getName() << '\n';
+      if (component_link::hasContextualResult(function))
+        privatePointerResults.insert(&function);
+      outs() << (component_link::hasContextualArguments(function) ?
+                 "static_argument_context " : "static_pointer_result_context ")
+             << function.getName() << '\n';
     }
     // Stock BPF function-address loads require a static FUNC. A separately
     // compiled unit root was made global for independent admission; once it
@@ -911,6 +917,7 @@ int main(int argc, char **argv) {
   }
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();
+  component_link::inlineStackPointerResults(*module, privatePointerResults);
   component_link::finalizeSubprograms(*module);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code ec;

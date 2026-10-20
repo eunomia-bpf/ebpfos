@@ -1,0 +1,1143 @@
+kind,name,before,after,delta,scope,before_stop,after_stop,before_rc,after_rc,before_root_admitted,after_root_admitted,before_closed_load,after_closed_load,reused,after_failure_function,before_instructions,after_instructions
+matched_metric,own_roots,175,163,-12,1079 original image roots + 18 auxiliary roots; source/emitted closure union,,,,,,,,,,,,
+matched_metric,closed_loads,145,155,10,1079 original image roots + 18 auxiliary roots; source/emitted closure union,,,,,,,,,,,,
+matched_metric,affected_all_member_complete,143,143,0,1079 original image roots + 18 auxiliary roots; source/emitted closure union,,,,,,,,,,,,
+matched_metric,graph_substitution_complete,2714,2714,0,"retained WK states outside cohort; paired compiled-unit verdicts inside cohort; diagnostic substitution, not a full replay",,,,,,,,,,,,
+matched_metric,graph_substitution_admitted,2836,2824,-12,"retained WK states outside cohort; paired compiled-unit verdicts inside cohort; diagnostic substitution, not a full replay",,,,,,,,,,,,
+matched_metric,pointer_return_stops,108,97,-11,1079 original image roots + 18 auxiliary roots; source/emitted closure union,,,,,,,,,,,,
+matched_metric,all_ready,1030,1030,0,1079 original image roots + 18 auxiliary roots; source/emitted closure union,,,,,,,,,,,,
+matched_metric,reused,0,416,416,1079 original image roots + 18 auxiliary roots; source/emitted closure union,,,,,,,,,,,,
+completed_wk_baseline,compiled,15323,,,"results/wk-20261020T070321Z; pre-step, distinct frozen linker",,,,,,,,,,,,
+completed_wk_baseline,denominator,20965,,,"results/wk-20261020T070321Z; pre-step, distinct frozen linker",,,,,,,,,,,,
+completed_wk_baseline,own_body_admitted,2988,,,"results/wk-20261020T070321Z; pre-step, distinct frozen linker",,,,,,,,,,,,
+completed_wk_baseline,closure_complete,2720,,,"results/wk-20261020T070321Z; pre-step, distinct frozen linker",,,,,,,,,,,,
+census,physical_pointer_results,1537,1537,0,1476 original + 61 auxiliary definitions,,,,,,,,,,,,
+controls,compiler_cases,12,12,0,entries/exports/native/scalar/nullable/writing/global/no-debug; single/nested stack inlining; other instructions unchanged,,,,,,,,,,,,
+controls,host_pairs,6156,6156,0,host diagnostics only,,,,,,,,,,,,
+execution,KVM_fixture_pairs,0,514,514,"map and stack fixtures, each 257 inputs, separate native oracles; L1 execution e889334f; canonical admission distinct",,,,,,,,,,,,
+execution,canonical_fixture_load_rc,5,0,-5,runner process rc; prior global pointer result rejected; candidate admitted,,,,,,,,,,,,
+initial_static_attempt,stack_pointer_return_rc,5,5,0,before and initial static-only candidate reject; final candidate inlines; retained fixture-syscall logs,,,,,,,,,,,,
+setup_attempt,license_symbol_collision,,,,fixture-license-failure.log; preparation failed before execution,,,,,,,,,,,,
+setup_attempt,socket_program_unavailable,,,,fixture-empty-log and fixture; canonical CONFIG_NET disabled; no verifier result inferred,,,,,,,,,,,,
+setup_attempt,console_notice_in_base64,,,,fixture-syscall-resume.log; exact observed notice removed only in decoding view; complete gzip validated,,,,,,,,,,,,
+setup_attempt,stdout_stderr_interleave,,,,fixture-map-result.log; 257 executed but one record split; runner flush fixed; fresh fixture-final counted,,,,,,,,,,,,
+execution,stack_canonical_load_rc,5,0,-5,fixture-stack-final: source alloca pointer call is inlined by LLVM,,,,,,,,,,,,
+execution,original_kernel_clock_pairs,0,257,257,fixture-clock-final; original canonical native IR in a separate userspace Linux guest; whole-module caller harness; both scalar outputs compared,,,,,,,,,,,,
+setup_attempt,clock_fixture_source_import_refused,,,,clock/before-link.log: independently compiled fixture declaration lacks source ABI metadata; not counted as a linked import,,,,,,,,,,,,
+setup_attempt,clock_wchar_module_flag,,,,clock/whole-module-link.log: native kernel wchar_size=2; recompile the test caller with the matching -fshort-wchar flag,,,,,,,,,,,,
+setup_attempt,clock_console_tail_truncated,,,,fixture-clock/after-admission.serial lacks end marker; no verdict reused; fixture-clock-final delays power-off after sync,,,,,,,,,,,,
+partial_stop_census,btf_metadata,1,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,btf_prototype,70,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,call_structure,21,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,global_linkage,7,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,load_admitted,2350,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,loop_bound,136,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,memory_alignment,11,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,memory_bounds,65,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,no_diagnostic,55,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,no_diagnostic_store,37,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,offset_bounds,113,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,other,115,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,ownership,1,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,pointer_provenance,546,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,return_abi,63,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,stack,4,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,unresolved_symbol,1883,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+partial_stop_census,verifier_limit,90,,,5568 records from 174 completed KVM batches; final 64KiB log windows,,,,,,,,,,,,
+root,ERR_getErrorString,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,ERR_getErrorString,178,178
+root,FSE_buildDTable_internal,0,0,0,original,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,433,437
+root,FSE_buildDTable_wksp,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,465,469
+root,FSE_decompress_wksp_bmi2,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,4909,5014
+root,FSE_decompress_wksp_body_bmi2,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,3371,3476
+root,FSE_getErrorName,1,0,-1,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,1,0,0,0,0,FSE_getErrorName,185,185
+root,FSE_readNCount,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,1279,1370
+root,FSE_readNCount_bmi2,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,1271,1362
+root,FSE_readNCount_body_bmi2,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,1272,1363
+root,HUF_decompress1X1_DCtx_wksp,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,6913,7018
+root,HUF_decompress1X2_DCtx_wksp,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,8131,8251
+root,HUF_decompress1X_DCtx_wksp,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,10502,10622
+root,HUF_decompress4X_hufOnly_wksp,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,21931,22051
+root,HUF_getErrorName,1,0,-1,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,1,0,0,0,0,HUF_getErrorName,185,185
+root,HUF_readDTableX1_wksp,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,5915,6020
+root,HUF_readDTableX2_wksp,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,6211,6331
+root,HUF_readStats,0,0,0,original,,,,,0,0,0,0,0,,,
+root,HUF_readStats_body_bmi2,0,0,0,original,,,,,0,0,0,0,0,,,
+root,HUF_readStats_wksp,0,0,0,original,,,,,0,0,0,0,0,,,
+root,LZ4_decompress_fast,0,0,0,original,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first","R2 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,LZ4_decompress_fast,878,965
+root,LZ4_decompress_fast_continue,0,0,0,original,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first","R2 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,LZ4_decompress_fast_continue,2769,3055
+root,LZ4_decompress_fast_extDict,0,0,0,original,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first","R3 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,LZ4_decompress_fast_extDict,1033,1120
+root,LZ4_decompress_fast_usingDict,0,0,0,original,value -2147483648 makes mem pointer be out of bounds,value -2147483648 makes mem pointer be out of bounds,-22,-22,0,0,0,0,0,LZ4_decompress_fast_usingDict,1860,2044
+root,LZ4_decompress_safe,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,LZ4_decompress_safe,781,809
+root,LZ4_decompress_safe_continue,0,0,0,original,R1 invalid mem access 'mem_or_null',R1 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,LZ4_decompress_safe_continue,3919,4126
+root,LZ4_decompress_safe_forceExtDict,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,LZ4_decompress_safe_forceExtDict,943,983
+root,LZ4_decompress_safe_partial,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,LZ4_decompress_safe_partial,810,847
+root,LZ4_decompress_safe_usingDict,0,0,0,original,R1 invalid mem access 'mem_or_null',R1 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,LZ4_decompress_safe_usingDict,3122,3276
+root,LZ4_decompress_safe_withPrefix64k,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,LZ4_decompress_safe_withPrefix64k,781,809
+root,LZ4_decompress_safe_withSmallPrefix,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,LZ4_decompress_safe_withSmallPrefix,789,817
+root,ZSTD_DDictHashSet_emplaceDDict,0,0,0,original,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ZSTD_DDictHashSet_emplaceDDict,1570,1799
+root,ZSTD_DDict_dictContent,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),-22,-22,0,0,0,0,1,ZSTD_DDict_dictContent,6,6
+root,ZSTD_buildFSETable,0,0,0,original,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,813,838
+root,ZSTD_buildFSETable_body_bmi2,0,0,0,original,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,443,451
+root,ZSTD_buildSeqTable,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,2167,2293
+root,ZSTD_createDCtx,1,1,0,original,,,0,0,1,1,1,1,1,,4,4
+root,ZSTD_createDStream,1,1,0,original,,,0,0,1,1,1,1,1,,4,4
+root,ZSTD_decodeLiteralsBlock,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,25420,25540
+root,ZSTD_decodeLiteralsBlock_wrapper,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,25430,25550
+root,ZSTD_decodeSeqHeaders,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,2937,3063
+root,ZSTD_decompressBegin_usingDict,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,7301,7456
+root,ZSTD_decompressBlock,0,0,0,original,libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [153] section: -2,libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [153] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,ZSTD_decompressBlock_deprecated,0,0,0,original,libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [129] section: -2,libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [129] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,ZSTD_decompressBlock_internal,0,0,0,original,,,,,0,0,0,0,0,,,
+root,ZSTD_getErrorName,1,0,-1,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,1,0,0,0,0,ZSTD_getErrorName,185,185
+root,ZSTD_getErrorString,1,0,-1,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,1,0,0,0,0,ZSTD_getErrorString,180,180
+root,ZSTD_initStaticDCtx,0,0,0,original,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,87,87
+root,ZSTD_initStaticDStream,0,0,0,original,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,87,87
+root,ZSTD_loadDEntropy,0,0,0,original,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),-22,-22,0,0,0,0,0,,7207,7362
+root,ZSTD_versionString,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,ZSTD_versionString,5,5
+root,__absent_pages_in_range,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__absent_pages_in_range,615,715
+root,__bpf_list_del,0,0,0,original,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,1,__bpf_list_del,33,33
+root,__bpf_map_inc_not_zero,0,0,0,original,infinite loop detected at insn 17,infinite loop detected at insn 17,-22,-22,0,0,0,0,1,__bpf_map_inc_not_zero,35,35
+root,__bpf_strtoull,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__bpf_strtoull,426,415
+root,__clear_pages_unrolled,0,0,0,auxiliary,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,88,88
+root,__control_devkmsg,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__control_devkmsg,603,709
+root,__copy_xstate_to_uabi_buf,0,0,0,original,restored_packet_import __raw_xsave_addr calls=2,restored_packet_import __raw_xsave_addr calls=2,,,0,0,0,0,0,,,
+root,__dev_fwnode,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,__dev_fwnode_const,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,__dma_need_sync,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,__dma_need_sync,323,360
+root,__e820__mapped_all,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,__e820__mapped_all,107,107
+root,__ebpfos_callback_314,0,0,0,auxiliary,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__ebpfos_callback_314,390,427
+root,__ebpfos_callback_60,0,0,0,auxiliary,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,1,__ebpfos_callback_60,202,202
+root,__ebpfos_callback_61,0,0,0,auxiliary,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,1,__ebpfos_callback_61,202,202
+root,__ebpfos_callback_62,0,0,0,auxiliary,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,1,__ebpfos_callback_62,202,202
+root,__ebpfos_constant_args_proc_get_long_4_5_0,0,0,0,auxiliary,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__ebpfos_constant_args_proc_get_long_4_5_0,391,380
+root,__ebpfos_direct_varargs_sscanf,0,0,0,auxiliary,,,-22,-22,0,0,0,0,0,,1168,1157
+root,__ebpfos_null_args___btf_resolve_size_3_4_5_6,0,0,0,auxiliary,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__ebpfos_null_args___btf_resolve_size_3_4_5_6,388,427
+root,__find_event_file,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,__find_event_file,167,167
+root,__find_governor,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__find_governor,318,352
+root,__ftrace_hash_rec_update,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__ftrace_hash_rec_update,791,923
+root,__futex_hash,1,1,0,original,,,0,0,1,1,1,1,1,,328,328
+root,__g_next,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,__g_next,43,43
+root,__genradix_iter_peek,0,0,0,original,infinite loop detected at insn 66,infinite loop detected at insn 66,-22,-22,0,0,0,0,1,__genradix_iter_peek,137,137
+root,__genradix_iter_peek_prev,0,0,0,original,infinite loop detected at insn 46,infinite loop detected at insn 46,-22,-22,0,0,0,0,1,__genradix_iter_peek_prev,145,145
+root,__genradix_ptr,1,1,0,original,,,0,0,1,1,1,1,1,,121,121
+root,__get_type_size,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__get_type_size,523,610
+root,__htab_map_lookup_elem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__htab_map_lookup_elem,972,957
+root,__insert_resource,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,__insert_resource,176,191
+root,__is_kfunc_ptr_arg_type,0,0,0,original,libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [60] section: -2,libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [50] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,__lookup_mnt,0,0,0,original,infinite loop detected at insn 76,infinite loop detected at insn 76,-22,-22,0,0,0,0,1,__lookup_mnt,86,86
+root,__memcpy,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,611,603
+root,__memmove,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,731,731
+root,__memset,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,177,177
+root,__next_mem_pfn_range,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__next_mem_pfn_range,187,200
+root,__next_zones_zonelist,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__next_zones_zonelist,204,244
+root,__ns_tree_adjoined_rcu,1,1,0,original,,,0,0,1,1,1,1,1,,49,49
+root,__pi_memcpy,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,611,603
+root,__pi_memset,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,177,177
+root,__pick_first_entity,1,1,0,original,,,0,0,1,1,1,1,1,,29,29
+root,__pick_last_entity,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__pick_last_entity,136,150
+root,__pick_root_entity,1,1,0,original,,,0,0,1,1,1,1,1,,29,29
+root,__radix_tree_lookup,0,0,0,original,R0 invalid mem access 'scalar',R0 invalid mem access 'scalar',-13,-13,0,0,0,0,1,__radix_tree_lookup,62,62
+root,__raw_xsave_addr,0,0,0,original,component unit duplicate state needs binding: boot_cpu_data,component unit duplicate state needs binding: boot_cpu_data,,,0,0,0,0,0,,,
+root,__request_resource,0,0,0,original,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,__request_resource,32,32
+root,__rhashtable_walk_find_next,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,__rhashtable_walk_find_next,127,127
+root,__rht_bucket_nested,0,0,0,original,"invalid access to memory, mem_size=64 off=64 size=8","invalid access to memory, mem_size=64 off=64 size=8",-13,-13,0,0,0,0,1,__rht_bucket_nested,44,44
+root,__seq_puts,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__seq_puts,163,178
+root,__show_smap,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__show_smap,1682,1696
+root,__sysfs_match_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,__sysfs_match_string,385,421
+root,__var_waitqueue,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,__var_waitqueue,24,24
+root,__xa_clear_mark,0,0,0,original,libbpf: failed to find BTF for extern 'xas_clear_mark' [35] section: -2,libbpf: failed to find BTF for extern 'xas_clear_mark' [35] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,__xa_set_mark,0,0,0,original,libbpf: failed to find BTF for extern 'xas_set_mark' [35] section: -2,libbpf: failed to find BTF for extern 'xas_set_mark' [35] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,__xas_next,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,__xas_next,131,131
+root,__xas_prev,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,__xas_prev,131,131
+root,_kstrtol,0,0,0,original,,,-22,-22,0,0,0,0,0,,378,367
+root,_kstrtoul,0,0,0,original,,,-22,-22,0,0,0,0,0,,348,337
+root,_kstrtoull,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,_kstrtoull,320,309
+root,_parse_integer_fixup_radix,1,1,0,original,,,0,0,1,1,1,1,1,,94,94
+root,_prb_read_valid,0,0,0,original,,,,,0,0,0,0,0,,,
+root,absent_pages_in_range,1,1,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,1,1,0,0,0,__absent_pages_in_range,617,717
+root,acpi_dev_uid_to_integer,0,0,0,original,"invalid access to memory, mem_size=0 off=0 size=1","invalid access to memory, mem_size=0 off=0 size=1",-22,-22,0,0,0,0,0,acpi_dev_uid_to_integer,339,328
+root,acpi_device_hid,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_device_hid,40,40
+root,acpi_ev_find_region_handler,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_ev_find_region_handler,153,166
+root,acpi_ev_low_get_gpe_info,1,1,0,original,,,0,0,1,1,1,1,1,,59,59
+root,acpi_get_processor_handle,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,acpi_get_processor_handle,32,32
+root,acpi_get_subtable_type,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_get_subtable_type,454,536
+root,acpi_gpe_set_masked_gpes,0,0,0,original,,,-22,-22,0,0,0,0,0,,975,1013
+root,acpi_hw_get_access_bit_width,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,134,131
+root,acpi_is_pnp_device,0,0,0,original,component unit ABI mismatch: acpi_pnp_match,component unit ABI mismatch: acpi_pnp_match,,,0,0,0,0,0,,,
+root,acpi_map_vaddr_lookup,0,0,0,original,infinite loop detected at insn 42,infinite loop detected at insn 42,-22,-22,0,0,0,0,1,acpi_map_vaddr_lookup,65,65
+root,acpi_ns_get_attached_data,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_ns_get_attached_data,174,189
+root,acpi_ns_get_internal_name_length,0,0,0,original,R2 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,acpi_ns_get_internal_name_length,316,385
+root,acpi_ns_get_next_node,1,1,0,original,,,0,0,1,1,1,1,1,,54,54
+root,acpi_ns_get_next_node_typed,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_ns_get_next_node_typed,200,213
+root,acpi_ns_validate_handle,1,1,0,original,,,0,0,1,1,1,1,1,,46,46
+root,acpi_of_match_device,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_of_match_device,262,274
+root,acpi_pnp_init,0,0,0,original,component unit ABI mismatch: acpi_pnp_match,component unit ABI mismatch: acpi_pnp_match,,,0,0,0,0,0,,,
+root,acpi_pnp_match,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_pnp_match,303,318
+root,acpi_power_state_string,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_power_state_string,30,30
+root,acpi_ps_get_arg,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,acpi_ps_get_arg,307,307
+root,acpi_ps_get_depth_next,0,0,0,original,component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,,,0,0,0,0,0,,,
+root,acpi_ps_get_opcode_info,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ps_get_opcode_info,228,228
+root,acpi_ps_get_opcode_name,0,0,0,original,"invalid access to map value, value_size=3144 off=6120 size=8","invalid access to map value, value_size=3144 off=6120 size=8",-13,-13,0,0,0,0,1,acpi_ps_get_opcode_name,230,230
+root,acpi_ps_get_parent_scope,1,1,0,original,,,0,0,1,1,1,1,1,,31,31
+root,acpi_rs_get_resource_source,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_rs_get_resource_source,313,328
+root,acpi_rs_set_resource_source,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R7 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,acpi_rs_set_resource_source,104,94
+root,acpi_set_modalias,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [176] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [176] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,acpi_tb_get_rsdp_length,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_tb_get_rsdp_length,182,195
+root,acpi_tb_validate_rsdp,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_tb_validate_rsdp,500,626
+root,acpi_ut_get_argument_type_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_argument_type_name,109,109
+root,acpi_ut_get_descriptor_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_descriptor_name,93,93
+root,acpi_ut_get_event_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_event_name,39,39
+root,acpi_ut_get_expected_return_types,0,0,0,original,component unit ABI mismatch: strlen,component unit ABI mismatch: strlen,,,0,0,0,0,0,,,
+root,acpi_ut_get_interface,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,acpi_ut_get_interface,84,84
+root,acpi_ut_get_mutex_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_mutex_name,43,43
+root,acpi_ut_get_next_predefined_method,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,acpi_ut_get_next_predefined_method,16,16
+root,acpi_ut_get_notify_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_notify_name,172,172
+root,acpi_ut_get_reference_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_reference_name,77,77
+root,acpi_ut_get_region_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_region_name,41,41
+root,acpi_ut_get_type_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_get_type_name,167,167
+root,acpi_ut_match_predefined_method,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,0,acpi_ut_match_predefined_method,147,160
+root,acpi_ut_pop_generic_state,0,0,0,original,R0 invalid mem access 'scalar',R0 invalid mem access 'scalar',-13,-13,0,0,0,0,1,acpi_ut_pop_generic_state,26,26
+root,acpi_ut_safe_strcat,0,0,0,original,R6 invalid mem access 'mem_or_null',R7 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,acpi_ut_safe_strcat,244,274
+root,acpi_ut_safe_strcpy,0,0,0,original,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first",R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_ut_safe_strcpy,175,178
+root,acpi_ut_safe_strncat,0,0,0,original,arg#0 has unsupported set of tags,R1 invalid mem access 'mem_or_null',-95,-13,0,0,0,0,0,acpi_ut_safe_strncat,242,281
+root,acpi_ut_stricmp,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,acpi_ut_stricmp,169,181
+root,acpi_ut_validate_exception,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,acpi_ut_validate_exception,75,75
+root,add_to_rb,0,0,0,original,,,,,0,0,0,0,0,,,
+root,addr_to_vb_xa,0,0,0,original,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,addr_to_vb_xa,74,74
+root,address_val,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,1743,611
+root,adjust_dual,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,adjust_dual,318,356
+root,adjust_range_page_size_mask,0,0,0,original,access beyond the end of member start (mend:8) in struct map_range with off 0 size 24,access beyond the end of member start (mend:8) in struct map_range with off 0 size 24,-22,-22,0,0,0,0,0,adjust_range_page_size_mask,317,324
+root,alternatives_text_reserved,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,alternatives_text_reserved,268,305
+root,amd_get_event_constraints_f15h,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,amd_get_event_constraints_f15h,110,110
+root,amd_get_event_constraints_f17h,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,amd_get_event_constraints_f17h,29,29
+root,amd_get_event_constraints_f19h,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,amd_get_event_constraints_f19h,42,42
+root,amd_pstate_get_current_attrs,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,amd_pstate_get_mode_string,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,amd_pstate_get_mode_string,29,29
+root,anon_vma_interval_tree_iter_first,0,0,0,original,infinite loop detected at insn 131,infinite loop detected at insn 131,-22,-22,0,0,0,0,1,anon_vma_interval_tree_iter_first,143,143
+root,anon_vma_interval_tree_iter_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,anon_vma_interval_tree_iter_next,289,301
+root,apic_ipi_shorthand,0,0,0,original,,,-22,-22,0,0,0,0,0,,343,332
+root,arch_ftrace_match_adjust,1,1,0,original,,,0,0,1,1,1,1,1,,19,19
+root,arch_uretprobe_trampoline,0,0,0,original,libbpf: failed to find BTF for extern 'uretprobe_trampoline_entry' [47] section: -2,libbpf: failed to find BTF for extern 'uretprobe_trampoline_entry' [47] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,arch_vma_name,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,arena_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,array_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,63,63
+root,array_of_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,72,72
+root,atkbd_set_force_release,0,0,0,original,,R7 invalid mem access 'trusted_ptr_or_null_',-22,-13,0,0,0,0,0,atkbd_set_force_release,822,871
+root,attribute_container_classdev_to_container,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,auxiliary_match,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,auxiliary_match,514,561
+root,auxiliary_match_id,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,auxiliary_match_id,493,550
+root,backing_file_user_path,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,bad_inode_get_acl,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,bad_inode_get_link,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,bad_inode_lookup,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,bad_inode_mkdir,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,base_probe,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,bdi_dev_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,bdi_dev_name,34,34
+root,bin2hex,0,0,0,original,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,-95,-95,0,0,0,0,1,,30,30
+root,bit_waitqueue,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,bit_waitqueue,34,34
+root,bitmap_getnum,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,bitmap_getnum,212,212
+root,bitmap_list_string,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem_or_null),At subprogram exit the register R0 is not a scalar value (mem_or_null),-22,-22,0,0,0,0,0,bitmap_list_string,1944,2008
+root,bitmap_parse,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bitmap_parse,458,448
+root,bitmap_parselist,0,0,0,original,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first","R4 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,bitmap_parselist,778,827
+root,bitmap_string,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem_or_null),At subprogram exit the register R0 is not a scalar value (mem_or_null),-22,-22,0,0,0,0,0,bitmap_string,1771,640
+root,bloom_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,bpf_array_map_seq_next,0,0,0,original,R9 invalid mem access 'scalar',R9 invalid mem access 'scalar',-13,-13,0,0,0,0,1,bpf_array_map_seq_next,54,54
+root,bpf_array_map_seq_start,1,1,0,original,,,0,0,1,1,1,1,1,,116,116
+root,bpf_cast_to_kern_ctx,1,1,0,original,,,0,0,1,1,1,1,1,,15,15
+root,bpf_check_uarg_tail_zero,0,0,0,original,libbpf: failed to find BTF for extern 'check_zeroed_user' [21] section: -2,libbpf: failed to find BTF for extern 'check_zeroed_user' [21] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,bpf_core_calc_enumval_relo,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_core_calc_enumval_relo,237,250
+root,bpf_core_calc_type_relo,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_core_calc_type_relo,585,635
+root,bpf_core_essential_name_len,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_core_essential_name_len,201,216
+root,bpf_core_match_member,0,0,0,original,recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572(),recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572(),-22,-22,0,0,0,0,0,,1694,3740
+root,bpf_core_names_match,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_core_names_match,619,682
+root,bpf_cpumask_acquire,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,bpf_cpumask_acquire,21,21
+root,bpf_d_path_allowed,0,0,0,original,libbpf: failed to find BTF for extern 'btf_allowlist_d_path': -2,libbpf: failed to find BTF for extern 'btf_allowlist_d_path': -2,-2,-2,0,0,0,0,0,,0,0
+root,bpf_ebpfos_kop_current_task,1,1,0,original,,,0,0,1,1,1,1,1,,4,4
+root,bpf_ebpfos_kop_ptr_tag_parts,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,bpf_explored_state,1,1,0,original,,,0,0,1,1,1,1,1,,91,91
+root,bpf_find_containing_subprog,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_find_containing_subprog,197,205
+root,bpf_find_linfo,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_find_linfo,199,211
+root,bpf_find_subprog,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_find_subprog,230,228
+root,bpf_get_current_task,0,0,0,original,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),At subprogram exit the register R0 is not a scalar value (trusted_ptr_),-22,-22,0,0,0,0,1,bpf_get_current_task,20,20
+root,bpf_get_current_task_btf,0,0,0,original,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),At subprogram exit the register R0 is not a scalar value (trusted_ptr_),-22,-22,0,0,0,0,1,bpf_get_current_task_btf,20,20
+root,bpf_get_kfunc_addr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_get_kfunc_addr,487,548
+root,bpf_get_linfo_file_line,0,0,0,original,infinite loop detected at insn 195,infinite loop detected at insn 454,-22,-22,0,0,0,0,0,bpf_get_linfo_file_line,428,510
+root,bpf_get_raw_tracepoint,0,0,0,original,libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2,libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2,-2,-2,0,0,0,0,1,,0,0
+root,bpf_insn_successors,0,0,0,original,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",-13,-13,0,0,0,0,1,bpf_insn_successors,94,94
+root,bpf_internal_load_pointer_neg_helper,1,1,0,original,,,0,0,1,1,1,1,1,,115,115
+root,bpf_iter_bits_next,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,bpf_iter_bits_next,104,104
+root,bpf_iter_num_next,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,bpf_iter_num_next,14,14
+root,bpf_iter_task_next,0,0,0,original,libbpf: failed to find BTF for extern 'init_stack' [262] section: -2,libbpf: failed to find BTF for extern 'init_stack' [262] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,bpf_jit_binary_pack_hdr,1,1,0,original,,,0,0,1,1,1,1,1,,25,25
+root,bpf_jit_find_kfunc_model,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_jit_find_kfunc_model,486,547
+root,bpf_jit_get_func_addr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_jit_get_func_addr,585,646
+root,bpf_jit_get_prog_name,1,1,0,original,,,0,0,1,1,1,1,1,,41,41
+root,bpf_ksym_find,0,0,0,original,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,1,bpf_ksym_find,40,40
+root,bpf_link_inc_not_zero,0,0,0,original,infinite loop detected at insn 14,infinite loop detected at insn 14,-22,-22,0,0,0,0,1,bpf_link_inc_not_zero,22,22
+root,bpf_list_back,1,1,0,original,,,0,0,1,1,1,1,1,,38,38
+root,bpf_list_front,1,1,0,original,,,0,0,1,1,1,1,1,,28,28
+root,bpf_list_pop_back,1,0,-1,original,R2 invalid mem access 'scalar',,-13,-13,1,0,0,0,0,bpf_list_pop_back,33,33
+root,bpf_list_pop_front,1,0,-1,original,R2 invalid mem access 'scalar',,-13,-13,1,0,0,0,0,bpf_list_pop_front,33,33
+root,bpf_live_stack_query_init,0,0,0,original,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",-13,-13,0,0,0,0,0,bpf_live_stack_query_init,372,378
+root,bpf_map_inc_not_zero,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,bpf_map_inc_not_zero,24,24
+root,bpf_map_offload_map_alloc,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,bpf_prog_array_copy_info,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_prog_array_copy_info,362,411
+root,bpf_prog_array_is_empty,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_prog_array_is_empty,125,140
+root,bpf_prog_array_length,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_prog_array_length,281,326
+root,bpf_prog_find_from_stack,1,1,0,original,,,0,0,1,1,1,1,1,,4,4
+root,bpf_prog_get_assoc_struct_ops,1,1,0,original,,,0,0,1,1,1,1,1,,32,32
+root,bpf_prog_get_file_line,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_prog_get_file_line,596,678
+root,bpf_prog_get_target_btf,1,1,0,original,,,0,0,1,1,1,1,1,,50,50
+root,bpf_prog_inc_not_zero,0,0,0,original,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,-13,-13,0,0,0,0,1,bpf_prog_inc_not_zero,32,32
+root,bpf_prog_ksym_find,0,0,0,original,R1 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bpf_prog_ksym_find,67,67
+root,bpf_raw_tp_link_fill_link_info,0,0,0,original,libbpf: failed to find BTF for extern 'bpf_copy_to_user' [72] section: -2,libbpf: failed to find BTF for extern 'bpf_copy_to_user' [72] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,bpf_rbtree_first,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,bpf_rbtree_left,1,1,0,original,,,0,0,1,1,1,1,1,,48,48
+root,bpf_rbtree_remove,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,1,bpf_rbtree_remove,278,278
+root,bpf_rbtree_right,1,1,0,original,,,0,0,1,1,1,1,1,,48,48
+root,bpf_rbtree_root,1,1,0,original,,,0,0,1,1,1,1,1,,23,23
+root,bpf_rdonly_cast,1,1,0,original,,,0,0,1,1,1,1,1,,19,19
+root,bpf_refcount_acquire,0,0,0,original,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,66,66
+root,bpf_refcount_acquire_impl,0,0,0,original,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,71,65
+root,bpf_session_cookie,0,0,0,original,access beyond struct bpf_run_ctx at off 8 size 8,access beyond struct bpf_run_ctx at off 8 size 8,-13,-13,0,0,0,0,1,bpf_session_cookie,17,17
+root,bpf_session_filter,0,0,0,original,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,bpf_strtol,0,0,0,original,R4 type=scalar expected=fp,R4 type=scalar expected=fp,-22,-22,0,0,0,0,0,,462,451
+root,bpf_strtoul,0,0,0,original,R4 type=scalar expected=fp,R4 type=scalar expected=fp,-22,-22,0,0,0,0,0,,458,447
+root,bpf_struct_ops_find,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,bpf_struct_ops_find,58,58
+root,bpf_struct_ops_find_value,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,bpf_struct_ops_find_value,60,60
+root,bpf_struct_ops_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,bpf_task_acquire,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,bpf_task_acquire,30,30
+root,bpf_task_fd_query_copy,0,0,0,original,,,,,0,0,0,0,0,,,
+root,btf__resolve_size,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf__resolve_size,521,569
+root,btf_base_btf,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,btf_base_btf,6,6
+root,btf_check_and_fixup_fields,0,0,0,original,"invalid access to memory, mem_size=32 off=40 size=4","invalid access to memory, mem_size=32 off=40 size=4",-13,-13,0,0,0,0,0,btf_check_and_fixup_fields,543,629
+root,btf_check_iter_arg,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_check_iter_arg,718,1284
+root,btf_check_sorted,0,0,0,original,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,,767,944
+root,btf_ctx_arg_idx,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_ctx_arg_idx,566,1083
+root,btf_ctx_arg_offset,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_ctx_arg_offset,555,601
+root,btf_field_iter_next,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,btf_field_iter_next,57,57
+root,btf_find_by_name_kind,0,0,0,original,recursive call from __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64() to __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64(),recursive call from __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64() to __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64(),-22,-22,0,0,0,0,0,,1213,1397
+root,btf_find_decl_tag_value,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_find_decl_tag_value,1208,1401
+root,btf_find_dtor_kfunc,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_find_dtor_kfunc,455,516
+root,btf_find_kptr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_find_kptr,1089,1242
+root,btf_find_next_decl_tag,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_find_next_decl_tag,831,954
+root,btf_find_struct_meta,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_find_struct_meta,447,508
+root,btf_get_info_by_fd,0,0,0,original,,,,,0,0,0,0,0,,,
+root,btf_get_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,btf_get_name,7,7
+root,btf_header,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,btf_header,7,7
+root,btf_integer_return,0,0,0,original,recursive call from __wk_btf_6274665f696e74656765725f72657475726e() to __wk_btf_6274665f696e74656765725f72657475726e(),recursive call from __wk_btf_6274665f696e74656765725f72657475726e() to __wk_btf_6274665f696e74656765725f72657475726e(),-22,-22,0,0,0,0,0,,1133,1713
+root,btf_is_dynptr_ptr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_is_dynptr_ptr,541,620
+root,btf_kfunc_flags,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_kfunc_flags,605,1150
+root,btf_kfunc_id_set_contains,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_kfunc_id_set_contains,476,537
+root,btf_member_is_reg_int,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_member_is_reg_int,752,835
+root,btf_name_by_offset,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_name_by_offset,165,179
+root,btf_name_valid_identifier,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_name_valid_identifier,256,269
+root,btf_named_start_id,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_named_start_id,151,164
+root,btf_nr_types,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_nr_types,190,219
+root,btf_param_match_suffix,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_param_match_suffix,407,448
+root,btf_parse_graph_root,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_parse_graph_root,523,611
+root,btf_record_find,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_record_find,465,526
+root,btf_resolve_size,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,0,btf_resolve_size,397,423
+root,btf_set_base_btf,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,btf_set_base_btf,198,228
+root,btf_show_start_type,0,0,0,original,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [52] section: -2,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [52] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,btf_str_by_offset,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_str_by_offset,165,179
+root,btf_try_get_module,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,btf_type_by_id,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_by_id,172,186
+root,btf_type_id_resolve,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_id_resolve,282,318
+root,btf_type_id_size,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_id_size,667,793
+root,btf_type_ids_nocast_alias,0,0,0,original,R9 invalid mem access 'scalar',R7 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_ids_nocast_alias,1112,1266
+root,btf_type_is_struct_ptr,0,0,0,original,arg#0 reference type('FWD btf') size cannot be determined: -22,arg#0 reference type('FWD btf') size cannot be determined: -22,-22,-22,0,0,0,0,0,,460,517
+root,btf_type_is_struct_ptr.10428,0,0,0,original,R1 invalid mem access 'scalar',"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,btf_type_is_struct_ptr.10428,460,517
+root,btf_type_name,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_name,288,325
+root,btf_type_resolve_func_ptr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_resolve_func_ptr,488,1005
+root,btf_type_resolve_ptr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_resolve_ptr,473,990
+root,btf_type_skip_modifiers,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_type_skip_modifiers,438,513
+root,btf_type_str,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,btf_type_str,100,100
+root,btf_types_are_same,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,btf_types_are_same,308,345
+root,buffer_percent_write,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [138] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [132] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,bvec_npages,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,bvec_npages,519,588
+root,c_next,1,0,-1,original,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,1,0,0,0,0,c_next,53,53
+root,c_next.15805,1,1,0,original,,,0,0,1,1,1,1,1,,39,39
+root,c_start,0,0,0,original,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,c_start,43,43
+root,cache_get_priv_group,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,calculate_node_totalpages,0,0,0,original,component unit duplicate state needs binding: mirrored_kernelcore,component unit duplicate state needs binding: mirrored_kernelcore,,,0,0,0,0,0,,,
+root,can_move_mount_beneath,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,can_move_mount_beneath,232,245
+root,check_attach_modify_return,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,234,272
+root,check_cand_cache,0,0,0,original,Caller passes invalid args into func#1 ('__wk_btf_636865636b5f63616e645f6361636865'),Caller passes invalid args into func#1 ('__wk_btf_636865636b5f63616e645f6361636865'),-22,-22,0,0,0,0,1,,554,554
+root,check_pointer,0,0,0,original,R8 invalid mem access 'scalar',R9 invalid mem access 'scalar',-13,-13,0,0,0,0,0,check_pointer,199,191
+root,check_ram_in_range_map,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,check_ram_in_range_map,398,454
+root,check_zero_holes,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,check_zero_holes,730,856
+root,class_child_ns_type,1,1,0,original,,,0,0,1,1,1,1,1,,31,31
+root,class_dir_child_ns_type,1,1,0,original,,,0,0,1,1,1,1,1,,31,31
+root,clock,0,0,0,original,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first","R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,clock,170,159
+root,clockevents_config,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,clockevents_config,352,397
+root,clocks_calc_mult_shift,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,304,352
+root,cmdline_parse_core,0,0,0,original,,,-22,-22,0,0,0,0,0,,362,351
+root,cmdline_parse_kernelcore,0,0,0,original,,,-22,-22,0,0,0,0,0,,699,703
+root,cmdline_parse_movablecore,0,0,0,original,,,-22,-22,0,0,0,0,0,,364,353
+root,cmdline_parse_stack_guard_gap,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,cmdline_parse_stack_guard_gap,309,298
+root,cmdline_proc_show,0,0,0,original,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,0,cmdline_proc_show,174,189
+root,compare_pnp_id,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,compare_pnp_id,468,483
+root,complete_getname,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,complete_getname,7,7
+root,component_compare_dev_name,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,component_compare_dev_name,370,406
+root,compound_section_tail_page,0,0,0,original,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,copy_sigframe_from_user_to_xstate,0,0,0,original,restored_packet_import __raw_xsave_addr calls=2,restored_packet_import __raw_xsave_addr calls=2,,,0,0,0,0,0,,,
+root,copy_uabi_from_kernel_to_xstate,0,0,0,original,restored_packet_import __raw_xsave_addr calls=2,restored_packet_import __raw_xsave_addr calls=2,,,0,0,0,0,0,,,
+root,copy_uabi_to_xstate,0,0,0,original,restored_packet_import __raw_xsave_addr calls=2,restored_packet_import __raw_xsave_addr calls=2,,,0,0,0,0,0,,,
+root,copy_xstate_to_uabi_buf,0,0,0,original,repacked_packet_import __copy_xstate_to_uabi_buf calls=1,repacked_packet_import __copy_xstate_to_uabi_buf calls=1,,,0,0,0,0,0,,,
+root,coredump_filter_setup,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,coredump_filter_setup,347,336
+root,cp_in_range16,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,464,522
+root,cp_in_range32,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,458,519
+root,cpu_clustergroup_mask,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,cpu_clustergroup_mask,15,15
+root,cpu_coregroup_mask,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,cpu_coregroup_mask,15,15
+root,cpu_init_udelay,0,0,0,original,,,-22,-22,0,0,0,0,0,,343,332
+root,cpufreq_cpu_get_raw,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,cpufreq_cpu_get_raw,67,67
+root,cpufreq_cpu_policy,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,cpufreq_cpu_policy,22,22
+root,cpufreq_get_current_driver,1,1,0,original,,,0,0,1,1,1,1,1,,6,6
+root,cpufreq_get_driver_data,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,cpuidle_find_governor,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,cpuidle_find_governor,293,327
+root,cpuidle_get_cpu_driver,1,1,0,original,,,0,0,1,1,1,1,1,,21,21
+root,crc32_validate,0,0,0,original,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,crc32_validate,208,243
+root,d_ancestor,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,d_ancestor,142,157
+root,data_alloc,0,0,0,original,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,data_alloc,449,449
+root,date_str,0,0,0,original,R0 invalid mem access 'scalar',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,date_str,1574,1872
+root,debug_alt,0,0,0,original,,,-22,-22,0,0,0,0,0,,377,366
+root,dec_vli,0,0,0,original,R2 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,dec_vli,337,390
+root,default_pointer,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,2122,2274
+root,deferred_probe_timeout_setup,0,0,0,original,,,-22,-22,0,0,0,0,0,,402,391
+root,desc_make_final,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [53] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [53] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,desc_update_last_finalized,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [39] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [39] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,dev_driver_string,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,dev_driver_string,54,54
+root,dev_uevent_name,1,1,0,original,,,0,0,1,1,1,1,1,,43,43
+root,device_match_name,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,device_match_name,370,406
+root,device_node_string,0,0,0,original,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first","R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,device_node_string,177,166
+root,device_store_int,0,0,0,original,,,-22,-22,0,0,0,0,0,,394,383
+root,device_store_ulong,0,0,0,original,,,-22,-22,0,0,0,0,0,,358,347
+root,devinfo_next,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,devinfo_next,17,17
+root,devinfo_start,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,devinfo_start,12,12
+root,devkmsg_llseek,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [90] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [90] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,devm_of_iomap,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,devpts_get_priv,1,1,0,original,,,0,0,1,1,1,1,1,,45,45
+root,dma_coherent_ok,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,dma_coherent_ok,322,359
+root,dma_direct_get_required_mask,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,dma_direct_get_required_mask,344,381
+root,dma_direct_need_sync,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,dma_direct_need_sync,316,353
+root,dma_direct_supported,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,dma_direct_supported,298,336
+root,dma_get_required_mask,0,0,0,original,"R0 pointer arithmetic on mem_or_null prohibited, null-check it first","R0 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,dma_get_required_mask,349,386
+root,dma_set_coherent_mask,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,dma_set_coherent_mask,311,349
+root,dma_set_mask,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,dma_set_mask,316,354
+root,dma_vmap_noncontiguous,1,1,0,original,,,0,0,1,1,1,1,1,,25,25
+root,do_header,0,0,0,original,component unit duplicate state needs binding: mode,component unit duplicate state needs binding: mode,,,0,0,0,0,0,,,
+root,driver_allows_async_probing,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,driver_allows_async_probing,374,389
+root,dummycon_startup,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,dummycon_startup,5,5
+root,dyn_event_seq_next,1,1,0,original,,,0,0,1,1,1,1,1,,39,39
+root,dynptr_type_str,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,dynptr_type_str,40,40
+root,e820__get_entry_type,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,e820__get_entry_type,118,118
+root,e820__mapped_all,1,0,-1,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,1,0,0,0,0,e820__mapped_all,113,113
+root,early_calculate_totalpages,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,early_calculate_totalpages,593,698
+root,early_initrd,0,0,0,original,,,-22,-22,0,0,0,0,0,,355,344
+root,early_initrdmem,0,0,0,original,,,-22,-22,0,0,0,0,0,,352,341
+root,early_ioremap_pmd,1,1,0,original,,,0,0,1,1,1,1,1,,49,49
+root,early_memblock,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,early_memblock,444,473
+root,early_parse_cmdline,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,0,early_parse_cmdline,742,1075
+root,earlycon_init,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [16] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [16] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_admission_binding_get,0,0,0,original,,,-13,-13,0,0,0,0,1,ebpfos_admission_binding_get,22,22
+root,ebpfos_atomic_byte_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_atomic_byte_ids': -2,libbpf: failed to find BTF for extern 'ebpfos_atomic_byte_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_atomic_kfunc_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_l1_atomic_services': -2,libbpf: failed to find BTF for extern 'ebpfos_l1_atomic_services': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_binding_descriptor,1,1,0,original,,,0,0,1,1,1,1,1,,30,30
+root,ebpfos_binding_get,0,0,0,original,,,-13,-13,0,0,0,0,1,ebpfos_binding_get,19,19
+root,ebpfos_binding_map,1,1,0,original,,,0,0,1,1,1,1,1,,28,28
+root,ebpfos_binding_prog,1,1,0,original,,,0,0,1,1,1,1,1,,28,28
+root,ebpfos_component_entry_address,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),-22,-22,0,0,0,0,1,ebpfos_component_entry_address,6,6
+root,ebpfos_effect_kfunc_allowed,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2,libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_effect_kfunc_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2,libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_function_output_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_function_output_ids': -2,libbpf: failed to find BTF for extern 'ebpfos_function_output_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_import_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_import_ids': -2,libbpf: failed to find BTF for extern 'ebpfos_import_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_kprog_component_filter,0,0,0,original,component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,,,0,0,0,0,0,,,
+root,ebpfos_kprog_terminal_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2,libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_native_arg_alignment,0,0,0,original,recursive call from __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74() to __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74(),recursive call from __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74() to __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74(),-22,-22,0,0,0,0,0,,1362,2324
+root,ebpfos_nonsleep_kfunc_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_l1_nonsleep_services': -2,libbpf: failed to find BTF for extern 'ebpfos_l1_nonsleep_services': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_step_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2,libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,ebpfos_typed_fault_filter,0,0,0,original,libbpf: failed to find BTF for extern 'ebpfos_typed_fault_ids': -2,libbpf: failed to find BTF for extern 'ebpfos_typed_fault_ids': -2,-2,-2,0,0,0,0,0,,0,0
+root,ec_get_handle,1,1,0,original,,,0,0,1,1,1,1,1,,15,15
+root,empty_dir_lookup,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,eprobe_dyn_event_match,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,eprobe_dyn_event_match,663,703
+root,err_pos,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,err_pos,450,482
+root,escaped_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,escaped_string,759,766
+root,event_enable_count_probe,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,event_enable_count_probe,126,119
+root,event_enable_probe,0,0,0,original,,,,,0,0,0,0,0,,,
+root,event_trigger_parse_num,0,0,0,original,R1 invalid mem access 'scalar',"invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,event_trigger_parse_num,625,654
+root,event_trigger_separate_filter,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,event_trigger_separate_filter,410,473
+root,events_ht_sysfs_show,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,events_ht_sysfs_show,72,66
+root,exact_lock,0,0,0,original,cannot access ptr member name with moff 0 in struct kobject with off 0 size 64,,-22,-13,0,0,0,0,0,exact_lock,41,41
+root,exact_match,0,0,0,original,At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),At subprogram exit the register R0 is not a scalar value (trusted_ptr_or_null_),-22,-22,0,0,0,0,1,exact_match,11,11
+root,execmem_arch_setup,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,execmem_arch_setup,50,50
+root,fd_array_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,fetch_item,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,1,fetch_item,87,87
+root,fetch_store_strlen.8814,0,0,0,original,,,,,0,0,0,0,0,,,
+root,fetch_store_strlen_user,0,0,0,original,,,,,0,0,0,0,0,,,
+root,fgraph_get_task_var,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),-22,-22,0,0,0,0,1,fgraph_get_task_var,15,15
+root,fgraph_reserve_data,0,0,0,original,R5 cannot write into rdonly_untrusted_mem,R5 cannot write into rdonly_untrusted_mem,-13,-13,0,0,0,0,1,fgraph_reserve_data,58,58
+root,fgraph_retrieve_data,1,0,-1,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,1,0,0,0,0,fgraph_retrieve_data,113,113
+root,fgraph_retrieve_parent_data,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,fgraph_retrieve_parent_data,113,113
+root,file_close_fd_locked,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,file_close_fd_locked,83,83
+root,filldir,0,0,0,original,,,,,0,0,0,0,0,,,
+root,filldir64,0,0,0,original,,,,,0,0,0,0,0,,,
+root,fillonedir,0,0,0,original,,,,,0,0,0,0,0,,,
+root,filter_assign_type,0,0,0,original,R1 type=scalar expected=fp,R1 invalid mem access 'scalar',-22,-13,0,0,0,0,0,filter_assign_type,642,1741
+root,filter_build_regex,0,0,0,original,component unit ABI mismatch: regex_match_end,component unit ABI mismatch: regex_match_end,,,0,0,0,0,0,,,
+root,find_canonical_prog_ctx_type,0,0,0,original,R8 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,0,find_canonical_prog_ctx_type,191,205
+root,find_entry,0,0,0,original,access beyond the end of member done (mend:4) in struct completion with off 0 size 8,access beyond the end of member done (mend:4) in struct completion with off 0 size 8,-13,-13,0,0,0,0,0,find_entry,431,446
+root,find_event_field,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,find_event_field,497,540
+root,find_event_file,0,0,0,original,access beyond struct list_head at off 16 size 8,access beyond struct list_head at off 16 size 8,-13,-13,0,0,0,0,0,find_event_file,213,202
+root,find_filesystem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,find_filesystem,184,184
+root,find_ge_pid,1,0,-1,original,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",infinite loop detected at insn 100,-13,-22,1,0,0,0,0,find_ge_pid,282,171
+root,find_inode_by_ino_rcu,0,0,0,original,infinite loop detected at insn 92,infinite loop detected at insn 92,-22,-22,0,0,0,0,1,find_inode_by_ino_rcu,112,112
+root,find_instance,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,find_instance,234,247
+root,find_lock_state,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,find_lock_state,99,99
+root,find_mergeable_anon_vma,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,find_mergeable_anon_vma,1164,2040
+root,find_named_trigger,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,find_named_trigger,96,96
+root,find_oprom,0,0,0,original,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [225] section: -2,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [225] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,find_pid_ns,0,0,0,original,access beyond struct spinlock at off 0 size 16,infinite loop detected at insn 35,-22,-22,0,0,0,0,0,find_pid_ns,69,69
+root,find_prev_entry,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,find_prev_entry,316,329
+root,find_subdir,0,0,0,original,R1 invalid mem access 'scalar',access beyond the end of member done (mend:4) in struct completion with off 0 size 8,-13,-13,0,0,0,0,0,find_subdir,454,460
+root,find_task_by_pid_ns,0,0,0,original,access beyond struct spinlock at off 0 size 16,infinite loop detected at insn 48,-22,-22,0,0,0,0,0,find_task_by_pid_ns,84,84
+root,find_task_by_vpid,0,0,0,original,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)","R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",-13,-13,0,0,0,0,0,find_task_by_vpid,90,90
+root,find_uprobe_rcu,0,0,0,original,infinite loop detected at insn 18,infinite loop detected at insn 18,-22,-22,0,0,0,0,1,find_uprobe_rcu,76,76
+root,find_vma_prev,0,0,0,original,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",R2 invalid mem access 'scalar',-13,-13,0,0,0,0,0,find_vma_prev,1561,2890
+root,find_vpid,0,0,0,original,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)","R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",-13,-13,0,0,0,0,0,find_vpid,76,76
+root,finish_no_open,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem_or_null),At subprogram exit the register R0 is not a scalar value (mem_or_null),-22,-22,0,0,0,0,1,finish_no_open,12,12
+root,first_online_pgdat,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,first_online_pgdat,5,5
+root,first_usable_entry,0,0,0,original,access beyond struct rb_node at off 24 size 8,access beyond struct rb_node at off 24 size 8,-13,-13,0,0,0,0,0,first_usable_entry,236,254
+root,fixup_bad_iret,0,0,0,original,,,,,0,0,0,0,0,,,
+root,fixup_red_left,1,1,0,original,,,0,0,1,1,1,1,1,,19,19
+root,flags_string,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,1913,1473
+root,folio_anon_vma,1,1,0,original,,,0,0,1,1,1,1,1,,29,29
+root,folio_mapping,1,1,0,original,,,0,0,1,1,1,1,1,,43,43
+root,format_flags,0,0,0,original,R3 type=scalar expected=fp,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-22,-13,0,0,0,0,0,format_flags,1792,701
+root,fourcc_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,fourcc_string,2149,1291
+root,frag_next,1,1,0,original,,,0,0,1,1,1,1,1,,15,15
+root,frag_start,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,frag_start,21,21
+root,from_mnt_ns,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,from_mnt_ns,6,6
+root,ftrace_find_event,0,0,0,original,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ftrace_find_event,111,124
+root,ftrace_find_tramp_ops_any,0,0,0,original,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',-13,-13,0,0,0,0,1,ftrace_find_tramp_ops_any,192,192
+root,ftrace_find_tramp_ops_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,ftrace_find_tramp_ops_next,222,222
+root,ftrace_find_unique_ops,0,0,0,original,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',-13,-13,0,0,0,0,1,ftrace_find_unique_ops,195,195
+root,ftrace_func_mapper_find_ip,0,0,0,original,"R1 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)","R1 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",-13,-13,0,0,0,0,0,ftrace_func_mapper_find_ip,101,92
+root,ftrace_graph_get_ret_stack,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,ftrace_graph_get_ret_stack,78,78
+root,ftrace_hash_rec_update_modify,0,0,0,original,compiled_argument_extensions __ftrace_hash_rec_update attributes=1,compiled_argument_extensions __ftrace_hash_rec_update attributes=1,,,0,0,0,0,0,,,
+root,ftrace_lookup_ip,0,0,0,original,infinite loop detected at insn 69,infinite loop detected at insn 69,-22,-22,0,0,0,0,1,ftrace_lookup_ip,89,89
+root,ftrace_match,0,0,0,original,R1 invalid mem access 'scalar',math between mem pointer and register with unbounded min value is not allowed,-13,-22,0,0,0,0,0,ftrace_match,1101,1175
+root,ftrace_rec_iter_next,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,ftrace_rec_iter_next,26,26
+root,ftrace_rec_iter_record,1,1,0,original,,,0,0,1,1,1,1,1,,46,46
+root,ftrace_rec_iter_start,0,0,0,original,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,1,ftrace_rec_iter_start,21,21
+root,ftrace_traceoff_count,0,0,0,original,R8 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ftrace_traceoff_count,146,143
+root,ftrace_traceon_count,0,0,0,original,R8 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ftrace_traceon_count,146,143
+root,func_id_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,func_id_name,27,27
+root,futex_top_waiter,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,futex_top_waiter,214,227
+root,fw_mbox_index_xlate,1,1,0,original,,,0,0,1,1,1,1,1,,68,68
+root,g_next,0,0,0,original,"R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_",R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,g_next,52,52
+root,gate_vma_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,gate_vma_name,8,8
+root,get_call_len,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,get_call_len,197,212
+root,get_cpu_cacheinfo,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,get_cpu_cacheinfo,15,15
+root,get_cpu_device,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,get_cpu_device,36,36
+root,get_cpu_entry_area,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,get_cpu_entry_area,22,22
+root,get_data,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,get_data,135,135
+root,get_dev_from_fwnode,0,0,0,original,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,-13,-13,0,0,0,0,1,get_dev_from_fwnode,22,22
+root,get_device,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,get_device,22,22
+root,get_filesystem,1,1,0,original,,,0,0,1,1,1,1,1,,15,15
+root,get_gate_vma,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,get_gate_vma,13,13
+root,get_governor_parent_kobj,1,1,0,original,,,0,0,1,1,1,1,1,,35,35
+root,get_links,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,get_links,591,675
+root,get_named_trigger_data,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,get_named_trigger_data,6,6
+root,get_option,0,0,0,original,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',-13,-13,0,0,0,0,0,get_option,337,326
+root,get_options,0,0,0,original,,,-22,-22,0,0,0,0,0,,418,407
+root,get_pfn_range_for_nid,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,get_pfn_range_for_nid,832,954
+root,get_push_task,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,get_push_task,24,24
+root,get_stack_info_noinstr,0,0,0,original,,,,,0,0,0,0,0,,,
+root,get_symbol_offset,0,0,0,original,libbpf: failed to find BTF for extern 'kallsyms_markers' [31] section: -2,libbpf: failed to find BTF for extern 'kallsyms_markers' [25] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,get_symbol_pos,0,0,0,original,libbpf: failed to find BTF for extern 'kallsyms_num_syms' [30] section: -2,libbpf: failed to find BTF for extern 'kallsyms_num_syms' [24] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,get_topology_cpu_type_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,get_topology_cpu_type_name,39,39
+root,get_work_pool,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,get_work_pool,95,95
+root,get_xsave_addr,0,0,0,original,restored_packet_import __raw_xsave_addr calls=1,restored_packet_import __raw_xsave_addr calls=1,,,0,0,0,0,0,,,
+root,get_xsave_addr_user,0,0,0,original,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,-95,-95,0,0,0,0,1,,98,98
+root,glob_match,0,0,0,original,R1 invalid mem access 'mem_or_null',R1 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,glob_match,377,395
+root,glob_match_len,0,0,0,original,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first","R2 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,glob_match_len,380,398
+root,glob_match_str,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,glob_match_str,367,385
+root,graph_depth_write,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [79] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [73] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,groups_search,0,0,0,original,infinite loop detected at insn 52,infinite loop detected at insn 52,-22,-22,0,0,0,0,0,groups_search,133,137
+root,hex_range,0,0,0,original,R0 invalid mem access 'scalar',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,hex_range,1550,2011
+root,hex_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hex_string,294,286
+root,hid_check_keys_pressed,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hid_check_keys_pressed,174,187
+root,hid_compare_device_paths,0,0,0,original,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,hid_compare_device_paths,399,662
+root,hid_find_field,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hid_find_field,237,250
+root,hid_ignore,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hid_ignore,848,933
+root,hid_match_id,0,0,0,original,"invalid access to memory, mem_size=24 off=24 size=2","invalid access to memory, mem_size=24 off=24 size=2",-13,-13,0,0,0,0,1,hid_match_id,45,45
+root,hidinput_count_leds,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hidinput_count_leds,285,314
+root,hidinput_get_led_field,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hidinput_get_led_field,213,226
+root,hidinput_getkeycode,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,hidinput_getkeycode,307,291
+root,hidinput_locate_usage,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,hidinput_locate_usage,259,259
+root,hidinput_setkeycode,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,hidinput_setkeycode,357,337
+root,housekeeping_cpumask,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,housekeeping_cpumask,37,37
+root,hpet_setup,0,0,0,original,R0 invalid mem access 'scalar',"invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,hpet_setup,391,478
+root,htab_lru_map_gen_lookup,0,0,0,original,component unit ABI mismatch: __htab_map_lookup_elem,component unit ABI mismatch: __htab_map_lookup_elem,,,0,0,0,0,0,,,
+root,htab_lru_map_lookup_elem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,htab_lru_map_lookup_elem,1001,977
+root,htab_lru_map_lookup_elem_sys,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,htab_lru_map_lookup_elem_sys,997,973
+root,htab_lru_percpu_map_lookup_elem,0,0,0,original,,,,,0,0,0,0,0,,,
+root,htab_lru_percpu_map_lookup_percpu_elem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,htab_lru_percpu_map_lookup_percpu_elem,1016,993
+root,htab_map_gen_lookup,0,0,0,original,component unit ABI mismatch: __htab_map_lookup_elem,component unit ABI mismatch: __htab_map_lookup_elem,,,0,0,0,0,0,,,
+root,htab_map_get_next_key,0,0,0,original,libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL,libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL,-22,-22,0,0,0,0,0,,0,0
+root,htab_map_lookup_elem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,htab_map_lookup_elem,997,973
+root,htab_of_map_gen_lookup,0,0,0,original,component unit ABI mismatch: __htab_map_lookup_elem,component unit ABI mismatch: __htab_map_lookup_elem,,,0,0,0,0,0,,,
+root,htab_of_map_lookup_elem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,htab_of_map_lookup_elem,1005,979
+root,htab_percpu_map_gen_lookup,0,0,0,original,component unit ABI mismatch: __htab_map_lookup_elem,component unit ABI mismatch: __htab_map_lookup_elem,,,0,0,0,0,0,,,
+root,htab_percpu_map_lookup_elem,0,0,0,original,,,,,0,0,0,0,0,,,
+root,htab_percpu_map_lookup_percpu_elem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,htab_percpu_map_lookup_percpu_elem,1017,994
+root,hw_protection_action_parse,0,0,0,original,"invalid access to map value, value_size=16 off=16 size=1","invalid access to map value, value_size=16 off=16 size=1",-13,-13,0,0,0,0,0,hw_protection_action_parse,361,397
+root,hw_protection_setup,1,1,0,original,"invalid access to map value, value_size=16 off=16 size=1","invalid access to map value, value_size=16 off=16 size=1",-13,-13,1,1,0,0,0,hw_protection_action_parse,364,400
+root,idle_task,0,0,0,original,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,idle_task,23,23
+root,idle_thread_get,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,idle_thread_get,26,26
+root,idr_find,0,0,0,original,access beyond struct spinlock at off 0 size 16,infinite loop detected at insn 30,-22,-22,0,0,0,0,0,idr_find,64,64
+root,idr_get_next,1,0,-1,original,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",infinite loop detected at insn 100,-13,-22,1,0,0,0,0,idr_get_next,281,173
+root,idr_get_next_ul,0,0,0,original,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",infinite loop detected at insn 97,-13,-22,0,0,0,0,0,idr_get_next_ul,266,165
+root,in_entry_stack,0,0,0,original,,,,,0,0,0,0,0,,,
+root,in_gate_area,1,1,0,original,,,0,0,1,1,1,1,1,,27,27
+root,incomplete_read_marks,0,0,0,original,,,-13,-13,0,0,0,0,0,incomplete_read_marks,493,487
+root,init_rootfs,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,init_rootfs,447,476
+root,inode_to_bdi,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,inode_to_bdi,38,38
+root,input_devices_seq_next,1,1,0,original,,,0,0,1,1,1,1,1,,39,39
+root,input_handlers_seq_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,input_handlers_seq_next,43,43
+root,input_mt_assign_slots,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,input_mt_assign_slots,609,647
+root,insn_array_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,46,46
+root,insn_get_modrm_reg_ptr,1,1,0,original,,,0,0,1,1,1,1,1,,40,40
+root,install_unbound_pwq,0,0,0,original,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,install_unbound_pwq,31,31
+root,int_pow,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,429,498
+root,int_seq_next,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,int_seq_next,20,20
+root,int_seq_start,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,int_seq_start,15,15
+root,integral_cutoff_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,intel_guest_get_msrs,0,0,0,original,,,-13,-13,0,0,0,0,1,intel_guest_get_msrs,555,555
+root,intel_pebs_constraints,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,intel_pebs_constraints,98,98
+root,iomem_get_mapping,1,1,0,original,,,0,0,1,1,1,1,1,,14,14
+root,ioport_map,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,iov_iter_advance,1,1,0,original,R9 invalid mem access 'scalar',R8 invalid mem access 'scalar',-13,-13,1,1,0,0,0,iov_iter_bvec_advance,774,915
+root,iov_iter_alignment,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_iter_alignment,1129,1293
+root,iov_iter_alignment_iovec,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_iter_alignment_iovec,607,692
+root,iov_iter_bvec_advance,0,0,0,original,R9 invalid mem access 'scalar',R8 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_iter_bvec_advance,261,300
+root,iov_iter_folioq_advance,0,0,0,original,R9 invalid mem access 'scalar',R9 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_iter_folioq_advance,303,348
+root,iov_iter_gap_alignment,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_iter_gap_alignment,750,843
+root,iov_iter_iovec_advance,0,0,0,original,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,iov_iter_iovec_advance,267,304
+root,iov_iter_npages,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_iter_npages,1099,1247
+root,iov_npages,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iov_npages,522,591
+root,ip4_addr_string,0,0,0,original,cannot return stack pointer to the caller,cannot return stack pointer to the caller,-22,-22,0,0,0,0,0,ip4_addr_string,824,796
+root,ip4_addr_string_sa,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ip4_addr_string_sa,2041,1534
+root,ip4_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,ip4_string,643,643
+root,ip6_addr_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ip6_addr_string,1695,1630
+root,ip6_addr_string_sa,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ip6_addr_string_sa,3048,3844
+root,ip6_compressed_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ip6_compressed_string,1004,957
+root,ip_addr_string,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,3573,6109
+root,irq_affinity_setup,0,0,0,original,,,,,0,0,0,0,0,,,
+root,irq_get_default_domain,1,1,0,original,,,0,0,1,1,1,1,1,,6,6
+root,irqchip_fwnode_get_name,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,irqchip_fwnode_get_parent,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,irqd_cfg,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,irqd_cfg,133,146
+root,is_bad_inode,0,0,0,original,component unit ABI mismatch: bad_inode_permission,component unit ABI mismatch: bad_inode_permission,,,0,0,0,0,0,,,
+root,is_flex_arr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,is_flex_arr,195,208
+root,is_kfunc_arg_const_mem_size,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,is_kfunc_arg_const_mem_size,831,942
+root,is_kfunc_arg_scalar_with_name,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,is_kfunc_arg_scalar_with_name,324,364
+root,is_named_trigger,0,0,0,original,R9 invalid mem access 'scalar',R9 invalid mem access 'scalar',-13,-13,0,0,0,0,0,is_named_trigger,122,135
+root,iter_state_str,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,iter_state_str,19,19
+root,iter_type_str,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,iter_type_str,293,330
+root,k_d_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,k_i_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,k_po_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,k_pu_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,kallsyms_lookup_name,0,0,0,original,libbpf: failed to find BTF for extern 'kallsyms_lookup_names' [12] section: -2,libbpf: failed to find BTF for extern 'kallsyms_lookup_names' [12] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,kallsyms_lookup_names,0,0,0,original,,,,,0,0,0,0,0,,,
+root,kernel_page_present,0,0,0,original,component unit duplicate state needs binding: page_offset_base,component unit duplicate state needs binding: page_offset_base,,,0,0,0,0,0,,,
+root,kernfs_get_active,0,0,0,original,infinite loop detected at insn 15,infinite loop detected at insn 15,-22,-22,0,0,0,0,1,kernfs_get_active,23,23
+root,kernfs_name_hash,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,kernfs_name_hash,180,195
+root,kernfs_root_to_node,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,kernfs_root_to_node,6,6
+root,kernfs_super_ns,1,1,0,original,,,0,0,1,1,1,1,1,,33,33
+root,kmem_buckets_create,1,1,0,original,,,0,0,1,1,1,1,1,,19,19
+root,kmsg_dump_reason_str,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,kmsg_dump_reason_str,26,26
+root,kmsg_dump_rewind,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [43] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [43] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,kobject_get,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,kobject_get,22,22
+root,kobject_get_unless_zero,0,0,0,original,infinite loop detected at insn 16,infinite loop detected at insn 16,-22,-22,0,0,0,0,1,kobject_get_unless_zero,32,32
+root,kstrtoint,0,0,0,original,,,-22,-22,0,0,0,0,0,,387,376
+root,kstrtoint_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [21] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [21] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtol_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [22] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [22] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtoll,0,0,0,original,,,-22,-22,0,0,0,0,0,,363,352
+root,kstrtoll_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [22] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [22] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtos16,0,0,0,original,,,-22,-22,0,0,0,0,0,,383,372
+root,kstrtos16_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtos8,0,0,0,original,,,-22,-22,0,0,0,0,0,,383,372
+root,kstrtos8_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtou16,0,0,0,original,,,-22,-22,0,0,0,0,0,,351,340
+root,kstrtou16_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtou8,0,0,0,original,,,-22,-22,0,0,0,0,0,,351,340
+root,kstrtou8_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [24] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtouint,0,0,0,original,,,-22,-22,0,0,0,0,0,,353,342
+root,kstrtouint_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [21] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [21] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtoul_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [21] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [21] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kstrtoull,0,0,0,original,R1 invalid mem access 'scalar',"invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,kstrtoull,333,322
+root,kstrtoull_from_user,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [22] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [22] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,kthread_data,1,1,0,original,,,0,0,1,1,1,1,1,,33,33
+root,kthread_func,1,1,0,original,,,0,0,1,1,1,1,1,,49,49
+root,l_next,1,1,0,original,,,0,0,1,1,1,1,1,,75,75
+root,llist_del_first,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,llist_del_first,22,22
+root,llist_reverse_order,0,0,0,original,,,-13,-13,0,0,0,0,1,llist_reverse_order,14,14
+root,load_fixmap_gdt,0,0,0,original,,,,,0,0,0,0,0,,,
+root,log_buf_addr_get,1,1,0,original,,,0,0,1,1,1,1,1,,6,6
+root,loglevel,0,0,0,original,,,-22,-22,0,0,0,0,0,,352,341
+root,lookup_address,0,0,0,original,libbpf: failed to find BTF for extern 'init_top_pgt' [134] section: -2,libbpf: failed to find BTF for extern 'init_top_pgt' [127] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,lookup_address_in_pgd,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,lookup_address_in_pgd,241,216
+root,lookup_address_in_pgd_attr,1,1,0,original,,,0,0,1,1,1,1,1,,227,227
+root,lookup_elem_raw,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,lookup_elem_raw,296,296
+root,lookup_nulls_elem_raw,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,lookup_nulls_elem_raw,306,306
+root,lookup_pmd_address,0,0,0,original,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,lookup_symbol_name,0,0,0,original,libbpf: failed to find BTF for extern '_stext' [53] section: -2,libbpf: failed to find BTF for extern '_stext' [47] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,lpj_setup,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,lpj_setup,341,330
+root,m_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,m_next,258,294
+root,mac_address_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,mac_address_string,457,570
+root,mangle_path,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,mangle_path,174,189
+root,map_seq_start,1,1,0,original,,,0,0,1,1,1,1,1,,57,57
+root,mark_ptr_or_null_reg,0,0,0,original,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mark_ptr_or_null_reg,685,742
+root,mark_ptr_or_null_regs,0,0,0,original,"R3 unbounded memory access, make sure to bounds check any such access","R3 unbounded memory access, make sure to bounds check any such access",-13,-13,0,0,0,0,0,mark_ptr_or_null_regs,1073,1130
+root,mas_find,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_find,1028,1028
+root,mas_find_range,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_find_range,1026,1026
+root,mas_find_range_rev,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mas_find_range_rev,927,927
+root,mas_find_rev,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mas_find_rev,927,927
+root,mas_find_rev_setup,0,0,0,original,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_find_rev_setup,315,315
+root,mas_next,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mas_next,1025,1025
+root,mas_next_range,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mas_next_range,1025,1025
+root,mas_next_setup,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_next_setup,322,322
+root,mas_next_slot,0,0,0,original,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",-13,-13,0,0,0,0,0,mas_next_slot,843,843
+root,mas_prev,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mas_prev,942,942
+root,mas_prev_range,0,0,0,original,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,mas_prev_range,942,942
+root,mas_prev_setup,0,0,0,original,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_prev_setup,330,330
+root,mas_prev_slot,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_prev_slot,752,752
+root,mas_state_walk,0,0,0,original,R3 invalid mem access 'scalar',R3 invalid mem access 'scalar',-13,-13,0,0,0,0,0,mas_state_walk,191,191
+root,mas_walk,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,mas_walk,242,242
+root,match_device,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,match_device,507,522
+root,match_hex,0,0,0,original,,,-22,-22,0,0,0,0,0,,405,394
+root,match_id,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,match_id,218,231
+root,match_int,0,0,0,original,,,-22,-22,0,0,0,0,0,,405,394
+root,match_number,0,0,0,original,,,-22,-22,0,0,0,0,0,,398,387
+root,match_octal,0,0,0,original,,,-22,-22,0,0,0,0,0,,405,394
+root,match_token,0,0,0,original,R1 type=scalar expected=fp,R6 invalid mem access 'scalar',-22,-13,0,0,0,0,0,match_token,846,875
+root,match_u64,0,0,0,original,,,-22,-22,0,0,0,0,0,,403,392
+root,match_uint,0,0,0,original,,,-22,-22,0,0,0,0,0,,419,408
+root,match_wildcard,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,match_wildcard,762,871
+root,maxcpus,0,0,0,original,,,-22,-22,0,0,0,0,0,,351,340
+root,memblock_estimated_nr_free_pages,0,0,0,original,component unit duplicate state needs binding: memblock,component unit duplicate state needs binding: memblock,,,0,0,0,0,0,,,
+root,memblock_is_map_memory,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memblock_is_map_memory,172,180
+root,memblock_is_memory,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memblock_is_memory,155,167
+root,memblock_is_region_memory,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memblock_is_region_memory,174,181
+root,memblock_is_reserved,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memblock_is_reserved,155,167
+root,memblock_reserved_kern_size,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memblock_reserved_kern_size,286,323
+root,memblock_search_pfn_nid,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memblock_search_pfn_nid,190,200
+root,memchr,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,memchr,43,43
+root,memchr_inv,0,0,0,original,BPF program is too large. Processed 1000001 insn,BPF program is too large. Processed 1000001 insn,-7,-7,0,0,0,0,1,memchr_inv,129,129
+root,memcpy,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,611,603
+root,memcpy_orig,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,602,602
+root,memmap_init_range,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memmap_init_range,385,392
+root,memmove,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,731,731
+root,memparse,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,memparse,334,323
+root,memscan,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,memscan,45,45
+root,memset,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,177,177
+root,memset_orig,0,0,0,auxiliary,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,175,175
+root,misc_seq_next,1,1,0,original,,,0,0,1,1,1,1,1,,39,39
+root,mm_find_pmd,1,1,0,original,,,0,0,1,1,1,1,1,,79,79
+root,mnt_idmap_get,0,0,0,original,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",-13,-13,0,0,0,0,1,mnt_idmap_get,26,26
+root,mntns_owner,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,mount_param,0,0,0,original,,,-22,-22,0,0,0,0,0,,398,387
+root,mte_dead_walk,0,0,0,original,R3 invalid mem access 'scalar',R3 invalid mem access 'scalar',-13,-13,0,0,0,0,1,mte_dead_walk,38,38
+root,mtree_range_walk,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,mtree_range_walk,149,149
+root,nbcon_cpu_emergency_enter,0,0,0,original,,,,,0,0,0,0,0,,,
+root,nbcon_get_cpu_emergency_nesting,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_mem),At subprogram exit the register R0 is not a scalar value (rdonly_mem),-22,-22,0,0,0,0,1,nbcon_get_cpu_emergency_nesting,12,12
+root,nbcon_get_default_prio,0,0,0,original,,,,,0,0,0,0,0,,,
+root,nbcon_seq_force,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [92] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [92] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,need_update,0,0,0,original,"invalid access to map value, value_size=4736 off=5008 size=8","invalid access to map value, value_size=4736 off=5008 size=8",-13,-13,0,0,0,0,0,need_update,573,687
+root,netdev_bits,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,1786,776
+root,next_arg,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,next_arg,392,450
+root,next_online_pgdat,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,next_zone,1,1,0,original,,,0,0,1,1,1,1,1,,31,31
+root,nrcpus,0,0,0,original,,,-22,-22,0,0,0,0,0,,355,344
+root,ns_tree_lookup_rcu,0,0,0,original,component unit duplicate state needs binding: time_ns_tree,component unit duplicate state needs binding: time_ns_tree,,,0,0,0,0,0,,,
+root,ntp_tick_adj_setup,0,0,0,original,,,-22,-22,0,0,0,0,0,,375,364
+root,num_digits,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,178,207
+root,num_to_str,0,0,0,original,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first","R4 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,num_to_str,1223,1222
+root,number,0,0,0,original,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,number,1524,1524
+root,offset_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,ops_references_ip,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,ops_references_ip,253,244
+root,overlap_memmap_init,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,overlap_memmap_init,202,209
+root,page_cache_next_miss,0,0,0,original,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",R5 invalid mem access 'scalar',-13,-13,0,0,0,0,0,page_cache_next_miss,200,188
+root,page_cache_prev_miss,0,0,0,original,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",R4 invalid mem access 'scalar',-13,-13,0,0,0,0,0,page_cache_prev_miss,192,181
+root,param_set_byte,0,0,0,original,,,-22,-22,0,0,0,0,0,,360,349
+root,param_set_hexint,0,0,0,original,,,-22,-22,0,0,0,0,0,,362,351
+root,param_set_int,0,0,0,original,,,-22,-22,0,0,0,0,0,,396,385
+root,param_set_long,0,0,0,original,,,-22,-22,0,0,0,0,0,,368,357
+root,param_set_short,0,0,0,original,,,-22,-22,0,0,0,0,0,,392,381
+root,param_set_uint,0,0,0,original,,,-22,-22,0,0,0,0,0,,362,351
+root,param_set_uint_minmax,0,0,0,original,,,-22,-22,0,0,0,0,0,,383,372
+root,param_set_ullong,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,param_set_ullong,338,327
+root,param_set_ulong,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,param_set_ulong,338,327
+root,param_set_ushort,0,0,0,original,,,-22,-22,0,0,0,0,0,,360,349
+root,parameq,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,parameq,212,227
+root,parse_alloc_mptable_opt,0,0,0,original,,,-22,-22,0,0,0,0,0,,348,337
+root,parse_header.24796,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,parse_header.24796,438,427
+root,parse_option_str,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,parse_option_str,327,342
+root,path_check_mount,0,0,0,original,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,path_check_mount,114,108
+root,pci_biosrom_size,0,0,0,original,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [377] section: -2,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [372] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,pde_subdir_find,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,pde_subdir_find,290,290
+root,peek_old_byte,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,peek_old_byte,231,252
+root,per_cpu_ptr_to_phys,0,0,0,original,component unit duplicate state needs binding: boot_cpu_data,component unit duplicate state needs binding: boot_cpu_data,,,0,0,0,0,0,,,
+root,percpu_array_map_lookup_percpu_elem,1,1,0,original,,,0,0,1,1,1,1,1,,73,73
+root,perf_cpu_task_ctx,0,0,0,original,At subprogram exit the register R0 is not a scalar value (ptr_),At subprogram exit the register R0 is not a scalar value (ptr_),-22,-22,0,0,0,0,1,perf_cpu_task_ctx,7,7
+root,perf_event_attrs,1,1,0,original,,,0,0,1,1,1,1,1,,20,20
+root,perf_event_groups_first,0,0,0,original,infinite loop detected at insn 72,infinite loop detected at insn 72,-22,-22,0,0,0,0,1,perf_event_groups_first,83,83
+root,perf_event_groups_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,perf_event_groups_next,278,315
+root,perf_event_validate_size,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,perf_event_validate_size,251,264
+root,perf_get_aux,1,1,0,original,,,0,0,1,1,1,1,1,,42,42
+root,perf_mmap_to_page,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,perf_mmap_to_page,91,91
+root,pgd_page_get_mm,1,1,0,original,,,0,0,1,1,1,1,1,,24,24
+root,pick_earliest_pushable_dl_task,0,0,0,original,infinite loop detected at insn 78,infinite loop detected at insn 78,-22,-22,0,0,0,0,1,pick_earliest_pushable_dl_task,143,143
+root,pick_next_pushable_dl_task,0,0,0,original,infinite loop detected at insn 54,infinite loop detected at insn 54,-22,-22,0,0,0,0,1,pick_next_pushable_dl_task,117,117
+root,pick_task_idle,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,pick_task_idle,9,9
+root,pick_task_stop,1,1,0,original,,,0,0,1,1,1,1,1,,44,44
+root,pid_table_root_lookup,0,0,0,original,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)","R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",-13,-13,0,0,0,0,1,pid_table_root_lookup,17,17
+root,pid_task,1,1,0,original,,,0,0,1,1,1,1,1,,41,41
+root,platform_get_mem_or_io,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,platform_get_mem_or_io,64,64
+root,platform_get_resource,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,platform_get_resource,72,72
+root,platform_get_resource_byname,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,platform_get_resource_byname,129,129
+root,pnp_bus_match,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,pnp_bus_match,538,542
+root,pnp_get_resource,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,pnp_get_resource,236,264
+root,pnp_get_resource_value,0,0,0,original,R6 invalid mem access 'mem_or_null',R9 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,pnp_get_resource_value,611,663
+root,pnp_is_active,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,pnp_is_active,657,795
+root,pnp_option_priority_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,pnp_option_priority_name,20,20
+root,pnp_range_reserved,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,pnp_range_reserved,234,272
+root,pnp_resource_type_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,pnp_resource_type_name,31,31
+root,pnp_setup_reserve_dma,0,0,0,original,,,-22,-22,0,0,0,0,0,,350,339
+root,pnp_setup_reserve_io,0,0,0,original,,,-22,-22,0,0,0,0,0,,350,339
+root,pnp_setup_reserve_irq,0,0,0,original,,,-22,-22,0,0,0,0,0,,350,339
+root,pnp_setup_reserve_mem,0,0,0,original,,,-22,-22,0,0,0,0,0,,350,339
+root,pnpacpi_setup,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,pnpacpi_setup,158,171
+root,power_supply_charge_behaviour_parse,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,371,394
+root,power_supply_charge_types_parse,0,0,0,original,libbpf: failed to find BTF for extern 'power_supply_match_string' [16] section: -2,libbpf: failed to find BTF for extern 'power_supply_match_string' [16] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,power_supply_ext_has_property,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,power_supply_ext_has_property,220,249
+root,power_supply_find_ocv2cap_table,1,1,0,original,,,0,0,1,1,1,1,1,,102,102
+root,power_supply_get_drvdata,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),-22,-22,0,0,0,0,1,power_supply_get_drvdata,6,6
+root,power_supply_get_maintenance_charging_setting,1,1,0,original,,,0,0,1,1,1,1,1,,48,48
+root,power_supply_has_property,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,power_supply_has_property,613,704
+root,power_supply_match_string,0,0,0,original,,,,,0,0,0,0,0,,,
+root,prb_commit,0,0,0,original,libbpf: failed to find BTF for extern '_prb_commit' [13] section: -2,libbpf: failed to find BTF for extern '_prb_commit' [13] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,prb_final_commit,0,0,0,original,libbpf: failed to find BTF for extern '_prb_commit' [13] section: -2,libbpf: failed to find BTF for extern '_prb_commit' [13] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,prb_first_valid_seq,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [38] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [38] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,prb_next_seq,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [38] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [38] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,prb_read_valid,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [41] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [41] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,prb_read_valid_info,0,0,0,original,libbpf: failed to find BTF for extern '_prb_read_valid' [40] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [40] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,prb_reserve,0,0,0,original,,,,,0,0,0,0,0,,,
+root,printk_get_console_flush_type,0,0,0,original,,,,,0,0,0,0,0,,,
+root,printk_get_console_flush_type.5635,0,0,0,original,,,,,0,0,0,0,0,,,
+root,printk_parse_prefix,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,printk_parse_prefix,308,355
+root,proc_get_long,0,0,0,original,,,,,0,0,0,0,0,,,
+root,proc_get_parent_data,1,1,0,original,,,0,0,1,1,1,1,1,,38,38
+root,proc_pid_arch_status,1,1,0,original,,,0,0,1,1,1,1,1,,25,25
+root,process_pointer,0,0,0,original,R1 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,0,process_pointer,1076,2440
+root,propagate_mount_busy,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,propagate_mount_busy,290,284
+root,propagate_mount_unlock,0,0,0,original,,,,,0,0,0,0,0,,,
+root,propagation_would_overmount,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,propagation_would_overmount,163,176
+root,property_entry_find,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),-22,-22,0,0,0,0,0,property_entry_find,152,143
+root,property_entry_get,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,property_entry_get,95,95
+root,psmouse_from_serio,1,1,0,original,,,0,0,1,1,1,1,1,,25,25
+root,psmouse_set_int_attr,0,0,0,original,,,-22,-22,0,0,0,0,0,,378,367
+root,pt_buffer_reset_markers,0,0,0,original,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,,396,411
+root,pt_buffer_reset_offsets,0,0,0,original,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,,282,297
+root,pt_topa_entry_for_page,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,pt_topa_entry_for_page,240,255
+root,ptm_unix98_lookup,1,1,0,original,,,0,0,1,1,1,1,1,,13,13
+root,put_dec,0,0,0,original,"invalid access to memory, mem_size=1 off=0 size=8","invalid access to memory, mem_size=1 off=0 size=8",-22,-22,0,0,0,0,1,put_dec,1077,1077
+root,queue_stack_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,r_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,r_next,160,173
+root,radix_tree_gang_lookup,0,0,0,original,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R3 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,radix_tree_gang_lookup,286,187
+root,radix_tree_gang_lookup_tag,0,0,0,original,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first","R3 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,radix_tree_gang_lookup_tag,310,271
+root,radix_tree_gang_lookup_tag_slot,0,0,0,original,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R2 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,radix_tree_gang_lookup_tag_slot,300,266
+root,radix_tree_iter_resume,0,0,0,original,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,radix_tree_iter_resume,14,14
+root,radix_tree_lookup,0,0,0,original,access beyond struct spinlock at off 0 size 16,infinite loop detected at insn 50,-22,-22,0,0,0,0,0,radix_tree_lookup,84,84
+root,radix_tree_lookup_slot,0,0,0,original,access beyond struct spinlock at off 0 size 16,infinite loop detected at insn 41,-22,-22,0,0,0,0,0,radix_tree_lookup_slot,90,79
+root,radix_tree_next_chunk,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,radix_tree_next_chunk,227,227
+root,radix_tree_tag_clear,0,0,0,original,R4 invalid mem access 'scalar',R4 invalid mem access 'scalar',-13,-13,0,0,0,0,1,radix_tree_tag_clear,111,111
+root,range_string,0,0,0,original,R8 invalid mem access 'mem_or_null',cannot return stack pointer to the caller,-13,-22,0,0,0,0,0,range_string,1788,1097
+root,range_tree_find,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,range_tree_find,272,309
+root,rate_limit_us_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,382,371
+root,rb_advance_iter,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,rb_advance_iter,318,318
+root,rb_first_postorder,0,0,0,original,infinite loop detected at insn 20,infinite loop detected at insn 20,-22,-22,0,0,0,0,1,rb_first_postorder,43,43
+root,rb_inc_iter,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,rb_inc_iter,81,81
+root,rb_iter_head_event,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,rb_iter_head_event,158,158
+root,rb_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,rb_next,217,253
+root,rb_next_postorder,0,0,0,original,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,1,rb_next_postorder,35,35
+root,rb_prev,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,rb_prev,217,253
+root,rb_range_buffer,0,0,0,original,R1 type=scalar expected=fp,R1 invalid mem access 'scalar',-22,-13,0,0,0,0,0,rb_range_buffer,120,120
+root,rb_range_meta,0,0,0,original,math between mem pointer and register with unbounded min value is not allowed,math between mem pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,rb_range_meta,53,53
+root,rb_set_head_page,0,0,0,original,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,rb_set_head_page,62,62
+root,rbm_next,1,1,0,original,,,0,0,1,1,1,1,1,,59,59
+root,rbm_start,1,1,0,original,,,0,0,1,1,1,1,1,,67,67
+root,rcu_cblist_dequeue,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,rcu_cblist_dequeue,13,13
+root,rcu_expedited_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,407,396
+root,rcu_normal_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,407,396
+root,rcu_segcblist_first_cb,1,1,0,original,,,0,0,1,1,1,1,1,,38,38
+root,rcu_segcblist_first_pend_cb,1,1,0,original,,,0,0,1,1,1,1,1,,45,45
+root,read_ahead_kb_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,358,347
+root,reg_btf_record,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,reg_btf_record,503,559
+root,regex_match_glob,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,regex_match_glob,383,401
+root,regex_match_middle,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,regex_match_middle,556,594
+root,regs_query_register_name,0,0,0,original,"invalid access to map value, value_size=352 off=352 size=8","invalid access to map value, value_size=352 off=352 size=8",-13,-13,0,0,0,0,1,regs_query_register_name,19,19
+root,render_cap_t,0,0,0,original,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,0,render_cap_t,363,378
+root,render_sigset_t,0,0,0,original,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',-13,-13,0,0,0,0,0,render_sigset_t,225,240
+root,repair_env_string,0,0,0,original,,,,,0,0,0,0,0,,,
+root,reserve_mem_find_by_name_nolock,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,reserve_mem_find_by_name_nolock,123,123
+root,resource_or_range,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,2349,4569
+root,resource_string,0,0,0,original,R9 invalid mem access 'mem_or_null',R9 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,resource_string,2248,3618
+root,reusable_anon_vma,1,1,0,original,,,0,0,1,1,1,1,1,,170,170
+root,rhashtable_walk_next,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,rhashtable_walk_next,157,157
+root,rhashtable_walk_peek,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,rhashtable_walk_peek,142,142
+root,rht_bucket_nested,0,0,0,original,access beyond the end of member size (mend:4) in struct bucket_table with off 0 size 64,access beyond struct bucket_table at off 64 size 8,-22,-13,0,0,0,0,0,rht_bucket_nested,57,57
+root,ring_buffer_desc,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,ring_buffer_desc,99,99
+root,ring_buffer_event_data,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,ring_buffer_event_data,19,19
+root,ring_buffer_meta_scratch,1,1,0,original,,,0,0,1,1,1,1,1,,47,47
+root,ring_buffer_read_page_data,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,ring_buffer_read_page_data,6,6
+root,ringbuf_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,root_delay_setup,0,0,0,original,,,-22,-22,0,0,0,0,0,,364,353
+root,rtc_str,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,rtc_str,1738,2786
+root,saved_cmdlines_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,saved_cmdlines_next,188,201
+root,saved_tgids_next,1,1,0,original,,,0,0,1,1,1,1,1,,30,30
+root,saved_tgids_start,1,1,0,original,,,0,0,1,1,1,1,1,,33,33
+root,scalar_reg_for_stack,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,scalar_reg_for_stack,191,204
+root,scc_visit_lookup,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,scc_visit_lookup,282,282
+root,screen_pos,1,1,0,original,,,0,0,1,1,1,1,1,,38,38
+root,search_extable,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,search_extable,433,494
+root,search_kernel_exception_table,0,0,0,original,libbpf: failed to find BTF for extern '__start___ex_table' [47] section: -2,libbpf: failed to find BTF for extern '__start___ex_table' [35] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,seq_buf_puts,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,seq_buf_puts,165,180
+root,seq_escape_mem,0,0,0,original,,,,,0,0,0,0,0,,,
+root,seq_hlist_next,1,1,0,original,,,0,0,1,1,1,1,1,,41,41
+root,seq_hlist_next_percpu,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,1,seq_hlist_next_percpu,129,129
+root,seq_hlist_next_rcu,1,1,0,original,,,0,0,1,1,1,1,1,,41,41
+root,seq_hlist_start,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_hlist_start,33,33
+root,seq_hlist_start_head,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_hlist_start_head,38,38
+root,seq_hlist_start_head_rcu,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_hlist_start_head_rcu,38,38
+root,seq_hlist_start_percpu,0,0,0,original,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,seq_hlist_start_percpu,63,63
+root,seq_hlist_start_rcu,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_hlist_start_rcu,33,33
+root,seq_list_next,1,1,0,original,,,0,0,1,1,1,1,1,,44,44
+root,seq_list_next_rcu,1,1,0,original,,,0,0,1,1,1,1,1,,44,44
+root,seq_list_start,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_list_start,45,45
+root,seq_list_start_head,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_list_start_head,46,46
+root,seq_list_start_head_rcu,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_list_start_head_rcu,46,46
+root,seq_list_start_rcu,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,seq_list_start_rcu,45,45
+root,seq_put_decimal_ll,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,seq_put_decimal_ll,1455,1469
+root,seq_put_decimal_ull,0,0,0,original,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,seq_put_decimal_ull,1447,1461
+root,seq_put_decimal_ull_width,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,seq_put_decimal_ull_width,1441,1455
+root,seq_put_hex_ll,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,seq_put_hex_ll,326,341
+root,serial8250_get_port,0,0,0,original,value -1683627180032 makes map_value pointer be out of bounds,value -1683627180032 makes map_value pointer be out of bounds,-22,-22,0,0,0,0,1,serial8250_get_port,13,13
+root,serial8250_type,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,serial_base_match,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,serial_base_match,285,321
+root,serial_core_ctrl_find,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,serial_core_ctrl_find,103,103
+root,set_buf_size,0,0,0,original,,,-22,-22,0,0,0,0,0,,344,333
+root,set_dhash_entries,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,set_dhash_entries,341,330
+root,set_ftrace_filter,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [50] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [44] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,set_ftrace_notrace,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [50] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [44] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,set_graph_function,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [50] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [44] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,set_graph_max_depth_function,0,0,0,original,,,-22,-22,0,0,0,0,0,,366,355
+root,set_graph_notrace_function,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [50] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [44] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,set_ihash_entries,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,set_ihash_entries,341,330
+root,set_init_arg,0,0,0,original,libbpf: failed to find BTF for extern 'repair_env_string' [11] section: -2,libbpf: failed to find BTF for extern 'repair_env_string' [11] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,set_lookup,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,set_lookup,9,9
+root,set_max_threads,0,0,0,original,component unit duplicate state needs binding: memblock,component unit duplicate state needs binding: memblock,,,0,0,0,0,0,,,
+root,set_mhash_entries,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,set_mhash_entries,341,330
+root,set_mphash_entries,0,0,0,original,R1 type=scalar expected=fp,R1 type=scalar expected=fp,-22,-22,0,0,0,0,0,set_mphash_entries,341,330
+root,set_sched_topology,0,0,0,original,restored_callback_import tl_mc_mask arguments=1,restored_callback_import tl_mc_mask arguments=1,,,0,0,0,0,0,,,
+root,set_trace_boot_options,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [50] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [44] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,set_tracing_thresh,0,0,0,original,,,-22,-22,0,0,0,0,0,,349,338
+root,set_translate,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,set_translate,20,20
+root,setup_init_pkru,0,0,0,original,,,-22,-22,0,0,0,0,0,,368,357
+root,setup_panic_sys_info,1,1,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-13,-13,1,1,0,0,0,sys_info_parse_param,419,753
+root,setup_possible_cpus,0,0,0,original,,,-22,-22,0,0,0,0,0,,343,332
+root,setup_print_fatal_signals,0,0,0,original,,,-22,-22,0,0,0,0,0,,343,332
+root,setup_show_lapic,0,0,0,original,,,-22,-22,0,0,0,0,0,,404,393
+root,setup_slub_max_order,0,0,0,original,,,-22,-22,0,0,0,0,0,,375,364
+root,setup_slub_min_order,0,0,0,original,,,-22,-22,0,0,0,0,0,,372,361
+root,setup_trace_triggers,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [17] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [17] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,sg_nents,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,sg_nents,189,218
+root,sg_nents_for_len,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,sg_nents_for_len,313,358
+root,shmem_get_offset_ctx,1,1,0,original,,,0,0,1,1,1,1,1,,16,16
+root,shmem_get_parent,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,shmem_next_opt,0,0,0,original,R1 type=scalar expected=fp,R6 invalid mem access 'scalar',-22,-13,0,0,0,0,0,shmem_next_opt,141,156
+root,show_sb_opts,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,show_sb_opts,216,231
+root,show_type,0,0,0,original,libbpf: failed to find BTF for extern 'seq_escape_mem' [72] section: -2,libbpf: failed to find BTF for extern 'seq_escape_mem' [72] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,show_vfsmnt_opts,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,show_vfsmnt_opts,263,278
+root,show_vma_header_prefix,0,0,0,original,R5 invalid mem access 'scalar',R5 invalid mem access 'scalar',-13,-13,0,0,0,0,0,show_vma_header_prefix,2151,2165
+root,simple_dname,0,0,0,original,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [95] section: -2,libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [95] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,simple_get_link,1,1,0,original,,,0,0,1,1,1,1,1,,31,31
+root,simple_strntoll,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-22,-22,0,0,0,0,0,simple_strntoll,309,298
+root,simple_strntoul,1,1,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",R1 invalid mem access 'mem_or_null',-13,-13,1,1,0,0,0,simple_strntoull,301,290
+root,simple_strntoull,0,0,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",R1 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,simple_strntoull,299,288
+root,simple_strtol,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-22,-22,0,0,0,0,0,simple_strtol,307,296
+root,simple_strtoll,0,0,0,original,Caller passes invalid args into func#2 ('__wk_btf_73696d706c655f7374726e746f6c6c'),Caller passes invalid args into func#2 ('__wk_btf_73696d706c655f7374726e746f6c6c'),-22,-22,0,0,0,0,0,simple_strtoll,309,298
+root,simple_strtoul,1,1,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",R1 invalid mem access 'mem_or_null',-13,-13,1,1,0,0,0,simple_strntoull,301,290
+root,simple_strtoull,1,1,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",R1 invalid mem access 'mem_or_null',-13,-13,1,1,0,0,0,simple_strntoull,299,288
+root,simple_xattr_hashfn,0,0,0,original,cannot spill pointers to stack into stack frame of the caller,cannot spill pointers to stack into stack frame of the caller,-22,-22,0,0,0,0,0,simple_xattr_hashfn,571,586
+root,simple_xattr_obj_hashfn,0,0,0,original,cannot spill pointers to stack into stack frame of the caller,cannot spill pointers to stack into stack frame of the caller,-22,-22,0,0,0,0,0,simple_xattr_obj_hashfn,571,586
+root,simple_xattr_space,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,simple_xattr_space,139,154
+root,single_next,1,1,0,original,,,0,0,1,1,1,1,1,,15,15
+root,single_start,1,1,0,original,,,0,0,1,1,1,1,1,,20,20
+root,skip_spaces,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,skip_spaces,139,154
+root,slope_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,416,405
+root,slow_virt_to_phys,0,0,0,original,,,,,0,0,0,0,0,,,
+root,special_hex_number,0,0,0,original,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,special_hex_number,1538,414
+root,special_mapping_name,1,1,0,original,,,0,0,1,1,1,1,1,,32,32
+root,sscanf,0,0,0,original,,,-22,-22,0,0,0,0,0,,1155,1144
+root,stack_map_lookup_elem,1,1,0,original,,,0,0,1,1,1,1,1,,10,10
+root,stack_type_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,stack_type_name,52,52
+root,stat_seq_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,stat_seq_next,319,379
+root,states_equal,0,0,0,original,repacked_packet_import regsafe calls=3,repacked_packet_import regsafe calls=3,,,0,0,0,0,0,,,
+root,static_call_text_reserved,0,0,0,original,libbpf: failed to find BTF for extern '__stop_static_call_sites' [37] section: -2,libbpf: failed to find BTF for extern '__stop_static_call_sites' [31] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,stpcpy,0,0,0,original,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first","R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,1,stpcpy,35,35
+root,strcasecmp,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strcasecmp,169,181
+root,strcat,0,0,0,original,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,strcat,135,150
+root,strchr,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,strchr,124,139
+root,strchrnul,0,0,0,original,infinite loop detected at insn 19,infinite loop detected at insn 19,-22,-22,0,0,0,0,1,strchrnul,36,36
+root,strcpy,0,0,0,original,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first","R9 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,1,strcpy,37,37
+root,strcspn,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strcspn,313,368
+root,strict_iomem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strict_iomem,456,697
+root,strim,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem_or_null),At subprogram exit the register R0 is not a scalar value (mem_or_null),-22,-22,0,0,0,0,0,strim,295,360
+root,string,0,0,0,original,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first","R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,string,221,331
+root,string_escape_mem,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,string_escape_mem,477,492
+root,string_nocheck,0,0,0,original,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first","R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,string_nocheck,153,150
+root,strlen,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strlen,123,138
+root,strncat,0,0,0,original,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,-95,-95,0,0,0,0,0,,129,143
+root,strnchr,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,strnchr,44,44
+root,strnchrnul,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,strnchrnul,47,47
+root,strncpy,0,0,0,original,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,-95,-95,0,0,0,0,1,,22,22
+root,strnstr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strnstr,362,373
+root,strpbrk,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strpbrk,273,320
+root,strrchr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strrchr,225,269
+root,strreplace,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,1,strreplace,23,23
+root,strsep,0,0,0,original,R0 invalid mem access 'scalar',R0 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strsep,285,334
+root,strspn,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strspn,322,378
+root,strstr,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,strstr,426,464
+root,subprog_name,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,subprog_name,321,357
+root,sustainable_power_store,0,0,0,original,,,-22,-22,0,0,0,0,0,,382,371
+root,sx_hashfn,0,0,0,original,cannot spill pointers to stack into stack frame of the caller,cannot spill pointers to stack into stack frame of the caller,-22,-22,0,0,0,0,0,sx_hashfn,561,576
+root,sys_info_parse_param,0,0,0,original,"invalid access to memory, mem_size=1 off=1 size=1","invalid access to memory, mem_size=1 off=1 size=1",-13,-13,0,0,0,0,0,sys_info_parse_param,413,747
+root,sysfs_streq,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,sysfs_streq,335,371
+root,t_func_next,0,0,0,original,"invalid access to memory, mem_size=112 off=116 size=4","invalid access to memory, mem_size=112 off=116 size=4",-13,-13,0,0,0,0,0,t_func_next,151,148
+root,t_mod_start,0,0,0,original,R9 invalid mem access 'scalar',R9 invalid mem access 'scalar',-13,-13,0,0,0,0,1,t_mod_start,193,193
+root,t_next,0,0,0,original,R6 invalid mem access 'scalar',R8 invalid mem access 'scalar',-13,-13,0,0,0,0,0,t_next,398,482
+root,t_next.15772,1,1,0,original,,,0,0,1,1,1,1,1,,39,39
+root,t_next.7629,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,t_next.7629,191,204
+root,t_next.7890,0,0,0,original,libbpf: failed to find BTF for extern '__start___trace_bprintk_fmt': -2,libbpf: failed to find BTF for extern '__start___trace_bprintk_fmt': -2,-2,-2,0,0,0,0,1,,0,0
+root,t_next.8193,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,t_next.8193,200,213
+root,t_show.7630,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,t_show.7630,198,213
+root,t_start.7888,0,0,0,original,libbpf: failed to find BTF for extern '__start___trace_bprintk_fmt': -2,libbpf: failed to find BTF for extern '__start___trace_bprintk_fmt': -2,-2,-2,0,0,0,0,1,,0,0
+root,task_active_pid_ns,1,1,0,original,,,0,0,1,1,1,1,1,,51,51
+root,task_storage_ptr,0,0,0,original,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,7,7
+root,thermal_thresholds_handle,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,thermal_thresholds_handle,394,460
+root,thermal_trip_type_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,thermal_trip_type_name,32,32
+root,thermal_zone_device,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,thermal_zone_device,7,7
+root,thermal_zone_device_priv,0,0,0,original,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),-22,-22,0,0,0,0,1,thermal_zone_device_priv,6,6
+root,thermal_zone_device_type,0,0,0,original,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),-22,-22,0,0,0,0,1,thermal_zone_device_type,7,7
+root,tick_get_broadcast_device,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,tick_get_broadcast_device,5,5
+root,tick_get_broadcast_mask,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,tick_get_broadcast_mask,5,5
+root,tick_get_device,0,0,0,original,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,tick_get_device,15,15
+root,tick_get_wakeup_device,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,time64_str,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem_or_null),R6 invalid mem access 'mem_or_null',-22,-13,0,0,0,0,0,time64_str,1927,2951
+root,time_and_date,0,0,0,original,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,0,,2256,5645
+root,time_str,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,time_str,1595,1881
+root,timer_list_next,0,0,0,original,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar',-13,-13,0,0,0,0,1,timer_list_next,43,43
+root,timerqueue_iterate_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,timerqueue_iterate_next,218,254
+root,timespec64_str,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,timespec64_str,1998,3546
+root,tl_cls_mask,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,tl_cls_mask,18,18
+root,tl_mc_mask,0,0,0,original,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,tl_mc_mask,18,18
+root,tl_pkg_mask,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,tl_pkg_mask,11,11
+root,tl_smt_mask,0,0,0,original,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,-22,-22,0,0,0,0,1,tl_smt_mask,18,18
+root,touch_overlay_get_touchscreen_abs,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,touch_overlay_get_touchscreen_abs,158,173
+root,touch_overlay_mapped_touchscreen,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,touch_overlay_mapped_touchscreen,122,137
+root,trace_append_boot_param,0,0,0,original,libbpf: failed to find BTF for extern 'sized_strscpy' [18] section: -2,libbpf: failed to find BTF for extern 'sized_strscpy' [18] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,trace_array_find,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,1,trace_array_find,85,85
+root,trace_get_global_array,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,trace_get_global_array,5,5
+root,trace_print_bputs_msg_only,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,trace_print_bputs_msg_only,205,220
+root,trace_print_printk_msg_only,0,0,0,original,,,-13,-13,0,0,0,0,0,trace_print_printk_msg_only,205,220
+root,trace_probe_get_file_link,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,trace_probe_get_file_link,159,174
+root,trace_probe_log_init,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem_or_null),At subprogram exit the register R0 is not a scalar value (mem_or_null),-22,-22,0,0,0,0,1,trace_probe_log_init,18,18
+root,trace_probe_match_command_args,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,trace_probe_match_command_args,409,424
+root,trace_seq_puts,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,trace_seq_puts,189,204
+root,traceprobe_split_symbol_offset,0,0,0,original,,,-22,-22,0,0,0,0,0,,646,675
+root,traceprobe_update_arg,0,0,0,original,libbpf: failed to find BTF for extern 'kallsyms_lookup_names' [88] section: -2,libbpf: failed to find BTF for extern 'kallsyms_lookup_names' [78] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,tracing_err_log_seq_next,1,1,0,original,,,0,0,1,1,1,1,1,,53,53
+root,tracing_nsecs_write,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [75] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [69] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,tracing_syscall_buf_write,0,0,0,original,libbpf: failed to find BTF for extern '_copy_from_user' [138] section: -2,libbpf: failed to find BTF for extern '_copy_from_user' [132] section: -2,-2,-2,0,0,0,0,0,,0,0
+root,trackpoint_is_dt_capable,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,trackpoint_is_dt_capable,454,538
+root,trie_lookup_elem,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,trie_lookup_elem,470,470
+root,trigger_next,1,1,0,original,,,0,0,1,1,1,1,1,,68,68
+root,tsc_early_khz_setup,0,0,0,original,,,-22,-22,0,0,0,0,0,,360,349
+root,tty_devnode,1,1,0,original,,,0,0,1,1,1,1,1,,34,34
+root,tty_driver_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,tty_driver_name,37,37
+root,tty_ldiscs_seq_next,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,tty_ldiscs_seq_next,17,17
+root,tty_ldiscs_seq_start,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),At subprogram exit the register R0 is not a scalar value (mem),-22,-22,0,0,0,0,1,tty_ldiscs_seq_start,12,12
+root,tty_name,0,0,0,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,0,0,0,0,1,tty_name,21,21
+root,uart_console_device,1,1,0,original,,,0,0,1,1,1,1,1,,49,49
+root,uart_parse_earlycon,0,0,0,original,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first","R2 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,uart_parse_earlycon,1036,1185
+root,uart_parse_options,0,0,0,original,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first","R8 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,0,uart_parse_options,425,429
+root,ucs_get_fallback,0,0,0,original,BPF program is too large. Processed 1000001 insn,BPF program is too large. Processed 1000001 insn,-7,-7,0,0,0,0,0,ucs_get_fallback,801,944
+root,ucs_is_double_width,1,1,0,original,At subprogram exit the register R0 is not a scalar value (mem),,-22,0,1,1,0,1,0,,790,929
+root,ucs_is_zero_width,0,0,0,original,At subprogram exit the register R0 is not a scalar value (mem),load succeeded without independent global-root prototype verification,-22,0,0,0,0,1,0,,884,1013
+root,uid_hash_find,0,0,0,original,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first","R6 pointer arithmetic on mem_or_null prohibited, null-check it first",-13,-13,0,0,0,0,1,uid_hash_find,49,49
+root,unmapped_area,0,0,0,original,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,unmapped_area,2083,3197
+root,unmapped_area_topdown,0,0,0,original,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,unmapped_area_topdown,2153,3291
+root,unwind_get_return_address_ptr,1,1,0,original,,,0,0,1,1,1,1,1,,7,7
+root,update_traceon_count,0,0,0,original,R8 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,update_traceon_count,138,135
+root,uuid_string,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,uuid_string,306,418
+root,vdso_setup,1,1,0,original,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",R1 invalid mem access 'mem_or_null',-13,-13,1,1,0,0,0,simple_strntoull,302,291
+root,vfs_parse_comma_sep,0,0,0,original,R0 invalid mem access 'scalar',R0 invalid mem access 'scalar',-13,-13,0,0,0,0,0,vfs_parse_comma_sep,290,333
+root,vma_interval_tree_iter_first,0,0,0,original,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,-7,-7,0,0,0,0,1,vma_interval_tree_iter_first,126,126
+root,vma_interval_tree_iter_next,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,vma_interval_tree_iter_next,273,286
+root,vma_interval_tree_subtree_search,0,0,0,original,infinite loop detected at insn 77,infinite loop detected at insn 77,-22,-22,0,0,0,0,1,vma_interval_tree_subtree_search,91,91
+root,vmalloc_to_page,0,0,0,original,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,-2,-2,0,0,0,0,1,,0,0
+root,vmalloc_to_pfn,0,0,0,original,component unit duplicate state needs binding: vmemmap_base,component unit duplicate state needs binding: vmemmap_base,,,0,0,0,0,0,,,
+root,vmstat_next,1,1,0,original,,,0,0,1,1,1,1,1,,40,40
+root,vmstat_show,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,vmstat_show,1901,1915
+root,vsscanf,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,vsscanf,1117,1106
+root,vt_console_device,1,1,0,original,,,0,0,1,1,1,1,1,,20,20
+root,vt_kdskbsent,0,0,0,original,,,,,0,0,0,0,0,,,
+root,widen_string,0,0,0,original,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,1,widen_string,100,100
+root,workingset_eviction,1,1,0,original,,,0,0,1,1,1,1,1,,46,46
+root,wq_worker_last_func,1,1,0,original,,,0,0,1,1,1,1,1,,40,40
+root,write_iter_null,1,1,0,original,R9 invalid mem access 'scalar',R8 invalid mem access 'scalar',-13,-13,1,1,0,0,0,iov_iter_bvec_advance,779,920
+root,x86_fwspec_is_hpet,0,0,0,original,access beyond struct fwnode_handle at off 80 size 8,access beyond struct fwnode_handle at off 80 size 8,-13,-13,0,0,0,0,0,x86_fwspec_is_hpet,475,472
+root,x86_fwspec_is_ioapic,0,0,0,original,access beyond struct fwnode_handle at off 80 size 8,access beyond struct fwnode_handle at off 80 size 8,-13,-13,0,0,0,0,0,x86_fwspec_is_ioapic,475,472
+root,x86_get_event_constraints,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,x86_get_event_constraints,127,127
+root,x86_match_cpu,0,0,0,original,"invalid access to map value, value_size=336 off=8232 size=8","invalid access to map value, value_size=336 off=8232 size=8",-13,-13,0,0,0,0,1,x86_match_cpu,69,69
+root,x86_match_min_microcode_rev,0,0,0,original,restored_packet_import x86_match_cpu calls=1,restored_packet_import x86_match_cpu calls=1,,,0,0,0,0,0,,,
+root,xas_find,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,xas_find,185,185
+root,xas_find_conflict,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,xas_find_conflict,151,151
+root,xas_find_marked,0,0,0,original,R5 invalid mem access 'trusted_ptr_or_null_',R5 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,xas_find_marked,167,167
+root,xas_load,0,0,0,original,R0 invalid mem access 'scalar',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,xas_load,69,69
+root,xas_next_entry,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,xas_next_entry,242,242
+root,xas_start,0,0,0,original,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,1,xas_start,44,44
+root,xattr_full_name,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,xattr_full_name,165,180
+root,xattr_list_one,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,xattr_list_one,170,185
+root,xattr_resolve_name,0,0,0,original,component unit ABI mismatch: bad_inode_permission,component unit ABI mismatch: bad_inode_permission,,,0,0,0,0,0,,,
+root,xattr_supports_user_prefix,0,0,0,original,component unit ABI mismatch: bad_inode_permission,component unit ABI mismatch: bad_inode_permission,,,0,0,0,0,0,,,
+root,xlate_dir,0,0,0,original,recursive call from __wk_btf_786c6174655f646972() to __wk_btf_786c6174655f646972(),recursive call from __wk_btf_786c6174655f646972() to __wk_btf_786c6174655f646972(),-22,-22,0,0,0,0,0,,503,509
+root,xxh64,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,xxh64,1338,1522
+root,xxh64_digest,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,xxh64_digest,633,692
+root,xxh64_update,0,0,0,original,R9 invalid mem access 'mem_or_null',R9 invalid mem access 'mem_or_null',-13,-13,0,0,0,0,0,xxh64_update,1082,1169
+root,xz_dec_bcj_run,0,0,0,original,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,xz_dec_bcj_run,2738,2772
+root,xz_dec_lzma2_run,0,0,0,original,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",-13,-13,0,0,0,0,0,xz_dec_lzma2_run,1919,1953
+root,zap_modalias_env,0,0,0,original,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",-13,-13,0,0,0,0,0,,317,358
+root,zhaoxin_get_event_constraints,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,zhaoxin_get_event_constraints,162,177
+root,zlib_adler32,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,zlib_adler32,644,720
+root,zlib_inflate,0,0,0,original,R4 cannot write into rdonly_untrusted_mem,R4 cannot write into rdonly_untrusted_mem,-13,-13,0,0,0,0,0,zlib_inflate,4555,4665
+root,zlib_inflateIncomp,0,0,0,original,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',-13,-13,0,0,0,0,0,zlib_inflateIncomp,914,990
+root,zlib_inflate_table,0,0,0,original,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',-13,-13,0,0,0,0,0,zlib_inflate_table,990,1014
+root,zone_absent_pages_in_node,0,0,0,original,component unit duplicate state needs binding: memblock,component unit duplicate state needs binding: memblock,,,0,0,0,0,0,,,
+root,zstd_get_error_name,1,0,-1,original,At subprogram exit the register R0 is not a scalar value (map_value),At subprogram exit the register R0 is not a scalar value (map_value),-22,-22,1,0,0,0,0,zstd_get_error_name,185,185
+root,zstd_init_dctx,0,0,0,original,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,88,88
+root,zstd_init_dstream,0,0,0,original,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,-22,-22,0,0,0,0,1,,91,91

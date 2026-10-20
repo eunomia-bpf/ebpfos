@@ -1,10 +1,60 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Function.h"
+#include "llvm/IR/LegacyPassManager.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Support/raw_ostream.h"
+#include "llvm/Transforms/IPO/AlwaysInliner.h"
 
 namespace component_link {
+// Independently checked BPF globals return scalars. A private C helper can
+// return a pointer in its real callers' verifier states, preserving the actual
+// object, offset, nullability and lifetime rather than encoding address bits.
+// The linker separately keeps component exports and entry functions global.
+inline bool hasContextualResult(const llvm::Function &function) {
+  return function.getReturnType()->isPointerTy() &&
+      !function.getReturnType()->getPointerAddressSpace();
+}
+// BPF also rejects a static callee returning a caller's stack pointer. Inline
+// private pointer-result helpers when an actual argument comes from an alloca.
+// LLVM owns cloning, recursion handling and debug scopes. Each iteration marks
+// previously unmarked functions, so exposing a nested call terminates too.
+inline void inlineStackPointerResults(
+    llvm::Module &module,
+    const llvm::SmallPtrSetImpl<llvm::Function *> &eligible) {
+  for (;;) {
+    llvm::SmallPtrSet<llvm::Function *, 32> selected;
+    for (llvm::Function &caller : module)
+      for (llvm::Instruction &instruction : llvm::instructions(caller)) {
+        auto *call = llvm::dyn_cast<llvm::CallBase>(&instruction);
+        if (!call) continue;
+        auto *callee = llvm::dyn_cast<llvm::Function>(
+            call->getCalledOperand()->stripPointerCasts());
+        if (!callee || !eligible.contains(callee) ||
+            callee->hasFnAttribute(llvm::Attribute::AlwaysInline)) continue;
+        for (llvm::Value *argument : call->args())
+          if (argument->getType()->isPointerTy() &&
+              llvm::isa<llvm::AllocaInst>(llvm::getUnderlyingObject(argument))) {
+            selected.insert(callee);
+            break;
+          }
+      }
+    if (selected.empty()) return;
+    for (llvm::Function *function : selected) {
+      function->removeFnAttr(llvm::Attribute::NoInline);
+      function->addFnAttr(llvm::Attribute::AlwaysInline);
+      llvm::outs() << "inline_stack_pointer_result " << function->getName() << '\n';
+    }
+    llvm::legacy::PassManager passes;
+    passes.add(llvm::createAlwaysInlinerLegacyPass());
+    passes.run(module);
+  }
+}
 // A source void/code pointer supplies no standalone memory extent. Do not
 // fabricate one: private members retain the ordinary caller verifier state.
 // This only chooses linkage; it changes no instruction, type, annotation,

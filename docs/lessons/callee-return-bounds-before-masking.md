@@ -4,6 +4,8 @@ A source array extent does not establish the range of an integer returned by a c
 
 ## What happened
 
+The [October 20 pointer-result replay/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) extends private-call context to physical pointer results. BPF globals reject pointer returns; private helpers retain the actual caller object and offset, with entry and component-export interfaces protected. A static-only candidate still rejects caller-stack results. Ordinary LLVM inlining handles private pointer-result helpers receiving an actual alloca, while map-pointer calls retain static context. The map and stack fixtures match 514 native cases; the original clock-function IR matches another 257 in separate Linux guests. Accepted closed loads rise by ten, while the conservative all-member closure headline stays unchanged. No pointer is converted to a scalar address and no return mask is added.
+
 The [October 20 compiler replay/CSV](../../experiments/p-asm-files/scalar-context-20261020/analysis.md)
 isolates this loss for generated pure scalar helpers: independent global calls
 return an unconstrained scalar before the table accesses in `p4_pmu_event_map`
