@@ -3,6 +3,7 @@
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IR/Verifier.h>
+#include <llvm/IR/Constants.h>
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/FileSystem.h>
@@ -15,6 +16,16 @@ int main(int argc,char **argv) {
  if(!entry || entry->isDeclaration() || entry->arg_size()!=1 ||
     !entry->getReturnType()->isIntegerTy(32) || !entry->getArg(0)->getType()->isPointerTy())return 4;
  entry->setSection("syscall");
+ // Unit extraction can discard an unreferenced source license. Isolated GPL
+ // fixtures need the same load metadata as the ordinary measurement driver.
+ bool licensed=false;
+ for(GlobalVariable &global:module->globals())licensed|=global.getSection()=="license";
+ if(!licensed) {
+  auto *text=ConstantDataArray::getString(context,"GPL");
+  auto *license=new GlobalVariable(*module,text->getType(),true,
+      GlobalValue::ExternalLinkage,text,"__fixture_license");
+  license->setSection("license");
+ }
  // Keep the fixture input in its own ordinary map; normalize source storage
  // sections just as the whole-image measurement driver does.
  for (GlobalVariable &global:module->globals())

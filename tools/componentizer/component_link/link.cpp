@@ -29,6 +29,7 @@
 #include "import_abi.h"
 #include "code_dependencies.h"
 #include "contextual_arguments.h"
+#include "composed_source_loops.h"
 #include "../linker_data_aliases.h"
 #include "../compiler_functions.h"
 #include "../native_import_names.h"
@@ -944,6 +945,8 @@ int main(int argc, char **argv) {
     function.setSection(".text");
   }
   component_link::inlineStackPointerResults(*module, privatePointerResults);
+  if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
+    component_link::lowerComposedSourceLoops(*module);
   component_link::finalizeSubprograms(*module);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code ec;

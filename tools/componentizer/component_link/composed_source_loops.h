@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../idioms/finite_memory_loop_iterators.h"
+#include "llvm/Passes/PassBuilder.h"
+
+namespace component_link {
+// A declaration in an independently compiled unit can become a looping body
+// only after composition. Retry the existing source-bound representation on
+// that complete CFG, before publishing the final subprogram contracts.
+inline void lowerComposedSourceLoops(llvm::Module &module) {
+  using namespace llvm;
+  LoopAnalysisManager loops;
+  FunctionAnalysisManager functions;
+  CGSCCAnalysisManager calls;
+  ModuleAnalysisManager modules;
+  PassBuilder builder;
+  builder.registerModuleAnalyses(modules);
+  builder.registerCGSCCAnalyses(calls);
+  builder.registerFunctionAnalyses(functions);
+  builder.registerLoopAnalyses(loops);
+  builder.crossRegisterProxies(loops,functions,calls,modules);
+  ModulePassManager passes;
+  passes.addPass(ebpfos::SourceLoopIterators());
+  passes.run(module,modules);
+}
+} // namespace component_link

@@ -51,7 +51,7 @@ control checks both native pointer and ordinary compiled scalar descriptions,
 with identical instructions. The original incompatible-prototype failure and
 subsequent missing-GPL control refusal are retained under
 `results/v-definition-parameters-20261012/raw.tar.gz`. This repair adds no
-returned-object authority and changes no verifier rule or budget.
+returned-object authority and changes no verifier rule or budget. The [composed-loop differential/CSV](../../experiments/p-asm-files/composed-source-loops-20261020/analysis.md) repeats missing GPL metadata after unit extraction discards an unreferenced source marker. Its isolated entry helper now supplies the same GPL load metadata as the normal measurement driver when no license section survives; existing license sections remain intact.
 
 
 The 2026-10-14 [single-symbol result control/CSV](../../experiments/v-verifier/SINGLE-SYMBOL-NATIVE-20261014.md)
