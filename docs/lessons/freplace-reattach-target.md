@@ -24,7 +24,7 @@ Passing the target program FD and `version_step` on every call selects libbpf's
 `BPF_LINK_CREATE` path. On the same measured image, it completes all 32 alternating
 changes with zero publication errors and unchanged BPF code sizes. Reloading
 the extension each time could avoid relying on reused attachment state, but
-would add load work and was not measured. Assuming the original destination
+adds load work and was not measured in that prototype. Assuming the original destination
 survives detach conceals a real API failure. Neither approach supplies whole-call
 consistency or code retirement by itself.
 
@@ -43,3 +43,5 @@ first attachment does not establish the repeated publication path.
 
 [Mutable static-call bindings](static-call-bindings.md),
 [Publication and retirement](px1-rcu-publication-retirement.md).
+
+The [October20 WK witnessed replacement comparison/CSV](../../experiments/eval/witnessed-replacement-20261020/analysis.md) repeats the implicit-target failure: three source functions attach once, then reject reuse with `-EINVAL`. Its corrected fresh-load recipe completes192 attach/detach pairs across four KVM boots and589824 matching native/BPF requests. Load, attachment and detach times are recorded separately from per-call windows. This measures the reload option, not explicit-target reuse or compiled-runtime publication. Raw attempts remain under `results/wk-witnessed-replacement-20261020-{02,03}/`.

@@ -14,11 +14,13 @@ def main():
    record=json.loads(gzip.decompress(entry.read_bytes()))
    if not record.get('kernel_build')and not record.get('native_set'):snapshots.append(entry.parent.name.removeprefix('wk-'))
   compiler=ROOT/'.build/wk-whole-kernel'/max(snapshots)
- steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('witnessed-memory','witnessed-memory-20261020'),('witnessed-signal','witnessed-signal-20261020'),('application','openssl-batch-20261020'),('streaming','openssl-stream-20261020'),('size-curve','openssl-size-curve-20261020'),('search','sha-no-unroll-20261020'),('policy-search','sha-policy-search-20261020'),('owned-specialization','sha-owned-specialization-20261020')]
+ steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('witnessed-memory','witnessed-memory-20261020'),('witnessed-signal','witnessed-signal-20261020'),('witnessed-replacement','witnessed-replacement-20261020'),('application','openssl-batch-20261020'),('streaming','openssl-stream-20261020'),('size-curve','openssl-size-curve-20261020'),('search','sha-no-unroll-20261020'),('policy-search','sha-policy-search-20261020'),('owned-specialization','sha-owned-specialization-20261020')]
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label in ('streaming','size-curve'):command+=['--source-run',str(a.out.resolve()/'application')]
+  if label == 'witnessed-replacement':
+   for cohort,source in [('pure','witnessed'),('memory','witnessed-memory'),('signal','witnessed-signal')]:command+=['--'+cohort+'-run',str(a.out.resolve()/source)]
+  elif label in ('streaming','size-curve'):command+=['--source-run',str(a.out.resolve()/'application')]
   else:command+=['--compiler',str(compiler.resolve())]
   if label in ('witnessed-memory','witnessed-signal'):command+=['--selected-run',str(a.out.resolve()/'witnessed')]
   if label in ('search','policy-search','owned-specialization'):command+=['--source-run',str(a.out.resolve()/'application')]

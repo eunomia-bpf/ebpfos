@@ -29,6 +29,20 @@ class PointerStoreDiagnostics(unittest.TestCase):
         self.assertEqual(row['verifier_class'], 'field_authority')
         self.assertEqual(report.owner(report.cause(row), []), 'U')
 
+    def test_non_global_replacement_target_retains_zero_instruction_failure(self):
+        diagnostic = 'inode_just_drop() is not a global function'
+        raw = diagnostic+'\nverification time 199 usec\nprocessed 0 insns (limit 1000000)\n'
+        self.assertEqual(run.verifier_failure(raw), (diagnostic, None))
+        self.assertEqual(run.classify(diagnostic), 'global_linkage')
+
+    def test_static_and_context_replacement_refusals_are_distinct(self):
+        for diagnostic, category in [
+                ('Cannot replace static functions', 'global_linkage'),
+                ('arg0 in gid_cmp() is not a pointer to context', 'program_context')]:
+            raw = diagnostic+'\nprocessed 0 insns (limit 1000000)\n'
+            self.assertEqual(run.verifier_failure(raw), (diagnostic, None))
+            self.assertEqual(run.classify(diagnostic), category)
+
     def test_other_explicit_pointer_store_obligations_are_retained(self):
         diagnostic = 'pointer store: nullable value for nonnull field'
         text = RAW.replace(FIELD_ERROR, diagnostic)

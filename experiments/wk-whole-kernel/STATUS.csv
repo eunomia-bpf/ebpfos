@@ -69,3 +69,12 @@ private SHA helpers,source_instruction_slots,1164,WK,,experiments/eval/sha-owned
 current compiler checkpoint,compiled_originals,15323,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
 current compiler checkpoint,gained,0,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
 current compiler checkpoint,lost,0,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
+witnessed replacement,replaceable_witnessed_targets,3,,read_null; write_full; write_null,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,witnessed_targets_tested,10,,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,not_global_targets,6,SC,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,matching_requests,589824,,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,fresh_attached_copies,192,,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,min_repeat_median_ns_per_call,-0.1009114583333337,,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,max_repeat_median_ns_per_call,1.090494791666667,,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,all_interquartile_ranges_span_zero,True,,,results/wk-witnessed-replacement-20261020-03
+witnessed replacement,argument_context_refusals,1,V,gid_cmp,results/wk-witnessed-replacement-20261020-02

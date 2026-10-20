@@ -19,8 +19,10 @@ def classify(text):
         return 'field_authority'
     if re.search(r'^misaligned access\b', text, re.I):
         return 'memory_alignment'
-    if re.search(r'^callback function not static\b', text, re.I):
+    if re.search(r'^callback function not static\b|^[\w.$]+\(\) is not a global function$|^Cannot replace static functions$', text, re.I):
         return 'global_linkage'
+    if re.search(r'^arg\d+ in \S+\(\) is not a pointer to context$', text):
+        return 'program_context'
     if re.search(r'^last insn is not an exit or jmp\b',text,re.I):
         return 'instruction'
     if re.search(r"^Attaching tracing programs to function '.*' is rejected\.", text):
@@ -87,7 +89,7 @@ def verifier_failure(text):
         r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
-        r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|"
+        r"is not a global function|arg\d+ in \S+\(\) is not a pointer to context|pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|"
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
