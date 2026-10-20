@@ -88,3 +88,5 @@ distinct failures and require an actual initialized, trusted producer before
 claiming those callers load. The list's enum sentinel also describes an index
 boundary, not an argument bound: the native zone update now receives a checked
 maximum of `NR_VM_ZONE_STAT_ITEMS - 1`, resolved from its actual image BTF.
+
+The [October20 group-reader counterexample](../../experiments/rt-live/group-query-batches-20261020/analysis.md) retains three source-body admissions but no live reader binding. Balancing the native entry's RCU interval required bringing generated checked-read failure paths into that interval; the resulting complete object exposes `ptr_group_info invalid variable offset` on its flexible array. The attempt is withdrawn. Re-outlining that access to hide the refusal would not establish the missing container/range obligation. Native-fallback permission checks and diagnostic host controls earn no compiled-entry credit; the raw replacement failures remain available to the compiler lane.

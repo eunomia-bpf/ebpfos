@@ -1,0 +1,26 @@
+kind,run,function,metric,value,detail
+source-body admission,closure-pipeline,in_egroup_p,load_instructions,81,source-body acceptance does not establish native invocation context
+source-body admission,closure-pipeline,in_group_p,load_instructions,81,source-body acceptance does not establish native invocation context
+source-body admission,closure-pipeline,groups_search,load_instructions,131,source-body acceptance does not establish native invocation context
+native fallback differential,initial-batches,,native_checks,3334,2304 permission decisions and1030 group values/window; no compiled group-reader credit
+native fallback differential,initial-batches,,compiled_checks,23338,2304 permission decisions and1030 group values/window; no compiled group-reader credit
+refusal,initial-batches,in_group_p,cold_link,-95,execution_context
+refusal,initial-batches,in_egroup_p,cold_link,-95,execution_context
+refusal,initial-batches,groups_search,current_image_verified,-125,component_incomplete
+native fallback differential,protected-batches,,native_checks,3334,2304 permission decisions and1030 group values/window; no compiled group-reader credit
+native fallback differential,protected-batches,,compiled_checks,23338,2304 permission decisions and1030 group values/window; no compiled group-reader credit
+refusal,protected-batches,in_group_p,cold_link,-95,execution_context
+refusal,protected-batches,in_egroup_p,cold_link,-95,execution_context
+refusal,protected-batches,groups_search,current_image_verified,-125,component_incomplete
+native fallback differential,final-batches,,native_checks,3334,2304 permission decisions and1030 group values/window; no compiled group-reader credit
+native fallback differential,final-batches,,compiled_checks,23338,2304 permission decisions and1030 group values/window; no compiled group-reader credit
+refusal,final-batches,in_group_p,program_load,-13,not_verified_current_image
+refusal,final-batches,in_egroup_p,program_load,-13,not_verified_current_image
+refusal,final-batches,groups_search,current_image_verified,-125,component_incomplete
+actual verifier refusal,final-batches,,candidate1,ptr_group_info variable offset,ordinary million-instruction budget unchanged; no complete replacement admission
+actual verifier refusal,final-batches,,candidate2,ptr_group_info variable offset,ordinary million-instruction budget unchanged; no complete replacement admission
+tool refusal,initial-pipeline,,closure_option,old extractor lacks --direct-call-closure,rebuilt committed extractor; no canonical IR/BTF/image copy
+summary,,,source_roots_admitted,3,
+summary,,,new_bound_names,0,
+summary,,,compiled_group_reader_entries,0,
+summary,,,native_fallback_checks,80016,
