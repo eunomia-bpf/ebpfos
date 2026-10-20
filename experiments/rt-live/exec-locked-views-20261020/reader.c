@@ -89,7 +89,11 @@ static int exec_locked(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint6
  long after=locked_kb();LOCKEXEC_CHECK("parent lock accounting unchanged",after==before);
  for(unsigned j=0;j<2;j++)LOCKEXEC_CHECK("new shared child state cleared",w->values[j]==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);
- int log=open("/output/lockexec-parents.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log)||munmap(all,8192))return 1;return errors?1:0;
+ int log=open("/output/lockexec-parents.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 1;
+#ifdef RT_LOCKEXEC_AFTER
+ if(!errors){int moved_locked=RT_LOCKEXEC_AFTER(source,moved,oldshared,newshared,sequence,slot);if(moved_locked)return moved_locked;}
+#endif
+ if(munmap(all,8192))return 1;return errors?1:0;
 }
 #undef LOCKEXEC_CHECK
 static int audit_lockexec(void)
@@ -102,7 +106,10 @@ static int audit_lockexec(void)
  }
  printf("windows,participants,stages,errors\n%u,2,4,%d\n",count,errors);if(munmap(all,8192))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LOCKEXEC_MAIN
+#define RT_LOCKEXEC_MAIN __wrap_main
+#endif
+int RT_LOCKEXEC_MAIN(int argc,char**argv)
 {
  if(argc>1&&!strcmp(argv[1],"--locked-exec"))return exec_child(argc,argv);
  return argc==2&&!strcmp(argv[1],"--lockexec-audit")?audit_lockexec():retained_lockfork_main(argc,argv);
