@@ -59,10 +59,16 @@ static int audit_cow(void)
  if(munmap((void *)values,4096)||munmap((void *)stage,4096))return 165;
  return errors?166:0;
 }
-int __wrap_execv(const char *path,char *const argv[])
+#ifndef RT_COW_EXEC
+#define RT_COW_EXEC __wrap_execv
+#endif
+int RT_COW_EXEC(const char *path,char *const argv[])
 {
  if(getenv("RT_PAGE_READER")){int error=cow();if(error)_exit(error);}
  return retained_hole_exec(path,argv);
 }
-int __wrap_main(int argc,char **argv)
+#ifndef RT_COW_MAIN
+#define RT_COW_MAIN __wrap_main
+#endif
+int RT_COW_MAIN(int argc,char **argv)
 {return argc==2&&!strcmp(argv[1],"--cow-audit")?audit_cow():retained_hole_main(argc,argv);}
