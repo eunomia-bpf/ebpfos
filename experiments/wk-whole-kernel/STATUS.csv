@@ -1,215 +1,41 @@
 scope,metric,value,owner,examples,source
-current census,measured,20965,,,results/wk-20261020T153528Z
-current census,compiled,15323,,,results/wk-20261020T153528Z
-current census,admitted,2995,,,results/wk-20261020T153528Z
-current census,closure_complete,2804,,,results/wk-20261020T153528Z
-first cause,dependency not compiled,8577,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T153528Z
-first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T153528Z
-first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T153528Z
-first cause,component_link: component unit duplicate state needs binding: init_task,477,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T153528Z
-first cause,pointer_provenance: # invalid mem access '<symbol>',389,V,ZSTD_DCtx_setFormat; ZSTD_DCtx_setMaxWindowSize; ZSTD_DCtx_setParameter,results/wk-20261020T153528Z
-first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T153528Z
-first cause,component_link: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,217,SC,__bpf_tramp_image_put_deferred; __bpf_tramp_image_put_rcu; __create_dir,results/wk-20261020T153528Z
-first cause,pointer_provenance: # invalid mem access 'scalar',160,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T153528Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T153528Z
-first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T153528Z
-first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T153528Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,127,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T153528Z
-first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,118,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T153528Z
-first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,112,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T153528Z
-first cause,loop_bound: infinite loop detected at insn #,95,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T153528Z
-first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",82,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261020T153528Z
-first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T153528Z
-first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",81,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T153528Z
-first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T153528Z
-first cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,71,P,___ratelimit; ___slab_alloc; __folio_batch_add_and_move,results/wk-20261020T153528Z
-CRC call fixture,complete,1,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,KVM_boots,5,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,timed_requests,51200,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,checked_boundaries,520,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,selected_maximum,1024,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,ordinary_U279_priced,17,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,source_subprogram_cap,2048,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,upstream_subprogram_cap,256,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,compiled_64B_min_ns,687.302734375,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,compiled_64B_max_ns,715.6295572916667,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,native_64B_min_ns,171.11783854166669,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,native_64B_max_ns,181.984375,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,compiled_8192B_min_us,84.55071809895833,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,compiled_8192B_max_us,87.16810091145834,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,native_8192B_min_us,21.727097005208336,,,results/wk-git-crc-calls-20261020-03
-CRC call fixture,native_8192B_max_us,21.854268880208334,,,results/wk-git-crc-calls-20261020-03
-Git CRC large agent,keeps,0,,,results/wk-git-crc-large-agent-20261020-01
-Git CRC large agent,min_ratio_native_source,1.6684086777797784,,,results/wk-git-crc-large-agent-20261020-01
-Git CRC large agent,max_ratio_native_source,1.7223350103587152,,,results/wk-git-crc-large-agent-20261020-01
-Git CRC large agent,min_ratio_native_zlib,2.2458779656937593,,,results/wk-git-crc-large-agent-20261020-01
-Git CRC large agent,max_ratio_native_zlib,2.3174563772717875,,,results/wk-git-crc-large-agent-20261020-01
-Tnum call fixture,candidates,1,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,original_source_bodies,1,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,compiled,1,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,common_priced,1,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,matched_groups,256,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,matched_request_results,1048576,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,priced_KVM_boots,4,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,source_subprogram_cap,2048,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,upstream_subprogram_cap,256,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,verifier_instruction_limit,1000000,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,cumulative_priced_names,18,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,priced_names_at_16384,11,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,witnessed_denominator,279,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,timing_KVM_boots,4,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,call_readback_KVM_boots,1,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,timed_requests,1048576,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,boundary_checks,256,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,comparison_KVM_boots,5,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,compiled_min_ns,10.583333333333332,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,compiled_max_ns,12.9375,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,native_min_ns,3.3125,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,native_max_ns,6.1875,,,results/wk-witnessed-tnum-20261020-03
-Tnum call fixture,earlier_KVM_boots,8,,,results/wk-witnessed-tnum-20261020-03
-Tnum interleaved fixture,KVM_boots,2,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,timed_requests,6291456,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,boundary_checks,1024,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,witnessed_priced_names,18,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,witnessed_denominator,279,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,maximum_calls,64,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,copies,2,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,blocks_per_copy,48,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,replays,4096,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,subprogram_cap,2048,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,upstream_subprogram_cap,256,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,instruction_limit,1000000,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,latest_over_older_copy1,1.3407092461833938,,,results/wk-witnessed-tnum-paired-20261020-01
-Tnum interleaved fixture,latest_over_older_copy2,0.8551469238449588,,,results/wk-witnessed-tnum-paired-20261020-01
-Latest Git CRC agent,original_future_jobs,8192,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,proposal_future_jobs,0,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,native_source_future_jobs,8192,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,native_zlib_future_jobs,8192,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,KVM_boots,6,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,earlier_KVM_boots,20,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,complete,1,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,checked_Git_jobs,24906,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,checked_CRC_boundaries,360,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,decisions_completed,2,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,keeps,0,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,source_subprogram_cap,2048,,,results/wk-git-crc-latest-agent-20261020-01
-Latest Git CRC agent,upstream_subprogram_cap,256,,,results/wk-git-crc-latest-agent-20261020-01
-Tnum kernel clock control,KVM_boots,2,,,results/wk-witnessed-tnum-clock-20261020-01
-Tnum kernel clock control,timed_requests,6291456,,,results/wk-witnessed-tnum-clock-20261020-01
-Tnum kernel clock control,boundary_checks,1024,,,results/wk-witnessed-tnum-clock-20261020-01
-Tnum kernel clock control,clock_copy1,hpet,,,results/wk-witnessed-tnum-clock-20261020-01
-Tnum kernel clock control,clock_copy2,tsc,,,results/wk-witnessed-tnum-clock-20261020-01
-Tnum kernel clock control,repeat2_result,-22,,,results/wk-witnessed-tnum-clock-20261020-01
-Tnum untimed caller,KVM_boots,2,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,timed_requests,6291456,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,boundary_checks,1024,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,witnessed_priced_names,18,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,witnessed_denominator,279,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,maximum_calls,64,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,copies,2,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,blocks_per_copy,48,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,replays,4096,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,subprogram_cap,2048,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,upstream_subprogram_cap,256,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,instruction_limit,1000000,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,latest_over_older_copy1,1.2075747241115182,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,latest_over_older_copy2,1.1642153039308698,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,latest_minus_older_ns_copy1,1.9708887736002607,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,latest_minus_older_ns_copy2,1.6595891316731777,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,duplicate_IQR_low_ns,-0.35877482096354285,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,duplicate_IQR_high_ns,0.379247029622396,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,clock,tsc/tsc,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,source_slots,80,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,old_caller_slots,48,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,new_caller_slots,83,,,results/wk-witnessed-tnum-outer-20261020-02
-Tnum untimed caller,prior_rejected_clock_KVM_boots,1,,,results/wk-witnessed-tnum-outer-20261020-02
-Owned immutable table fixture,witnessed_priced_names,19,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,witnessed_denominator,279,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,priced_at16384_calls,12,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,KVM_boots,10,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,earlier_KVM_boots,10,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,matched_timed_requests,6295552,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,matched_boundary_hashes,1280,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,compiled_ns_copy1,48.70182291666667,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,compiled_ns_copy2,49.29512532552083,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,native_ns_copy1,35.62300618489583,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,native_ns_copy2,34.92134602864583,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,ratio_copy1,1.3671452281114969,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,ratio_copy2,1.4116043890485852,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,interleaved_clock_copy1,hpet,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,interleaved_clock_copy2,hpet,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,source_slots,114,,,results/wk-witnessed-tables-20261020-03
-Owned immutable table fixture,source_table_bytes,5,,,results/wk-witnessed-tables-20261020-03
-Owned baud type stop,KVM_boots,0,V,,results/wk-witnessed-baud-20261020-02
-Owned baud type stop,priced_names,0,V,,results/wk-witnessed-baud-20261020-02
-Owned baud type stop,source_argument,44-byte scalar array,V,,results/wk-witnessed-baud-20261020-02
-Owned baud type stop,caller_argument,struct ktermios,V,,results/wk-witnessed-baud-20261020-02
-Git CRC source-pack study,KVM_boots,12,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack study,checked_Git_jobs,49812,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack study,checked_CRC_boundaries,720,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack study,keeps,0,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack study,source_subprogram_cap,2048,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack study,upstream_subprogram_cap,256,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,performance_passes,0,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,charged_keeps,0,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,pack_bytes,531772,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,gain_percent_copy1,4.8308570991843265,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,unchanged_gain_percent_copy1,6.296711691392853,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,original_wins_copy1,19,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,unchanged_wins_copy1,23,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,future_ratio_native_source_copy1,1.118513939297252,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,future_ratio_native_zlib_copy1,1.2469730531372938,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,fee_ns_copy1,14653126546522,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,projected_credit_ns_copy1,4608450560,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,gain_percent_copy2,6.181199004579541,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,unchanged_gain_percent_copy2,7.907771518671247,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,original_wins_copy2,15,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,unchanged_wins_copy2,23,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,future_ratio_native_source_copy2,1.1014755517029513,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,future_ratio_native_zlib_copy2,1.2331985748363565,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,fee_ns_copy2,15283751952365,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack source,projected_credit_ns_copy2,5986304000,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,performance_passes,2,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,charged_keeps,0,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,pack_bytes,2098112,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,gain_percent_copy1,18.94827282551752,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,unchanged_gain_percent_copy1,21.510597452797896,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,original_wins_copy1,32,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,unchanged_wins_copy1,32,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,future_ratio_native_source_copy1,1.3764613367945733,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,future_ratio_native_zlib_copy1,1.8582297402798982,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,fee_ns_copy1,14863367992457,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,projected_credit_ns_copy1,24281333760,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,gain_percent_copy2,18.060925830796528,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,unchanged_gain_percent_copy2,20.428564945866057,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,original_wins_copy2,31,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,unchanged_wins_copy2,31,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,future_ratio_native_source_copy2,1.3330748222833837,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,future_ratio_native_zlib_copy2,1.805045808923994,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,fee_ns_copy2,15077914347783,,,results/wk-git-crc-source-pack-20261020-01
-Git CRC source-pack uniform,projected_credit_ns_copy2,22955130880,,,results/wk-git-crc-source-pack-20261020-01
-Fresh compiler evaluation,KVM_boots,14,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,changed_tools,7,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,witnessed_priced,19,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,witnessed_denominator,279,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,priced_at16384_calls,12,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,baud_contracts_equal,True,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,baud_KVM_boots,0,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,baud_link_failure,libbpf: failed to find new ID mapping for original BTF type ID 20,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_charged_keeps,0,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,compiled_ns_per_call_copy1,50.445231119791664,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,native_ns_per_call_copy1,36.4412841796875,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,ratio_copy1,1.384287965019356,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,compiled_ns_per_call_copy2,66.8607177734375,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,native_ns_per_call_copy2,34.47383626302083,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,ratio_copy2,1.9394626482332407,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_gain_percent_copy1,18.699017657299176,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_future_ratio_native_source_copy1,1.2681251065016343,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_future_ratio_native_zlib_copy1,1.704032299920538,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_fee_ns_copy1,17000896321294,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_projected_credit_ns_copy1,24637849600,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_gain_percent_copy2,17.68711247608705,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_future_ratio_native_source_copy2,1.4149719812790338,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_future_ratio_native_zlib_copy2,1.9011771219904345,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_fee_ns_copy2,17208963783978,,,results/wk-compiler-refresh-20261020-01
-Fresh compiler evaluation,Git_projected_credit_ns_copy2,21862277120,,,results/wk-compiler-refresh-20261020-01
+current census,measured,20965,,,results/wk-20261020T191837Z
+current census,compiled,15323,,,results/wk-20261020T191837Z
+current census,admitted,2997,,,results/wk-20261020T191837Z
+current census,closure_complete,2786,,,results/wk-20261020T191837Z
+first cause,dependency not compiled,8577,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T191837Z
+first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T191837Z
+first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T191837Z
+first cause,component_link: component unit duplicate state needs binding: init_task,413,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T191837Z
+first cause,pointer_provenance: # invalid mem access '<symbol>',395,V,ZSTD_DCtx_setFormat; ZSTD_DCtx_setMaxWindowSize; ZSTD_DCtx_setParameter,results/wk-20261020T191837Z
+first cause,component_link: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,359,SC,___p4d_free_tlb; ___pmd_free_tlb; ___pte_free_tlb,results/wk-20261020T191837Z
+first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T191837Z
+first cause,pointer_provenance: # invalid mem access 'scalar',159,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T191837Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T191837Z
+first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T191837Z
+first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T191837Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,126,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T191837Z
+first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,119,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T191837Z
+first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,110,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T191837Z
+first cause,loop_bound: infinite loop detected at insn #,96,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T191837Z
+first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",84,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T191837Z
+first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",82,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261020T191837Z
+first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T191837Z
+first cause,verifier_limit: The sequence of # jumps is too complex.,80,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261020T191837Z
+first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T191837Z
+Owned map input evaluation,new_KVM_boots,0,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,new_priced_functions,0,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,witnessed_priced,19,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,witnessed_denominator,279,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,priced_at16384_calls,12,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,volatile_new_eligible,0,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,compiler_snapshots,2,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,late_binding_host_attempts,1,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,owned_input_bytes,16384,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,source_global_initializer,25,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,own_admissions_gained,47,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,own_admissions_lost,45,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,closures_gained,30,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,closures_lost,48,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,losses_U,21,,,results/wk-witnessed-map-20261020-01
+Owned map input evaluation,losses_V,24,,,results/wk-witnessed-map-20261020-01

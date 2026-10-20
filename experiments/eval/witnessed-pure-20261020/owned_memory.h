@@ -40,13 +40,13 @@ static llvm::Function *ownedForwarder(llvm::Function &function) {
  else if(returned->getReturnValue()!=call)return nullptr;
  return call->getCalledFunction();
 }
-static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedInput> &inputs,bool writes=false,std::set<llvm::Function *> *visited=nullptr,bool sparse=false,bool tables=false) {
+static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedInput> &inputs,bool writes=false,std::set<llvm::Function *> *visited=nullptr,bool sparse=false,bool tables=false,bool volatileReads=false,bool mapInputs=false) {
  using namespace llvm;
  std::set<Function *> localVisited;if(!visited)visited=&localVisited;
  if(!visited->insert(&function).second)return "needs recursive-call input protocol";
  if(function.doesNotAccessMemory())return "pure body; measured by separate pure protocol";
  if(writes && ownedForwarder(function)) {
-  auto reason=ownedInputs(*ownedForwarder(function),inputs,true,visited,false,tables);if(!reason.empty())return reason;
+  auto reason=ownedInputs(*ownedForwarder(function),inputs,true,visited,false,tables,volatileReads,mapInputs);if(!reason.empty())return reason;
  }else for(auto &block:function)for(auto &instruction:block) {
   if(isa<DbgInfoIntrinsic>(instruction))continue;
   if(writes && (isa<StoreInst>(instruction) || isa<MemSetInst>(instruction))) {
@@ -63,7 +63,8 @@ static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedI
    if(!argument || argument->getType()->getPointerAddressSpace()!=0 || offset<0 || offset%alignment || bytes>128 || uint64_t(offset)>128-bytes)return "needs dynamic or global or larger output protocol";
    auto &input=inputs[argument->getArgNo()];input.bytes=std::max(input.bytes,unsigned(offset+bytes));input.alignment=std::max(input.alignment,alignment);input.writable=true;
   }else if(auto *load=dyn_cast<LoadInst>(&instruction)) {
-   if(load->isVolatile() || load->isAtomic() || load->getMetadata(LLVMContext::MD_range) || !load->getType()->isIntegerTy() || load->getType()->getIntegerBitWidth()>64)return "needs volatile or atomic or pointer-bearing input protocol";
+   if((load->isVolatile() && !volatileReads) || load->isAtomic() || load->getMetadata(LLVMContext::MD_range) || !load->getType()->isIntegerTy() || load->getType()->getIntegerBitWidth()>64)return "needs volatile or atomic or pointer-bearing input protocol";
+   if(mapInputs)if(auto *global=dyn_cast<GlobalVariable>(getUnderlyingObject(load->getPointerOperand())))if(global->hasInitializer() && isa<ConstantInt>(global->getInitializer()) && global->getValueType()==load->getType() && load->getPointerOperand()->stripPointerCasts()==global)continue;
    // Immutable scalar tables belong to the original source object, not to
    // the mutable input recipe. Keep their instructions and initializers.
    if(tables)if(auto *global=dyn_cast<GlobalVariable>(getUnderlyingObject(load->getPointerOperand()))) {
@@ -73,7 +74,7 @@ static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedI
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,function.getParent()->getDataLayout());
    auto *argument=dyn_cast<Argument>(base);
    auto bytes=function.getParent()->getDataLayout().getTypeStoreSize(load->getType()).getFixedValue();
-   if(!argument || argument->getType()->getPointerAddressSpace()!=0 || offset<0 || offset%load->getAlign().value()!=0 || uint64_t(offset)+bytes>(sparse?448:128))return "needs dynamic or global or larger input protocol";
+   if(!argument || argument->getType()->getPointerAddressSpace()!=0 || offset<0 || offset%load->getAlign().value()!=0 || uint64_t(offset)+bytes>(mapInputs?16384:sparse?448:128))return "needs dynamic or global or larger input protocol";
    auto &input=inputs[argument->getArgNo()];input.bytes=std::max(input.bytes,unsigned(offset+bytes));input.alignment=std::max(input.alignment,unsigned(load->getAlign().value()));
    for(unsigned byte=offset;byte<unsigned(offset)+bytes;++byte)input.readBytes.insert(byte);
   }else if(instruction.mayReadOrWriteMemory() || isa<CallBase>(instruction))return "needs effects or calls or execution-context protocol";
@@ -84,13 +85,13 @@ static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedI
   if(sparse && (argument.hasNoAliasAttr() || argument.hasAttribute(Attribute::ByVal) || argument.hasAttribute(Attribute::StructRet) || argument.hasAttribute(Attribute::InAlloca) || argument.hasAttribute(Attribute::ByRef) || argument.hasAttribute(Attribute::Preallocated)))return "shared read-only inputs require ordinary aliasable pointer arguments";
   auto required=argument.getDereferenceableBytes();
   if(inputs.count(argument.getArgNo()))required=std::max(required,argument.getDereferenceableOrNullBytes());
-  if(required>(sparse?448:128))return "pointer argument requires larger allocation";
+  if(required>(mapInputs?16384:sparse?448:128))return "pointer argument requires larger allocation";
   if(required || argument.hasNonNullAttr() || inputs.count(argument.getArgNo())) {
    auto &input=inputs[argument.getArgNo()];input.bytes=std::max(input.bytes,std::max(1U,unsigned(required)));
    if(auto alignment=argument.getParamAlign())input.alignment=std::max(input.alignment,unsigned(alignment->value()));
   }
  }
  unsigned total=0;for(auto &input:inputs)total=sparse?std::max(total,input.second.bytes):total+input.second.bytes;
- if(total>(sparse?448:256))return "owned input exceeds fixture stack allowance";
+ if(total>(mapInputs?16384:sparse?448:256))return "owned input exceeds fixture stack allowance";
  return "";
 }

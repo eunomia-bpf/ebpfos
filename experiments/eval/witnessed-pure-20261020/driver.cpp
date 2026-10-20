@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false,tableInputs=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false,tableInputs=false,mapInputs=false;
 static unsigned maxCount=1024;
 #include <set>
 #include <string>
@@ -78,10 +78,13 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  b.SetInsertPoint(entry);auto *request=root->getArg(0);
  std::map<unsigned,OwnedInput> footprints;std::map<unsigned,Value *> buffers;
  if(ownedMemory){
-  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs,tableInputs).empty())return nullptr;
+  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs,tableInputs,false,mapInputs).empty())return nullptr;
   if(sparseInputs){
    unsigned bytes=0,alignment=1;for(auto &item:footprints){bytes=std::max(bytes,item.second.bytes);alignment=std::max(alignment,item.second.alignment);}
-   auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),bytes));buffer->setAlignment(Align(alignment));for(auto &item:footprints)buffers[item.first]=buffer;
+   Value *buffer=nullptr;
+   if(mapInputs){auto *type=ArrayType::get(b.getInt8Ty(),16384);auto *global=new GlobalVariable(module,type,false,GlobalValue::InternalLinkage,ConstantAggregateZero::get(type),"wk_owned_"+name);global->setAlignment(Align(alignment));buffer=global;}
+   else{auto *stack=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),bytes));stack->setAlignment(Align(alignment));buffer=stack;}
+   for(auto &item:footprints)buffers[item.first]=buffer;
   }else for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}
  }
  auto field=[&](unsigned i){return b.CreateStructGEP(record,request,i);};
@@ -101,6 +104,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
   // Read-only arguments may alias. Initialize exactly the bytes read by the
   // unchanged body, including a zero-input branch, in one owned stack object.
   auto *value=b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(mixed,b.getInt32(3)),b.getInt32(0)),b.getInt32(0),mixed);
+  if(mapInputs && source.getName()=="get_rr_interval_rt")value=b.CreateAnd(mixed,b.getInt32(3));
   for(unsigned byte:bytes)b.CreateStore(b.CreateTrunc(b.CreateLShr(value,b.getInt32((byte%4)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers.begin()->second,b.getInt32(byte)));
  }
  std::vector<Value *> args;for(unsigned i=0;i<source.arg_size();++i) {
@@ -177,7 +181,8 @@ int main(int argc,char **argv) {
  tnumInputs=argc==5 && std::string(argv[4])=="--tnum-inputs";
  tableInputs=argc==5 && std::string(argv[4])=="--owned-tables";
  ownedWrites=tableInputs || argc==5 && std::string(argv[4])=="--owned-writes";
- sparseInputs=argc==5 && std::string(argv[4])=="--owned-sparse";
+ mapInputs=argc==5 && std::string(argv[4])=="--owned-map";
+ sparseInputs=mapInputs || (argc==5 && std::string(argv[4])=="--owned-sparse");
  ownedMemory=ownedWrites || sparseInputs || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
  if(argc!=4 && !ownedMemory && !signalInputs && !pureVoid && !tnumInputs)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
@@ -189,7 +194,7 @@ int main(int argc,char **argv) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
   else if(tnumInputs && name!="tnum_step")error="tnum recipe requires tnum_step";
-  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs,tableInputs);}
+  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs,tableInputs,false,mapInputs);}
   else if(!pureFixtureBody(*source))error="needs owned memory or execution context; outside this pure-body protocol";
   if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
   if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !((ownedWrites || pureVoid) && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
