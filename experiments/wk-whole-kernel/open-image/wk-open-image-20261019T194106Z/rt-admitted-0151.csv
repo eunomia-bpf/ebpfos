@@ -1,0 +1,3 @@
+id,function,complete_load_admitted,unit,object,load_object,fields
+9675,btf_name_valid_identifier,1,results/wk-open-image-20261019T194106Z/units/9675.bc.gz,results/wk-open-image-20261019T194106Z/objects/9675.o.gz,results/wk-open-image-20261019T194106Z/batches/0151/load-objects/9675.o.gz,results/wk-open-image-20261019T194106Z/batches/0151/link/9675/field-authority.tsv.gz
+9698,btf_type_id_resolve,1,results/wk-open-image-20261019T194106Z/units/9698.bc.gz,results/wk-open-image-20261019T194106Z/objects/9698.o.gz,results/wk-open-image-20261019T194106Z/batches/0151/load-objects/9698.o.gz,results/wk-open-image-20261019T194106Z/batches/0151/link/9698/field-authority.tsv.gz
