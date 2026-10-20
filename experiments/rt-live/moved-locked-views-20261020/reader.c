@@ -55,7 +55,11 @@ static int move_locked(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint6
  }
  LOCKMOVE_CHECK("release destination reservation",munmap(target,8192)==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,before,after);
- int log=open("/output/lockmove-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log)||munmap(all,4096))return 1;return errors?1:0;
+ int log=open("/output/lockmove-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 1;
+#ifdef RT_LOCKMOVE_AFTER
+ if(!errors){int split=RT_LOCKMOVE_AFTER(source,moved,oldshared,newshared,sequence,slot);if(split)return split;}
+#endif
+ if(munmap(all,4096))return 1;return errors?1:0;
 }
 #undef LOCKMOVE_CHECK
 static int audit_lockmove(void)
@@ -67,5 +71,8 @@ static int audit_lockmove(void)
  }
  printf("windows,participants,stages,errors\n%u,2,4,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LOCKMOVE_MAIN
+#define RT_LOCKMOVE_MAIN __wrap_main
+#endif
+int RT_LOCKMOVE_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--lockmove-audit")?audit_lockmove():retained_lockexec_main(argc,argv);}
