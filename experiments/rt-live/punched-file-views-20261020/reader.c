@@ -90,7 +90,13 @@ static int audit_punch(void)
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);
  if(munmap(all,4096))return 207;return errors?208:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_PUNCH_EXEC
+#define RT_PUNCH_EXEC __wrap_execv
+#endif
+int RT_PUNCH_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=punched();if(error)_exit(error);}return retained_resize_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PUNCH_MAIN
+#define RT_PUNCH_MAIN __wrap_main
+#endif
+int RT_PUNCH_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--punch-audit")?audit_punch():retained_resize_main(argc,argv);}
