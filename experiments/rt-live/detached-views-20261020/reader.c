@@ -120,7 +120,13 @@ static int audit_detached(void)
  printf("windows,participants,stages,errors\n%u,4,7,%d\n",count,errors);
  if(munmap(all,8192))return 128;return errors?129:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_DETACHED_EXEC
+#define RT_DETACHED_EXEC __wrap_execv
+#endif
+int RT_DETACHED_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=detached_views();if(error)_exit(error);}return retained_permission_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_DETACHED_MAIN
+#define RT_DETACHED_MAIN __wrap_main
+#endif
+int RT_DETACHED_MAIN(int argc,char**argv)
 {if(argc==8&&!strcmp(argv[1],"--detached-writer"))return detached_writer(argv);return argc==2&&!strcmp(argv[1],"--detached-audit")?audit_detached():retained_permission_main(argc,argv);}

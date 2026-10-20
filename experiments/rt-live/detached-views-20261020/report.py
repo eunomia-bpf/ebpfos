@@ -62,12 +62,15 @@ def report(raw,destination):
  for metric,value in [('detached_participants',participants),('detached_checks',checks),('detached_session_children_drained',children)]:add(kind='summary',metric=metric,value=value)
  retained=json.loads(gzip.decompress((raw/'retained-permission-report-command.json.gz').read_bytes()));assert retained['rc']==0 and retained['equal']
  add(kind='fixture composition',metric='retained_permission_report_bytes_equal',value=1)
- initial=base.table(raw/'initial-receipt-observed','native','detached-parents.csv')
- assert len(initial)==2 and all(v['sid']=='0'and v['errors']=='7'for v in initial)
- assert gzip.decompress((raw/'initial-receipt-observed/native/launch.rc.gz').read_bytes()).strip()==b'6'
- add(kind='fixture correction',metric='initial_zero_session_native_failure_rc',value=6,detail='this L1 guest has initial session zero; the initial child argument check rejected it during native warm-up')
- add(kind='summary',metric='earlier_failed_pair_kvm_boots',value=2)
- add(kind='summary',metric='total_kvm_boots',value=8)
+ earlier_boots=0
+ if (raw/'initial-receipt-observed').is_dir():
+  initial=base.table(raw/'initial-receipt-observed','native','detached-parents.csv')
+  assert len(initial)==2 and all(v['sid']=='0'and v['errors']=='7'for v in initial)
+  assert gzip.decompress((raw/'initial-receipt-observed/native/launch.rc.gz').read_bytes()).strip()==b'6'
+  add(kind='fixture correction',metric='initial_zero_session_native_failure_rc',value=6,detail='this L1 guest has initial session zero; the initial child argument check rejected it during native warm-up')
+  earlier_boots=2
+ add(kind='summary',metric='earlier_failed_pair_kvm_boots',value=earlier_boots)
+ add(kind='summary',metric='total_kvm_boots',value=6+earlier_boots)
  with destination.open('w')as stream:
   writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  assert destination.stat().st_size<1_000_000
