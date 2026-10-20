@@ -37,7 +37,7 @@ On 2026-10-11 a native oracle retained BPF's `syscall` section attribute. Its ca
 
 ## Options and trade-offs
 
-Renaming the fixture symbol preserves the license section and semantics with negligible effort. Renaming or removing the section could change loader policy. No source-function, verifier rule or performance change is needed; this is a prototype namespace defect.
+Renaming the fixture symbol preserves the license section and semantics with negligible effort. The [October20 CRC linkage control/CSV](../../experiments/eval/git-crc-agent-20261020/analysis.md) initially repeats this collision in its diagnostic driver; renaming only that variable to fixture_license preserves the section, and the refused host control contributes zero KVM boots. Renaming or removing the section could change loader policy. No source-function, verifier rule or performance change is needed; this is a prototype namespace defect.
 
 ## Decision and rule location
 

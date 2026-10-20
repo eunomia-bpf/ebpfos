@@ -21,6 +21,7 @@ def main():
  steps.append(('agent-native-future','agent-native-future-20261020'))
  steps.append(('witnessed-constants','witnessed-constants-20261020'))
  steps.append(('witnessed-sparse','witnessed-sparse-20261020'))
+ steps.append(('git-crc-agent','git-crc-agent-20261020'))
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]

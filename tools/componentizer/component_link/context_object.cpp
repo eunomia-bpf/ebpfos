@@ -12,6 +12,7 @@
 #include "llvm/Transforms/IPO/Internalize.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "../idioms/scalar_shift_counts.h"
+#include "../debug_linkage.h"
 #include <set>
 #include <string>
 static void pointerSelections(llvm::Module &module) {
@@ -67,6 +68,11 @@ int main(int argc,char **argv) {
   if (!function.isDeclaration() && !exports.count(function.getName().str()) &&
       function.hasSection() && function.getSection() != ".text")
    function.setSection(".text");
+ // Generated helpers can already be internal before this tool runs. LLVM's
+ // internalizer then leaves their stale public debug scope untouched, and
+ // libbpf drops the unmatched global FUNC while relocating .BTF.ext to ID 0.
+ for (llvm::Function &function : *module)
+  ebpfos::normalizeDebugLinkage(function);
  std::error_code error;llvm::raw_fd_ostream output(argv[2],error,llvm::sys::fs::OF_None);
  if(error){llvm::errs()<<error.message()<<'\n';return 1;}
  llvm::WriteBitcodeToFile(*module,output);return 0;
