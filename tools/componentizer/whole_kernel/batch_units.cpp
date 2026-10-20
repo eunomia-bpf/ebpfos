@@ -20,6 +20,7 @@
 #include "../idioms/scalar_source_bits.h"
 #include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
+#include "../idioms/finite_recursion.h"
 #include "../idioms/native_varargs.h"
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
@@ -348,6 +349,10 @@ int main(int argc, char **argv) {
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
   std::error_code ec = sys::fs::create_directories(Out);
   if (Prepare) {
+    if(!PreserveSourceBodies) {
+      unsigned count=ebpfos::specializeFiniteRecursion(*source);
+      errs()<<"FINITE_RECURSION_SPECIALIZATIONS calls="<<count<<'\n';
+    }
     x86_effects::analyzeCpuStorage(*source);
     source->setModuleInlineAsm("");
     raw_fd_ostream stream(Out + "/linked.bc", ec);

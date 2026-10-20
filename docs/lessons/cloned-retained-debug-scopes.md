@@ -109,6 +109,8 @@ The current source transformation is [3061e803](https://github.com/eunomia-bpf/e
 
 On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
 
+The [finite-recursion follow-up/CSV](../../experiments/p-asm-files/finite-recursion-20261020/analysis.md) hits both wrong-owner locations and an unlisted compile unit when LLVM prunes a cloned body. Use local-change metadata mapping, then rebase retained original and cloned locations into one private subprogram while preserving compile-unit identity. LLVM verifies the full prepared image and final objects retain BTF;17 recursion refusals move to later stops, with no admission gain. Initial failures remain in `results/p-recursion-20261020/`.
+
 ## SHA diagnostic compile-unit identity
 
 On 2026-10-10, [a265c896](https://github.com/eunomia-bpf/ebpfos/commit/a265c896)'s
