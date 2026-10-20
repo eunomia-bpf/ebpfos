@@ -8,6 +8,11 @@
 #include <cstring>
 #include <fstream>
 #include <vector>
+#ifdef RT_SHA_SWITCH
+#include <atomic>
+#include <chrono>
+#include <thread>
+#endif
 #include <unistd.h>
 #include <sys/syscall.h>
 #include "bound.h"
@@ -20,6 +25,10 @@ int native_sha_bound_entry2(rt_sha_bound_request *);
 extern rt_sha_state native_sha_owned;
 long ebpfos_test_sys_bpf(unsigned cmd,void *attr,unsigned size){int rc=syscall(__NR_bpf,cmd,attr,size);return rc<0?-errno:rc;}
 long ebpfos_test_sys_close(unsigned fd){return close(fd)?-errno:0;}
+#ifdef RT_SHA_SWITCH
+extern volatile struct rt_sha_hold native_sha_hold;
+long rt_sha_native_loop(unsigned count,long (*callback)(unsigned,void *),void *ctx,unsigned long long flags){if(flags)return -EINVAL;for(unsigned i=0;i<count;++i)if(callback(i,ctx))return i+1;return count;}
+#endif
 }
 static int state_map(bpf_object *object,unsigned bytes) {
  bpf_map *map;bpf_object__for_each_map(map,object)
@@ -49,10 +58,23 @@ int main(int argc,char **argv) {
  struct rt_sha_manager_state state={};unsigned key=0,failures=0,variant=1;
  auto read=[&](){if(compiled){if(bpf_map_lookup_elem(manager_map,&key,&state))_exit(6);}else state=native_sha_manager_state;};
  auto write=[&](){if(compiled){if(bpf_map_update_elem(manager_map,&key,&state,BPF_ANY))_exit(6);}else native_sha_manager_state=state;};
- auto invoke=[&](unsigned operation){rt_sha_command c={operation,0};
+ auto invoke=[&](unsigned operation
+#ifdef RT_SHA_SWITCH
+  ,unsigned slot=0,unsigned long long expected=0,unsigned from=0,unsigned to=0
+#endif
+ ){rt_sha_command c={};c.operation=operation;
+#ifdef RT_SHA_SWITCH
+  c.slot=slot;c.expected=expected;c.from=from;c.to=to;
+#endif
   if(compiled){bpf_test_run_opts r={};r.sz=sizeof(r);r.ctx_in=&c;r.ctx_size_in=sizeof(c);if(bpf_prog_test_run_opts(manager_fd,&r)||r.retval)_exit(7);}
-  else if(native_sha_manager(&c))_exit(7);read();return c.result;};
- auto expect=[&](int actual,int expected,const char *label){if(actual!=expected){fprintf(stderr,"%s got %d expected %d\n",label,actual,expected);++failures;}};
+  else if(native_sha_manager(&c))_exit(7);read();
+#ifdef RT_SHA_SWITCH
+  return operation==7?c.ticket:(long long)c.result;
+#else
+  return c.result;
+#endif
+ };
+ auto expect=[&](long long actual,long long expected,const char *label){if(actual!=expected){fprintf(stderr,"%s got %lld expected %lld\n",label,actual,expected);++failures;}};
  for(auto pair:{std::pair<const char *,ebpfos_link_contract *>("/required.bin",&state.required),{"/candidate.bin",&state.candidate}}){std::ifstream in(pair.first,std::ios::binary);in.read((char *)pair.second,sizeof(*pair.second));if(!in)return 8;}
  auto *provider=bpf_object__open_file("/provider.o",nullptr);if(libbpf_get_error(provider))return 9;
  auto *p=bpf_object__find_program_by_name(provider,"rt_sha_apply");if(!p)return 9;
@@ -64,9 +86,17 @@ int main(int argc,char **argv) {
  memcpy(state.instructions,bpf_program__insns(p),state.description.instructions*sizeof(bpf_insn));
  memcpy(state.functions,bpf_program__func_info(p),state.description.functions*sizeof(bpf_func_info));
  state.attachment={bpf_program__expected_attach_type(p),(unsigned)btf_id,(unsigned)target};
- state.target_fd=target;state.target_btf_id=btf_id;write();
+ state.target_fd=target;state.target_btf_id=btf_id;
+#ifdef RT_SHA_SWITCH
+ state.owner.next_handle=1;state.domain.base_version=1;state.domain.binding.code_version=1;
+ state.domain.target_fd=target;state.domain.target_btf_id=btf_id;
+#endif
+ write();
  int loaded=invoke(0);std::ofstream("/output/provider-verifier.log")<<log;
  if(loaded<0){fprintf(stderr,"extension load %d\n",loaded);return 10;}
+#ifdef RT_SHA_SWITCH
+#include "switch_control.h"
+#else
  auto contract=state.candidate;state.candidate.layouts[0]^=1;write();expect(invoke(1),-EPROTO,"layout refuses");expect(invoke(2),-EPROTO,"refused publication");
  state.candidate=contract;write();expect(invoke(1),0,"typed binding");
  printf("phase,call,before,after,state_bytes\n");
@@ -81,4 +111,5 @@ int main(int argc,char **argv) {
  expect(invoke(3),0,"binding inverse");variant=1;calls(2);expect(invoke(4),0,"candidate close");
  std::ofstream("/output/results.csv")<<"requests,linux_initializers,layout_refusals,publication_refusals,bindings,inverses,failures\n384,768,1,1,1,1,"<<failures<<'\n';
  bpf_object__close(provider);if(manager)bpf_object__close(manager);bpf_object__close(base);return failures?13:0;
+#endif
 }

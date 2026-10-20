@@ -1,0 +1,4 @@
+raw,boots,outcome
+results/rt-sha-switch-20261020-01,1,BPF diagnostic nested polling callback rejects: R0 unknown at callback return; no source calls
+results/rt-sha-switch-20261020-02,2,single-poll diagnostic callback;528 matching calls and16 held transitions
+results/rt-sha-switch-20261020-03,2,same switching protocol plus1048576 benchmark calls andJIT readbacks;all states match

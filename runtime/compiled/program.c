@@ -12,6 +12,18 @@ int ebpfos_program_reference_load(struct ebpfos_program_owner *owner,struct ebpf
  reference->fd=fd;reference->state=EBPFOS_PROGRAM_PREPARED;
  return 0;
 }
+int ebpfos_program_reference_load_attached(struct ebpfos_program_owner *owner,
+ struct ebpfos_program_reference *reference,const struct ebpfos_attached_program_description *image,
+ const struct bpf_insn *instructions,const struct bpf_func_info *functions)
+{
+ if(reference->state || reference->handle)return -EBUSY;
+ if(owner->next_handle==~0ULL)return -EOVERFLOW;
+ int fd=ebpfos_program_load_attached(&image->program,instructions,functions,&image->attachment);
+ if(fd<0)return fd;
+ reference->handle=++owner->next_handle;
+ reference->fd=fd;reference->state=EBPFOS_PROGRAM_PREPARED;
+ return 0;
+}
 int ebpfos_program_reference_publish(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
  const struct ebpfos_drain_scan *drain,const struct ebpfos_link_scan *selection,struct ebpfos_program_reference *reference)
 {

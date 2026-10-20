@@ -40,3 +40,15 @@ python3 experiments/rt-component-runtime/sha-init/run_bound.py --out results/NEW
 [attempts](bound-attempts.csv). The caller stays in its own compilation unit
 through optimization so it consumes the published implementation's actual
 results. Publication currently happens between joined requests.
+
+Step 3 adds real in-flight callers, entry closure, complete test-domain drain,
+direct-call publication and inverse, plus ordinary-call batches:
+
+```sh
+python3 experiments/rt-component-runtime/sha-init/run_bound.py --switch --out results/NEW-RUN
+```
+
+[Switch analysis](switch-analysis.md), [counts](switch-results.csv),
+[latency](switch-timings.csv), [ordinary batches](switch-benchmarks.csv),
+[code changes](switch-code.csv). The stock function-replacement path retains
+a measured 0.459 ns median difference here; zero overhead is not claimed.
