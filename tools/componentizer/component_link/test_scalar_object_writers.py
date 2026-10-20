@@ -39,12 +39,18 @@ N word const_clear(struct protected_node *p,word x) {*(struct node **)&p->next=0
 struct tagged_node {struct node *next __attribute__((btf_decl_tag("owned")));word value;};
 N word tagged_clear(struct tagged_node *p,word x) {p->next=0;return x;}
 N word qualified(const struct node *p,word x) {((struct node *)p)->value=x;return x;}
+struct numeric {word values[4];};
+N word fill_record(struct numeric *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+N word optional_fill(struct numeric *p,word x) {if(p)__builtin_memset(p,0,sizeof(*p));return x;}
+N word conditional_fill(struct numeric *p,word x) {if(x)__builtin_memset(p,0,sizeof(*p));return x;}
+N word dynamic_fill(struct numeric *p,word x) {__builtin_memset(p,0,x);return x;}
+N word empty_fill(struct numeric *p,word x) {__builtin_memset(p,0,0);return x;}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 '''
 (a.out/'source.c').write_text(source)
 run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
-text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear'}
+text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record'}
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
@@ -63,7 +69,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=16 required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else {'required','after_call','branches'}),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else {'required','after_call','branches','zero_pointer','integer_clear'}),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.

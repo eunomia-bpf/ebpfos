@@ -14,6 +14,7 @@
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/GetElementPtrTypeIterator.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
@@ -140,6 +141,7 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
   SmallPtrSet<BasicBlock *,32> accessBlocks;
   for(Instruction &instruction:instructions(function)) {
     Value *pointer=nullptr;Type *access=nullptr;
+    SmallVector<Value *,2> pointers;
     uint64_t operationBytes=0;
     if(auto *load=dyn_cast<LoadInst>(&instruction)) {
       pointer=load->getPointerOperand();access=load->getType();
@@ -149,20 +151,31 @@ inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes
       pointer=atomic->getPointerOperand();access=atomic->getValOperand()->getType();
     } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
       pointer=atomic->getPointerOperand();access=atomic->getCompareOperand()->getType();
+    } else if(auto *memory=dyn_cast<MemIntrinsic>(&instruction)) {
+      // A nonempty constant transfer/fill accesses its actual memory operands.
+      // Zero/dynamic lengths and lifetime/prefetch intrinsics imply no object.
+      auto *length=dyn_cast<ConstantInt>(memory->getLength());
+      if(!length || length->getValue().getActiveBits()>64 || length->isZero())continue;
+      operationBytes=length->getZExtValue();
+      pointers.push_back(memory->getRawDest());
+      if(auto *copy=dyn_cast<MemTransferInst>(memory))pointers.push_back(copy->getRawSource());
     } else if(auto *call=dyn_cast<CallBase>(&instruction)) {
       for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use)) {
         pointer=use.get();operationBytes=memory->bytes;break;
       }
     }
-    if(!pointer || pointer->getType()->getPointerAddressSpace() ||
-        (!operationBytes && (!access || !access->isSized())))continue;
-    int64_t offset=0;
-    if(GetPointerBaseWithConstantOffset(pointer,offset,layout)!=&argument || offset<0)continue;
+    if(pointer)pointers.push_back(pointer);
+    if(!operationBytes && (!access || !access->isSized()))continue;
     auto width=operationBytes ? TypeSize::getFixed(operationBytes) : layout.getTypeStoreSize(access);
-    if(width.isScalable() || !width.getFixedValue() || uint64_t(offset)>=bytes ||
-        width.getFixedValue()>bytes-uint64_t(offset))continue;
-    if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return true;
-    accessBlocks.insert(instruction.getParent());
+    if(width.isScalable() || !width.getFixedValue())continue;
+    for(Value *address:pointers) {
+      if(address->getType()->getPointerAddressSpace())continue;
+      int64_t offset=0;
+      if(GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument || offset<0 ||
+          uint64_t(offset)>=bytes || width.getFixedValue()>bytes-uint64_t(offset))continue;
+      if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return true;
+      accessBlocks.insert(instruction.getParent());
+    }
   }
   // Alternative source branches can each require this same incoming object
   // without one access dominating every return. Look for a returning path

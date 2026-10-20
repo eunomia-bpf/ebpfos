@@ -3,7 +3,7 @@
 import argparse,json,re,subprocess
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--null-slot',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--null-slot',action='store_true');p.add_argument('--memory-intrinsic',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
 def run(label,args):
  q=subprocess.run(list(map(str,args)),capture_output=True,text=True);(a.out/(label+'.log')).write_text(q.stdout+q.stderr);commands.append(dict(label=label,argv=list(map(str,args)),rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2));assert not q.returncode,(label,q.stderr);return q.stdout
 # The small source object is a byte view, not the native task layout. The last
@@ -32,6 +32,7 @@ __attribute__((section("syscall"),used)) int packet(void *ctx) {
 __attribute__((section("license"),used)) char fixture_license[]="GPL";
 '''
 if a.null_slot:source=source.replace('struct task_struct {unsigned value;};','struct task_struct {struct task_struct *next;unsigned value;};').replace('p->value=(unsigned)x;','p->next=0;')
+if a.memory_intrinsic:source=source.replace('struct task_struct {unsigned value;};','struct task_struct {unsigned char bytes[32];};').replace('p->value=(unsigned)x;','__builtin_memset(p,0,sizeof(*p));')
 (a.out/'source.c').write_text(source)
 for mode in range(5):
  d=a.out/str(mode);d.mkdir(exist_ok=True)
