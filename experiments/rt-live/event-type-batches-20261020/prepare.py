@@ -8,6 +8,7 @@ p.add_argument('--out', type=Path, required=True)
 p.add_argument('--null-pass', type=Path)
 p.add_argument('--roots', nargs='+', default=['perf_event_validate_size', 'btf_types_are_same', 'is_flex_arr'])
 p.add_argument('--loop-pass', type=Path)
+p.add_argument('--storage-pass', type=Path)
 p.add_argument('--preparation', nargs='+', type=Path,
     default=[Path('results/p-ksym-link-20261020/after/preparation.json'),Path('results/p-ksym-link-20261020/after/extra-preparation.json')])
 p.add_argument('--unit-root', type=Path, default=Path('results/p-ksym-link-20261020/after/units'))
@@ -70,4 +71,5 @@ argv = json.loads(gzip.decompress(Path('results/rt-unicode-batches-20261020-01/c
 for flag, value in [('--manifest', w / 'manifest.json.gz'), ('--units', u), ('--work', w / 'prepare'), ('--out', r / 'prepare')]:
     argv[argv.index(flag) + 1] = str(value)
 argv[argv.index('--null-pass') + 1] = str((a.null_pass or Path('.build/rt-array-query-batches-20261020-01/null-checks.so')).resolve())
+if a.storage_pass:argv[argv.index('--storage-pass')+1]=str(a.storage_pass.resolve())
 run('prepare', argv)

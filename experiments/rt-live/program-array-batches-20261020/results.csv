@@ -1,0 +1,49 @@
+check,value,unit,evidence
+bpf_prog_array_is_empty,native: emit: 1,initial_preparation_status,results/rt-program-array-batches-20261020-01/prepare/functions.json.gz
+bpf_prog_array_length,native: emit: 1,initial_preparation_status,results/rt-program-array-batches-20261020-01/prepare/functions.json.gz
+check_attach_modify_return,native: emit: missing_source_or_native_entry,initial_preparation_status,results/rt-program-array-batches-20261020-01/prepare/functions.json.gz
+btf_member_is_reg_int,emitted: ,initial_preparation_status,results/rt-program-array-batches-20261020-01/prepare/functions.json.gz
+8371,unobserved nested source layout,initial_storage_refusal,results/rt-program-array-batches-20261020-01/prepare/8371/component/storage-8371.log.gz
+8371,unique real allocation; base-pointer equality only,fixed_storage_binding,results/rt-program-array-batches-20261020-01/fixed/prepare/8371/component/storage-8371.log.gz
+8373,unobserved nested source layout,initial_storage_refusal,results/rt-program-array-batches-20261020-01/prepare/8373/component/storage-8373.log.gz
+8373,unique real allocation; base-pointer equality only,fixed_storage_binding,results/rt-program-array-batches-20261020-01/fixed/prepare/8373/component/storage-8373.log.gz
+bpf_prog_array_length,emitted,fixed_preparation_status,results/rt-program-array-batches-20261020-01/fixed/prepare/functions.json.gz
+bpf_prog_array_is_empty,emitted,fixed_preparation_status,results/rt-program-array-batches-20261020-01/fixed/prepare/functions.json.gz
+bpf_core_calc_enumval_relo,emit: used_pointer_became_scalar,additional_scoped_preparation_refusal,results/rt-program-array-batches-20261020-01/enum/prepare/functions.json.gz
+system_pahole,unsupported BTF feature option,host_control_fixture_failure,results/rt-program-array-batches-20261020-01/old-pahole-storage-controls-command.json.gz
+empty_barrier,known empty assembly barrier is not opaque,host_control_fixture_failure,results/rt-program-array-batches-20261020-01/empty-barrier-control-command.json.gz
+storage-controls,"{""source_functions"": 8, ""representations"": 5, ""negative_layouts"": 3, ""capture_cases"": 4, ""initializer_cases"": 5, ""strict_cases"": 13, ""plugin_cases"": 3, ""source_operations_unchanged"": true, ""repeat_identical"": true, ""trust_tags_added"": 0}",host_compiler_controls,results/rt-program-array-batches-20261020-01/storage-controls-command.json.gz
+equality-controls,"{""cases"": 9, ""accepted"": 2, ""refused"": 7, ""source_operations_unchanged"": true}",host_compiler_controls,results/rt-program-array-batches-20261020-01/equality-controls-command.json.gz
+equality_control_source_operations,2,unchanged_function_bodies,results/rt-program-array-batches-20261020-01/equality-controls-details.json.gz
+bpf_prog_array_length,0,direct_CALL_candidates_to_original_entry_in_native_text,results/rt-program-array-batches-20261020-01/native-direct-call-selection.json.gz
+bpf_prog_array_is_empty,0,direct_CALL_candidates_to_original_entry_in_native_text,results/rt-program-array-batches-20261020-01/native-direct-call-selection.json.gz
+command_0_link,2,active_bindings,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_names_published,2,functions; execution counted separately,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+bpf_prog_array_length,0,actual_published_entry_calls,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+bpf_prog_array_is_empty,0,actual_published_entry_calls,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+first_native_matching_array_cases,204,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-first.csv.gz
+first_E2BIG_capacity_or_query_refusals,3,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-first.csv.gz
+first_EEXIST_duplicate_or_rebind_refusals,2,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-first.csv.gz
+first_ENOSPC_short_queries,64,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-first.csv.gz
+first_removed_odd_members_then_readded,32,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-first.csv.gz
+first_reuse_after_complete_removal,1,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-first.csv.gz
+restored_native_matching_array_cases,204,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-restored.csv.gz
+restored_E2BIG_capacity_or_query_refusals,3,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-restored.csv.gz
+restored_EEXIST_duplicate_or_rebind_refusals,2,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-restored.csv.gz
+restored_ENOSPC_short_queries,64,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-restored.csv.gz
+restored_removed_odd_members_then_readded,32,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-restored.csv.gz
+restored_reuse_after_complete_removal,1,cases,results/rt-program-array-batches-20261020-01/guest-checked/compiled/arrays-restored.csv.gz
+native_comparisons,5,separate_native_matching_files,results/rt-program-array-batches-20261020-01/guest-checked/differential.json.gz
+closed_component_descriptors,4,descriptors,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/link-journal.csv.gz
+native_image,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_version,results/rt-program-array-batches-20261020-01/guest-checked/native/version.gz
+compiled_image,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_version,results/rt-program-array-batches-20261020-01/guest-checked/compiled/version.gz
+candidate1.verifier,23,verifier_processed_instructions; unchanged_limit_1000000,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/candidate1.verifier.gz
+candidate3.verifier,23,verifier_processed_instructions; unchanged_limit_1000000,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/candidate3.verifier.gz
+candidate5.verifier,16524,verifier_processed_instructions; unchanged_limit_1000000,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+candidate7.verifier,310,verifier_processed_instructions; unchanged_limit_1000000,results/rt-program-array-batches-20261020-01/guest-checked/compiled/session-0/candidate7.verifier.gz

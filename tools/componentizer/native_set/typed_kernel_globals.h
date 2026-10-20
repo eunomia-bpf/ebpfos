@@ -73,6 +73,25 @@ inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
   return failures;
 }
 
+// Pointer equality observes the allocation address, not any stored field or
+// callback signature. Keep the physical extent and unique native allocation
+// checks below; permit this observation only when every executable use is an
+// equality comparison of the base pointer. Loads, escapes, offsets and opaque
+// assembly retain the complete source layout requirement.
+inline bool kernelGlobalEqualityOnly(llvm::GlobalVariable &global) {
+  using namespace llvm;
+  bool compared=false;
+  for(User *user:global.users()) {
+    if(isa<DbgInfoIntrinsic>(user))continue;
+    auto *compare=dyn_cast<ICmpInst>(user);
+    if(!compare || !compare->isEquality() ||
+        !compare->getOperand(0)->getType()->isPointerTy() ||
+        compare->getOperand(0)->getType()->getPointerAddressSpace())return false;
+    compared=true;
+  }
+  return compared;
+}
+
 inline bool hasKernelStorageViews(const ebpfos::BTF &image) {
   if(!image.data)return false;
   for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
@@ -304,12 +323,14 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         std::vector<StorageValueOperation> expression;
         for(auto op:description->getExpression()->expr_ops())
           expression.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+        bool addressOnly=!storageUses.opaque && kernelGlobalEqualityOnly(global) &&
+            type && type->getSizeInBits()==uint64_t(bytes)*8;
         bool identity=global.getValueType()->isIntegerTy() &&
             identityScalarStorage(expression,bytes);
         if((description->getExpression()->getNumElements() && !identity) ||
             !description->getVariable()->getAnnotations().empty() ||
-            !(linkerAlias ? scalarLinkerAliasLayout(types,value,type) :
-                objectParameterLayout(types,value,type,btf_is_ptr(native)))) {
+            !(addressOnly || (linkerAlias ? scalarLinkerAliasLayout(types,value,type) :
+                objectParameterLayout(types,value,type,btf_is_ptr(native))))) {
           refusal="source layout mismatch";break;
         }
       }
