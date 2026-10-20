@@ -25,7 +25,9 @@ static int prepare_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) 
 // level-2 log can return ENOSPC even after every function verified. Preserve
 // that attempt and reopen the same ELF/authority with a larger log buffer.
 static constexpr size_t InitialLogBytes = 8 * 1024 * 1024;
-static constexpr size_t MaxLogBytes = 64 * 1024 * 1024;
+// Static scalar calls can require more than 64 MiB of level-2 diagnostics
+// within the ordinary work budget. Retain their named global-body verdicts.
+static constexpr size_t MaxLogBytes = 256 * 1024 * 1024;
 static constexpr size_t MaxQuietLogBytes = 256 * 1024 * 1024;
 static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
                      unsigned log_level = 2) {

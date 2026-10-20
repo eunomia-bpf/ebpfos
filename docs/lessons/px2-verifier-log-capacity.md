@@ -4,6 +4,13 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [October 20 scalar-helper replay/CSV](../../experiments/p-asm-files/scalar-log-20261020/analysis.md)
+loads the identical 180-instruction object at 198,437 processed instructions
+in both attempts. Falling back after 64 MiB to level one loses its root's
+named success; 128 MiB retains all 131,268,662 level-two log bytes and that
+independent global-body verdict. The measurement loader permits up to 256 MiB
+of verbose diagnostics; no program or verifier work limit changes.
+
 The [perf page-cursor prototype/CSVs](../../experiments/proto/archive/loops/perf-skip-verified-steps/analysis.md)
 repeats negative-log saturation: `results/proto-perf-skip-20261014-01/`
 returns ENOSPC with 67,108,863 bytes even though its tail reports
