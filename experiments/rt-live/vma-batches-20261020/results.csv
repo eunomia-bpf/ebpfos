@@ -1,0 +1,33 @@
+check,value,unit,evidence
+check_vma_flags,native,preparation_status,results/rt-vma-batches-20261020-01/prepare-three/functions.json.gz
+vma_needs_dirty_tracking,emitted,preparation_status,results/rt-vma-batches-20261020-01/prepare-three/functions.json.gz
+vma_wants_writenotify,emitted,preparation_status,results/rt-vma-batches-20261020-01/prepare-three/functions.json.gz
+check_vma_flags,source task_struct layout does not bind,refusal_before_verification,results/rt-vma-batches-20261020-01/prepare-three/11871/image-link.log.gz
+mapping_only_vma_needs_dirty_tracking,0,observed_published_entry_calls,results/rt-vma-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+mapping_only_vma_wants_writenotify,900,observed_published_entry_calls,results/rt-vma-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+initial_user_pointer_fixture,17,native_launch_rc_before_publication,results/rt-vma-batches-20261020-01/guest-uptr/native/launch.rc.gz
+initial_user_pointer_fixture,"-EFAULT (-14), errno EFAULT (14)",libbpf_result_not_raw_syscall_result,results/rt-vma-batches-20261020-01/guest-uptr/native-serial.log.gz
+command_0_link,2,active_bindings,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/commands.jsonl.gz
+new_names_published,2,functions,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/commands.jsonl.gz
+separate_native_boot_differentials,7,files,results/rt-vma-batches-20261020-01/guest-uptr-fixed/differential.json.gz
+first,80,mapping_permission_transfer_cases,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/first.csv.gz
+first,80,expected_SIGSEGV_write_checks,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/first.csv.gz
+first,40,successful_long_term_write_pins,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/uptr-first.csv.gz
+first,80,expected_EFAULT_permission_refusals,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/uptr-first.csv.gz
+restored,80,mapping_permission_transfer_cases,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/restored.csv.gz
+restored,80,expected_SIGSEGV_write_checks,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/restored.csv.gz
+restored,40,successful_long_term_write_pins,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/uptr-restored.csv.gz
+restored,80,expected_EFAULT_permission_refusals,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/uptr-restored.csv.gz
+vma_needs_dirty_tracking,224,observed_published_entry_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts.csv.gz
+vma_wants_writenotify,1150,observed_published_entry_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,observed_published_entry_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,observed_published_entry_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts.csv.gz
+command_3_vma_wants_writenotify,445,actual_workload_process_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts-pid.csv.gz
+command_8_vma_wants_writenotify,445,actual_workload_process_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts-pid.csv.gz
+command_4_vma_needs_dirty_tracking,112,actual_workload_process_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts-pid.csv.gz
+command_9_vma_needs_dirty_tracking,112,actual_workload_process_calls,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-vma-batches-20261020-01/guest-uptr-fixed/compiled/session-0/link-journal.csv.gz
