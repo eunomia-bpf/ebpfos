@@ -3,3 +3,5 @@ capable_wrt_inode_uidgid,own,0,0,btf_prototype: Caller passes invalid args into 
 capable_wrt_inode_uidgid,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),25,V
 privileged_wrt_inode_uidgid,own,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
 privileged_wrt_inode_uidgid,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),25,V
+bpf_prog_load_check_attach,own,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
+bpf_prog_load_check_attach,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
