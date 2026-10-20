@@ -14,7 +14,7 @@ def interval(values):
  samples=sorted(statistics.median(rng.choices(values,k=len(values)))for _ in range(10000))
  return samples[249],samples[9749]
 
-def report(raw,destination,observed="observed"):
+def report(raw,destination,observed="observed",units=(8,100)):
  output=[];all_queries=0;all_checks=0;minimum_overlap=None
  def add(kind,run='',arm='',group='',cell='',baseline='',metric='',value='',low='',high='',detail=''):
   output.append(dict(kind=kind,run=run,arm=arm,group=group,cell=cell,baseline=baseline,metric=metric,value=value,low=low,high=high,detail=detail))
@@ -32,7 +32,7 @@ def report(raw,destination,observed="observed"):
     for row,pair in zip(data,pairs):
      assert row['errors']==pair['errors']=='0'and row['pid']==row['pgrp']
      assert (row['sequence'],row['block'],row['cell'])==(pair['sequence'],pair['block'],pair['cell'])
-     assert int(row['queries'])==int(row['units'])==(100 if group else 8)
+     assert int(row['queries'])==int(row['units'])==units[group]
      cell=row['cell'];selected=0 if cell=='native'else 1 if cell=='unchanged'else 2 if cell=='eager'else (1 if group else 2)if cell=='per-process'else (2 if group else 1)
      assert int(row['version'])==(selected if arm=='compiled'else 0)
      all_queries+=int(row['queries'])

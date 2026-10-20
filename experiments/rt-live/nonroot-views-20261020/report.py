@@ -5,8 +5,8 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('process_report',Path(__file__).resolve().parents[1]/'process-benefit-20261020/report.py')
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 
-def report(raw,destination,earlier=('observed','fixed-observed')):
- observed='receipt-observed';base.report(raw,destination,observed=observed)
+def report(raw,destination,earlier=('observed','fixed-observed'),units=(8,100)):
+ observed='receipt-observed';base.report(raw,destination,observed=observed,units=units)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  # Multiple diagnostic execs make the generic collector omit descendant credit;
  # count the actual non-root SQLite entries from the UID-keyed map below.
