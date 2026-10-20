@@ -11,6 +11,30 @@
 #include "llvm/IR/Module.h"
 
 namespace component_link {
+// Parameter annotations can live only in debug intrinsics/records. Retain
+// those same variables before inspecting or composing a callable contract.
+inline bool retainSourceParameters(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (!scope) return false;
+  SmallVector<Metadata *> retained;
+  for (DINode *node : scope->getRetainedNodes()) retained.push_back(node);
+  bool changed = false;
+  auto retain = [&](DILocalVariable *variable) {
+    if (!variable || variable->getScope() != scope || !variable->getArg() ||
+        variable->getName().empty() || llvm::is_contained(retained, variable)) return;
+    retained.push_back(variable);
+    changed = true;
+  };
+  for (Instruction &instruction : instructions(function)) {
+    if (auto *intrinsic = dyn_cast<DbgVariableIntrinsic>(&instruction))
+      retain(intrinsic->getVariable());
+    for (DPValue &value : instruction.getDbgValueRange()) retain(value.getVariable());
+  }
+  if (changed)
+    scope->replaceRetainedNodes(MDTuple::get(function.getContext(), retained));
+  return changed;
+}
 inline bool parameterTypeMatches(llvm::DIType *type, llvm::Type *valueType,
                                  const llvm::DataLayout &layout) {
   using namespace llvm;

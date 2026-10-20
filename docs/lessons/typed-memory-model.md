@@ -788,7 +788,7 @@ can discharge it; inferred object roles may themselves disappear when their
 bodies are later inlined. A cloned failure edge must also invalidate obsolete
 caller effect promises. The final34-root KVM pair retains all8 admissions and
 advances5; a direct invalid caller now rejects unless an explicit matching-image
-failure edge is present. No stronger field read or lifetime is inferred.
+failure edge is present. No stronger field read or lifetime is inferred. The [October20 pointer-contract repair/CSV](../../experiments/p-asm-files/pointer-contracts-20261020/analysis.md) finds the same loss in caller-state linkage and stack-result inlining. Retain formal descriptions from debug intrinsics/records before inspecting contracts, then discharge the exact non-null obligation at every direct call selected by function-wide inlining. Other explicit function, type and return contracts keep their global boundary. The invalid-call fixture now refuses; the valid fixture matches257 native results on existing L1, with canonical admission checked separately. Image coverage remains pending.
 
 The [generated field-hint batch/CSVs](../../experiments/u-imports/generated-field-hints-20261017/analysis.md)
 keeps source-writer inference, Linux qualifiers and image proposals distinct.

@@ -63,6 +63,7 @@ inline bool finalizeSubprograms(llvm::Module &module) {
       if (!scope->getType()) continue;
       auto signature = scope->getType()->getTypeArray();
       if (signature.size() != function.arg_size() + 1) continue;
+      changed |= retainSourceParameters(function);
       DIBuilder debug(module, true);
       SmallVector<Metadata *> retained;
       for (DINode *node : scope->getRetainedNodes()) retained.push_back(node);
@@ -70,18 +71,6 @@ inline bool finalizeSubprograms(llvm::Module &module) {
       // records) without listing them in retainedNodes. Reuse those variables:
       // synthesizing another variable for the same parameter can leave an
       // unattached DWARF DIE and crash normal host and BPF code generation.
-      auto retainParameter = [&](DILocalVariable *variable) {
-        if (!variable || variable->getScope() != scope || !variable->getArg() ||
-            variable->getName().empty() || llvm::is_contained(retained, variable)) return;
-        retained.push_back(variable);
-        changed = true;
-      };
-      for (Instruction &instruction : instructions(function)) {
-        if (auto *intrinsic = dyn_cast<DbgVariableIntrinsic>(&instruction))
-          retainParameter(intrinsic->getVariable());
-        for (DPValue &value : instruction.getDbgValueRange())
-          retainParameter(value.getVariable());
-      }
       for (Argument &arg : function.args()) {
         bool named = false;
         for (Metadata *node : retained)

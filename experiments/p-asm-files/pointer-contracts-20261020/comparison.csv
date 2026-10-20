@@ -1,0 +1,51 @@
+scope,metric,before,after,evidence
+compiler control,plain/before,,inlined,results/p-pointer-contracts-20261020/controls-final/plain/before.ll
+compiler control,plain/after,,inlined,results/p-pointer-contracts-20261020/controls-final/plain/after.ll
+compiler control,null/before,,inlined,results/p-pointer-contracts-20261020/controls-final/null/before.ll
+compiler control,null/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/null/after.ll
+compiler control,unknown/before,,inlined,results/p-pointer-contracts-20261020/controls-final/unknown/before.ll
+compiler control,unknown/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/unknown/after.ll
+compiler control,alloca/before,,inlined,results/p-pointer-contracts-20261020/controls-final/alloca/before.ll
+compiler control,alloca/after,,inlined,results/p-pointer-contracts-20261020/controls-final/alloca/after.ll
+compiler control,guarded/before,,inlined,results/p-pointer-contracts-20261020/controls-final/guarded/before.ll
+compiler control,guarded/after,,inlined,results/p-pointer-contracts-20261020/controls-final/guarded/after.ll
+compiler control,multiple/before,,inlined,results/p-pointer-contracts-20261020/controls-final/multiple/before.ll
+compiler control,multiple/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/multiple/after.ll
+compiler control,trusted/before,,inlined,results/p-pointer-contracts-20261020/controls-final/trusted/before.ll
+compiler control,trusted/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/trusted/after.ll
+compiler control,function-contract/before,,inlined,results/p-pointer-contracts-20261020/controls-final/function-contract/before.ll
+compiler control,function-contract/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/function-contract/after.ll
+compiler control,return-contract/before,,inlined,results/p-pointer-contracts-20261020/controls-final/return-contract/before.ll
+compiler control,return-contract/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/return-contract/after.ll
+compiler control,type-contract/before,,inlined,results/p-pointer-contracts-20261020/controls-final/type-contract/before.ll
+compiler control,type-contract/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/type-contract/after.ll
+compiler control,caller-contract/before,,inlined,results/p-pointer-contracts-20261020/controls-final/caller-contract/before.ll
+compiler control,caller-contract/after,,inlined,results/p-pointer-contracts-20261020/controls-final/caller-contract/after.ll
+compiler control,optimizer-nonnull/before,,inlined,results/p-pointer-contracts-20261020/controls-final/optimizer-nonnull/before.ll
+compiler control,optimizer-nonnull/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/optimizer-nonnull/after.ll
+compiler control,address/before,,global contract retained,results/p-pointer-contracts-20261020/controls-final/address/before.ll
+compiler control,address/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/address/after.ll
+compiler control,unretained/before,,inlined,results/p-pointer-contracts-20261020/controls-final/unretained/before.ll
+compiler control,unretained/after,,global contract retained,results/p-pointer-contracts-20261020/controls-final/unretained/after.ll
+compiler control,no-debug/before,,inlined,results/p-pointer-contracts-20261020/controls-final/no-debug/before.ll
+compiler control,no-debug/after,,inlined,results/p-pointer-contracts-20261020/controls-final/no-debug/after.ll
+retained controls,cases,12,12,results/p-pointer-contracts-20261020/retained-controls-final/summary.json
+host diagnostic,paired inputs,6156,6156,old 12 pointer-result controls; host results are not KVM execution
+KVM fixture,before-admission,,0,results/p-pointer-contracts-20261020/fixture-final/before-admission.serial
+KVM fixture,after-admission,,0,results/p-pointer-contracts-20261020/fixture-final/after-admission.serial
+KVM fixture,before-negative,,0,results/p-pointer-contracts-20261020/fixture-final/before-negative.serial
+KVM fixture,after-negative,,5,results/p-pointer-contracts-20261020/fixture-final/after-negative.serial
+KVM fixture,after-execution,,0,results/p-pointer-contracts-20261020/fixture-final/after-execution.serial
+KVM fixture,native,,0,results/p-pointer-contracts-20261020/fixture-final/native.serial
+KVM differential,equal native pairs,0,257,results/p-pointer-contracts-20261020/fixture-final/summary.json
+scope,relinked roots,1897,1897,1097 pointer-result roots plus all 1549 structurally closed nonleaf roots; union1897
+scope,paired load candidates,1647,1647,1030 original-cohort objects plus617 extended objects; all other rows retain compilation/link refusals
+coverage,whole-image gain,,pending,No gain claimed before the matched replay completes
+frozen baseline,original compiled,15323,15323,results/wk-20261020T070321Z; denominator20965
+frozen baseline,closure complete,2720,pending,"Reconstructed from all original independent global checks, not a new full refresh"
+kernel,canonical subprogram cap,2048,2048,canonical2d3e88d9f; upstream256; never described as unchanged upstream admission
+kernel,execution image,,existing L1#6,Same image used by the previous fixture; native oracle runs separately on canonical Linux
+log transport,serial-explicit-test,,262144,byte-identical native KVM console export; results/p-pointer-contracts-20261020/serial-explicit-test/summary.json
+log transport,serial-baud-test,,1048576,byte-identical native KVM console export; results/p-pointer-contracts-20261020/serial-baud-test/summary.json
+refused transport,native ioperm,,ENOSYS,results/p-pointer-contracts-20261020/bulk-test/serial.log
+refused transport,implicit serial with changed clock,,no data marker,results/p-pointer-contracts-20261020/serial-clock-test/serial.log

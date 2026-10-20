@@ -871,6 +871,10 @@ int main(int argc, char **argv) {
   ValueToValueMapTy mapping;
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) { return definitions.contains(value); });
   if (!Component.empty() && !plan.annotate(*module, names)) return 1;
+  for (StringRef name : {"llvm.used", "llvm.compiler.used"})
+    if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();
+  for (Function &function : *module)
+    component_link::retainSourceParameters(function);
   component_scopes::Analysis effects(*module);
   SmallPtrSet<Function *, 32> privatePointerResults;
   for (Function &function : *module) {
@@ -907,6 +911,12 @@ int main(int argc, char **argv) {
     }
     if (auto effect = effects.function(&function))
       local |= !entries.count(function.getName().str()) && !effect->balanced();
+    if (Triple(module->getTargetTriple()).isBPF() &&
+        !component_link::callerStatePreservesContracts(function)) {
+      local = false;
+      privatePointerResults.erase(&function);
+      outs() << "global_call_contract " << function.getName() << '\n';
+    }
     if (local) statics.insert(function.getName().str());
     function.setLinkage(local ? GlobalValue::InternalLinkage : GlobalValue::ExternalLinkage);
     function.setVisibility(GlobalValue::DefaultVisibility);
@@ -915,8 +925,6 @@ int main(int argc, char **argv) {
     function.addFnAttr(Attribute::NoInline);
     function.setSection(".text");
   }
-  for (StringRef name : {"llvm.used", "llvm.compiler.used"})
-    if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();
   component_link::inlineStackPointerResults(*module, privatePointerResults);
   component_link::finalizeSubprograms(*module);
   if (verifyModule(*module, &errs())) return 1;

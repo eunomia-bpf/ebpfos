@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "typed_memory_writers.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/BinaryFormat/Dwarf.h"
@@ -12,6 +13,50 @@
 #include "llvm/Transforms/IPO/AlwaysInliner.h"
 
 namespace component_link {
+// Choosing caller-state verification or inlining must not erase a source
+// interface obligation. Reuse the memory inliner's source proofs at every
+// direct call. Address uses retain their independently checked contract.
+inline bool callerStatePreservesContracts(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (!scope) return true;
+  bool contracted = !scope->getAnnotations().empty();
+  auto annotatedType = [](DIType *type) {
+    SmallPtrSet<DIType *, 8> seen;
+    while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+      if (!seen.insert(type).second) break;
+      if (!derived->getAnnotations().empty()) return true;
+      type = derived->getBaseType();
+    }
+    return false;
+  };
+  if (scope->getType()) {
+    auto signature = scope->getType()->getTypeArray();
+    if (signature.size() && annotatedType(dyn_cast_or_null<DIType>(signature[0])))
+      return false;
+    for (Metadata *type : signature)
+      contracted |= annotatedType(dyn_cast_or_null<DIType>(type));
+  }
+  for (DINode *node : scope->getRetainedNodes())
+    if (auto *variable = dyn_cast<DILocalVariable>(node);
+        variable && variable->getScope() == scope && variable->getArg()) {
+      if (variable->getArg() > function.arg_size() &&
+          (!variable->getAnnotations().empty() || annotatedType(variable->getType())))
+        return false;
+      contracted |= !variable->getAnnotations().empty() || annotatedType(variable->getType());
+    }
+  if (!contracted) return true;
+  if (function.hasAddressTaken(nullptr, false, true, true, true)) return false;
+  bool called = false;
+  for (User *user : function.users()) {
+    auto *call = dyn_cast<CallInst>(user);
+    if (!call || call->getCalledFunction() != &function) return false;
+    called = true;
+    SmallVector<unsigned, 2> checks;
+    if (!memoryInlineContracts(*call, checks) || !checks.empty()) return false;
+  }
+  return called;
+}
 // Independently checked BPF globals return scalars. A private C helper can
 // return a pointer in its real callers' verifier states, preserving the actual
 // object, offset, nullability and lifetime rather than encoding address bits.
@@ -36,7 +81,8 @@ inline void inlineStackPointerResults(
         auto *callee = llvm::dyn_cast<llvm::Function>(
             call->getCalledOperand()->stripPointerCasts());
         if (!callee || !eligible.contains(callee) ||
-            callee->hasFnAttribute(llvm::Attribute::AlwaysInline)) continue;
+            callee->hasFnAttribute(llvm::Attribute::AlwaysInline) ||
+            !callerStatePreservesContracts(*callee)) continue;
         for (llvm::Value *argument : call->args())
           if (argument->getType()->isPointerTy() &&
               llvm::isa<llvm::AllocaInst>(llvm::getUnderlyingObject(argument))) {
