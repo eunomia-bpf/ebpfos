@@ -344,9 +344,9 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
-// A whole-function callback also places prefix callees below its hierarchy.
-// Use inline iterators for a large source-bounded loop when a real callee has
-// loops of its own. This saves call frames without changing either bound.
+// Keep large source-bounded loops inline when a pointer result cannot use
+// scalar callback return storage, or a looping prefix callee needs the call
+// frames. Both choices preserve the original bound and pointer SSA.
 struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
@@ -354,8 +354,11 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
     struct Plan {Function *function;BasicBlock *header;unsigned bits;};
     SmallVector<Plan,8> plans;
     for(Function &function:module) {
+      bool pointerResult=function.getReturnType()->isPointerTy() &&
+          !function.getReturnType()->getPointerAddressSpace();
       if(function.isDeclaration() || function.isVarArg() ||
-          (!function.getReturnType()->isVoidTy() && !function.getReturnType()->isIntegerTy()))continue;
+          (!function.getReturnType()->isVoidTy() && !function.getReturnType()->isIntegerTy() &&
+           !pointerResult))continue;
       auto &loops=functions.getResult<LoopAnalysis>(function);
       auto all=loops.getLoopsInPreorder();
       if(all.size()!=1 || !all.front()->getSubLoops().empty())continue;
@@ -370,7 +373,10 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
           if(auto *callee=call->getCalledFunction();callee && !callee->isDeclaration() &&
               callee!=&function && !functions.getResult<LoopAnalysis>(*callee).empty())
             callingLoop=true;
-      if(!callingLoop)continue;
+      // A callback cannot transport a pointer result through scalar saved
+      // state. Keep the proved source loop and pointer PHIs in this function,
+      // using the same inline iterator representation as loop-calling bodies.
+      if(!callingLoop && !pointerResult)continue;
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
       if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
