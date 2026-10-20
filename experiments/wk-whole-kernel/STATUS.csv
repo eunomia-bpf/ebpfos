@@ -67,3 +67,30 @@ Tnum call fixture,compiled_max_ns,12.9375,,,results/wk-witnessed-tnum-20261020-0
 Tnum call fixture,native_min_ns,3.3125,,,results/wk-witnessed-tnum-20261020-03
 Tnum call fixture,native_max_ns,6.1875,,,results/wk-witnessed-tnum-20261020-03
 Tnum call fixture,earlier_KVM_boots,8,,,results/wk-witnessed-tnum-20261020-03
+Tnum interleaved fixture,KVM_boots,2,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,timed_requests,6291456,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,boundary_checks,1024,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,witnessed_priced_names,18,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,witnessed_denominator,279,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,maximum_calls,64,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,copies,2,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,blocks_per_copy,48,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,replays,4096,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,subprogram_cap,2048,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,upstream_subprogram_cap,256,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,instruction_limit,1000000,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,latest_over_older_copy1,1.3407092461833938,,,results/wk-witnessed-tnum-paired-20261020-01
+Tnum interleaved fixture,latest_over_older_copy2,0.8551469238449588,,,results/wk-witnessed-tnum-paired-20261020-01
+Latest Git CRC agent,original_future_jobs,8192,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,proposal_future_jobs,0,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,native_source_future_jobs,8192,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,native_zlib_future_jobs,8192,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,KVM_boots,6,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,earlier_KVM_boots,20,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,complete,1,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,checked_Git_jobs,24906,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,checked_CRC_boundaries,360,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,decisions_completed,2,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,keeps,0,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,source_subprogram_cap,2048,,,results/wk-git-crc-latest-agent-20261020-01
+Latest Git CRC agent,upstream_subprogram_cap,256,,,results/wk-git-crc-latest-agent-20261020-01
