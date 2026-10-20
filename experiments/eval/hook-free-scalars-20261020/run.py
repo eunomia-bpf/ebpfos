@@ -16,15 +16,14 @@ def main():
  p.add_argument('--jobs',type=int,default=4);p.add_argument('--source-ir',type=Path)
  p.add_argument('--image',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage'))
  p.add_argument('--prior-run',type=Path,action='append',default=[])
+ p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-hook-free-scalars-20261020-06')
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
  a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
  a.compiler,identity,census=freeze_compiler(a.compiler,work);stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
  packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,image=str(a.image),assembly_btf=str(image_btf),scope='separately verified global scalar bodies on the existing runtime image; fixed input recipes, inclusive batch cost; no native-entry bindings'),indent=2).encode())
  for name in ('driver.cpp','control.cpp','functions.txt','run.py','report.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
- bound=ROOT/'results/rt-sha-bound-20261020-03';source=ROOT/'results/rt-sha-init-20261020-03'
- for name,data in retained_work_members(bound,{'prepare.so'}).items():(work/name).write_bytes(data)
- for name in ('export_abi','context_object'):(work/name).write_bytes((source/'work'/name).read_bytes());(work/name).chmod(0o755)
+ for name,data in retained_work_members(a.fixture_tools,{'prepare.so','export_abi','context_object'}).items():(work/name).write_bytes(data);(work/name).chmod(0o755)
  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','ipo','passes'],'llvm-flags').decode())
  command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'driver.cpp','-o',work/'driver'],'build-driver')
  if a.source_ir:(work/'source.bc').write_bytes(gzip.decompress(a.source_ir.read_bytes()))

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Compile O3 without unrolling and probe linked-component admission/correctness."""
-import argparse,gzip,importlib.util,json,os,sys,tarfile,time
+"""Compile a selected LLVM policy without unrolling and probe linked-component admission/correctness."""
+import argparse,gzip,importlib.util,json,os,shlex,sys,tarfile,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
@@ -13,6 +13,8 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
  p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T070321Z')
+ p.add_argument('--owned-specialize',action='store_true',help='make source helpers private to the existing owned-state component, then use LLVM Attributor/IPSCCP')
+ p.add_argument('--optimization',choices=['O1','O2','O3','Os','Oz'],default='O3');p.add_argument('--repeats',type=int,choices=[1,2],default=1);p.add_argument('--report-dir',type=Path)
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
  a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
  for name in ['run.py','control.cpp','report.py']:packed(out/(name+'.gz'),(HERE/name).read_bytes())
@@ -22,9 +24,17 @@ def main():
  headers=w/'experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'runtime/compiled';runtime.mkdir(parents=True)
  (headers/'manager.h').write_bytes((w/'manager.h').read_bytes())
  for name in ['load.h','link.h']:(runtime/name).write_bytes((w/name).read_bytes())
- a.compiler,context,census=freeze_compiler(a.compiler,w);packed(out/'context.json.gz',json.dumps(context).encode())
- started=time.monotonic();command(out,[w/'optimize',w/'proposal.bc',w/'policy.bc','rt_sha_apply'],'source-policy')
- current=w/'optimized.bc';command(out,['opt-18','-passes=default<O3>','-unroll-threshold=0','-unroll-full-max-count=0','-unroll-allow-partial=false','-unroll-runtime=false',w/'policy.bc','-o',current],'O3-no-unroll')
+ a.compiler,context,census=freeze_compiler(a.compiler,w);context['agent_optimization']='owned specialization'if a.owned_specialize else a.optimization;context['probe_repeats']=a.repeats;packed(out/'context.json.gz',json.dumps(context).encode())
+ started=time.monotonic()
+ if a.owned_specialize:
+  policy=HERE.parent/'sha-owned-specialization-20261020/policy.cpp';packed(out/'policy.cpp.gz',policy.read_bytes())
+  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','ipo'],'llvm-flags').decode())
+  command(out,['clang++-18',*flags,'-std=c++17','-O2',policy,'-o',w/'owned-policy'],'build-owned-policy')
+  command(out,[w/'owned-policy',w/'proposal.bc',w/'policy.bc'],'source-policy')
+  current=w/'optimized.bc';command(out,['opt-18','-passes=attributor,ipsccp,function(instcombine,simplifycfg),globaldce',w/'policy.bc','-o',current],'owned-specialization')
+ else:
+  command(out,[w/'optimize',w/'proposal.bc',w/'policy.bc','rt_sha_apply'],'source-policy')
+  current=w/'optimized.bc';command(out,['opt-18','-passes=default<'+a.optimization+'>','-unroll-threshold=0','-unroll-full-max-count=0','-unroll-allow-partial=false','-unroll-runtime=false',w/'policy.bc','-o',current],a.optimization+'-no-unroll')
  exports=['rt_sha_apply','wk_sha_owned','wk_sha_license'];target=w/'context.bc';command(out,[w/'context_object',current,target,*exports],'context');current=target
  env=dict(os.environ,EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
  for name in ['EBPFOS_NATIVE_SET','EBPFOS_NATIVE_INLINE_IR','EBPFOS_NATIVE_REGISTRY']:env.pop(name,None)
@@ -45,8 +55,11 @@ def main():
  for size in [0,1,55,56,63,64,65,1024,4096,65536,1048576]:
   path=w/('input-'+str(size));path.write_bytes((pattern*((size+255)//256))[:size]);files[path.name]=path
  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
- transport.guest(out,w,a.kernel_build/'arch/x86/boot/bzImage',files,'/control compiled 1 0 > /output/stdout 2> /output/stderr\necho $? > /output/control.rc','probe',timeout=240)
- spec=importlib.util.spec_from_file_location('report',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.report(out)
+ for repeat in range(1,a.repeats+1):
+  transport.guest(out,w,a.kernel_build/'arch/x86/boot/bzImage',files,f'/control compiled {repeat} 0 > /output/stdout 2> /output/stderr\necho $? > /output/control.rc','probe'if repeat==1 else 'probe-'+str(repeat),timeout=240)
+  label='probe'if repeat==1 else 'probe-'+str(repeat)
+  if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed; retain actual guest failure instead of repeating the same candidate')
+ spec=importlib.util.spec_from_file_location('report',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.report(out,report_dir=a.report_dir)
 if __name__=='__main__':
  start=time.monotonic()
  try:main()

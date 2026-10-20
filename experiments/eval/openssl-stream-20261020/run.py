@@ -10,14 +10,15 @@ def main():
  global ACTIVE
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
+ p.add_argument('--protocol',choices=['stream','size-curve'],default='stream');p.add_argument('--report-dir',type=Path)
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
  a=p.parse_args();started=time.monotonic();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
- source=a.source_run.resolve()
- for name in ('run.py','control.cpp','report.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
- packed(out/'plan.json.gz',json.dumps(dict(source_run=str(source),bytes=64<<20,blocks=32,repeats=2,future_jobs=1024,
+ source=a.source_run.resolve();study=HERE if a.protocol=='stream'else HERE.parent/'openssl-size-curve-20261020'
+ for name in ('run.py','control.cpp','report.py'):packed(out/(name+'.gz'),((study if name in ('control.cpp','report.py')else HERE)/name).read_bytes())
+ packed(out/'plan.json.gz',json.dumps(dict(source_run=str(source),protocol=a.protocol,bytes=64<<20,priced_sizes=([0,64,4096,65536,1048576,64<<20]if a.protocol=='size-curve'else[64<<20]),blocks=32,repeats=2,future_jobs=1024 if a.protocol=='stream'else 0,
   orders='all six permutations of baseline, unchanged replacement and proposal; reversed in repeat two; native default follows each triplet',
-  keep='at least 5 percent and 24/32 paired wins against BOTH original and unchanged replacement, plus 1024-job payback',
-  costs='prior search prefix plus archive restoration/control build, independent native boot and entire compiled evaluation before decision; excludes historical fixture authoring',
+  keep='at least 5 percent and 24/32 paired wins against BOTH original and unchanged replacement, plus 1024-job payback'if a.protocol=='stream'else 'no agent retention decision in overhead protocol',
+  costs='prior search prefix plus archive restoration/control build, independent native boot and entire compiled evaluation before decision; excludes historical fixture authoring'if a.protocol=='stream'else 'overhead protocol has no selection fee or retention decision; controller does not consume setup-cost argument',
   scope='unmodified OpenSSL process, hot file, public provider, BPF-to-BPF replacement; source bodies and all BPF objects reused unchanged'),indent=2).encode())
  names={'base.o','unchanged.o','proposal.o','manager.o','required.bin','candidate.bin','wksha.so'}
  for name,data in retained_work_members(source,names).items():(w/name).write_bytes(data)
@@ -32,7 +33,7 @@ def main():
  for name in ('manager.h','bound.h','fixture.h'):(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
  for name in ('load.h','link.h'):(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
  includes=['-I',w,'-I',w/'experiments/rt-component-runtime/sha-init','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']
- command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
+ command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,study/'control.cpp',a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
  files={name:w/name for name in names};files['control']=w/'control'
  for name,path in [('openssl','/usr/bin/openssl'),('ld.so','/lib64/ld-linux-x86-64.so.2')]+[(name,'/lib/x86_64-linux-gnu/'+name)for name in ['libcrypto.so.3','libssl.so.3','libc.so.6','libm.so.6','libstdc++.so.6','libgcc_s.so.1','libbpf.so.1','libelf.so.1','libz.so.1','libzstd.so.1']]:files[name]=Path(path).resolve()
  pattern=bytes((i*29+7)&255 for i in range(256))
@@ -50,7 +51,7 @@ def main():
    transport.guest(out,w,a.kernel_build/'arch/x86/boot/bzImage',files,f'/control {mode} {repeat} {cost} > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label,timeout=900)
    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed')
    print(label+' complete',flush=True)
- spec=importlib.util.spec_from_file_location('wk_stream_report',HERE/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);report.report(out)
+ spec=importlib.util.spec_from_file_location('wk_stream_report',study/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);report.report(out,report_dir=a.report_dir)if a.protocol=='size-curve'else report.report(out)
 if __name__=='__main__':
  started=time.monotonic()
  try:main()

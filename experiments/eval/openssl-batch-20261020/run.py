@@ -18,6 +18,7 @@ def main():
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
  p.add_argument('--prior-attempt',type=Path,action='append',default=[]);p.add_argument('--prior-search',type=Path,action='append',default=[])
  p.add_argument('--source-ir',type=Path,help='retained derived source.bc.gz; default re-extracts canonical bodies')
+ p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
  p.add_argument('--optimize-proposal',action='store_true',help='optimize bodies at O3 while preserving call boundaries; full unrolling limited to known trip counts up to eight')
  a=p.parse_args();started=time.monotonic();out=a.out.resolve();out.mkdir();ACTIVE_OUT=out;w=out/'work';w.mkdir()
  prior=0;prior_rows=[]
@@ -34,7 +35,7 @@ def main():
    with gzip.open(search/f'compiled-{repeat}/decision.csv.gz','rt')as stream:receipts.append(int(next(csv.DictReader(stream))['setup_ns']))
   elapsed=max(receipts)/1e9;prior+=elapsed;prior_rows.append(dict(raw=str(search),seconds=elapsed,scope='maximum independently charged prior search prefix; includes its earlier failed policy; excludes future application jobs'))
  packed(out/'prior-costs.json.gz',json.dumps(prior_rows).encode())
- bound=ROOT/'results/rt-sha-bound-20261020-03';source=ROOT/'results/rt-sha-init-20261020-03'
+ bound=a.fixture_tools
  plan=dict(scope='unchanged OpenSSL dgst streams arbitrary file lengths through explicit component commands; owned state remains resident',
   repeats=2,blocks=32,priced_bytes=1048576,future_jobs=20000,clock='CLOCK_MONOTONIC / bpf_ktime_get_ns, HPET selected after observed TSC changes/skew; zero-call control, no subtraction',
   proposal='version 3 advertises 128-block requests; baseline and unchanged use 16, shared 8192-byte input field and identical export/layout contract',optimize_proposal=a.optimize_proposal,
@@ -49,11 +50,9 @@ def main():
  runtime=snap/'runtime/compiled';runtime.mkdir(parents=True)
  for n in ('load.h','link.h'):
   data=gzip.decompress((bound/(n+'.gz')).read_bytes());(runtime/n).write_bytes(data);packed(out/(n+'.gz'),data)
- names={'manager.o','prepare.so','elf-link','contract'}
+ names={'manager.o','prepare.so','elf-link','contract','context_object','compiled_imports','export_abi'}
  tools=retained_work_members(bound,names)
  for n,data in tools.items():(w/n).write_bytes(data);(w/n).chmod(0o755)
- for n in ('context_object','compiled_imports','export_abi'):
-  (w/n).write_bytes((source/'work'/n).read_bytes());(w/n).chmod(0o755)
  a.compiler,context,census=freeze_compiler(a.compiler,w);stages=context['lowering_stages']
  packed(out/'source-context.json.gz',json.dumps(context,indent=2).encode())
  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter'],'llvm-flags').decode())

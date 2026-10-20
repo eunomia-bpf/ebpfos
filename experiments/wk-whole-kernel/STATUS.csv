@@ -49,3 +49,23 @@ witnessed signal classification,paired_ratio_minimum,5.127372627372628,WK,siginf
 witnessed signal classification,paired_ratio_maximum,6.447811447811447,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
 witnessed signal classification,paired_ratio_median,5.787592037592038,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
 witnessed signal classification,unchanged_source_instruction_slots,107,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+OpenSSL size curve,KVM_boots,4,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,checked_digests,2732,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,checked_provider_receipts,2348,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,priced_sizes,6,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,empty_ratio_min,1.1239458813060503,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,empty_ratio_max,1.1337434532961752,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,64MiB_ratio_min,2.109931587710075,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+OpenSSL size curve,64MiB_ratio_max,2.158996451228404,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
+LLVM policy search,recipes,4,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
+LLVM policy search,distinct_objects,1,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
+LLVM policy search,KVM_boots,8,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
+LLVM policy search,checked_digests,856,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
+LLVM policy search,runner_seconds,269.9,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
+LLVM policy search,episode_wall_seconds,457.3,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
+private SHA helpers,KVM_boots,2,WK,,experiments/eval/sha-owned-specialization-20261020/results.csv
+private SHA helpers,checked_digests,214,WK,,experiments/eval/sha-owned-specialization-20261020/results.csv
+private SHA helpers,source_instruction_slots,1164,WK,,experiments/eval/sha-owned-specialization-20261020/results.csv
+current compiler checkpoint,compiled_originals,15323,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
+current compiler checkpoint,gained,0,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
+current compiler checkpoint,lost,0,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
