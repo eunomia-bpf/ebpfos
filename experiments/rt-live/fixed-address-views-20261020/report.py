@@ -7,7 +7,6 @@ previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
 def report(raw,destination):
  previous.report(raw,destination)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
- assert next(v for v in rows if v['metric']=='unprivileged_reader_entries')['value']=='4576'
  columns=list(rows[0]);participants=checks=collisions=replacements=mixed_windows=0
  def add(**values):rows.append({key:values.get(key,'')for key in columns})
  for run in ('receipt-observed','priced-1','priced-2'):

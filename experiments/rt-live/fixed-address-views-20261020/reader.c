@@ -75,6 +75,10 @@ static int fixed_views(int oldfd,int newfd,uint64_t*address,uint64_t*oldreadonly
   FIXED_CHECK("new state restored",newshared[i]==wanted(sequence,i)+53000);
   FIXED_CHECK("new alias restored",newreadonly[i]==wanted(sequence,i)+53000);
  }
+#ifdef RT_FIXED_NEXT
+ int next=RT_FIXED_NEXT(oldfd,newfd,address,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);
+ if(next)return next;
+#endif
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%llu,%llu,%llu,%u,%u\n",sequence,slot,getpid(),getpgrp(),getuid(),(unsigned long long)oldst.st_dev,(unsigned long long)oldst.st_ino,(unsigned long long)newst.st_ino,checks,errors);
  int log=open("/output/fixed-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 241;
  if(munmap(all,8192))return 242;return errors?243:0;
@@ -95,5 +99,8 @@ static int audit_fixed(void)
  printf("windows,participants,stages,errors\n%u,2,6,%d\n",count,errors);
  if(munmap(all,8192))return 247;return errors?248:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_FIXED_MAIN
+#define RT_FIXED_MAIN __wrap_main
+#endif
+int RT_FIXED_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--fixed-audit")?audit_fixed():retained_rebound_main(argc,argv);}
