@@ -5,9 +5,11 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path)
+ p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path);p.add_argument('--refresh-compiler',action='store_true',help='build and freeze current passes before the evaluation stages')
  p.add_argument('--jobs',type=int,default=8);p.add_argument('--dry-run',action='store_true')
  a=p.parse_args();compiler=a.compiler
+ if a.refresh_compiler and compiler is not None:p.error('choose --compiler or --refresh-compiler')
+ if a.refresh_compiler:compiler=a.out.resolve()/'compiler'
  if compiler is None:
   snapshots=[]
   for entry in(ROOT/'results').glob('wk-????????T??????Z/identity.json.gz'):
@@ -34,6 +36,7 @@ def main():
  steps.append(('witnessed-baud','witnessed-baud-20261020'))
  steps.append(('git-crc-source-pack','git-crc-source-pack-20261020'))
  commands=[]
+ if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
   if label == 'git-crc-source-pack':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent')]

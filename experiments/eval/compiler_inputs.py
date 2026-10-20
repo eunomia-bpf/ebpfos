@@ -4,7 +4,7 @@ from pathlib import Path
 from run_minmax import restore_compiler,packed
 ROOT=Path(__file__).resolve().parents[2]
 def freeze_compiler(requested,work):
- census=ROOT/'results'/('wk-'+requested.name)
+ census=requested if(requested/'identity.json.gz').is_file()else ROOT/'results'/('wk-'+requested.name)
  compiler=work/'compiler'
  identity=restore_compiler(census,compiler,additional=('units',))
  packed(work.parent/'compiler-record.json.gz',json.dumps(identity).encode())

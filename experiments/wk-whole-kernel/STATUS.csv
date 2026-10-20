@@ -188,3 +188,28 @@ Git CRC source-pack uniform,future_ratio_native_source_copy2,1.3330748222833837,
 Git CRC source-pack uniform,future_ratio_native_zlib_copy2,1.805045808923994,,,results/wk-git-crc-source-pack-20261020-01
 Git CRC source-pack uniform,fee_ns_copy2,15077914347783,,,results/wk-git-crc-source-pack-20261020-01
 Git CRC source-pack uniform,projected_credit_ns_copy2,22955130880,,,results/wk-git-crc-source-pack-20261020-01
+Fresh compiler evaluation,KVM_boots,14,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,changed_tools,7,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,witnessed_priced,19,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,witnessed_denominator,279,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,priced_at16384_calls,12,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,baud_contracts_equal,True,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,baud_KVM_boots,0,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,baud_link_failure,libbpf: failed to find new ID mapping for original BTF type ID 20,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_charged_keeps,0,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,compiled_ns_per_call_copy1,50.445231119791664,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,native_ns_per_call_copy1,36.4412841796875,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,ratio_copy1,1.384287965019356,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,compiled_ns_per_call_copy2,66.8607177734375,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,native_ns_per_call_copy2,34.47383626302083,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,ratio_copy2,1.9394626482332407,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_gain_percent_copy1,18.699017657299176,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_future_ratio_native_source_copy1,1.2681251065016343,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_future_ratio_native_zlib_copy1,1.704032299920538,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_fee_ns_copy1,17000896321294,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_projected_credit_ns_copy1,24637849600,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_gain_percent_copy2,17.68711247608705,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_future_ratio_native_source_copy2,1.4149719812790338,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_future_ratio_native_zlib_copy2,1.9011771219904345,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_fee_ns_copy2,17208963783978,,,results/wk-compiler-refresh-20261020-01
+Fresh compiler evaluation,Git_projected_credit_ns_copy2,21862277120,,,results/wk-compiler-refresh-20261020-01
