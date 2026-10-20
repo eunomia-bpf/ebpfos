@@ -1,0 +1,94 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,observed,native,0,,,device:inode,3:17,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,observed,native,1,,,device:inode,3:17,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,observed,native,,native,,median_ns,67240465,,,observer excluded from price
+joint completion,observed,native,,native,,max_ns,67240465,,,observer excluded from price
+joint completion,observed,native,,unchanged,,median_ns,59302366,,,observer excluded from price
+joint completion,observed,native,,unchanged,,max_ns,59302366,,,observer excluded from price
+joint completion,observed,native,,eager,,median_ns,52431719,,,observer excluded from price
+joint completion,observed,native,,eager,,max_ns,52431719,,,observer excluded from price
+joint completion,observed,native,,per-process,,median_ns,64921915,,,observer excluded from price
+joint completion,observed,native,,per-process,,max_ns,64921915,,,observer excluded from price
+joint completion,observed,native,,reverse,,median_ns,63289370,,,observer excluded from price
+joint completion,observed,native,,reverse,,max_ns,63289370,,,observer excluded from price
+shared object,observed,compiled,0,,,device:inode,3:17,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,observed,compiled,1,,,device:inode,3:17,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,observed,compiled,,native,,median_ns,58276984,,,observer excluded from price
+joint completion,observed,compiled,,native,,max_ns,58276984,,,observer excluded from price
+joint completion,observed,compiled,,unchanged,,median_ns,67767346,,,observer excluded from price
+joint completion,observed,compiled,,unchanged,,max_ns,67767346,,,observer excluded from price
+joint completion,observed,compiled,,eager,,median_ns,225499122,,,observer excluded from price
+joint completion,observed,compiled,,eager,,max_ns,225499122,,,observer excluded from price
+joint completion,observed,compiled,,per-process,,median_ns,49487155,,,observer excluded from price
+joint completion,observed,compiled,,per-process,,max_ns,49487155,,,observer excluded from price
+joint completion,observed,compiled,,reverse,,median_ns,206899164,,,observer excluded from price
+joint completion,observed,compiled,,reverse,,max_ns,206899164,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,42703797.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,67726793,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,44449903.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,65502517,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,42259702.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,56509764,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,42089149.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,51305057,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,42664561.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,187358906,,,whole SQLite pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,43731256.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,135224208,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,42200485.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,53217055,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,199719124.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,251621089,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,39452670.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,69604104,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,200899227.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,282933406,,,whole SQLite pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.914440281042368,0.8711980549082261,0.9353255871400072,median completion gain 9.7838%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.9373010190423252,0.9056086856374542,0.964510522682961,median completion gain 6.5113%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.1981828988876091,0.19490191429386108,0.20206796276641256,median completion gain 80.2459%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,41458823.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,117475090,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,41950473.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,58367983,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,41715949.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,55828119,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,41894847.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,87556064,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,41528365.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,83965228,,,whole SQLite pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:16,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,42928368.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,48666628,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,41203723.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,83427989,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,198069822.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,311978472,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,38074997.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,75682178,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,196748570.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,308092467,,,whole SQLite pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.9112223902512295,0.8906581689228665,0.9400204563319108,median completion gain 11.3057%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.9243701816086315,0.8992611253208678,0.9492285632297025,median completion gain 7.5933%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.19313682939937266,0.19024204617910578,0.19803232558724715,median completion gain 80.7770%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,observed_worker_entries,912,,,
+observed entry,observed,compiled,1,,,__x64_sys_munmap:version2,206,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,0,,,__x64_sys_munmap:version1,22,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,0,,,__x64_sys_munmap:version2,22,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,1,,,__x64_sys_mmap:version2,206,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,1,,,__x64_sys_mmap:version1,206,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,1,,,__x64_sys_munmap:version1,206,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,0,,,__x64_sys_mmap:version2,22,,,actual selected process TID/TGID entry; removable counters
+observed entry,observed,compiled,0,,,__x64_sys_mmap:version1,22,,,actual selected process TID/TGID entry; removable counters
+summary,,,,,,observed_compiled_entries,932,,,
+summary,,,,,,kvm_boots,6,,,
+summary,,,,,,checked_queries,70200,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,5723665,,,
+summary,,,,,,new_linked_names,0,,,
