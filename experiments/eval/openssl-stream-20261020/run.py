@@ -11,11 +11,11 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
  p.add_argument('--candidate-run',type=Path,help='use this already compiled, contract-checked proposal with the original retained controls')
- p.add_argument('--protocol',choices=['stream','size-curve','charged','default-future'],default='stream');p.add_argument('--report-dir',type=Path)
+ p.add_argument('--protocol',choices=['stream','size-curve','paired','charged','default-future'],default='stream');p.add_argument('--report-dir',type=Path)
  p.add_argument('--search-cost',type=Path,help='compressed JSON with measured additional search-prefix ns')
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
  a=p.parse_args();started=time.monotonic();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
- source=a.source_run.resolve();study=HERE if a.protocol=='stream'else HERE.parent/({'charged':'agent-sha-cost-20261020','default-future':'agent-native-future-20261020'}.get(a.protocol,'openssl-size-curve-20261020'))
+ source=a.source_run.resolve();study=HERE if a.protocol=='stream'else HERE.parent/({'charged':'agent-sha-cost-20261020','default-future':'agent-native-future-20261020','paired':'openssl-paired-20261020'}.get(a.protocol,'openssl-size-curve-20261020'))
  reader_name='episode_report.py'if a.protocol=='charged'else 'report.py'
  for name in ('run.py','control.cpp','report.py'):packed(out/(name+'.gz'),((study/reader_name)if name=='report.py'else (study if name=='control.cpp'else HERE)/name).read_bytes())
  if a.protocol in ('charged','default-future'):packed(out/'shared-stream-control.cpp.gz',(HERE/'control.cpp').read_bytes())
@@ -24,6 +24,9 @@ def main():
   keep='at least 5 percent and 24/32 paired wins against BOTH original and unchanged replacement, plus 1024-job payback'if a.protocol=='stream'else 'no agent retention decision in overhead protocol',
   costs='prior search prefix plus archive restoration/control build, independent native boot and entire compiled evaluation before decision; excludes historical fixture authoring'if a.protocol=='stream'else 'overhead protocol has no selection fee or retention decision; controller does not consume setup-cost argument',
   scope='unmodified OpenSSL process, hot file, public provider, BPF-to-BPF replacement; retained original and unchanged controls; '+('proposal restored from candidate_run'if a.candidate_run else 'all BPF objects reused unchanged')),indent=2).encode())
+ if a.protocol=='paired':
+  packed(out/'shared-size-control.cpp.gz',(HERE.parent/'openssl-size-curve-20261020/control.cpp').read_bytes())
+  plan=json.loads(gzip.decompress((out/'plan.json.gz').read_bytes()));plan.update(blocks=36,priced_sizes=[0,64,4096,65536,1048576,64<<20],KVM_boots=2,orders='six variant permutations exactly balanced; native/BPF order alternates inside each variant pair; default-provider placement alternates before/after triplet; second guest reverses variant order',scope='userspace component fixture: separate native-source and BPF OpenSSL processes interleaved in each guest through public provider; no native kernel hooks or whole-kernel performance claim');packed(out/'plan.json.gz',json.dumps(plan,indent=2).encode())
  if a.protocol in ('charged','default-future'):
   horizon=128 if a.protocol=='charged'else 1024
   plan=json.loads(gzip.decompress((out/'plan.json.gz').read_bytes()));plan.update(future_jobs=horizon,priced_sizes=[64<<20],native_default_future=a.protocol=='default-future',keep=f'5 percent and 24/32 wins against BOTH original and unchanged replacement, plus charged {horizon}-job payback',costs='earlier measured search prefix plus additional supplied walltime, restoration/controller build, own native guest and compiled calibration; historical fixture development and money/token fees excluded');
@@ -51,16 +54,16 @@ def main():
  pattern=bytes((i*29+7)&255 for i in range(256))
  for size in [0,1,55,56,63,64,65,1024,4096,65536,1048576,64<<20]:
   path=w/('input-'+str(size));path.write_bytes((pattern*((size+255)//256))[:size]);files[path.name]=path
- prior=0 if a.protocol=='size-curve'else max(int(next(csv.DictReader(gzip.open(source/f'compiled-{repeat}/decision.csv.gz','rt')))['setup_ns'])for repeat in (1,2))
+ prior=0 if a.protocol in ('size-curve','paired')else max(int(next(csv.DictReader(gzip.open(source/f'compiled-{repeat}/decision.csv.gz','rt')))['setup_ns'])for repeat in (1,2))
  if a.search_cost:
   extra=json.loads(gzip.decompress(a.search_cost.read_bytes()));prior+=int(extra['ns']);packed(out/'additional-search-cost.json.gz',json.dumps(extra).encode())
- packed(out/'prior-cost.json.gz',json.dumps(dict(ns=prior,raw=str(source),scope='not consumed: overhead protocol has no agent decision'if a.protocol=='size-curve'else 'maximum independently charged earlier search prefix; excludes its future jobs')).encode())
+ packed(out/'prior-cost.json.gz',json.dumps(dict(ns=prior,raw=str(source),scope='not consumed: overhead protocol has no agent decision'if a.protocol in ('size-curve','paired')else 'maximum independently charged earlier search prefix; excludes its future jobs')).encode())
  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
  spec=importlib.util.spec_from_file_location('wk_stream_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  packed(out/'transport.py.gz',path.read_bytes());preparation=time.monotonic()-started
  for repeat in (1,2):
   repeat_started=time.monotonic()
-  for mode in ('native','compiled'):
+  for mode in (('paired',)if a.protocol=='paired'else('native','compiled')):
    label=f'{mode}-{repeat}';cost=prior+int((preparation+time.monotonic()-repeat_started)*1e9)
    transport.guest(out,w,a.kernel_build/'arch/x86/boot/bzImage',files,f'/control {mode} {repeat} {cost} > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label,timeout=1800 if a.protocol=='default-future'else 900)
    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed')

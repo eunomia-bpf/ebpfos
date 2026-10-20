@@ -47,3 +47,15 @@ Fresh SHA compiler evaluation,new_commit_artifacts_changed,0,,,results/wk-sha-co
 Fresh SHA compiler evaluation,named_functions_byte_equal,1,,,results/wk-sha-compiler-refresh-20261020-03
 Fresh SHA compiler evaluation,agent_decisions,0,,,results/wk-sha-compiler-refresh-20261020-03
 Fresh SHA compiler evaluation,new_witnessed_names,0,,,results/wk-sha-compiler-refresh-20261020-03
+Interleaved application and call evaluation,KVM_boots,6,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,checked_digests,3068,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,provider_receipts,2636,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,adjacent_application_pairs,1296,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,timed_function_requests,417792,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,function_boundaries,2048,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,stock_JIT_source_calls,12,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,witnessed_priced,19,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,witnessed_denominator,279,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,priced_at16384_calls,12,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,new_names,0,,,results/wk-openssl-paired-20261020-01
+Interleaved application and call evaluation,agent_decisions,0,,,results/wk-openssl-paired-20261020-01

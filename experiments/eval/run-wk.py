@@ -37,11 +37,17 @@ def main():
  steps.append(('git-crc-source-pack','git-crc-source-pack-20261020'))
  steps.append(('witnessed-map','witnessed-map-20261020'))
  steps.append(('sha-compiler-refresh','sha-compiler-refresh-20261020'))
+ steps.append(('openssl-paired','openssl-paired-20261020'))
+ steps.append(('witnessed-paired-scale','witnessed-paired-scale-20261020'))
+ steps.append(('witnessed-paired-memory','witnessed-paired-memory-20261020'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'sha-compiler-refresh':command+=['--compiler',str(compiler.resolve())]
+  if label == 'witnessed-paired-memory':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'witnessed-scale/memory')]
+  elif label == 'witnessed-paired-scale':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'witnessed-tables/scale')]
+  elif label == 'openssl-paired':command+=['--source-run',str(a.out.resolve()/'sha-compiler-refresh/build')]
+  elif label == 'sha-compiler-refresh':command+=['--compiler',str(compiler.resolve())]
   elif label == 'witnessed-map':command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--frontiers']
   elif label == 'git-crc-source-pack':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent')]
   elif label == 'witnessed-tnum-clock':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum'),'--hpet-run',str(a.out.resolve()/'witnessed-tnum-paired')]

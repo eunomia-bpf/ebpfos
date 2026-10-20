@@ -26,8 +26,9 @@ static void jit(arm &a,std::ofstream &table){
  if(offset!=code.size())fail("JIT byte total");
 }
 int main(int argc,char **argv){
- bool kernelClock=argc==3 && std::string(argv[2])=="--kernel-clock";
- if(argc!=2 && !kernelClock)return 2;unsigned copy=std::stoul(argv[1]);if(copy!=1 && copy!=2)return 2;
+ bool kernelClock=false,scale=false,medium=false;
+ if(argc<2)return 2;for(int i=2;i<argc;++i){std::string flag=argv[i];if(flag=="--kernel-clock")kernelClock=true;else if(flag=="--scale-counts")scale=true;else if(flag=="--medium-counts")medium=true;else return 2;}
+ unsigned copy=std::stoul(argv[1]);if(copy!=1 && copy!=2)return 2;
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))fail("affinity");
  if(!kernelClock){std::ofstream clock("/sys/devices/system/clocksource/clocksource0/current_clocksource");clock<<"hpet";if(!clock)fail("clocksource");}usleep(2000000);
  auto clocksource=[](){std::string s;std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>s;return s;};auto initialClock=clocksource();unsigned settle=0,stable=0;auto lastClock=initialClock;
@@ -48,12 +49,13 @@ int main(int argc,char **argv){
  std::ofstream samples("/output/cases.csv");samples<<"arm,block,count,seed,result,inner_sum_ns,job_ns,replays\n";
  std::ofstream orders("/output/orders.csv");orders<<"block,count,chunk,ordinal,arm\n";
  unsigned long long requests=0;
- for(unsigned block=0;block<48;++block){auto base=permutations[copy==1?block%24:23-block%24];std::array<unsigned,4> counts={0,4,16,64};if(block&1)std::reverse(counts.begin(),counts.end());unsigned seed=(block+1)*2654435761U;
+ unsigned chunks=(scale||medium)?16:64,burst=scale?1:medium?16:64,replays=chunks*burst;
+ for(unsigned block=0;block<48;++block){auto base=permutations[copy==1?block%24:23-block%24];std::array<unsigned,4> counts=scale?std::array<unsigned,4>{0,1024,4096,16384}:medium?std::array<unsigned,4>{0,64,256,1024}:std::array<unsigned,4>{0,4,16,64};if(block&1)std::reverse(counts.begin(),counts.end());unsigned seed=(block+1)*2654435761U;
   for(unsigned count:counts){request oracle={count,seed,0,0};invoke(0,oracle);std::array<unsigned long long,4> inner={},job={};
-   for(unsigned chunk=0;chunk<64;++chunk)for(unsigned ordinal=0;ordinal<4;++ordinal){unsigned a=base[(ordinal+chunk)%4];orders<<block<<','<<count<<','<<chunk<<','<<ordinal<<','<<arms[a].name<<'\n';auto begin=wk_native_clock();for(unsigned replay=0;replay<64;++replay){request r={count,seed,0,0};invoke(a,r);if(r.result!=oracle.result)fail("timed result differs");inner[a]+=r.elapsed;++requests;}job[a]+=wk_native_clock()-begin;}
-   for(unsigned a=0;a<4;++a)samples<<arms[a].name<<','<<block<<','<<count<<','<<seed<<','<<oracle.result<<','<<inner[a]<<','<<job[a]<<",4096\n";
+   for(unsigned chunk=0;chunk<chunks;++chunk)for(unsigned ordinal=0;ordinal<4;++ordinal){unsigned a=base[(ordinal+chunk)%4];orders<<block<<','<<count<<','<<chunk<<','<<ordinal<<','<<arms[a].name<<'\n';auto begin=wk_native_clock();for(unsigned replay=0;replay<burst;++replay){request r={count,seed,0,0};invoke(a,r);if(r.result!=oracle.result)fail("timed result differs");inner[a]+=r.elapsed;++requests;}job[a]+=wk_native_clock()-begin;}
+   for(unsigned a=0;a<4;++a)samples<<arms[a].name<<','<<block<<','<<count<<','<<seed<<','<<oracle.result<<','<<inner[a]<<','<<job[a]<<','<<replays<<'\n';
   }
  }
- auto endClock=clocksource();std::ofstream("/output/clock.csv")<<"start,end\n"<<startClock<<','<<endClock<<'\n';if(endClock!=startClock){fprintf(stderr,"clock changed: %s -> %s\n",startClock.c_str(),endClock.c_str());_exit(91);}std::ofstream("/output/results.csv")<<"requests,blocks,replays,checked_boundaries\n"<<requests<<",48,4096,512\n";
+ auto endClock=clocksource();std::ofstream("/output/clock.csv")<<"start,end\n"<<startClock<<','<<endClock<<'\n';if(endClock!=startClock){fprintf(stderr,"clock changed: %s -> %s\n",startClock.c_str(),endClock.c_str());_exit(91);}std::ofstream("/output/results.csv")<<"requests,blocks,replays,checked_boundaries\n"<<requests<<",48,"<<replays<<",512\n";
  for(auto &a:arms)if(a.object)bpf_object__close(a.object);return 0;
 }

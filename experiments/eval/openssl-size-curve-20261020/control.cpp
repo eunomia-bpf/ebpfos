@@ -28,7 +28,7 @@ static bpf_object *load(const char *path,const char *label){
 }
 static void invoke(int fd,void *ctx,unsigned size){bpf_test_run_opts options={};options.sz=sizeof(options);options.ctx_in=ctx;options.ctx_size_in=size;if(bpf_prog_test_run_opts(fd,&options)||options.retval)fail("program run");}
 int main(int argc,char **argv){
- if(argc!=4)return 2;bool compiled=!strcmp(argv[1],"compiled");unsigned repeat=std::stoul(argv[2]);auto setup=std::stoull(argv[3]);
+ if(argc!=4)return 2;bool paired=!strcmp(argv[1],"paired"),compiled=paired||!strcmp(argv[1],"compiled");unsigned repeat=std::stoul(argv[2]);auto setup=std::stoull(argv[3]);
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))fail("affinity");
  {std::ofstream clock("/sys/devices/system/clocksource/clocksource0/current_clocksource");clock<<"hpet";}usleep(2000000);
  std::string clock;{std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>clock;}if(clock!="hpet")fail("clocksource");
@@ -52,35 +52,46 @@ int main(int argc,char **argv){
   state.attachment={bpf_program__expected_attach_type(program),(unsigned)btf_id,(unsigned)target};state.target_fd=target;state.target_btf_id=btf_id;std::ifstream in("/candidate.bin",std::ios::binary);in.read((char *)&state.candidate,sizeof(state.candidate));if(!in)fail("candidate contract");if(bpf_map_update_elem(manager_map,&key,&state,BPF_ANY))fail("manager write");
   for(unsigned op:{0U,1U,2U}){auto begin=now();int rc=operation(op);transitions<<phase<<','<<op<<','<<now()-begin<<','<<rc<<'\n';if(rc<0)fail("publication");}std::ofstream("/output/"+phase+"-verifier.log")<<log;
  };
- std::ofstream jobs("/output/jobs.csv");jobs<<"phase,block,size,job_ns,compiled,version\n";
- auto job=[&](const std::string &phase,unsigned block,unsigned size,bool record){
-  std::string label=phase+"-"+std::to_string(block)+"-"+std::to_string(size),output="/output/"+label+".digest",receipt="/output/"+label+".provider.csv";
+ std::ofstream jobs("/output/jobs.csv");jobs<<(paired?"mode,":"")<<"phase,block,size,job_ns,compiled,version\n";
+ auto job=[&](const std::string &phase,unsigned block,unsigned size,bool record,bool native=false){
+  bool use_compiled=compiled&&!native&&phase!="builtin";
+  std::string mode=use_compiled?"compiled":"native";
+  std::string label=(paired?mode+"-":"")+phase+"-"+std::to_string(block)+"-"+std::to_string(size),output="/output/"+label+".digest",receipt="/output/"+label+".provider.csv";
   unsigned version=phase=="proposal"?3:phase=="unchanged"?2:1;auto begin=now();pid_t child=fork();if(child<0)fail("fork");
   if(!child){int fd=open(output.c_str(),O_CREAT|O_TRUNC|O_WRONLY,0600);if(fd<0||dup2(fd,1)<0)_exit(93);close(fd);setenv("OPENSSL_CONF","/dev/null",1);
-   if(phase!="builtin"){setenv("WK_SHA_MODE",compiled?"compiled":"native",1);setenv("WK_SHA_PROGRAM_FD",std::to_string(target).c_str(),1);setenv("WK_SHA_MAP_FD",std::to_string(owned).c_str(),1);setenv("WK_SHA_VERSION",std::to_string(version).c_str(),1);setenv("WK_SHA_RECEIPT",receipt.c_str(),1);}
+   if(phase!="builtin"){setenv("WK_SHA_MODE",use_compiled?"compiled":"native",1);setenv("WK_SHA_PROGRAM_FD",std::to_string(use_compiled?target:-1).c_str(),1);setenv("WK_SHA_MAP_FD",std::to_string(use_compiled?owned:-1).c_str(),1);setenv("WK_SHA_VERSION",std::to_string(version).c_str(),1);setenv("WK_SHA_RECEIPT",receipt.c_str(),1);}
    std::string input="/input-"+std::to_string(size);
    if(phase=="builtin")execl("/ld.so","ld.so","--library-path","/","/openssl","dgst","-sha256",input.c_str(),nullptr);
    else execl("/ld.so","ld.so","--library-path","/","/openssl","dgst","-sha256","-provider-path","/","-provider","wksha","-propquery","provider=wksha",input.c_str(),nullptr);_exit(94);
   }
   int status=0;if(waitpid(child,&status,0)!=child||status)fail("OpenSSL job");auto elapsed=now()-begin;
-  if(record)jobs<<phase<<','<<block<<','<<size<<','<<elapsed<<','<<compiled<<','<<version<<'\n';
+  if(record)jobs<<(paired?mode+",":"")<<phase<<','<<block<<','<<size<<','<<elapsed<<','<<use_compiled<<','<<version<<'\n';
   return elapsed;
  };
- for(unsigned size:{0U,1U,55U,56U,63U,64U,65U,1024U,4096U,65536U,1048576U})job("base",10000+size,size,true);
+ for(unsigned size:{0U,1U,55U,56U,63U,64U,65U,1024U,4096U,65536U,1048576U}){
+  if(paired)job("base",10000+size,size,true,true);
+  job("base",10000+size,size,true);
+ }
 
  // Six orders balance the comparison position, with an independent reverse repeat.
  const std::vector<std::vector<std::string>> orders={
   {"base","unchanged","proposal"},{"unchanged","proposal","base"},{"proposal","base","unchanged"},
   {"base","proposal","unchanged"},{"proposal","unchanged","base"},{"unchanged","base","proposal"}};
- for(unsigned block=0;block<32;++block)for(unsigned position=0;position<6;++position){
+ for(unsigned block=0;block<(paired?36U:32U);++block)for(unsigned position=0;position<6;++position){
   unsigned size=sizes[(position+block)%6];
   unsigned order=repeat==1?block%6:5-block%6;
+  bool builtin_first=paired&&((block+position+repeat)&1);if(builtin_first)job("builtin",block,size,true,true);
+  unsigned phase_position=0;
   for(auto &phase:orders[order]){
    if(compiled&&phase!="base")publish(phase);
-   job(phase,block,size,true);
+   if(paired){
+    bool native_first=(block+position+phase_position+repeat)&1;
+    job(phase,block,size,true,native_first);job(phase,block,size,true,!native_first);
+   }else job(phase,block,size,true);
+   ++phase_position;
    if(compiled)detach();
   }
-  if(!compiled)job("builtin",block,size,true);
+  if(!compiled||(paired&&!builtin_first))job("builtin",block,size,true,true);
  }
  if(compiled)detach();if(manager)bpf_object__close(manager);if(base)bpf_object__close(base);
  std::string after;{std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>after;}std::ofstream("/output/clock.csv")<<"start,end\n"<<clock<<','<<after<<'\n';if(after!=clock)fail("clock changed");return 0;
