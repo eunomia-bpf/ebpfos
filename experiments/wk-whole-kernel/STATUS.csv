@@ -125,3 +125,21 @@ witnessed scale,paired_max_ratio,1.844,,,results/wk-witnessed-scale-20261020-01
 witnessed scale,paired_median_ratio,1.372,,,results/wk-witnessed-scale-20261020-01
 witnessed scale,control_callers_with_only_guard_change,5,,,results/wk-witnessed-scale-20261020-01
 witnessed scale,new_retention_decisions,0,,,results/wk-witnessed-scale-20261020-01
+agent SHA charged,source_policy_variants,4,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,emitted_source_policy_variants,0,U effects,inline2-selected; private2-selected; private4-selected,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,source_policy_verifier_loads,0,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,KVM_boots,4,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,validated_digests,1004,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,validated_receipts,940,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,keeps,0,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,future_horizon_per_trial,128,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,compiled_future_jobs,256,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,native_future_jobs,256,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,future_original_jobs,256,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,future_selected_jobs,0,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,future_min_ratio_native,1.9321776382623026,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,future_max_ratio_native,2.1593669540315017,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,candidate_calibration_min_ratio_native,1.9419539507666232,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,candidate_calibration_max_ratio_native,2.0521924043572235,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,accounted_net_min_ns,-1072779425233,,,results/wk-agent-sha-cost-20261020-01
+agent SHA charged,accounted_net_max_ns,-1028753067933,,,results/wk-agent-sha-cost-20261020-01

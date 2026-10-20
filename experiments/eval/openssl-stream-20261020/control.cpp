@@ -17,7 +17,13 @@
 #include <unistd.h>
 #include <vector>
 #include "api.h"
-static constexpr unsigned priced_bytes=64U<<20, future_jobs=1024;
+#ifndef WK_FUTURE_JOBS
+#define WK_FUTURE_JOBS 1024
+#endif
+#ifndef WK_RECORD_FUTURE
+#define WK_RECORD_FUTURE 0
+#endif
+static constexpr unsigned priced_bytes=64U<<20, future_jobs=WK_FUTURE_JOBS;
 #include "manager.h"
 static unsigned long long now(){timespec t={};if(clock_gettime(CLOCK_MONOTONIC,&t))_exit(90);return t.tv_sec*1000000000ULL+t.tv_nsec;}
 static void fail(const char *text){perror(text);_exit(91);}
@@ -43,15 +49,16 @@ int main(int argc,char **argv){
   std::ifstream in("/required.bin",std::ios::binary);in.read((char *)&state.required,sizeof(state.required));if(!in)fail("required contract");
   if(fcntl(target,F_SETFD,0)||fcntl(owned,F_SETFD,0))fail("delegate component descriptors");
  }
- std::ofstream transitions("/output/transitions.csv");transitions<<"phase,operation,elapsed_ns,result\n";
- auto detach=[&](){if(!provider)return;for(unsigned op:{3U,4U}){auto begin=now();int rc=operation(op);transitions<<"restore,"<<op<<','<<now()-begin<<','<<rc<<'\n';if(rc)fail("restore");}bpf_object__close(provider);provider=nullptr;};
+ std::string epoch="calibration";
+ std::ofstream transitions("/output/transitions.csv");transitions<<(WK_RECORD_FUTURE?"epoch,":"")<<"phase,operation,elapsed_ns,result\n";
+ auto detach=[&](){if(!provider)return;for(unsigned op:{3U,4U}){auto begin=now();int rc=operation(op);transitions<<(WK_RECORD_FUTURE?epoch+",":"")<<"restore,"<<op<<','<<now()-begin<<','<<rc<<'\n';if(rc)fail("restore");}bpf_object__close(provider);provider=nullptr;};
  auto publish=[&](const std::string &phase){
   provider=bpf_object__open_file(("/"+phase+".o").c_str(),nullptr);if(libbpf_get_error(provider))fail("provider open");auto *program=bpf_object__find_program_by_name(provider,"rt_sha_apply");if(!program||bpf_program__set_attach_target(program,target,"rt_sha_apply"))fail("target");
   auto *map=bpf_object__find_map_by_name(provider,".bss");if(!map||bpf_map__reuse_fd(map,owned)||bpf_object__prepare(provider))fail("prepare");
   static char log[16<<20];memset(log,0,sizeof(log));state.description={(unsigned)bpf_program__type(program),bpf_program__flags(program),(unsigned)bpf_program__insn_cnt(program),(unsigned)btf__fd(bpf_object__btf(provider)),bpf_program__func_info_cnt(program),sizeof(log),4,(unsigned long long)log};
   if(state.description.instructions>8192||state.description.functions>64)fail("manager buffers");memcpy(state.instructions,bpf_program__insns(program),state.description.instructions*sizeof(bpf_insn));memcpy(state.functions,bpf_program__func_info(program),state.description.functions*sizeof(bpf_func_info));
   state.attachment={bpf_program__expected_attach_type(program),(unsigned)btf_id,(unsigned)target};state.target_fd=target;state.target_btf_id=btf_id;std::ifstream in("/candidate.bin",std::ios::binary);in.read((char *)&state.candidate,sizeof(state.candidate));if(!in)fail("candidate contract");if(bpf_map_update_elem(manager_map,&key,&state,BPF_ANY))fail("manager write");
-  for(unsigned op:{0U,1U,2U}){auto begin=now();int rc=operation(op);transitions<<phase<<','<<op<<','<<now()-begin<<','<<rc<<'\n';if(rc<0)fail("publication");}std::ofstream("/output/"+phase+"-verifier.log")<<log;
+  for(unsigned op:{0U,1U,2U}){auto begin=now();int rc=operation(op);transitions<<(WK_RECORD_FUTURE?epoch+",":"")<<phase<<','<<op<<','<<now()-begin<<','<<rc<<'\n';if(rc<0)fail("publication");}std::ofstream("/output/"+phase+"-verifier.log")<<log;
  };
  std::ofstream jobs("/output/jobs.csv");jobs<<"phase,block,size,job_ns,compiled,version\n";
  auto job=[&](const std::string &phase,unsigned block,unsigned size,bool record){
@@ -92,10 +99,16 @@ int main(int argc,char **argv){
   control_gain=100.L*(1.L-(long double)median(proposed)/median(control));
   credit=std::max(0.L,(long double)std::min(median(reference),median(control))-median(proposed))*future_jobs;
   keep=gain>=5&&control_gain>=5&&wins>=24&&control_wins>=24&&credit>=setup;
+  if(WK_RECORD_FUTURE)epoch="future";
   if(keep)publish("proposal");
  }
- std::ofstream decision("/output/decision.csv");decision<<"keep,wins,control_wins,gain_percent,control_gain_percent,setup_ns,credit_ns,future_jobs\n"<<keep<<','<<wins<<','<<control_wins<<','<<(double)gain<<','<<(double)control_gain<<','<<setup<<','<<(double)credit<<','<<future_jobs<<'\n';
- for(unsigned block=0;block<(compiled?future_jobs:0U);++block)job(compiled&&keep?"proposal":"base",20000+block,priced_bytes,false);
+ std::ofstream decision("/output/decision.csv");if(WK_RECORD_FUTURE)decision.precision(17);decision<<"keep,wins,control_wins,gain_percent,control_gain_percent,setup_ns,credit_ns,future_jobs\n"<<keep<<','<<wins<<','<<control_wins<<','<<(double)gain<<','<<(double)control_gain<<','<<setup<<','<<(double)credit<<','<<future_jobs<<'\n';
+ for(unsigned block=0;block<((compiled||WK_RECORD_FUTURE)?future_jobs:0U);++block) {
+  if(WK_RECORD_FUTURE && compiled && keep) {
+   if(block&1){detach();job("base",30000+block,priced_bytes,true);publish("proposal");job("proposal",20000+block,priced_bytes,true);}
+   else {job("proposal",20000+block,priced_bytes,true);detach();job("base",30000+block,priced_bytes,true);publish("proposal");}
+  }else job(compiled&&keep?"proposal":"base",20000+block,priced_bytes,WK_RECORD_FUTURE);
+ }
  if(compiled)detach();if(manager)bpf_object__close(manager);if(base)bpf_object__close(base);
  std::string after;{std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>after;}std::ofstream("/output/clock.csv")<<"start,end\n"<<clock<<','<<after<<'\n';if(after!=clock)fail("clock changed");return 0;
 }

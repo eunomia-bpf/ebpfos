@@ -15,9 +15,15 @@ def main():
  p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T070321Z')
  p.add_argument('--owned-specialize',action='store_true',help='make source helpers private to the existing owned-state component, then use LLVM Attributor/IPSCCP')
  p.add_argument('--owned-inline',action='store_true',help='inline component-private source helpers, preserving the typed public command and owned layout')
+ p.add_argument('--round-unroll',type=int,choices=[2,4],help='partially unroll innermost eight-iteration source loops after private-helper optimization')
+ p.add_argument('--round-only-selected',action='store_true',help='ask LLVM to unroll only explicitly selected loops')
+ p.add_argument('--compile-only',action='store_true',help='retain the compiled, contract-checked candidate before any guest probes')
  p.add_argument('--optimization',choices=['O1','O2','O3','Os','Oz'],default='O3');p.add_argument('--repeats',type=int,choices=[1,2],default=1);p.add_argument('--report-dir',type=Path)
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
- a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
+ a=p.parse_args()
+ if a.round_unroll and not(a.owned_inline or a.owned_specialize):p.error('--round-unroll requires --owned-inline or --owned-specialize')
+ if a.round_only_selected and not a.round_unroll:p.error('--round-only-selected requires --round-unroll')
+ out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
  for name in ['run.py','control.cpp','report.py']:packed(out/(name+'.gz'),(HERE/name).read_bytes())
  names={'proposal.bc','optimize','context_object','prepare.so','contract','base.o','unchanged.o','manager.o','required.bin','candidate.bin','wksha.so'}
  for name,data in retained_work_members(a.source_run,names).items():(w/name).write_bytes(data);(w/name).chmod(0o755)
@@ -36,6 +42,15 @@ def main():
  else:
   command(out,[w/'optimize',w/'proposal.bc',w/'policy.bc','rt_sha_apply'],'source-policy')
   current=w/'optimized.bc';command(out,['opt-18','-passes=default<'+a.optimization+'>','-unroll-threshold=0','-unroll-full-max-count=0','-unroll-allow-partial=false','-unroll-runtime=false',w/'policy.bc','-o',current],a.optimization+'-no-unroll')
+ if a.round_unroll:
+  policy=HERE.parent/'sha-round-unroll-20261020/policy.cpp';packed(out/'round-policy.cpp.gz',policy.read_bytes())
+  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','passes','analysis'],'round-llvm-flags').decode())
+  command(out,['clang++-18',*flags,'-std=c++17','-O2',policy,'-o',w/'round-policy'],'build-round-policy')
+  target=w/'round-policy.bc';command(out,[w/'round-policy',current,target,str(a.round_unroll),*(['only-selected']if a.round_only_selected else [])],'round-policy')
+  if a.round_only_selected:current=target
+  else:
+   current=w/'round-unrolled.bc';command(out,['opt-18','-passes=function(loop-simplify,lcssa,loop-unroll)',target,'-o',current],'round-unroll')
+  context.update(agent_round_unroll=a.round_unroll,agent_round_only_selected=a.round_only_selected);packed(out/'context.json.gz',json.dumps(context).encode())
  exports=['rt_sha_apply','wk_sha_owned','wk_sha_license'];target=w/'context.bc';command(out,[w/'context_object',current,target,*exports],'context');current=target
  env=dict(os.environ,EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
  for name in ['EBPFOS_NATIVE_SET','EBPFOS_NATIVE_INLINE_IR','EBPFOS_NATIVE_REGISTRY']:env.pop(name,None)
@@ -48,6 +63,7 @@ def main():
  if(w/'actual-contract.bin').read_bytes()!=(w/'required.bin').read_bytes():raise RuntimeError('optimization changes export or owned layout')
  packed(out/'compile-clock.json.gz',json.dumps(dict(seconds=time.monotonic()-started)).encode())
  command(out,['llvm-nm-18','-S','--defined-only',w/'proposal.o'],'source-instructions')
+ if a.compile_only:return
  includes=['-I',w,'-I',headers,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']
  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
  files={name:w/name for name in ['base.o','unchanged.o','proposal.o','manager.o','required.bin','candidate.bin','wksha.so','control']}

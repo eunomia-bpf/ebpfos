@@ -16,10 +16,12 @@ def main():
   compiler=ROOT/'.build/wk-whole-kernel'/max(snapshots)
  steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('witnessed-memory','witnessed-memory-20261020'),('witnessed-signal','witnessed-signal-20261020'),('witnessed-writes','witnessed-writes-20261020'),('witnessed-void','witnessed-void-20261020'),('witnessed-replacement','witnessed-replacement-20261020'),('application','openssl-batch-20261020'),('streaming','openssl-stream-20261020'),('size-curve','openssl-size-curve-20261020'),('search','sha-no-unroll-20261020'),('policy-search','sha-policy-search-20261020'),('owned-specialization','sha-owned-specialization-20261020'),('owned-inline','sha-owned-inline-20261020'),('backend-search','sha-backend-search-20261020'),('openssl-inline','openssl-inline-20261020')]
  steps.insert(7,('witnessed-scale','witnessed-scale-20261020'))
+ steps.append(('agent-sha-cost','agent-sha-cost-20261020'))
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-scale':
+  if label == 'agent-sha-cost':command+=['--compiler',str(compiler.resolve()),'--jobs',str(min(a.jobs,4)),'--source-run',str(a.out.resolve()/'application'),'--fallback-run',str(a.out.resolve()/'owned-inline')]
+  elif label == 'witnessed-scale':
    command+=['--compiler',str(compiler.resolve()),'--jobs',str(a.jobs)]
    for cohort,source in [('pure','witnessed'),('memory','witnessed-memory'),('signal','witnessed-signal'),('writes','witnessed-writes'),('void','witnessed-void')]:command+=['--'+cohort+'-run',str(a.out.resolve()/source)]
   elif label == 'backend-search':command+=['--source-run',str(a.out.resolve()/'owned-inline'),'--jobs',str(min(a.jobs,6))]
