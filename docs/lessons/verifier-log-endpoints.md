@@ -2,6 +2,8 @@
 
 The last instruction printed before verifier rejection need not be the program's last instruction. Treating a store-ending log as a missing-exit error sends compiler work toward control flow when the observed failure concerns memory access.
 
+The [October 20 witnessed scaling analysis/CSV](../../experiments/eval/witnessed-scale-20261020/analysis.md) retains a statistics-only recurrence: two scheduler-query logs print an optional static-argument type-tag note before their actual jump-sequence complexity rejection, with no instruction trace. Skip that exact note only when a later explicit diagnostic exists; keep it when alone and leave the instruction unknown. Host-only reader replay corrects attribution without changing objects, limits, verdicts or prices.
+
 ## What happened
 
 On 2026-10-06 [dd57ab6c](https://github.com/eunomia-bpf/ebpfos/commit/dd57ab6c) reclassified 109 assigned “terminal instruction” failures as 39 atomic and 70 store endpoints. The [whole contemporary report](https://github.com/eunomia-bpf/ebpfos/blob/dd57ab6c/experiments/p-planner/TERMINAL-ENDPOINTS.md) records zero `last insn is not an exit` diagnostics. All 109 returned EACCES during instruction analysis. The field-access callback could reject readonly, untrusted or nullable pointers, or missing field declarations, without identifying its branch in the log; the stock loader supplied no field declarations. Exact individual denial causes remained uncertain.

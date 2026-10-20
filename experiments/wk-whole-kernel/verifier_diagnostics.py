@@ -100,8 +100,17 @@ def verifier_failure(text):
         r"^R\d+ tried to subtract pointer from scalar\b|"
         r"^kernel btf_id\s*\d+ is not a function\b|"
         r"return value not void or scalar|replacement requires a scalar or void result|\bR\d+ !read_ok\b|invalid|cannot", re.I)
-    for line in lines[last_instruction_line + 1:]:
+    tail = lines[last_instruction_line + 1:]
+    for index, line in enumerate(tail):
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
+        # Statistics-only logs can omit every instruction. This optional
+        # argument-tag note then remains before the actual later rejection.
+        # Keep it when it is the only diagnostic; do not hide a real refusal.
+        if re.match(r'^arg#\d+ type tag is not supported in static functions$', line.strip()):
+            if any(pattern.search(later) and not re.match(r'^\s*\d+:', later)
+                   and not re.match(r'^arg#\d+ type tag is not supported in static functions$', later.strip())
+                   for later in tail[index + 1:]):
+                continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
             return line.strip(), last_instruction
     if last_instruction_line >= 0:

@@ -76,6 +76,21 @@ class PointerStoreDiagnostics(unittest.TestCase):
                       'or struct with scalar')
         self.assertEqual(run.verifier_failure(diagnostic+'\n'+RAW), (FIELD_ERROR, 48))
 
+    def test_optional_static_type_tag_note_without_instruction_trace(self):
+        note = 'arg#0 type tag is not supported in static functions'
+        failure = 'The sequence of 8193 jumps is too complex.'
+        statistics = ('verification time 4431317 usec\nstack depth 144+0\n'
+                      'processed 322170 insns (limit 1000000) max_states_per_insn 4\n')
+        self.assertEqual(run.verifier_failure(note+'\n'+failure+'\n'+statistics), (failure, None))
+        self.assertEqual(run.classify(failure), 'verifier_limit')
+        self.assertEqual(run.verifier_failure(note+'\n'+statistics), (note, None))
+        self.assertEqual(run.classify(note), 'btf_prototype')
+
+    def test_real_stop_before_optional_note_stays_first(self):
+        failure = 'R1 !read_ok'
+        note = 'arg#0 type tag is not supported in static functions'
+        self.assertEqual(run.verifier_failure(failure+'\n'+note+'\n'), (failure, None))
+
     def check_misaligned_atomic(self, function, instruction, operation, size):
         diagnostic = f'misaligned access off (0x0; 0xffffffffffffffff)+0 size {size}'
         text = (f'Validating __wk_btf_{function.encode().hex()}() func#1...\n'

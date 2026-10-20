@@ -8,6 +8,7 @@ def records(raw,name):
 def report(raw,prior_runs=(),import_check=None,report_dir=None):
  destination=Path(report_dir)if report_dir else HERE;destination.mkdir(parents=True,exist_ok=True)
  context=json.loads(gzip.decompress((raw/'context.json.gz').read_bytes()));pure_void=context.get('fixture')=='pure-void';writes=context.get('fixture')=='owned-writes';owned=writes or context.get('fixture')=='owned-readonly';signal=context.get('fixture')=='signal-classification'
+ maximum=context.get('max_count',1024);replays=context.get('replays',256);counts=(maximum//16,maximum//4,maximum);difference=maximum-maximum//4
  manifest=records(raw,'manifest.csv');rows=[];prices=[];common=[];matched=0;repeated=0;boundary_matched=0;return_classes=set();source_slots={};calls_retained={}
  for item in manifest:
   obj=raw/(item['id']+'.o.gz')
@@ -57,26 +58,26 @@ def report(raw,prior_runs=(),import_check=None,report_dir=None):
     sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
     from verifier_diagnostics import verifier_failure,classify
     log=gzip.decompress((raw/f'compiled-{repeat}'/(result['id']+'-verifier.log.gz')).read_bytes()).decode(errors='replace')
-    message,instruction=verifier_failure(log);error_class=classify(log)
+    message,instruction=verifier_failure(log);error_class=classify(message)
    result=dict(result);result['driver_instructions']=result.pop('instructions')
    rows.append(dict(kind='admission',repeat=repeat,**result,source_function_instructions=source_slots.get(result['id'],''),direct_source_call_retained=calls_retained.get(result['id'],False),reason=message,error_class=error_class,error_instruction=instruction,raw=str(raw.relative_to(ROOT))))
   for item in manifest:
    if item['id']not in accepted:continue
    if sum(k[0]==item['id']for k in compiled)!=128:raise ValueError('incomplete function population')
-   for count in (64,256,1024):
+   for count in counts:
     n=[native[(item['id'],str(block),str(count))]for block in range(32)]
     c=[compiled[(item['id'],str(block),str(count))]for block in range(32)]
     nm=statistics.median(int(r['inner_ns'])/count for r in n);cm=statistics.median(int(r['inner_ns'])/count for r in c)
     price=dict(kind='price',repeat=repeat,id=item['id'],function=item['function'],batch=count,samples=32,native_ns_per_call=nm,compiled_ns_per_call=cm,ratio=cm/nm,
       source_function_instructions=source_slots.get(item['id'],''),native_job_ns=statistics.median(int(r['job_ns'])for r in n),compiled_job_ns=statistics.median(int(r['job_ns'])for r in c),scope='source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction')
     rows.append(price);prices.append(price)
-   marginal={mode:[(int(population[(item['id'],str(block),'1024')]['inner_ns'])-int(population[(item['id'],str(block),'256')]['inner_ns']))/768 for block in range(32)] for mode,population in [('native',native),('compiled',compiled)]}
+   marginal={mode:[(int(population[(item['id'],str(block),str(maximum))]['inner_ns'])-int(population[(item['id'],str(block),str(maximum//4))]['inner_ns']))/difference for block in range(32)] for mode,population in [('native',native),('compiled',compiled)]}
    nm=statistics.median(marginal['native']);cm=statistics.median(marginal['compiled'])
-   rows.append(dict(kind='marginal_price',repeat=repeat,id=item['id'],function=item['function'],batch=768,samples=32,native_ns_per_call=nm,compiled_ns_per_call=cm,ratio=cm/nm if nm>0 else '',scope='paired 1024-minus-256-call windows with averaged inner timings; same seed and prefix; repeated 256 times in current protocol; includes input recipe, loop and accumulation; negative differences retained, not isolated binding cost'))
+   rows.append(dict(kind='marginal_price',repeat=repeat,id=item['id'],function=item['function'],batch=difference,samples=32,native_ns_per_call=nm,compiled_ns_per_call=cm,ratio=cm/nm if nm>0 else '',scope=f'paired {maximum}-minus-{maximum//4}-call windows with averaged inner timings; same seed and prefix; repeated {replays} times in current protocol; includes input recipe, loop and accumulation; negative differences retained, not isolated binding cost'))
    for mode in ('native','compiled'):
     zero=[int(r['inner_ns'])for r in arms[mode]if r['id']==item['id'] and r['count']=='0']
     rows.append(dict(kind='clock_control',repeat=repeat,id=item['id'],function=item['function'],scope=mode+' zero-call clock bracket; not subtracted',clock_ns=statistics.median(zero)))
- common=common[0]&common[1];large=[p for p in prices if p['batch']==1024 and p['id']in common]
+ common=common[0]&common[1];large=[p for p in prices if p['batch']==maximum and p['id']in common]
  ratios=[p['ratio']for p in large]
  marginal_ratios=[row['ratio']for row in rows if row['kind']=='marginal_price' and isinstance(row['ratio'],(int,float))]
  source_bodies=sum(row['reason']!='no source body'for row in manifest)
@@ -153,6 +154,8 @@ def report(raw,prior_runs=(),import_check=None,report_dir=None):
   text=(f'Four separate native/BPF KVM boots price witnessed no-op `task_tick_stop`; {repeated:,} timed requests match the separate unprofiled native oracle. Paired 1,024-minus-256-call windows estimate {marginal_text}; clock-inclusive ratios are {ratio_text}. Each window repeats 256 times and retains the original source call, an ordinary bounded loop and unchanged argument recipe; its void result contributes zero. This measures a no-op call fixture: constant outputs alone cannot establish execution, {jit_note} [CSV](results.csv) records all four window sizes, refusals, instruction/JIT sizes and timing controls. Pointer words are unused NULL arguments; this is neither scheduler execution nor kernel-wide overhead. The generic-extension image retains its 2,048-subprogram cap versus upstream 256 and unchanged verifier limits. Raw `{raw.relative_to(ROOT)}/`.\n')
  if signal:
   text=(f'Four native/BPF KVM boots price witnessed `siginfo_layout` over synthetic signal numbers 0–35 and codes −8–135; {boundary_matched:,} single-call cross-product checks and {repeated:,} timed driver requests match the separate clean native source oracle. Paired 1,024-minus-256-call windows cost {marginal_text}; clock-inclusive cost is {ratio_text}. Inputs exercise {len(return_classes)} observed return classes across positive signal-specific branches, negative codes and range boundaries. The source body matches the earlier default-case fixture byte for byte. The original Linux body uses the full frozen pipeline and is compiled separately from its caller. Costs include argument preparation, loop and accumulation, and establish neither isolated binding cost nor kernel-wide overhead. The existing generic-extension image retains its 2,048-subprogram source cap versus upstream 256 and unchanged instruction limit. Raw `{raw.relative_to(ROOT)}/`; [CSV](results.csv).\n')
+ if maximum!=1024:
+  text=(f'Four native/BPF KVM boots scale the {context["fixture"]} fixture to 0/1,024/4,096/16,384 calls per request with 16 replays, admitting and pricing {len(common)}/{len(manifest)} selected functions. {repeated:,} timed requests and {boundary_matched:,} boundary checks match separate unprofiled native source. Paired 16,384-minus-4,096-call windows cost {marginal_text}; inclusive maximum-window ratios are {ratio_text}. Argument recipes, loop work and output handling remain included; these are fixture prices, not isolated bindings or kernel-wide overhead. Refusals remain in [CSV](results.csv). The existing generic-extension image retains its 2,048-subprogram cap versus upstream 256 and unchanged instruction limit. Raw `{raw.relative_to(ROOT)}/`.\n')
  (destination/'analysis.md').write_text(text);(raw/'report.csv.gz').write_bytes(gzip.compress((destination/'results.csv').read_bytes()));(raw/'analysis.md.gz').write_bytes(gzip.compress(text.encode()));(raw/'report-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(prior_runs=list(map(str,prior_runs)))).encode()));print(text)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--import-check',type=Path);p.add_argument('--report-dir',type=Path);args=p.parse_args();report(args.raw.resolve(),args.prior_run,args.import_check.resolve()if args.import_check else None,args.report_dir)

@@ -15,6 +15,7 @@
 #include "owned_memory.h"
 #include <fstream>
 static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false;
+static unsigned maxCount=1024;
 #include <set>
 #include <string>
 #include <vector>
@@ -83,7 +84,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  auto *clockType=FunctionType::get(b.getInt64Ty(),false);
  auto *begin=b.CreateCall(clockType,clock);
  auto *check=BasicBlock::Create(c,"check",root);
- b.CreateCondBr(b.CreateICmpUGT(count,b.getInt32(1024)),bad,check);
+ b.CreateCondBr(b.CreateICmpUGT(count,b.getInt32(maxCount)),bad,check);
  b.SetInsertPoint(bad);b.CreateRet(b.getInt32(-22));
  b.SetInsertPoint(check);b.CreateCondBr(b.CreateICmpEQ(count,b.getInt32(0)),done,loop);
  b.SetInsertPoint(loop);auto *index=b.CreatePHI(b.getInt32Ty(),2);index->addIncoming(b.getInt32(0),check);
@@ -129,6 +130,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  return root;
 }
 int main(int argc,char **argv) {
+ if(argc>4 && std::string(argv[argc-1])=="--scale-counts") {maxCount=16384;--argc;}
  pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";
  ownedMemory=ownedWrites || (argc==5 && std::string(argv[4])=="--owned-memory");

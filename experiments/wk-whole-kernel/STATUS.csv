@@ -111,3 +111,17 @@ backend policies,fresh_admitted_distinct_objects,1,,basic; pbqp; schedule,result
 backend policies,min_gain_original_percent,-12.33,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
 backend policies,max_gain_original_percent,-10.24,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
 backend policies,new_retention_decisions,0,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+witnessed scale,previously_priced_functions,12,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,common_priced_at_16384_calls,7,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,jump_sequence_refusals,5,U effects,gid_cmp; is_valid_gup_args; siginfo_layout,results/wk-witnessed-scale-20261020-01
+witnessed scale,small_bound_control_priced_functions,5,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,unchanged_source_helper_sets,12,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,measurement_KVM_boots,32,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,supplemental_stock_JIT_KVM_boots,1,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,matching_timed_requests,356352,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,matching_boundary_checks,11392,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,paired_min_ratio,1.151,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,paired_max_ratio,1.844,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,paired_median_ratio,1.372,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,control_callers_with_only_guard_change,5,,,results/wk-witnessed-scale-20261020-01
+witnessed scale,new_retention_decisions,0,,,results/wk-witnessed-scale-20261020-01

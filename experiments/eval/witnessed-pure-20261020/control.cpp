@@ -18,6 +18,8 @@ extern "C" unsigned long long wk_native_clock() {
 static void fail(const char *text){perror(text);_exit(91);}
 struct item {unsigned id;std::string function,entry,status;int fd=-1;bpf_object *object=nullptr;};
 int main(int argc,char **argv) {
+ bool scale=argc>2 && std::string(argv[argc-1])=="--scale-counts";
+ if(scale)--argc;
  bool writes=argc==3 && std::string(argv[2])=="owned-writes";
  if(argc!=2 && !writes)return 2;bool compiled=std::string(argv[1])=="compiled";
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))fail("affinity");
@@ -63,11 +65,12 @@ int main(int argc,char **argv) {
  unsigned calls=0;
  for(unsigned block=0;block<32;++block)for(unsigned offset=0;offset<items.size();++offset) {
   auto &item=items[block&1?items.size()-1-offset:offset];if(item.status!="ready" || (compiled && item.fd<0))continue;
-  std::vector<unsigned> counts={0,64,256,1024};if(block&1)std::reverse(counts.begin(),counts.end());
+  std::vector<unsigned> counts=scale?std::vector<unsigned>{0,1024,4096,16384}:std::vector<unsigned>{0,64,256,1024};if(block&1)std::reverse(counts.begin(),counts.end());
   for(unsigned count:counts){request request={count,(block+1)*2654435761U+item.id*1013904223U,0,0};auto begin=wk_native_clock();unsigned long long sum=0,expected=0;
-   for(unsigned replay=0;replay<256;++replay){request.result=request.elapsed=0;invoke(item,request);if(replay && request.result!=expected)fail("repeated pure request changed");expected=request.result;sum+=request.elapsed;}
+   unsigned replays=scale?16:256;
+   for(unsigned replay=0;replay<replays;++replay){request.result=request.elapsed=0;invoke(item,request);if(replay && request.result!=expected)fail("repeated pure request changed");expected=request.result;sum+=request.elapsed;}
    auto elapsed=wk_native_clock()-begin;
-   samples<<item.id<<','<<item.function<<','<<block<<','<<count<<','<<request.seed<<','<<request.result<<','<<sum/256<<','<<elapsed<<",256\n";++calls;}
+   samples<<item.id<<','<<item.function<<','<<block<<','<<count<<','<<request.seed<<','<<request.result<<','<<sum/replays<<','<<elapsed<<','<<replays<<'\n';++calls;}
  }
  for(auto &item:items)if(item.object && !libbpf_get_error(item.object))bpf_object__close(item.object);
  std::string after;{std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>after;}
