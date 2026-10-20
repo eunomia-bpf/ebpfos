@@ -44,3 +44,5 @@ the aligned result advances. Caller contracts and non-wrapping relations need
 their own evidence; these finite cases establish neither termination of every
 unexecuted tuple nor a live allocation contract. The prototype retains each
 source backedge as verified returning work and adds no completion cap.
+
+The [October 20 RT query batch/CSV](../../experiments/rt-live/callable-query-batches-20261020/analysis.md) needs source-loop lowering after closure composition: once `strlen` is linked, the existing C++ selector sees the callee loop and represents `bpf_core_essential_name_len`'s proved finite outer scan with two numeric iterators. Keeping only the earlier per-unit preparation leaves a real 8,193-jump refusal. The source maximum, early returns and reads remain; no arbitrary cap or verifier budget changes. Fifteen compiler controls pass, and separate native/compiled KVM matches all seven files with 14 actual query calls. The neighboring declaration-tag query still exceeds the jump limit, and the array-copy query still lacks a public output-buffer extent; successful lowering of this scan supplies neither missing contract.

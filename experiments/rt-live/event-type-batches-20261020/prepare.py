@@ -59,7 +59,7 @@ for v in selected:
     run('compose-' + str(i), [a.linker.resolve(), '--compiled-units', '--units', d / 'units.tsv', '--members', d / 'members', '--entry', name, '--out', d / 'component.bc', '--graph', d / 'graph.tsv'])
     if a.loop_pass:
         run('source-bounds-' + str(i), ['opt-18', '-load-pass-plugin=' + str(a.loop_pass.resolve()),
-            '-passes=function(loop-simplify,ebpfos-exact-loop-counts),verify',
+            '-passes=function(loop-simplify),ebpfos-source-loop-iterators,function(loop-simplify,ebpfos-exact-loop-counts),verify',
             d / 'component.bc', '-o', d / 'bounded.bc'])
         (d / 'component.bc').write_bytes((d / 'bounded.bc').read_bytes())
     raw = (d / 'component.bc').read_bytes()
