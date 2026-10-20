@@ -69,3 +69,5 @@ The linked CSV is a saved-reader comparison, not new guest evidence.
 [Measurement identity drift](measurement-identity-drift.md),
 [partial stock cohorts](partial-stock-cohort-scope.md) and
 [current baseline before candidate](current-baseline-before-candidate.md).
+
+The [October20 compiled-unit replay/CSV](../../experiments/p-asm-files/ksym-unit-link-20261020/analysis.md) finds the same stale-graph error after incremental idiom lowering: 64 updated units add 192 numeric-iterator call edges, but the previous frozen graph reports 24 false complete closures. Reading all 15,732 actual ELF objects with the existing C++ compiled-call census corrects 2,740 to 2,716, without changing the earlier 24 accepted programs or 257 native differential results. Refresh emitted edges after changing units; retain the compiled pointer-result obligation for `bpf_iter_num_next` rather than deleting it as a native edge. The prior report/CSV is corrected in the same commit; original measurements remain under `results/p-linked-loops-20261020/`, and the graph comparison is under `results/p-ksym-link-20261020/`.

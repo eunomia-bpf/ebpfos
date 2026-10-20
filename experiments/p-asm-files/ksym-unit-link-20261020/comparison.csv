@@ -1,0 +1,1227 @@
+kind,id,function,before,after,detail
+metric,,roots,546,546,
+metric,,candidates,507,507,
+metric,,accepted_closed_loads,49,127,
+metric,,closure_complete,2716,2716,
+metric,,named,2918,2983,
+graph_refresh,,prior retained closure headline,2740,2716,192 new compiler iterator edges in64 units; conservative source body obligations retained
+graph_edge,1102,__e820__mapped_all,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,2239,ioapic_setup_resources,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,2486,pgd_alloc,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,6138,dma_common_contiguous_remap,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7007,__g_next,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7031,ring_buffer_desc,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7071,rb_iter_head_event,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7184,tracing_err_log_seq_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7372,trace_find_next_entry,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7523,trace_pid_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,7655,ftrace_graph_get_ret_stack,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,8024,bpf_get_raw_tracepoint,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,8138,dyn_event_seq_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,8310,__bpf_prog_select_runtime,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,8586,copy_array,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,8744,find_lock_state,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,8757,realloc_array,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,9205,htab_map_alloc,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,9503,scc_visit_lookup,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,9770,bpf_struct_ops_find_value,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,9771,bpf_struct_ops_find,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,9985,kmem_cache_iter_seq_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,11462,kvmemdup,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,11702,pcpu_alloc_alloc_info,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,12553,reserve_mem_find_by_name_nolock,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,12613,kvrealloc_node_align_noprof,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,12628,slab_alloc_node,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13778,seq_list_start_rcu,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13779,seq_list_start_head_rcu,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13780,seq_list_start_head,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13781,seq_list_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13784,seq_hlist_start_rcu,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13786,seq_hlist_start_head_rcu,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13787,seq_hlist_start_head,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13788,seq_hlist_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,13853,simple_xattr_alloc,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,14668,t_start.15770,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,14677,c_start.15803,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,15380,kasprintf_strarray,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,15388,bin2hex,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,15601,ZSTD_initStaticDDict,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,16411,acpi_lpat_get_conversion_table,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,16663,acpi_ex_allocate_name_string,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,16902,acpi_ps_get_arg,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,16986,acpi_tb_copy_dsdt,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18176,serial_core_ctrl_find,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18429,misc_seq_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18773,platform_get_resource_byname,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18774,platform_get_resource,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18775,platform_get_mem_or_io,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18809,devm_platform_get_and_ioremap_resource,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18880,devm_kstrdup,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18884,devm_kmemdup_const,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,18885,devm_kmemdup,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,19332,input_handlers_seq_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,19338,input_devices_seq_start,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20730,strncpy,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20732,strnchr,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20746,memscan,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20748,memchr,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20750,strnchrnul,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20775,bitmap_string,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20792,string_nocheck,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_edge,20951,__clear_pages_unrolled,,"bpf_iter_num_destroy,bpf_iter_num_new,bpf_iter_num_next",
+graph_correction,,__e820__mapped_all,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,bpf_struct_ops_find,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,bpf_struct_ops_find_value,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,e820__get_entry_type,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,e820__mapped_all,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,find_lock_state,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,ftrace_graph_get_ret_stack,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,memchr,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,memscan,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,platform_get_mem_or_io,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,platform_get_resource,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,ring_buffer_desc,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,scc_visit_lookup,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_hlist_start,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_hlist_start_head,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_hlist_start_head_rcu,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_hlist_start_rcu,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_list_start,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_list_start_head,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_list_start_head_rcu,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,seq_list_start_rcu,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,serial_core_ctrl_find,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,strnchr,1,0,previous frozen graph omitted the emitted iterator dependency
+graph_correction,,strnchrnul,1,0,previous frozen graph omitted the emitted iterator dependency
+stop,,admitted,49,124,
+stop,,btf_prototype,18,18,
+stop,,call_structure,22,22,
+stop,,component_link,19,19,
+stop,,global_linkage,0,3,
+stop,,loop_bound,21,26,
+stop,,memory_bounds,9,9,
+stop,,no_diagnostic,4,6,
+stop,,not_compiled,20,20,
+stop,,offset_bounds,5,5,
+stop,,other,18,18,
+stop,,ownership,1,1,
+stop,,pointer_provenance,102,105,
+stop,,return_abi,3,5,
+stop,,stack,1,1,
+stop,,unresolved_symbol,77,77,
+stop,,verifier_limit,177,87,
+limit_detail,,jump sequence,163,57,
+limit_detail,,processed instructions,14,30,
+census,671,pt_topa_entry_for_page,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,703,zhaoxin_get_event_constraints,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,1065,match_id,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,1102,__e820__mapped_all,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,1196,alternatives_text_reserved,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2099,irqd_cfg,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2111,x86_fwspec_is_ioapic,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2112,x86_fwspec_is_hpet,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2145,x86_vector_msi_compose_msg,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2239,ioapic_setup_resources,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2276,hpet_setup,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,2486,pgd_alloc,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,3038,__insert_resource,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,3058,r_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,4112,groups_search,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,4455,__pick_last_entity,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,5140,__control_devkmsg,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,5214,printk_parse_prefix,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6084,dma_direct_get_required_mask,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6085,dma_coherent_ok,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6098,dma_direct_supported,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6100,check_ram_in_range_map,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6102,dma_direct_need_sync,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6138,dma_common_contiguous_remap,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6481,clocks_calc_mult_shift,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6563,clockevents_config,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6639,futex_top_waiter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6752,get_symbol_pos,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,6753,get_symbol_offset,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7007,__g_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7031,ring_buffer_desc,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7071,rb_iter_head_event,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7184,tracing_err_log_seq_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7304,t_next.7629,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7372,trace_find_next_entry,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7427,ftrace_find_event,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7488,stat_seq_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7523,trace_pid_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7562,saved_cmdlines_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7655,ftrace_graph_get_ret_stack,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7691,find_event_field,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7769,t_next.8193,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7858,event_trigger_separate_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7867,is_named_trigger,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,7961,bpf_session_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8018,bpf_d_path_allowed,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8024,bpf_get_raw_tracepoint,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8138,dyn_event_seq_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8198,trace_probe_get_file_link,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8310,__bpf_prog_select_runtime,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8371,bpf_prog_array_length,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8373,bpf_prog_array_is_empty,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8379,bpf_prog_array_copy_info,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8392,bpf_get_linfo_file_line,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8393,bpf_find_linfo,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8544,btf_record_find,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8586,copy_array,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8591,bpf_find_containing_subprog,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8593,bpf_get_kfunc_addr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8625,check_attach_modify_return,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8643,subprog_name,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8673,find_prev_entry,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8744,find_lock_state,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8757,realloc_array,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8760,btf_type_name,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,8761,is_kfunc_arg_scalar_with_name,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9052,iter_type_str,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9075,find_instance,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9205,htab_map_alloc,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9461,bpf_jit_find_kfunc_model,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9503,scc_visit_lookup,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9578,btf_type_skip_modifiers,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9585,btf_check_iter_arg,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9589,btf_type_by_id,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9593,btf_param_match_suffix,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9595,find_canonical_prog_ctx_type,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9598,btf_find_by_name_kind,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9603,btf_nr_types,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9604,btf_named_start_id,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9606,btf_name_by_offset,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9610,btf_str_by_offset,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9616,btf_type_id_size,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9620,btf_set_base_btf,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9623,btf_find_next_decl_tag,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9624,btf_find_decl_tag_value,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9628,btf_find_dtor_kfunc,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9629,btf_parse_graph_root,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9632,btf_find_kptr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9634,btf_check_and_fixup_fields,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9636,btf_find_struct_meta,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9643,btf_check_sorted,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9653,btf_name_valid_identifier,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9675,btf_type_id_resolve,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9717,btf_ctx_arg_offset,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9720,btf_types_are_same,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9723,__get_type_size,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9724,btf_integer_return,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9729,btf_is_dynptr_ptr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9759,btf_kfunc_id_set_contains,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9769,btf_type_ids_nocast_alias,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9770,bpf_struct_ops_find_value,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9771,bpf_struct_ops_find,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9859,range_tree_find,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9925,check_zero_holes,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9963,btf__resolve_size,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9964,is_flex_arr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9968,bpf_core_match_member,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9971,bpf_core_calc_type_relo,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9972,bpf_core_calc_enumval_relo,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9974,bpf_core_names_match,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,9985,kmem_cache_iter_seq_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10051,ebpfos_native_arg_alignment,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10066,ebpfos_step_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10081,ebpfos_typed_fault_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10089,ebpfos_function_output_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10166,ebpfos_atomic_kfunc_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10167,ebpfos_nonsleep_kfunc_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10169,ebpfos_effect_kfunc_allowed,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10189,ebpfos_atomic_byte_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10193,ebpfos_import_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10279,ebpfos_kprog_component_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10306,ebpfos_kprog_terminal_filter,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10381,static_call_text_reserved,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10388,perf_event_groups_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,10614,perf_event_validate_size,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11462,kvmemdup,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11503,__next_zones_zonelist,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11532,need_update,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11604,overlap_memmap_init,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11606,__absent_pages_in_range,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11610,get_pfn_range_for_nid,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11632,zone_absent_pages_in_node,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11634,early_calculate_totalpages,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11702,pcpu_alloc_alloc_info,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11826,vma_interval_tree_iter_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,11832,anon_vma_interval_tree_iter_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12553,reserve_mem_find_by_name_nolock,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12562,__next_mem_pfn_range,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12584,memblock_reserved_kern_size,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12591,memblock_is_reserved,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12592,memblock_is_memory,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12593,memblock_is_map_memory,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12594,memblock_search_pfn_nid,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12595,memblock_is_region_memory,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12613,kvrealloc_node_align_noprof,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,12628,slab_alloc_node,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13399,d_ancestor,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13751,m_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13778,seq_list_start_rcu,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13779,seq_list_start_head_rcu,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13780,seq_list_start_head,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13781,seq_list_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13784,seq_hlist_start_rcu,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13786,seq_hlist_start_head_rcu,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13787,seq_hlist_start_head,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13788,seq_hlist_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13801,xattr_supports_user_prefix,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13808,xattr_resolve_name,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,13853,simple_xattr_alloc,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,14138,propagation_would_overmount,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,14668,t_start.15770,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,14677,c_start.15803,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15090,match_wildcard,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15150,sg_nents_for_len,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15152,sg_nents,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15185,iov_npages,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15186,bvec_npages,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15196,iov_iter_iovec_advance,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15197,iov_iter_bvec_advance,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15198,iov_iter_folioq_advance,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15200,iov_iter_gap_alignment,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15210,iov_iter_alignment,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15211,iov_iter_alignment_iovec,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15360,bitmap_parselist,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15364,sysfs_streq,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15369,strim,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15370,skip_spaces,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15380,kasprintf_strarray,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15388,bin2hex,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15421,int_pow,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15525,xxh64_update,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15527,xxh64_digest,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15528,xxh64,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15535,zlib_adler32,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15540,zlib_inflate_table,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15544,LZ4_decompress_safe,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15545,LZ4_decompress_safe_withPrefix64k,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15546,LZ4_decompress_safe_withSmallPrefix,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15547,LZ4_decompress_safe_forceExtDict,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15548,LZ4_decompress_safe_partial,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15549,LZ4_decompress_safe_continue,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15551,LZ4_decompress_fast,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15552,LZ4_decompress_fast_extDict,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15553,LZ4_decompress_fast_continue,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15572,HUF_readDTableX2_wksp,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15601,ZSTD_initStaticDDict,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15660,ZSTD_DDictHashSet_emplaceDDict,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15678,ZSTD_buildFSETable,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15679,ZSTD_buildFSETable_body_bmi2,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15701,FSE_readNCount_bmi2,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15702,FSE_readNCount_body_bmi2,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15709,FSE_buildDTable_internal,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15721,dec_vli,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15722,crc32_validate,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15727,xz_dec_lzma2_run,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15753,glob_match_str,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,15763,acpi_get_subtable_type,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16411,acpi_lpat_get_conversion_table,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16545,acpi_ev_find_region_handler,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16663,acpi_ex_allocate_name_string,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16744,acpi_hw_get_access_bit_width,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16820,acpi_ns_get_attached_data,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16848,acpi_ns_get_internal_name_length,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16858,acpi_ns_get_next_node_typed,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16902,acpi_ps_get_arg,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,16986,acpi_tb_copy_dsdt,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17006,acpi_tb_get_rsdp_length,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17007,acpi_tb_validate_rsdp,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17104,acpi_ut_stricmp,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17129,acpi_ut_match_predefined_method,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17484,pnp_range_reserved,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17486,pnp_get_resource,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17514,pnp_is_active,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17524,pnp_get_resource_value,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,17536,pnpacpi_setup,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18102,cp_in_range16,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18103,cp_in_range32,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18104,ucs_is_double_width,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18106,ucs_get_fallback,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18164,uart_parse_options,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18165,uart_parse_earlycon,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18176,serial_core_ctrl_find,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18194,serial_base_match,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18429,misc_seq_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18773,platform_get_resource_byname,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18774,platform_get_resource,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18775,platform_get_mem_or_io,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18809,devm_platform_get_and_ioremap_resource,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18880,devm_kstrdup,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18884,devm_kmemdup_const,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,18885,devm_kmemdup,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19066,software_node_graph_parse_endpoint,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19332,input_handlers_seq_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19338,input_devices_seq_start,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19356,adjust_dual,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19386,touch_overlay_mapped_touchscreen,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19388,touch_overlay_get_touchscreen_abs,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19600,trackpoint_is_dt_capable,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19640,power_supply_has_property,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19684,power_supply_ext_has_property,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19737,__find_governor,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,19833,thermal_thresholds_handle,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20208,cpuidle_find_governor,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20312,hid_find_field,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20315,hid_check_keys_pressed,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20332,hidinput_get_led_field,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20334,hidinput_count_leds,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20354,hid_ignore,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20413,next_arg,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20441,peek_old_byte,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20462,search_extable,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20539,zap_modalias_env,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20689,rb_prev,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20691,rb_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20722,strstr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20724,strspn,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20725,strsep,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20726,strrchr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20727,strpbrk,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20728,strnstr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20730,strncpy,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20732,strnchr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20733,strncat,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20735,strlen,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20737,strcspn,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20741,strchr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20742,strcat,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20743,strcasecmp,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20746,memscan,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20748,memchr,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20750,strnchrnul,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20756,timerqueue_iterate_next,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20775,bitmap_string,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20792,string_nocheck,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20805,ip4_addr_string_sa,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20806,ip6_addr_string_sa,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20938,num_digits,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,20951,__clear_pages_unrolled,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,21315,__ebpfos_callback_314,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,21427,scalar_reg_for_stack,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+census,21469,__ebpfos_null_args___btf_resolve_size_3_4_5_6,,,"bpf_iter_num_new,bpf_iter_num_next,bpf_iter_num_destroy"
+root,40,set_init_arg,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'repair_env_string' [11] section: -2
+root,62,repair_env_string,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,81,init_rootfs,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,668,pt_buffer_reset_offsets,other,other,"before_rc=-13;after_rc=-13;closed=True; R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+root,669,pt_buffer_reset_markers,other,other,"before_rc=-13;after_rc=-13;closed=True; R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+root,671,pt_topa_entry_for_page,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,703,zhaoxin_get_event_constraints,return_abi,return_abi,before_rc=-22;after_rc=-22;closed=True; At subprogram exit the register R0 is not a scalar value (map_value)
+root,1064,find_oprom,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [225] section: -2
+root,1065,match_id,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,1066,pci_biosrom_size,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [377] section: -2
+root,1101,e820__mapped_all,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,1102,__e820__mapped_all,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,1103,e820__get_entry_type,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,1196,alternatives_text_reserved,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,1421,proc_pid_arch_status,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,1740,early_parse_cmdline,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 65
+root,2099,irqd_cfg,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,2111,x86_fwspec_is_ioapic,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'scalar'
+root,2112,x86_fwspec_is_hpet,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'scalar'
+root,2145,x86_vector_msi_compose_msg,component_link,component_link,before_rc=None;after_rc=None;closed=False; component unit duplicate state needs binding: __per_cpu_offset
+root,2239,ioapic_setup_resources,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'vpanic' [30] section: -2
+root,2276,hpet_setup,memory_bounds,memory_bounds,"before_rc=-13;after_rc=-13;closed=True; invalid access to memory, mem_size=1 off=1 size=1"
+root,2361,adjust_range_page_size_mask,memory_bounds,memory_bounds,before_rc=-22;after_rc=-22;closed=True; access beyond the end of member start (mend:8) in struct map_range with off 0 size 24
+root,2486,pgd_alloc,component_link,component_link,before_rc=None;after_rc=None;closed=False; restored_callback_import do_no_restart_syscall arguments=1
+root,2732,set_max_threads,component_link,component_link,before_rc=None;after_rc=None;closed=True; preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import
+root,2781,setup_panic_sys_info,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 32
+root,3021,strict_iomem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,3038,__insert_resource,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'trusted_ptr_or_null_'
+root,3058,r_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,3591,search_kernel_exception_table,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern '__start___ex_table' [58] section: -2
+root,3650,parameq,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,4001,hw_protection_setup,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,4002,hw_protection_action_parse,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,4112,groups_search,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 52
+root,4455,__pick_last_entity,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,5140,__control_devkmsg,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,5178,kmsg_dump_rewind,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [43] section: -2
+root,5209,add_to_rb,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,5214,printk_parse_prefix,verifier_limit,global_linkage,before_rc=-7;after_rc=0;closed=True; load succeeded without independent global-root prototype verification
+root,5237,devkmsg_llseek,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [90] section: -2
+root,5269,nbcon_seq_force,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [92] section: -2
+root,5294,prb_commit,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_commit' [13] section: -2
+root,5296,desc_make_final,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [53] section: -2
+root,5297,desc_update_last_finalized,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [39] section: -2
+root,5298,_prb_read_valid,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,5302,prb_reserve,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,5303,prb_final_commit,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_commit' [13] section: -2
+root,5304,prb_read_valid,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [41] section: -2
+root,5305,prb_read_valid_info,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [40] section: -2
+root,5306,prb_first_valid_seq,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [38] section: -2
+root,5307,prb_next_seq,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_prb_read_valid' [38] section: -2
+root,5312,irq_affinity_setup,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,6042,dma_set_mask,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,6043,dma_set_coherent_mask,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6061,dma_get_required_mask,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6082,__dma_need_sync,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6084,dma_direct_get_required_mask,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6085,dma_coherent_ok,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6098,dma_direct_supported,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6100,check_ram_in_range_map,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6102,dma_direct_need_sync,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6138,dma_common_contiguous_remap,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__kvmalloc_node_noprof' [49] section: -2
+root,6423,adjust_historical_crosststamp,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,6481,clocks_calc_mult_shift,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,6563,clockevents_config,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'trusted_ptr_or_null_'
+root,6639,futex_top_waiter,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,6752,get_symbol_pos,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'kallsyms_num_syms' [41] section: -2
+root,6753,get_symbol_offset,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'kallsyms_markers' [42] section: -2
+root,6770,kallsyms_lookup_name,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'kallsyms_lookup_names' [12] section: -2
+root,6771,kallsyms_lookup_names,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,6776,lookup_symbol_name,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern '_stext' [64] section: -2
+root,6821,set_graph_notrace_function,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [61] section: -2
+root,6823,set_graph_function,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [61] section: -2
+root,6824,set_ftrace_notrace,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [61] section: -2
+root,6825,set_ftrace_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [61] section: -2
+root,6886,ftrace_match,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,7005,g_next,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,7007,__g_next,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'trusted_ptr_or_null_'
+root,7031,ring_buffer_desc,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,7071,rb_iter_head_event,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'trusted_ptr_or_null_'
+root,7072,rb_advance_iter,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'trusted_ptr_or_null_'
+root,7138,set_trace_boot_options,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [61] section: -2
+root,7139,trace_append_boot_param,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [18] section: -2
+root,7184,tracing_err_log_seq_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [71] section: -2
+root,7304,t_next.7629,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,7305,t_show.7630,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,7372,trace_find_next_entry,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__kmalloc_noprof' [72] section: -2
+root,7388,err_pos,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,7417,trace_print_bputs_msg_only,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,7419,trace_print_printk_msg_only,other,other,"before_rc=-13;after_rc=-13;closed=True; R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+root,7427,ftrace_find_event,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'scalar'
+root,7467,trace_seq_puts,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'trusted_ptr_or_null_'
+root,7488,stat_seq_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,7523,trace_pid_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [111] section: -2
+root,7562,saved_cmdlines_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,7647,fgraph_retrieve_data,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,7648,fgraph_retrieve_parent_data,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,7655,ftrace_graph_get_ret_stack,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,7672,setup_trace_triggers,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [17] section: -2
+root,7690,process_pointer,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,7691,find_event_field,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,7769,t_next.8193,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,7771,get_call_len,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,7818,filter_assign_type,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,7825,filter_build_regex,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: regex_match_end
+root,7826,regex_match_glob,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,7828,regex_match_middle,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,7858,event_trigger_separate_filter,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,7860,event_trigger_parse_num,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,7867,is_named_trigger,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,7912,eprobe_dyn_event_match,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'mem_or_null'
+root,7961,bpf_session_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2
+root,8018,bpf_d_path_allowed,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'btf_allowlist_d_path': -2
+root,8024,bpf_get_raw_tracepoint,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2
+root,8138,dyn_event_seq_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [70] section: -2
+root,8174,traceprobe_split_symbol_offset,no_diagnostic,no_diagnostic,before_rc=-22;after_rc=-22;closed=True;
+root,8187,traceprobe_update_arg,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'kallsyms_lookup_names' [88] section: -2
+root,8198,trace_probe_get_file_link,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8200,trace_probe_compare_arg_type,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,8201,trace_probe_match_command_args,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,8237,fetch_store_strlen.8814,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,8238,fetch_store_strlen_user,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,8310,__bpf_prog_select_runtime,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'bpf_int_jit_compile' [204] section: -2
+root,8360,bpf_jit_get_func_addr,offset_bounds,offset_bounds,before_rc=-22;after_rc=-22;closed=True; value -2147483648 makes func pointer be out of bounds
+root,8371,bpf_prog_array_length,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8373,bpf_prog_array_is_empty,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8379,bpf_prog_array_copy_info,verifier_limit,pointer_provenance,"before_rc=-7;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,8392,bpf_get_linfo_file_line,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 177
+root,8393,bpf_find_linfo,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8394,bpf_prog_get_file_line,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'scalar'
+root,8478,bpf_raw_tp_link_fill_link_info,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'bpf_copy_to_user' [72] section: -2
+root,8486,bpf_task_fd_query_copy,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,8528,bpf_map_inc_not_zero,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,8544,btf_record_find,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,8586,copy_array,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'krealloc_node_align_noprof' [19] section: -2
+root,8591,bpf_find_containing_subprog,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8592,bpf_find_subprog,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8593,bpf_get_kfunc_addr,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R7 invalid mem access 'mem_or_null'
+root,8619,__is_kfunc_ptr_arg_type,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [71] section: -2
+root,8625,check_attach_modify_return,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,8643,subprog_name,verifier_limit,return_abi,before_rc=-7;after_rc=-22;closed=True; At subprogram exit the register R0 is not a scalar value (map_value)
+root,8673,find_prev_entry,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,8682,mark_ptr_or_null_regs,offset_bounds,offset_bounds,"before_rc=-13;after_rc=-13;closed=True; R3 unbounded memory access, make sure to bounds check any such access"
+root,8688,mark_ptr_or_null_reg,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,8689,reg_btf_record,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,8744,find_lock_state,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,8757,realloc_array,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'krealloc_node_align_noprof' [18] section: -2
+root,8760,btf_type_name,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,8761,is_kfunc_arg_scalar_with_name,verifier_limit,loop_bound,before_rc=-7;after_rc=-22;closed=True; infinite loop detected at insn 287
+root,8762,is_kfunc_arg_const_mem_size,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 214
+root,8775,btf_type_is_struct_ptr,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#0 reference type('FWD btf') size cannot be determined: -22
+root,8913,bpf_task_acquire,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,8969,__bpf_strtoull,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9052,iter_type_str,verifier_limit,return_abi,before_rc=-7;after_rc=-22;closed=True; At subprogram exit the register R0 is not a scalar value (map_value)
+root,9074,bpf_live_stack_query_init,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+root,9075,find_instance,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9085,fill_from_stack,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9087,clear_stack_for_all_offs,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9190,__htab_map_lookup_elem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9191,htab_map_hash,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9205,htab_map_alloc,component_link,component_link,before_rc=None;after_rc=None;closed=False; restored_callback_import __probestub_sched_set_state_tp arguments=2
+root,9212,htab_map_lookup_elem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9243,htab_lru_map_lookup_elem_sys,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9256,htab_percpu_map_lookup_percpu_elem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9268,htab_of_map_lookup_elem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9348,trie_lookup_elem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9370,bloom_map_peek_elem,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9373,hash,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9461,bpf_jit_find_kfunc_model,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9503,scc_visit_lookup,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,9507,incomplete_read_marks,ownership,ownership,before_rc=-13;after_rc=-13;closed=True; dereference of modified untrusted_ptr_ ptr R1 off=181912 disallowed
+root,9509,states_equal,component_link,component_link,before_rc=None;after_rc=None;closed=True; repacked_packet_import regsafe calls=3
+root,9578,btf_type_skip_modifiers,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 183
+root,9585,btf_check_iter_arg,verifier_limit,loop_bound,before_rc=-7;after_rc=-22;closed=True; infinite loop detected at insn 463
+root,9589,btf_type_by_id,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9591,btf_ctx_arg_idx,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9592,btf_type_is_struct_ptr.10428,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 205
+root,9593,btf_param_match_suffix,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9595,find_canonical_prog_ctx_type,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R8 invalid mem access 'scalar'
+root,9598,btf_find_by_name_kind,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64() to __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64()
+root,9603,btf_nr_types,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9604,btf_named_start_id,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9606,btf_name_by_offset,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9608,btf_type_resolve_ptr,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 218
+root,9609,btf_type_resolve_func_ptr,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 233
+root,9610,btf_str_by_offset,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9615,btf_member_is_reg_int,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9616,btf_type_id_size,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9620,btf_set_base_btf,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'trusted_ptr_or_null_'
+root,9621,btf_resolve_size,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 189
+root,9623,btf_find_next_decl_tag,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9624,btf_find_decl_tag_value,offset_bounds,offset_bounds,before_rc=-22;after_rc=-22;closed=True; value -2147483648 makes map_value pointer be out of bounds
+root,9628,btf_find_dtor_kfunc,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9629,btf_parse_graph_root,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R7 invalid mem access 'scalar'
+root,9632,btf_find_kptr,verifier_limit,loop_bound,before_rc=-7;after_rc=-22;closed=True; infinite loop detected at insn 662
+root,9634,btf_check_and_fixup_fields,memory_bounds,memory_bounds,"before_rc=-13;after_rc=-13;closed=True; invalid access to memory, mem_size=32 off=40 size=4"
+root,9636,btf_find_struct_meta,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9643,btf_check_sorted,other,other,"before_rc=-13;after_rc=-13;closed=True; R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+root,9651,btf_show_start_type,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'copy_from_kernel_nofault' [52] section: -2
+root,9653,btf_name_valid_identifier,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9675,btf_type_id_resolve,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9717,btf_ctx_arg_offset,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9720,btf_types_are_same,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9723,__get_type_size,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9724,btf_integer_return,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_6274665f696e74656765725f72657475726e() to __wk_btf_6274665f696e74656765725f72657475726e()
+root,9729,btf_is_dynptr_ptr,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 122
+root,9732,bpf_core_essential_name_len,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9753,btf_get_info_by_fd,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,9759,btf_kfunc_id_set_contains,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9761,btf_kfunc_flags,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,9769,btf_type_ids_nocast_alias,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,9770,bpf_struct_ops_find_value,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,9771,bpf_struct_ops_find,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,9859,range_tree_find,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9925,check_zero_holes,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 144
+root,9963,btf__resolve_size,verifier_limit,loop_bound,before_rc=-7;after_rc=-22;closed=True; infinite loop detected at insn 317
+root,9964,is_flex_arr,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9968,bpf_core_match_member,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572()
+root,9971,bpf_core_calc_type_relo,verifier_limit,loop_bound,before_rc=-7;after_rc=-22;closed=True; infinite loop detected at insn 383
+root,9972,bpf_core_calc_enumval_relo,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,9974,bpf_core_names_match,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,9985,kmem_cache_iter_seq_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [78] section: -2
+root,10051,ebpfos_native_arg_alignment,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74() to __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74()
+root,10066,ebpfos_step_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2
+root,10081,ebpfos_typed_fault_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_typed_fault_ids': -2
+root,10089,ebpfos_function_output_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_function_output_ids': -2
+root,10166,ebpfos_atomic_kfunc_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_l1_atomic_services': -2
+root,10167,ebpfos_nonsleep_kfunc_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_l1_nonsleep_services': -2
+root,10168,ebpfos_effect_kfunc_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2
+root,10169,ebpfos_effect_kfunc_allowed,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2
+root,10189,ebpfos_atomic_byte_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_atomic_byte_ids': -2
+root,10193,ebpfos_import_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_import_ids': -2
+root,10279,ebpfos_kprog_component_filter,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86
+root,10306,ebpfos_kprog_terminal_filter,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2
+root,10381,static_call_text_reserved,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=True; libbpf: failed to find BTF for extern '__stop_static_call_sites' [48] section: -2
+root,10388,perf_event_groups_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,10614,perf_event_validate_size,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,11316,pgdat_balanced,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,11441,shmem_next_opt,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,11462,kvmemdup,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__kvmalloc_node_noprof' [19] section: -2
+root,11503,__next_zones_zonelist,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,11532,need_update,memory_bounds,memory_bounds,"before_rc=-13;after_rc=-13;closed=True; invalid access to map value, value_size=4736 off=5008 size=8"
+root,11554,vmstat_show,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R3 invalid mem access 'scalar'
+root,11595,cmdline_parse_kernelcore,no_diagnostic,no_diagnostic,before_rc=-22;after_rc=-22;closed=True;
+root,11603,memmap_init_range,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,11604,overlap_memmap_init,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R7 invalid mem access 'scalar'
+root,11605,absent_pages_in_range,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,11606,__absent_pages_in_range,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,11610,get_pfn_range_for_nid,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,11628,calculate_node_totalpages,component_link,component_link,before_rc=None;after_rc=None;closed=True; preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import
+root,11632,zone_absent_pages_in_node,component_link,component_link,before_rc=None;after_rc=None;closed=True; preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import
+root,11634,early_calculate_totalpages,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,11702,pcpu_alloc_alloc_info,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'memblock_alloc_try_nid' [10] section: -2
+root,11825,vma_interval_tree_iter_first,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,11826,vma_interval_tree_iter_next,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 46
+root,11832,anon_vma_interval_tree_iter_next,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 36
+root,12553,reserve_mem_find_by_name_nolock,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,12554,early_memblock,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,12562,__next_mem_pfn_range,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12584,memblock_reserved_kern_size,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12585,memblock_estimated_nr_free_pages,component_link,component_link,before_rc=None;after_rc=None;closed=True; preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import
+root,12591,memblock_is_reserved,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12592,memblock_is_memory,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12593,memblock_is_map_memory,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12594,memblock_search_pfn_nid,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12595,memblock_is_region_memory,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,12613,kvrealloc_node_align_noprof,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'vrealloc_node_align_noprof' [19] section: -2
+root,12628,slab_alloc_node,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'alloc_from_pcs' [66] section: -2
+root,13285,fillonedir,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,13287,filldir,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,13289,filldir64,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,13399,d_ancestor,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,13719,can_move_mount_beneath,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 26
+root,13751,m_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,13768,seq_put_decimal_ull,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; Caller passes invalid args into func#2 ('__wk_btf_7365715f7075745f646563696d616c5f756c6c5f7769647468')
+root,13769,seq_put_decimal_ull_width,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,13770,seq_put_decimal_ll,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,13773,mangle_path,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,13778,seq_list_start_rcu,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13779,seq_list_start_head_rcu,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13780,seq_list_start_head,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13781,seq_list_start,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13784,seq_hlist_start_rcu,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13786,seq_hlist_start_head_rcu,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13787,seq_hlist_start_head,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13788,seq_hlist_start,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,13794,seq_escape_mem,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,13797,__seq_puts,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,13799,seq_put_hex_ll,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,13801,xattr_supports_user_prefix,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: bad_inode_permission
+root,13802,xattr_full_name,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,13808,xattr_resolve_name,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: bad_inode_permission
+root,13848,xattr_list_one,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R7 invalid mem access 'scalar'
+root,13849,simple_xattr_space,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,13853,simple_xattr_alloc,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__kvmalloc_node_noprof' [17] section: -2
+root,13855,simple_xattr_hashfn,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,13857,sx_hashfn,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,13861,simple_xattr_obj_hashfn,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,14138,propagation_would_overmount,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,14274,vfs_parse_comma_sep,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R0 invalid mem access 'scalar'
+root,14404,show_type,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'seq_escape_mem' [72] section: -2
+root,14405,show_sb_opts,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'mem_or_null'
+root,14406,show_vfsmnt_opts,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R7 invalid mem access 'mem_or_null'
+root,14453,show_vma_header_prefix,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R5 invalid mem access 'scalar'
+root,14462,__show_smap,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,14641,render_sigset_t,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,14644,render_cap_t,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,14668,t_start.15770,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [70] section: -2
+root,14675,cmdline_proc_show,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,14677,c_start.15803,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [71] section: -2
+root,14723,xlate_dir,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_786c6174655f646972() to __wk_btf_786c6174655f646972()
+root,14724,find_entry,offset_bounds,offset_bounds,before_rc=-22;after_rc=-22;closed=True; math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+root,14726,find_subdir,offset_bounds,offset_bounds,before_rc=-22;after_rc=-22;closed=True; math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+root,14731,get_links,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,14741,first_usable_entry,memory_bounds,memory_bounds,before_rc=-13;after_rc=-13;closed=True; access beyond struct rb_node at off 24 size 8
+root,14815,kernfs_name_hash,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,14985,utf16s_to_utf8s,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15090,match_wildcard,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,15093,match_token,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,15118,bitmap_find_next_zero_area_off,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15120,bitmap_bitremap,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15150,sg_nents_for_len,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,15152,sg_nents,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,15180,xas_next_entry,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15184,iov_iter_npages,verifier_limit,global_linkage,before_rc=-7;after_rc=0;closed=True; load succeeded without independent global-root prototype verification
+root,15185,iov_npages,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,15186,bvec_npages,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,15193,iov_iter_advance,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,15196,iov_iter_iovec_advance,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,15197,iov_iter_bvec_advance,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,15198,iov_iter_folioq_advance,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,15200,iov_iter_gap_alignment,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,15210,iov_iter_alignment,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,15211,iov_iter_alignment_iovec,verifier_limit,global_linkage,before_rc=-7;after_rc=0;closed=True; load succeeded without independent global-root prototype verification
+root,15360,bitmap_parselist,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R4 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15363,bitmap_parse,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15364,sysfs_streq,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,15368,string_escape_mem,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15369,strim,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15370,skip_spaces,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,15374,match_string,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15380,kasprintf_strarray,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__kmalloc_noprof' [18] section: -2
+root,15383,__sysfs_match_string,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15388,bin2hex,btf_prototype,btf_prototype,before_rc=-95;after_rc=-95;closed=True; arg#0 has unsupported set of tags
+root,15421,int_pow,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,15525,xxh64_update,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'mem_or_null'
+root,15527,xxh64_digest,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,15528,xxh64,verifier_limit,no_diagnostic,before_rc=-7;after_rc=-7;closed=True;
+root,15534,zlib_inflate,other,other,before_rc=-13;after_rc=-13;closed=True; R4 cannot write into rdonly_untrusted_mem
+root,15535,zlib_adler32,verifier_limit,verifier_limit,before_rc=-7;after_rc=-28;closed=True; BPF program is too large. Processed 1000001 insn
+root,15538,zlib_inflateIncomp,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'trusted_ptr_or_null_'
+root,15540,zlib_inflate_table,stack,stack,before_rc=-22;after_rc=-22;closed=True; invalid variable-offset write to stack R1 var_off=(0x0; 0xfffffffffffffffe) off=0 size=2
+root,15543,LZ4_decompress_safe_usingDict,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15544,LZ4_decompress_safe,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15545,LZ4_decompress_safe_withPrefix64k,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15546,LZ4_decompress_safe_withSmallPrefix,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15547,LZ4_decompress_safe_forceExtDict,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15548,LZ4_decompress_safe_partial,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15549,LZ4_decompress_safe_continue,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15550,LZ4_decompress_fast_usingDict,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15551,LZ4_decompress_fast,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15552,LZ4_decompress_fast_extDict,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15553,LZ4_decompress_fast_continue,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15571,HUF_readDTableX1_wksp,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15572,HUF_readDTableX2_wksp,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15574,HUF_decompress1X2_DCtx_wksp,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15578,HUF_decompress1X_DCtx_wksp,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15579,HUF_decompress1X1_DCtx_wksp,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15592,HUF_decompress4X_hufOnly_wksp,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15601,ZSTD_initStaticDDict,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'ZSTD_initDDict_internal' [67] section: -2
+root,15622,ZSTD_findFrameSizeInfo,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15631,ZSTD_decompressBegin_usingDict,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15634,ZSTD_loadDEntropy,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15660,ZSTD_DDictHashSet_emplaceDDict,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'scalar'
+root,15676,ZSTD_decodeLiteralsBlock_wrapper,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15677,ZSTD_decodeLiteralsBlock,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15678,ZSTD_buildFSETable,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+root,15679,ZSTD_buildFSETable_body_bmi2,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+root,15680,ZSTD_decodeSeqHeaders,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15681,ZSTD_buildSeqTable,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15682,ZSTD_decompressBlock_internal,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,15694,ZSTD_decompressBlock_deprecated,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [129] section: -2
+root,15695,ZSTD_decompressBlock,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [153] section: -2
+root,15701,FSE_readNCount_bmi2,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15702,FSE_readNCount_body_bmi2,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15703,FSE_readNCount,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15704,HUF_readStats,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,15705,HUF_readStats_wksp,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,15706,HUF_readStats_body_bmi2,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,15708,FSE_buildDTable_wksp,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,15709,FSE_buildDTable_internal,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+root,15710,FSE_decompress_wksp_bmi2,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15711,FSE_decompress_wksp_body_bmi2,call_structure,call_structure,before_rc=-22;after_rc=-22;closed=True; recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+root,15721,dec_vli,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'trusted_ptr_or_null_'
+root,15722,crc32_validate,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R7 invalid mem access 'trusted_ptr_or_null_'
+root,15727,xz_dec_lzma2_run,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+root,15734,xz_dec_bcj_run,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R8 invalid mem access 'trusted_ptr_or_null_'
+root,15752,glob_match_len,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,15753,glob_match_str,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15754,glob_match,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,15763,acpi_get_subtable_type,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,16052,acpi_set_modalias,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [176] section: -2
+root,16057,acpi_of_match_device,memory_bounds,memory_bounds,before_rc=-13;after_rc=-13;closed=True; access beyond struct of_device_id at off 264 size 1
+root,16157,acpi_info_matches_ids,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,16296,acpi_is_pnp_device,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: acpi_pnp_match
+root,16297,acpi_pnp_match,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,16299,acpi_pnp_init,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: acpi_pnp_match
+root,16340,acpi_gpe_set_masked_gpes,no_diagnostic,no_diagnostic,before_rc=-22;after_rc=-22;closed=True;
+root,16390,acpi_data_get_property,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,16411,acpi_lpat_get_conversion_table,component_link,component_link,before_rc=None;after_rc=None;closed=False; component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer
+root,16545,acpi_ev_find_region_handler,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,16663,acpi_ex_allocate_name_string,component_link,component_link,before_rc=None;after_rc=None;closed=False; preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import
+root,16744,acpi_hw_get_access_bit_width,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,16820,acpi_ns_get_attached_data,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,16848,acpi_ns_get_internal_name_length,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'trusted_ptr_or_null_'
+root,16858,acpi_ns_get_next_node_typed,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,16902,acpi_ps_get_arg,memory_bounds,memory_bounds,"before_rc=-13;after_rc=-13;closed=True; invalid access to map value, value_size=3144 off=6139 size=1"
+root,16904,acpi_ps_get_depth_next,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer
+root,16935,acpi_rs_get_resource_source,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+root,16986,acpi_tb_copy_dsdt,component_link,component_link,before_rc=None;after_rc=None;closed=False; component unit duplicate state needs binding: init_task
+root,17006,acpi_tb_get_rsdp_length,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,17007,acpi_tb_validate_rsdp,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,17104,acpi_ut_stricmp,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,17105,acpi_ut_safe_strcpy,verifier_limit,pointer_provenance,"before_rc=-7;after_rc=-13;closed=True; R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,17106,acpi_ut_safe_strcat,verifier_limit,pointer_provenance,before_rc=-7;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,17107,acpi_ut_safe_strncat,btf_prototype,btf_prototype,before_rc=-95;after_rc=-95;closed=True; arg#0 has unsupported set of tags
+root,17129,acpi_ut_match_predefined_method,return_abi,return_abi,before_rc=-22;after_rc=-22;closed=True; At subprogram exit the register R0 is not a scalar value (map_value)
+root,17130,acpi_ut_get_expected_return_types,component_link,component_link,before_rc=None;after_rc=None;closed=True; component unit ABI mismatch: strlen
+root,17464,pnp_bus_match,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,17476,match_device,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,17477,compare_pnp_id,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 120
+root,17484,pnp_range_reserved,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,17486,pnp_get_resource,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,17514,pnp_is_active,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,17524,pnp_get_resource_value,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,17536,pnpacpi_setup,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,17956,vt_kdskbsent,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,18101,ucs_is_zero_width,admitted,no_diagnostic,before_rc=0;after_rc=-7;closed=True;
+root,18102,cp_in_range16,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,18103,cp_in_range32,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,18104,ucs_is_double_width,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,18106,ucs_get_fallback,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,18164,uart_parse_options,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,18165,uart_parse_earlycon,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,18176,serial_core_ctrl_find,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,18194,serial_base_match,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,18229,earlycon_init,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'sized_strscpy' [16] section: -2
+root,18367,write_iter_null,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'scalar'
+root,18429,misc_seq_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [70] section: -2
+root,18449,component_compare_dev_name,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,18550,device_match_name,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,18694,driver_allows_async_probing,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 99
+root,18773,platform_get_resource_byname,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 165
+root,18774,platform_get_resource,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,18775,platform_get_mem_or_io,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,18809,devm_platform_get_and_ioremap_resource,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__devm_ioremap_resource' [247] section: -2
+root,18880,devm_kstrdup,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'devm_kmalloc' [226] section: -2
+root,18884,devm_kmemdup_const,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__start_rodata' [250] section: -2
+root,18885,devm_kmemdup,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'devm_kmalloc' [231] section: -2
+root,19066,software_node_graph_parse_endpoint,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'kobject_put' [226] section: -2
+root,19100,auxiliary_match,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,19105,auxiliary_match_id,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,19332,input_handlers_seq_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [99] section: -2
+root,19338,input_devices_seq_start,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern '__mutex_lock' [99] section: -2
+root,19355,input_mt_assign_slots,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'trusted_ptr_or_null_'
+root,19356,adjust_dual,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,19386,touch_overlay_mapped_touchscreen,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,19388,touch_overlay_get_touchscreen_abs,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,19420,atkbd_set_force_release,no_diagnostic,no_diagnostic,before_rc=-22;after_rc=-22;closed=True;
+root,19600,trackpoint_is_dt_capable,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,19640,power_supply_has_property,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,19655,__power_supply_is_supplied_by,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,19684,power_supply_ext_has_property,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,19688,power_supply_charge_types_parse,unresolved_symbol,unresolved_symbol,before_rc=-2;after_rc=-2;closed=False; libbpf: failed to find BTF for extern 'power_supply_match_string' [16] section: -2
+root,19689,power_supply_match_string,not_compiled,not_compiled,before_rc=None;after_rc=None;closed=True;
+root,19691,power_supply_charge_behaviour_parse,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,19737,__find_governor,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R1 invalid mem access 'scalar'
+root,19833,thermal_thresholds_handle,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20208,cpuidle_find_governor,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'scalar'
+root,20312,hid_find_field,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20314,hid_compare_device_paths,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20315,hid_check_keys_pressed,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20332,hidinput_get_led_field,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20334,hidinput_count_leds,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20341,hidinput_getkeycode,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20346,hidinput_locate_usage,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20354,hid_ignore,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20413,next_arg,memory_bounds,memory_bounds,"before_rc=-13;after_rc=-13;closed=True; invalid access to memory, mem_size=1 off=1 size=1"
+root,20417,parse_option_str,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 50
+root,20441,peek_old_byte,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20462,search_extable,admitted,verifier_limit,before_rc=0;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,20539,zap_modalias_env,other,other,"before_rc=-13;after_rc=-13;closed=True; R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+root,20689,rb_prev,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20691,rb_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20698,seq_buf_puts,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'trusted_ptr_or_null_'
+root,20722,strstr,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20724,strspn,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20725,strsep,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R0 invalid mem access 'scalar'
+root,20726,strrchr,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20727,strpbrk,return_abi,return_abi,before_rc=-22;after_rc=-22;closed=True; At subprogram exit the register R0 is not a scalar value (mem)
+root,20728,strnstr,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20730,strncpy,btf_prototype,btf_prototype,before_rc=-95;after_rc=-95;closed=True; arg#0 has unsupported set of tags
+root,20732,strnchr,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,20733,strncat,btf_prototype,btf_prototype,before_rc=-95;after_rc=-95;closed=True; arg#0 has unsupported set of tags
+root,20735,strlen,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20737,strcspn,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; The sequence of 8193 jumps is too complex.
+root,20741,strchr,memory_bounds,memory_bounds,"before_rc=-13;after_rc=-13;closed=True; invalid access to memory, mem_size=1 off=1 size=1"
+root,20742,strcat,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,20743,strcasecmp,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20746,memscan,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,20747,memchr_inv,verifier_limit,verifier_limit,before_rc=-7;after_rc=-7;closed=True; BPF program is too large. Processed 1000001 insn
+root,20748,memchr,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,20750,strnchrnul,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,20753,sys_info_parse_param,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 31
+root,20756,timerqueue_iterate_next,verifier_limit,admitted,before_rc=-7;after_rc=0;closed=True;
+root,20769,string,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,20772,resource_or_range,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20773,hex_string,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,20774,bitmap_list_string,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,20775,bitmap_string,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R4 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20776,mac_address_string,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20777,ip_addr_string,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20778,escaped_string,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20779,uuid_string,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20780,check_pointer,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,20782,netdev_bits,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20783,fourcc_string,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'mem_or_null'
+root,20784,address_val,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20786,time_and_date,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20787,clock,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20789,flags_string,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20790,device_node_string,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20792,string_nocheck,pointer_provenance,pointer_provenance,"before_rc=-13;after_rc=-13;closed=True; R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+root,20793,default_pointer,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,20796,format_flags,other,other,before_rc=-22;after_rc=-22;closed=True; R1 type=scalar expected=fp
+root,20803,ip6_addr_string,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'mem_or_null'
+root,20804,ip4_addr_string,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R9 invalid mem access 'mem_or_null'
+root,20805,ip4_addr_string_sa,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 invalid mem access 'scalar'
+root,20806,ip6_addr_string_sa,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R6 bitwise operator |= on pointer prohibited
+root,20809,range_string,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R8 invalid mem access 'mem_or_null'
+root,20810,resource_string,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'mem_or_null'
+root,20938,num_digits,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,20951,__clear_pages_unrolled,btf_prototype,btf_prototype,before_rc=-22;after_rc=-22;closed=True; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+root,21315,__ebpfos_callback_314,pointer_provenance,pointer_provenance,before_rc=-13;after_rc=-13;closed=True; R2 invalid mem access 'scalar'
+root,21427,scalar_reg_for_stack,admitted,admitted,before_rc=0;after_rc=0;closed=True;
+root,21469,__ebpfos_null_args___btf_resolve_size_3_4_5_6,loop_bound,loop_bound,before_rc=-22;after_rc=-22;closed=True; infinite loop detected at insn 180
+control,,plain,,pass,
+control,,reverse,,pass,
+control,,source-call,,pass,
+control,,prototype,,pass,
+control,,existing-flavor,,pass,
+control,,trailing-underscore,,pass,
+control,,parameter-debug,,pass,
+control,,retained-source,,pass,
+control,,no-provider,,pass,
+fixture_rc,,original strlen native,,0,
+fixture_rc,,original strlen before-admission,,5,
+fixture_rc,,original strlen after-admission,,0,
+fixture_rc,,original strlen after-execution,,0,
+differential,0,strlen,0:15,0:15,separate native canonical / existing L1 KVM
+differential,1,strlen,1:15,1:15,separate native canonical / existing L1 KVM
+differential,2,strlen,2:15,2:15,separate native canonical / existing L1 KVM
+differential,3,strlen,7:15,7:15,separate native canonical / existing L1 KVM
+differential,4,strlen,8:15,8:15,separate native canonical / existing L1 KVM
+differential,5,strlen,18446744073709551615:0,18446744073709551615:0,separate native canonical / existing L1 KVM
+differential,6,strlen,9223372036854775808:15,9223372036854775808:15,separate native canonical / existing L1 KVM
+differential,7,strlen,4294967296:0,4294967296:0,separate native canonical / existing L1 KVM
+differential,8,strlen,0:15,0:15,separate native canonical / existing L1 KVM
+differential,9,strlen,11400714819323198485:0,11400714819323198485:0,separate native canonical / existing L1 KVM
+differential,10,strlen,4354685564936845354:1,4354685564936845354:1,separate native canonical / existing L1 KVM
+differential,11,strlen,15755400384260043839:2,15755400384260043839:2,separate native canonical / existing L1 KVM
+differential,12,strlen,8709371129873690708:0,8709371129873690708:0,separate native canonical / existing L1 KVM
+differential,13,strlen,1663341875487337577:0,1663341875487337577:0,separate native canonical / existing L1 KVM
+differential,14,strlen,13064056694810536062:3,13064056694810536062:3,separate native canonical / existing L1 KVM
+differential,15,strlen,6018027440424182931:1,6018027440424182931:1,separate native canonical / existing L1 KVM
+differential,16,strlen,17418742259747381416:0,17418742259747381416:0,separate native canonical / existing L1 KVM
+differential,17,strlen,10372713005361028285:0,10372713005361028285:0,separate native canonical / existing L1 KVM
+differential,18,strlen,3326683750974675154:1,3326683750974675154:1,separate native canonical / existing L1 KVM
+differential,19,strlen,14727398570297873639:3,14727398570297873639:3,separate native canonical / existing L1 KVM
+differential,20,strlen,7681369315911520508:0,7681369315911520508:0,separate native canonical / existing L1 KVM
+differential,21,strlen,635340061525167377:0,635340061525167377:0,separate native canonical / existing L1 KVM
+differential,22,strlen,12036054880848365862:2,12036054880848365862:2,separate native canonical / existing L1 KVM
+differential,23,strlen,4990025626462012731:1,4990025626462012731:1,separate native canonical / existing L1 KVM
+differential,24,strlen,16390740445785211216:0,16390740445785211216:0,separate native canonical / existing L1 KVM
+differential,25,strlen,9344711191398858085:0,9344711191398858085:0,separate native canonical / existing L1 KVM
+differential,26,strlen,2298681937012504954:1,2298681937012504954:1,separate native canonical / existing L1 KVM
+differential,27,strlen,13699396756335703439:2,13699396756335703439:2,separate native canonical / existing L1 KVM
+differential,28,strlen,6653367501949350308:0,6653367501949350308:0,separate native canonical / existing L1 KVM
+differential,29,strlen,18054082321272548793:0,18054082321272548793:0,separate native canonical / existing L1 KVM
+differential,30,strlen,11008053066886195662:4,11008053066886195662:4,separate native canonical / existing L1 KVM
+differential,31,strlen,3962023812499842531:1,3962023812499842531:1,separate native canonical / existing L1 KVM
+differential,32,strlen,15362738631823041016:0,15362738631823041016:0,separate native canonical / existing L1 KVM
+differential,33,strlen,8316709377436687885:0,8316709377436687885:0,separate native canonical / existing L1 KVM
+differential,34,strlen,1270680123050334754:1,1270680123050334754:1,separate native canonical / existing L1 KVM
+differential,35,strlen,12671394942373533239:4,12671394942373533239:4,separate native canonical / existing L1 KVM
+differential,36,strlen,5625365687987180108:0,5625365687987180108:0,separate native canonical / existing L1 KVM
+differential,37,strlen,17026080507310378593:0,17026080507310378593:0,separate native canonical / existing L1 KVM
+differential,38,strlen,9980051252924025462:2,9980051252924025462:2,separate native canonical / existing L1 KVM
+differential,39,strlen,2934021998537672331:1,2934021998537672331:1,separate native canonical / existing L1 KVM
+differential,40,strlen,14334736817860870816:0,14334736817860870816:0,separate native canonical / existing L1 KVM
+differential,41,strlen,7288707563474517685:0,7288707563474517685:0,separate native canonical / existing L1 KVM
+differential,42,strlen,242678309088164554:1,242678309088164554:1,separate native canonical / existing L1 KVM
+differential,43,strlen,11643393128411363039:2,11643393128411363039:2,separate native canonical / existing L1 KVM
+differential,44,strlen,4597363874025009908:0,4597363874025009908:0,separate native canonical / existing L1 KVM
+differential,45,strlen,15998078693348208393:0,15998078693348208393:0,separate native canonical / existing L1 KVM
+differential,46,strlen,8952049438961855262:3,8952049438961855262:3,separate native canonical / existing L1 KVM
+differential,47,strlen,1906020184575502131:1,1906020184575502131:1,separate native canonical / existing L1 KVM
+differential,48,strlen,13306735003898700616:0,13306735003898700616:0,separate native canonical / existing L1 KVM
+differential,49,strlen,6260705749512347485:0,6260705749512347485:0,separate native canonical / existing L1 KVM
+differential,50,strlen,17661420568835545970:1,17661420568835545970:1,separate native canonical / existing L1 KVM
+differential,51,strlen,10615391314449192839:3,10615391314449192839:3,separate native canonical / existing L1 KVM
+differential,52,strlen,3569362060062839708:0,3569362060062839708:0,separate native canonical / existing L1 KVM
+differential,53,strlen,14970076879386038193:0,14970076879386038193:0,separate native canonical / existing L1 KVM
+differential,54,strlen,7924047624999685062:2,7924047624999685062:2,separate native canonical / existing L1 KVM
+differential,55,strlen,878018370613331931:1,878018370613331931:1,separate native canonical / existing L1 KVM
+differential,56,strlen,12278733189936530416:0,12278733189936530416:0,separate native canonical / existing L1 KVM
+differential,57,strlen,5232703935550177285:0,5232703935550177285:0,separate native canonical / existing L1 KVM
+differential,58,strlen,16633418754873375770:1,16633418754873375770:1,separate native canonical / existing L1 KVM
+differential,59,strlen,9587389500487022639:2,9587389500487022639:2,separate native canonical / existing L1 KVM
+differential,60,strlen,2541360246100669508:0,2541360246100669508:0,separate native canonical / existing L1 KVM
+differential,61,strlen,13942075065423867993:0,13942075065423867993:0,separate native canonical / existing L1 KVM
+differential,62,strlen,6896045811037514862:5,6896045811037514862:5,separate native canonical / existing L1 KVM
+differential,63,strlen,18296760630360713347:1,18296760630360713347:1,separate native canonical / existing L1 KVM
+differential,64,strlen,11250731375974360216:0,11250731375974360216:0,separate native canonical / existing L1 KVM
+differential,65,strlen,4204702121588007085:0,4204702121588007085:0,separate native canonical / existing L1 KVM
+differential,66,strlen,15605416940911205570:1,15605416940911205570:1,separate native canonical / existing L1 KVM
+differential,67,strlen,8559387686524852439:6,8559387686524852439:6,separate native canonical / existing L1 KVM
+differential,68,strlen,1513358432138499308:0,1513358432138499308:0,separate native canonical / existing L1 KVM
+differential,69,strlen,12914073251461697793:0,12914073251461697793:0,separate native canonical / existing L1 KVM
+differential,70,strlen,5868043997075344662:2,5868043997075344662:2,separate native canonical / existing L1 KVM
+differential,71,strlen,17268758816398543147:1,17268758816398543147:1,separate native canonical / existing L1 KVM
+differential,72,strlen,10222729562012190016:0,10222729562012190016:0,separate native canonical / existing L1 KVM
+differential,73,strlen,3176700307625836885:0,3176700307625836885:0,separate native canonical / existing L1 KVM
+differential,74,strlen,14577415126949035370:1,14577415126949035370:1,separate native canonical / existing L1 KVM
+differential,75,strlen,7531385872562682239:2,7531385872562682239:2,separate native canonical / existing L1 KVM
+differential,76,strlen,485356618176329108:0,485356618176329108:0,separate native canonical / existing L1 KVM
+differential,77,strlen,11886071437499527593:0,11886071437499527593:0,separate native canonical / existing L1 KVM
+differential,78,strlen,4840042183113174462:3,4840042183113174462:3,separate native canonical / existing L1 KVM
+differential,79,strlen,16240757002436372947:1,16240757002436372947:1,separate native canonical / existing L1 KVM
+differential,80,strlen,9194727748050019816:0,9194727748050019816:0,separate native canonical / existing L1 KVM
+differential,81,strlen,2148698493663666685:0,2148698493663666685:0,separate native canonical / existing L1 KVM
+differential,82,strlen,13549413312986865170:1,13549413312986865170:1,separate native canonical / existing L1 KVM
+differential,83,strlen,6503384058600512039:3,6503384058600512039:3,separate native canonical / existing L1 KVM
+differential,84,strlen,17904098877923710524:0,17904098877923710524:0,separate native canonical / existing L1 KVM
+differential,85,strlen,10858069623537357393:0,10858069623537357393:0,separate native canonical / existing L1 KVM
+differential,86,strlen,3812040369151004262:2,3812040369151004262:2,separate native canonical / existing L1 KVM
+differential,87,strlen,15212755188474202747:1,15212755188474202747:1,separate native canonical / existing L1 KVM
+differential,88,strlen,8166725934087849616:0,8166725934087849616:0,separate native canonical / existing L1 KVM
+differential,89,strlen,1120696679701496485:0,1120696679701496485:0,separate native canonical / existing L1 KVM
+differential,90,strlen,12521411499024694970:1,12521411499024694970:1,separate native canonical / existing L1 KVM
+differential,91,strlen,5475382244638341839:2,5475382244638341839:2,separate native canonical / existing L1 KVM
+differential,92,strlen,16876097063961540324:0,16876097063961540324:0,separate native canonical / existing L1 KVM
+differential,93,strlen,9830067809575187193:0,9830067809575187193:0,separate native canonical / existing L1 KVM
+differential,94,strlen,2784038555188834062:4,2784038555188834062:4,separate native canonical / existing L1 KVM
+differential,95,strlen,14184753374512032547:1,14184753374512032547:1,separate native canonical / existing L1 KVM
+differential,96,strlen,7138724120125679416:0,7138724120125679416:0,separate native canonical / existing L1 KVM
+differential,97,strlen,92694865739326285:0,92694865739326285:0,separate native canonical / existing L1 KVM
+differential,98,strlen,11493409685062524770:1,11493409685062524770:1,separate native canonical / existing L1 KVM
+differential,99,strlen,4447380430676171639:4,4447380430676171639:4,separate native canonical / existing L1 KVM
+differential,100,strlen,15848095249999370124:0,15848095249999370124:0,separate native canonical / existing L1 KVM
+differential,101,strlen,8802065995613016993:0,8802065995613016993:0,separate native canonical / existing L1 KVM
+differential,102,strlen,1756036741226663862:2,1756036741226663862:2,separate native canonical / existing L1 KVM
+differential,103,strlen,13156751560549862347:1,13156751560549862347:1,separate native canonical / existing L1 KVM
+differential,104,strlen,6110722306163509216:0,6110722306163509216:0,separate native canonical / existing L1 KVM
+differential,105,strlen,17511437125486707701:0,17511437125486707701:0,separate native canonical / existing L1 KVM
+differential,106,strlen,10465407871100354570:1,10465407871100354570:1,separate native canonical / existing L1 KVM
+differential,107,strlen,3419378616714001439:2,3419378616714001439:2,separate native canonical / existing L1 KVM
+differential,108,strlen,14820093436037199924:0,14820093436037199924:0,separate native canonical / existing L1 KVM
+differential,109,strlen,7774064181650846793:0,7774064181650846793:0,separate native canonical / existing L1 KVM
+differential,110,strlen,728034927264493662:3,728034927264493662:3,separate native canonical / existing L1 KVM
+differential,111,strlen,12128749746587692147:1,12128749746587692147:1,separate native canonical / existing L1 KVM
+differential,112,strlen,5082720492201339016:0,5082720492201339016:0,separate native canonical / existing L1 KVM
+differential,113,strlen,16483435311524537501:0,16483435311524537501:0,separate native canonical / existing L1 KVM
+differential,114,strlen,9437406057138184370:1,9437406057138184370:1,separate native canonical / existing L1 KVM
+differential,115,strlen,2391376802751831239:3,2391376802751831239:3,separate native canonical / existing L1 KVM
+differential,116,strlen,13792091622075029724:0,13792091622075029724:0,separate native canonical / existing L1 KVM
+differential,117,strlen,6746062367688676593:0,6746062367688676593:0,separate native canonical / existing L1 KVM
+differential,118,strlen,18146777187011875078:2,18146777187011875078:2,separate native canonical / existing L1 KVM
+differential,119,strlen,11100747932625521947:1,11100747932625521947:1,separate native canonical / existing L1 KVM
+differential,120,strlen,4054718678239168816:0,4054718678239168816:0,separate native canonical / existing L1 KVM
+differential,121,strlen,15455433497562367301:0,15455433497562367301:0,separate native canonical / existing L1 KVM
+differential,122,strlen,8409404243176014170:1,8409404243176014170:1,separate native canonical / existing L1 KVM
+differential,123,strlen,1363374988789661039:2,1363374988789661039:2,separate native canonical / existing L1 KVM
+differential,124,strlen,12764089808112859524:0,12764089808112859524:0,separate native canonical / existing L1 KVM
+differential,125,strlen,5718060553726506393:0,5718060553726506393:0,separate native canonical / existing L1 KVM
+differential,126,strlen,17118775373049704878:7,17118775373049704878:7,separate native canonical / existing L1 KVM
+differential,127,strlen,10072746118663351747:1,10072746118663351747:1,separate native canonical / existing L1 KVM
+differential,128,strlen,3026716864276998616:0,3026716864276998616:0,separate native canonical / existing L1 KVM
+differential,129,strlen,14427431683600197101:0,14427431683600197101:0,separate native canonical / existing L1 KVM
+differential,130,strlen,7381402429213843970:1,7381402429213843970:1,separate native canonical / existing L1 KVM
+differential,131,strlen,335373174827490839:5,335373174827490839:5,separate native canonical / existing L1 KVM
+differential,132,strlen,11736087994150689324:0,11736087994150689324:0,separate native canonical / existing L1 KVM
+differential,133,strlen,4690058739764336193:0,4690058739764336193:0,separate native canonical / existing L1 KVM
+differential,134,strlen,16090773559087534678:2,16090773559087534678:2,separate native canonical / existing L1 KVM
+differential,135,strlen,9044744304701181547:1,9044744304701181547:1,separate native canonical / existing L1 KVM
+differential,136,strlen,1998715050314828416:0,1998715050314828416:0,separate native canonical / existing L1 KVM
+differential,137,strlen,13399429869638026901:0,13399429869638026901:0,separate native canonical / existing L1 KVM
+differential,138,strlen,6353400615251673770:1,6353400615251673770:1,separate native canonical / existing L1 KVM
+differential,139,strlen,17754115434574872255:2,17754115434574872255:2,separate native canonical / existing L1 KVM
+differential,140,strlen,10708086180188519124:0,10708086180188519124:0,separate native canonical / existing L1 KVM
+differential,141,strlen,3662056925802165993:0,3662056925802165993:0,separate native canonical / existing L1 KVM
+differential,142,strlen,15062771745125364478:3,15062771745125364478:3,separate native canonical / existing L1 KVM
+differential,143,strlen,8016742490739011347:1,8016742490739011347:1,separate native canonical / existing L1 KVM
+differential,144,strlen,970713236352658216:0,970713236352658216:0,separate native canonical / existing L1 KVM
+differential,145,strlen,12371428055675856701:0,12371428055675856701:0,separate native canonical / existing L1 KVM
+differential,146,strlen,5325398801289503570:1,5325398801289503570:1,separate native canonical / existing L1 KVM
+differential,147,strlen,16726113620612702055:3,16726113620612702055:3,separate native canonical / existing L1 KVM
+differential,148,strlen,9680084366226348924:0,9680084366226348924:0,separate native canonical / existing L1 KVM
+differential,149,strlen,2634055111839995793:0,2634055111839995793:0,separate native canonical / existing L1 KVM
+differential,150,strlen,14034769931163194278:2,14034769931163194278:2,separate native canonical / existing L1 KVM
+differential,151,strlen,6988740676776841147:1,6988740676776841147:1,separate native canonical / existing L1 KVM
+differential,152,strlen,18389455496100039632:0,18389455496100039632:0,separate native canonical / existing L1 KVM
+differential,153,strlen,11343426241713686501:0,11343426241713686501:0,separate native canonical / existing L1 KVM
+differential,154,strlen,4297396987327333370:1,4297396987327333370:1,separate native canonical / existing L1 KVM
+differential,155,strlen,15698111806650531855:2,15698111806650531855:2,separate native canonical / existing L1 KVM
+differential,156,strlen,8652082552264178724:0,8652082552264178724:0,separate native canonical / existing L1 KVM
+differential,157,strlen,1606053297877825593:0,1606053297877825593:0,separate native canonical / existing L1 KVM
+differential,158,strlen,13006768117201024078:4,13006768117201024078:4,separate native canonical / existing L1 KVM
+differential,159,strlen,5960738862814670947:1,5960738862814670947:1,separate native canonical / existing L1 KVM
+differential,160,strlen,17361453682137869432:0,17361453682137869432:0,separate native canonical / existing L1 KVM
+differential,161,strlen,10315424427751516301:0,10315424427751516301:0,separate native canonical / existing L1 KVM
+differential,162,strlen,3269395173365163170:1,3269395173365163170:1,separate native canonical / existing L1 KVM
+differential,163,strlen,14670109992688361655:4,14670109992688361655:4,separate native canonical / existing L1 KVM
+differential,164,strlen,7624080738302008524:0,7624080738302008524:0,separate native canonical / existing L1 KVM
+differential,165,strlen,578051483915655393:0,578051483915655393:0,separate native canonical / existing L1 KVM
+differential,166,strlen,11978766303238853878:2,11978766303238853878:2,separate native canonical / existing L1 KVM
+differential,167,strlen,4932737048852500747:1,4932737048852500747:1,separate native canonical / existing L1 KVM
+differential,168,strlen,16333451868175699232:0,16333451868175699232:0,separate native canonical / existing L1 KVM
+differential,169,strlen,9287422613789346101:0,9287422613789346101:0,separate native canonical / existing L1 KVM
+differential,170,strlen,2241393359402992970:1,2241393359402992970:1,separate native canonical / existing L1 KVM
+differential,171,strlen,13642108178726191455:2,13642108178726191455:2,separate native canonical / existing L1 KVM
+differential,172,strlen,6596078924339838324:0,6596078924339838324:0,separate native canonical / existing L1 KVM
+differential,173,strlen,17996793743663036809:0,17996793743663036809:0,separate native canonical / existing L1 KVM
+differential,174,strlen,10950764489276683678:3,10950764489276683678:3,separate native canonical / existing L1 KVM
+differential,175,strlen,3904735234890330547:1,3904735234890330547:1,separate native canonical / existing L1 KVM
+differential,176,strlen,15305450054213529032:0,15305450054213529032:0,separate native canonical / existing L1 KVM
+differential,177,strlen,8259420799827175901:0,8259420799827175901:0,separate native canonical / existing L1 KVM
+differential,178,strlen,1213391545440822770:1,1213391545440822770:1,separate native canonical / existing L1 KVM
+differential,179,strlen,12614106364764021255:3,12614106364764021255:3,separate native canonical / existing L1 KVM
+differential,180,strlen,5568077110377668124:0,5568077110377668124:0,separate native canonical / existing L1 KVM
+differential,181,strlen,16968791929700866609:0,16968791929700866609:0,separate native canonical / existing L1 KVM
+differential,182,strlen,9922762675314513478:2,9922762675314513478:2,separate native canonical / existing L1 KVM
+differential,183,strlen,2876733420928160347:1,2876733420928160347:1,separate native canonical / existing L1 KVM
+differential,184,strlen,14277448240251358832:0,14277448240251358832:0,separate native canonical / existing L1 KVM
+differential,185,strlen,7231418985865005701:0,7231418985865005701:0,separate native canonical / existing L1 KVM
+differential,186,strlen,185389731478652570:1,185389731478652570:1,separate native canonical / existing L1 KVM
+differential,187,strlen,11586104550801851055:2,11586104550801851055:2,separate native canonical / existing L1 KVM
+differential,188,strlen,4540075296415497924:0,4540075296415497924:0,separate native canonical / existing L1 KVM
+differential,189,strlen,15940790115738696409:1,15940790115738696409:1,separate native canonical / existing L1 KVM
+differential,190,strlen,8894760861352343278:5,8894760861352343278:5,separate native canonical / existing L1 KVM
+differential,191,strlen,1848731606965990147:0,1848731606965990147:0,separate native canonical / existing L1 KVM
+differential,192,strlen,13249446426289188632:0,13249446426289188632:0,separate native canonical / existing L1 KVM
+differential,193,strlen,6203417171902835501:2,6203417171902835501:2,separate native canonical / existing L1 KVM
+differential,194,strlen,17604131991226033986:1,17604131991226033986:1,separate native canonical / existing L1 KVM
+differential,195,strlen,10558102736839680855:0,10558102736839680855:0,separate native canonical / existing L1 KVM
+differential,196,strlen,3512073482453327724:0,3512073482453327724:0,separate native canonical / existing L1 KVM
+differential,197,strlen,14912788301776526209:1,14912788301776526209:1,separate native canonical / existing L1 KVM
+differential,198,strlen,7866759047390173078:2,7866759047390173078:2,separate native canonical / existing L1 KVM
+differential,199,strlen,820729793003819947:0,820729793003819947:0,separate native canonical / existing L1 KVM
+differential,200,strlen,12221444612327018432:0,12221444612327018432:0,separate native canonical / existing L1 KVM
+differential,201,strlen,5175415357940665301:3,5175415357940665301:3,separate native canonical / existing L1 KVM
+differential,202,strlen,16576130177263863786:1,16576130177263863786:1,separate native canonical / existing L1 KVM
+differential,203,strlen,9530100922877510655:0,9530100922877510655:0,separate native canonical / existing L1 KVM
+differential,204,strlen,2484071668491157524:0,2484071668491157524:0,separate native canonical / existing L1 KVM
+differential,205,strlen,13884786487814356009:1,13884786487814356009:1,separate native canonical / existing L1 KVM
+differential,206,strlen,6838757233428002878:3,6838757233428002878:3,separate native canonical / existing L1 KVM
+differential,207,strlen,18239472052751201363:0,18239472052751201363:0,separate native canonical / existing L1 KVM
+differential,208,strlen,11193442798364848232:0,11193442798364848232:0,separate native canonical / existing L1 KVM
+differential,209,strlen,4147413543978495101:2,4147413543978495101:2,separate native canonical / existing L1 KVM
+differential,210,strlen,15548128363301693586:1,15548128363301693586:1,separate native canonical / existing L1 KVM
+differential,211,strlen,8502099108915340455:0,8502099108915340455:0,separate native canonical / existing L1 KVM
+differential,212,strlen,1456069854528987324:0,1456069854528987324:0,separate native canonical / existing L1 KVM
+differential,213,strlen,12856784673852185809:1,12856784673852185809:1,separate native canonical / existing L1 KVM
+differential,214,strlen,5810755419465832678:2,5810755419465832678:2,separate native canonical / existing L1 KVM
+differential,215,strlen,17211470238789031163:0,17211470238789031163:0,separate native canonical / existing L1 KVM
+differential,216,strlen,10165440984402678032:0,10165440984402678032:0,separate native canonical / existing L1 KVM
+differential,217,strlen,3119411730016324901:4,3119411730016324901:4,separate native canonical / existing L1 KVM
+differential,218,strlen,14520126549339523386:1,14520126549339523386:1,separate native canonical / existing L1 KVM
+differential,219,strlen,7474097294953170255:0,7474097294953170255:0,separate native canonical / existing L1 KVM
+differential,220,strlen,428068040566817124:0,428068040566817124:0,separate native canonical / existing L1 KVM
+differential,221,strlen,11828782859890015609:1,11828782859890015609:1,separate native canonical / existing L1 KVM
+differential,222,strlen,4782753605503662478:4,4782753605503662478:4,separate native canonical / existing L1 KVM
+differential,223,strlen,16183468424826860963:0,16183468424826860963:0,separate native canonical / existing L1 KVM
+differential,224,strlen,9137439170440507832:0,9137439170440507832:0,separate native canonical / existing L1 KVM
+differential,225,strlen,2091409916054154701:2,2091409916054154701:2,separate native canonical / existing L1 KVM
+differential,226,strlen,13492124735377353186:1,13492124735377353186:1,separate native canonical / existing L1 KVM
+differential,227,strlen,6446095480991000055:0,6446095480991000055:0,separate native canonical / existing L1 KVM
+differential,228,strlen,17846810300314198540:0,17846810300314198540:0,separate native canonical / existing L1 KVM
+differential,229,strlen,10800781045927845409:1,10800781045927845409:1,separate native canonical / existing L1 KVM
+differential,230,strlen,3754751791541492278:2,3754751791541492278:2,separate native canonical / existing L1 KVM
+differential,231,strlen,15155466610864690763:0,15155466610864690763:0,separate native canonical / existing L1 KVM
+differential,232,strlen,8109437356478337632:0,8109437356478337632:0,separate native canonical / existing L1 KVM
+differential,233,strlen,1063408102091984501:3,1063408102091984501:3,separate native canonical / existing L1 KVM
+differential,234,strlen,12464122921415182986:1,12464122921415182986:1,separate native canonical / existing L1 KVM
+differential,235,strlen,5418093667028829855:0,5418093667028829855:0,separate native canonical / existing L1 KVM
+differential,236,strlen,16818808486352028340:0,16818808486352028340:0,separate native canonical / existing L1 KVM
+differential,237,strlen,9772779231965675209:1,9772779231965675209:1,separate native canonical / existing L1 KVM
+differential,238,strlen,2726749977579322078:3,2726749977579322078:3,separate native canonical / existing L1 KVM
+differential,239,strlen,14127464796902520563:0,14127464796902520563:0,separate native canonical / existing L1 KVM
+differential,240,strlen,7081435542516167432:0,7081435542516167432:0,separate native canonical / existing L1 KVM
+differential,241,strlen,35406288129814301:2,35406288129814301:2,separate native canonical / existing L1 KVM
+differential,242,strlen,11436121107453012786:1,11436121107453012786:1,separate native canonical / existing L1 KVM
+differential,243,strlen,4390091853066659655:0,4390091853066659655:0,separate native canonical / existing L1 KVM
+differential,244,strlen,15790806672389858140:0,15790806672389858140:0,separate native canonical / existing L1 KVM
+differential,245,strlen,8744777418003505009:1,8744777418003505009:1,separate native canonical / existing L1 KVM
+differential,246,strlen,1698748163617151878:2,1698748163617151878:2,separate native canonical / existing L1 KVM
+differential,247,strlen,13099462982940350363:0,13099462982940350363:0,separate native canonical / existing L1 KVM
+differential,248,strlen,6053433728553997232:0,6053433728553997232:0,separate native canonical / existing L1 KVM
+differential,249,strlen,17454148547877195717:5,17454148547877195717:5,separate native canonical / existing L1 KVM
+differential,250,strlen,10408119293490842586:1,10408119293490842586:1,separate native canonical / existing L1 KVM
+differential,251,strlen,3362090039104489455:0,3362090039104489455:0,separate native canonical / existing L1 KVM
+differential,252,strlen,14762804858427687940:0,14762804858427687940:0,separate native canonical / existing L1 KVM
+differential,253,strlen,7716775604041334809:1,7716775604041334809:1,separate native canonical / existing L1 KVM
+differential,254,strlen,670746349654981678:6,670746349654981678:6,separate native canonical / existing L1 KVM
+differential,255,strlen,12071461168978180163:0,12071461168978180163:0,separate native canonical / existing L1 KVM
+differential,256,strlen,5025431914591827032:0,5025431914591827032:0,separate native canonical / existing L1 KVM
+diagnostic,,initial variable-index fixture,,memory_bounds,fixture-initial: refused before invoking the target; no execution credit
+diagnostic,,parameq source comparison loop,verifier_limit,verifier_limit,fixture-parameq: nested strlen iterators repaired; original comparison loop still hits 8193 jumps; no execution credit
+diagnostic,18101,ucs_is_zero_width isolated retry,rc=-7;no_diagnostic,rc=-7;no_diagnostic,after-retry reproduces original load refusal without a terminating verifier diagnostic; retained as unknown
+identity,,compiler,,LLVM 18.1.3; BPFv3,
+identity,,admission,,canonical image historical cap2048; unchanged,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+identity,,execution,,existing L1; native oracle separate canonical Linux,actual argv and logs in raw fixture/commands.json

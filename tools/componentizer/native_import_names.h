@@ -39,6 +39,23 @@ inline std::optional<std::string> nativeImportName(llvm::Module &module,
   return std::nullopt;
 }
 
+// Keep the BTF declaration and any parameter scopes with the ELF symbol.
+inline void renameNativeImport(llvm::Function &function, llvm::StringRef name) {
+  using namespace llvm;
+  function.setName(name);
+  if (auto *scope=function.getSubprogram()) {
+    auto *revised=DISubprogram::get(function.getContext(),scope->getScope(),
+        name,name,scope->getFile(),scope->getLine(),scope->getType(),
+        scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
+        scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
+        scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
+        scope->getAnnotations(),scope->getTargetFuncName());
+    // A declaration with retained parameters needs their lexical scopes rebased.
+    if(scope->getRetainedNodes().empty())function.setSubprogram(revised);
+    else rebaseDebugSubprogram(function,revised);
+  }
+}
+
 // Final BPF name emission, after source/native prototype recovery. NativeSet's
 // binding identifies the actual native symbol; unmarked kfunc flavors retain
 // their producer's meaning. Renaming the declaration changes no call operand,
@@ -58,20 +75,7 @@ inline bool finalizeNativeImportNames(llvm::Module &module) {
     auto imported=nativeImportName(module,actual,function.getFunctionType());
     if(!imported || module.getNamedValue(*imported))
       report_fatal_error(Twine("native import flavor unavailable for ")+actual);
-    function.setName(*imported);
-    if(auto *scope=function.getSubprogram()) {
-      auto *revised=DISubprogram::get(module.getContext(),scope->getScope(),
-          *imported,*imported,scope->getFile(),scope->getLine(),scope->getType(),
-          scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
-          scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
-          scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
-          scope->getAnnotations(),scope->getTargetFuncName());
-      // Replacing a uniqued declaration's empty retained-node list can make
-      // it distinct, which LLVM forbids. With no parameters there is no
-      // local scope to rebase.
-      if(scope->getRetainedNodes().empty())function.setSubprogram(revised);
-      else rebaseDebugSubprogram(function,revised);
-    }
+    renameNativeImport(function,*imported);
     changed=true;
   }
   return changed;
