@@ -20,6 +20,12 @@ instructions. `--no-inline` retains subprograms for measurement; normal
 compilation may inline them. Output is ordinary LLVM IR for the existing
 idiom passes, component linker, BPF backend and stock admission.
 
+The standalone `asm_file_batch.cpp` also accepts `--closure-report PATH`.
+It records M2's first structural barrier before and after lifting against a
+fixed image denominator, including dependencies exposed by caller rebinding.
+A closed direct graph remains unverified. The [canonical rerun](closure-20261020/analysis.md)
+retains all transitions and the remaining ABI, opcode and context requirements.
+
 The `--features` input selects Linux alternatives for the configured machine.
 The C++ reader resolves the packed section fields through ELF PC32/PC64
 relocations, retains section coordinates, applies inverted feature tests and

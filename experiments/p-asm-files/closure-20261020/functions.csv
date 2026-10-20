@@ -1,0 +1,121 @@
+function,status,lifted,caller_variants,closures_blocked,failure,refused_opcode,object
+copy_mc_enhanced_fast_string,unavailable,False,0,8643,REP MOVSB exception recovery requires its image descriptor,MOVSB,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_mc_64.o
+__switch_to_asm,unavailable,False,0,8639,function reads incoming state not bound by its caller ABI: unbound.register.4,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/entry_64.o
+blake2s_compress_avx512,lifted,True,0,355,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/blake2s-core.o
+blake2s_compress_ssse3,lifted,True,0,355,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/blake2s-core.o
+asm_load_gs_index,unavailable,False,0,81,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",MOV32sr,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/entry_64.o
+ibt_selftest,unavailable,False,0,9,symbolic data relocation requires typed data binding,LEA64r,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ibt_selftest.o
+int3_selftest_asm,unavailable,False,0,6,unsupported opcode (semantics or KOperation required): INT3,INT3,LLVM module assembly
+copy_to_nontemporal,unavailable,False,0,3,fault MOV requires its image descriptor,MOV64rm,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_user_uncached_64.o
+csum_partial_copy_generic,unavailable,False,0,3,fault MOV requires its image descriptor,MOV64rm,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/csum-copy_64.o
+asm_acpi_mp_play_dead,unavailable,False,0,2,unresolved external/indirect branch: ,JMP64r,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/acpi/madt_playdead.o
+rdmsr_safe_regs,unavailable,False,0,2,safe RDMSR requires its image descriptor,RDMSR,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/msr-reg.o
+wrmsr_safe_regs,unavailable,False,0,2,safe WRMSR requires its image descriptor,WRMSR,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/msr-reg.o
+__memcpy,lifted,True,0,1,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memcpy_64.o
+__pi_startup_64_load_idt,unavailable,False,0,1,non-general-purpose memory base requires typed data binding,LEA64r,linked image extent
+copy_page,lifted,True,0,1,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_page_64.o
+sha256_ni_finup2x,unavailable,False,1,1,indexed local memory access lacks a proved frame bound at pc.2042,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/sha256-ni-asm.o
+sha256_ni_transform,lifted,True,0,1,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/sha256-ni-asm.o
+sha256_transform_avx,lifted,True,0,1,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/sha256-avx-asm.o
+sha256_transform_rorx,lifted,True,0,1,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/sha256-avx2-asm.o
+sha256_transform_ssse3,lifted,True,0,1,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/lib/crypto/x86/sha256-ssse3-asm.o
+write_ibpb,unavailable,False,0,1,symbolic data relocation requires typed data binding,MOV32rm,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/entry.o
+__WARN_trap,unavailable,False,0,0,unsupported declared ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/entry.o
+__clear_pages_unrolled,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/clear_page_64.o
+__fentry__,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ftrace_64.o
+__get_user_1,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_2,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_4,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_8,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_nocheck_1,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_nocheck_2,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_nocheck_4,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__get_user_nocheck_8,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/getuser.o
+__memmove,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memmove_64.o
+__memset,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memset_64.o
+__pi___startup_64,unavailable,False,0,0,no observed caller ABI,,linked image extent
+__pi_memcpy,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memcpy_64.o
+__pi_memset,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memset_64.o
+__pi_startup_64_setup_gdt_idt,unavailable,False,0,0,no observed caller ABI,,linked image extent
+__put_user_1,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_2,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_4,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_8,unavailable,False,0,0,incompatible single-call register ABIs,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_nocheck_1,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_nocheck_2,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_nocheck_4,unavailable,False,0,0,source user-access window requires its image descriptors,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__put_user_nocheck_8,unavailable,False,0,0,incompatible single-call register ABIs,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/putuser.o
+__static_call_return,lifted,True,0,0,,,linked image extent
+__sw_hweight32,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/hweight.o
+__sw_hweight64,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/hweight.o
+arch_bpf_timed_may_goto,unavailable,False,0,0,local frame call requires stack argument and escape analysis,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/net/bpf_timed_may_goto.o
+clear_bhb_loop,unavailable,False,0,0,call requires a linked scalar C register ABI,CALL64pcrel32,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/entry_64.o
+compat_sys_epoll_pwait,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_epoll_pwait2,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_fadvise64_64,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_fanotify_mark,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_get_robust_list,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_getitimer,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_getsockopt,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_io_pgetevents,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_io_pgetevents_time64,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_io_setup,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_io_submit,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_ipc,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_kexec_load,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_keyctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_mq_getsetattr,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_mq_notify,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_mq_open,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_msgctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_msgrcv,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_msgsnd,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_old_msgctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_old_semctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_old_shmctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_open_by_handle_at,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_ppoll_time32,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_process_vm_readv,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_process_vm_writev,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_pselect6_time32,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_recv,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_recvfrom,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_recvmmsg_time32,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_recvmmsg_time64,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_recvmsg,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_rt_sigtimedwait_time32,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_s390_ipc,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_semctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_sendmmsg,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_sendmsg,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_set_robust_list,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_setitimer,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_setsockopt,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_shmat,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_shmctl,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_signalfd,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_signalfd4,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_socketcall,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+compat_sys_timer_create,assembly alias,False,0,0,alias requires prototype-compatible linking to existing IR body,,
+copy_page_regs,unavailable,False,0,0,missing KOperation descriptor: PREFETCHT0,PREFETCHT0,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_page_64.o
+ftrace_caller,unavailable,False,0,0,symbolic data relocation requires typed data binding,MOV64rm,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ftrace_64.o
+ftrace_regs_caller,unavailable,False,0,0,symbolic data relocation requires typed data binding,MOV64rm,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ftrace_64.o
+ftrace_stub,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ftrace_64.o
+ftrace_stub_direct_tramp,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ftrace_64.o
+ftrace_stub_graph,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/ftrace_64.o
+int3_selftest_callee,lifted,True,0,0,,,LLVM module assembly
+memcpy,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memcpy_64.o
+memcpy_orig,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memcpy_64.o
+memmove,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memmove_64.o
+memset,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memset_64.o
+memset_orig,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/memset_64.o
+native_save_fl,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/irqflags.o
+nop_func,lifted,True,0,0,,,LLVM module assembly
+preempt_schedule_notrace_thunk,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/thunk.o
+preempt_schedule_thunk,lifted,True,0,0,,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/thunk.o
+rep_movs_alternative,unavailable,False,0,0,fault MOV requires its image descriptor,MOV8rm,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_user_64.o
+rep_stos_alternative,unavailable,False,0,0,fault MOV requires its image descriptor,MOV8mr,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/clear_page_64.o
+sev_verify_cbit,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/head_64.o
+this_cpu_cmpxchg16b_emu,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/cmpxchg16b_emu.o
+verify_cpu,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/kernel/head_64.o
+warn_thunk_thunk,unavailable,False,0,0,no observed caller ABI,,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/entry/entry.o

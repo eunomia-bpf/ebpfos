@@ -187,7 +187,7 @@ safe_msr:
                 output=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
                 self.assertIn('!ebpfos.koperation.func',output)
                 self.assertNotIn('!ebpfos.koperation.memory',output)
-                self.assertNotIn('load ',output)
+                self.assertNotRegex(output,r'(?m)^\s*%[^=\n]+?=\s*load\b')
 
     def test_cfg_flags_loop_and_memory_against_native_instructions(self):
         records=self.lift('declare i64 @arith_branch(i64,i64)\ndeclare i64 @sum_loop(i64)\n'

@@ -1,0 +1,13 @@
+metric,before,after
+closed_direct_graph_unverified,5927,5666
+closure_reaches_unavailable_body,13767,14373
+closure_reaches_unresolved_indirect_call,1271,954
+no_root_ir_body,497,469
+image_functions,,21462
+left_closure_reaches_unavailable_body,,2
+entered_closure_reaches_unavailable_body,,608
+selected,,120
+lifted,,28
+caller_variants,,1
+assembly_aliases,,47
+unavailable,,45

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Standalone batch and a module-pass entry point for WK's preparation stage.
 #include "asm_file_batch.h"
+#include "asm_file_closure.h"
 #include "../idioms/image_nonnull_assembly.h"
 #include "../idioms/image_global_pointer_cells.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -152,17 +153,40 @@ Error bindImageOperations(Module &module,StringRef pluginPath) {
   return Error::success();
 }
 int main(int argc,char **argv) {
-  bool inputsOnly=argc==8 && StringRef(argv[7])=="--native-inline-registers-only";
-  if (argc!=7 && !inputsOnly && (argc!=9 || StringRef(argv[7])!="--kop-bindings-plugin")) {
-    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--kop-bindings-plugin PLUGIN.so | --native-inline-registers-only]\n";
+  bool inputsOnly=false;StringRef bindingsPlugin,closurePath;
+  bool valid=argc>=7;
+  for (int i=7;valid && i<argc;++i) {
+    StringRef option=argv[i];
+    if (option=="--native-inline-registers-only") inputsOnly=true;
+    else if (option=="--kop-bindings-plugin" && i+1<argc && bindingsPlugin.empty()) bindingsPlugin=argv[++i];
+    else if (option=="--closure-report" && i+1<argc && closurePath.empty()) closurePath=argv[++i];
+    else valid=false;
+  }
+  if (!valid) {
+    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--kop-bindings-plugin PLUGIN.so] [--closure-report REPORT.json] [--native-inline-registers-only]\n";
     return 2;
   }
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if (!module) {diagnostic.print(argv[0],errs());return 1;}
-  if (argc==9)
-    if (auto error=bindImageOperations(*module,argv[8])) {
+  if (!bindingsPlugin.empty())
+    if (auto error=bindImageOperations(*module,bindingsPlugin)) {
       errs()<<toString(std::move(error))<<'\n';return 1;
     }
+  AssemblyClosureSnapshot::Names image;
+  std::optional<AssemblyClosureSnapshot> before;
+  if (!closurePath.empty()) {
+    auto catalog=readCatalog(argv[2]);if (!catalog) {errs()<<toString(catalog.takeError());return 1;}
+    auto *root=catalog->getAsObject();auto *rows=root?root->getArray("functions"):nullptr;
+    if (!rows) {errs()<<"catalog needs a functions array\n";return 1;}
+    std::map<std::string,ObjectSymbol> symbols;
+    if (auto path=root->getString("linker_map")) symbols=readLinkerSymbols(*path);
+    for (auto &function:*module)
+      if (!function.isDeclaration() && !function.isIntrinsic() &&
+          (symbols.empty() || symbols.count(function.getName().str()))) image.insert(function.getName().str());
+    for (const auto &value:*rows) if (auto *row=value.getAsObject())
+      if (auto name=row->getString("function")) image.insert(name->str());
+    before=AssemblyClosureSnapshot::measure(*module,image);
+  }
   auto result=run(*module,argv[2],argv[3],argv[4],inputsOnly);
   if (!result) {errs()<<toString(result.takeError())<<'\n';return 1;}
   if (verifyModule(*module,&errs())) return 1;
@@ -172,6 +196,12 @@ int main(int argc,char **argv) {
     WriteBitcodeToFile(*module,output);
   } else if (auto error=writeOverlay(*module,*result,argv[5])) {errs()<<toString(std::move(error));return 1;}
   if (auto error=writeReport(*result,argv[6])) {errs()<<toString(std::move(error));return 1;}
+  if (before) {
+    auto after=AssemblyClosureSnapshot::measure(*module,image);
+    std::error_code ec;raw_fd_ostream output(closurePath,ec);
+    if (ec) {errs()<<ec.message();return 1;}
+    output<<formatv("{0:2}\n",json::Value(before->compare(after)));
+  }
   // Body failures belong in the batch, rather than aborting the whole image.
   return 0;
 }
