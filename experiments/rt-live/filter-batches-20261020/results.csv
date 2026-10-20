@@ -1,0 +1,25 @@
+check,value,unit,evidence
+regex_match_front,native,preparation_status,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+regex_match_front,native-entry: no_entry_trace_site,refusal_before_verification,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+regex_match_end,native,preparation_status,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+regex_match_end,native-entry: no_entry_trace_site,refusal_before_verification,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+sane_fdtable_size,native,preparation_status,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+sane_fdtable_size,emit: missing_source_or_native_entry,refusal_before_verification,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+bpf_local_storage_map_check_btf,emitted,preparation_status,results/rt-filter-batches-20261020-01/prepare-extended/functions.json.gz
+command_0_link,2,active_bindings,results/rt-filter-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_2_link,3,active_bindings,results/rt-filter-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-filter-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_7_rollback,3,active_bindings,results/rt-filter-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-filter-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+new_names_published,1,functions,results/rt-filter-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+separate_native_boot_differentials,7,files,results/rt-filter-batches-20261020-01/guest/differential.json.gz
+first,32,task_storage_state_cases,results/rt-filter-batches-20261020-01/guest/compiled/first.csv.gz
+first,96,expected_key_duplicate_missing_refusals,results/rt-filter-batches-20261020-01/guest/compiled/first.csv.gz
+first,24,native_trace_filter_controls,results/rt-filter-batches-20261020-01/guest/compiled/filters-first.csv.gz
+restored,32,task_storage_state_cases,results/rt-filter-batches-20261020-01/guest/compiled/restored.csv.gz
+restored,96,expected_key_duplicate_missing_refusals,results/rt-filter-batches-20261020-01/guest/compiled/restored.csv.gz
+restored,24,native_trace_filter_controls,results/rt-filter-batches-20261020-01/guest/compiled/filters-restored.csv.gz
+bpf_local_storage_map_check_btf,128,observed_published_entry_calls,results/rt-filter-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,observed_published_entry_calls,results/rt-filter-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,observed_published_entry_calls,results/rt-filter-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,3,descriptors,results/rt-filter-batches-20261020-01/guest/compiled/session-0/link-journal.csv.gz
