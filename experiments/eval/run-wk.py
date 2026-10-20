@@ -32,10 +32,12 @@ def main():
  steps.append(('witnessed-tnum-outer','witnessed-tnum-outer-20261020'))
  steps.append(('witnessed-tables','witnessed-tables-20261020'))
  steps.append(('witnessed-baud','witnessed-baud-20261020'))
+ steps.append(('git-crc-source-pack','git-crc-source-pack-20261020'))
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-tnum-clock':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum'),'--hpet-run',str(a.out.resolve()/'witnessed-tnum-paired')]
+  if label == 'git-crc-source-pack':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent')]
+  elif label == 'witnessed-tnum-clock':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum'),'--hpet-run',str(a.out.resolve()/'witnessed-tnum-paired')]
   elif label == 'witnessed-tnum-outer':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum'),'--clock-run',str(a.out.resolve()/'witnessed-tnum-clock')]
   elif label == 'witnessed-tnum-paired':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum')]
   elif label == 'git-crc-latest-agent':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'git-crc-agent'),'--reference-run',str(a.out.resolve()/'git-crc-large-agent')]
