@@ -1771,13 +1771,6 @@ def resume_report(args):
     audit_results(run)
     if args.watch or args.publish: publish_status(run)
     print(f'completed saved-log report/audit {run}; no new compiler or KVM calls', flush=True)
-    if args.watch:
-        # No new cache lease/clock belongs to saved-log recovery. The queued
-        # image boundary consumes only the completed run's path and audit.
-        from types import SimpleNamespace
-        from kernel_transition import refresh
-        refresh(args, SimpleNamespace(ROOT=ROOT, HERE=HERE, CANONICAL=CANONICAL,
-                                      CACHE=SimpleNamespace(run=run)))
     return identity['source_key']
 
 

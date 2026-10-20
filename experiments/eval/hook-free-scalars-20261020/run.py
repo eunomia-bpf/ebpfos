@@ -6,6 +6,8 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
+sys.path.insert(0,str(HERE.parent))
+from compiler_inputs import freeze_compiler
 ACTIVE=None
 def main():
  global ACTIVE
@@ -16,7 +18,7 @@ def main():
  p.add_argument('--prior-run',type=Path,action='append',default=[])
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
  a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
- census=ROOT/'results'/('wk-'+a.compiler.name);identity=json.loads(gzip.decompress((census/'identity.json.gz').read_bytes()));stages=identity['lowering_stages']
+ a.compiler,identity,census=freeze_compiler(a.compiler,work);stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
  packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,image=str(a.image),assembly_btf=str(image_btf),scope='separately verified global scalar bodies on the existing runtime image; fixed input recipes, inclusive batch cost; no native-entry bindings'),indent=2).encode())
  for name in ('driver.cpp','control.cpp','functions.txt','run.py','report.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())

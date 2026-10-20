@@ -9,13 +9,19 @@ def main():
  p.add_argument('--jobs',type=int,default=8);p.add_argument('--dry-run',action='store_true')
  a=p.parse_args();compiler=a.compiler
  if compiler is None:
-  snapshots=[entry for entry in(ROOT/'.build/wk-whole-kernel').iterdir()if entry.is_dir()and(ROOT/'results'/('wk-'+entry.name)/'identity.json.gz').is_file()]
-  compiler=max(snapshots,key=lambda entry:entry.name)
- steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('application','openssl-batch-20261020')]
+  snapshots=[]
+  for entry in(ROOT/'results').glob('wk-????????T??????Z/identity.json.gz'):
+   record=json.loads(gzip.decompress(entry.read_bytes()))
+   if not record.get('kernel_build')and not record.get('native_set'):snapshots.append(entry.parent.name.removeprefix('wk-'))
+  compiler=ROOT/'.build/wk-whole-kernel'/max(snapshots)
+ steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('application','openssl-batch-20261020'),('streaming','openssl-stream-20261020'),('search','sha-no-unroll-20261020')]
  commands=[]
  for label,folder in steps:
-  command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label),'--compiler',str(compiler.resolve())]
-  if label!='application':command+=['--jobs',str(a.jobs)]
+  command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
+  if label=='streaming':command+=['--source-run',str(a.out.resolve()/'application')]
+  else:command+=['--compiler',str(compiler.resolve())]
+  if label=='search':command+=['--source-run',str(a.out.resolve()/'application')]
+  if label in ('scalars','witnessed'):command+=['--jobs',str(a.jobs)]
   commands.append((label,command))
  if a.dry_run:
   print(json.dumps(dict(compiler=str(compiler),commands=commands),indent=2));return

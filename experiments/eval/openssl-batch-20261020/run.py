@@ -7,6 +7,8 @@ ACTIVE_OUT=None
 HARNESS=HERE
 sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
+sys.path.insert(0,str(HERE.parent))
+from compiler_inputs import freeze_compiler
 
 def main():
  global ACTIVE_OUT
@@ -52,7 +54,7 @@ def main():
  for n,data in tools.items():(w/n).write_bytes(data);(w/n).chmod(0o755)
  for n in ('context_object','compiled_imports','export_abi'):
   (w/n).write_bytes((source/'work'/n).read_bytes());(w/n).chmod(0o755)
- context=json.loads(gzip.decompress((ROOT/'results'/('wk-'+a.compiler.name)/'identity.json.gz').read_bytes()));stages=context['lowering_stages']
+ a.compiler,context,census=freeze_compiler(a.compiler,w);stages=context['lowering_stages']
  packed(out/'source-context.json.gz',json.dumps(context,indent=2).encode())
  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter'],'llvm-flags').decode())
  command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'optimize.cpp','-o',w/'optimize'],'build-proposal-policy')

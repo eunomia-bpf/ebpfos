@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 def records(raw,name):
  with gzip.open(raw/(name+'.gz'),'rt')as stream:return list(csv.DictReader(stream))
-def report(raw,prior_runs=()):
+def report(raw,prior_runs=(),import_check=None):
  manifest=records(raw,'manifest.csv');rows=[];prices=[];common=[];matched=0;repeated=0;source_slots={};calls_retained={}
  for item in manifest:
   obj=raw/(item['id']+'.o.gz')
@@ -92,18 +92,23 @@ def report(raw,prior_runs=()):
   clean=json.loads(gzip.decompress((raw/'native-no-fentry.json.gz').read_bytes()));rows.append(dict(kind='native_oracle',metric='fentry_relocations',value=clean['fentry_relocations'],scope=clean['scope']))
  if(raw/'oracle-change-objects.json.gz').exists():
   change=json.loads(gzip.decompress((raw/'oracle-change-objects.json.gz').read_bytes()));rows.append(dict(kind='oracle_change',metric='identical_BPF_objects',value=change['identical'],scope=change['scope'],raw='results/'+change['earlier']))
+ if import_check:
+  context=json.loads(gzip.decompress((import_check/'context.json.gz').read_bytes()))
+  for check in records(import_check,'comparison.csv'):
+   rows.append(dict(kind='compiler_recheck',function=next(item['function']for item in manifest if item['id']==check['id']),reason=check['message'],metric='import checker exit status',value=check['rc'],scope='committed P import rules '+context['revision']+'; bound caller bitcode identical='+check['bound_bitcode_identical']+'; host diagnostic, no additional KVM prices',raw=str(import_check.relative_to(ROOT))))
  fields=list(dict.fromkeys(field for row in rows for field in row))
  with(HERE/'results.csv').open('w',newline='')as stream:
   writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  ratio_text=f'{min(ratios):.3f}–{max(ratios):.3f}x native (median {statistics.median(ratios):.3f}x)' if ratios else 'no common admitted function'
  native_profile_scope='without inherited fentry-call profiling' if (raw/'native-no-fentry.json.gz').exists() else 'with inherited fentry-call profiling (diagnostic only)'
  marginal_text=f'{min(marginal_ratios):.3f}–{max(marginal_ratios):.3f}x native (median {statistics.median(marginal_ratios):.3f}x)' if marginal_ratios else 'unpriced'
- text=(f'Four separate native/BPF KVM boots price {len(common)}/{len(manifest)} witnessed functions, with {repeated:,} matching requests in {matched:,} joined groups. '
+ recheck=f' P’s update leaves seven bound callers byte-identical and still refuses the incomplete prototype (`{import_check.relative_to(ROOT)}/`).'if import_check else ''
+ text=(f'Four separate native/BPF KVM boots price {len(common)}/{len(manifest)} witnessed functions, with {repeated:,} matching driver requests in {matched:,} joined groups. '
        f'Paired 1,024-minus-256-call windows estimate per-call cost at {marginal_text}; each window repeats 256 times. Clock-inclusive ratios are {ratio_text}; [CSV](results.csv) retains all functions, refusals, instruction/JIT sizes and controls. '
        f'The separate userspace native oracle runs {native_profile_scope}; callers and source bodies are optimized separately, then linked. '
        'These synthetic pure-body inputs mostly exercise constant/count returns and signal-code classification. Other names need memory/context fixtures or retain explicit signature, assembly and type-binding exclusions. '
        'Prices include argument preparation, loop and accumulation; isolated binding costs and kernel-wide overhead remain unmeasured. Source bodies use the full frozen compiler pipeline; the measurement caller keeps an ordinary bounded loop. '
-       f'The existing L1 image has source subprogram cap 2,048 versus upstream 256, with verifier limits unchanged. Raw `{raw.relative_to(ROOT)}/`; earlier profiling and driver protocols remain separate in CSV.\n')
+       f'The existing L1 image has source subprogram cap 2,048 versus upstream 256, with verifier limits unchanged. Raw `{raw.relative_to(ROOT)}/`; earlier profiling and driver protocols remain separate in CSV.{recheck}\n')
  (HERE/'analysis.md').write_text(text);(raw/'report.csv.gz').write_bytes(gzip.compress((HERE/'results.csv').read_bytes()));(raw/'analysis.md.gz').write_bytes(gzip.compress(text.encode()));(raw/'report-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(prior_runs=list(map(str,prior_runs)))).encode()));print(text)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);args=p.parse_args();report(args.raw.resolve(),args.prior_run)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--import-check',type=Path);args=p.parse_args();report(args.raw.resolve(),args.prior_run,args.import_check.resolve()if args.import_check else None)

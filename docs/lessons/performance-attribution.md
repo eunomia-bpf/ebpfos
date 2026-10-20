@@ -1,5 +1,7 @@
 # Call-shape and noisy timings did not establish product speed
 
+The [October20 streaming comparison](../../experiments/eval/openssl-stream-20261020/analysis.md) catches an omitted cost: the preceding OpenSSL controller charged the prefix before its compiled guest but excluded that guest’s validation and publication trials. Charge the current compiled evaluation before making the decision, keep historical prefix receipts explicitly lower bounds, and balance original/unchanged/proposal order. The corrected cost scope changes no earlier refusal or timing.
+
 The [October20 hook-free hashing run](../../experiments/eval/hook-free-hash-20261020/analysis.md)
 reverses the initializer-only request gain when the workload also executes
 Linux's compressor. The first two timing boots expose TSC refinement and

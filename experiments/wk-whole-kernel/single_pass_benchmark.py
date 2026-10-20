@@ -138,14 +138,12 @@ def pending(args, runner=None):
             return pending(args, current)
         finally:
             run.CACHE = current.CACHE
-    from kernel_transition import pending as kernel_pending
-    kernel_pending(args, run)
     marker=run.ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json'
     if args.limit or run.CACHE is None:return
-    if not marker.exists():
-        from kernel_transition import refresh
-        refresh(args, run)
-        return
+    # A completed canonical batch stays on its requested image. Historical
+    # transition markers can reference retired native-boundary preparation;
+    # consuming one silently changes the next whole-image experiment.
+    if not marker.exists():return
     baseline=run.CACHE.run
     running=marker.with_suffix('.running.json');marker.rename(running)
     request=json.loads(running.read_text())
@@ -202,5 +200,3 @@ def pending(args, runner=None):
     run.publish_status(publication)
     running.rename(running.with_suffix('.done.json'))
     print(f'single-pass whole-image benchmark seconds {elapsed:.1f}',flush=True)
-    from kernel_transition import refresh
-    refresh(args, run)

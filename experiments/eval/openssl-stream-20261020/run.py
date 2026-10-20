@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Price balanced 64 MiB OpenSSL jobs using retained, hook-free linked components."""
+import argparse,csv,gzip,importlib.util,json,sys,tarfile,time
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
+from run_minmax import command,packed,retained_work_members
+ACTIVE=None
+def main():
+ global ACTIVE
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
+ p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
+ a=p.parse_args();started=time.monotonic();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
+ source=a.source_run.resolve()
+ for name in ('run.py','control.cpp','report.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
+ packed(out/'plan.json.gz',json.dumps(dict(source_run=str(source),bytes=64<<20,blocks=32,repeats=2,future_jobs=1024,
+  orders='all six permutations of baseline, unchanged replacement and proposal; reversed in repeat two; native default follows each triplet',
+  keep='at least 5 percent and 24/32 paired wins against BOTH original and unchanged replacement, plus 1024-job payback',
+  costs='prior search prefix plus archive restoration/control build, independent native boot and entire compiled evaluation before decision; excludes historical fixture authoring',
+  scope='unmodified OpenSSL process, hot file, public provider, BPF-to-BPF replacement; source bodies and all BPF objects reused unchanged'),indent=2).encode())
+ names={'base.o','unchanged.o','proposal.o','manager.o','required.bin','candidate.bin','wksha.so'}
+ for name,data in retained_work_members(source,names).items():(w/name).write_bytes(data)
+ relocations=command(out,['llvm-readelf-18','--relocs',w/'wksha.so'],'provider-relocations')
+ if b'__fentry__'in relocations:raise RuntimeError('native provider retains inherited profiling calls')
+ for name in ('manager.h','api.h'):(w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
+ # manager.h uses the frozen runtime layout, not whatever another lane is editing.
+ for name in ('bound.h','fixture.h','load.h','link.h'):
+  (w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
+ # Preserve the include tree used by manager.h and its compiled runtime contracts.
+ for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:directory.mkdir(parents=True)
+ for name in ('manager.h','bound.h','fixture.h'):(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
+ for name in ('load.h','link.h'):(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+ includes=['-I',w,'-I',w/'experiments/rt-component-runtime/sha-init','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']
+ command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
+ files={name:w/name for name in names};files['control']=w/'control'
+ for name,path in [('openssl','/usr/bin/openssl'),('ld.so','/lib64/ld-linux-x86-64.so.2')]+[(name,'/lib/x86_64-linux-gnu/'+name)for name in ['libcrypto.so.3','libssl.so.3','libc.so.6','libm.so.6','libstdc++.so.6','libgcc_s.so.1','libbpf.so.1','libelf.so.1','libz.so.1','libzstd.so.1']]:files[name]=Path(path).resolve()
+ pattern=bytes((i*29+7)&255 for i in range(256))
+ for size in [0,1,55,56,63,64,65,1024,4096,65536,1048576,64<<20]:
+  path=w/('input-'+str(size));path.write_bytes((pattern*((size+255)//256))[:size]);files[path.name]=path
+ prior=max(int(next(csv.DictReader(gzip.open(source/f'compiled-{repeat}/decision.csv.gz','rt')))['setup_ns'])for repeat in (1,2))
+ packed(out/'prior-cost.json.gz',json.dumps(dict(ns=prior,raw=str(source),scope='maximum independently charged earlier search prefix; excludes its future jobs')).encode())
+ path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
+ spec=importlib.util.spec_from_file_location('wk_stream_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ packed(out/'transport.py.gz',path.read_bytes());preparation=time.monotonic()-started
+ for repeat in (1,2):
+  repeat_started=time.monotonic()
+  for mode in ('native','compiled'):
+   label=f'{mode}-{repeat}';cost=prior+int((preparation+time.monotonic()-repeat_started)*1e9)
+   transport.guest(out,w,a.kernel_build/'arch/x86/boot/bzImage',files,f'/control {mode} {repeat} {cost} > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label,timeout=900)
+   if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed')
+   print(label+' complete',flush=True)
+ spec=importlib.util.spec_from_file_location('wk_stream_report',HERE/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);report.report(out)
+if __name__=='__main__':
+ started=time.monotonic()
+ try:main()
+ finally:
+  if ACTIVE:
+   packed(ACTIVE/'attempt-clock.json.gz',json.dumps(dict(seconds=time.monotonic()-started,failure=sys.exc_info()[0].__name__ if sys.exc_info()[0]else None)).encode())
+   with tarfile.open(ACTIVE/'work.tar.gz','w:gz')as archive:
+    for entry in (ACTIVE/'work').iterdir():
+     if not entry.name.endswith('-guest'):archive.add(entry,arcname='work/'+entry.name)

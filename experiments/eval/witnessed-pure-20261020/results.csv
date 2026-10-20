@@ -1094,3 +1094,17 @@ earlier_clock_control,2,278,write_null,,,,,,,,,,,,results/wk-witnessed-pure-2026
 earlier_clock_control,2,278,write_null,,,,,,,,,,,,results/wk-witnessed-pure-20261020-15,,,,,,,,compiled zero-call clock bracket; not subtracted,18320.0,,,,,0
 image,,,,,,,,,,,,,,,,,,,,,,,same image for native/compiled pricing; source cap2048 versus upstream256,,actual_guest_image_sha256,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,,,
 native_oracle,,,,,,,,,,,,,,,,,,,,,,,removed inherited native fentry-call attribute; source IR instructions unchanged,,fentry_relocations,0,,,
+compiler_recheck,,,__x64_sys_ioperm,,,,,,,,,"unused_pointer_import __x64_sys_ioperm calls=1
+compiled_import __x64_sys_ioperm",,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,
+compiler_recheck,,,__x64_sys_iopl,,,,,,,,,"unused_pointer_import __x64_sys_iopl calls=1
+compiled_import __x64_sys_iopl",,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,
+compiler_recheck,,,bpf_prog_load_check_attach,,,,,,,,,incompatible logical source prototype: bpf_prog_load_check_attach physical=1 discarded=0 registers=1 complete=0 source=1,,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=False; host diagnostic, no additional KVM prices",,import checker exit status,1,,,
+compiler_recheck,,,inode_just_drop,,,,,,,,,"unused_pointer_import inode_just_drop calls=1
+compiled_import inode_just_drop",,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,
+compiler_recheck,,,read_null,,,,,,,,,"unused_pointer_import read_null calls=1
+compiled_import read_null",,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,
+compiler_recheck,,,siginfo_layout,,,,,,,,,compiled_import siginfo_layout,,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,
+compiler_recheck,,,write_full,,,,,,,,,"unused_pointer_import write_full calls=1
+compiled_import write_full",,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,
+compiler_recheck,,,write_null,,,,,,,,,"unused_pointer_import write_null calls=1
+compiled_import write_null",,,results/wk-import-diagnostic-20261020,,,,,,,,"committed P import rules f1fc5644ce42aa07bd6fb9dc73523a83414655f0; bound caller bitcode identical=True; host diagnostic, no additional KVM prices",,import checker exit status,0,,,

@@ -1,0 +1,8 @@
+scope,metric,value,raw
+watcher,obsolete_native_handoff,failed_after_completed_census,results/wk-watch-recovery-20261020/old-watch.log.gz
+host,batch_regression_tests,51,results/wk-watch-recovery-20261020/batch-tests.log.gz
+host,direct_and_archived_tool_reader,passed,results/wk-watch-recovery-20261020/artifact-tests.log.gz
+watcher,restarted_pid,265661,results/wk-watch-recovery-20261020/restart.json.gz
+watcher,next_epoch,wk-20261020T104727Z,results/wk-20261020T104727Z/
+setup,retired_compiler_path_stop,1,results/wk-sha-o3-no-unroll-20261020-02/
+restored_compiler_KVM,checked_digests,107,results/wk-sha-o3-no-unroll-20261020-03/

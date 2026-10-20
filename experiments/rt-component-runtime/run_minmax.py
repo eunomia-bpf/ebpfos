@@ -87,7 +87,7 @@ def restore_work_compiler(stream, compiler, names, namespace="compiler"):
     if restored!=names:raise FileNotFoundError('missing retained compiler tools: '+str(names-restored))
 
 
-def restore_compiler(run, compiler, include_linker=False, *, namespace="compiler"):
+def restore_compiler(run, compiler, include_linker=False, *, namespace="compiler", additional=()):
     """Read one retained compiler from its directory or compressed archive.
 
     WK may archive a completed run while another lane uses its small tools.
@@ -105,6 +105,7 @@ def restore_compiler(run, compiler, include_linker=False, *, namespace="compiler
     if retained_record is not None:
         record=json.loads(gzip.decompress(retained_record))
         names={p+'.so' for _,plugins,_ in record['lowering_stages'] for p in plugins}
+        names.update(additional)
         if include_linker:names.add('linker')
         if (run/'work.tar.gz').is_file():
             with tarfile.open(run/'work.tar.gz','r|gz') as stream:
@@ -126,9 +127,10 @@ def restore_compiler(run, compiler, include_linker=False, *, namespace="compiler
     try:
         record = json.loads(gzip.decompress((run / 'identity.json.gz').read_bytes()))
         names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}
+        names.update(additional)
         if include_linker: names.add('linker')
         blobs = {name: (run/'compiler'/(name+'.gz')).read_bytes() for name in names}
-    except FileNotFoundError:
+    except (FileNotFoundError,NotADirectoryError):
         archive = run if str(run).endswith('.tar.gz') else Path(str(run)+'.tar.gz')
         identity = None; retained = {}
         with tarfile.open(archive, 'r|gz') as stream:
@@ -138,11 +140,13 @@ def restore_compiler(run, compiler, include_linker=False, *, namespace="compiler
                 if path.name == 'identity.json.gz' and path.parent.name == archive.name.removesuffix('.tar.gz'):
                     identity = stream.extractfile(member).read()
                 elif path.parent.name == 'compiler' and (path.name.endswith('.so.gz') or
+                        path.name.removesuffix('.gz') in additional or
                         (include_linker and path.name == 'linker.gz')):
                     retained[path.name.removesuffix('.gz')] = stream.extractfile(member).read()
         if identity is None: raise FileNotFoundError('missing compiler identity in '+str(archive))
         record = json.loads(gzip.decompress(identity))
         names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}
+        names.update(additional)
         if include_linker: names.add('linker')
         blobs = {name: retained[name] for name in names}
         record['retained_archive'] = str(archive)
