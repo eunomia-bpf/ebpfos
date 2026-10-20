@@ -176,7 +176,8 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     unsigned parameters = 0;
     component_link::PointerSourceDescriptions pointers(module);
     for (Function &f : module)
-      if (!f.isIntrinsic() && !(f.isDeclaration() && f.getSection() == ".ksyms") && eligible(f.getFunctionType()))
+      if (!f.isIntrinsic() && !ebpfos::fixedSourceCallable(f) &&
+          !(f.isDeclaration() && f.getSection() == ".ksyms") && eligible(f.getFunctionType()))
         parameters += component_link::normalizePrivateParameters(f, &pointers, true);
     // An ordinary provider may keep every value in registers while an import
     // erases some pointer slots. Retain their common pre-erasure transport
@@ -197,7 +198,8 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     for (Function &f : module) {
       // A native C import has an image-checked prototype and no compiled
       // body to decode a scalar packet. Keep its actual registers intact.
-      if (f.isDeclaration() && f.getSection() == ".ksyms") {
+      if (ebpfos::fixedSourceCallable(f) ||
+          (f.isDeclaration() && f.getSection() == ".ksyms")) {
         badPrototypes.insert(&f);
         badPrototypeTypes.insert(f.getFunctionType());
         continue;

@@ -5,6 +5,7 @@
 #include "../debug_linkage.h"
 #include "readonly_source_types.h"
 #include "code_value_source.h"
+#include "source_callable_abi.h"
 #include "numeric_address_uses.h"
 #include "integer_field_observations.h"
 #include "numeric_pointer_reads.h"
@@ -393,6 +394,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         if(argument.getType()->isPointerTy() && codeValueArgument(argument))
           checkedCodeValues.insert(&argument);
   for (Function *old : functions) {
+    if (!describeOnly && fixedSourceCallable(*old)) continue;
     // The caller-owned tail already has its complete memory ABI. Its address
     // is not another source address input to transport in a nested record.
     if(old->hasFnAttribute("ebpfos.scalar-tail"))continue;

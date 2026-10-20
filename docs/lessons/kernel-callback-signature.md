@@ -8,6 +8,8 @@ On 2026-10-05 kernel [b7ff9a974](https://github.com/eunomia-bpf/ebpfos-linux/com
 
 The package manifest in [6d45b916](https://github.com/eunomia-bpf/ebpfos/commit/6d45b916) locates those nine guest results under `results/omp-package-differentials-b7ff9a9-20261005/`, one directory per package and seed.
 
+The [compiler callback follow-up/CSV](../../experiments/p-asm-files/source-callable-20261020/analysis.md) reproduces the same interface drift after per-function extraction removes other functions' address users. Preparation now retains that source-use fact for fixed register interfaces; private argument lowering preserves those prototypes instead of introducing incompatible scalar packets. Retention-only and metadata-only witnesses, declarations, variadic interfaces and wider argument lists keep their existing rules. Matched relinking advances 35 first refusals while preserving all eight admissions and seven complete closures in the affected batch.
+
 ## Root cause
 
 The declaration's changed calling interface was not propagated through the whole callback graph. Partial source updates affected optional configurations beyond the initial consumer.

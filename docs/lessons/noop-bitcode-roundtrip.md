@@ -8,6 +8,8 @@ On October 3 M2 compared caller context plus O2 with normal context-output linki
 
 On 2026-10-10 [a028b3bf](https://github.com/eunomia-bpf/ebpfos/commit/a028b3bf5333fa8f5cfb7bcfefa9a62418ddd11b) records a host repeat check failing because it compared serialized bitcode rather than identical IR, apart from the disassembler filename. The corrected repeat check passes. This is a test-comparison failure, not evidence that the varargs pass changed source behavior, emitted objects or admission on its second application. Raw `results/v-varargs-results-20261010.tar.gz`, `host.log`; [analysis/CSV](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md).
 
+The [October20 callback ABI follow-up/CSV](../../experiments/p-asm-files/source-callable-20261020/analysis.md) repeats the whole-module byte assertion with a final rebuilt marker. It reports zero new source facts but serializes a different bitcode container. Extracting all 25 selected providers again with the final tools reproduces their tested source units byte-for-byte; the paired KVM objects and verdicts remain the measured artifacts. Preserve the roundtrip mismatch as a diagnostic instead of attributing a semantic change or dropping source/debug metadata. Raw: `results/p-import-joins-20261020/{mark-final.log,source-final-comparison.json}`.
+
 ## Root cause
 
 The driver substituted a reserialized module even on the no-change path. The observed dependence is documented; which individual metadata difference caused each result is not proved. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).

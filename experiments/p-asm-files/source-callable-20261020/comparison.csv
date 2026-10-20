@@ -1,0 +1,136 @@
+kind,id,function,metric,before,after,delta,before_admitted,after_admitted,before_complete,after_complete,detail
+root,41,initcall_debug_enable,first_stop,ABI mismatch: trace_initcall_finish_cb,ABI mismatch: trace_initcall_start_cb,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,60,trace_initcall_finish_cb,first_stop,libbpf: failed to find BTF for extern 'ktime_get' [12] section: -2,libbpf: failed to find BTF for extern 'ktime_get' [14] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,303,perf_ibs_init,first_stop,ABI mismatch: perf_ibs_check_period,duplicate state needs binding: ibs_caps,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,309,perf_ibs_check_period,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+root,328,forward_event_to_ibs,first_stop,ABI mismatch: perf_ibs_check_period,duplicate state needs binding: perf_ibs_op,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,349,x86_get_event_constraints,first_stop,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',0,0,0,0,0,source closed; closure_blocker=
+root,567,knc_pmu_init,first_stop,ABI mismatch: x86_get_event_constraints,duplicate state needs binding: x86_pmu,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,1074,__initstub__kmod_ksysfs__325_401_boot_params_ksysfs_init3,first_stop,ABI mismatch: boot_params_data_read,ABI mismatch: boot_params_data_read,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,1083,boot_params_data_read,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+root,1430,genregs_get,first_stop,libbpf: failed to find BTF for extern 'getreg' [328] section: -2,libbpf: failed to find BTF for extern 'getreg' [328] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,1437,update_regset_xstate_info,first_stop,ABI mismatch: genregs_get,ABI mismatch: ioperm_get,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,1438,task_user_regset_view,first_stop,ABI mismatch: genregs_get,ABI mismatch: ioperm_get,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,3051,__initstub__kmod_resource__451_2204_iomem_init_inode5,first_stop,ABI mismatch: simple_statfs,libbpf: failed to find BTF for extern '__ebpfos_callback_163': -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,3053,iomem_fs_init_fs_context,first_stop,ABI mismatch: simple_statfs,libbpf: failed to find BTF for extern '__ebpfos_callback_163': -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,3646,__initstub__kmod_params__459_960_param_sysfs_init4,first_stop,ABI mismatch: uevent_filter,libbpf: failed to find BTF for extern 'vprintk_emit' [19] section: -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,3647,param_sysfs_init,first_stop,ABI mismatch: uevent_filter,libbpf: failed to find BTF for extern 'vprintk_emit' [19] section: -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,3648,uevent_filter,first_stop,admitted,admitted,0,1,1,0,0,closure_blocker=uncompiled_callee
+root,4382,sched_set_stop_task,first_stop,ABI mismatch: balance_rt,duplicate state needs binding: __per_cpu_offset,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,4420,__setscheduler_class,first_stop,ABI mismatch: balance_dl,duplicate state needs binding: __cpu_present_mask,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,4592,balance_rt,first_stop,libbpf: failed to find BTF for extern 'pull_rt_task' [494] section: -2,libbpf: failed to find BTF for extern 'pull_rt_task' [494] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,4639,balance_dl,first_stop,libbpf: failed to find BTF for extern 'pull_dl_task' [494] section: -2,libbpf: failed to find BTF for extern 'pull_dl_task' [494] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,4803,init_wait_var_entry,first_stop,ABI mismatch: var_wake_function,libbpf: failed to find BTF for extern 'try_to_wake_up' [303] section: -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,4804,var_wake_function,first_stop,libbpf: failed to find BTF for extern 'try_to_wake_up' [262] section: -2,libbpf: failed to find BTF for extern 'try_to_wake_up' [262] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,5116,__initstub__kmod_qos__547_540_cpu_latency_qos_init7,first_stop,ABI mismatch: cpu_latency_qos_read,duplicate state needs binding: cpu_latency_constraints,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,5117,cpu_latency_qos_init,first_stop,ABI mismatch: cpu_latency_qos_read,duplicate state needs binding: cpu_latency_constraints,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,5118,cpu_latency_qos_read,first_stop,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [40] section: -2,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [40] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,5590,unregister_irq_proc,first_stop,ABI mismatch: proc_misc_d_delete,ABI mismatch: proc_misc_d_revalidate,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,5591,unregister_handler_proc,first_stop,ABI mismatch: proc_misc_d_delete,ABI mismatch: proc_misc_d_revalidate,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,6758,kallsyms_open,first_stop,ABI mismatch: s_next,libbpf: failed to find BTF for extern 'kallsyms_markers' [1109] section: -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,6761,s_next,first_stop,libbpf: failed to find BTF for extern 'update_iter' [56] section: -2,libbpf: failed to find BTF for extern 'update_iter' [55] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,6764,__initstub__kmod_kallsyms__554_880_bpf_ksym_iter_register7,first_stop,ABI mismatch: bpf_iter_ksym_seq_stop,duplicate state needs binding: init_task,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,6766,bpf_iter_ksym_seq_stop,first_stop,libbpf: failed to find BTF for extern 'bpf_iter_run_prog' [112] section: -2,libbpf: failed to find BTF for extern 'bpf_iter_run_prog' [109] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,6792,cpu_stop_create,first_stop,ABI mismatch: balance_rt,duplicate state needs binding: __per_cpu_offset,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,6962,ftrace_free_mem,first_stop,duplicate state needs binding: init_task,duplicate state needs binding: init_task,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,6964,ftrace_free_init_mem,first_stop,ABI mismatch: ftrace_free_mem,ABI mismatch: ftrace_free_mem,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7107,ring_buffer_meta_seq_init,first_stop,ABI mismatch: rbm_start,ABI mismatch: rbm_next,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7108,rbm_start,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+root,7301,show_traces_open,first_stop,ABI mismatch: t_next.7629,ABI mismatch: t_show.7630,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7304,t_next.7629,first_stop,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',0,0,0,0,0,source closed; closure_blocker=
+root,7559,tracing_saved_cmdlines_open,first_stop,ABI mismatch: saved_cmdlines_next,libbpf: failed to find BTF for extern 'dentry_name' [282] section: -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7562,saved_cmdlines_next,first_stop,R1 invalid mem access 'scalar',arg#1 reference type('UNKNOWN ') size cannot be determined: -22,0,0,0,0,0,source closed; closure_blocker=
+root,7766,ftrace_event_show_triggers_open,first_stop,ABI mismatch: t_next.8193,ABI mismatch: t_start.8191,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7769,t_next.8193,first_stop,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',0,0,0,0,0,source closed; closure_blocker=
+root,7772,ftrace_event_show_filters_open,first_stop,ABI mismatch: t_next.8193,ABI mismatch: t_start.8191,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7784,ftrace_event_avail_open,first_stop,ABI mismatch: t_next.8193,ABI mismatch: t_start.8191,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7959,__initstub__kmod_bpf_trace__845_3404_bpf_trace_kfuncs_init7,first_stop,ABI mismatch: bpf_session_filter,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7960,bpf_trace_kfuncs_init,first_stop,ABI mismatch: bpf_session_filter,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,7961,bpf_session_filter,first_stop,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,0,0,0,0,0,source closed; closure_blocker=
+root,8133,__initstub__kmod_trace_dynevent__428_287_init_dynamic_event5,first_stop,ABI mismatch: dyn_event_seq_next,duplicate state needs binding: dyn_event_list,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8134,init_dynamic_event,first_stop,ABI mismatch: dyn_event_seq_next,duplicate state needs binding: dyn_event_list,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8140,dyn_event_seq_next,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+root,8608,mark_chain_precision,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8670,prepare_func_exit,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8700,get_constant_map_key,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8705,check_mem_size_reg,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8710,record_func_key,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8719,update_loop_inline_state,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8734,loop_flag_is_zero,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8770,check_kfunc_mem_size_reg,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8789,check_stack_write,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8824,bpf_mkobj_ops,first_stop,ABI mismatch: inode_init_owner,duplicate state needs binding: nop_mnt_idmap,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8827,bpf_symlink,first_stop,ABI mismatch: inode_init_owner,duplicate state needs binding: nop_mnt_idmap,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,8828,bpf_mkdir,first_stop,ABI mismatch: bpf_symlink,duplicate state needs binding: nop_mnt_idmap,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8836,bpf_mkmap,first_stop,ABI mismatch: bpffs_map_open,duplicate state needs binding: nop_mnt_idmap,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8837,bpf_mklink,first_stop,ABI mismatch: bpf_iter_link_replace,duplicate state needs binding: nop_mnt_idmap,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8838,bpf_mkprog,first_stop,ABI mismatch: inode_init_owner,duplicate state needs binding: nop_mnt_idmap,1,0,0,0,0,captured ABI refusal; closure_blocker=uncompiled_callee
+root,8840,bpffs_map_open,first_stop,ABI mismatch: map_seq_start,ABI mismatch: map_seq_start,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,9109,bpf_iter_link_replace,first_stop,libbpf: failed to find BTF for extern 'bpf_prog_put' [112] section: -2,libbpf: failed to find BTF for extern 'bpf_prog_put' [112] section: -2,0,0,0,0,0,closure_blocker=uncompiled_callee
+root,13472,inode_init_owner,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+root,13880,simple_statfs,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+root,14621,proc_misc_d_delete,first_stop,admitted,admitted,0,1,1,1,1,source closed; closure_blocker=
+provider,4639,balance_dl,compilation_before,,compiled,,,,,,
+provider,4592,balance_rt,compilation_before,,compiled,,,,,,
+provider,1083,boot_params_data_read,compilation_before,,compiled,,,,,,
+provider,6766,bpf_iter_ksym_seq_stop,compilation_before,,compiled,,,,,,
+provider,9109,bpf_iter_link_replace,compilation_before,,compiled,,,,,,
+provider,7961,bpf_session_filter,compilation_before,,compiled,,,,,,
+provider,8827,bpf_symlink,compilation_before,,compiled,,,,,,
+provider,8840,bpffs_map_open,compilation_before,,compiled,,,,,,
+provider,5118,cpu_latency_qos_read,compilation_before,,compiled,,,,,,
+provider,8140,dyn_event_seq_next,compilation_before,,compiled,,,,,,
+provider,6962,ftrace_free_mem,compilation_before,,compiled,,,,,,
+provider,1430,genregs_get,compilation_before,,compiled,,,,,,
+provider,13472,inode_init_owner,compilation_before,,compiled,,,,,,
+provider,309,perf_ibs_check_period,compilation_before,,compiled,,,,,,
+provider,14621,proc_misc_d_delete,compilation_before,,compiled,,,,,,
+provider,7108,rbm_start,compilation_before,,compiled,,,,,,
+provider,6761,s_next,compilation_before,,compiled,,,,,,
+provider,7562,saved_cmdlines_next,compilation_before,,compiled,,,,,,
+provider,13880,simple_statfs,compilation_before,,compiled,,,,,,
+provider,7304,t_next.7629,compilation_before,,compiled,,,,,,
+provider,7769,t_next.8193,compilation_before,,compiled,,,,,,
+provider,60,trace_initcall_finish_cb,compilation_before,,compiled,,,,,,
+provider,3648,uevent_filter,compilation_before,,compiled,,,,,,
+provider,4804,var_wake_function,compilation_before,,compiled,,,,,,
+provider,349,x86_get_event_constraints,compilation_before,,compiled,,,,,,
+provider,4639,balance_dl,compilation_after,,compiled,,,,,,
+provider,4592,balance_rt,compilation_after,,compiled,,,,,,
+provider,1083,boot_params_data_read,compilation_after,,compiled,,,,,,
+provider,6766,bpf_iter_ksym_seq_stop,compilation_after,,compiled,,,,,,
+provider,9109,bpf_iter_link_replace,compilation_after,,compiled,,,,,,
+provider,7961,bpf_session_filter,compilation_after,,compiled,,,,,,
+provider,8827,bpf_symlink,compilation_after,,compiled,,,,,,
+provider,8840,bpffs_map_open,compilation_after,,compiled,,,,,,
+provider,5118,cpu_latency_qos_read,compilation_after,,compiled,,,,,,
+provider,8140,dyn_event_seq_next,compilation_after,,compiled,,,,,,
+provider,6962,ftrace_free_mem,compilation_after,,compiled,,,,,,
+provider,1430,genregs_get,compilation_after,,compiled,,,,,,
+provider,13472,inode_init_owner,compilation_after,,compiled,,,,,,
+provider,309,perf_ibs_check_period,compilation_after,,compiled,,,,,,
+provider,14621,proc_misc_d_delete,compilation_after,,compiled,,,,,,
+provider,7108,rbm_start,compilation_after,,compiled,,,,,,
+provider,6761,s_next,compilation_after,,compiled,,,,,,
+provider,7562,saved_cmdlines_next,compilation_after,,compiled,,,,,,
+provider,13880,simple_statfs,compilation_after,,compiled,,,,,,
+provider,7304,t_next.7629,compilation_after,,compiled,,,,,,
+provider,7769,t_next.8193,compilation_after,,compiled,,,,,,
+provider,60,trace_initcall_finish_cb,compilation_after,,compiled,,,,,,
+provider,3648,uevent_filter,compilation_after,,compiled,,,,,,
+provider,4804,var_wake_function,compilation_after,,compiled,,,,,,
+provider,349,x86_get_event_constraints,compilation_after,,compiled,,,,,,
+summary,,,captured_first_ABI_stop_unchanged,46,11,-35,,,,,"35 earlier symbols advance; 10 next ABI symbols still fail, in addition to 11 unchanged original stops."
+summary,,,captured_ABI_class_remaining,46,21,-25,,,,,25 roots leave ABI refusals: 16 state bindings and 9 unresolved compiled imports.
+summary,,,captured_original_packet_stops,35,2,-33,,,,,"Read-only join traces classify 35 packet, 9 variadic and 2 other ABI stops; packet 33/35 advance; both other stops advance; variadic 0/9."
+summary,,,matched_original_admissions,8,8,0,,,,,71 matched roots; no gains or losses; whole-image admission headline remains with WK.
+summary,,,complete_affected_source_closures,7,7,0,,,,,"All 12 source-closed roots affected by this 25-provider batch, from both full source and emitted graphs; whole-image closure delta for this batch +0."
+summary,,,batch_provider_compilation,25,25,0,,,,,"25 selected original providers, including 23 retaining the new source-callable fact and 2 unmarked controls; broader marked-provider refresh unmeasured."
+summary,,,KVM_load_attempts,22,31,9,,,,,"53 loads in 4 real KVM boots; admission only, no source-function execution claimed."
+summary,,,compiler_controls,,27,,,,,,"16 callback profiles, 10 retained/excluded source-use facts, 1 product preparation integration; existing scalar-packet regression suite also passes."
+summary,,,host_differential_pairs,,4112,,,,,,"16 profiles x 257 defined-input source/linked comparisons; host diagnostics, not eBPF execution."
+summary,,,formerly_refused_control_joins,8,0,-8,,,,,4 read and 4 numeric callback address profiles now link; 8 prior cases retain success.
+summary,,,final_marker_extracted_unit_identity,25,25,0,,,,,"Final marker rebuild emits byte-identical selected source units; whole-module no-change roundtrip changes the bitcode container, excluded as a semantic delta."
+summary,,,original_image_compilation_baseline,15323,pending WK,,,,,,20965 originals; selected batch compilation 25->25; no refreshed whole-image compilation or absolute admission headline claimed.
+summary,,,canonical_subprogram_cap,2048,2048,0,,,,,Canonical 2d3e88d9f differs from upstream stock cap 256; kernel unchanged.
+summary,,,canonical_image_sha256,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,,,,,

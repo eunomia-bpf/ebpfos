@@ -21,6 +21,7 @@
 #include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
 #include "../idioms/finite_recursion.h"
+#include "../idioms/source_callable_abi.h"
 #include "../idioms/native_varargs.h"
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
@@ -354,6 +355,8 @@ int main(int argc, char **argv) {
       errs()<<"FINITE_RECURSION_SPECIALIZATIONS calls="<<count<<'\n';
     }
     x86_effects::analyzeCpuStorage(*source);
+    errs()<<"SOURCE_CALLABLE_REGISTERS functions="
+          <<ebpfos::retainSourceCallableRegisters(*source)<<'\n';
     source->setModuleInlineAsm("");
     raw_fd_ostream stream(Out + "/linked.bc", ec);
     if (ec) return 1;
