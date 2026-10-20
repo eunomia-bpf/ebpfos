@@ -94,10 +94,16 @@ static int audit_seals(void)
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);
  if(munmap(all,4096))return 211;return errors?212:0;
 }
-int __wrap_execv(const char *path,char *const argv[])
+#ifndef RT_SEAL_EXEC
+#define RT_SEAL_EXEC __wrap_execv
+#endif
+int RT_SEAL_EXEC(const char *path,char *const argv[])
 {
  if(getenv("RT_PAGE_READER")){int error=sealed();if(error)_exit(error);}
  return retained_cow_exec(path,argv);
 }
-int __wrap_main(int argc,char **argv)
+#ifndef RT_SEAL_MAIN
+#define RT_SEAL_MAIN __wrap_main
+#endif
+int RT_SEAL_MAIN(int argc,char **argv)
 {return argc==2&&!strcmp(argv[1],"--seal-audit")?audit_seals():retained_cow_main(argc,argv);}

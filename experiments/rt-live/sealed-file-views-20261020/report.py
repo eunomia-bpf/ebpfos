@@ -14,7 +14,7 @@ previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
 base=previous.previous.previous.previous.base
 
 
-def report(raw,destination):
+def report(raw,destination,*,initial_build_failure=True):
     previous.report(raw,destination)
     with destination.open()as stream:rows=list(csv.DictReader(stream))
     columns=list(rows[0]);participants=checks=windows=0
@@ -86,11 +86,13 @@ def report(raw,destination):
                 metric='median_completion_gain_percent',value=100*(1-medians['per-process']/medians[best]),
                 detail='full concurrent page-reader pair including shared-state controls; no SQLite or individual-call cost claim')
     for metric,value in [('seal_participants',participants),('seal_windows',windows),('seal_checks',checks),
-                         ('retained_private_copy_checks',participants*10),('native_comparisons',27)]:
+                         ('retained_private_copy_checks',participants*10),
+                         ('native_comparisons',sum(len(json.loads(gzip.decompress((raw/run/'plan.json.gz').read_bytes()))['compare'])for run in ('receipt-observed','priced-1','priced-2')))]:
         add(kind='summary',metric=metric,value=value)
-    initial=json.loads(gzip.decompress((raw/'initial-reader-build-command.json.gz').read_bytes()))
-    assert initial['rc']==1 and "undeclared identifier 'INT_MAX'"in initial['stderr']
-    add(kind='initial host fixture build',metric='rc',value=1,detail='missing limits.h; corrected before any KVM execution')
+    if initial_build_failure:
+        initial=json.loads(gzip.decompress((raw/'initial-reader-build-command.json.gz').read_bytes()))
+        assert initial['rc']==1 and "undeclared identifier 'INT_MAX'"in initial['stderr']
+        add(kind='initial host fixture build',metric='rc',value=1,detail='missing limits.h; corrected before any KVM execution')
     for name in ('application-build','reader-build','retained-reader-build'):
         result=json.loads(gzip.decompress((raw/(name+'-command.json.gz')).read_bytes()))
         assert result['rc']==0

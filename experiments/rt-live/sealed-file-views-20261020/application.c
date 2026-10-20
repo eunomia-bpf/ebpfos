@@ -10,7 +10,10 @@
 #include <unistd.h>
 #include "state.h"
 extern int __real_main(int,char **);
-int __wrap_main(int argc,char **argv)
+#ifndef RT_SEAL_APPLICATION
+#define RT_SEAL_APPLICATION __wrap_main
+#endif
+int RT_SEAL_APPLICATION(int argc,char **argv)
 {
  if(argc<2)return 180;
  unsigned blocks=strtoul(argv[1],0,10),count=1+5*blocks;
