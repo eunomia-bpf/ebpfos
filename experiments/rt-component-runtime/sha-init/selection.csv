@@ -1,0 +1,3 @@
+function,id,compiled,own_body_admitted,complete_load_admitted,emitted_closure_complete,reused_same_receipt,real_helpers,root_bytes,status,source_table
+sha256_init,15470,1,1,1,1,0,0,112,actual emitted graph closed; independent LLVM replay agrees,experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/closure-completed/functions.csv
+sha224_init,15478,1,1,1,1,0,0,112,actual emitted graph closed; independent LLVM replay agrees,experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/closure-completed/functions.csv

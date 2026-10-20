@@ -1,0 +1,3 @@
+run,mode,requests,successful_initializations,invalid_requests,complete_state_differences,bpf_instructions,jit_bytes,subprograms
+results/rt-sha-init-20261020-03,native,4096,2731,1365,0,,,
+results/rt-sha-init-20261020-03,compiled,4096,2731,1365,0,123,596,4

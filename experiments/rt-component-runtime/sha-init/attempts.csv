@@ -1,0 +1,4 @@
+raw,kvm_boots,outcome
+results/rt-sha-init-20261020-01,0,source/caller target triple mismatch; no admission verdict
+results/rt-sha-init-20261020-02,0,host controller u64 typedef conflicts with tools header; no admission verdict
+results/rt-sha-init-20261020-03,2,native/eBPF complete-state differential passes

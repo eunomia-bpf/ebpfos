@@ -1,0 +1,30 @@
+# SHA context initialization component
+
+The first target for the October 20 runtime work is Linux's exported
+`sha256_init` and `sha224_init`. They own writes to the hash words and byte
+count of their contexts. They have real callers in `lib/crypto/sha256.c` and
+`fs/verity/hash_algs.c`. Both have closed emitted graphs in WK's last complete
+table: [selection](selection.csv). Neither needs a native callee.
+
+The pair keeps the initial experiment small: two related exports, two live
+104-byte objects, no allocation, pointer fields, sleeping or source
+registrations. This permits runtime work independently of the remaining
+compiler failures. Layout migration must still cover every affected user;
+the pair's admission does not establish that larger set.
+
+Run the focused differential, without starting a whole-image batch:
+
+```sh
+python3 experiments/rt-component-runtime/sha-init/run.py --out results/NEW-RUN
+```
+
+The C test entry calls unchanged functions selected from canonical Linux IR.
+The project's C++ import checker, component preparation and LLVM passes build
+one BPF object; its members are subprograms. Python only builds and reports.
+The C++ controller runs native source in one KVM boot and verified eBPF in
+another. It is test transport, not a native component runtime.
+
+[Step 1 analysis](analysis.md), [results](results.csv),
+[attempts](attempts.csv). Loading, linking independently compiled components,
+in-flight switching, effect inverses and joint layout publication follow in
+that order. This step supplies no live Linux entry replacement or OS boot claim.
