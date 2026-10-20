@@ -36,3 +36,5 @@ For every expected negative, distinguish source/BTF preparation, actual verifier
 ## Related lessons
 
 [Typed-store read facts](typed-store-read-facts.md), [global verdict attribution](global-verification-attribution.md), [partial stock cohorts](partial-stock-cohort-scope.md), [configured BTF layouts](configured-btf-layout-cohort.md).
+
+The [October20 RT private-copy test/CSV](../../experiments/rt-live/shared-cow-views-20261020/analysis.md) first stopped in native Linux at `madvise`, before timed page work. Two later boots on the exact retained image return ENOSYS (38). The final test discards/refills its private page through the selected mmap/munmap entries and passes 13,120 value checks across six workload boots. The earlier failures remain separate from verifier results; no kernel configuration or verifier check changed.

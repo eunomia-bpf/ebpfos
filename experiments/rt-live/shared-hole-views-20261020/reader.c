@@ -55,11 +55,17 @@ static int audit_holes(void)
  printf("windows,participants,values,errors\n%u,2,%u,%d\n",n,n*2,errors);
  if(munmap(windows,4096))return 144;return errors?145:0;
 }
-int __wrap_execv(const char *path,char *const argv[])
+#ifndef RT_HOLE_EXEC
+#define RT_HOLE_EXEC __wrap_execv
+#endif
+int RT_HOLE_EXEC(const char *path,char *const argv[])
 {
  if(getenv("RT_PAGE_READER")){int error=holes();if(error)_exit(error);}
  return retained_page_exec(path,argv);
 }
 extern int __real_main(int,char **);
-int __wrap_main(int argc,char **argv)
+#ifndef RT_HOLE_MAIN
+#define RT_HOLE_MAIN __wrap_main
+#endif
+int RT_HOLE_MAIN(int argc,char **argv)
 {return argc==2&&!strcmp(argv[1],"--hole-audit")?audit_holes():__real_main(argc,argv);}

@@ -27,3 +27,5 @@ The harness recorded readiness, release, start skew and actual common intervals.
 ## Notice it early
 
 Intersect actual worker start/end intervals before calling a result concurrent. Retain per-worker observations and compare launch protocols explicitly; CPU pinning alone supplies no overlap evidence.
+
+The [October20 RT private/shared mapping run/CSV](../../experiments/rt-live/shared-cow-views-20261020/analysis.md) needed the opposite timing condition: a manual feature diagnostic started while the last pricing guest was still active. The pair remains under `priced-2-refill/`, excluded from benefit comparisons; its isolated replacement gives 43.66% gain after 44.47% in the first pair. The replay script now places the diagnostic after all pricing pairs. A gap between guest processes does not establish that the paired run has finished.
