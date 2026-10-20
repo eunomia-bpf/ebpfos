@@ -47,6 +47,9 @@ static int locked_views(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint
   LOCKED_CHECK("original new private",newprivate[j]==wanted(sequence,j)+(j==slot?52000:51000));
  }
  atomic_fetch_or(&w->checked,1U<<slot);if(wait_bits(&w->checked,3))return 241;
+#ifdef RT_LOCKED_FORK
+ if(!errors){int forked=RT_LOCKED_FORK(source,moved,oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);if(forked)return forked;}
+#endif
  LOCKED_CHECK("unlock shared page",munlock(source[0],4096)==0);
  LOCKED_CHECK("one page remains accounted",locked_kb()==before+4);
  LOCKED_CHECK("unlocked shared invalidation",msync(source[0],4096,MS_SYNC|MS_INVALIDATE)==0);
@@ -76,5 +79,8 @@ static int audit_locked(void)
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);
  if(munmap(all,4096))return 250;return errors?251:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LOCKED_MAIN
+#define RT_LOCKED_MAIN __wrap_main
+#endif
+int RT_LOCKED_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--locked-audit")?audit_locked():retained_fdclosed_main(argc,argv);}
