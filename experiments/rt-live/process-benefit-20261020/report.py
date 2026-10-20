@@ -14,14 +14,14 @@ def interval(values):
  samples=sorted(statistics.median(rng.choices(values,k=len(values)))for _ in range(10000))
  return samples[249],samples[9749]
 
-def report(raw,destination):
+def report(raw,destination,observed="observed"):
  output=[];all_queries=0;all_checks=0;minimum_overlap=None
  def add(kind,run='',arm='',group='',cell='',baseline='',metric='',value='',low='',high='',detail=''):
   output.append(dict(kind=kind,run=run,arm=arm,group=group,cell=cell,baseline=baseline,metric=metric,value=value,low=low,high=high,detail=detail))
- for run in ['observed','priced-1','priced-2']:
+ for run in [observed,'priced-1','priced-2']:
   root=raw/run;plan=json.loads(gzip.decompress((root/'plan.json.gz').read_bytes()));check_plan(plan,root)
-  assert ('observer.o'in plan['files'])==(run=='observed')
-  blocks=1 if run=='observed'else 32
+  assert ('observer.o'in plan['files'])==(run==observed)
+  blocks=1 if run==observed else 32
   for arm in ['native','compiled']:
    pairs=table(root,arm,'pairs.csv');assert len(pairs)==blocks*5
    groups=[table(root,arm,f'applications-{g}.csv')for g in range(2)]
@@ -48,8 +48,8 @@ def report(raw,destination):
     minimum_overlap=overlap if minimum_overlap is None else min(minimum_overlap,overlap)
    for cell in ['native','unchanged','eager','per-process','reverse']:
     values=[int(r['makespan_ns'])for r in pairs if r['cell']==cell];assert len(values)==blocks
-    for metric,value in [('median_ns',statistics.median(values)),('max_ns',max(values))]:add('joint completion',run,arm,cell=cell,metric=metric,value=value,detail='observer excluded from price'if run=='observed'else 'whole SQLite pair; selection outside timed work')
-   if run!='observed'and arm=='compiled':
+    for metric,value in [('median_ns',statistics.median(values)),('max_ns',max(values))]:add('joint completion',run,arm,cell=cell,metric=metric,value=value,detail='observer excluded from price'if run==observed else 'whole SQLite pair; selection outside timed work')
+   if run!=observed and arm=='compiled':
     for baseline in ['native','unchanged','eager']:
      mixed=sorted((r for r in pairs if r['cell']=='per-process'),key=lambda r:int(r['block']))
      uniform=sorted((r for r in pairs if r['cell']==baseline),key=lambda r:int(r['block']))
@@ -57,12 +57,12 @@ def report(raw,destination):
      gain=100*(1-statistics.median(int(r['makespan_ns'])for r in mixed)/statistics.median(int(r['makespan_ns'])for r in uniform))
      add('mixed comparison',run,arm,cell='per-process',baseline=baseline,metric='paired_ratio_median',value=statistics.median(ratios),low=low,high=high,detail=f'median completion gain {gain:.4f}%; 32 matched blocks; 95% paired bootstrap interval')
  with tempfile.TemporaryDirectory(prefix='rt-process-receipts-')as directory:
-  _,metrics=collect(raw/'observed',Path(directory))
+  _,metrics=collect(raw/observed,Path(directory))
   counts=list(csv.DictReader((Path(directory)/'task-counts.csv').open()))
-  workers={r['pid']:r['group']for group in range(2)for r in table(raw/'observed','compiled',f'applications-{group}.csv')}
+  workers={r['pid']:r['group']for group in range(2)for r in table(raw/observed,'compiled',f'applications-{group}.csv')}
   add('summary',metric='observed_worker_entries',value=sum(int(r['calls'])for r in counts if r['pid']in workers))
   for row in counts:
-   if row['pid']in workers:add('observed entry','observed','compiled',workers[row['pid']],metric=row['function']+':version'+row['version'],value=row['calls'],detail='actual selected process TID/TGID entry; removable counters')
+   if row['pid']in workers:add('observed entry',observed,'compiled',workers[row['pid']],metric=row['function']+':version'+row['version'],value=row['calls'],detail='actual selected process TID/TGID entry; removable counters')
   add('summary',metric='observed_compiled_entries',value=metrics['positive_compiled_calls'])
  for metric,value in [('kvm_boots',6),('checked_queries',all_queries),('compatibility_checks',all_checks),('minimum_overlap_ns',minimum_overlap),('new_linked_names',0)]:add('summary',metric=metric,value=value)
  destination.parent.mkdir(parents=True,exist_ok=True)

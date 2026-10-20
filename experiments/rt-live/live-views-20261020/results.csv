@@ -1,0 +1,128 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,fixed-observed,native,0,,,device:inode,3:19,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,fixed-observed,native,1,,,device:inode,3:19,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,fixed-observed,native,,native,,median_ns,365513510,,,observer excluded from price
+joint completion,fixed-observed,native,,native,,max_ns,365513510,,,observer excluded from price
+joint completion,fixed-observed,native,,unchanged,,median_ns,88848519,,,observer excluded from price
+joint completion,fixed-observed,native,,unchanged,,max_ns,88848519,,,observer excluded from price
+joint completion,fixed-observed,native,,eager,,median_ns,45978136,,,observer excluded from price
+joint completion,fixed-observed,native,,eager,,max_ns,45978136,,,observer excluded from price
+joint completion,fixed-observed,native,,per-process,,median_ns,44018780,,,observer excluded from price
+joint completion,fixed-observed,native,,per-process,,max_ns,44018780,,,observer excluded from price
+joint completion,fixed-observed,native,,reverse,,median_ns,46006387,,,observer excluded from price
+joint completion,fixed-observed,native,,reverse,,max_ns,46006387,,,observer excluded from price
+shared object,fixed-observed,compiled,0,,,device:inode,3:19,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,fixed-observed,compiled,1,,,device:inode,3:19,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,fixed-observed,compiled,,native,,median_ns,47684701,,,observer excluded from price
+joint completion,fixed-observed,compiled,,native,,max_ns,47684701,,,observer excluded from price
+joint completion,fixed-observed,compiled,,unchanged,,median_ns,43523548,,,observer excluded from price
+joint completion,fixed-observed,compiled,,unchanged,,max_ns,43523548,,,observer excluded from price
+joint completion,fixed-observed,compiled,,eager,,median_ns,207308814,,,observer excluded from price
+joint completion,fixed-observed,compiled,,eager,,max_ns,207308814,,,observer excluded from price
+joint completion,fixed-observed,compiled,,per-process,,median_ns,41822311,,,observer excluded from price
+joint completion,fixed-observed,compiled,,per-process,,max_ns,41822311,,,observer excluded from price
+joint completion,fixed-observed,compiled,,reverse,,median_ns,201555686,,,observer excluded from price
+joint completion,fixed-observed,compiled,,reverse,,max_ns,201555686,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,44213329.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,167093137,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,43083029.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,134454409,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,43405737.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,83337233,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,43836288.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,360242351,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,43972067.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,142147691,,,whole SQLite pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,42892128.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,269047112,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,42063203.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,290381106,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,200491875.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,280925558,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,40216709.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,379990604,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,197054457.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,339606351,,,whole SQLite pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.9384724624825292,0.915510061713565,0.95799663384805,median completion gain 6.2376%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.9622471211165995,0.9368851320936458,0.9820261964769958,median completion gain 4.3898%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.20097109645337008,0.1985858749378001,0.20220803627832964,median completion gain 79.9410%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,43820635.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,72351020,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,43814990.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,53405278,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,44431739.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,61062389,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,44168403.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,56328923,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,43559724.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,70116080,,,whole SQLite pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:18,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,44016567.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,59545792,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,43060451.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,84862335,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,198036174.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,227572825,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,40360637.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,55967873,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,197108874.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,220216754,,,whole SQLite pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.933898843535245,0.9173125401391955,0.9491358150750557,median completion gain 8.3058%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.9393026863832701,0.9173793283166076,0.9584442175790352,median completion gain 6.2698%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.2031361305524044,0.20001402458790107,0.20687307731868426,median completion gain 79.6196%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,observed_worker_entries,48,,,
+observed entry,fixed-observed,compiled,0,,,__x64_sys_munmap:version1,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,0,,,__x64_sys_munmap:version2,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,1,,,__x64_sys_munmap:version1,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,1,,,__x64_sys_munmap:version2,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,1,,,__x64_sys_mmap:version1,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,0,,,__x64_sys_mmap:version1,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,1,,,__x64_sys_mmap:version2,6,,,actual selected process TID/TGID entry; removable counters
+observed entry,fixed-observed,compiled,0,,,__x64_sys_mmap:version2,6,,,actual selected process TID/TGID entry; removable counters
+summary,,,,,,observed_compiled_entries,1204,,,
+summary,,,,,,kvm_boots,6,,,
+summary,,,,,,checked_queries,70200,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,11641117,,,
+summary,,,,,,new_linked_names,0,,,
+live delivery,fixed-observed,native,0,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,fixed-observed,native,1,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,fixed-observed,compiled,0,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,fixed-observed,compiled,1,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+lifetime,fixed-observed,compiled,,,,producer_handles_retired_before_work,8,,,receiver view references keep programs alive; all eight IDs absent after descendants drain
+live delivery,priced-1,native,0,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,priced-1,native,1,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,priced-1,compiled,0,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,priced-1,compiled,1,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+lifetime,priced-1,compiled,,,,producer_handles_retired_before_work,8,,,receiver view references keep programs alive; all eight IDs absent after descendants drain
+live delivery,priced-2,native,0,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,priced-2,native,1,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,priced-2,compiled,0,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+live delivery,priced-2,compiled,1,,,accepted_views,2,,,already-running group; logical policies 1/2 use newly linked slots 3/4
+lifetime,priced-2,compiled,,,,producer_handles_retired_before_work,8,,,receiver view references keep programs alive; all eight IDs absent after descendants drain
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_mmap:version3,134,,,actual child 72; parent 63
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_munmap:version4,8,,,actual child 73; parent 62
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_munmap:version3,8,,,actual child 68; parent 62
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_mmap:version4,42,,,actual child 73; parent 62
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_mmap:version3,42,,,actual child 68; parent 62
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_munmap:version3,8,,,actual child 74; parent 62
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_munmap:version4,100,,,actual child 71; parent 63
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_munmap:version4,8,,,actual child 70; parent 62
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_mmap:version4,42,,,actual child 70; parent 62
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_mmap:version4,134,,,actual child 75; parent 63
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_mmap:version4,134,,,actual child 71; parent 63
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_munmap:version4,100,,,actual child 75; parent 63
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_mmap:version3,134,,,actual child 69; parent 63
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_munmap:version3,100,,,actual child 72; parent 63
+CLI descendant,fixed-observed,compiled,0,,,__x64_sys_mmap:version3,42,,,actual child 74; parent 62
+CLI descendant,fixed-observed,compiled,1,,,__x64_sys_munmap:version3,100,,,actual child 69; parent 63
+summary,,,,,,CLI_descendant_entries,1136,,,
+earlier failure,observed,,,,,differential,"[{""children_drained"":true,""errno"":-71,""inherited_views"":[{""bindings"":[],""history"":0},{""bindings"":[{""candidate"":0,""function"":""__x64_sys_mmap"",""version"":1},{""candidate"":1,""function"":""__x64_sys_munmap"",""version"":1}],""history"":1},{""bindings"":[{""candidate"":2,""function"":""__x64_sys_mmap"",""version"":2},{""candidate"":3,""function"":""__x64_sys_munmap"",""version"":2}],""history"":2}],""op"":""spawn"",""pid"":59,""reason"":""workload_not_ready"",""released_offer_leases"":0,""retained_offer_leases"":0,""stdout"":""/output/workload.stdout"",""wait_status"":1536},{""errno"":-2,""op"":""join""}]",,,worker failed before readiness; original cause not isolated; controlled descriptor bug reported separately
+earlier failure,rebuilt,,,,,differential,"[{""children_drained"":false,""errno"":0,""inherited_views"":[{""bindings"":[],""history"":0},{""bindings"":[{""candidate"":0,""function"":""__x64_sys_mmap"",""version"":1},{""candidate"":1,""function"":""__x64_sys_munmap"",""version"":1}],""history"":1},{""bindings"":[{""candidate"":2,""function"":""__x64_sys_mmap"",""version"":2},{""candidate"":3,""function"":""__x64_sys_munmap"",""version"":2}],""history"":2}],""op"":""spawn"",""pid"":59,""ready"":true,""stdout"":""/output/workload.stdout"",""view_channel"":true},{""children_drained"":true,""errno"":0,""op"":""join"",""pid"":59,""released_offer_leases"":0,""retained_offer_leases"":0,""stdout"":""/output/workload.stdout"",""wait_status"":0}]",,,worker failed before readiness; original cause not isolated; controlled descriptor bug reported separately
