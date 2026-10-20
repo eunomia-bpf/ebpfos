@@ -10,6 +10,12 @@ auto enter=[&](){auto ticket=invoke(7);if(ticket<=0)_exit(15);expect(invoke(8,0,
 auto leave=[&](unsigned long long ticket){expect(invoke(8,0,ticket,EBPFOS_EXECUTING,0),0,"actual return");};
 auto call=[&](rt_sha_bound_request &request){if(compiled){bpf_test_run_opts r={};r.sz=sizeof(r);r.ctx_in=&request;r.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(target,&r)||r.retval)_exit(16);}else if(variant==1?native_sha_bound_entry1(&request):native_sha_bound_entry2(&request))_exit(16);};
 unsigned requests=0,held_calls=0;
+#ifdef RT_SHA_EFFECTS
+unsigned long long previous_epoch=0;
+std::ofstream effects("/output/effects.csv");
+effects<<"trial,event,phase,applied,bound,recovery,epoch,owner0,target0,incarnation0,owner1,target1,incarnation1\n";
+auto effect_state=[&](unsigned trial,const char *event){read();auto &c=state.domain.exports.cells;effects<<trial<<','<<event<<','<<state.ledger.state<<','<<state.ledger.applied<<','<<state.domain.bound<<','<<state.domain.recovery<<','<<state.domain.registration_epoch<<','<<c[0].owner<<','<<c[0].target<<','<<c[0].incarnation<<','<<c[1].owner<<','<<c[1].target<<','<<c[1].incarnation<<'\n';};
+#endif
 printf("phase,call,before,after,state_bytes\n");
 auto output=[&](unsigned phase,const rt_sha_bound_request &request){
  rt_sha_state result={};if(compiled){if(bpf_map_lookup_elem(owned,&key,&result))_exit(16);}else result=native_sha_owned;
@@ -46,16 +52,42 @@ for(unsigned trial=0;trial<8;++trial)for(unsigned direction=0;direction<2;++dire
  while(!read_hold().entered){if(returned || std::chrono::steady_clock::now()>deadline)_exit(17);std::this_thread::yield();}
  auto closed=std::chrono::steady_clock::now();expect(invoke(5),0,"close admission");
  expect(invoke(6),-EBUSY,"held call blocks drain");
- auto handle=state.candidate_reference.handle;
- expect(invoke(direction?3:2,0,handle),-EBUSY,"held call blocks direct patch");
+ auto handle=state.candidate_reference.handle,epoch=state.domain.registration_epoch;
+ expect(invoke(direction?3:2,0,direction?epoch:handle),-EBUSY,"held call blocks direct patch");
  expect(invoke(7,1),-EAGAIN,"closed late entry");
  set_hold(true);worker.join();failures+=read_hold().timed_out;leave(ticket);output(trial*10+3+direction,request);++held_calls;
  expect(invoke(6),0,"returned call drains");
- if(direction){expect(invoke(3,0,handle+1),-ESTALE,"old inverse cannot remove current binding");expect(invoke(6),0,"scan after inverse refusal");}
- auto start=std::chrono::steady_clock::now();expect(invoke(direction?3:2,0,handle),0,"closed drained publication");auto done=std::chrono::steady_clock::now();
+ if(direction){expect(invoke(3,0,epoch+1),-ESTALE,"wrong epoch cannot remove current binding");expect(invoke(6),0,"scan after inverse refusal");}
+#ifdef RT_SHA_EFFECTS
+ if(!direction){
+  expect(invoke(1),0,"prepare current publication journal");
+  state.ledger.records[1].before.target^=1;write();expect(invoke(2),-ESTALE,"second export reverses first");
+  effect_state(trial,"partial_rollback");for(auto &cell:state.domain.exports.cells)failures+=cell.owner || cell.target || cell.incarnation;
+  expect(invoke(1),0,"prepare new export journal");expect(invoke(6),0,"scan after partial rollback");
+  auto target_fd=state.domain.target_fd;state.domain.target_fd=~0U;write();expect(invoke(2),-EBADF,"kernel attach failure reverses export metadata");
+  effect_state(trial,"kernel_refusal");for(auto &cell:state.domain.exports.cells)failures+=cell.owner || cell.target || cell.incarnation;
+  state.domain.target_fd=target_fd;write();expect(invoke(1),0,"prepare after kernel refusal");expect(invoke(6),0,"scan after kernel refusal");
+ }else{
+  if(previous_epoch){expect(invoke(3,0,previous_epoch),-ESTALE,"past publication of same code cannot remove new registration");expect(invoke(6),0,"scan after old registration refusal");}
+  auto target_value=state.domain.exports.cells[1].target;state.domain.exports.cells[1].target^=1;write();
+  expect(invoke(3,0,epoch),-ESTALE,"inverse refuses changed current effect");effect_state(trial,"inverse_refused");
+  failures+=!state.domain.binding.closed || !state.domain.bound || !state.domain.recovery;
+  expect(invoke(7,1),-EAGAIN,"failed inverse retains entry exclusion");
+  state.domain.exports.cells[1].target=target_value;write();expect(invoke(6),0,"scan after inverse repair");previous_epoch=epoch;
+ }
+#endif
+ auto start=std::chrono::steady_clock::now();expect(invoke(direction?3:2,0,direction?epoch:handle),0,"closed drained publication");auto done=std::chrono::steady_clock::now();
  unsigned next=direction?1:2;timings<<trial<<','<<variant<<','<<next<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(done-start).count()<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(done-closed).count()<<'\n';variant=next;
  if(!trial)dump_code(direction?"restored":"bound");
+#ifdef RT_SHA_EFFECTS
+ effect_state(trial,direction?"removed":"published");
+ if(direction)for(auto &cell:state.domain.exports.cells)failures+=cell.owner || cell.target || cell.incarnation;
+ else failures+=state.ledger.applied!=2 || state.ledger.state!=EBPFOS_EFFECT_PUBLISHED;
+#endif
 }
 expect(invoke(4,0,state.candidate_reference.handle),0,"unbound candidate release");
 std::ofstream("/output/results.csv")<<"requests,linux_initializers,benchmark_calls,held_calls,publications,held_patch_refusals,late_entry_refusals,stale_inverse_refusals,failures\n"<<requests<<','<<requests*2<<",1048576,"<<held_calls<<",16,16,16,8,"<<failures<<'\n';
+#ifdef RT_SHA_EFFECTS
+std::ofstream("/output/effect-results.csv")<<"export_records_per_publication,published_ledgers,partial_rollbacks,kernel_refusal_rollbacks,past_incarnation_refusals,inverse_refusals,inverse_recoveries,source_timer_work_callback_registrations,failures\n2,8,8,8,7,8,8,0,"<<failures<<'\n';
+#endif
 bpf_object__close(provider);if(manager)bpf_object__close(manager);bpf_object__close(base);return failures?18:0;

@@ -26,10 +26,18 @@ int rt_sha_manager(struct rt_sha_command *command)
 #endif
   );
   if(!result)result=ebpfos_link_finish(&s->selection);
+#ifdef RT_SHA_EFFECTS
+  if(!result)result=ebpfos_effect_begin(&s->ledger,s->candidate_reference.handle,2);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&s->ledger,&s->domain.exports,i,s->candidate_reference.handle);
+#endif
   break;
  case 2:
 #ifdef RT_SHA_SWITCH
+#ifdef RT_SHA_EFFECTS
+  result=ebpfos_extension_publish_effects(&s->domain,&s->scan,&s->selection,&s->registration);break;
+#else
   result=ebpfos_extension_publish(&s->domain,&s->scan,&s->selection,&s->candidate_reference);break;
+#endif
 #else
   if(s->selection.error){result=s->selection.error;break;}
   if(!s->selection.finished || s->selection.selected!=(unsigned)s->program_fd){result=-22;break;}
@@ -38,7 +46,11 @@ int rt_sha_manager(struct rt_sha_command *command)
   break;
 #endif
 #ifdef RT_SHA_SWITCH
+#ifdef RT_SHA_EFFECTS
+ case 3:result=ebpfos_extension_restore_effects(&s->domain,&s->scan,&s->registration,command->expected);break;
+#else
  case 3:result=ebpfos_extension_restore(&s->domain,&s->scan,&s->candidate_reference,command->expected);break;
+#endif
  case 4:result=ebpfos_program_reference_release(&s->domain.inventory,&s->domain.binding,&s->scan,&s->candidate_reference,command->expected);break;
  case 5:result=ebpfos_execution_close(&s->domain.inventory,&s->domain.binding);break;
  case 6:{

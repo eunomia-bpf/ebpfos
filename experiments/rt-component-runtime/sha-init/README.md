@@ -52,3 +52,14 @@ python3 experiments/rt-component-runtime/sha-init/run_bound.py --switch --out re
 [latency](switch-timings.csv), [ordinary batches](switch-benchmarks.csv),
 [code changes](switch-code.csv). The stock function-replacement path retains
 a measured 0.459 ns median difference here; zero overhead is not claimed.
+
+Step 4 connects the existing export ledger to the actual direct-code link,
+including rollback, inverse refusal/recovery and stale publication epochs:
+
+```sh
+python3 experiments/rt-component-runtime/sha-init/run_bound.py --effects --out results/NEW-RUN
+```
+
+[Effect analysis](effects-analysis.md), [counts](effects-results.csv),
+[ledger](effects-ledger.csv). The selected source functions register no
+timers, work or callbacks; those source effect families remain unestablished.

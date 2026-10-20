@@ -20,7 +20,14 @@ struct rt_sha_manager_state {
  int program_fd,link_fd;
 #ifdef RT_SHA_SWITCH
  struct ebpfos_program_owner owner;
+#ifdef RT_SHA_EFFECTS
+ union {
+  struct ebpfos_extension_registration registration;
+  struct {struct ebpfos_program_reference candidate_reference;struct ebpfos_effect_ledger ledger;};
+ };
+#else
  struct ebpfos_program_reference candidate_reference;
+#endif
  struct ebpfos_extension_domain domain;
  struct ebpfos_execution_slot slots[2];
  struct ebpfos_drain_scan scan;

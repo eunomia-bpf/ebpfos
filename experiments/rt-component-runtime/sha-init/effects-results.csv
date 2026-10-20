@@ -1,0 +1,3 @@
+mode,export_records_per_publication,published_ledgers,partial_rollbacks,kernel_refusal_rollbacks,past_incarnation_refusals,inverse_refusals,inverse_recoveries,source_timer_work_callback_registrations,failures
+native,2,8,8,8,7,8,8,0,0
+compiled,2,8,8,8,7,8,8,0,0

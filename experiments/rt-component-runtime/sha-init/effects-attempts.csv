@@ -1,0 +1,5 @@
+raw,boots,outcome
+results/rt-sha-effects-20261020-01,2,native passes; compiled generated callback argument UNKNOWN; no compiled source execution
+results/rt-sha-effects-20261020-02,2,source unroll directives incomplete; same compiled callback refusal; directives removed
+results/rt-sha-effects-20261020-03,2,retain bounded runtime loops for stock verification; all effects and source checks pass
+results/rt-sha-effects-regression-20261020-01,2,previous code-only switching path passes with epoch-scoped inverse
