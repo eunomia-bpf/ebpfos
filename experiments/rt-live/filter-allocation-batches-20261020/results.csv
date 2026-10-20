@@ -1,0 +1,38 @@
+check,value,unit,evidence
+bloom_map_alloc_check,emitted,prepared_for_current_image,results/rt-filter-allocation-batches-20261020-01/prepare/functions.json.gz
+queue_stack_map_alloc_check,native,native-entry: no_entry_trace_site,results/rt-filter-allocation-batches-20261020-01/prepare/functions.json.gz
+bloom_map_check_btf,emitted,prepared_for_current_image,results/rt-filter-allocation-batches-20261020-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/commands.jsonl.gz
+native_bloom_controls,128,cases;64_accept;8_E2BIG;56_EINVAL;16_accept_with_BTF,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/native/maps.csv.gz
+maps_first,128,native_matching_cases,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/maps-first.csv.gz
+maps_restored,128,native_matching_cases,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/maps-restored.csv.gz
+host-native_bloom_controls,128,cases;64_accept;8_E2BIG;56_EINVAL;16_accept_with_BTF,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/native/host-maps.csv.gz
+host-maps_first,128,native_matching_cases,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/host-maps-first.csv.gz
+host-maps_restored,128,native_matching_cases,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/host-maps-restored.csv.gz
+bloom_map_alloc_check,480,actual_published_entry_calls,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts.csv.gz
+bloom_map_check_btf,64,actual_published_entry_calls,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts.csv.gz
+command_3_bloom_map_alloc_check,120,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_bloom_map_check_btf,16,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_bloom_map_alloc_check,120,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_bloom_map_check_btf,16,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_bloom_map_alloc_check,120,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_bloom_map_check_btf,16,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_bloom_map_alloc_check,120,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_bloom_map_check_btf,16,actual_workload_entry_calls; other_rejections_may_precede_this_check,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/link-journal.csv.gz
+bloom_map_alloc_check,19,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/candidate5.verifier.gz
+bloom_map_check_btf,17,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/session-0/candidate7.verifier.gz
+final_native_comparisons,7,separate_native_matching_files,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/differential.json.gz
+initial_native_union_tail_failure,11,workload_exit_status; host_header_union_initializer_left_tail_unspecified,results/rt-filter-allocation-batches-20261020-01/guest-checked/native/launch.rc.gz
+intermediate_image_header_comparisons,5,separate_native_matching_files; complete_zeroing_added_afterward,results/rt-filter-allocation-batches-20261020-01/guest-uapi-checked/differential.json.gz
+host-before-zero.ll.gz,1,retained_host_compiler_diagnostic; not_execution_evidence,results/rt-filter-allocation-batches-20261020-01/host-before-zero.ll.gz
+host-after-zero.ll.gz,1,retained_host_compiler_diagnostic; not_execution_evidence,results/rt-filter-allocation-batches-20261020-01/host-after-zero.ll.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/compiled/version.gz
+kvm_boots,5,one_initial_failed_native; intermediate_pair; final_pair,results/rt-filter-allocation-batches-20261020-01/guest-zeroed-checked/differential.json.gz
