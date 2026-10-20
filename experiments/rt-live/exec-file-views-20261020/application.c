@@ -2,7 +2,10 @@
 #define RT_FORK_APPLICATION retained_fork_application
 #include "../forked-file-views-20261020/application.c"
 #undef RT_FORK_APPLICATION
-int __wrap_main(int argc,char **argv)
+#ifndef RT_EXEC_APPLICATION
+#define RT_EXEC_APPLICATION __wrap_main
+#endif
+int RT_EXEC_APPLICATION(int argc,char **argv)
 {
  if(argc<2)return 180;unsigned blocks=strtoul(argv[1],0,10),count=1+5*blocks;
  if(!blocks||count>170)return 181;
@@ -14,6 +17,9 @@ int __wrap_main(int argc,char **argv)
   if(n<0||(size_t)n>=sizeof(text)-at)return 183;at+=n;
  }
  if(setenv("RT_EXEC_FDS",text,1))return 184;
+#ifdef RT_EXEC_PREPARE
+ int prepared=RT_EXEC_PREPARE(files,count);if(prepared)return prepared;
+#endif
  int result=retained_fork_application(argc,argv);if(result)return result;
  FILE*details=fopen("/output/exec-files.csv","w");if(!details)return 185;
  fputs("sequence,device,inode,bytes,first0,first1,errors\n",details);unsigned errors=0;

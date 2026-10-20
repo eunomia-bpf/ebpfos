@@ -132,7 +132,13 @@ static int audit_exec(void)
  printf("windows,participants,stages,errors\n%u,4,6,%d\n",count,errors);
  if(munmap(all,4096))return 146;return errors?147:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_EXEC_EXEC
+#define RT_EXEC_EXEC __wrap_execv
+#endif
+int RT_EXEC_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=exec_views();if(error)_exit(error);}return retained_fork_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_EXEC_MAIN
+#define RT_EXEC_MAIN __wrap_main
+#endif
+int RT_EXEC_MAIN(int argc,char**argv)
 {if(argc==6&&!strcmp(argv[1],"--exec-writer"))return exec_writer(argv);return argc==2&&!strcmp(argv[1],"--exec-audit")?audit_exec():retained_fork_main(argc,argv);}
