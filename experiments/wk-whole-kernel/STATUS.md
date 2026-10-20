@@ -21,26 +21,26 @@ Secondary cuts (intersections of the whole-image union):
 [One named union](linked-coverage/analysis.md):RT2,481 +1226 distinct scoped lane names;scheduler +29 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
-Open-boundary whole image: **2,078 own admitted /3,923 compiled /6,464 completed of20,965**;14,501 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
+Open-boundary whole image: **2,179 own admitted /4,170 compiled /6,976 completed of20,965**;13,989 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
-unverified: hint-able 759 / not hint-able 1,023 / unknown 63; hint ceiling 759 additional (conditional upper bound; later stops censored; 6,464/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
+unverified: hint-able 821 / not hint-able 1,098 / unknown 72; hint ceiling 821 additional (conditional upper bound; later stops censored; 6,976/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
 
 **Last full census:** 11,229 compiled / 4,643 own admitted / 4,570 complete loads; own +46/−75 and complete +53/−77 versus its predecessor. [All 20,965 matched verdicts and loss owners](open-image/wk-open-image-20261019T033119Z/delta/analysis.md).
 
 Current emitted closure: [prefix artifact audit](open-image/wk-open-image-20261019T194106Z/closure-prefix/analysis.md):693 closures/4864 measured names;693 exact reuse,0newKVM/links. Matched prefix 693→693 (+0/−0). Source andlinked-artifact closure unproved;prior full1599 isdifferent population.
 
-[P9 epoch delta](open-image/wk-open-image-20261019T194106Z/delta/analysis.md): **Current epoch prefix: 6,464/20,965;3,923 compiled/2,078 own/2,065 complete loads.** Matched compiled +0;own +16/−2,complete +17/−2;817 position changes. Scheduler logic +0/−0;trace wrappers +1/−0. [Losses/stops/owners](open-image/wk-open-image-20261019T194106Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 14,501 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T194106Z/delta/cache-use.csv):1,861 reused/2,062 fresh verdicts;0 stop before load.
+[P9 epoch delta](open-image/wk-open-image-20261019T194106Z/delta/analysis.md): **Current epoch prefix: 6,976/20,965;4,170 compiled/2,179 own/2,165 complete loads.** Matched compiled +0;own +16/−2,complete +17/−2;889 position changes. Scheduler logic +0/−0;trace wrappers +1/−0. [Losses/stops/owners](open-image/wk-open-image-20261019T194106Z/delta/regressions.csv). Recipes differ,not isolated rule effects. Same aa8331 image,4CPU/4GiB,1M budget;inherited2048 subprogram cap versus upstream256. 13,989 pending,excluded from losses. [P9 load use](open-image/wk-open-image-20261019T194106Z/delta/cache-use.csv):1,950 reused/2,220 fresh verdicts;0 stop before load.
 
-[Current complete-object first causes](open-image/wk-open-image-20261019T194106Z/delta/complete-first-causes.csv),4,399 measured failures;ranked by normalized cause;idioms only a breakdown:
+[Current complete-object first causes](open-image/wk-open-image-20261019T194106Z/delta/complete-first-causes.csv),4,811 measured failures;ranked by normalized cause;idioms only a breakdown:
 
 | Cause | Functions | Owner |
 |---|---:|---|
-| Missing checked outside-original binding | 1226 | P |
-| Source/native FUNC_PROTO ABI mismatch | 873 | P |
-| Native pointee restriction | 359 | V |
-| Live allocation lacks kernel storage | 299 | U |
-| Reference/trust obligation | 275 | U |
-| Native reference size unavailable | 134 | V |
+| Missing checked outside-original binding | 1369 | P |
+| Source/native FUNC_PROTO ABI mismatch | 927 | P |
+| Native pointee restriction | 374 | V |
+| Live allocation lacks kernel storage | 356 | U |
+| Reference/trust obligation | 305 | U |
+| Native reference size unavailable | 145 | V |
 | Inline asm | 73 | P |
 | Unimplemented opcode | 0 | U |
 | Dependency not compiled | 0 | P/U/V/SC (callees) |
@@ -49,7 +49,7 @@ Dependency0 is the open-boundary recipe. [Source-only callee ranking](../../docs
 
 **Admission losses:** pinned epoch retains2 inode wrapperPC25 stops(V/P). [V’s exact-object scoped recovery](../eval/admission-losses-20261019/analysis.md):2/2 admit,768 capable calls;privilegedunwitnessed. Both names already linked,0newnames;no backfilled full-epoch recovery.
 
-**BusyBox:** 347/1,012 measured;266 compiled/98 own/98 complete loads,declared-native calls satisfied. **Own +0/−0;complete +0/−0.** Past classes: none;1 cause/93 position changes. [Each first stop](open-image/wk-open-image-20261019T194106Z/delta/functions-01.csv);[crossings](open-image/wk-open-image-20261019T194106Z/delta/admitted-past-class.csv). 80% target810;linked counts above;entry withdrawal remains separate.
+**BusyBox:** 360/1,012 measured;276 compiled/106 own/106 complete loads,declared-native calls satisfied. **Own +0/−0;complete +0/−0.** Past classes: none;1 cause/95 position changes. [Each first stop](open-image/wk-open-image-20261019T194106Z/delta/functions-01.csv);[crossings](open-image/wk-open-image-20261019T194106Z/delta/admitted-past-class.csv). 80% target810;linked counts above;entry withdrawal remains separate.
 
 **Main usefulness:** [Loop and all applications](../eval/usefulness-main/RESULTS.md): global memory policy35.817%,48/48 wins,kept5000;14.697s current charge/32.008s credit,61.844s cumulative round charge unrepaid. Packaged SQLite process loop6.754–9.213%,0/3keeps;30000 future pairs native;248.446–251.041s charge/21.673–28.905s credit. CPython accounting12.6–15.8%,0/3keeps;3072 future jobs native. Private inner-helper process selection andbroad profitable deployment remain open.
 

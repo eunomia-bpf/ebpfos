@@ -4,3 +4,4 @@ CPython provided credential client,3,0,0,0,3,1024,jobs,6624,8393,0
 Packaged GNU id CLI,3,0,3,3,3,1024,jobs,,,3
 Packaged Git CLI,3,0,3,3,3,256,jobs,4193739,4193739,2
 Packaged SQLite CLI 8scan/100lookup,3,0,0,3,3,10000,pairs,85955,115834,0
+Packaged SQLite CLI 32scan/100lookup,2,0,0,0,2,10000,pairs,160763,204099,0

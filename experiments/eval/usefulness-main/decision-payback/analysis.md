@@ -1,6 +1,6 @@
 # Fixed decision costs and implied payback
 
-This is arithmetic over committed KVM extracts at `f90df8e5da67ea08b91146a7ffdac1f3dd52458f`, not another execution or proposal. [Every decision](decisions.csv) retains its actual gain, consistency gate, charged cost, projected credit and fixed horizon;[families](families.csv) keep jobs and two-CLI pairs separate. All14 original keep/rollback outcomes reproduce. Missing/interrupted primary prices supply no row.
+This is arithmetic over committed KVM extracts at `39ade87fca4c938190e31d00d540688dab3cec2d`, not another execution or proposal. [Every decision](decisions.csv) retains its actual gain, consistency gate, charged cost, projected credit and fixed horizon;[families](families.csv) keep jobs and two-CLI pairs separate. All16 original keep/rollback outcomes reproduce. Missing/interrupted primary prices supply no row.
 
 | Application | Measured keeps/decisions | Fixed horizon | Linear minimum horizon at observed positive credit rate |
 |---|---:|---:|---|
@@ -9,6 +9,7 @@ This is arithmetic over committed KVM extracts at `f90df8e5da67ea08b91146a7ffdac
 | Packaged GNU id CLI | 0/3 | 1024 jobs | no positive measured credit |
 | Packaged Git CLI | 0/3 | 256 jobs | 4193739–4193739 |
 | Packaged SQLite CLI 8scan/100lookup | 0/3 | 10000 pairs | 85955–115834 |
+| Packaged SQLite CLI 32scan/100lookup | 0/2 | 10000 pairs | 160763–204099 |
 
 For charge C, declared horizon H and projected credit P>0, the smallest integer N satisfying N×P/H>C is floor(C×H/P)+1. [Readback](readback.csv) checks both sides of that strict boundary with exact rational arithmetic. P=0 has no finite positive-rate estimate. This is a constant-rate linear extrapolation from qualification,not an executed future horizon, permission to change a decision, or an estimate of net research profit. Noise, allocation history, amortization exclusions and later costs remain those of each source report. Gain and consistency can still fail independently even if this extrapolated cost boundary were reached.
 

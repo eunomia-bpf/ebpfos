@@ -90,3 +90,5 @@ Prices are complete paired application windows;[ordinary mapping cycles](ordinar
 
 
 The initial owned shared-document publication failed on a blank line at EOF afterall22 scientific tables hadreplayed. [Publication recovery](publication-recovery.csv) retains the actual compressed failure at `results/wk-sqlite-scan-heavy-agent-20261019T202539Z/publication-whitespace-failure.log.gz`;standard Git checks normalized blob-backed patches in a disposable private index. Both primary prices,all failed controls andthe original9507.383s through-replay clock remain;0compiler/KVM reruns ordecision/horizon changes. This ispublication recovery,not a new failed application copy.
+
+After exact origin/main readback ofall 60 analyses/key CSV parts,[retirement](retirement.csv) removes the finished build/raw. Earlier packed replay isnow historical;fresh raw replay isunavailable. Canonical assets,two full corpora andthe active census remain. Allocated path bytes arenot net storage reclamation.

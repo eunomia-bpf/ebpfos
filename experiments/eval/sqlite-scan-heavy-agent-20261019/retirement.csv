@@ -1,0 +1,3 @@
+path,kind,regular_files,allocated_regular_file_path_bytes,scope
+.build/wk-whole-kernel/wk-sqlite-scan-heavy-agent-20261019T202539Z,finished scoped build;all analyses/key CSVs pushed;derived archive checked,3441,262561792,"allocated path bytes,not unique storage or net reclamation"
+results/wk-sqlite-scan-heavy-agent-20261019T202539Z,finished scoped raw;all analyses/key CSVs pushed;packed replay checked,348,24977408,"allocated path bytes,not unique storage or net reclamation"
