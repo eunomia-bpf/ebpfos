@@ -1,0 +1,2 @@
+caption,analysis,results
+"Hook-free SHA: two original initializers through one linked export; 256-call export cost 4.652–4.961ns/initializer including dispatch/counter/loop. Request gain 20.40–23.43% at 256; 64-call requests are slower. Inlining keeps 0/2; 2,000 future compiled requests retain the original. Packaged applications, pure body and binding costs remain unmeasured.",experiments/eval/hook-free-sha-20261020/analysis.md,experiments/eval/hook-free-sha-20261020/results.csv

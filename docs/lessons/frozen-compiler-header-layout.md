@@ -1244,3 +1244,5 @@ complete retained runtime include/uapi tree for both compared applications;
 keep the failed command and distinguish those build headers from the running
 image. The subsequent four KVM boots test lease ownership,not an ABI/layout or
 source-admission gain from changing that include path.
+
+The [October20 hook-free export measurement](../../experiments/eval/hook-free-sha-20261020/analysis.md) finds two preparation failures before KVM: RT’s compact source archive omits its still-retained helper executables, and a C++ controller needs an explicit struct tag because the Linux-style global has the same name. The measured build snapshots the retained small tools and matching header directory, borrowing canonical images in place; all four later native/compiled guests pass. Both failed preparations remain compressed and enter the charged prefix as explicit filesystem lower bounds.

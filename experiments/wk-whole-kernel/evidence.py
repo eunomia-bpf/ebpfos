@@ -61,7 +61,7 @@ def metadata(results, source):
                 for name in names if name in archive.getnames()}
 
 
-def render(name, data):
+def detailed_render(name, data):
     if 'summary.json.gz' not in data:
         progress=data.get('progress.json.gz',{})
         failure=data.get('batch-failure.json.gz',data.get('single-pass-interrupted.json.gz'))
@@ -237,7 +237,12 @@ def render(name, data):
         row('BusyBox trace coverage','percent',busybox['percent'],'percent')
         for callee in busybox['blocking_callees'][:10]:
             row('BusyBox path blocker (overlapping sets)',callee['callee'],callee['functions'])
-    for cluster in page_clusters(summary.get('clusters',[])):row('normalized cause',cluster['cause'],cluster['functions'])
+    shown = (summary.get('clusters',[])[:20] if summary.get('verifier_limitation')
+             and not identity.get('kernel_build') else page_clusters(summary.get('clusters',[])))
+    for cluster in shown:
+        row('normalized cause',cluster['cause'],cluster['functions'])
+        row('cause owner',cluster['cause'],cluster.get('owner',''),'lane')
+        row('cause examples',cluster['cause'],'; '.join(cluster.get('examples',[])[:3]),'examples')
     for callee in summary.get('blocking_callees',[])[:10]:row('blocking callee (overlapping sets)',callee['callee'],callee['functions'])
     for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')
     incremental = summary.get('incremental',{})
@@ -396,6 +401,20 @@ def render(name, data):
         'generated objects/units and published full raw logs. Compressed cache '
         'inputs and compact historical comparisons remain.\n')
     return text, output.getvalue()
+
+
+def render(name, data):
+    text, table = detailed_render(name, data)
+    summary = data.get('summary.json.gz', {})
+    if summary.get('verifier_limitation') and not data.get('identity.json.gz', {}).get('kernel_build'):
+        text = (f'{name}: {summary["compiled"]}/20,965 compiled, '
+                f'{summary["admitted"]}/20,965 own-body admitted and '
+                f'{summary["closure_complete"]}/20,965 closure-complete. '
+                'Every recorded callee must admit; missing bodies and open calls block closure. '
+                'The canonical custom image retains the historical 2,048-subprogram cap '
+                'versus upstream256; upstream-stock admission and all-eBPF boot/BusyBox remain unmeasured. '
+                f'[CSV]({name}.csv) retains counts and causes. Raw `{summary["raw"]}/`.\n')
+    return text, table
 
 
 def publish(results, sources, extra_paths=()):

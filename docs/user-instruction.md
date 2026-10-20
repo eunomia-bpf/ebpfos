@@ -515,3 +515,7 @@ Coordinator change, 2026-10-20:
 - Three lanes instead of five. RT: per-process versions and linking. WK: evaluation, meaning agent evolution, overhead (taking over U's RQ2 work) and the paper numbers. P: compiler and coverage. U and V stop.
 - Fresh sessions with short standing tasks, so context does not grow without bound and each run stays cheap.
 - Reports are one short paragraph plus a CSV, with one commit per verified step and no long documents.
+
+## WK evaluation takeover (2026-10-20)
+
+> Continue your lane task. WK: the evaluation. (1) Agent evolution on hook-free linked components, with measured application benefit. (2) Overhead at scale: per-call cost of witnessed functions and end-to-end workloads against native; U's RQ2 work is now yours. (3) Keep the STATUS headline current, at most one commit every 30 minutes. Rules: keep every report to one short paragraph plus a CSV. One commit per verified step. No long documents. Do not re-read large files you have already summarized.

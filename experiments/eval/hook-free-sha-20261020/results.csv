@@ -1,0 +1,51 @@
+kind,repeat,phase,function,batch,samples,native_ns_per_call,compiled_ns_per_call,native_job_ns,compiled_job_ns,job_gain_percent,scope,keep,future_jobs,setup_seconds,projected_credit_seconds,clock_ns,metric,value
+price,1,base,sha256_init,64,32,9.21875,6.40625,680.0,1030.5,-51.54411764705882,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,base,sha256_init,256,32,8.91015625,5.9375,2371.0,2140.5,9.721636440320536,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,base,sha224_init,64,32,9.21875,6.25,690.0,1010.0,-46.376811594202906,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,base,sha224_init,256,32,8.91015625,5.8984375,2371.0,2126.0,10.333192745676934,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,unchanged,sha256_init,64,32,9.21875,6.875,690.0,1070.0,-55.072463768115945,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,unchanged,sha256_init,256,32,8.9453125,6.486328125,2380.0,2290.0,3.7815126050420145,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,unchanged,sha224_init,64,32,9.21875,6.40625,690.0,1040.0,-50.72463768115942,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,unchanged,sha224_init,256,32,8.94921875,6.171875,2390.0,2200.0,7.949790794979084,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,proposal,sha256_init,64,32,9.21875,5.15625,690.0,950.0,-37.681159420289845,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,proposal,sha256_init,256,32,8.94921875,4.6875,2390.0,1830.0,23.43096234309623,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,proposal,sha224_init,64,32,9.2265625,5.0,690.0,940.5,-36.30434782608696,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,1,proposal,sha224_init,256,32,8.984375,4.65234375,2390.0,1830.0,23.43096234309623,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+decision,1,proposal,,,32,,,,,,fixed 5%/24-win/1000-job criterion; ratio of block medians versus best native/base reference; rejected proposal restores compiled original,0,1000,30.483205799,0.0006,,,
+clock_control,1,base,,,,,,,,,native zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,1,base,,,,,,,,,compiled zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,1,unchanged,,,,,,,,,native zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,1,unchanged,,,,,,,,,compiled zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,1,proposal,,,,,,,,,native zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,1,proposal,,,,,,,,,compiled zero-call clock bracket; no subtraction,,,,,30.0,,
+price,2,base,sha256_init,64,32,9.21875,6.40625,680.0,1020.0,-50.0,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,base,sha256_init,256,32,8.91015625,5.90234375,2371.0,2140.0,9.742724588781105,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,base,sha224_init,64,32,9.21875,6.09375,680.0,1010.0,-48.529411764705884,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,base,sha224_init,256,32,8.91015625,5.859375,2371.0,2125.5,10.35428089413749,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,unchanged,sha256_init,64,32,9.21875,6.875,680.0,1070.0,-57.35294117647059,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,unchanged,sha256_init,256,32,8.927734375,6.486328125,2375.5,2290.0,3.599242264786362,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,unchanged,sha224_init,64,32,9.21875,6.5625,680.0,1040.5,-53.01470588235293,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,unchanged,sha224_init,256,32,8.9453125,6.154296875,2380.0,2201.0,7.52100840336134,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,proposal,sha256_init,64,32,9.21875,5.3125,680.0,960.5,-41.25000000000001,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,proposal,sha256_init,256,32,8.927734375,4.9609375,2375.5,1891.0,20.395706167122707,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,proposal,sha224_init,64,32,9.21875,5.3125,680.0,960.0,-41.176470588235304,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+price,2,proposal,sha224_init,256,32,8.9296875,4.9609375,2376.0,1890.0,20.45454545454546,"export batch: loop, dispatch and owned counter included; job also includes test transport and complete-state validation",,,,,,,
+decision,2,proposal,,,32,,,,,,fixed 5%/24-win/1000-job criterion; ratio of block medians versus best native/base reference; rejected proposal restores compiled original,0,1000,53.116798484,0.00048,,,
+clock_control,2,base,,,,,,,,,native zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,2,base,,,,,,,,,compiled zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,2,unchanged,,,,,,,,,native zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,2,unchanged,,,,,,,,,compiled zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,2,proposal,,,,,,,,,native zero-call clock bracket; no subtraction,,,,,30.0,,
+clock_control,2,proposal,,,,,,,,,compiled zero-call clock bracket; no subtraction,,,,,30.0,,
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,KVM_boots,4
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,priced_requests,2304
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,complete_state_checks,6496
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,matched_native_compiled_states,1152
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,original_initializations,1318912
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,future_compiled_original_jobs,2000
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,keeps,0
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,source_subprogram_cap,2048
+count,,,,,,,,,,,four-vCPU/1-GiB aa8331 canonical L1 image; 1M verifier work limit unchanged,,,,,,upstream_subprogram_cap,256
+failed_preparation,,,,,,,,,,,results/wk-hook-free-sha-20261020-01/; retained archive omitted helper executables; filesystem lower bound charged,,,,,,KVM_boots,0
+failed_preparation,,,,,,,,,,,results/wk-hook-free-sha-20261020-02/; C++ struct tag hidden by same-named global; filesystem lower bound charged,,,,,,KVM_boots,0
+cost_scope,,,,,,,,,,,"charged values are measured current prefixes plus filesystem lower bounds, not net research profit",,,,,,excluded_costs,untimed authoring and historical compiler/source/kernel construction

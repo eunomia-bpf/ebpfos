@@ -1,5 +1,7 @@
 import unittest
-from closed_status import page
+import csv
+import io
+from closed_status import page, table
 
 
 class ClosedPage(unittest.TestCase):
@@ -16,13 +18,13 @@ class ClosedPage(unittest.TestCase):
 
     def test_twenty_largest_causes_keep_order_and_examples(self):
         text = page(self.summary(), self.identity())
-        rows = [line for line in text.splitlines() if line.startswith('| cause ')]
+        rows = [r for r in csv.DictReader(io.StringIO(table(self.summary()))) if r['scope']=='first cause']
         self.assertEqual(len(rows), 20)
-        self.assertTrue(rows[0].startswith('| cause 0 | 100 |'))
-        self.assertTrue(rows[-1].startswith('| cause 19 | 81 |'))
-        self.assertTrue(all('`first`, `second`, `third`' in row for row in rows))
-        self.assertNotIn('fourth', text)
-        self.assertLessEqual(len(text.splitlines()), 40)
+        self.assertEqual((rows[0]['metric'],rows[0]['value']),('cause 0','100'))
+        self.assertEqual((rows[-1]['metric'],rows[-1]['value']),('cause 19','81'))
+        self.assertTrue(all(row['examples']=='first; second; third' for row in rows))
+        self.assertNotIn('fourth',table(self.summary()))
+        self.assertEqual(len(text.strip().split('\n\n')),1)
         self.assertIn('per-function.jsonl.gz', text)
         self.assertNotIn('native kfunc calls satisfy', text)
 

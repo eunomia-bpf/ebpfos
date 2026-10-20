@@ -916,8 +916,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         header += ' Single-pass loop-rule timing queued after initial cache population.'
     header += '\n'
     if not identity.get('kernel_build') and not identity.get('native_set'):
-        from closed_status import page
+        from closed_status import page, table
         header = page(summary, identity, limit)
+        with gzip.open(run/'STATUS.csv.gz', 'wt') as stream:
+            stream.write(table(summary))
     else:
         from hub_board import preserve
         header = preserve(header)
@@ -926,4 +928,6 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     # reports with their own image results unless publication was requested.
     if not limit and not identity.get('kernel_build') and not identity.get('compiler_snapshot'):
         (HERE/'STATUS.md').write_text(header)
+        if (run/'STATUS.csv.gz').is_file():
+            (HERE/'STATUS.csv').write_bytes(gzip.decompress((run/'STATUS.csv.gz').read_bytes()))
     return summary

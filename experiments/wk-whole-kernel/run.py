@@ -1311,8 +1311,12 @@ def publish_status(run):
     path = 'experiments/wk-whole-kernel/STATUS.md'
     with gzip.open(run/'STATUS.md.gz', 'rt') as stream:
         (HERE/'STATUS.md').write_text(stream.read())
+    paths = [path]
+    if (run/'STATUS.csv.gz').is_file():
+        (HERE/'STATUS.csv').write_bytes(gzip.decompress((run/'STATUS.csv.gz').read_bytes()))
+        paths.append('experiments/wk-whole-kernel/STATUS.csv')
     from evidence import publish
-    return publish(ROOT/'results', [run], extra_paths=[path])
+    return publish(ROOT/'results', [run], extra_paths=paths)
 
 
 
