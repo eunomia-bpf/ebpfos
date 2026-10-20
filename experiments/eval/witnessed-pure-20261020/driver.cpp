@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false;
 static unsigned maxCount=1024;
 #include <set>
 #include <string>
@@ -88,7 +88,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  auto *count=b.CreateLoad(b.getInt32Ty(),field(0)),*seed=b.CreateLoad(b.getInt32Ty(),field(1));
  Value *clock=native?module.getOrInsertFunction("wk_native_clock",FunctionType::get(b.getInt64Ty(),false)).getCallee():ConstantExpr::getIntToPtr(b.getInt64(5),b.getPtrTy());
  auto *clockType=FunctionType::get(b.getInt64Ty(),false);
- auto *begin=b.CreateCall(clockType,clock);
+ Value *begin=outerClock?static_cast<Value *>(b.getInt64(0)):b.CreateCall(clockType,clock);
  auto *check=BasicBlock::Create(c,"check",root);
  b.CreateCondBr(b.CreateICmpUGT(count,b.getInt32(maxCount)),bad,check);
  b.SetInsertPoint(bad);b.CreateRet(b.getInt32(-22));
@@ -135,7 +135,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  index->addIncoming(next,loop);sum->addIncoming(nextSum,loop);
  b.CreateCondBr(b.CreateICmpULT(next,count),loop,done);
  b.SetInsertPoint(done);auto *result=b.CreatePHI(b.getInt64Ty(),2);result->addIncoming(b.getInt64(0),check);result->addIncoming(nextSum,loop);
- b.CreateStore(result,field(2));b.CreateStore(b.CreateSub(b.CreateCall(clockType,clock),begin),field(3));b.CreateRet(b.getInt32(0));
+ b.CreateStore(result,field(2));Value *elapsed=outerClock?static_cast<Value *>(b.getInt64(0)):b.CreateSub(b.CreateCall(clockType,clock),begin);b.CreateStore(elapsed,field(3));b.CreateRet(b.getInt32(0));
  DIBuilder debug(module);auto *file=debug.createFile("driver.cpp","experiments/eval/witnessed-pure-20261020");
  debug.createCompileUnit(dwarf::DW_LANG_C,file,"WK test driver",true,"",0);
  auto *u32=debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned),*u64=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
@@ -154,8 +154,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  return root;
 }
 int main(int argc,char **argv) {
- if(argc>4 && std::string(argv[argc-1])=="--short-counts") {maxCount=64;--argc;}
- if(argc>4 && std::string(argv[argc-1])=="--scale-counts") {maxCount=16384;--argc;}
+ while(argc>4){auto flag=std::string(argv[argc-1]);if(flag=="--short-counts")maxCount=64;else if(flag=="--scale-counts")maxCount=16384;else if(flag=="--outer-clock")outerClock=true;else break;--argc;}
  pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  tnumInputs=argc==5 && std::string(argv[4])=="--tnum-inputs";
  ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";

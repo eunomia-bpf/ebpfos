@@ -94,3 +94,32 @@ Latest Git CRC agent,decisions_completed,2,,,results/wk-git-crc-latest-agent-202
 Latest Git CRC agent,keeps,0,,,results/wk-git-crc-latest-agent-20261020-01
 Latest Git CRC agent,source_subprogram_cap,2048,,,results/wk-git-crc-latest-agent-20261020-01
 Latest Git CRC agent,upstream_subprogram_cap,256,,,results/wk-git-crc-latest-agent-20261020-01
+Tnum kernel clock control,KVM_boots,2,,,results/wk-witnessed-tnum-clock-20261020-01
+Tnum kernel clock control,timed_requests,6291456,,,results/wk-witnessed-tnum-clock-20261020-01
+Tnum kernel clock control,boundary_checks,1024,,,results/wk-witnessed-tnum-clock-20261020-01
+Tnum kernel clock control,clock_copy1,hpet,,,results/wk-witnessed-tnum-clock-20261020-01
+Tnum kernel clock control,clock_copy2,tsc,,,results/wk-witnessed-tnum-clock-20261020-01
+Tnum kernel clock control,repeat2_result,-22,,,results/wk-witnessed-tnum-clock-20261020-01
+Tnum untimed caller,KVM_boots,2,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,timed_requests,6291456,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,boundary_checks,1024,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,witnessed_priced_names,18,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,witnessed_denominator,279,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,maximum_calls,64,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,copies,2,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,blocks_per_copy,48,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,replays,4096,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,subprogram_cap,2048,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,upstream_subprogram_cap,256,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,instruction_limit,1000000,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,latest_over_older_copy1,1.2075747241115182,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,latest_over_older_copy2,1.1642153039308698,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,latest_minus_older_ns_copy1,1.9708887736002607,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,latest_minus_older_ns_copy2,1.6595891316731777,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,duplicate_IQR_low_ns,-0.35877482096354285,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,duplicate_IQR_high_ns,0.379247029622396,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,clock,tsc/tsc,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,source_slots,80,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,old_caller_slots,48,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,new_caller_slots,83,,,results/wk-witnessed-tnum-outer-20261020-02
+Tnum untimed caller,prior_rejected_clock_KVM_boots,1,,,results/wk-witnessed-tnum-outer-20261020-02

@@ -20,6 +20,7 @@ def main():
  p.add_argument('--functions',type=Path,default=HERE/'functions.txt');p.add_argument('--signal-inputs',action='store_true')
  p.add_argument('--pure-void',action='store_true');p.add_argument('--tnum-inputs',action='store_true');p.add_argument('--owned-writes',action='store_true');p.add_argument('--owned-memory',action='store_true');p.add_argument('--owned-sparse',action='store_true');p.add_argument('--report-dir',type=Path)
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
+ p.add_argument('--outer-clock',action='store_true',help='omit per-request timer reads in the measurement caller only');p.add_argument('--compile-only',action='store_true',help='retain compiled fixtures without launching the timing controller')
  p.add_argument('--short-counts',action='store_true',help='price 0/4/16/64-call windows with 4096 replays after larger-window refusals')
  p.add_argument('--scale-counts',action='store_true',help='price 0/1024/4096/16384-call windows with 16 replays; default protocol unchanged')
  a=p.parse_args();
@@ -35,6 +36,8 @@ def main():
  for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
  if a.short_counts:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(max_count=64,replays=4096);packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
+ if a.outer_clock:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context['measurement']='outer-only';packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  if a.scale_counts:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(max_count=16384,replays=16);packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  packed(out/'functions.txt.gz',a.functions.read_bytes())
@@ -59,7 +62,7 @@ def main():
   command(out,['llvm-link-18',*sorted((work/'filtered').glob('*.bc')),'-o',work/'selected.bc'],'source-link')
   command(out,[work/'export_abi',work/'selected.bc',work/'source.bc'],'source-abi')
  packed(out/'source.bc.gz',(work/'source.bc').read_bytes());drivers=work/'drivers';drivers.mkdir()
- command(out,[work/'driver',work/'source.bc',a.functions,drivers,*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--signal-inputs']if a.signal_inputs else ['--tnum-inputs']if a.tnum_inputs else []),*(['--scale-counts']if a.scale_counts else ['--short-counts']if a.short_counts else [])],'generate-drivers')
+ command(out,[work/'driver',work/'source.bc',a.functions,drivers,*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--signal-inputs']if a.signal_inputs else ['--tnum-inputs']if a.tnum_inputs else []),*(['--scale-counts']if a.scale_counts else ['--short-counts']if a.short_counts else []),*(['--outer-clock']if a.outer_clock else [])],'generate-drivers')
  with (drivers/'manifest.csv').open()as stream:rows=list(csv.DictReader(stream))
  if(out/'eligibility.csv.gz').exists():
   with gzip.open(out/'eligibility.csv.gz','rt')as stream:eligibility={row['function']:row['reason']for row in csv.DictReader(stream)}
@@ -103,6 +106,7 @@ def main():
  native_relocations=command(out,['llvm-readelf-18','--relocs',work/('native-source.o' if (work/'native-source.o').exists() else 'native.o')],'native-relocations')
  if b'__fentry__' in native_relocations:raise RuntimeError('native oracle still contains profiling entry calls')
  packed(out/'native-no-fentry.json.gz',json.dumps(dict(fentry_relocations=0,scope='removed inherited native fentry-call attribute; source IR instructions unchanged')).encode())
+ if a.compile_only:return
  includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',work/'native.o',work/'native-source.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'],'control')
  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('wk_scalar_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)

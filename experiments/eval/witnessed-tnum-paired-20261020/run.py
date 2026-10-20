@@ -5,9 +5,13 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-witnessed-tnum-20261020-03');a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();started=time.monotonic();source=a.source_run.resolve();state=dict(complete=False,KVM_boots=0)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--kernel-clock',action='store_true');p.add_argument('--outer-only',action='store_true',help='interpret controller burst times for prebuilt untimed callers');p.add_argument('--report-dir',type=Path);p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-witnessed-tnum-20261020-03');a=p.parse_args();out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir();started=time.monotonic();source=a.source_run.resolve();state=dict(complete=False,KVM_boots=0)
  for name in ['run.py','control.cpp','report.py','audit.py']:packed(out/(name+'.gz'),(HERE/name).read_bytes())
  packed(out/'plan.json.gz',json.dumps(dict(source_run=str(source),arms=['native','older','older-copy','latest'],copies=2,blocks=48,counts=[0,4,16,64],replays=4096,chunk_requests=64,orders='all 24 arm permutations twice per copy; rotate each 64-request chunk; reverse permutation and object-load order in copy two',scope='unchanged borrowed compiled callers, shared identical native objects and original Linux body; valid tnum inputs; recipe/loop/sum costs included; all arms in each guest; no compiler,idiom or verifier changes; finite differential evidence')).encode());packed(out/'host-load.json.gz',json.dumps(dict(cpus=os.cpu_count(),loadavg=os.getloadavg(),isolated=False)).encode())
+ if a.kernel_clock:
+  plan=json.loads(gzip.decompress((out/'plan.json.gz').read_bytes()));plan['clock_selection']='kernel-default';packed(out/'plan.json.gz',json.dumps(plan).encode())
+ if a.outer_only:
+  plan=json.loads(gzip.decompress((out/'plan.json.gz').read_bytes()));plan['measurement']='outer-only';packed(out/'plan.json.gz',json.dumps(plan).encode())
  try:
   for name,data in retained_work_members(source/'timing-short',{'native.o','native-source.o'}).items():(w/name).write_bytes(data)
   contexts={}
@@ -21,11 +25,11 @@ def main():
   command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',w/'native.o',w/'native-source.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
   path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('tnum_paired_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);packed(out/'transport.py.gz',path.read_bytes())
   for copy in [1,2]:
-   label='copy-'+str(copy);state['KVM_boots']+=1;packed(out/'state.json.gz',json.dumps(state).encode());transport.guest(out,w,image,{n:w/n for n in ['control','older.o','latest.o']},f'/control {copy} > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label,timeout=1800)
+   label='copy-'+str(copy);state['KVM_boots']+=1;packed(out/'state.json.gz',json.dumps(state).encode());transport.guest(out,w,image,{n:w/n for n in ['control','older.o','latest.o']},f'/control {copy}'+(' --kernel-clock'if a.kernel_clock else '')+' > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label,timeout=1800)
    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' stopped at actual failure')
    print(label+' complete',flush=True)
   spec=importlib.util.spec_from_file_location('tnum_paired_audit',HERE/'audit.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.audit(out)
-  spec=importlib.util.spec_from_file_location('tnum_paired_report',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.report(out);state['complete']=True
+  spec=importlib.util.spec_from_file_location('tnum_paired_report',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.report(out,a.report_dir);state['complete']=True
  except Exception as error:
   state['error']=str(error);packed(out/'failure.log.gz',traceback.format_exc().encode());print(error,flush=True)
  finally:

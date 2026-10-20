@@ -6,7 +6,7 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];ARMS=['native','older'
 def records(path):
  with gzip.open(path,'rt')as f:return list(csv.DictReader(f))
 def report(raw,report_dir=None):
- destination=Path(report_dir)if report_dir else HERE;rows=[];summaries={};comparisons=[];requests=boundaries=0
+ destination=Path(report_dir)if report_dir else HERE;plan=json.loads(gzip.decompress((raw/'plan.json.gz').read_bytes()));timing='job_ns'if plan.get('measurement')=='outer-only'else'inner_sum_ns';rows=[];summaries={};comparisons=[];requests=boundaries=0
  for copy in [1,2]:
   guest=raw/('copy-'+str(copy));data=records(guest/'cases.csv.gz');population={(r['arm'],int(r['block']),int(r['count'])):r for r in data}
   if len(population)!=4*48*4 or len(data)!=len(population):raise ValueError('incomplete or duplicate timing population')
@@ -19,7 +19,10 @@ def report(raw,report_dir=None):
   requests+=int(summary['requests']);checks=records(guest/'correctness.csv.gz')
   if len(checks)!=512 or any(r['result']!=r['expected']for r in checks):raise ValueError('boundary mismatch')
   boundaries+=len(checks)
-  if records(guest/'clock.csv.gz')!=[dict(start='hpet',end='hpet')]:raise ValueError('clock changed')
+  clock=records(guest/'clock.csv.gz')
+  plan=json.loads(gzip.decompress((raw/'plan.json.gz').read_bytes()))
+  if len(clock)!=1 or not clock[0]['start']or clock[0]['start']!=clock[0]['end']or(plan.get('clock_selection')!='kernel-default'and clock[0]['start']!='hpet'):raise ValueError('clock changed')
+  if(guest/'clock-context.csv.gz').exists():rows.extend(dict(r,kind='clock_context',copy=copy)for r in records(guest/'clock-context.csv.gz'))
   admission=records(guest/'admission.csv.gz')
   if len(admission)!=3 or any(r['status']!='admitted'for r in admission):raise ValueError('not all compiled arms admitted')
   rows.extend(dict(r,kind='admission',copy=copy)for r in admission)
@@ -38,11 +41,11 @@ def report(raw,report_dir=None):
   rows.extend(dict(kind='order_coverage',copy=copy,order='/'.join(k),value=v,scope='48 blocks, each base permutation twice; all counts use the same cyclic chunk rotations')for k,v in sorted(coverage.items()))
   marginal={}
   for arm in ARMS:
-   marginal[arm]=[(int(population[(arm,b,64)]['inner_sum_ns'])-int(population[(arm,b,16)]['inner_sum_ns']))/4096/48 for b in range(48)]
-   med=statistics.median(marginal[arm]);q=statistics.quantiles(marginal[arm],n=4,method='inclusive');zero=statistics.median(int(population[(arm,b,0)]['inner_sum_ns'])/4096 for b in range(48));summaries[(copy,arm)]=med
-   rows.append(dict(kind='call_price',copy=copy,arm=arm,ns_per_call=med,q25=q[0],q75=q[2],zero_bracket_ns=zero,blocks=48,scope='paired 64-minus-16-call windows, each averaged over4096 requests; source plus valid input recipe,loop and sum; negative block differences retained'))
+   marginal[arm]=[(int(population[(arm,b,64)][timing])-int(population[(arm,b,16)][timing]))/4096/48 for b in range(48)]
+   med=statistics.median(marginal[arm]);q=statistics.quantiles(marginal[arm],n=4,method='inclusive');zero=statistics.median(int(population[(arm,b,0)][timing])/4096 for b in range(48));summaries[(copy,arm)]=med
+   rows.append(dict(kind='call_price',copy=copy,arm=arm,ns_per_call=med,q25=q[0],q75=q[2],zero_bracket_ns=zero,blocks=48,scope='paired 64-minus-16-call windows, each averaged over4096 requests; source plus valid input recipe,loop and sum; negative block differences retained'+('; outer burst timing includes test-API/control variance'if timing=='job_ns'else'')))
    for b,value in enumerate(marginal[arm]):rows.append(dict(kind='block_price',copy=copy,arm=arm,block=b,ns_per_call=value))
-   for count in [0,4,16,64]:rows.append(dict(kind='inclusive_window',copy=copy,arm=arm,count=count,inner_ns=statistics.median(int(population[(arm,b,count)]['inner_sum_ns'])/4096 for b in range(48)),job_ns=statistics.median(int(population[(arm,b,count)]['job_ns'])/4096 for b in range(48))))
+   for count in [0,4,16,64]:rows.append(dict(kind='inclusive_window',copy=copy,arm=arm,count=count,inner_ns=statistics.median(int(population[(arm,b,count)][timing])/4096 for b in range(48)),job_ns=statistics.median(int(population[(arm,b,count)]['job_ns'])/4096 for b in range(48))))
   for arm in ['older-copy','latest']:
    deltas=[a-b for a,b in zip(marginal[arm],marginal['older'])];q=statistics.quantiles(deltas,n=4,method='inclusive');item=dict(kind='paired_difference',copy=copy,arm=arm,relative_to='older',ns_per_call=statistics.median(deltas),q25=q[0],q75=q[2],positive_blocks=sum(v>0 for v in deltas),blocks=48,ratio=summaries[(copy,arm)]/summaries[(copy,'older')]if summaries[(copy,'older')]>0 else'');rows.append(item);comparisons.append(item)
  calls=json.loads(gzip.decompress((raw/'calls.json.gz').read_bytes()))
@@ -58,7 +61,8 @@ def report(raw,report_dir=None):
  code_text=f"Source BPF slots {body['old_slots']}/{body['new_slots']} ({'identical bytes'if body['bytes_equal']else'different bytes'}); caller slots {caller['old_slots']}/{caller['new_slots']}."
  span=lambda arm:(min(summaries[(c,arm)]for c in [1,2]),max(summaries[(c,arm)]for c in [1,2]));latest=span('latest');older=span('older');native=span('native');delta=[r['ns_per_call']for r in comparisons if r['arm']=='latest'];duplicate=[r['ns_per_call']for r in comparisons if r['arm']=='older-copy'];wins=[r['positive_blocks']for r in comparisons if r['arm']=='latest']
  ratios=[r['ratio']for r in comparisons if r['arm']=='latest'];controls=[r for r in comparisons if r['arm']=='older-copy']
- text=(f'Interleaved tnum_step snapshot timing changes direction: latest/earlier median ratios {ratios[0]:.3f}x and {ratios[1]:.3f}x. Latest costs {latest[0]:.3f}–{latest[1]:.3f}ns, earlier {older[0]:.3f}–{older[1]:.3f}ns, native {native[0]:.3f}–{native[1]:.3f}ns per call. Identical-copy control medians differ by {min(duplicate):.3f}–{max(duplicate):.3f}ns, but IQR bounds span {min(r["q25"]for r in controls):.3f} to {max(r["q75"]for r in controls):.3f}ns; a stable timing change remains unresolved. Two KVM guests check {requests:,} requests/{boundaries:,} boundaries, balance all 24 orders and switch arms every 64 requests; six stock-JIT source calls remain. {code_text} Prices use 64−16-call windows and include recipe/loop/sum. Coverage stays 18/279; larger windows remain refused. No application benefit inferred. Generic extensions/cap 2048 versus upstream 256; budget unchanged. [CSV](results.csv); raw `{raw.relative_to(ROOT)}/`.\n')
+ direction='changes direction'if (ratios[0]-1)*(ratios[1]-1)<0 else 'has matching signs'
+ text=(f'Interleaved tnum_step snapshot timing {direction}: latest/earlier median ratios {ratios[0]:.3f}x and {ratios[1]:.3f}x. Latest costs {latest[0]:.3f}–{latest[1]:.3f}ns, earlier {older[0]:.3f}–{older[1]:.3f}ns, native {native[0]:.3f}–{native[1]:.3f}ns per call. Identical-copy control medians differ by {min(duplicate):.3f}–{max(duplicate):.3f}ns, but IQR bounds span {min(r["q25"]for r in controls):.3f} to {max(r["q75"]for r in controls):.3f}ns; a stable timing change remains unresolved. Two KVM guests check {requests:,} requests/{boundaries:,} boundaries, balance all 24 orders and switch arms every 64 requests; six stock-JIT source calls remain. {code_text} Prices use 64−16-call windows and include recipe/loop/sum. Coverage stays 18/279; larger windows remain refused. No application benefit inferred. Generic extensions/cap 2048 versus upstream 256; budget unchanged. [CSV](results.csv); raw `{raw.relative_to(ROOT)}/`.\n')
  destination.mkdir(parents=True,exist_ok=True);(destination/'analysis.md').write_text(text);(destination/'results.csv').write_bytes(data)
  for name,value in [('analysis.md.gz',text.encode()),('report.csv.gz',data),('executed-report.py.gz',Path(__file__).read_bytes())]:(raw/name).write_bytes(gzip.compress(value))
  print(text,flush=True)

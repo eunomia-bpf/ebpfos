@@ -26,15 +26,20 @@ static void jit(arm &a,std::ofstream &table){
  if(offset!=code.size())fail("JIT byte total");
 }
 int main(int argc,char **argv){
- if(argc!=2)return 2;unsigned copy=std::stoul(argv[1]);if(copy!=1 && copy!=2)return 2;
+ bool kernelClock=argc==3 && std::string(argv[2])=="--kernel-clock";
+ if(argc!=2 && !kernelClock)return 2;unsigned copy=std::stoul(argv[1]);if(copy!=1 && copy!=2)return 2;
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))fail("affinity");
- {std::ofstream clock("/sys/devices/system/clocksource/clocksource0/current_clocksource");clock<<"hpet";if(!clock)fail("clocksource");}usleep(2000000);
- auto clocksource=[](){std::string s;std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>s;return s;};auto startClock=clocksource();if(startClock!="hpet")fail("HPET");
+ if(!kernelClock){std::ofstream clock("/sys/devices/system/clocksource/clocksource0/current_clocksource");clock<<"hpet";if(!clock)fail("clocksource");}usleep(2000000);
+ auto clocksource=[](){std::string s;std::ifstream in("/sys/devices/system/clocksource/clocksource0/current_clocksource");in>>s;return s;};auto initialClock=clocksource();unsigned settle=0,stable=0;auto lastClock=initialClock;
+ if(kernelClock)while(settle<300 && stable<20){usleep(100000);++settle;auto now=clocksource();stable=now==lastClock && now!="tsc-early"?stable+1:0;lastClock=now;}
+ auto startClock=clocksource();if(kernelClock && (stable<20 || startClock=="tsc-early")){fprintf(stderr,"clock initialization did not settle: %s\n",startClock.c_str());_exit(91);}if(startClock.empty()||(!kernelClock && startClock!="hpet"))fail("clocksource");
+ {std::ifstream in("/sys/devices/system/clocksource/clocksource0/available_clocksource");std::string available;std::getline(in,available);std::ofstream("/output/clock-context.csv")<<"selection,selected,available,cpu,initial,settle_polls\n"<<(kernelClock?"kernel-default":"hpet")<<','<<startClock<<','<<available<<','<<sched_getcpu()<<','<<initialClock<<','<<settle<<'\n';}
  std::array<arm,4> arms={{{"native",nullptr},{"older","/older.o"},{"older-copy","/older.o"},{"latest","/latest.o"}}};
  std::ofstream admissions("/output/admission.csv");admissions<<"arm,status,result,entry_slots,translated_slots,jit_bytes,program_type\n";
  std::ofstream functions("/output/functions.csv");functions<<"arm,index,function,address,jit_bytes\n";bool admitted=true;
  for(unsigned i=1;i<arms.size();++i){unsigned which=copy==1?i:unsigned(arms.size())-i;auto &a=arms[which];static char log[4<<20];log[0]=0;bpf_object_open_opts options={};options.sz=sizeof(options);options.kernel_log_buf=log;options.kernel_log_size=sizeof(log);options.kernel_log_level=4;a.object=bpf_object__open_file(a.path,&options);int rc=libbpf_get_error(a.object);bpf_program *p=nullptr;unsigned slots=0;bpf_prog_info info={};unsigned bytes=sizeof(info);if(!rc){p=bpf_object__find_program_by_name(a.object,"wk_cost_0");if(!p)fail("entry");slots=bpf_program__insn_cnt(p);rc=bpf_object__load(a.object);}std::ofstream("/output/"+std::string(a.name)+"-verifier.log")<<log;if(!rc){a.fd=bpf_program__fd(p);if(bpf_prog_get_info_by_fd(a.fd,&info,&bytes))fail("program info");jit(a,functions);}admissions<<a.name<<','<<(rc?"load_failure":"admitted")<<','<<rc<<','<<slots<<','<<info.xlated_prog_len/8<<','<<info.jited_prog_len<<','<<info.type<<'\n';admitted=admitted && !rc;}
  admissions.flush();functions.flush();if(!admitted)return 3;
+ if(kernelClock){request r={0,0,0,0};bpf_test_run_opts options={};options.sz=sizeof(options);options.ctx_in=&r;options.ctx_size_in=sizeof(r);options.repeat=2;int rc=bpf_prog_test_run_opts(arms[1].fd,&options);std::ofstream("/output/repeat-probe.csv")<<"repeat,result,errno,duration\n2,"<<rc<<','<<errno<<','<<options.duration<<'\n';}
  auto invoke=[&](unsigned a,request &r){if(!a){if(wk_scalar_native_invoke(0,&r))fail("native request");}else{bpf_test_run_opts options={};options.sz=sizeof(options);options.ctx_in=&r;options.ctx_size_in=sizeof(r);if(bpf_prog_test_run_opts(arms[a].fd,&options)||options.retval)fail("compiled request");}};
  std::ofstream correctness("/output/correctness.csv");correctness<<"arm,seed,result,expected\n";
  for(unsigned i=0;i<128;++i){unsigned seed=i<64?i:~(i-64);request oracle={1,seed,0,0};invoke(0,oracle);for(unsigned a=0;a<4;++a){request r={1,seed,0,0};invoke(a,r);if(r.result!=oracle.result)fail("boundary differs");correctness<<arms[a].name<<','<<seed<<','<<r.result<<','<<oracle.result<<'\n';}}
@@ -49,6 +54,6 @@ int main(int argc,char **argv){
    for(unsigned a=0;a<4;++a)samples<<arms[a].name<<','<<block<<','<<count<<','<<seed<<','<<oracle.result<<','<<inner[a]<<','<<job[a]<<",4096\n";
   }
  }
- auto endClock=clocksource();std::ofstream("/output/clock.csv")<<"start,end\n"<<startClock<<','<<endClock<<'\n';if(endClock!="hpet")fail("clock changed");std::ofstream("/output/results.csv")<<"requests,blocks,replays,checked_boundaries\n"<<requests<<",48,4096,512\n";
+ auto endClock=clocksource();std::ofstream("/output/clock.csv")<<"start,end\n"<<startClock<<','<<endClock<<'\n';if(endClock!=startClock){fprintf(stderr,"clock changed: %s -> %s\n",startClock.c_str(),endClock.c_str());_exit(91);}std::ofstream("/output/results.csv")<<"requests,blocks,replays,checked_boundaries\n"<<requests<<",48,4096,512\n";
  for(auto &a:arms)if(a.object)bpf_object__close(a.object);return 0;
 }
