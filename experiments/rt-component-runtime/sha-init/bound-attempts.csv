@@ -1,0 +1,4 @@
+raw,kvm_boots,outcome
+results/rt-sha-bound-20261020-01,0,ELF preparation plugin build needs libbpf include/shared-library dependency
+results/rt-sha-bound-20261020-02,2,both programs admit and attach; caller retains constant marker1 on128 replacement requests
+results/rt-sha-bound-20261020-03,2,independently compiled caller and late ELF composition; all384 requests match

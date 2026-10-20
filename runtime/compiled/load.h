@@ -41,6 +41,15 @@ int ebpfos_program_load_fields(const struct ebpfos_program_description *,
  * whole-component drain or a state migration. */
 int ebpfos_program_attach_tracing(unsigned int program_fd,
  unsigned int expected_type,unsigned long long cookie);
+/* Bind a verified extension to a BTF function in a retained BPF program.
+ * The loader checks the callable prototype against this same target during
+ * PROG_LOAD. The owner checks symbol/layout versions before publication and
+ * excludes every affected caller while changing several bindings. This is a
+ * direct BPF-to-BPF binding, with no native function or call-path lookup.
+ * Closing the returned link reverses this binding; it does not drain callers.
+ */
+int ebpfos_program_attach_extension(unsigned int program_fd,
+ unsigned int target_fd,unsigned int target_btf_id);
 /* L1 synchronous tracing update, with the currently retained program as the
  * expected old target. Both FDs remain exclusively owned through completion.
  * For matching non-sleepable native-target tracing contexts, success means

@@ -28,3 +28,15 @@ another. It is test transport, not a native component runtime.
 [attempts](attempts.csv). Loading, linking independently compiled components,
 in-flight switching, effect inverses and joint layout publication follow in
 that order. This step supplies no live Linux entry replacement or OS boot claim.
+
+Step 2 uses the compiled loader and linker to publish a separately loaded BPF
+implementation onto a direct BPF call target, then reverse that binding:
+
+```sh
+python3 experiments/rt-component-runtime/sha-init/run_bound.py --out results/NEW-RUN
+```
+
+[Loading/linking analysis](bound-analysis.md), [counts](bound-results.csv),
+[attempts](bound-attempts.csv). The caller stays in its own compilation unit
+through optimization so it consumes the published implementation's actual
+results. Publication currently happens between joined requests.

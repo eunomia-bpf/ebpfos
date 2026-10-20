@@ -4,6 +4,18 @@ Linux static-call trampolines are small assembly stubs whose targets change at r
 
 ## What happened
 
+The [October 20 SHA component binding differential](../../experiments/rt-component-runtime/sha-init/bound-analysis.md)
+finds a caller assumption surviving a successful BPF-to-BPF replacement.
+Both implementations verify and attach, but LLVM has propagated the initial
+body's constant result across a noinline call. All128 replacement requests
+retain marker1 instead of2, while source state still matches. Compile the
+caller separately from the mutable implementation through optimization and
+bind through the existing ELF linker;384 requests then match separate native
+KVM. BTF compatibility cannot recover an erased result use. This repair covers
+the constructed boundary; affected original callers with prior LTO assumptions
+still belong to the update set. Raw failed/fixed attempts and counts remain
+linked from that analysis;no verifier rule or budget changes.
+
 The [October 14 BusyBox reader repair/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-reader.md)
 finds a binding target invalidated after discovery: native marking is followed
 by a null `ValueAsMetadata` operand, while the old complete bit remains set.
