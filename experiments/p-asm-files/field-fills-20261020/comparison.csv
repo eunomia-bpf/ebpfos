@@ -1,0 +1,20 @@
+scope,function,before_compiled,after_compiled,before_admitted,after_admitted,gain,before_stop,after_stop
+canonical,p4_pmu_event_map,1,1,0,,,math between map_value pointer and register with unbounded min value is not allowed,candidate load not run
+canonical,__p4_pmu_enable_event,0,0,0,,,error: unlowered x86 assembly: opcode=WRMSR; safe WRMSR requires its image descriptor in __p4_pmu_enable_event,candidate load not run
+canonical,identify_secondary_cpu,1,1,0,,,libbpf: failed to find BTF for extern 'identify_cpu' [36] section: -2,candidate load not run
+canonical,ioapic_set_alloc_attr,1,1,0,,,R1 invalid mem access 'trusted_ptr_or_null_',candidate load not run
+canonical,__unwind_start,1,1,0,,,libbpf: failed to find BTF for extern 'get_stack_info' [486] section: -2,candidate load not run
+canonical,__kthread_init_worker,1,1,0,,,R1 invalid mem access 'trusted_ptr_or_null_',candidate load not run
+canonical,set_load_weight,0,0,0,,,LLVM ERROR: unresolved indirect call target set before BPF code generation,candidate load not run
+canonical,init_entity_runnable_average,1,1,0,,,R1 invalid mem access 'trusted_ptr_or_null_',candidate load not run
+canonical,rcu_sync_init,1,1,0,,,R1 invalid mem access 'trusted_ptr_or_null_',candidate load not run
+L1,p4_pmu_event_map,1,1,0,0,0,math between ptr_ pointer and register with unbounded min value is not allowed,math between ptr_ pointer and register with unbounded min value is not allowed
+L1,__p4_pmu_enable_event,1,1,0,0,0,libbpf: failed to find BTF for extern '__do_trace_write_msr' [170] section: -2,libbpf: failed to find BTF for extern '__do_trace_write_msr' [170] section: -2
+L1,identify_secondary_cpu,1,1,0,0,0,libbpf: failed to find BTF for extern 'identify_cpu' [36] section: -2,libbpf: failed to find BTF for extern 'identify_cpu' [36] section: -2
+L1,ioapic_set_alloc_attr,1,1,0,0,0,no terminating verifier diagnostic (last instruction: memory store),no terminating verifier diagnostic (last instruction: memory store)
+L1,__unwind_start,1,1,0,0,0,libbpf: failed to find BTF for extern 'get_stack_info' [545] section: -2,libbpf: failed to find BTF for extern 'get_stack_info' [545] section: -2
+L1,__kthread_init_worker,1,1,1,1,0,admitted,admitted
+L1,set_load_weight,0,0,0,0,0,LLVM ERROR: unresolved indirect call target set before BPF code generation,LLVM ERROR: unresolved indirect call target set before BPF code generation
+L1,init_entity_runnable_average,1,1,0,0,0,no terminating verifier diagnostic (last instruction: memory store),no terminating verifier diagnostic (last instruction: memory store)
+L1,rcu_sync_init,1,1,0,0,0,no terminating verifier diagnostic (last instruction: memory store),no terminating verifier diagnostic (last instruction: memory store)
+host,33 cases; 7168 state pairs,,,,,0,byte differences,0; 48 target field accesses; repeat unchanged
