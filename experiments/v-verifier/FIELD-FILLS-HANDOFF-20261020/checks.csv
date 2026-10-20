@@ -1,0 +1,8 @@
+check,status,scope
+arg-packets.so-build.json.gz,pass,baseline tool build only
+field-tool-build.json.gz,pass,baseline tool build only
+null-checks.so-build.json.gz,pass,baseline tool build only
+candidate build,incomplete,no result
+host differential,not completed,11 added fill controls; no pass claim
+KVM differential,not run,no candidate admissions or links measured
+whole image,not run by V,WK only

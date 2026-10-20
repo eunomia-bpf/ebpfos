@@ -1,0 +1,101 @@
+diff --git a/tools/componentizer/idioms/test_typed_memory_fields.py b/tools/componentizer/idioms/test_typed_memory_fields.py
+index 27bb02976..0b08b3a70 100644
+--- a/tools/componentizer/idioms/test_typed_memory_fields.py
++++ b/tools/componentizer/idioms/test_typed_memory_fields.py
+@@ -44,10 +44,27 @@ void record_ref(struct record*p){} void bits_ref(struct bits*p){}'''
+   ir+='define void @'+n+'('+arg('dest',dest)+','+arg('source',source)+(',i64 %n'if size=='%n'else'')+') {\n'
+   ir+=f'%d=getelementptr i8,ptr %dest,i64 {doff}\n%s=getelementptr i8,ptr %source,i64 {soff}\n'
+   ir+=f'call void @llvm.{op}.p0.p0.i64(ptr align 1 %d,ptr align 1 %s,i64 {size},i1 '+('true'if vol else'false')+')\nret void\n}\n'
++ fill_cases=[('fill_zero',24,'record',0,0,False,1),
++ ('fill_ones',24,'record',0,255,False,1),
++ ('fill_byte',24,'record',0,'%value',False,1),
++ ('fill_partial',13,'record',0,'%value',False,1),
++ ('fill_unaligned',15,'record',1,'%value',False,1),
++ ('fill_unknown',24,'',0,'%value',False,0),
++ ('fill_dynamic','%n','record',0,'%value',False,0),
++ ('fill_volatile',24,'record',0,'%value',True,0),
++ ('fill_outside',25,'record',0,'%value',False,0),
++ ('fill_bits',8,'bits',0,'%value',False,0),
++ ('fill_zero_length',0,'record',0,'%value',False,0)]
++ ir+='declare void @llvm.memset.p0.i64(ptr,i8,i64,i1 immarg)\n'
++ for name,size,record,offset,value,volatile,expected in fill_cases:
++  tag='\"test.record\"=\"'+record+'\" 'if record else''
++  ir+=f'define void @{name}(ptr {tag}%dest,i8 %value,i64 %n) {{\n%d=getelementptr i8,ptr %dest,i64 {offset}\n'
++  ir+=f'call void @llvm.memset.p0.i64(ptr align 1 %d,i8 {value},i64 {size},i1 '+('true'if volatile else'false')+'), !ebpfos.source.write.function !0\nret void\n}\n'
++ ir+='!0 = !{!\"source-owner\"}\n'
+  (a.out/'before.ll').write_text(ir)
+  counts=json.loads(run('lower',[a.tool.resolve(),a.out/'before.ll',a.out/'reference.o',a.out/'after.bc']))
+  actual={x['function']:x['lowered']for x in counts}
+- for row in cases:assert actual[row[0]]==row[-1],(row,actual[row[0]])
++ for row in cases+fill_cases:assert actual[row[0]]==row[-1],(row,actual[row[0]])
+  repeat=json.loads(run('repeat',[a.tool.resolve(),a.out/'after.bc',a.out/'reference.o',a.out/'repeat.bc']));assert not any(x['lowered']for x in repeat)
+  run('unchanged',['llvm-diff-18',a.out/'after.bc',a.out/'repeat.bc'])
+  for arm in ['before','after']:
+@@ -66,6 +83,20 @@ void record_ref(struct record*p){} void bits_ref(struct bits*p){}'''
+     else:fn.argtypes=[ctypes.c_void_p,ctypes.c_void_p];fn(x,x if same else y)
+     results.append((bytes(x),bytes(y)))
+    assert results[0]==results[1],(name,seed);pairs+=1
++ for name,size,record,offset,value,volatile,expected in fill_cases:
++  for seed in range(256):
++   results=[]
++   for lib in libs:
++    data=(ctypes.c_ubyte*64)(*((seed+i*19)&255 for i in range(64)))
++    fn=getattr(lib,name);fn.restype=None;fn.argtypes=[ctypes.c_void_p,ctypes.c_ubyte,ctypes.c_uint64]
++    fn(data,seed,seed%25);results.append(bytes(data))
++   assert results[0]==results[1],(name,seed);pairs+=1
++ lowered_ir=run('ir',['llvm-dis-18',a.out/'after.bc','-o','-'])
++ for name,*rest in fill_cases:
++  if not rest[-1]:continue
++  body=lowered_ir.split('@'+name+'(',1)[1].split('\n}',1)[0]
++  stores=[line for line in body.splitlines()if 'store volatile 'in line]
++  assert stores and all('!ebpfos.source.write.function' in line for line in stores),name
+  # Inspect actual optimized target instructions for the simple record copy.
+  run('extract',['llvm-extract-18','--func=copy',a.out/'after.bc','-o',a.out/'copy.bc'])
+  run('codegen',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',a.out/'copy.bc','-o',a.out/'copy.o'])
+@@ -85,6 +116,6 @@ void record_ref(struct record*p){} void bits_ref(struct bits*p){}'''
+  assert special_counts==[dict(function='special_copy',lowered=0)],special_counts
+  run('special-unchanged',['llvm-diff-18',a.out/'special.ll',a.out/'special-after.bc'])
+  (a.out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
+- result=dict(cases=len(cases)+2,host_state_pairs=pairs,differences=0,target_field_accesses=accesses,repeat_unchanged=True)
++ result=dict(cases=len(cases)+len(fill_cases)+2,host_state_pairs=pairs,differences=0,target_field_accesses=accesses,repeat_unchanged=True)
+  (a.out/'counts.json').write_text(json.dumps(result));print(json.dumps(result))
+ if __name__=='__main__':main()
+diff --git a/tools/componentizer/idioms/typed_memory_fields.h b/tools/componentizer/idioms/typed_memory_fields.h
+index d8f13ab48..8f44066b6 100644
+--- a/tools/componentizer/idioms/typed_memory_fields.h
++++ b/tools/componentizer/idioms/typed_memory_fields.h
+@@ -62,13 +62,15 @@ template<class Describe>
+ inline unsigned lowerFieldMemoryCopies(llvm::Function &function,
+     ImageTypes &types,Describe describe) {
+   using namespace llvm;
+-  SmallVector<MemTransferInst *,8> operations;
++  SmallVector<MemIntrinsic *,8> operations;
+   for(Instruction &instruction:instructions(function))
+-    if(auto *memory=dyn_cast<MemTransferInst>(&instruction))operations.push_back(memory);
++    if(auto *memory=dyn_cast<MemIntrinsic>(&instruction))
++      if(isa<MemTransferInst>(memory) || isa<MemSetInst>(memory))operations.push_back(memory);
+   unsigned lowered=0;
+   for(auto *memory:operations) {
+     auto *length=dyn_cast<ConstantInt>(memory->getLength());
+-    auto *transfer=memory;
++    auto *transfer=dyn_cast<MemTransferInst>(memory);
++    auto *fill=dyn_cast<MemSetInst>(memory);
+     if(memory->isVolatile() || !length || length->isZero() ||
+         length->getValue().ugt(128*8) || memory->getDestAddressSpace() ||
+         (transfer && transfer->getSourceAddressSpace()))continue;
+@@ -114,7 +116,14 @@ inline unsigned lowerFieldMemoryCopies(llvm::Function &function,
+     if(moving)for(auto piece:pieces)saved.push_back(read(piece));
+     for(unsigned i=0;i<pieces.size();++i) {
+       auto piece=pieces[i];Value *value=nullptr;
+-      value=moving ? saved[i]:read(piece);
++      if(fill) {
++        // Repeat the original byte, including padding and pointer slots.
++        // A layout cut grants no store permission: nonzero pointer fills,
++        // padding and unauthorized writes still face ordinary verification.
++        auto *type=ir.getIntNTy(piece.bytes*8);
++        value=ir.CreateMul(ir.CreateZExtOrTrunc(fill->getValue(),type),
++            ConstantInt::get(type,APInt::getSplat(piece.bytes*8,APInt(8,1))));
++      } else value=moving ? saved[i]:read(piece);
+       auto *store=ir.CreateStore(value,address(memory->getRawDest(),piece.offset));
+       store->setAlignment(commonAlignment(memory->getDestAlign().valueOrOne(),piece.offset));
+       store->setVolatile(true);
