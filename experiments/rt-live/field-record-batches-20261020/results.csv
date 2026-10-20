@@ -1,0 +1,33 @@
+check,value,unit,evidence
+btf_type_is_i32,emitted,preparation_status,results/rt-field-record-batches-20261020-01/prepare/functions.json.gz
+btf_record_equal,emitted,preparation_status,results/rt-field-record-batches-20261020-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_names_published,2,functions,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+typed_map_cases,192,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+accepted_metadata_and_data_roundtrips,96,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+field_record_comparisons,128,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+same_offset_records_from_second_BTF_load,16,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+changed_spin_lock_offsets_refused,48,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+missing_or_extra_record_refused,32,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+integer_key_cases,64,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+struct_key_refused,16,cases_per_execution,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+nonempty_one_field_record_pairs,160,cases_across_two_executions; source_requires_byte_comparison_after_equal_counts; not_a_separate_subprogram_counter,results/rt-field-record-batches-20261020-01/guest-checked/native/maps.csv.gz
+first,192,native_matching_cases,results/rt-field-record-batches-20261020-01/guest-checked/compiled/maps-first.csv.gz
+restored,192,native_matching_cases,results/rt-field-record-batches-20261020-01/guest-checked/compiled/maps-restored.csv.gz
+btf_record_equal,256,actual_published_entry_calls,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+btf_type_is_i32,0,actual_published_entry_calls,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_btf_record_equal,128,actual_workload_entry_calls,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_btf_record_equal,128,actual_workload_entry_calls,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/link-journal.csv.gz
+btf_type_is_i32,76,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+btf_record_equal,673,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-field-record-batches-20261020-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,5,separate_native_matching_files,results/rt-field-record-batches-20261020-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-field-record-batches-20261020-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-field-record-batches-20261020-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-field-record-batches-20261020-01/guest-checked/differential.json.gz
