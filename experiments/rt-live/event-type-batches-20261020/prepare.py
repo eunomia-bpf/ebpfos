@@ -8,6 +8,10 @@ p.add_argument('--out', type=Path, required=True)
 p.add_argument('--null-pass', type=Path)
 p.add_argument('--roots', nargs='+', default=['perf_event_validate_size', 'btf_types_are_same', 'is_flex_arr'])
 p.add_argument('--loop-pass', type=Path)
+p.add_argument('--preparation', nargs='+', type=Path,
+    default=[Path('results/p-ksym-link-20261020/after/preparation.json'),Path('results/p-ksym-link-20261020/after/extra-preparation.json')])
+p.add_argument('--unit-root', type=Path, default=Path('results/p-ksym-link-20261020/after/units'))
+p.add_argument('--linker', type=Path, default=Path('.build/p-ksym-link-20261020/after-linker'))
 a = p.parse_args()
 w, r = a.work.resolve(), a.out.resolve()
 w.mkdir(parents=True, exist_ok=True)
@@ -24,8 +28,8 @@ def run(label, argv):
 
 roots = a.roots
 preps = []
-for name in ['preparation.json', 'extra-preparation.json']:
-    preps += json.loads(Path('results/p-ksym-link-20261020/after', name).read_text())
+for path in a.preparation:
+    preps += json.loads(path.read_text())
 selected = [next(v for v in preps if v['function'] == name) for name in roots]
 helpers = ['bpf_iter_num_new', 'bpf_iter_num_next', 'bpf_iter_num_destroy']
 names = set(helpers)
@@ -36,7 +40,7 @@ for name in names:
     for line in Path('results/p-pointer-results-20261020/units.tsv').read_text().splitlines():
         i, function, old = line.split('\t')
         if function == name:
-            inventory[name] = (int(i), Path('results/p-ksym-link-20261020/after/units') / (i + '.bc.gz'))
+            inventory[name] = (int(i), a.unit_root / (i + '.bc.gz'))
             break
 assert inventory.keys() == names
 for name, (i, source) in inventory.items():
@@ -51,7 +55,7 @@ for v in selected:
     members = sorted(set(v['partial_compiled_members'] + helpers))
     (d / 'members').write_text(''.join(n + '\n' for n in members))
     (d / 'units.tsv').write_text('function\tunit\n' + ''.join(n + '\t' + str(u / f'{inventory[n][0]}-input.bc') + '\n' for n in members))
-    run('compose-' + str(i), [Path('.build/p-ksym-link-20261020/after-linker').resolve(), '--compiled-units', '--units', d / 'units.tsv', '--members', d / 'members', '--entry', name, '--out', d / 'component.bc', '--graph', d / 'graph.tsv'])
+    run('compose-' + str(i), [a.linker.resolve(), '--compiled-units', '--units', d / 'units.tsv', '--members', d / 'members', '--entry', name, '--out', d / 'component.bc', '--graph', d / 'graph.tsv'])
     if a.loop_pass:
         run('source-bounds-' + str(i), ['opt-18', '-load-pass-plugin=' + str(a.loop_pass.resolve()),
             '-passes=function(loop-simplify,ebpfos-exact-loop-counts),verify',
