@@ -4,6 +4,9 @@
 #include "koperation_bindings.cpp"
 #include "../plan/koperation_binding.h"
 #include <cstdio>
+#include <sys/wait.h>
+#include <sys/resource.h>
+#include <unistd.h>
 
 int main(int argc, char **argv) {
   if (argc != 2) return 2;
@@ -38,8 +41,8 @@ int main(int argc, char **argv) {
   unsigned localBitCarry = function("bpf_ebpfos_kop_local_bit64_carry", word, {pointer, word});
   unsigned localBitToggle = function("bpf_ebpfos_kop_local_btc64", word, {pointer, word});
   function("bpf_ebpfos_kop_rdtsc", signedWord, {});
-  function("bpf_ebpfos_kop_pushf64", half, {});
-  function("bpf_ebpfos_kop_current_task", pointer, {});
+  unsigned wrongWidth = function("bpf_ebpfos_kop_pushf64", half, {});
+  unsigned current = function("bpf_ebpfos_kop_current_task", pointer, {});
   __u32 bytes;
   auto *data = btf__raw_data(types, &bytes);
   FILE *file = std::fopen(argv[1], "wb");
@@ -83,6 +86,24 @@ int main(int argc, char **argv) {
   // Re-running must replace the table, not append duplicate records.
   Bind().run(module, analyses);
   expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 5, true);
+  auto retain=[&](Module &target,StringRef name,unsigned id) {
+    target.getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(
+        MDNode::get(context,{MDString::get(context,name),ConstantAsMetadata::get(
+            ConstantInt::get(Type::getInt32Ty(context),id))}));
+  };
+  retain(module,"current_task",current);
+  Bind(true).run(module,analyses);
+  expect(koperation_data::descriptorId(module,"current_task")==current,true);
+  expect(koperation_data::descriptorId(module,"cpuid")==cpuid,true);
+  Module absent("no-producer",context);
+  Bind(true).run(absent,analyses);
+  expect(koperation_data::descriptorId(absent,"current_task")==0,true);
+  for(auto entry:{std::make_pair("cpuid",777U),std::make_pair("pushf64",wrongWidth)}) {
+    pid_t child=fork();if(child<0)std::abort();
+    if(!child){struct rlimit limit={0,0};if(setrlimit(RLIMIT_CORE,&limit))_exit(2);Module invalid("invalid-retained-binding",context);retain(invalid,entry.first,entry.second);Bind(true).run(invalid,analyses);_exit(0);}
+    int status=0;if(waitpid(child,&status,0)!=child)std::abort();
+    expect(WIFSIGNALED(status)&&WTERMSIG(status)==SIGABRT,true);
+  }
   std::printf("BTF_BINDINGS checks=%u real_btf=1 stale_id_ignored=1\n", checks);
   return 0;
 }

@@ -184,11 +184,27 @@ unsigned selectCpuObjects(Module &module) {
 }
 
 struct Bind : PassInfoMixin<Bind> {
+  bool complete;
+  explicit Bind(bool complete = false) : complete(complete) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path = std::getenv("EBPFOS_TYPE_BTF");
     if (!path || !*path) report_fatal_error("EBPFOS_TYPE_BTF required for KOperation bindings");
     ebpfos::BTF image(path);
     if (!image.data) report_fatal_error(Twine(image.error));
+    std::map<std::string,unsigned> retained;
+    if (complete) if (auto *table=module.getNamedMetadata("ebpfos.koperation.bindings"))
+      for (auto *row:table->operands()) {
+        auto *name=row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)):nullptr;
+        auto *id=row->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
+        if (!name || !id || id->getValue().getActiveBits()>32)
+          report_fatal_error("invalid retained KOperation binding");
+        auto matches=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+name->getString().str());
+        if (matches.size()!=1 || matches[0]!=id->getZExtValue() ||
+            (retained.count(name->getString().str()) && retained[name->getString().str()]!=matches[0]))
+          report_fatal_error("retained KOperation binding requires matching execution image");
+        retained[name->getString().str()]=matches[0];
+      }
+    if (!complete) {
     unsigned configuredCpus = x86_effects::cpuInstances(module);
     auto *cpus = module.getOrInsertNamedMetadata("ebpfos.cpu.instances");
     cpus->clearOperands();
@@ -207,6 +223,7 @@ struct Bind : PassInfoMixin<Bind> {
       // never a guessed CPU maximum or a mask on a runtime CPU number.
       if (configuredCpus) cpus->addOperand(MDNode::get(module.getContext(), ConstantAsMetadata::get(
           ConstantInt::get(Type::getInt32Ty(module.getContext()), configuredCpus))));
+    }
     }
     auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
     table->clearOperands();
@@ -303,8 +320,20 @@ struct Bind : PassInfoMixin<Bind> {
           MDString::get(context, operation), ConstantAsMetadata::get(
               ConstantInt::get(Type::getInt32Ty(context), selected))}));
       ++bound;
+      retained.erase(operation);
+    }
+    // Source-proven producers (notably current_task) cannot be inferred from
+    // BTF existence. Completion retains their already rebased certificates;
+    // known instruction ABIs still have to pass the ordinary matcher above.
+    for (const auto &[operation,id]:retained) {
+      if (abis.count(operation)) report_fatal_error("incompatible retained KOperation prototype");
+      auto &context=module.getContext();
+      table->addOperand(MDNode::get(context,{MDString::get(context,operation),
+          ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),id))}));
+      ++bound;
     }
     errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
+    if (complete) return PreservedAnalyses::none();
     x86_effects::bindCpuSymbols(module,path);
     selectCpuObjects(module);
     x86_effects::lowerGsLocalArithmetic(module);
@@ -350,6 +379,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
           }
           if (name == "ebpfos-percpu-storage") {
             passes.addPass(CpuStorage()); return true;
+          }
+          if (name == "ebpfos-complete-koperation-bindings") {
+            passes.addPass(Bind(true)); return true;
           }
           if (name != "ebpfos-koperation-bindings") return false;
           passes.addPass(Bind()); return true;

@@ -76,6 +76,7 @@ def main():
  p.add_argument('--provider-manifest',type=Path)
  p.add_argument('--native-inline-ir',type=Path,help='retained native inline definitions consumed by the ordinary native boundary pass')
  p.add_argument('--native-registry',type=Path,help='full matching-image registrations for source-aware ABI choices')
+ p.add_argument('--koperation-pass',type=Path,help='bind compiler-added instructions against the execution image')
  p.add_argument('--null-pass',type=Path)
  p.add_argument('--global-bounds-pass',type=Path)
  p.add_argument('--percpu-bounds-pass',type=Path)
@@ -83,6 +84,9 @@ def main():
  p.add_argument('--body-only',action='store_true',help='emit compiled providers without claiming native-entry eligibility or verification')
  p.add_argument('--discard-intermediates',action='store_true',help='keep final object/authority/IR and entry diagnostics after each completed preparation')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
+ if not a.koperation_pass:
+  candidate=a.native_pass.with_name('kop-bindings.so')
+  if candidate.is_file():a.koperation_pass=candidate
  preflight_component(o)
  providers=set()
  if a.provider_manifest:
@@ -126,6 +130,14 @@ def main():
     writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(own_authority)
    run(d,stage,[a.tools/'field-relocate-allocated',source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
    stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,source_btf,a.image,b/'image.bc'])
+   if a.koperation_pass:
+    # Rebased source calls retain their checked instruction identities. Later
+    # guards may also need an instruction absent from that source image.
+    # The existing C++ binder checks actual target symbols and prototypes.
+    stage='image-instruction-bindings';run(d,stage,['opt-18',
+        '-load-pass-plugin='+str(a.koperation_pass.resolve()),
+        '-passes=ebpfos-complete-koperation-bindings,verify',b/'image.bc','-o',b/'image-bound.bc'])
+    (b/'image-bound.bc').replace(b/'image.bc')
    stage='native-text-variants';run(d,stage,[text_tool,b/'image.bc',a.image,name,d/'native-text-variants.json'])
    # Only this original is compiled in this unit. All other registered calls
    # use the normal checked native boundary, whose real entries can be linked
