@@ -78,8 +78,9 @@ python3 experiments/rt-component-runtime/sha-init/run_bound.py --layout \
 
 [Layout and detachment analysis](layout-analysis.md), [layout counts](layout-results.csv),
 [object histories](layout-states.csv), [attempts](layout-attempts.csv),
-[detachment counterexample and repair](detach-results.csv). The same image
-and archive arguments apply to `--detach-window`, `--effects` and `--switch`.
+[detachment counterexample and repair](detach-results.csv). The runner defaults to this tested image and bootstrap archive; explicit
+arguments select other built inputs. These defaults also apply to
+`--detach-window`, `--effects` and `--switch`.
 The explicit L1 detach operation publishes removal synchronously; descriptor
 close alone can defer it until after the compiled runtime has returned.
 All users of this private allocation are supplied by the experiment; general

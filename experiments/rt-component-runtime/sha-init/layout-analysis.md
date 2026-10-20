@@ -140,6 +140,8 @@ Raw failed/partial layout builds and boots are retained under
 `results/rt-sha-layout-20261020-01/` through `-05/`; their host driver logs,
 source snapshots and actual refusal/recovery outputs are not discarded.
 `report_layout.py` regenerates the committed CSV extracts (each below 1 MB).
+The runner defaults to the corrected image and recorded bootstrap library;
+the final four KVM pairs passed these same paths explicitly.
 
 This target has no source callback/timer/work registrations or pointer
 aliases. Their automatic discovery, producer closure, general layout-user
