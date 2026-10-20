@@ -19,5 +19,3 @@ Raw: `results/wk-open-image-20261019T194106Z/scheduler-current-gap.json.gz`. All
 | dependency not compiled | 0 | P/U/V/SC |
 
 [Every cause](classes.csv) isranked without idiom cross-products. [Details](reason-breakdown.csv) keep individual entry-contract reasons below their class. Historical RT entry/missing-native/runtime refusals are visibly labeled:they describe separate prior artifacts,not a fresh refusal ofthe current admitted object. Missing-native bodies stay separate andreceive no independent link credit through inlining. This doesnot replace real entry execution,source equivalence orper-call cost.
-
-The refreshed join uses the common numbered-table reader:the running census has retired its flat delta/functions.csv after crossing1MB. [Actual pagination readback](pagination-readback.csv) covers both existing parts/all827 scheduler names. The newly checked PELT name moves compiled/unlinked369→368 andcurrent complete/unlinked77→76,without changing the frozen641/336/336 admission counts. Raw host receipt:`results/wk-open-image-20261019T194106Z/scheduler-pagination-readback.json.gz`. No compiler,guest,admission orlink isrerun.

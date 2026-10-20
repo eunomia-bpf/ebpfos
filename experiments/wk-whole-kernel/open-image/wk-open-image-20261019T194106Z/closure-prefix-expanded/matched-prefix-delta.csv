@@ -1,0 +1,2 @@
+previous_run,current_run,matched_original_names,previous_established_emitted_closures,current_established_emitted_closures,gained,lost,new_original_compiles,new_KVM_calls,new_links,scope
+wk-open-image-20261019T033119Z,wk-open-image-20261019T194106Z,15104,1356,1356,0,0,0,0,0,same audited original-name prefix; each epoch retains its own exact object/recipe/verdict proof; full-source and linked-artifact equivalence unproved

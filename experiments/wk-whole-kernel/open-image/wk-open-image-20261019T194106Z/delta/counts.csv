@@ -1,4 +1,4 @@
 scope,common_functions,before_compiled,after_compiled,before_own,after_own,before_complete,after_complete,newly_own_admitted,own_admission_lost,own_cause_changed,newly_complete_admitted,complete_admission_lost,complete_cause_changed,first_PC_changed
-published prefix,14720,8391,8391,3619,3644,3571,3598,30,5,116,32,5,128,2216
-BusyBox in prefix,932,699,699,167,168,165,166,1,0,10,1,0,10,280
+published prefix,15104,8576,8576,3672,3698,3624,3652,31,5,120,33,5,132,2274
+BusyBox in prefix,947,711,711,171,172,169,170,1,0,10,1,0,10,288
 scheduler in prefix,827,641,641,335,336,335,336,1,0,4,1,0,4,175
