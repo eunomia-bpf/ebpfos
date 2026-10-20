@@ -23,6 +23,9 @@
 #ifndef WK_RECORD_FUTURE
 #define WK_RECORD_FUTURE 0
 #endif
+#ifndef WK_DEFAULT_FUTURE
+#define WK_DEFAULT_FUTURE 0
+#endif
 static constexpr unsigned priced_bytes=64U<<20, future_jobs=WK_FUTURE_JOBS;
 #include "manager.h"
 static unsigned long long now(){timespec t={};if(clock_gettime(CLOCK_MONOTONIC,&t))_exit(90);return t.tv_sec*1000000000ULL+t.tv_nsec;}
@@ -104,7 +107,10 @@ int main(int argc,char **argv){
  }
  std::ofstream decision("/output/decision.csv");if(WK_RECORD_FUTURE)decision.precision(17);decision<<"keep,wins,control_wins,gain_percent,control_gain_percent,setup_ns,credit_ns,future_jobs\n"<<keep<<','<<wins<<','<<control_wins<<','<<(double)gain<<','<<(double)control_gain<<','<<setup<<','<<(double)credit<<','<<future_jobs<<'\n';
  for(unsigned block=0;block<((compiled||WK_RECORD_FUTURE)?future_jobs:0U);++block) {
-  if(WK_RECORD_FUTURE && compiled && keep) {
+  if(WK_DEFAULT_FUTURE && !compiled) {
+   if((block+repeat)&1){job("base",20000+block,priced_bytes,true);job("builtin",20000+block,priced_bytes,true);}
+   else {job("builtin",20000+block,priced_bytes,true);job("base",20000+block,priced_bytes,true);}
+  }else if(WK_RECORD_FUTURE && compiled && keep) {
    if(block&1){detach();job("base",30000+block,priced_bytes,true);publish("proposal");job("proposal",20000+block,priced_bytes,true);}
    else {job("proposal",20000+block,priced_bytes,true);detach();job("base",30000+block,priced_bytes,true);publish("proposal");}
   }else job(compiled&&keep?"proposal":"base",20000+block,priced_bytes,WK_RECORD_FUTURE);

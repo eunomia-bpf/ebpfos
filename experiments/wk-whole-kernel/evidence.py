@@ -69,7 +69,7 @@ def detailed_render(name, data):
         writer.writerow(['scope','metric','value','unit','raw_source'])
         identity=data.get('identity.json.gz',{})
         if identity:
-            writer.writerow(['pending verification context','kernel_build',identity.get('kernel_build') or 'canonical stock','path','identity.json.gz'])
+            writer.writerow(['pending verification context','kernel_build',identity.get('kernel_build') or 'canonical image','path','identity.json.gz'])
             writer.writerow(['pending verification context','image_sha256',identity.get('input',{}).get('image.bzImage',''),'image','identity.json.gz'])
         for metric in ['attempted','compiled','inventory']:
             if metric in progress:writer.writerow(['partial compilation',metric,progress[metric],'functions','progress.json.gz'])
@@ -104,13 +104,13 @@ def detailed_render(name, data):
                 writer.writerow(['source dependency only', 'dependency not compiled', checkpoint['source_roots_with_uncompiled_callees'], 'compiled original functions', 'compiler-checkpoint.json.gz'])
             for metric,value in checkpoint['operations'].items():writer.writerow(['compile cache operation',metric,value,'operations','compiler-checkpoint.json.gz'])
             writer.writerow(['compile phase before preparation','cache_elapsed',checkpoint['cache_elapsed_seconds'],'seconds','compiler-checkpoint.json.gz'])
-        text=(f'# {name}: incomplete batch\n\nRaw: `results/{name}/`. '
+        text=(f'{name}: incomplete batch. Raw: `results/{name}/`. '
               f'[CSV extract]({name}.csv).\n\n'
               'The whole-image compiler run has no completed summary. '
               'Partial compilation does not establish stock admission, closure-complete '
               'or a completed incremental rerun time. No entry execution is claimed.\n\n')
         if identity:
-            text+=(f'Recorded verification guest: `{identity.get("kernel_build") or "canonical stock"}`, '
+            text+=(f'Recorded verification guest: `{identity.get("kernel_build") or "canonical image"}`, '
                    f'image SHA256 `{identity.get("input",{}).get("image.bzImage", "unavailable")}`. '
                    'This is the selected guest context, not evidence of a completed KVM load.\n\n')
         if progress:text+=f'The retained progress snapshot records {progress.get("attempted")} attempts and {progress.get("compiled")} emitted bodies out of {progress.get("inventory")} original/auxiliary inventory entries.\n\n'
@@ -123,17 +123,11 @@ def detailed_render(name, data):
                        f'{len(delta["gained"])} gained, {len(delta["lost"])} lost. ')
             else:
                 text+='No completed production baseline matches this canonical IR and descriptor image/BTF; no compiler delta is inferred. '
-            text+=('The available compilation counts, cause-only ranks, overlapping source blockers and actual cache operations are extracted beside this analysis; '
-                   'KVM loads and closure results remain pending. '
-                   'The compiler-checkpoint script and compressed compilation-only table retain the calculation. '
-                   'Source dependency reach is not a verifier verdict or predicted admission gain. '
-                   'The setup/compile cache clock excludes preparation, KVM and final reporting/publication; it is not complete incremental latency.\n\n')
+            text+=('CSV retains compiler causes, call blockers and cache costs. '
+                   'KVM loads and closure results remain pending; compiler timing excludes preparation, KVM and publication.\n\n')
             if checkpoint.get('emitted_call_dependency_refusals'):
                 text += (f'{checkpoint["emitted_call_dependency_refusals"]} load preparations stop at actual '
-                         'emitted calls to known uncompiled eBPF bodies. No placeholder or KVM rejection '
-                         'is substituted. Native imports and objects with exception-entry dependencies '
-                         'retain their existing preparation path. Named checks in other loads can still '
-                         'provide own-body evidence.\n\n')
+                         'emitted calls to known uncompiled eBPF bodies; these are compiler stops, not verifier rejections.\n\n')
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
         if data.get('abandoned.json.gz'):
@@ -146,7 +140,7 @@ def detailed_render(name, data):
         if control and control.get('archive_metadata'):
             text+='A host archive control lost three metadata fields before repair, including the host-test CSV row. After repair, live and archived analysis/CSV agree exactly. `archive-metadata-before.json.gz`, `archive-metadata-after.json.gz` and the compressed reproduction script retain this diagnostic; it is not a stock load.\n\n'
         text+='Raw logs and generated payloads remain until a completed or explicitly abandoned checkpoint is published.\n'
-        return text,output.getvalue()
+        return ' '.join(text.split())+'\n',output.getvalue()
     summary = data['summary.json.gz']
     identity = data.get('identity.json.gz', {})
     comparison = data.get('kernel-comparison.json.gz')

@@ -6,8 +6,8 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed
 
-def audit(raw,label="jit",decode_only=False):
- w=raw/'work';out=raw/label;context=json.loads(gzip.decompress((raw/'context.json.gz').read_bytes()));image=Path(context['image']);item=next(r for r in csv.DictReader(gzip.open(raw/'manifest.csv.gz','rt'))if r['status']=='ready')
+def audit(raw,label="jit",decode_only=False,function=None):
+ w=raw/'work';out=raw/label;context=json.loads(gzip.decompress((raw/'context.json.gz').read_bytes()));image=Path(context['image']);item=next(r for r in csv.DictReader(gzip.open(raw/'manifest.csv.gz','rt'))if r['status']=='ready'and(function is None or r['function']==function))
  if not decode_only:
   out.mkdir()
   packed(out/'audit.py.gz',Path(__file__).read_bytes())
@@ -37,4 +37,4 @@ def audit(raw,label="jit",decode_only=False):
    if not path.name.endswith('-guest'):archive.add(path,arcname='work/'+path.name)
  return record
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('--label',default='jit');p.add_argument('--decode-only',action='store_true');a=p.parse_args();print(json.dumps(audit(a.raw.resolve(),a.label,a.decode_only)),flush=True)
+ p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('--label',default='jit');p.add_argument('--decode-only',action='store_true');p.add_argument('--function');a=p.parse_args();print(json.dumps(audit(a.raw.resolve(),a.label,a.decode_only,a.function)),flush=True)

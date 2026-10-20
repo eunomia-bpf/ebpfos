@@ -144,10 +144,10 @@ int main(int argc,char **argv) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
   else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites);}
-  else if(!source->doesNotAccessMemory())error="needs owned memory or execution context; outside this pure-body protocol";
+  else if(!pureFixtureBody(*source))error="needs owned memory or execution context; outside this pure-body protocol";
   if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
   if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !((ownedWrites || pureVoid) && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
-  if(pureVoid && source && error.empty())for(auto &arg:source->args())if(arg.getType()->isPointerTy() &&
+  if(!ownedMemory && source && error.empty())for(auto &arg:source->args())if(arg.getType()->isPointerTy() &&
     (arg.hasNonNullAttr() || arg.getDereferenceableBytes() || arg.hasAttribute(Attribute::ByVal) || arg.hasAttribute(Attribute::StructRet) || arg.hasAttribute(Attribute::InAlloca) || arg.hasAttribute(Attribute::ByRef) || arg.hasAttribute(Attribute::Preallocated))) error="unused pointer requires allocated object; outside NULL-word protocol";
   if(source && error.empty())for(auto &arg:source->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))error="unsupported value argument";
   if(error.empty())for(auto &block:*source)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())error="assembly needs a separate execution-context protocol";

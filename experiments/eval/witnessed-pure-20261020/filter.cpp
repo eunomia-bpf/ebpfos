@@ -34,10 +34,10 @@ int main(int argc,char **argv) {
   auto *function=module?module->getFunction(name):nullptr;
   if(!function || function->isDeclaration())reason="no source body";
   else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes);}
-  else if(!function->doesNotAccessMemory())reason="needs owned memory or execution context; outside pure-body protocol";
+  else if(!pureFixtureBody(*function))reason="needs owned memory or execution context; outside pure-body protocol";
   if(pureVoid && function && reason.empty() && !function->getReturnType()->isVoidTy())reason="non-void body; measured by separate protocol";
   if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !((writes || pureVoid) && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
-  if(pureVoid && function && reason.empty())for(auto &arg:function->args())if(arg.getType()->isPointerTy() &&
+  if(!owned && function && reason.empty())for(auto &arg:function->args())if(arg.getType()->isPointerTy() &&
     (arg.hasNonNullAttr() || arg.getDereferenceableBytes() || arg.hasAttribute(Attribute::ByVal) || arg.hasAttribute(Attribute::StructRet) || arg.hasAttribute(Attribute::InAlloca) || arg.hasAttribute(Attribute::ByRef) || arg.hasAttribute(Attribute::Preallocated))) reason="unused pointer requires allocated object; outside NULL-word protocol";
   if(function && reason.empty()) {
    for(auto &arg:function->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))reason="unsupported value argument";

@@ -6,6 +6,16 @@
 #include <map>
 #include <algorithm>
 #include <set>
+static bool pureFixtureBody(llvm::Function &function) {
+ if(function.doesNotAccessMemory())return true;
+ // Missing LLVM effect attributes do not imply actual effects. Inspect the
+ // selected body without adding attributes or changing its instructions.
+ for(auto &block:function)for(auto &instruction:block) {
+  if(llvm::isa<llvm::DbgInfoIntrinsic>(instruction))continue;
+  if(instruction.mayReadOrWriteMemory() || llvm::isa<llvm::CallBase>(instruction))return false;
+ }
+ return true;
+}
 struct OwnedInput { unsigned bytes=0, alignment=1; bool writable=false; };
 static llvm::Function *ownedForwarder(llvm::Function &function) {
  using namespace llvm;if(function.size()!=1)return nullptr;CallInst *call=nullptr;ReturnInst *returned=nullptr;
