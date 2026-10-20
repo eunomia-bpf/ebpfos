@@ -1,0 +1,65 @@
+kind,arm,phase,function,metric,value,detail
+source-body admission,,,__x64_sys_geteuid,instructions,18,
+source-body admission,,,__x64_sys_getuid,instructions,18,
+source-body admission,,,__x64_sys_getgid,instructions,18,
+source-body admission,,,__x64_sys_getegid,instructions,18,
+publication,compiled,0,,active_names,2,link; errno 0
+publication,compiled,1,,active_names,2,link; errno -125
+publication,compiled,2,,active_names,2,link; errno -125
+publication,compiled,3,,active_names,4,link; errno 0
+publication,compiled,4,,active_names,0,unlink; errno 0
+publication,compiled,5,,active_names,4,rollback; errno 0
+publication,compiled,6,,active_names,2,rollback; errno 0
+publication,compiled,7,,active_names,0,unlink; errno 0
+negative batch,compiled,1,__x64_sys_getegid,program_load,-91,missing_compiled_export; both earlier UID bindings unchanged; staged GID not published
+negative batch,compiled,2,__x64_sys_getegid,cold_link,-91,entry_check; both earlier UID bindings unchanged; staged GID not published
+negative prototype admission,compiled,,__x64_sys_getegid,stock_load_rc,0,8 processed instructions; wrong prototype rejected afterward by cold entry check
+foreground differential,native,,,getter_checks,1028,
+continuous caller,native,0,,group_0_checks,17920,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,1,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,2,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,3,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,4,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,5,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,6,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,7,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,8,,group_0_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,0,,group_1_checks,7280,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,1,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,2,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,3,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,4,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,5,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,6,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,7,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,native,8,,group_1_checks,0,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+foreground differential,compiled,,,getter_checks,9252,
+continuous caller,compiled,0,,group_0_checks,298428,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,1,,group_0_checks,76676,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,2,,group_0_checks,95316,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,3,,group_0_checks,97072,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,4,,group_0_checks,1628564,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,5,,group_0_checks,31964,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,6,,group_0_checks,704768,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,7,,group_0_checks,1024440,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,8,,group_0_checks,9480,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,0,,group_1_checks,313704,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,1,,group_1_checks,78100,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,2,,group_1_checks,107564,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,3,,group_1_checks,101084,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,4,,group_1_checks,1635904,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,5,,group_1_checks,12632,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,6,,group_1_checks,717088,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,7,,group_1_checks,998332,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+continuous caller,compiled,8,,group_1_checks,36064,distinct real/effective/saved credentials; shared phase acknowledged after successful queries
+observed entries,compiled,,__x64_sys_getegid,compiled_calls,539329,
+observed entries,compiled,,__x64_sys_geteuid,compiled_calls,823181,
+observed entries,compiled,,__x64_sys_getgid,compiled_calls,461694,
+observed entries,compiled,,__x64_sys_getuid,compiled_calls,511079,
+stateful candidate,,,__x64_sys_personality,source_body_admitted,1,
+stateful candidate,,,__x64_sys_umask,source_body_admitted,0,pointer store: destination is not writable
+summary,,,,successful_name_batches,2,
+summary,,,,rejected_catalogues,2,
+summary,,,,checked_getter_results,8002660,
+summary,,,,observed_compiled_calls,2335283,
+summary,,,,new_unique_function_names,0,

@@ -124,3 +124,5 @@ The [October19 owner-open host control](../../experiments/rt-live/owner-open-202
 repeats this fixture naming collision with `char license[]` in section license.
 The actual failed compile is retained;`_license` permits the layout-only ELF
 control. It creates no admission or kernel execution gain.
+
+The [October20 live catalogue control](../../experiments/rt-live/live-catalog-batches-20261020/analysis.md) repeats the `license` symbol/section collision before BPF assembly. Renaming only the fixture global to `_license` preserves GPL metadata. The failed build remains in `results/rt-live-catalog-batches-20261020-01/`; the later admitted wrong-prototype control is a separate attempt, rejected by the existing entry type check before publication.
