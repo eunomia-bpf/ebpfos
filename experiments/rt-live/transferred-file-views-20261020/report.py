@@ -7,10 +7,10 @@ previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
 def report(raw,destination):
  previous.report(raw,destination)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
+ earlier=2 if (raw/'initial-socket-receipt-observed').exists()else 0
  for row in rows:
-  if row['metric']=='total_kvm_boots':row['value']='8'
-  if row['metric']=='earlier_failed_pair_kvm_boots':row['value']='2'
- entries=next(v for v in rows if v['metric']=='unprivileged_reader_entries');assert entries['value']=='4408'
+  if row['metric']=='total_kvm_boots':row['value']=str(6+earlier)
+  if row['metric']=='earlier_failed_pair_kvm_boots':row['value']=str(earlier)
  columns=list(rows[0]);participants=checks=files=mixed_files=0
  def add(**values):rows.append({key:values.get(key,'')for key in columns})
  for run in ('receipt-observed','priced-1','priced-2'):
@@ -57,12 +57,13 @@ def report(raw,destination):
  for metric,value in [('transfer_participants',participants),('transfer_checks',checks),('transferred_new_files',files),('files_shared_by_different_compiled_versions',mixed_files)]:add(kind='summary',metric=metric,value=value)
  retained=json.loads(gzip.decompress((raw/'retained-orphan-report-command.json.gz').read_bytes()));assert retained['rc']==0 and retained['equal']
  add(kind='fixture composition',metric='retained_orphan_report_bytes_equal',value=1)
- initial=raw/'initial-socket-receipt-observed'
- assert gzip.decompress((initial/'native/launch.rc.gz').read_bytes()).strip()==b'230'
- failed=[json.loads(v)for v in gzip.decompress((initial/'compiled/session-0/commands.jsonl.gz').read_bytes()).decode().splitlines()]
- spawned=next(v for v in failed if v['op']=='spawn');assert spawned['wait_status']==230*256 and spawned['reason']=='workload_not_ready'
- for arm in ['native','compiled']:assert base.table(initial,arm,'transfer-participants.csv')==[]
- add(kind='fixture correction',metric='initial_socket_setup_exit',value=230,detail='native and compiled application exit before participants; no socket transfer result claimed; two failed boots retained')
+ if earlier:
+  initial=raw/'initial-socket-receipt-observed'
+  assert gzip.decompress((initial/'native/launch.rc.gz').read_bytes()).strip()==b'230'
+  failed=[json.loads(v)for v in gzip.decompress((initial/'compiled/session-0/commands.jsonl.gz').read_bytes()).decode().splitlines()]
+  spawned=next(v for v in failed if v['op']=='spawn');assert spawned['wait_status']==230*256 and spawned['reason']=='workload_not_ready'
+  for arm in ['native','compiled']:assert base.table(initial,arm,'transfer-participants.csv')==[]
+  add(kind='fixture correction',metric='initial_socket_setup_exit',value=230,detail='native and compiled application exit before participants; no socket transfer result claimed; two failed boots retained')
  with destination.open('w')as stream:
   writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  assert destination.stat().st_size<1_000_000

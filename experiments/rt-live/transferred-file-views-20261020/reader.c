@@ -87,7 +87,13 @@ static int audit_transfer(void)
  printf("windows,participants,stages,errors\n%u,2,8,%d\n",count,errors);
  if(munmap(all,8192))return 161;return errors?162:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_TRANSFER_EXEC
+#define RT_TRANSFER_EXEC __wrap_execv
+#endif
+#ifndef RT_TRANSFER_MAIN
+#define RT_TRANSFER_MAIN __wrap_main
+#endif
+int RT_TRANSFER_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=transferred_views();if(error)_exit(error);}return retained_orphan_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+int RT_TRANSFER_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--transfer-audit")?audit_transfer():retained_orphan_main(argc,argv);}
