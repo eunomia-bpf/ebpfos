@@ -1,0 +1,12 @@
+path,sha256
+/workspaces/repository/.build/p-native-permissions-20261019/shift-domain/caller-bindings.def,95104ef54a62a6233a8e13972bca59d8b97b2d5f4ed93fc775240669343738c8
+/workspaces/repository/.build/p-native-permissions-20261019/shift-domain/caller-catalog.json,2281c1cb6eb5c4f6fe9df7bc6eeb7f448fe3ea4309ad694cdf35d0cf78e95955
+/workspaces/repository/.build/p-native-permissions-20261019/shift-domain/record-family,0529d8a424607f677488dc87d81cb66ecff4a445e91b4e8e97a8b8997214bd6f
+/workspaces/repository/.build/p-native-permissions-20261019/shift-domain/family.bpf.o,2cb47805dfe31d703239bb0332986b512851e5212687d16655aea47f0b2da456
+/workspaces/repository/.build/p-native-permissions-20261019/shift-domain/family-negative.bpf.o,ac2647acc72d888762fb6ec74f67208202dab7e1b8ea11c9efa339263a7d8074
+/workspaces/repository/.build/p-native-permissions-20261019/shift-domain/family-unbounded.bpf.o,e5c7bd66799959fe639f6bb812938072cbf6f707d7505305f658304782db73e7
+/workspaces/repository/.build/p-native-binding-bulk-20261014/shift-domain-image-20261019/image/vmlinux,ddeaad069102083c4a84bac9fa33e7bc09bae20210ceb3fc4489dc3c752fe0be
+/workspaces/repository/.build/p-native-binding-bulk-20261014/shift-domain-image-20261019/image/arch/x86/boot/bzImage,149a8ca003a1228ceb3d0c160f701f2d0d76133ffeb98ed5a897e94644c57745
+/workspaces/repository/.build/p-native-binding-bulk-20261014/shift-domain-image-20261019/image-callers/vmlinux,2972567f359da33ff2af6ee15891b4aa9a8110ecf98b7fe512065430eb7bc086
+/workspaces/repository/.build/p-native-binding-bulk-20261014/shift-domain-image-20261019/image-callers/arch/x86/boot/bzImage,a40b46b3e0cb5fd74a68c7511f08066a7f2f0bcc337fa6a719409b444cebed96
+/workspaces/repository/.build/p-native-binding-bulk-20261014/shift-domain-image-20261019/image-callers/kernel/ebpfos/native_inline.o,c5c256633d012b4bd15785b267eb530329ab864b9665120e468f47e4a70258ea

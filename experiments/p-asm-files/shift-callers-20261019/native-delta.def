@@ -1,0 +1,2 @@
+NATIVE_FUNCTION(__update_reg32_bounds, __update_reg32_bounds, KF_DESTRUCTIVE)
+NATIVE_FUNCTION(__update_reg_bounds, __update_reg_bounds, KF_DESTRUCTIVE)

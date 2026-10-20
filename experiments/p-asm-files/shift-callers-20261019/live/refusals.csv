@@ -1,0 +1,48 @@
+function,reason,stage,errno,applied,candidate,preparation_reason,preparation_stage
+adjust_scalar_min_max_vals,not_verified_current_image,catalog,-2,False,0,"<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+<unknown>:0:0: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation
+
+/workspaces/repository/kernel/kernel/bpf/verifier.c:16342:22: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported
+
+bpf_natural_spills adjust_scalar_min_max_vals slots=2",codegen
+scalar32_min_max_lsh,missing_native_entry,native_entry,-2,False,0,,
+scalar_min_max_lsh,missing_native_entry,native_entry,-2,False,0,,
+scalar32_min_max_rsh,missing_native_entry,native_entry,-2,False,0,,
+scalar_min_max_rsh,missing_native_entry,native_entry,-2,False,0,,
+scalar32_min_max_arsh,missing_native_entry,native_entry,-2,False,0,,
+scalar_min_max_arsh,missing_native_entry,native_entry,-2,False,0,,

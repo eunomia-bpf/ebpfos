@@ -1,0 +1,5 @@
+arm,diagnostic,refused_windows
+native,stack,1
+native,scalar exceeds declared maximum,1
+compiled,stack,5
+compiled,scalar exceeds declared maximum,5

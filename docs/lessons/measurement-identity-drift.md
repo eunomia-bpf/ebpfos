@@ -937,3 +937,6 @@ The October19 [field-copy scope/CSVs](../../experiments/v-verifier/ENTRY-FIELD-M
 
 
 October19 [scheduler entry intake/CSVs](../../experiments/p-asm-files/sched-entry-intake-20261019/analysis.md) repeats the terminal/input distinction:all4 saved WK units fail when replayed as canonical source,while their exact original load objects re-verify4/4. Resume the shared pipeline at verification with matching-image terminal/object/authority records;fresh configured C is a separate recipe,not a compiler delta. Actual entry checks still refuse3 context effects and1 dispatcher target set.
+
+
+The October 19 [shift-caller binding replay](../../experiments/p-asm-files/shift-callers-20261019/analysis.md) initially asserted equal source_sha256 values after adding two native registrations. That field hashes the generated IR module, not its C function: seven inputs change because registered declarations become noinline and native call conventions replace internal fastcc where needed. Both hashes and exact differences were retained; the C source and two native provider bodies were unchanged. LLVM structural diff passes but does not check every call convention or attribute, so it cannot replace byte identity. The measured result is six missing-binding stops removed, zero new admissions/links; no scalar-contract or context proof follows from source equality.

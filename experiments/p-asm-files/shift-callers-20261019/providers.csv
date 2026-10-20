@@ -1,0 +1,3 @@
+function,callers,affected_callers,prototype,registration_flags,new_adapter_instructions,source_context_proof
+__update_reg32_bounds,scalar32_min_max_lsh;scalar32_min_max_rsh;scalar32_min_max_arsh,3,void(struct bpf_reg_state *),KF_DESTRUCTIVE,0,no new entry-context claim;ordinary pointer checks retained
+__update_reg_bounds,scalar_min_max_lsh;scalar_min_max_rsh;scalar_min_max_arsh,3,void(struct bpf_reg_state *),KF_DESTRUCTIVE,0,no new entry-context claim;ordinary pointer checks retained
