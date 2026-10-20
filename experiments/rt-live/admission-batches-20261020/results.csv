@@ -1,0 +1,22 @@
+check,value,unit,evidence
+check_attach_modify_return,native,preparation_status,results/rt-admission-batches-20261020-01/prepare/functions.json.gz
+check_attach_modify_return,emit: missing_source_or_native_entry,refusal,results/rt-admission-batches-20261020-01/prepare/functions.json.gz
+clocks_calc_mult_shift,emitted,preparation_status,results/rt-admission-batches-20261020-01/prepare/functions.json.gz
+check_attach_modify_return,0,target_BTF_function_records,results/rt-admission-batches-20261020-01/btf-lookup-command.json.gz
+first_native_oracle,13,launch_rc_no_publication,results/rt-admission-batches-20261020-01/guest/native/launch.rc.gz
+command_0_link,2,active_bindings,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/commands.jsonl.gz
+command_2_link,3,active_bindings,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/commands.jsonl.gz
+command_6_rollback,3,active_bindings,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/commands.jsonl.gz
+new_names_published,1,functions,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/commands.jsonl.gz
+separate_native_boot_differentials,5,files,results/rt-admission-batches-20261020-01/guest-sleep/differential.json.gz
+clock-first,2048,direct_compiled_body_comparisons,results/rt-admission-batches-20261020-01/guest-sleep/compiled/clock-first.csv.gz
+clock-first,1024,aliased_output_cases,results/rt-admission-batches-20261020-01/guest-sleep/compiled/clock-first.csv.gz
+hotplug-first,8,offline_online_and_sleep_cycles,results/rt-admission-batches-20261020-01/guest-sleep/compiled/hotplug-first.csv.gz
+clock-restored,2048,direct_compiled_body_comparisons,results/rt-admission-batches-20261020-01/guest-sleep/compiled/clock-restored.csv.gz
+clock-restored,1024,aliased_output_cases,results/rt-admission-batches-20261020-01/guest-sleep/compiled/clock-restored.csv.gz
+hotplug-restored,8,offline_online_and_sleep_cycles,results/rt-admission-batches-20261020-01/guest-sleep/compiled/hotplug-restored.csv.gz
+__x64_sys_getuid,257,published_export_calls,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,257,published_export_calls,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/call-counts.csv.gz
+clocks_calc_mult_shift,0,published_export_calls,results/rt-admission-batches-20261020-01/guest-sleep/compiled/session-0/call-counts.csv.gz
