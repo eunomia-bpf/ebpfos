@@ -98,7 +98,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else selected-{'loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.

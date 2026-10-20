@@ -8,13 +8,17 @@
 #include "llvm/IR/IntrinsicInst.h"
 
 namespace ebpfos {
-inline llvm::DIType *representationSourceRecord(llvm::Value *address,bool reading) {
+// Pass plugins can come from different snapshots in one LLVM process. Keep
+// these source-role proofs local so an older weak definition cannot replace
+// their layout recovery or the closed copy checks.
+
+static inline llvm::DIType *representationSourceRecord(llvm::Value *address,bool reading) {
   using namespace llvm;
   auto *argument=dyn_cast<Argument>(address);
   if(!argument || !argument->getType()->isPointerTy() ||
       argument->hasByValAttr() || argument->hasInAllocaAttr() ||
       argument->hasPreallocatedAttr() || argument->getType()->getPointerAddressSpace())return nullptr;
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument)));
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument,reading,true,true)));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
       pointer->getSizeInBits()!=64 || !pointer->getAnnotations().empty() ||
       pointer->getDWARFAddressSpace())return nullptr;
@@ -30,7 +34,7 @@ inline llvm::DIType *representationSourceRecord(llvm::Value *address,bool readin
       !aggregate->getSizeInBits() || aggregate->getSizeInBits()%8)return nullptr;
   return record;
 }
-inline llvm::DIType *representationRecord(llvm::Value *address,bool reading) {
+static inline llvm::DIType *representationRecord(llvm::Value *address,bool reading) {
   auto *record=representationSourceRecord(address,reading);
   if(!record)return nullptr;
   using namespace llvm;
@@ -144,7 +148,7 @@ inline llvm::DIType *completeRepresentationSubobject(llvm::DIType *source,
   }
   return nullptr;
 }
-inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
+static inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
   using namespace llvm;
   auto *length=dyn_cast<ConstantInt>(copy.getLength());
   if(!length || length->getValue().getActiveBits()>64 ||
@@ -161,7 +165,7 @@ inline bool completeRecordRepresentationTransfer(llvm::MemTransferInst &copy) {
   auto *type=completeRepresentationSubobject(toRecord,to,length->getZExtValue());
   return type && type==completeRepresentationSubobject(fromRecord,from,length->getZExtValue());
 }
-inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
+static inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
   using namespace llvm;
   auto *byte=dyn_cast<ConstantInt>(fill.getValue());
   auto *length=dyn_cast<ConstantInt>(fill.getLength());
@@ -180,7 +184,8 @@ inline bool boundedRecordRepresentationClear(llvm::MemSetInst &fill) {
 // A copy-only source needs its byte extent, not native record identity or
 // typed-pointer field loads. Leave NULL guards intact; stock verification must
 // prove each actual read safe. Other uses and source tags retain their ABI.
-inline bool recordRepresentationReader(llvm::Argument &argument,bool *required=nullptr) {
+static inline bool recordRepresentationReader(llvm::Argument &argument,bool *required=nullptr,
+                                       bool retainedProof=true) {
   using namespace llvm;
   if(required)*required=false;
   auto *record=representationRecord(&argument,true);
@@ -189,7 +194,7 @@ inline bool recordRepresentationReader(llvm::Argument &argument,bool *required=n
   // recovery; destination annotations need not be rediscovered as source facts.
   auto retained=argument.getParent()->getAttributes().getParamAttr(
       argument.getArgNo(),"ebpfos.record.representation.reader.extent");
-  if(retained.isStringAttribute() &&
+  if(retainedProof && retained.isStringAttribute() &&
       retained.getValueAsString()==std::to_string(record->getSizeInBits()/8)) {
     if(required)*required=argument.getParent()->getAttributes().hasParamAttr(
         argument.getArgNo(),"ebpfos.record.representation.reader.required");

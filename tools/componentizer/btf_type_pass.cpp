@@ -13,6 +13,7 @@
 #include "component_link/promoted_pointer_debug.h"
 #include "component_link/transport_abi.h"
 #include "component_link/scalar_object_writers.h"
+#include "component_link/record_representation_readers.h"
 #include "idioms/native_used_fields.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_argument_contracts.h"
@@ -1513,6 +1514,9 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // Its exact retained parameter and complete source object layout still
       // bind the existing kernel BTF type; the full read-use walk below must
       // close before any tag is added. Never override a mismatched prototype.
+      if(ebpfos::recordRepresentationReader(*argument,nullptr,false)) {
+        retained.push_back(node);continue;
+      }
       auto *scalarRecord=ebpfos::writableSourceRecordType(*argument,source);
       if(scalarRecord && ebpfos::requiresIncomingMemoryObject(*argument,scalarRecord->getSizeInBits()/8) &&
           ebpfos::writableSourceRecordArgument(*argument,source,true,{},true,true)) {
@@ -1866,6 +1870,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     ImageTypes types(path,module.getDataLayout());
     unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
+    // Capture complete byte-copy contracts before native field-width lowering
+    // obscures the original representation operations.
+    unsigned representationReaders=objectModel ? component_link::lowerRecordRepresentationReaders(module) : 0;
+    unsigned scalarObjectWriters=objectModel ? component_link::lowerScalarObjectWriters(module) : 0;
     // Width retention applies to real symbol storage as well as source formals.
     // This layout lookup grants no binding, write authority or pointer fact;
     // those still pass through the ordinary storage and pre-load checks.
@@ -2106,7 +2114,16 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         }
       }
       if(objectModel)fieldMemoryOperations+=ebpfos::lowerFieldMemoryCopies(function,types,
-          [&](Value *value){return constantAddress(types,value,facts);});
+          [&](Value *value)->std::optional<Address> {
+            auto *argument=dyn_cast_or_null<Argument>(getUnderlyingObject(value));
+            // A proved byte interface has no nominal field boundaries. Keep
+            // whole representation operations intact; a native/qualified
+            // endpoint still supplies its own cuts below.
+            if(argument && ebpfos::scalarArgumentSource(*argument,false,true) &&
+                (function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.record.writer.extent") ||
+                 function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.record.representation.reader.extent")))return std::nullopt;
+            return constantAddress(types,value,facts);
+          });
       for (Argument &arg:function.args()) {
         auto found=facts.find(&arg);
         if (found==facts.end()) {
@@ -2160,9 +2177,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned trustedArguments=objectModel ? ebpfos::native_set::describeForwardedTrustedArguments(module,types,
         [&](unsigned id)->DIType * {auto *type=trustedTypes.get(id);return trustedTypes.supported ? type : nullptr;}) : 0;
     trustedDebug.finalize();
-    unsigned scalarObjectWriters=objectModel ? component_link::lowerScalarObjectWriters(module) : 0;
+    representationReaders+=objectModel ? component_link::lowerRecordRepresentationReaders(module) : 0;
+    scalarObjectWriters+=objectModel ? component_link::lowerScalarObjectWriters(module) : 0;
     unsigned objectParameters=objectModel ? typedObjectParameters(module,types) : 0;
-    changed |= objectParameters!=0 || scalarObjectWriters!=0;
+    changed |= objectParameters!=0 || scalarObjectWriters!=0 || representationReaders!=0;
     changed |= trustedArguments!=0;
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned memoryEqualities=ebpfos::lowerFixedMemoryEquality(module);
@@ -2209,7 +2227,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"scalar_object_writers",scalarObjectWriters},{"forwarded_trusted_arguments",trustedArguments},
+        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"scalar_object_writers",scalarObjectWriters},{"record_representation_readers",representationReaders},{"forwarded_trusted_arguments",trustedArguments},
         {"native_global_identities",globalIdentities},
         {"initializer_witnesses",initializerWitnesses},
         {"same_object_pointer_differences",pointerDifferences},
@@ -2845,6 +2863,7 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
             return descriptions.supported ? type : nullptr;
           });
       debug.finalize();
+      changed+=component_link::lowerRecordRepresentationReaders(module);
       changed+=typedObjectParameters(module,types);
       changed+=component_link::lowerScalarObjectWriters(module);
       count+=changed;
@@ -2896,7 +2915,8 @@ struct PublicationArguments : PassInfoMixin<PublicationArguments> {
           return descriptions.supported ? type : nullptr;
         });
     debug.finalize();
-    unsigned count=typedObjectParameters(module,types,true);
+    unsigned count=component_link::lowerRecordRepresentationReaders(module);
+    count+=typedObjectParameters(module,types,true);
     count+=component_link::lowerScalarObjectWriters(module);
     if(verifyModule(module,&errs()))report_fatal_error("invalid publication arguments");
     outs()<<json::Value(json::Object{{"publication_arguments",count},
@@ -2907,8 +2927,9 @@ struct PublicationArguments : PassInfoMixin<PublicationArguments> {
 
 struct ScalarObjectWriters : PassInfoMixin<ScalarObjectWriters> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    unsigned readers=component_link::lowerRecordRepresentationReaders(module);
     unsigned count=component_link::lowerScalarObjectWriters(module);
-    outs()<<json::Value(json::Object{{"scalar_object_writers",count}})<<'\n';
+    outs()<<json::Value(json::Object{{"scalar_object_writers",count},{"record_representation_readers",readers}})<<'\n';
     return count ? PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };

@@ -30,6 +30,7 @@
 #include "code_dependencies.h"
 #include "contextual_arguments.h"
 #include "scalar_object_writers.h"
+#include "record_representation_readers.h"
 #include "composed_source_loops.h"
 #include "../linker_data_aliases.h"
 #include "../compiler_functions.h"
@@ -896,6 +897,7 @@ int main(int argc, char **argv) {
   for (Function &function : *module)
     component_link::retainSourceParameters(function);
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
+    component_link::lowerRecordRepresentationReaders(*module);
     component_link::lowerScalarObjectWriters(*module);
   component_scopes::Analysis effects(*module);
   SmallPtrSet<Function *, 32> privatePointerResults;

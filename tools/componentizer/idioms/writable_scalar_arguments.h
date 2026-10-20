@@ -49,9 +49,10 @@ inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *sou
       argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return 0;
   return writableScalarSourceExtent(source,argument.getParent()->getParent()->getDataLayout());
 }
-inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
+static inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
                                         bool untrustedRead = false,
-                                        bool nonnullOutput = false) {
+                                        bool nonnullOutput = false,
+                                        bool inferredObject = false) {
   using namespace llvm;
   auto *scope=argument.getParent()->getSubprogram();
   if(!scope || !scope->getType())return nullptr;
@@ -63,6 +64,23 @@ inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
     if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
     described=true;conflict|=variable->getType()!=source;
     auto *annotations=variable->getAnnotations().get();
+    // This compiler role can hide an ordinary retained source layout.
+    // Recover that layout only; callers still prove bounds and authority.
+    // Explicit/partial/extended profiles remain excluded.
+    if(inferredObject && argument.getParent()->getAttributes().hasParamAttr(
+        argument.getArgNo(),"ebpfos.typed.object") && annotations && annotations->getNumOperands()==2) {
+      bool trusted=false,nullable=false,ordinary=true;
+      for(const MDOperand &entry:annotations->operands()) {
+        auto *tag=dyn_cast_or_null<MDNode>(entry.get());
+        auto *kind=tag && tag->getNumOperands()==2 ? dyn_cast<MDString>(tag->getOperand(0)):nullptr;
+        auto *value=kind ? dyn_cast<MDString>(tag->getOperand(1)):nullptr;
+        if(!kind || !value || kind->getString()!="btf_decl_tag") {ordinary=false;break;}
+        if(value->getString()=="arg:trusted")trusted=true;
+        else if(value->getString()=="arg:nullable")nullable=true;
+        else ordinary=false;
+      }
+      if(ordinary && trusted && nullable)return;
+    }
     if (annotations) for (const llvm::MDOperand &entry : annotations->operands()) {
       auto *tag=llvm::dyn_cast_or_null<llvm::MDNode>(entry.get());
       auto *kind=tag && tag->getNumOperands()==2 ? llvm::dyn_cast<llvm::MDString>(tag->getOperand(0)) : nullptr;

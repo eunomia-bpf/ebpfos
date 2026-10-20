@@ -12,8 +12,14 @@ static int diagnostic(libbpf_print_level,const char *format,va_list args) {
 }
 int main(int argc,char **argv) {
   if(argc!=4 && argc!=5)return 2;
-  unsigned long extent=std::strtoul(argv[3],nullptr,10),storage=(extent+7)&~7UL;
-  if(!extent || extent>1024*1024)return 3;
+  std::vector<unsigned long> extents;unsigned long storage=0;
+  const char *next=argv[3];
+  do {
+    char *end=nullptr;unsigned long extent=std::strtoul(next,&end,10);
+    if(!extent || extent>1024*1024 || (*end && *end!=','))return 3;
+    storage+=(extent+7)&~7UL;if(storage>1024*1024)return 3;
+    extents.push_back(extent);next=*end ? end+1 : nullptr;
+  } while(next);
   std::vector<char> log(16*1024*1024);libbpf_set_print(diagnostic);
   bpf_object_open_opts options{};options.sz=sizeof(options);
   options.kernel_log_buf=log.data();options.kernel_log_size=log.size();options.kernel_log_level=2;
@@ -36,7 +42,12 @@ int main(int argc,char **argv) {
     state[5]=0;
     // A repeated integer pattern supplies arbitrary object representations;
     // the test supplies no dereferenceable pointer fields or native identity.
-    for(unsigned long i=0;i<storage/8;++i)state[6+i]=state[0];
+    unsigned long offset=0;
+    for(unsigned object=0;object<extents.size();++object) {
+      unsigned long words=(extents[object]+7)/8;
+      for(unsigned long i=0;i<words;++i)state[6+offset+i]=state[0]^(0x9e3779b97f4a7c15UL*object);
+      offset+=words;
+    }
     if(bpf_map_update_elem(bpf_map__fd(map),&key,state.data(),BPF_ANY))return 9;
     bpf_test_run_opts test{};test.sz=sizeof(test);test.ctx_in=&context;test.ctx_size_in=sizeof(context);
     rc=bpf_prog_test_run_opts(bpf_program__fd(program),&test);
@@ -44,7 +55,11 @@ int main(int argc,char **argv) {
     if(bpf_map_lookup_elem(bpf_map__fd(map),&key,state.data()))return 11;
     std::printf("%u:%lu:",count,state[5]);
     auto *bytes=reinterpret_cast<unsigned char *>(state.data()+6);
-    for(unsigned long i=0;i<extent;++i)std::printf("%02x",bytes[i]);std::putchar('\n');++count;
+    offset=0;for(unsigned long extent:extents) {
+      for(unsigned long i=0;i<extent;++i)std::printf("%02x",bytes[offset+i]);
+      offset+=(extent+7)&~7UL;
+    }
+    std::putchar('\n');++count;
   }
   std::fflush(stdout);std::fclose(requests);bpf_object__close(object);std::fprintf(stderr,"executed=%u\n",count);
   return count ? 0 : 12;

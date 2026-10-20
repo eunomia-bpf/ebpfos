@@ -85,7 +85,7 @@ inline bool checkedNonnullArgument(const llvm::Argument &argument) {
 // retain their source branches and their nullable ABI. A store establishes only
 // this entry requirement; its permissions, value type and lifetime remain
 // independent verifier obligations under the existing memory contract.
-inline bool storedAddressBitsOnly(llvm::PtrToIntInst &cast) {
+static inline bool storedAddressBitsOnly(llvm::PtrToIntInst &cast) {
   using namespace llvm;
   SmallVector<Value *,8> pending{&cast};SmallPtrSet<Value *,16> seen;
   bool stored=false;
@@ -110,7 +110,7 @@ inline bool storedAddressBitsOnly(llvm::PtrToIntInst &cast) {
   }
   return stored;
 }
-inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
+static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
   using namespace llvm;
   if(!bytes || !argument.getType()->isPointerTy() ||
       argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||

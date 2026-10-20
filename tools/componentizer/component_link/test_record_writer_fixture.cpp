@@ -10,7 +10,8 @@
 #include <llvm/Support/FileSystem.h>
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc!=5)return 2;
+  bool records=argc==6 && StringRef(argv[5])=="--record-inputs";
+  if(argc!=5 && !records)return 2;
   LLVMContext context;SMDiagnostic error;
   auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 3;}
@@ -19,10 +20,20 @@ int main(int argc,char **argv) {
       function->arg_size()>5 || !function->getSubprogram())return 4;
   auto signature=function->getSubprogram()->getType()->getTypeArray();
   if(signature.size()!=function->arg_size()+1)return 5;
-  auto *record=ebpfos::writableSourceRecordType(*function->getArg(0),
-      dyn_cast_or_null<DIType>(signature[1]));
-  uint64_t extent=record ? record->getSizeInBits()/8 : 0;
-  if(!extent || extent>1024*1024)return 6;
+  SmallVector<uint64_t,5> extents(function->arg_size(),0);
+  uint64_t extent=0,storage=0;
+  if(records && function->arg_size()>4)return 6; // input word4 carries the NULL mask
+  for(unsigned i=0;i<function->arg_size();++i) {
+    auto *argument=function->getArg(i);
+    if(argument->getType()->isPointerTy() && (!i || records)) {
+      auto *record=i ? dyn_cast_or_null<DICompositeType>(ebpfos::representationRecord(argument,true)) :
+          ebpfos::writableSourceRecordType(*argument,dyn_cast_or_null<DIType>(signature[i+1]));
+      uint64_t bytes=record ? record->getSizeInBits()/8 : 0;
+      if(!bytes || bytes>1024*1024 || storage>1024*1024-((bytes+7)&~uint64_t(7)))return 6;
+      extents[i]=bytes;extent+=bytes;storage+=(bytes+7)&~uint64_t(7);
+    } else if(!i || !argument->getType()->isIntegerTy() ||
+        argument->getType()->getIntegerBitWidth()>64)return 8;
+  }
   auto *result=function->getReturnType();
   // Observe the original pointer result only as address bits. This test
   // creates no result pointee capability and never dereferences those bits.
@@ -32,11 +43,8 @@ int main(int argc,char **argv) {
       ebpfos::addressRepresentationResult(*function);
   if(!result->isVoidTy() && !addressResult &&
       (!result->isIntegerTy() || result->getIntegerBitWidth()>64))return 7;
-  for(unsigned i=1;i<function->arg_size();++i)
-    if(!function->getArg(i)->getType()->isIntegerTy() ||
-        function->getArg(i)->getType()->getIntegerBitWidth()>64)return 8;
   auto *word=Type::getInt64Ty(context);
-  auto *bytes=ArrayType::get(Type::getInt8Ty(context),(extent+7)&~uint64_t(7));
+  auto *bytes=ArrayType::get(Type::getInt8Ty(context),storage);
   auto *state=StructType::get(context,{ArrayType::get(word,5),word,bytes});
   auto *io=new GlobalVariable(*module,state,false,GlobalValue::ExternalLinkage,
       Constant::getNullValue(state),"io");io->setSection(".bss.wkio");io->setAlignment(Align(8));
@@ -52,10 +60,22 @@ int main(int argc,char **argv) {
   scope->replaceUnit(unit);packet->setSubprogram(scope);
   IRBuilder<> builder(BasicBlock::Create(context,"entry",packet));
   builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
-  SmallVector<Value *,5> arguments{builder.CreateStructGEP(state,io,2)};
-  for(unsigned i=1;i<function->arg_size();++i) {
-    auto *address=builder.CreateInBoundsGEP(state,io,{builder.getInt32(0),builder.getInt32(0),builder.getInt32(i)});
-    arguments.push_back(builder.CreateTruncOrBitCast(builder.CreateLoad(word,address),function->getArg(i)->getType()));
+  SmallVector<Value *,5> arguments;uint64_t offset=0;
+  for(unsigned i=0;i<function->arg_size();++i) {
+    if(extents[i]) {
+      Value *address=builder.CreateInBoundsGEP(Type::getInt8Ty(context),
+          builder.CreateStructGEP(state,io,2),builder.getInt64(offset));
+      if(records && i) {
+        auto *mask=builder.CreateLoad(word,builder.CreateInBoundsGEP(state,io,
+            {builder.getInt32(0),builder.getInt32(0),builder.getInt32(4)}));
+        auto *missing=builder.CreateICmpNE(builder.CreateAnd(mask,builder.getInt64(1ULL<<i)),builder.getInt64(0));
+        address=builder.CreateSelect(missing,ConstantPointerNull::get(PointerType::get(context,0)),address);
+      }
+      arguments.push_back(address);offset+=(extents[i]+7)&~uint64_t(7);
+    } else {
+      auto *address=builder.CreateInBoundsGEP(state,io,{builder.getInt32(0),builder.getInt32(0),builder.getInt32(i)});
+      arguments.push_back(builder.CreateTruncOrBitCast(builder.CreateLoad(word,address),function->getArg(i)->getType()));
+    }
   }
   auto *call=builder.CreateCall(function,arguments);call->setCallingConv(function->getCallingConv());
   Value *value=result->isVoidTy() ? builder.getInt64(0) :
@@ -70,5 +90,7 @@ int main(int argc,char **argv) {
   if(!write(argv[3]))return 9;
   module->setTargetTriple("bpf");module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
   if(!write(argv[4]))return 10;
-  outs()<<"source_object_bytes="<<extent<<" storage_bytes="<<bytes->getNumElements()<<'\n';
+  outs()<<"source_object_bytes="<<extent<<" storage_bytes="<<bytes->getNumElements()<<" object_extents=";
+  bool first=true;for(uint64_t bytes:extents)if(bytes){outs()<<(first ? "" : ",")<<bytes;first=false;}
+  outs()<<'\n';
 }
