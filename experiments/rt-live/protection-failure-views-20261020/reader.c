@@ -68,7 +68,11 @@ static int protection_views(int oldfd,int newfd,uint64_t*oldshared,uint64_t*oldr
  }
  char row[384];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%llu,%llu,%llu,%u,%u,%d,%d,%d,%d,%d\n",sequence,slot,getpid(),getpgrp(),getuid(),(unsigned long long)oldst.st_dev,(unsigned long long)oldst.st_ino,(unsigned long long)newst.st_ino,checks,errors,protect_error,newchild,oldchild,newsignal,oldsignal);
  int log=open("/output/protection-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 252;
- if(munmap(base,8192)||munmap(all,4096))return 253;return errors?254:0;
+ if(munmap(base,8192)||munmap(all,4096))return 253;
+#ifdef RT_PROTECTION_NEXT
+ if(!errors){int rc=RT_PROTECTION_NEXT(oldfd,newfd,oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);if(rc)return rc;}
+#endif
+ return errors?254:0;
 }
 #undef PROTECTION_CHECK
 static int audit_protection(void)
