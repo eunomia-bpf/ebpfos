@@ -5,6 +5,7 @@ published prefix,own,ownership: # must be referenced or trusted,4,same-name admi
 published prefix,own,field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,own,verifier_limit: The sequence of # jumps is too complex.,1,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,own,pointer_provenance: # invalid mem access '<symbol>',1,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,own,btf_prototype: native argument pointee must be scalar or a scalar-only struct,1,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,other: # is not a scalar,11,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,7,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,ownership: # must be referenced or trusted,4,same-name admission crosses this prior stop; recipe effects not isolated
@@ -13,6 +14,7 @@ published prefix,complete,"memory_bounds: invalid access to map value, value_siz
 published prefix,complete,verifier_limit: The sequence of # jumps is too complex.,1,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,pointer_provenance: # invalid mem access '<symbol>',1,same-name admission crosses this prior stop; recipe effects not isolated
 published prefix,complete,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1,same-name admission crosses this prior stop; recipe effects not isolated
+published prefix,complete,btf_prototype: native argument pointee must be scalar or a scalar-only struct,1,same-name admission crosses this prior stop; recipe effects not isolated
 BusyBox in prefix,own,ownership: # must be referenced or trusted,1,same-name admission crosses this prior stop; recipe effects not isolated
 BusyBox in prefix,complete,ownership: # must be referenced or trusted,1,same-name admission crosses this prior stop; recipe effects not isolated
 scheduler in prefix,own,other: # is not a scalar,1,same-name admission crosses this prior stop; recipe effects not isolated
