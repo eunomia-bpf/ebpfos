@@ -51,10 +51,10 @@ def main():
  pattern=bytes((i*29+7)&255 for i in range(256))
  for size in [0,1,55,56,63,64,65,1024,4096,65536,1048576,64<<20]:
   path=w/('input-'+str(size));path.write_bytes((pattern*((size+255)//256))[:size]);files[path.name]=path
- prior=max(int(next(csv.DictReader(gzip.open(source/f'compiled-{repeat}/decision.csv.gz','rt')))['setup_ns'])for repeat in (1,2))
+ prior=0 if a.protocol=='size-curve'else max(int(next(csv.DictReader(gzip.open(source/f'compiled-{repeat}/decision.csv.gz','rt')))['setup_ns'])for repeat in (1,2))
  if a.search_cost:
   extra=json.loads(gzip.decompress(a.search_cost.read_bytes()));prior+=int(extra['ns']);packed(out/'additional-search-cost.json.gz',json.dumps(extra).encode())
- packed(out/'prior-cost.json.gz',json.dumps(dict(ns=prior,raw=str(source),scope='maximum independently charged earlier search prefix; excludes its future jobs')).encode())
+ packed(out/'prior-cost.json.gz',json.dumps(dict(ns=prior,raw=str(source),scope='not consumed: overhead protocol has no agent decision'if a.protocol=='size-curve'else 'maximum independently charged earlier search prefix; excludes its future jobs')).encode())
  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py'
  spec=importlib.util.spec_from_file_location('wk_stream_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  packed(out/'transport.py.gz',path.read_bytes());preparation=time.monotonic()-started

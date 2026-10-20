@@ -19,6 +19,7 @@ def main():
  p.add_argument('--prior-attempt',type=Path,action='append',default=[]);p.add_argument('--prior-search',type=Path,action='append',default=[])
  p.add_argument('--source-ir',type=Path,help='retained derived source.bc.gz; default re-extracts canonical bodies')
  p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
+ p.add_argument('--build-only',action='store_true',help='compile the unchanged components and native provider without starting the historical agent episode')
  p.add_argument('--optimize-proposal',action='store_true',help='optimize bodies at O3 while preserving call boundaries; full unrolling limited to known trip counts up to eight')
  a=p.parse_args();started=time.monotonic();out=a.out.resolve();out.mkdir();ACTIVE_OUT=out;w=out/'work';w.mkdir()
  prior=0;prior_rows=[]
@@ -37,10 +38,10 @@ def main():
  packed(out/'prior-costs.json.gz',json.dumps(prior_rows).encode())
  bound=a.fixture_tools
  plan=dict(scope='unchanged OpenSSL dgst streams arbitrary file lengths through explicit component commands; owned state remains resident',
-  repeats=2,blocks=32,priced_bytes=1048576,future_jobs=20000,clock='CLOCK_MONOTONIC / bpf_ktime_get_ns, HPET selected after observed TSC changes/skew; zero-call control, no subtraction',
+  repeats=2,blocks=32,priced_bytes=1048576,future_jobs=0 if a.build_only else 20000,build_only=a.build_only,clock='CLOCK_MONOTONIC / bpf_ktime_get_ns, HPET selected after observed TSC changes/skew; zero-call control, no subtraction',
   proposal='version 3 advertises 128-block requests; baseline and unchanged use 16, shared 8192-byte input field and identical export/layout contract',optimize_proposal=a.optimize_proposal,
-  keep=dict(minimum_gain_percent=5,minimum_wins=24,future_jobs=20000,payback=True),
-  selection='compiled baseline only; each independent repeat charges preparation and its native/compiled evaluation prefix; excludes other repeat future jobs',rollback='original compiled component',native='separate KVM source oracle, not an available fallback',
+  keep=None if a.build_only else dict(minimum_gain_percent=5,minimum_wins=24,future_jobs=20000,payback=True),
+  selection='no episode or selection in build-only mode'if a.build_only else 'compiled baseline only; each independent repeat charges preparation and its native/compiled evaluation prefix; excludes other repeat future jobs',rollback='original compiled component',native='separate KVM source oracle, not an available fallback',
   historical_source_build_cost='excluded and unamortized')
  packed(out/'plan.json.gz',json.dumps(plan,indent=2).encode())
  for n in ('run.py','component.cpp','control.cpp','api.h','caller.cpp','provider.cpp','report.py','optimize.cpp'):packed(out/(n+'.gz'),(HERE/n).read_bytes())
@@ -112,6 +113,10 @@ def main():
  for name,path in [('openssl','/usr/bin/openssl'),('ld.so','/lib64/ld-linux-x86-64.so.2')]+[(n,'/lib/x86_64-linux-gnu/'+n) for n in ['libcrypto.so.3','libssl.so.3','libc.so.6','libm.so.6','libstdc++.so.6','libgcc_s.so.1','libbpf.so.1','libelf.so.1','libz.so.1','libzstd.so.1']]:files[name]=Path(path).resolve()
  for size in [0,1,55,56,63,64,65,1024,4096,65536,1048576]:
   path=w/('input-'+str(size));pattern=bytes((i*29+7)&255 for i in range(256));path.write_bytes((pattern*((size+255)//256))[:size]);files[path.name]=path
+
+ if a.build_only:
+  packed(out/'build-only.json.gz',json.dumps(dict(KVM_boots=0,scope='full existing compiler pipeline, original Linux SHA bodies, native provider and unchanged public component contracts; no agent episode executed')).encode())
+  return
 
  preparation=time.monotonic()-started
  for repeat in (1,2):

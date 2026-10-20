@@ -39,3 +39,11 @@ Owned map input evaluation,closures_gained,30,,,results/wk-witnessed-map-2026102
 Owned map input evaluation,closures_lost,48,,,results/wk-witnessed-map-20261020-01
 Owned map input evaluation,losses_U,21,,,results/wk-witnessed-map-20261020-01
 Owned map input evaluation,losses_V,24,,,results/wk-witnessed-map-20261020-01
+Fresh SHA compiler evaluation,KVM_boots,8,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,checked_digests,5464,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,provider_receipts,4696,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,compiler_artifacts_changed,16,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,new_commit_artifacts_changed,0,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,named_functions_byte_equal,1,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,agent_decisions,0,,,results/wk-sha-compiler-refresh-20261020-03
+Fresh SHA compiler evaluation,new_witnessed_names,0,,,results/wk-sha-compiler-refresh-20261020-03

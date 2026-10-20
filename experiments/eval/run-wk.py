@@ -36,11 +36,13 @@ def main():
  steps.append(('witnessed-baud','witnessed-baud-20261020'))
  steps.append(('git-crc-source-pack','git-crc-source-pack-20261020'))
  steps.append(('witnessed-map','witnessed-map-20261020'))
+ steps.append(('sha-compiler-refresh','sha-compiler-refresh-20261020'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-map':command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--frontiers']
+  if label == 'sha-compiler-refresh':command+=['--compiler',str(compiler.resolve())]
+  elif label == 'witnessed-map':command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--frontiers']
   elif label == 'git-crc-source-pack':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent')]
   elif label == 'witnessed-tnum-clock':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum'),'--hpet-run',str(a.out.resolve()/'witnessed-tnum-paired')]
   elif label == 'witnessed-tnum-outer':command+=['--source-run',str(a.out.resolve()/'witnessed-tnum'),'--clock-run',str(a.out.resolve()/'witnessed-tnum-clock')]
