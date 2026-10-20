@@ -34,9 +34,9 @@ u64 observe(u64 n){struct item a={n*17,n^73},b={n+3,n*19};struct item *p=(n&4)?&
 (a.out/'source.c').write_text(source);run('source',['clang-18','-target','bpf','-O1','-fno-delete-null-pointer-checks','-g','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll']);text=(a.out/'source.ll').read_text();text,n=re.subn(r'(call[^\n]*@identity_effect\(ptr)([^,]*)',r'\1 returned\2',text);assert n==1;text,count=re.subn(r'(^define[^\n]*@fixed_registers[^\n]*?)( !dbg)',r'\1 "ebpfos.source.callable-registers"\2',text,flags=re.M);assert count==1;(a.out/'input.ll').write_text(text)
 for arm,plugin in [('before',a.before),('after',a.after)]:
  run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-abi-debug,verify',a.out/'input.ll','-o',a.out/(arm+'.bc')]);ir=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-']);(a.out/(arm+'.ll')).write_text(ir)
- for name in ['forwarded','choice','identity','identity_effect','none','readonly','nonnull_result']:
+ for name in ['forwarded','choice','identity','identity_effect','none','readonly','nonnull_result','fixed_global']:
   line=next(l for l in ir.splitlines()if l.startswith('define ')and'@'+name+'('in l);assert('i32 @'+name+'('in line)==(arm=='after'),(arm,name,line)
- for name in ['offset','fixed_global','unknown','callback_result','fixed_registers','native_result','other_space']:
+ for name in ['offset','unknown','callback_result','fixed_registers','native_result','other_space']:
   line=next(l for l in ir.splitlines()if l.startswith('define ')and'@'+name+'('in l);assert'ptr'in line,(arm,name,line)
  run(arm+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(arm+'.bc'),'-o',a.out/(arm+'.o')])
 run('repeat',['opt-18','-load-pass-plugin='+str(a.after.resolve()),'-passes=ebpfos-abi-debug,verify',a.out/'after.bc','-o',a.out/'twice.bc']);run('repeat-diff',['llvm-diff-18',a.out/'after.bc',a.out/'twice.bc'])
@@ -72,4 +72,4 @@ view=view+f'\n!{fresh} = !DIBasicType(name: "unsigned char", size: 8, encoding: 
 view_caller='\n'.join(l.replace(' returned','')if '@identity_effect('in l else l for l in caller.splitlines())+'\n';(a.out/'view-caller.ll').write_text(view_caller);run('view-caller',['opt-18','-passes=verify',a.out/'view-caller.ll','-o',a.out/'view-caller.bc'])
 (a.out/'view-units.tsv').write_text('function\tunit\nobserve\t'+str((a.out/'view-caller.bc').resolve())+'\n'+''.join(n+'\t'+str((a.out/'view-provider.bc').resolve()if n=='forwarded'else f.resolve())+'\n'for n,f in providers.items()))
 for label,tool,fail in [('view-final',a.linker,True),*([('view-previous',a.previous_linker,False)]if a.previous_linker else[])]:run(label,[tool.resolve(),'--compiled-units','--units',a.out/'view-units.tsv','--members',a.out/'one-members','--entry','observe','--out',a.out/(label+'.bc'),'--graph',a.out/(label+'.tsv')],fail=fail)
-summary=dict(positive=7,excluded=7,negative_imports=4,physical_parameter_guard=True,native_import_preserved=True,idempotent=True,host_pairs=8194,mixed_old_caller_new_provider=True);(a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
+summary=dict(positive=8,excluded=6,negative_imports=4,physical_parameter_guard=True,native_import_preserved=True,idempotent=True,host_pairs=8194,mixed_old_caller_new_provider=True);(a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)

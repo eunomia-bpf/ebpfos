@@ -2,6 +2,7 @@
 #pragma once
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
+#include "finite_result_globals.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -122,7 +123,7 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
   for(Function *old:functions) {
     auto *scope=old->getSubprogram();
     // At the compiled BPF ABI boundary, direct C calls also transport a
-    // finite argument/NULL choice. Source/native preparation keeps its
+    // finite argument/NULL/data-symbol choice. Source/native preparation keeps its
     // existing fastcc restriction. Address-bearing interfaces remain fixed.
     bool compiled=compiledArguments && Triple(module.getTargetTriple()).isBPF() &&
         old->getCallingConv()==CallingConv::C;
@@ -146,6 +147,24 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
     if(!resultSignature || !resultSignature->getTypeArray().size() ||
         !component_link::parameterTypeMatches(
         dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[0]),old->getReturnType(),layout))continue;
+    // An erased address formal may still have source-ABI users in another
+    // unit's function table. Its existing input restoration does not restore
+    // this result convention too. Keep such interfaces on their source result
+    // ABI until both adaptations can be composed for address-bearing callers.
+    bool symbolInputs=resultSignature->getTypeArray().size()==old->arg_size()+1;
+    if(compiled && symbolInputs)
+      for(Argument &argument:old->args()) {
+        auto *source=dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[argument.getArgNo()+1]);
+        while(auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
+          unsigned tag=derived->getTag();
+          if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+              tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+          source=derived->getBaseType();
+        }
+        // Scalar widening preserves the register's role. Pointer erasure or
+        // promotion changes the callable input interface and needs restoration.
+        symbolInputs&=source && ((source->getTag()==dwarf::DW_TAG_pointer_type)==argument.getType()->isPointerTy());
+      }
     SmallVector<CallInst *,8> calls;
     bool closed=true;
     for(Use &use:old->uses()) {
@@ -183,10 +202,6 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
       }
       if(auto *constant=dyn_cast<Constant>(value)) {
         if(!isa<ConstantPointerNull>(constant)) {
-          // Separately compiled callers retain their own actual arguments.
-          // A new fixed-symbol decoder would additionally need its data
-          // definition at every caller; this ABI does not invent that export.
-          if(compiled)return false;
           APInt offset(64,0);
           auto *root=dyn_cast<GlobalVariable>(constant->stripAndAccumulateConstantOffsets(layout,offset,false));
           // Selecting a fixed address does not inspect or freeze its contents.
@@ -196,6 +211,7 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
               root->isThreadLocal() || root->getAddressSpace() ||
               root->getMetadata("ebpfos.percpu.symbol") || root->getSection().contains(".data..percpu") ||
               root->getName().empty() || !root->getValueType()->isSized())return false;
+          if(compiled && (!symbolInputs || !compiledFiniteResultGlobal(*root)))return false;
           auto size=layout.getTypeAllocSize(root->getValueType());
           if(size.isScalable() || offset.isNegative() || offset.ugt(size.getFixedValue()))return false;
         }

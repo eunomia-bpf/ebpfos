@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/IRBuilder.h"
+#include "../idioms/finite_result_globals.h"
 namespace component_link::compiled_import {
-// A real compiled provider can return a finite selector for its original
-// argument/NULL result. Retain the full source prototype and decode from the
-// caller's existing SSA pointers; integer bits never acquire pointer authority.
+// A real compiled provider can return a selector for its original argument,
+// NULL, or fixed data address. Retain the full source prototype and decode
+// existing SSA pointers or data symbols; integer bits gain no pointer authority.
 static Function *bindArgumentResult(Function &old,const Function &provider) {
  if(!Triple(old.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
@@ -46,21 +47,38 @@ static Function *bindArgumentResult(Function &old,const Function &provider) {
   if(!component_link::sameSourceType(dyn_cast_or_null<DIType>(a[i]),
         dyn_cast_or_null<DIType>(b[i]),compared))return nullptr;
  }
- // Only argument/NULL descriptors are self-contained across separately
- // extracted units. Fixed-symbol results require their ordinary data exports.
- SmallVector<int,8> choices;StringRef remaining=convention.getValueAsString();
+ struct Choice {int argument=-1;GlobalVariable *global=nullptr;uint64_t offset=0;};
+ SmallVector<Choice,8> choices;StringRef remaining=convention.getValueAsString();
  while(!remaining.empty()) {
-  auto [token,tail]=remaining.split(';');if(tail.data()==nullptr || token.empty())return nullptr;
-  if(token=="N")choices.push_back(-1);
-  else {
+  if(remaining.consume_front("N;"))choices.push_back({});
+  else if(remaining.starts_with("A")) {
+   auto [token,tail]=remaining.split(';');if(tail.data()==nullptr || token.empty())return nullptr;
    unsigned index=0;
    if(!token.consume_front("A") || token.getAsInteger(10,index) || index>=old.arg_size() ||
       old.getArg(index)->getType()!=old.getReturnType() || old.getArg(index)->hasByValAttr() ||
       old.getArg(index)->hasStructRetAttr() || old.getArg(index)->hasInAllocaAttr() ||
       old.getArg(index)->hasPreallocatedAttr())return nullptr;
-   choices.push_back(index);
+   choices.push_back({static_cast<int>(index)});remaining=tail;
+  } else {
+   auto [length,tail]=remaining.split(':');uint64_t bytes=0,offset=0;
+   if(tail.data()==nullptr || length.getAsInteger(10,bytes) || !bytes || bytes>=tail.size())return nullptr;
+   StringRef name=tail.take_front(bytes);tail=tail.drop_front(bytes);
+   if(!tail.consume_front(":"))return nullptr;
+   auto [value,next]=tail.split(';');
+   if(next.data()==nullptr || value.getAsInteger(10,offset))return nullptr;
+   auto *global=provider.getParent()->getGlobalVariable(name,true);
+   if(!global || !ebpfos::compiledFiniteResultGlobal(*global) || !global->getValueType()->isSized())return nullptr;
+   auto extent=provider.getParent()->getDataLayout().getTypeAllocSize(global->getValueType());
+   if(extent.isScalable() || offset>extent.getFixedValue())return nullptr;
+   if(!global->hasLocalLinkage())
+    if(auto *existing=old.getParent()->getNamedValue(name)) {
+     auto *data=dyn_cast<GlobalVariable>(existing);
+     if(!data || data->hasLocalLinkage() || data->getValueType()!=global->getValueType() ||
+        data->getAddressSpace() || data->isThreadLocal() || data->isConstant()!=global->isConstant())return nullptr;
+    }
+   choices.push_back({-1,global,offset});remaining=next;
   }
-  remaining=tail;
+  if(choices.size()>128)return nullptr;
  }
  if(choices.empty() || choices.size()>128)return nullptr;
  SmallVector<CallInst *,8> calls;
@@ -69,7 +87,7 @@ static Function *bindArgumentResult(Function &old,const Function &provider) {
   if(!call || !call->isCallee(&use) || call->getCalledFunction()!=&old ||
      call->getFunctionType()!=old.getFunctionType() || call->getCallingConv()!=old.getCallingConv() ||
      call->hasOperandBundles() || call->isMustTailCall())return nullptr;
-  for(int index:choices)if(index>=0 &&
+  for(auto choice:choices)if(int index=choice.argument;index>=0 &&
       (call->paramHasAttr(index,Attribute::ByVal) || call->paramHasAttr(index,Attribute::StructRet) ||
        call->paramHasAttr(index,Attribute::InAlloca) || call->paramHasAttr(index,Attribute::Preallocated)))return nullptr;
   calls.push_back(call);
@@ -95,12 +113,32 @@ static Function *bindArgumentResult(Function &old,const Function &provider) {
      scope->getVirtualIndex(),scope->getThisAdjustment(),scope->getFlags()&~DINode::FlagAllCallsDescribed,
      scope->getSPFlags()&~DISubprogram::SPFlagDefinition&~DISubprogram::SPFlagLocalToUnit,
      nullptr,scope->getTemplateParams(),scope->getDeclaration()));
+ DenseMap<GlobalVariable *,GlobalVariable *> boundGlobals;
  for(CallInst *call:calls) {
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   SmallVector<Value *,8> arguments(call->args());auto *result=builder.CreateCall(entry,arguments,"argument.result");
   result->setCallingConv(call->getCallingConv());result->setAttributes(attributes(call->getAttributes()));
   result->copyMetadata(*call);result->setMetadata(LLVMContext::MD_range,nullptr);
-  auto decode=[&](int index)->Value * {return index<0 ? ConstantPointerNull::get(cast<PointerType>(old.getReturnType())) : arguments[index];};
+  auto decode=[&](Choice choice)->Value * {
+   if(!choice.global)return choice.argument<0 ? ConstantPointerNull::get(cast<PointerType>(old.getReturnType())) : arguments[choice.argument];
+   auto *source=choice.global;GlobalVariable *data=boundGlobals.lookup(source);
+   if(!data && source->hasLocalLinkage()) {
+    data=new GlobalVariable(*old.getParent(),source->getValueType(),true,
+        GlobalValue::PrivateLinkage,source->getInitializer(),source->getName()+".result");
+    data->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+    data->setAlignment(source->getAlign());data->setSection(source->getSection());
+   } else if(!data) {
+    data=old.getParent()->getGlobalVariable(source->getName(),true);
+    if(!data) {
+     data=new GlobalVariable(*old.getParent(),source->getValueType(),source->isConstant(),
+         GlobalValue::ExternalLinkage,nullptr,source->getName());
+     data->copyAttributesFrom(source);data->setComdat(nullptr);
+    }
+   }
+   boundGlobals[source]=data;
+   return ConstantExpr::getGetElementPtr(Type::getInt8Ty(context),data,
+       ConstantInt::get(Type::getInt64Ty(context),choice.offset));
+  };
   Value *pointer=decode(choices[0]);
   for(unsigned i=1;i<choices.size();++i)
    pointer=builder.CreateSelect(builder.CreateICmpEQ(result,builder.getInt32(i)),decode(choices[i]),pointer,"argument.view");
