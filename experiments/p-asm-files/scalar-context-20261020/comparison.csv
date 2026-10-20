@@ -1,0 +1,529 @@
+kind,scope,function,before_compiled,after_compiled,before_admitted,after_admitted,before_closure_complete,after_closure_complete,gain,barrier_transition,raw
+function,image,start_kernel,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,x86_schedule_events,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,amd_core_pmu_init,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,amd_get_event_constraints,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_check_counters_mask,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_check_dyn_constr,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,branch_counter_nr_show,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_hw_config,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_arch_events_quirk,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,core_guest_get_msrs,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,grt_latency_data,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,cmt_latency_data,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,lnl_latency_data,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,arl_h_latency_data,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,release_pebs_buffer,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,alloc_pebs_buffer,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_enable_bts,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_pebs_enable,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_drain_pebs_nhm,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,get_data_src,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,knc_pmu_event_map,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pmu_arch_lbr_init,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,p4_pmu_event_map,1,1,0,1,0,1,1,offset_bounds -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__p4_pmu_enable_event,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,p6_pmu_event_map,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pt_cap_show,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pt_validate_cap,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_pt_validate_hw_cap,1,1,0,1,0,1,1,offset_bounds -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,zhaoxin_arch_events_quirk,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,smp_text_poke_int3_handler,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,xfeature_get_offset,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,xstate_calculate_size,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,cacheinfo_amd_init_llc_id,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,amd_fill_cpuid4_info,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,init_intel_cacheinfo,1,1,0,0,0,0,0,offset_bounds -> offset_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,populate_cache_leaves,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,init_scattered_cpuid_features,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,parse_topology,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,parse_legacy,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,parse_topology_leaf,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,cpu_parse_topology_amd,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,cpu_detect_cache_sizes,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,get_cpu_cap,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_clear_cpu_cap,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,topology_init_possible_cpus,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,early_init_intel,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_collect_cpu_info,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intel_get_platform_id,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,collect_cpu_info,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_tlb_flush,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,alloc_low_pages,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pmd_free_pte_page,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,copy_from_kernel_nofault_allowed,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__change_page_attr_set_clr,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_int_jit_compile,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_jit,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,set_max_threads,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ksys_unshare,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_softirq,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,handle_softirqs,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,siginfo_layout,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_no_restart_syscall,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,copy_siginfo_from_user,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,post_copy_siginfo_from_user,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__copy_siginfo_from_user,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_event_raw_event_sched_switch,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,perf_trace_sched_switch,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,sched_show_task,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,print_cfs_rq,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,sysrq_sched_debug_show,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,cpu_attach_domain,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,log_buf_len_update,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,setup_log_buf,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rcu_tasks_one_gp,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,cblist_init_generic,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dma_get_required_mask,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dma_free_pages,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dma_free_noncontiguous,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dma_direct_get_required_mask,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__dma_direct_alloc_pages,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dma_direct_free,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dma_direct_free_pages,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,round_up_default_nslabs,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,swiotlb_init_late,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,swiotlb_exit,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_hrtimer_start,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_hrtimer_setup,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__remove_hrtimer,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,hrtimer_update_next_event,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__hrtimer_get_next_event,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,hrtimer_bases_first,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,remove_hrtimer,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__hrtimer_run_queues,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ktime_real_to_base_clock,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,adjust_historical_crosststamp,1,1,0,0,0,0,0,verifier_limit -> verifier_limit,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,scale64_check_overflow,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__timekeeping_advance,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,futex_init,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,futex_hash_allocate_default,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,futex_parse_waitv,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__x64_sys_futex_wait,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__x64_sys_futex_requeue,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,setup_nr_cpu_ids,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,ftrace_stub,1,1,1,1,0,0,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_lookup_ip,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__ftrace_hash_rec_update,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_ops_test,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,hash_contains_ip,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_check_record,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_ops_assist_func,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__ftrace_hash_move,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_hash_rec_update_modify,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_update_record,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_test_record,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,hash_add,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_init,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,arch_ftrace_ops_list_func,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ring_buffer_write,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ring_buffer_lock_reserve,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__ftrace_trace_stack,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,buffer_subbuf_size_write,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,tracer_alloc_buffers,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_find_mark,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_print_lat_context,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,allocate_cmdlines_buffer,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_free_saved_cmdlines_buffer,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,tracing_saved_cmdlines_size_write,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,function_trace_call,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,function_args_trace_call,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,function_no_repeats_trace_call,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,print_graph_duration,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,print_graph_headers_flags,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,function_graph_enter_regs,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ftrace_return_to_handler,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,perf_trace_buf_alloc,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,perf_ftrace_function_call,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,store_trace_entry_data,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_map_get_fd_by_id,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,coerce_reg_to_size_sx,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,coerce_subreg_to_size_sx,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,check_stack_read,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,check_stack_write,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_iter_num_destroy,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_iter_num_new,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_iter_num_next,1,1,0,0,0,0,0,return_abi -> return_abi,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,htab_map_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,array_map_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,array_map_gen_lookup,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,array_of_map_gen_lookup,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trie_lookup_elem,1,1,0,0,0,0,0,verifier_limit -> verifier_limit,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,longest_prefix_match,1,1,0,0,0,0,0,verifier_limit -> verifier_limit,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_local_storage_map_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,btf_ctx_access,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,find_canonical_prog_ctx_type,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,btf_find_field_one,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,get_kern_ctx_btf_id,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_mem_alloc_percpu_unit_init,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_mem_alloc,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_mem_free,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bpf_mem_free_rcu,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,stack_map_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,perf_prepare_sample,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,perf_adjust_period,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,perf_swevent_get_recursion_context,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rb_alloc_aux,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rb_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,get_callchain_entry,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,folio_clear_dirty_for_io,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,wb_writeout_inc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,folio_redirty_for_writepage,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__folio_mark_dirty,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,balance_dirty_pages,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,wb_dirty_limits,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__folio_start_writeback,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,folio_account_cleaned,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,wb_over_bg_thresh,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__folio_end_writeback,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,page_cache_sync_ra,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,page_cache_async_ra,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,snapshot_page,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,set_ps_flags,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__initstub__kmod_vmstat__471_2231_vmstat_late_init7,1,1,1,1,0,0,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,refresh_zone_stat_thresholds,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,calculate_normal_threshold,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,vmstat_cpu_dead,1,1,1,1,0,0,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,alloc_large_system_hash,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_alloc_area,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_chunk_relocate,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_free_area,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_block_update,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_chunk_refresh_hint,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_next_md_free_region,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_block_update_hint_alloc,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_block_refresh_hint,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pcpu_setup_first_chunk,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,kmalloc_size_roundup,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,create_boot_cache,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,workingset_init,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__get_user_pages,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,gup_fast_pud_leaf,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__zap_vma_range,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pte_offset_map_ro_nolock,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pte_offset_map_rw_nolock,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pte_offset_map_lock,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_mm_migrate_pages_start,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_mm_migrate_pages,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__vmalloc_node_range_noprof,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__get_vm_area_node,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__purge_vmap_area_lazy,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,free_vmap_area_noflush,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,vm_unmap_ram,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,is_free_buddy_page,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,alloc_pages_exact_noprof,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,calculate_min_free_kbytes,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,zone_set_pageset_high_and_batch,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__zone_set_pageset_high_and_batch,1,1,0,0,0,0,0,offset_bounds -> offset_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,alloc_pages_exact_nid_noprof,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,memblock_reserved_kern_size,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kvmalloc_node_noprof,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kmalloc_large_node_noprof,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,___kmalloc_large_node,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kmalloc_node_track_caller_noprof,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,kmalloc_nolock_noprof,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kmalloc_noprof,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kmalloc_node_noprof,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kmalloc_large_noprof,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_kmem_cache_create,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,vmemmap_alloc_block,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_dentry_open,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,file_init_path,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_proc_uint_conv_pipe_maxsz,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,round_pipe_size,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pipe_fcntl,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,send_sigio_to_task,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,fiemap_fill_next_extent,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,alloc_fdtable,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,sane_fdtable_size,1,1,0,0,0,0,0,verifier_limit -> verifier_limit,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,lock_mnt_tree,1,1,0,0,0,0,0,no_diagnostic_store -> no_diagnostic_store,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,path_mount,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__x64_sys_fsmount,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,wants_mount_setattr,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__x64_sys_statmount,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,seq_put_decimal_ull_width,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,seq_put_hex_ll,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,dcache_readdir,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,offset_readdir,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_writeback_work_class,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_writeback_queue_io,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,vfs_statfs,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,fileattr_fill_xflags,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,fileattr_fill_flags,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,show_vma_header_prefix,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pagemap_pmd_range,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,proc_pid_status,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,do_task_stat,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,stable_page_flags,1,1,0,0,0,0,0,component_link -> component_link,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,kpageflags_read,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,kpage_read,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,kpagecount_read,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,utf8s_to_utf16s,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,utf8_to_utf32,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,utf32_to_utf8,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,utf16s_to_utf8s,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__bitmap_set,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__bitmap_clear,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__clzsi2,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__clzdi2,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,_find_next_bit,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,_find_next_zero_bit,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,_find_last_bit,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kfifo_init,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__kfifo_alloc_node,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,bucket_table_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__rhashtable_init_noprof,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rht_deferred_worker,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,_copy_from_user,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__genradix_ptr_alloc,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__genradix_ptr,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__genradix_iter_peek_prev,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__genradix_iter_peek,1,1,0,0,0,0,0,loop_bound -> loop_bound,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,_parse_integer_fixup_radix,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,_parse_integer_limit,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intlog2,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,intlog10,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,int_sqrt,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,reciprocal_value_adv,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,reciprocal_value,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,sha256_transform_ssse3,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,sha256_transform_avx,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,sha256_transform_rorx,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe_usingDict,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe_withPrefix64k,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe_withSmallPrefix,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe_forceExtDict,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe_partial,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_safe_continue,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_fast_usingDict,1,1,0,0,0,0,0,offset_bounds -> offset_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_fast,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_fast_extDict,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,LZ4_decompress_fast_continue,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_readDTableX1_wksp,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_readDTableX2_wksp,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_fillDTableX2ForWeight,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X2_DCtx_wksp,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X2_usingDTable_internal,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X2_usingDTable_internal_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_selectDecoder,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X_DCtx_wksp,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X1_DCtx_wksp,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X1_usingDTable_internal,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X1_usingDTable_internal_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress1X_usingDTable,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X_usingDTable,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X2_usingDTable_internal,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X1_usingDTable_internal,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X1_usingDTable_internal_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,BIT_initDStream,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X1_usingDTable_internal_fast,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_DecompressFastArgs_init,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X2_usingDTable_internal_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X2_usingDTable_internal_fast,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_decompress4X_hufOnly_wksp,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressBegin_usingDict,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_loadDEntropy,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_DCtx_getParameter,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decodeLiteralsBlock_wrapper,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decodeLiteralsBlock,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_buildFSETable,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_buildFSETable_body_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decodeSeqHeaders,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_buildSeqTable,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressBlock_internal,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressSequencesSplitLitBuffer,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressSequences,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressSequences_bmi2,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_initFseState,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_execSequenceEnd,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_safecopy,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressSequencesSplitLitBuffer_bmi2,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_execSequenceEndSplitLitBuffer,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_safecopyDstBeforeSrc,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressSequencesLong_bmi2,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressBlock_deprecated,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,ZSTD_decompressBlock,1,1,0,0,0,0,0,unresolved_symbol -> unresolved_symbol,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_readNCount_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_readNCount_body_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_readNCount,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_readStats,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_readStats_wksp,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,HUF_readStats_body_bmi2,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_buildDTable_internal,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_decompress_wksp_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_decompress_wksp_body_bmi2,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,FSE_initDState,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,BIT_initDStream.16695,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,trace_raw_output_pcie_ltssm_state_transition,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,acpi_rs_get_list_length,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,acpi_tb_create_local_fadt,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,pnp_assign_resources,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,serial8250_get_mctrl,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,serial8250_do_get_mctrl,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,add_input_randomness,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,psmouse_set_rate,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rtc_month_days,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,hidinput_hid_event,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,__fprop_add_percpu,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,fprop_reflect_period_percpu,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,mt_destroy_walk,1,1,,,0,0,0,pending -> pending,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,objpool_init,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rb_erase_linked,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,rb_erase,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,strlen,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,vsscanf,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,simple_strntoll,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,simple_strntoull,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,put_dec,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,sscanf,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,num_to_str,1,1,0,0,0,0,0,pointer_provenance -> pointer_provenance,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,insn_get_seg_base,0,0,,,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,__ebpfos_mc_sha256rnds2,1,1,1,1,0,0,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,0,0,0,0,0,0,0,not_compiled -> not_compiled,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,__ebpfos_callback_146,1,1,0,0,0,0,0,memory_bounds -> memory_bounds,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,put_dec_trunc8,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,image,put_dec_full8,1,1,1,1,1,1,0,admitted -> admitted,"results/p-scalar-results-20261020/whole-{before,after}/"
+function,generated,__ebpfos_direct_varargs_sscanf,1,1,0,0,0,0,0,load_entry -> load_entry,"results/p-scalar-results-20261020/whole-{before,after}/"
+summary,whole image,compiled,15323,15323,,,,,0,,"compiler-checkpoint.json; whole-{before,after}/compile-verdicts.json"
+summary,whole-image incremental,closure-complete,,,,,49,51,2,absolute image total unmeasured,cohort-whole.json; comparison-summary.json
+validation,host,semantic comparisons,,,,,,25599,0,1219 inputs; 7 functions; zero differences,host-accepted.log
+validation,emitted calls,changed callee sets,,,,,,,0,,"{before,after}-calls.tsv"
+cost,hrtimer_bases_first,processed verifier instructions,,,,,4542,198437,193895,both admitted; bytecode remains 180 instructions,accepted-before/kvm; log-replay/kvm
+remaining class,whole image baseline,types: unresolved indirect call target set,2199,,,,,,,example: tty_write_room,compiler-classes.csv
+remaining class,whole image baseline,assembly: typed CPU/context storage binding,2051,,,,,,,example: __do_trace_sched_wakeup_new,compiler-classes.csv
+remaining class,whole image baseline,assembly: typed exception context/compiled handler,278,,,,,,,example: sync_global_pgds,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: STAC,149,,,,,,,example: check_zeroed_user,compiler-classes.csv
+remaining class,whole image baseline,assembly: atomic memory update requires typed storage or instruction-result binding,139,,,,,,,example: folio_end_read,compiler-classes.csv
+remaining class,whole image baseline,codegen: LLVM ERROR: unimplemented opcode: 22,114,,,,,,,example: match_strdup,compiler-classes.csv
+remaining class,whole image baseline,assembly: unchecked RDMSR requires its image descriptor,81,,,,,,,example: cpu_select_mitigations,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: CLI,71,,,,,,,example: calibrate_APIC_clock,compiler-classes.csv
+remaining class,whole image baseline,assembly: call requires a linked scalar C register ABI,62,,,,,,,example: exit_robust_list,compiler-classes.csv
+remaining class,whole image baseline,"assembly: exception recovery required at offset 0: type/data 20, fixup section .text offset 3",57,,,,,,,example: acpi_dev_present,compiler-classes.csv
+remaining class,whole image baseline,assembly: unchecked WRMSR requires its image descriptor,48,,,,,,,example: amd_pmu_v2_enable_all,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: STI,30,,,,,,,example: __bad_area_nosemaphore,compiler-classes.csv
+remaining class,whole image baseline,assembly: fault MOV requires its image descriptor,29,,,,,,,example: bpf_strrchr,compiler-classes.csv
+remaining class,whole image baseline,assembly: pointer exchange requires source alignment and typed pointer storage,28,,,,,,,example: rt_mutex_trylock,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUT8rr,26,,,,,,,example: vgacon_blank,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: IN8rr,22,,,,,,,example: acpi_hw_read_port,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUT8ir,21,,,,,,,example: arch_cpuhp_cleanup_kick_cpu,compiler-classes.csv
+remaining class,whole image baseline,assembly: KOperation binding missing: local_add64,15,,,,,,,example: __perf_remove_from_context,compiler-classes.csv
+remaining class,whole image baseline,assembly: safe RDMSR requires its image descriptor,13,,,,,,,example: __rdmsr_safe_on_cpu,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: IN32rr,12,,,,,,,example: pcc_chan_acknowledge,compiler-classes.csv
+remaining class,whole image baseline,assembly: descriptor-register transfer requires its image descriptor,9,,,,,,,example: idt_invalidate,compiler-classes.csv
+remaining class,whole image baseline,assembly: C call requires side effects and a proved clear direction flag,8,,,,,,,example: __x64_sys_setgroups,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: IN8ri,8,,,,,,,example: native_machine_emergency_restart,compiler-classes.csv
+remaining class,whole image baseline,assembly: safe WRMSR requires its image descriptor,8,,,,,,,example: __p4_pmu_enable_event,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUT32rr,8,,,,,,,example: __iowrite64_hi_lo,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUT16rr,8,,,,,,,example: iowrite16,compiler-classes.csv
+remaining class,whole image baseline,assembly: KOperation binding missing: local_cmpxchg64,6,,,,,,,example: intel_pt_interrupt,compiler-classes.csv
+remaining class,whole image baseline,codegen: LLVM ERROR: unimplemented opcode: 21,6,,,,,,,example: prepare_ftrace_return,compiler-classes.csv
+remaining class,whole image baseline,assembly: memory instruction requires its lowering: VERWm,5,,,,,,,example: mwait_idle,compiler-classes.csv
+remaining class,whole image baseline,assembly: KOperation binding missing: local_bit64_carry,5,,,,,,,example: xas_clear_mark,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: PUSH64r,5,,,,,,,example: patch_site,compiler-classes.csv
+remaining class,whole image baseline,assembly: control-register transfer requires its image descriptor,4,,,,,,,example: native_write_cr4,compiler-classes.csv
+remaining class,whole image baseline,"assembly: exception recovery required at offset 0: type/data 15, fixup section .text offset 6",3,,,,,,,example: setup_init_fpu_buf,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: RDRAND64r,3,,,,,,,example: random_init_early,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: WBINVD,3,,,,,,,example: mwait_play_dead,compiler-classes.csv
+remaining class,whole image baseline,"assembly: exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,,,,,,,example: start_thread,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: IN16rr,2,,,,,,,example: ioread16be,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: SWAPGS,2,,,,,,,example: __rdgsbase_inactive,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: RDPMC,2,,,,,,,example: icl_update_topdown_event,compiler-classes.csv
+remaining class,whole image baseline,types: void_result_abi warn_unsupported,2,,,,,,,example: __kernel_read,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: MOV64rd,2,,,,,,,example: exc_debug,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: TPAUSE,1,,,,,,,example: delay_halt_tpause,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUTSW,1,,,,,,,example: iowrite16_rep,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills btf_func_null_args slots=1,1,,,,,,,example: btf_func_null_args,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function find_microcode_in_initrd void (ptr, ptr): aggregate returns are not supported",1,,,,,,,example: find_microcode_in_initrd,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills __btf_resolve_size slots=2,1,,,,,,,example: __btf_resolve_size,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/include/linux/device.h:932:19: in function serial_pnp_probe i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: serial_pnp_probe,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function ebpfos_function_route_register_direct i32 (ptr, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: ebpfos_function_route_register_direct,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function sha256_finup_2x_sequential void (ptr, ptr, ptr, i64, ptr, ptr): stack arguments are not supported",1,,,,,,,example: sha256_finup_2x_sequential,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills kallsyms_lookup_names slots=4,1,,,,,,,example: kallsyms_lookup_names,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: MOV32rs,1,,,,,,,example: get_segment_selector,compiler-classes.csv
+remaining class,whole image baseline,types: unresolved indirect call in do_unblank_screen: i32 (i32) missing_btf_prototype no_function_targets unclosed_callback_storage unsupported_callback_storage_user line=4762,1,,,,,,,example: do_unblank_screen,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/zstd/decompress/zstd_decompress_block.c:0:0: in function ZSTD_decompressBlock_internal i64 (ptr, ptr, i64, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: ZSTD_decompressBlock_internal,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/services.c:1011:3: in function bpf_ebpfos_effect_atomic_or16 void (ptr, i32, i16): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_or16,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills HUF_readStats_body_bmi2 slots=1,1,,,,,,,example: HUF_readStats_body_bmi2,compiler-classes.csv
+remaining class,whole image baseline,types: unresolved indirect call in do_blank_screen: i32 (i32) missing_btf_prototype no_function_targets unclosed_callback_storage unsupported_callback_storage_user line=4712,1,,,,,,,example: do_blank_screen,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/services.c:1004:3: in function bpf_ebpfos_effect_atomic_or8 void (ptr, i32, i8): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_or8,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16: in function ZSTD_decompressSequences i64 (ptr, ptr, i64, ptr, ptr): 0x593695c953f0: i64 = GlobalAddress<ptr @ZSTD_execSequenceEnd> 0, kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1662:39 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1699:12 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1951:12 ] ] ] too many arguments",1,,,,,,,example: ZSTD_decompressSequences,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: INSL,1,,,,,,,example: ioread32_rep,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function tty_port_register_device_attr ptr (ptr, ptr, i32, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: tty_port_register_device_attr,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills device_create_with_groups slots=1,1,,,,,,,example: device_create_with_groups,compiler-classes.csv
+remaining class,whole image baseline,"assembly: exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,,,,,,,example: save_fpregs_to_fpstate,compiler-classes.csv
+remaining class,whole image baseline,assembly: KOperation binding missing: local_btc64,1,,,,,,,example: input_handle_event,compiler-classes.csv
+remaining class,whole image baseline,assembly: locked instruction requires its atomic effect lowering,1,,,,,,,example: refill_sheaf,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/services.c:1017:3: in function bpf_ebpfos_effect_atomic_and8 void (ptr, i32, i8): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_and8,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function bpf_core_calc_field_relo i32 (ptr, ptr, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: bpf_core_calc_field_relo,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: MOVNTI_64mr,1,,,,,,,example: __memcpy_flushcache,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function init_header void (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported",1,,,,,,,example: init_header,compiler-classes.csv
+remaining class,whole image baseline,assembly: memory instruction requires its lowering: XSETBV,1,,,,,,,example: fpu__resume_cpu,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16: in function ZSTD_decompressSequencesSplitLitBuffer i64 (ptr, ptr, i64, ptr, ptr): 0x5d5d12c81b30: i64 = GlobalAddress<ptr @ZSTD_execSequenceEnd> 0, kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1566:43 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1708:12 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1964:12 ] ] ] too many arguments",1,,,,,,,example: ZSTD_decompressSequencesSplitLitBuffer,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: FNINIT,1,,,,,,,example: fpu__init_check_bugs,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills bpf_core_calc_relo_insn slots=3,1,,,,,,,example: bpf_core_calc_relo_insn,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills con_unify_unimap.bounded.callback slots=16,1,,,,,,,example: con_unify_unimap,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: WBNOINVD,1,,,,,,,example: __wbnoinvd,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: RDFSBASE64,1,,,,,,,example: x86_fsbase_read_task,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/services.c:1027:8: in function bpf_ebpfos_effect_atomic_xor8_sign i8 (ptr, i32, i8): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_xor8_sign,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills ZSTD_decompressMultiFrame slots=2,1,,,,,,,example: ZSTD_decompressMultiFrame,compiler-classes.csv
+remaining class,whole image baseline,"assembly: exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,,,,,,,example: bpf_ebpfos_effect_fpu_wait,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function bpf_struct_ops_prepare_trampoline i32 (ptr, ptr, ptr, ptr, ptr, ptr, i1): stack arguments are not supported",1,,,,,,,example: bpf_struct_ops_prepare_trampoline,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills analyze_subprog slots=3,1,,,,,,,example: analyze_subprog,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/arch/x86/events/intel/ds.c:2921:4: in function intel_pmu_drain_pebs_icl void (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: intel_pmu_drain_pebs_icl,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function process_bit1 i32 (ptr, ptr, ptr, ptr, i32, ptr): stack arguments are not supported",1,,,,,,,example: process_bit1,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills bpf_core_apply slots=3,1,,,,,,,example: bpf_core_apply,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function device_create_groups_vargs ptr (ptr, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: device_create_groups_vargs,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills process_kf_arg_ptr_to_btf_id slots=1,1,,,,,,,example: process_kf_arg_ptr_to_btf_id,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills sanitize_ptr_alu slots=1,1,,,,,,,example: sanitize_ptr_alu,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: MONITORX64rrr,1,,,,,,,example: delay_halt_mwaitx,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills btf_struct_access slots=6,1,,,,,,,example: btf_struct_access,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/init/main.c:1253:4: in function initcall_blacklisted i1 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: initcall_blacklisted,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/trace/trace_output.c:411:3: in function trace_seq_print_sym void (ptr, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: trace_seq_print_sym,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1888:24: in function ZSTD_decompressSequencesLong_bmi2 i64 (ptr, ptr, i64, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: ZSTD_decompressSequencesLong_bmi2,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function kallsyms_lookup_buildid i32 (i64, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: kallsyms_lookup_buildid,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/drivers/tty/vt/consolemap.c:394:2: in function con_set_trans_new i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: con_set_trans_new,compiler-classes.csv
+remaining class,whole image baseline,types: unresolved indirect call in vpanic: i64 (i32) unclosed_callback_storage unsupported_callback_storage_user line=728,1,,,,,,,example: vpanic,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function proc_pid_wchan i32 (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: proc_pid_wchan,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills shmem_rename2 slots=1,1,,,,,,,example: shmem_rename2,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills process_fetch_insn slots=3,1,,,,,,,example: process_fetch_insn,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUTSL,1,,,,,,,example: iowrite32_rep,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function process_bit0 i32 (ptr, ptr, ptr, ptr, ptr, i32, i32): stack arguments are not supported",1,,,,,,,example: process_bit0,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills acpi_ds_init_buffer_field slots=2,1,,,,,,,example: acpi_ds_init_buffer_field,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills __next_mem_range slots=2,1,,,,,,,example: __next_mem_range,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/trace/ftrace.c:4948:9: in function ftrace_match_record i32 (i64, ptr, ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: ftrace_match_record,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/vsprintf.c:1015:9: in function symbol_string ptr (ptr, ptr, ptr, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: symbol_string,compiler-classes.csv
+remaining class,whole image baseline,types: unresolved indirect call in legacy_pm_power_off: void () missing_btf_prototype no_function_targets unclosed_callback_storage unsupported_callback_storage_user line=648,1,,,,,,,example: legacy_pm_power_off,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function perf_trace_run_bpf_submit void (ptr, i32, i32, ptr, i64, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: perf_trace_run_bpf_submit,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function __kernfs_create_file ptr (ptr, ptr, i16, i32, i32, i64, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: __kernfs_create_file,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: INSW,1,,,,,,,example: ioread16_rep,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/arch/x86/include/asm/current.h:0:0: in function ftrace_check_work_func void (i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: ftrace_check_work_func,compiler-classes.csv
+remaining class,whole image baseline,assembly: non-general-purpose memory base requires typed data binding,1,,,,,,,example: disable_trace_on_warning,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/include/linux/console.h:0:0: in function vt_disallocate_all void (): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: vt_disallocate_all,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/include/linux/mmap_lock.h:619:2: in function prctl_set_mm i32 (i32, i64, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: prctl_set_mm,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/kallsyms.c:350:11: in function kallsyms_lookup_size_offset i32 (i64, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1,,,,,,,example: kallsyms_lookup_size_offset,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: INSB,1,,,,,,,example: ioread8_rep,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/atomic_byte.c:17:2: in function bpf_ebpfos_effect_atomic_cmpxchg8 i8 (ptr, i32, i8, i8): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_cmpxchg8,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/services.c:1036:9: in function bpf_ebpfos_effect_atomic_xchg16 i16 (ptr, i32, i16): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_xchg16,compiler-classes.csv
+remaining class,whole image baseline,assembly: control-register transfer lacks its reviewed full-width operation,1,,,,,,,example: __early_make_pgtable,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function bpf_get_perf_event_info i32 (ptr, ptr, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: bpf_get_perf_event_info,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills HUF_readStats slots=1,1,,,,,,,example: HUF_readStats,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16: in function ZSTD_decompressSequences_bmi2 i64 (ptr, ptr, i64, ptr, ptr): 0x5776e86da4c0: i64 = GlobalAddress<ptr @ZSTD_execSequenceEnd> 0, kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1662:39 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1913:12 ] ] too many arguments",1,,,,,,,example: ZSTD_decompressSequences_bmi2,compiler-classes.csv
+remaining class,whole image baseline,types: unresolved indirect call in intel_thermal_interrupt: i32 (i64) missing_btf_prototype no_function_targets unclosed_callback_storage unsupported_callback_storage_user line=643,1,,,,,,,example: intel_thermal_interrupt,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function proc_get_long i32 (ptr, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: proc_get_long,compiler-classes.csv
+remaining class,whole image baseline,assembly: effect instruction requires its lowering: XSHA256,1,,,,,,,example: sha256_blocks_phe,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills __next_mem_range_rev slots=1,1,,,,,,,example: __next_mem_range_rev,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function check_special_kfunc i32 (ptr, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: check_special_kfunc,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16: in function ZSTD_decompressSequencesSplitLitBuffer_bmi2 i64 (ptr, ptr, i64, ptr, ptr): 0x6508c03a2c10: i64 = GlobalAddress<ptr @ZSTD_execSequenceEnd> 0, kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1030:16 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1566:43 @[ kernel-src/lib/zstd/decompress/zstd_decompress_block.c:1922:12 ] ] too many arguments",1,,,,,,,example: ZSTD_decompressSequencesSplitLitBuffer_bmi2,compiler-classes.csv
+remaining class,whole image baseline,assembly: memory instruction requires its lowering: FXSAVE,1,,,,,,,example: fpu__init_system_generic,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function tty_port_register_device_attr_serdev ptr (ptr, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: tty_port_register_device_attr_serdev,compiler-classes.csv
+remaining class,whole image baseline,assembly: missing KOperation descriptor: OUTSB,1,,,,,,,example: iowrite8_rep,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills HUF_readStats_wksp slots=1,1,,,,,,,example: HUF_readStats_wksp,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function alternatives_smp_module_add void (ptr, ptr, ptr, ptr, ptr, ptr): stack arguments are not supported",1,,,,,,,example: alternatives_smp_module_add,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function sha256_finup_2x void (ptr, ptr, ptr, i64, ptr, ptr): stack arguments are not supported",1,,,,,,,example: sha256_finup_2x,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills bpf_core_calc_relo slots=2,1,,,,,,,example: bpf_core_calc_relo,compiler-classes.csv
+remaining class,whole image baseline,"codegen: <unknown>:0:0: in function acpi_ds_init_aml_walk i32 (ptr, ptr, ptr, ptr, i32, ptr, i8): stack arguments are not supported",1,,,,,,,example: acpi_ds_init_aml_walk,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/kernel/ebpfos/services.c:1044:9: in function bpf_ebpfos_effect_atomic_fetch_add16 i16 (ptr, i32, i16): unsupported atomic operation, please use 32/64 bit version",1,,,,,,,example: bpf_ebpfos_effect_atomic_fetch_add16,compiler-classes.csv
+remaining class,whole image baseline,"codegen: kernel-src/lib/vsprintf.c:2810:1: in function format_decode { ptr, i64 } (ptr, i64, ptr): aggregate returns are not supported",1,,,,,,,example: format_decode,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills btf_struct_walk slots=5,1,,,,,,,example: btf_struct_walk,compiler-classes.csv
+remaining class,whole image baseline,codegen: bpf_natural_spills tracing_buffers_splice_read slots=3,1,,,,,,,example: tracing_buffers_splice_read,compiler-classes.csv

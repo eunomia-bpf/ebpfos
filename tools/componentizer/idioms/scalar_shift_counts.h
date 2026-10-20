@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Keep a pure scalar calculation independently verifiable.
+// Outline pure scalar calculations without losing facts needed by addresses.
 #pragma once
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
@@ -13,6 +13,47 @@
 #include "narrow_bit_search.h"
 
 namespace ebpfos {
+inline bool scalarNeedsCallerContext(llvm::Value *value) {
+  using namespace llvm;
+  SmallVector<Value *,16> pending{value};
+  SmallPtrSet<Value *,32> visited;
+  while (!pending.empty()) {
+    auto *current=pending.pop_back_val();
+    if (!visited.insert(current).second) continue;
+    for (auto *user:current->users()) {
+      if (isa<DbgInfoIntrinsic>(user)) continue;
+      // Global BPF calls do not propagate scalar return bounds. Addresses
+      // and intrinsic memory extents need the ordinary static-call analysis
+      // in their caller's verifier state. A separately checked global
+      // callee already accepts its scalar formals without caller facts.
+      if (isa<GetElementPtrInst>(user) || isa<IntToPtrInst>(user) ||
+          isa<AllocaInst>(user)) return true;
+      if (auto *memory=dyn_cast<AnyMemIntrinsic>(user))
+        if (memory->getLength()==current) return true;
+      if (auto *call=dyn_cast<CallBase>(user)) {
+        auto *callee=call->getCalledFunction();
+        if (callee && callee->hasLocalLinkage() && !callee->isDeclaration())
+          for (unsigned index=0;index<callee->arg_size();++index)
+            if (call->getArgOperand(index)==current)
+              pending.push_back(callee->getArg(index));
+        if (callee && callee->isIntrinsic() && !call->getType()->isVoidTy())
+          pending.push_back(call);
+      }
+      if (auto *result=dyn_cast<ReturnInst>(user)) {
+        auto *callee=result->getFunction();
+        if (callee->hasLocalLinkage())
+          for (auto *use:callee->users())
+            if (auto *call=dyn_cast<CallBase>(use))
+              if (call->getCalledFunction()==callee) pending.push_back(call);
+      }
+      if (isa<BinaryOperator>(user) || isa<CastInst>(user) ||
+          isa<PHINode>(user) || isa<SelectInst>(user) || isa<CmpInst>(user) ||
+          isa<FreezeInst>(user)) pending.push_back(user);
+    }
+  }
+  return false;
+}
+
 template <bool general>
 struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
@@ -73,8 +114,10 @@ struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
         auto scalar=[](Type *type) {return type->isIntegerTy(32) || type->isIntegerTy(64);};
         if (!scalar(input->getType()) || !scalar(count->getType())) continue;
 
+        bool local=scalarNeedsCallerContext(count);
         auto *type=FunctionType::get(count->getType(),{input->getType()},false);
-        auto *helper=Function::Create(type,GlobalValue::ExternalLinkage,
+        auto *helper=Function::Create(type,local ? GlobalValue::InternalLinkage :
+                                                  GlobalValue::ExternalLinkage,
                                       (general ? "__ebpfos_scalar_computation." :
                                                  "__ebpfos_scalar_shift_count.")+function->getName(),module);
         helper->addFnAttr(Attribute::NoInline);
@@ -92,7 +135,9 @@ struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
             {integer(count->getType()),integer(input->getType())}));
         auto *scope=debug.createFunction(parent->getUnit(),helper->getName(),helper->getName(),
             parent->getFile(),parent->getLine(),prototype,parent->getLine(),
-            DINode::FlagArtificial | DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+            DINode::FlagArtificial | DINode::FlagPrototyped,
+            DISubprogram::SPFlagDefinition |
+                (local ? DISubprogram::SPFlagLocalToUnit : DISubprogram::SPFlagZero));
         scope->replaceUnit(parent->getUnit());
         helper->setSubprogram(scope);
         debug.createParameterVariable(scope,"word",1,parent->getFile(),parent->getLine(),
