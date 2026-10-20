@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "unit_types.h"
+#include "packet_layout.h"
+#include "transport_abi.h"
 #include "../debug_linkage.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Constants.h"
@@ -123,6 +125,29 @@ static DIDerivedType *logicalPointer(DIType *type)
  }
  return nullptr;
 }
+// Map physical register slots back to retained argument types. Overflow
+// packets keep their own pointer and checks; only register slots can change.
+// Argument promotion can change source arity, so a packet needs the paired
+// transport records and the exact same checked descriptor in both units.
+static bool unusedPointerRegisterTypes(const Function &function,const Function &peer,
+                                      SmallVectorImpl<DIType *> &types)
+{
+ auto *source=logicalSignature(function);
+ if(function.hasFnAttribute("ebpfos.scalar-tail")){
+  source=component_link::argumentTransport(function);
+  auto *other=component_link::argumentTransport(peer);
+  std::set<std::pair<DIType *,DIType *>> compared;
+  if(!source || !other || function.getFnAttribute("ebpfos.scalar-tail")!=peer.getFnAttribute("ebpfos.scalar-tail") ||
+     !component_link::sameSourceType(source,other,compared,false,true))return false;
+ }
+ if(!source || !source->getTypeArray().size())return false;
+ auto arguments=source->getTypeArray();PacketImport layout;
+ if(!packetLayout(function,arguments.size()-1,layout))return false;
+ types.resize(function.arg_size(),nullptr);
+ for(unsigned i=0;i<layout.registers.size();++i)
+  types[i]=dyn_cast_or_null<DIType>(arguments[layout.registers[i]+1]);
+ return true;
+}
 // Function values keep their source callback ABI. Do not encode an incoming
 // pointer merely to match an erased, unused register. Instead restore that
 // unused formal at the independently compiled definition. Its executable body
@@ -133,17 +158,17 @@ static bool restoreUnusedPointerDefinition(const Function &declaration,Function 
  if(!Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
     declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
-    declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
     !unusedPointerDifferences(declaration,provider) || unusedPointerUses(declaration) ||
     !sameRegisterABI(declaration,provider) ||
     !component_link::sameUnitSourceTypes(declaration,provider))return false;
- auto *source=logicalSignature(provider);auto types=source->getTypeArray();
+ SmallVector<DIType *,8> types;
+ if(!unusedPointerRegisterTypes(provider,declaration,types))return false;
  auto *scope=provider.getSubprogram();auto physical=scope->getType()->getTypeArray();
- if(types.size()!=provider.arg_size()+1 || physical.size()!=types.size())return false;
+ if(physical.size()!=provider.arg_size()+1)return false;
  SmallVector<unsigned,4> restored;
  for(unsigned i=0;i<provider.arg_size();++i){
   if(declaration.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i))continue;
-  auto *pointer=logicalPointer(dyn_cast_or_null<DIType>(types[i+1]));
+  auto *pointer=logicalPointer(types[i]);
   auto *erased=dyn_cast_or_null<DIBasicType>(physical[i+1]);
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || pointer->getSizeInBits()!=64 ||
      !erased || erased->getName()!="__ebpfos_unused_argument" || erased->getSizeInBits()!=64 ||
@@ -195,7 +220,7 @@ static bool restoreUnusedPointerDefinition(const Function &declaration,Function 
  auto *revised=MDNode::replaceWithDistinct(scope->clone());
  ebpfos::rebaseDebugSubprogram(*entry,revised);
  SmallVector<Metadata *,8> signature(physical.begin(),physical.end());
- for(auto index:restored)signature[index+1]=types[index+1];
+ for(auto index:restored)signature[index+1]=types[index];
  revised->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
    scope->getType()->getCC(),MDTuple::get(context,signature)));
  // Formal debug variables must describe the restored pointer too. No trust,
@@ -207,7 +232,7 @@ static bool restoreUnusedPointerDefinition(const Function &declaration,Function 
   if(variable && variable->getScope()==revised && variable->getArg() &&
      llvm::is_contained(restored,variable->getArg()-1)){
    auto *replacement=DILocalVariable::get(context,revised,variable->getName(),variable->getFile(),
-      variable->getLine(),cast<DIType>(types[variable->getArg()]),variable->getArg(),
+      variable->getLine(),types[variable->getArg()-1],variable->getArg(),
       variable->getFlags(),variable->getAlignInBits(),variable->getAnnotations());
    for(auto &instruction:instructions(*entry))if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))
     if(debug->getVariable()==variable)debug->setVariable(replacement);
@@ -228,15 +253,15 @@ static bool restoredPointerArguments(const Function &declaration,const Function 
  if(!unusedPointerDifferences(declaration,provider,true) || !unusedPointerUses(declaration) ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
-    declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
-    declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail"))return false;
- auto types=logicalSignature(declaration)->getTypeArray();
+    declaration.getSection()==".ksyms" || provider.getSection()==".ksyms")return false;
+ SmallVector<DIType *,8> types;
+ if(!unusedPointerRegisterTypes(declaration,provider,types))return false;
  auto physical=declaration.getSubprogram()->getType()->getTypeArray();
- if(types.size()!=declaration.arg_size()+1 || physical.size()!=types.size())return false;
+ if(physical.size()!=declaration.arg_size()+1)return false;
  for(unsigned i=0;i<declaration.arg_size();++i){
   if(declaration.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i))continue;
   auto *erased=dyn_cast_or_null<DIBasicType>(physical[i+1]);
-  if(!logicalPointer(dyn_cast_or_null<DIType>(types[i+1])) ||
+  if(!logicalPointer(types[i]) ||
      !erased || erased->getName()!="__ebpfos_unused_argument" || erased->getSizeInBits()!=64 ||
      erased->getEncoding()!=dwarf::DW_ATE_unsigned ||
      provider.getAttributes().getParamAttrs(i).hasAttributes())return false;

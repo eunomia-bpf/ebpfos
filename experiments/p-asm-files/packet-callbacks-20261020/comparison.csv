@@ -1,0 +1,134 @@
+scope,metric,id,function,before,after,delta,next_barrier,detail
+checkpoint_root,first_stop,41,initcall_debug_enable,ABI mismatch: trace_initcall_finish_cb,ABI mismatch: trace_initcall_finish_cb,0,uncompiled_callee,component unit ABI mismatch: trace_initcall_finish_cb
+checkpoint_root,first_stop,95,flush_buffer,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,103,do_name,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,109,maybe_link,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,301,perf_ibs_fetch_init,ABI mismatch: __probestub_cap_capable,ABI mismatch: __probestub_hrtimer_start,1,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,302,perf_ibs_op_init,ABI mismatch: __probestub_cap_capable,ABI mismatch: __probestub_hrtimer_start,1,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,303,perf_ibs_init,ABI mismatch: __probestub_cap_capable,ABI mismatch: perf_ibs_check_period,1,uncompiled_callee,component unit ABI mismatch: perf_ibs_check_period
+checkpoint_root,first_stop,328,forward_event_to_ibs,ABI mismatch: __probestub_cap_capable,ABI mismatch: perf_ibs_check_period,1,uncompiled_callee,component unit ABI mismatch: perf_ibs_check_period
+checkpoint_root,first_stop,329,__initstub__kmod_msr__421_243_msr_init6,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,436,perf_allow_cpu,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [300] section: -2
+checkpoint_root,first_stop,567,knc_pmu_init,ABI mismatch: x86_get_event_constraints,ABI mismatch: x86_get_event_constraints,0,uncompiled_callee,component unit ABI mismatch: x86_get_event_constraints
+checkpoint_root,first_stop,646,__initstub__kmod_pt__457_1893_pt_init3,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,782,gp_user_force_sig_segv,ABI mismatch: __probestub_mmap_lock_start_locking,ABI mismatch: __probestub_mmap_lock_start_locking,0,uncompiled_callee,component unit ABI mismatch: __probestub_mmap_lock_start_locking
+checkpoint_root,first_stop,1071,__x64_sys_mmap,ABI mismatch: __probestub_mmap_lock_acquire_returned,ABI mismatch: __probestub_mmap_lock_acquire_returned,0,uncompiled_callee,component unit ABI mismatch: __probestub_mmap_lock_acquire_returned
+checkpoint_root,first_stop,1074,__initstub__kmod_ksysfs__325_401_boot_params_ksysfs_init3,ABI mismatch: boot_params_data_read,ABI mismatch: boot_params_data_read,0,uncompiled_callee,component unit ABI mismatch: boot_params_data_read
+checkpoint_root,first_stop,1429,ptrace_set_debugreg,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: __per_cpu_offset,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,1437,update_regset_xstate_info,ABI mismatch: genregs_get,ABI mismatch: genregs_get,0,uncompiled_callee,component unit ABI mismatch: genregs_get
+checkpoint_root,first_stop,1438,task_user_regset_view,ABI mismatch: genregs_get,ABI mismatch: genregs_get,0,uncompiled_callee,component unit ABI mismatch: genregs_get
+checkpoint_root,first_stop,2132,assign_irq_vector_any_locked,ABI mismatch: __probestub_vector_alloc,ABI mismatch: __probestub_vector_alloc,0,uncompiled_callee,component unit ABI mismatch: __probestub_vector_alloc
+checkpoint_root,first_stop,2436,bad_area_access_error,ABI mismatch: __probestub_mmap_lock_released,ABI mismatch: __probestub_mmap_lock_released,0,uncompiled_callee,component unit ABI mismatch: __probestub_mmap_lock_released
+checkpoint_root,first_stop,2776,__x64_sys_unshare,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: nsproxy_cachep,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,2803,__initstub__kmod_panic__364_221_kernel_panic_sysctls_init7,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: sysctl_lock,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,2804,proc_taint,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,compiled_argument_extensions proc_put_long attributes=1
+checkpoint_root,first_stop,3051,__initstub__kmod_resource__451_2204_iomem_init_inode5,ABI mismatch: simple_statfs,ABI mismatch: simple_statfs,0,uncompiled_callee,component unit ABI mismatch: simple_statfs
+checkpoint_root,first_stop,3053,iomem_fs_init_fs_context,ABI mismatch: simple_statfs,ABI mismatch: simple_statfs,0,uncompiled_callee,component unit ABI mismatch: simple_statfs
+checkpoint_root,first_stop,3059,r_show,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [403] section: -2
+checkpoint_root,first_stop,3116,file_ns_capable,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [409] section: -2
+checkpoint_root,first_stop,3130,ptrace_has_cap,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [365] section: -2
+checkpoint_root,first_stop,3279,__x64_sys_setregid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,3281,__x64_sys_setgid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,3285,__x64_sys_setreuid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,3287,__x64_sys_setuid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,3289,__x64_sys_setresuid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,3292,__x64_sys_setresgid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,3295,__x64_sys_setfsuid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,3297,__x64_sys_setfsgid,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,3352,__initstub__kmod_umh__455_569_init_umh_sysctlsearly,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: sysctl_lock,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,3561,pid_table_root_permissions,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,3646,__initstub__kmod_params__459_960_param_sysfs_init4,ABI mismatch: uevent_filter,ABI mismatch: uevent_filter,0,uncompiled_callee,component unit ABI mismatch: uevent_filter
+checkpoint_root,first_stop,3647,param_sysfs_init,ABI mismatch: uevent_filter,ABI mismatch: uevent_filter,0,uncompiled_callee,component unit ABI mismatch: uevent_filter
+checkpoint_root,first_stop,3907,unshare_nsproxy_namespaces,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: m_hash_shift,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,3935,may_see_all_namespaces,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [300] section: -2
+checkpoint_root,first_stop,4032,__initstub__kmod_reboot__471_1417_reboot_ksysfs_init7,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,4035,cpu_store,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [344] section: -2
+checkpoint_root,first_stop,4037,type_store,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [305] section: -2
+checkpoint_root,first_stop,4039,force_store,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [305] section: -2
+checkpoint_root,first_stop,4041,mode_store,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [305] section: -2
+checkpoint_root,first_stop,4043,hw_protection_store,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: hw_protection_action,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,4086,set_permissions,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [325] section: -2
+checkpoint_root,first_stop,4103,kallsyms_show_value,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [321] section: -2
+checkpoint_root,first_stop,4114,may_setgroups,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [300] section: -2
+checkpoint_root,first_stop,4382,sched_set_stop_task,ABI mismatch: balance_rt,ABI mismatch: balance_rt,0,uncompiled_callee,component unit ABI mismatch: balance_rt
+checkpoint_root,first_stop,4420,__setscheduler_class,ABI mismatch: balance_dl,ABI mismatch: balance_dl,0,uncompiled_callee,component unit ABI mismatch: balance_dl
+checkpoint_root,first_stop,4461,yield_task_fair,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4462,yield_to_task_fair,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4464,pick_task_fair,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4482,update_curr_fair,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4526,fair_server_init,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4527,fair_server_pick_task,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4637,yield_task_dl,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4641,put_prev_task_dl,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4650,task_tick_dl,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4654,get_prio_dl,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4656,update_curr_dl,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4693,dl_server_update_idle,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4694,dl_server_update,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4718,can_nice,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [308] section: -2
+checkpoint_root,first_stop,4749,put_prev_task_idle,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4752,task_tick_idle,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4755,update_curr_idle,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,4803,init_wait_var_entry,ABI mismatch: var_wake_function,ABI mismatch: var_wake_function,0,uncompiled_callee,component unit ABI mismatch: var_wake_function
+checkpoint_root,first_stop,5116,__initstub__kmod_qos__547_540_cpu_latency_qos_init7,ABI mismatch: cpu_latency_qos_read,ABI mismatch: cpu_latency_qos_read,0,uncompiled_callee,component unit ABI mismatch: cpu_latency_qos_read
+checkpoint_root,first_stop,5117,cpu_latency_qos_init,ABI mismatch: cpu_latency_qos_read,ABI mismatch: cpu_latency_qos_read,0,uncompiled_callee,component unit ABI mismatch: cpu_latency_qos_read
+checkpoint_root,first_stop,5213,__x64_sys_syslog,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_packet_import info_print_prefix calls=1
+checkpoint_root,first_stop,5310,printk_sysctl_init,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: sysctl_lock,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,5311,proc_dointvec_minmax_sysadmin,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,5590,unregister_irq_proc,ABI mismatch: proc_misc_d_delete,ABI mismatch: proc_misc_d_delete,0,uncompiled_callee,component unit ABI mismatch: proc_misc_d_delete
+checkpoint_root,first_stop,5591,unregister_handler_proc,ABI mismatch: proc_misc_d_delete,ABI mismatch: proc_misc_d_delete,0,uncompiled_callee,component unit ABI mismatch: proc_misc_d_delete
+checkpoint_root,first_stop,6027,dmam_release,ABI mismatch: __probestub_dma_free,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__free_frozen_pages' [185] section: -2
+checkpoint_root,first_stop,6222,do_sys_settimeofday64,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: timekeeper_data,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,6354,hrtimer_sleeper_start_expires,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,6390,schedule_hrtimeout_range,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,6391,schedule_hrtimeout,ABI mismatch: __probestub_hrtimer_start,ABI mismatch: __probestub_hrtimer_start,0,uncompiled_callee,component unit ABI mismatch: __probestub_hrtimer_start
+checkpoint_root,first_stop,6758,kallsyms_open,ABI mismatch: __probestub_cap_capable,ABI mismatch: s_next,1,uncompiled_callee,component unit ABI mismatch: s_next
+checkpoint_root,first_stop,6764,__initstub__kmod_kallsyms__554_880_bpf_ksym_iter_register7,ABI mismatch: bpf_iter_ksym_seq_stop,ABI mismatch: bpf_iter_ksym_seq_stop,0,uncompiled_callee,component unit ABI mismatch: bpf_iter_ksym_seq_stop
+checkpoint_root,first_stop,6765,bpf_iter_ksym_init,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,6792,cpu_stop_create,ABI mismatch: balance_rt,ABI mismatch: balance_rt,0,uncompiled_callee,component unit ABI mismatch: balance_rt
+checkpoint_root,first_stop,6964,ftrace_free_init_mem,ABI mismatch: ftrace_free_mem,ABI mismatch: ftrace_free_mem,0,uncompiled_callee,component unit ABI mismatch: ftrace_free_mem
+checkpoint_root,first_stop,7107,ring_buffer_meta_seq_init,ABI mismatch: rbm_start,ABI mismatch: rbm_start,0,uncompiled_callee,component unit ABI mismatch: rbm_start
+checkpoint_root,first_stop,7171,trace_options_init_dentry,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,restored_callback_import __probestub_cap_capable arguments=4
+checkpoint_root,first_stop,7301,show_traces_open,ABI mismatch: t_next.7629,ABI mismatch: t_next.7629,0,uncompiled_callee,component unit ABI mismatch: t_next.7629
+checkpoint_root,first_stop,7559,tracing_saved_cmdlines_open,ABI mismatch: saved_cmdlines_next,ABI mismatch: saved_cmdlines_next,0,uncompiled_callee,component unit ABI mismatch: saved_cmdlines_next
+checkpoint_root,first_stop,7766,ftrace_event_show_triggers_open,ABI mismatch: t_next.8193,ABI mismatch: t_next.8193,0,uncompiled_callee,component unit ABI mismatch: t_next.8193
+checkpoint_root,first_stop,7772,ftrace_event_show_filters_open,ABI mismatch: t_next.8193,ABI mismatch: t_next.8193,0,uncompiled_callee,component unit ABI mismatch: t_next.8193
+checkpoint_root,first_stop,7784,ftrace_event_avail_open,ABI mismatch: t_next.8193,ABI mismatch: t_next.8193,0,uncompiled_callee,component unit ABI mismatch: t_next.8193
+checkpoint_root,first_stop,7959,__initstub__kmod_bpf_trace__845_3404_bpf_trace_kfuncs_init7,ABI mismatch: bpf_session_filter,ABI mismatch: bpf_session_filter,0,uncompiled_callee,component unit ABI mismatch: bpf_session_filter
+checkpoint_root,first_stop,7960,bpf_trace_kfuncs_init,ABI mismatch: bpf_session_filter,ABI mismatch: bpf_session_filter,0,uncompiled_callee,component unit ABI mismatch: bpf_session_filter
+checkpoint_root,first_stop,8133,__initstub__kmod_trace_dynevent__428_287_init_dynamic_event5,ABI mismatch: dyn_event_seq_next,ABI mismatch: dyn_event_seq_next,0,uncompiled_callee,component unit ABI mismatch: dyn_event_seq_next
+checkpoint_root,first_stop,8134,init_dynamic_event,ABI mismatch: dyn_event_seq_next,ABI mismatch: dyn_event_seq_next,0,uncompiled_callee,component unit ABI mismatch: dyn_event_seq_next
+checkpoint_root,first_stop,8338,bpf_prog_kallsyms_add,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__local_bh_enable_ip' [91] section: -2
+checkpoint_root,first_stop,8352,bpf_jit_charge_modmem,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [300] section: -2
+checkpoint_root,first_stop,8412,bpf_prog_query,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [310] section: -2
+checkpoint_root,first_stop,8462,bpf_prog_attach_check_attach_type,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern 'ns_capable_common' [171] section: -2
+checkpoint_root,first_stop,8495,bpf_mprog_detach_empty,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [300] section: -2
+checkpoint_root,first_stop,8534,bpf_unpriv_handler,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_task,1,uncompiled_callee,repacked_packet_import ip_addr_string calls=1
+checkpoint_root,first_stop,8573,bpf_kallsyms_lookup_name,ABI mismatch: __probestub_cap_capable,duplicate state needs binding: init_user_ns,1,uncompiled_callee,restored_callback_import do_no_restart_syscall arguments=1
+checkpoint_root,first_stop,8608,mark_chain_precision,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8670,prepare_func_exit,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8700,get_constant_map_key,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8705,check_mem_size_reg,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8710,record_func_key,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8719,update_loop_inline_state,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8734,loop_flag_is_zero,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8770,check_kfunc_mem_size_reg,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8789,check_stack_write,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,component unit ABI mismatch: verbose
+checkpoint_root,first_stop,8824,bpf_mkobj_ops,ABI mismatch: inode_init_owner,ABI mismatch: inode_init_owner,0,uncompiled_callee,component unit ABI mismatch: inode_init_owner
+checkpoint_root,first_stop,8828,bpf_mkdir,ABI mismatch: bpf_symlink,ABI mismatch: bpf_symlink,0,uncompiled_callee,component unit ABI mismatch: bpf_symlink
+checkpoint_root,first_stop,8836,bpf_mkmap,ABI mismatch: bpffs_map_open,ABI mismatch: bpffs_map_open,0,uncompiled_callee,component unit ABI mismatch: bpffs_map_open
+checkpoint_root,first_stop,8837,bpf_mklink,ABI mismatch: bpf_iter_link_replace,ABI mismatch: bpf_iter_link_replace,0,uncompiled_callee,component unit ABI mismatch: bpf_iter_link_replace
+checkpoint_root,first_stop,8838,bpf_mkprog,ABI mismatch: inode_init_owner,ABI mismatch: inode_init_owner,0,uncompiled_callee,component unit ABI mismatch: inode_init_owner
+checkpoint_root,first_stop,8851,bpf_copy_from_user_task_str,ABI mismatch: __probestub_mmap_lock_start_locking,ABI mismatch: __probestub_mmap_lock_start_locking,0,uncompiled_callee,component unit ABI mismatch: __probestub_mmap_lock_start_locking
+checkpoint_root,first_stop,9153,task_vma_seq_start,ABI mismatch: __probestub_mmap_lock_released,ABI mismatch: __probestub_mmap_lock_released,0,uncompiled_callee,component unit ABI mismatch: __probestub_mmap_lock_released
+checkpoint_root,first_stop,9265,fd_htab_map_alloc_check,ABI mismatch: __probestub_cap_capable,libbpf_failure:unresolved_symbol,1,uncompiled_callee,libbpf: failed to find BTF for extern '__do_trace_cap_capable' [301] section: -2
+matched_checkpoint,ABI_refusals,,,123,75,-48,,All 123 roots have uncompiled source dependencies; absolute full-image admission/closure totals pending WK.
+matched_checkpoint,admissions,,,0,0,0,,All 123 roots have uncompiled source dependencies; absolute full-image admission/closure totals pending WK.
+matched_checkpoint,closure_complete,,,0,0,0,,All 123 roots have uncompiled source dependencies; absolute full-image admission/closure totals pending WK.
+image,original_compiled,,,15323,15323,0,,All 123 roots have uncompiled source dependencies; absolute full-image admission/closure totals pending WK.
+image,original_image_functions,,,20965,20965,0,,All 123 roots have uncompiled source dependencies; absolute full-image admission/closure totals pending WK.
+validation,controls,,,,74,,,"LLVM verification, BPF codegen, unchanged provider instruction comparison and negative controls"
+validation,host_pairs,,,,10280,,,Host diagnostic comparisons; no source-entry KVM execution claim
+validation,kvm_attempts,,,,20,,,"Canonical KVM libbpf unresolved imports, no verifier admission"
+validation,cap_class,,,,52,,,Largest observed callback ABI class at captured checkpoint
+excluded_diagnostic,prepared_IR_indirect_discovery,,,,,,,"Read-only discovery.json on already-prepared IR loses source residence: 48701 unattributed-write records, excluded from source-writer counts and coverage claims."
