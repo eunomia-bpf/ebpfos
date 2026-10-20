@@ -8,6 +8,7 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Transforms/IPO/Internalize.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
+#include "owned_memory.h"
 #include <fstream>
 #include <string>
 using namespace llvm;
@@ -19,8 +20,10 @@ int main(int argc,char **argv) {
   module->setTargetTriple(reference->getTargetTriple());module->setDataLayout(reference->getDataLayout());
   std::error_code error;raw_fd_ostream out(argv[4],error,sys::fs::OF_None);if(error)return 5;WriteBitcodeToFile(*module,out);return 0;
  }
- if(argc!=4)return 2;
+ bool owned=argc==5 && std::string(argv[4])=="--owned-memory";
+ if(argc!=4 && !owned)return 2;
  std::ifstream inputs(argv[1]);std::ofstream report(std::string(argv[3])+"/eligibility.csv");
+ std::ofstream contracts(std::string(argv[3])+"/owned-inputs.csv");contracts<<"function,argument,bytes,alignment\n";
  report<<"function,reason\n";std::string line;
  while(std::getline(inputs,line)) {
   auto tab=line.find('\t');auto id=line.substr(0,tab),name=line.substr(tab+1);std::string reason;
@@ -28,14 +31,16 @@ int main(int argc,char **argv) {
   auto module=id=="missing"?nullptr:parseIRFile(std::string(argv[2])+"/"+id+".bc",diagnostic,context);
   auto *function=module?module->getFunction(name):nullptr;
   if(!function || function->isDeclaration())reason="no source body";
+  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs);}
   else if(!function->doesNotAccessMemory())reason="needs owned memory or execution context; outside pure-body protocol";
-  else if(!function->getReturnType()->isIntegerTy() || function->getReturnType()->getIntegerBitWidth()>64 || function->isVarArg() || function->arg_size()>5)reason="unsupported value signature";
-  else {
+  if(function && reason.empty() && (!function->getReturnType()->isIntegerTy() || function->getReturnType()->getIntegerBitWidth()>64 || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
+  if(function && reason.empty()) {
    for(auto &arg:function->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))reason="unsupported value argument";
    for(auto &block:*function)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())reason="assembly needs separate execution-context protocol";
   }
   report<<name<<','<<reason<<'\n';
   if(!reason.empty())continue;
+  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
   internalizeModule(*module,[&](const GlobalValue &value){return value.getName()==name;});
   ModuleAnalysisManager analyses;GlobalDCEPass().run(*module,analyses);
   std::error_code error;raw_fd_ostream out(std::string(argv[3])+"/"+id+".bc",error,sys::fs::OF_None);if(error)return 3;WriteBitcodeToFile(*module,out);

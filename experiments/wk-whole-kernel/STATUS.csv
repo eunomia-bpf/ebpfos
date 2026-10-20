@@ -35,3 +35,17 @@ OpenSSL streaming,upstream_subprogram_cap,256,WK,,experiments/eval/openssl-strea
 import update,accepted_fixture_joins,7,WK,,experiments/eval/witnessed-pure-20261020/results.csv
 import update,identical_bound_callers,7,WK,,experiments/eval/witnessed-pure-20261020/results.csv
 import update,incomplete_type_refusals,1,V types,bpf_prog_load_check_attach,experiments/eval/witnessed-pure-20261020/results.csv
+witnessed owned memory,priced_function_union,10,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed owned memory,owned_memory_priced,3,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed owned memory,matched_timed_requests,196608,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed owned memory,matched_boundary_requests,768,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed owned memory,paired_ratio_median,0.8707551142159178,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed owned memory,paired_ratio_minimum,0.7702006694074675,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed owned memory,paired_ratio_maximum,1.1313307212305905,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
+witnessed signal classification,matched_timed_requests,65536,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+witnessed signal classification,matched_boundary_requests,10368,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+witnessed signal classification,observed_return_classes,11,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+witnessed signal classification,paired_ratio_minimum,5.127372627372628,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+witnessed signal classification,paired_ratio_maximum,6.447811447811447,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+witnessed signal classification,paired_ratio_median,5.787592037592038,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
+witnessed signal classification,unchanged_source_instruction_slots,107,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv

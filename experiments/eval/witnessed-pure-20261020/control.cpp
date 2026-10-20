@@ -48,6 +48,15 @@ int main(int argc,char **argv) {
    if(rc || options.retval){fprintf(stderr,"BPF request id=%u rc=%d retval=%u errno=%d\n",item.id,rc,options.retval,errno);fail("BPF request");}
   }else if(wk_scalar_native_invoke(item.id,&request))fail("native request");
  };
+ bool owned=false;for(auto &item:items)if(item.function=="gid_cmp" && item.status=="ready")owned=true;
+ bool signal=items.size()==1 && items[0].function=="siginfo_layout";
+ if(owned || signal) {
+  std::ofstream checks("/output/correctness.csv");checks<<"id,function,seed,result\n";
+  for(auto &item:items)if(item.status=="ready" && (!compiled || item.fd>=0))for(unsigned i=0;i<(signal?36U*144U:128U);++i) {
+   request request={1,signal?i:i<64?i:~(i-64),0,0};invoke(item,request);
+   checks<<item.id<<','<<item.function<<','<<request.seed<<','<<request.result<<'\n';
+  }
+ }
  for(auto &item:items)if(item.status=="ready" && (!compiled || item.fd>=0))for(unsigned i=0;i<8;++i){request request={256,item.id*1013904223U+i,0,0};invoke(item,request);}
  std::ofstream samples("/output/cases.csv");samples<<"id,function,block,count,seed,result,inner_ns,job_ns,replays\n";
  unsigned calls=0;

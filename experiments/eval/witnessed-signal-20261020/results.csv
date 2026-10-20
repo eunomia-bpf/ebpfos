@@ -1,0 +1,32 @@
+kind,repeat,metric,value,scope,function,id,status,result,translated_slots,jit_bytes,program_type,driver_instructions,source_function_instructions,direct_source_call_retained,reason,error_class,error_instruction,raw,batch,samples,native_ns_per_call,compiled_ns_per_call,ratio,native_job_ns,compiled_job_ns,clock_ns
+boundary_checks,1,matching single-call boundary requests,5184,36 signal numbers crossed with codes -8..135,,,,,,,,,,,,,,,,,,,,,,
+boundary_results,1,,,"observed scalar return words: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11]",siginfo_layout,,,,,,,,,,,,,,,,,,,,,
+admission,1,,,,siginfo_layout,0,admitted,0,142,679,31,35,59,True,,,,results/wk-witnessed-signal-20261020-01,,,,,,,,
+price,1,,,"source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction",siginfo_layout,0,,,,,,,59,,,,,,64,32,327.5546875,335.421875,1.0240179359362702,10583560.0,11275305.0,
+price,1,,,"source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction",siginfo_layout,0,,,,,,,59,,,,,,256,32,84.869140625,98.1796875,1.1568361217867582,10766575.0,12606310.0,
+price,1,,,"source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction",siginfo_layout,0,,,,,,,59,,,,,,1024,32,23.29150390625,34.0615234375,1.4624012075218549,11347770.0,15290395.0,
+marginal_price,1,,,"paired 1024-minus-256-call windows with averaged inner timings; same seed and prefix; repeated 256 times in current protocol; includes input recipe, loop and accumulation; negative differences retained, not isolated binding cost",siginfo_layout,0,,,,,,,,,,,,,768,32,2.606770833333333,13.365885416666666,5.127372627372628,,,
+clock_control,1,,,native zero-call clock bracket; not subtracted,siginfo_layout,0,,,,,,,,,,,,,,,,,,,,20272.0
+clock_control,1,,,compiled zero-call clock bracket; not subtracted,siginfo_layout,0,,,,,,,,,,,,,,,,,,,,20635.0
+boundary_checks,2,matching single-call boundary requests,5184,36 signal numbers crossed with codes -8..135,,,,,,,,,,,,,,,,,,,,,,
+boundary_results,2,,,"observed scalar return words: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11]",siginfo_layout,,,,,,,,,,,,,,,,,,,,,
+admission,2,,,,siginfo_layout,0,admitted,0,142,679,31,35,59,True,,,,results/wk-witnessed-signal-20261020-01,,,,,,,,
+price,2,,,"source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction",siginfo_layout,0,,,,,,,59,,,,,,64,32,333.859375,378.78125,1.1345532831001077,10750850.0,14529805.0,
+price,2,,,"source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction",siginfo_layout,0,,,,,,,59,,,,,,256,32,84.462890625,120.11328125,1.422083477858712,10898950.0,15726130.0,
+price,2,,,"source call plus input recipe, loop, accumulator and two HPET reads; job includes syscall transport; no subtraction",siginfo_layout,0,,,,,,,59,,,,,,1024,32,23.73388671875,45.45068359375,1.915012241035242,11478380.0,20275450.0,
+marginal_price,2,,,"paired 1024-minus-256-call windows with averaged inner timings; same seed and prefix; repeated 256 times in current protocol; includes input recipe, loop and accumulation; negative differences retained, not isolated binding cost",siginfo_layout,0,,,,,,,,,,,,,768,32,3.09375,19.947916666666664,6.447811447811447,,,
+clock_control,2,,,native zero-call clock bracket; not subtracted,siginfo_layout,0,,,,,,,,,,,,,,,,,,,,21143.5
+clock_control,2,,,compiled zero-call clock bracket; not subtracted,siginfo_layout,0,,,,,,,,,,,,,,,,,,,,20958.0
+count,,candidates,1,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,original_source_bodies,1,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,compiled,1,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,common_priced,1,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,matched_groups,256,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,matched_request_results,65536,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,priced_KVM_boots,4,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,source_subprogram_cap,2048,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,upstream_subprogram_cap,256,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+count,,verifier_instruction_limit,1000000,"aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present",,,,,,,,,,,,,,,,,,,,,,
+image,,actual_guest_image_sha256,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,same image for native/compiled pricing; source cap2048 versus upstream256,,,,,,,,,,,,,,,,,,,,,,
+native_oracle,,fentry_relocations,0,removed inherited native fentry-call attribute; source IR instructions unchanged,,,,,,,,,,,,,,,,,,,,,,
+source_comparison,,source_text_identical,1,"source body machine instructions; caller recipe changes, whole ELF metadata may differ",,,,,,,,,107,,,,,,,,,,,,,

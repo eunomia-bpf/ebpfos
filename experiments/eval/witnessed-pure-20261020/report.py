@@ -5,8 +5,10 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 def records(raw,name):
  with gzip.open(raw/(name+'.gz'),'rt')as stream:return list(csv.DictReader(stream))
-def report(raw,prior_runs=(),import_check=None):
- manifest=records(raw,'manifest.csv');rows=[];prices=[];common=[];matched=0;repeated=0;source_slots={};calls_retained={}
+def report(raw,prior_runs=(),import_check=None,report_dir=None):
+ destination=Path(report_dir)if report_dir else HERE;destination.mkdir(parents=True,exist_ok=True)
+ context=json.loads(gzip.decompress((raw/'context.json.gz').read_bytes()));owned=context.get('fixture')=='owned-readonly';signal=context.get('fixture')=='signal-classification'
+ manifest=records(raw,'manifest.csv');rows=[];prices=[];common=[];matched=0;repeated=0;boundary_matched=0;return_classes=set();source_slots={};calls_retained={}
  for item in manifest:
   obj=raw/(item['id']+'.o.gz')
   if not obj.exists():continue
@@ -28,6 +30,16 @@ def report(raw,prior_runs=(),import_check=None):
   native={key(row):row for row in arms['native']};compiled={key(row):row for row in arms['compiled']}
   for k,row in compiled.items():
    if k not in native or any(row[field]!=native[k][field]for field in ('seed','result')):raise ValueError('native/compiled result differs: '+str(k))
+  if (owned or signal) and (raw/f'compiled-{repeat}/correctness.csv.gz').exists():
+   checks={mode:records(raw,f'{mode}-{repeat}/correctness.csv')for mode in ('native','compiled')}
+   native_checks={(r['id'],r['seed']):r['result']for r in checks['native']}
+   for r in checks['compiled']:
+    if native_checks.get((r['id'],r['seed']))!=r['result']:raise ValueError('owned boundary result differs')
+   boundary_matched+=len(checks['compiled']);return_classes.update(r['result']for r in checks['compiled'])
+   rows.append(dict(kind='boundary_checks',repeat=repeat,metric='matching single-call boundary requests',value=len(checks['compiled']),scope='36 signal numbers crossed with codes -8..135'if signal else 'seeds 0..63 and unsigned maximum minus 0..63'))
+   for item in manifest:
+    values=sorted({int(r['result'])for r in checks['compiled']if r['id']==item['id']})
+    if values:rows.append(dict(kind='boundary_results',repeat=repeat,function=item['function'],scope='observed scalar return words: '+str(values)))
   matched+=len(compiled);repeated+=sum(int(row.get('replays') or 1)for row in compiled.values())
   for mode in ('native','compiled'):
    clock=records(raw,f'{mode}-{repeat}/clock.csv')
@@ -69,7 +81,7 @@ def report(raw,prior_runs=(),import_check=None):
   rows.append(dict(kind='count',metric=metric,value=value,scope='aa8331 existing L1 runtime image, four vCPUs and 1GiB; 1M budget unchanged; generic verifier extensions present'))
  for prior in prior_runs:
   prior=prior.resolve();boots=len(list(prior.glob('*/control.rc.gz')))
-  rows.append(dict(kind='earlier_attempt',metric='excluded_KVM_boots',value=boots,scope='excluded from prices; initial bulk link duplicates kernel globals; excluded before fixture filtering',raw=str(prior.relative_to(ROOT))))
+  rows.append(dict(kind='earlier_attempt',metric='excluded_KVM_boots',value=boots,scope='excluded from current prices; earlier input or caller protocol',raw=str(prior.relative_to(ROOT))))
   old_context=json.loads(gzip.decompress((prior/'context.json.gz').read_bytes()));old_image=old_context.get('image',str(ROOT.parent/'canonical/20261006-2d3e88d9f/image.bzImage'))
 
   if(prior/'manifest.csv.gz').exists():
@@ -85,7 +97,7 @@ def report(raw,prior_runs=(),import_check=None):
   if(prior/'report.csv.gz').exists():
    with gzip.open(prior/'report.csv.gz','rt')as stream:
     for result in csv.DictReader(stream):
-     if result['kind']in ('price','clock_control'):result.update(kind='earlier_'+result['kind'],raw=str(prior.relative_to(ROOT)),native_profiled=int(not(prior/'native-no-fentry.json.gz').exists()));rows.append(result)
+     if result['kind']in ('price','marginal_price','clock_control'):result.update(kind='earlier_'+result['kind'],raw=str(prior.relative_to(ROOT)),native_profiled=int(not(prior/'native-no-fentry.json.gz').exists()));rows.append(result)
  command=json.loads(gzip.decompress((raw/'compiled-1-command.json.gz').read_bytes()))
  rows.append(dict(kind='image',metric='actual_guest_image_sha256',value=command['image_sha256'],scope='same image for native/compiled pricing; source cap2048 versus upstream256'))
  if(raw/'native-no-fentry.json.gz').exists():
@@ -96,8 +108,12 @@ def report(raw,prior_runs=(),import_check=None):
   context=json.loads(gzip.decompress((import_check/'context.json.gz').read_bytes()))
   for check in records(import_check,'comparison.csv'):
    rows.append(dict(kind='compiler_recheck',function=next(item['function']for item in manifest if item['id']==check['id']),reason=check['message'],metric='import checker exit status',value=check['rc'],scope='committed P import rules '+context['revision']+'; bound caller bitcode identical='+check['bound_bitcode_identical']+'; host diagnostic, no additional KVM prices',raw=str(import_check.relative_to(ROOT))))
+ if signal and (raw/'source-object-comparison.json.gz').exists():
+  comparison=json.load(gzip.open(raw/'source-object-comparison.json.gz','rt'));rows.append(dict(kind='source_comparison',metric='source_text_identical',value=int(comparison['source_text_identical']),source_function_instructions=comparison['slots'],scope=comparison['scope']))
+ if owned and (raw/'owned-inputs.csv.gz').exists():
+  for item in records(raw,'owned-inputs.csv'):rows.append(dict(kind='owned_input',function=item['function'],metric='argument '+item['argument']+' initialized bytes',value=item['bytes'],scope='alignment '+item['alignment']+'; syscall policy inputs 0 through 8; gid words include equal and ordered pairs'))
  fields=list(dict.fromkeys(field for row in rows for field in row))
- with(HERE/'results.csv').open('w',newline='')as stream:
+ with(destination/'results.csv').open('w',newline='')as stream:
   writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  ratio_text=f'{min(ratios):.3f}–{max(ratios):.3f}x native (median {statistics.median(ratios):.3f}x)' if ratios else 'no common admitted function'
  native_profile_scope='without inherited fentry-call profiling' if (raw/'native-no-fentry.json.gz').exists() else 'with inherited fentry-call profiling (diagnostic only)'
@@ -109,6 +125,11 @@ def report(raw,prior_runs=(),import_check=None):
        'These synthetic pure-body inputs mostly exercise constant/count returns and signal-code classification. Other names need memory/context fixtures or retain explicit signature, assembly and type-binding exclusions. '
        'Prices include argument preparation, loop and accumulation; isolated binding costs and kernel-wide overhead remain unmeasured. Source bodies use the full frozen compiler pipeline; the measurement caller keeps an ordinary bounded loop. '
        f'The existing L1 image has source subprogram cap 2,048 versus upstream 256, with verifier limits unchanged. Raw `{raw.relative_to(ROOT)}/`; earlier profiling and driver protocols remain separate in CSV.{recheck}\n')
- (HERE/'analysis.md').write_text(text);(raw/'report.csv.gz').write_bytes(gzip.compress((HERE/'results.csv').read_bytes()));(raw/'analysis.md.gz').write_bytes(gzip.compress(text.encode()));(raw/'report-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(prior_runs=list(map(str,prior_runs)))).encode()));print(text)
+ if owned:
+  earlier=' Earlier input recipes ('+', '.join('`'+str(run.resolve().relative_to(ROOT))+'/`'for run in prior_runs)+') are excluded from current prices; CSV retains their results.'if prior_runs else ''
+  text=(f'Four separate native/BPF KVM boots price {len(common)} additional functions from the frozen {len(manifest)}-name witnessed cohort, using owned bounded read-only buffers with seed-derived bytes. {repeated:,} timed driver requests in {matched:,} joined groups and {boundary_matched:,} single-call boundary checks match the separate native source oracle without inherited entry profiling. Paired 1,024-minus-256-call windows cost {marginal_text}; clock-inclusive ratios are {ratio_text}. Each window repeats 256 times and includes buffer initialization, loop and accumulation, so these are fixture costs rather than isolated binding costs. Linux bodies receive the full frozen compiler pipeline and remain separately compiled from callers. The [CSV](results.csv) retains every exclusion, compiler/verifier refusal, instruction/JIT size and timing control. These synthetic objects do not represent native kernel invocation arguments or kernel-wide overhead. The existing L1 image has source subprogram cap 2,048 versus upstream 256 and generic verifier extensions; its instruction budget is unchanged. {earlier} Raw `{raw.relative_to(ROOT)}/`.\n')
+ if signal:
+  text=(f'Four native/BPF KVM boots price witnessed `siginfo_layout` over synthetic signal numbers 0–35 and codes −8–135; {boundary_matched:,} single-call cross-product checks and {repeated:,} timed driver requests match the separate clean native source oracle. Paired 1,024-minus-256-call windows cost {marginal_text}; clock-inclusive cost is {ratio_text}. Inputs exercise {len(return_classes)} observed return classes across positive signal-specific branches, negative codes and range boundaries. The source body matches the earlier default-case fixture byte for byte. The original Linux body uses the full frozen pipeline and is compiled separately from its caller. Costs include argument preparation, loop and accumulation, and establish neither isolated binding cost nor kernel-wide overhead. The existing generic-extension image retains its 2,048-subprogram source cap versus upstream 256 and unchanged instruction limit. Raw `{raw.relative_to(ROOT)}/`; [CSV](results.csv).\n')
+ (destination/'analysis.md').write_text(text);(raw/'report.csv.gz').write_bytes(gzip.compress((destination/'results.csv').read_bytes()));(raw/'analysis.md.gz').write_bytes(gzip.compress(text.encode()));(raw/'report-inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(prior_runs=list(map(str,prior_runs)))).encode()));print(text)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--import-check',type=Path);args=p.parse_args();report(args.raw.resolve(),args.prior_run,args.import_check.resolve()if args.import_check else None)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--import-check',type=Path);p.add_argument('--report-dir',type=Path);args=p.parse_args();report(args.raw.resolve(),args.prior_run,args.import_check.resolve()if args.import_check else None,args.report_dir)

@@ -14,14 +14,15 @@ def main():
    record=json.loads(gzip.decompress(entry.read_bytes()))
    if not record.get('kernel_build')and not record.get('native_set'):snapshots.append(entry.parent.name.removeprefix('wk-'))
   compiler=ROOT/'.build/wk-whole-kernel'/max(snapshots)
- steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('application','openssl-batch-20261020'),('streaming','openssl-stream-20261020'),('search','sha-no-unroll-20261020')]
+ steps=[('scalars','hook-free-scalars-20261020'),('witnessed','witnessed-pure-20261020'),('witnessed-memory','witnessed-memory-20261020'),('witnessed-signal','witnessed-signal-20261020'),('application','openssl-batch-20261020'),('streaming','openssl-stream-20261020'),('search','sha-no-unroll-20261020')]
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
   if label=='streaming':command+=['--source-run',str(a.out.resolve()/'application')]
   else:command+=['--compiler',str(compiler.resolve())]
+  if label in ('witnessed-memory','witnessed-signal'):command+=['--selected-run',str(a.out.resolve()/'witnessed')]
   if label=='search':command+=['--source-run',str(a.out.resolve()/'application')]
-  if label in ('scalars','witnessed'):command+=['--jobs',str(a.jobs)]
+  if label in ('scalars','witnessed','witnessed-memory','witnessed-signal'):command+=['--jobs',str(a.jobs)]
   commands.append((label,command))
  if a.dry_run:
   print(json.dumps(dict(compiler=str(compiler),commands=commands),indent=2));return

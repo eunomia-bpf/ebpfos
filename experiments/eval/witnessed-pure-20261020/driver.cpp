@@ -12,7 +12,9 @@
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "owned_memory.h"
 #include <fstream>
+static bool ownedMemory=false,signalInputs=false;
 #include <set>
 #include <string>
 #include <vector>
@@ -32,7 +34,13 @@ static std::string closureError(Module &module) {
 }
 static Value *argument(IRBuilder<> &b,Function &f,unsigned index,Value *seed) {
  if(f.getFunctionType()->getParamType(index)->isPointerTy())return ConstantPointerNull::get(cast<PointerType>(f.getFunctionType()->getParamType(index)));
- auto name=f.getName();auto *i64=b.getInt64Ty();
+ auto name=f.getName();
+ if(signalInputs && name=="siginfo_layout") {
+  auto *input=b.CreateSub(seed,b.getInt32(index*1013904223U));
+  auto *value=index==0?b.CreateURem(input,b.getInt32(36)):b.CreateSub(b.CreateURem(b.CreateUDiv(input,b.getInt32(36)),b.getInt32(144)),b.getInt32(8));
+  return b.CreateZExtOrTrunc(value,f.getFunctionType()->getParamType(index));
+ }
+ auto *i64=b.getInt64Ty();
  Value *wide=b.CreateZExt(seed,i64);
  wide=b.CreateOr(b.CreateShl(wide,32),b.CreateXor(wide,b.getInt64(0x9e3779b9)));
  if(name.starts_with("__clz") || name.starts_with("__ctz")){
@@ -67,6 +75,8 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  root->setSection("syscall");auto *entry=BasicBlock::Create(c,"entry",root);
  auto *loop=BasicBlock::Create(c,"loop",root),*done=BasicBlock::Create(c,"done",root),*bad=BasicBlock::Create(c,"invalid",root);
  b.SetInsertPoint(entry);auto *request=root->getArg(0);
+ std::map<unsigned,OwnedInput> footprints;std::map<unsigned,Value *> buffers;
+ if(ownedMemory){if(!ownedInputs(source,footprints).empty())return nullptr;for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}}
  auto field=[&](unsigned i){return b.CreateStructGEP(record,request,i);};
  auto *count=b.CreateLoad(b.getInt32Ty(),field(0)),*seed=b.CreateLoad(b.getInt32Ty(),field(1));
  Value *clock=native?module.getOrInsertFunction("wk_native_clock",FunctionType::get(b.getInt64Ty(),false)).getCallee():ConstantExpr::getIntToPtr(b.getInt64(5),b.getPtrTy());
@@ -79,7 +89,17 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  b.SetInsertPoint(loop);auto *index=b.CreatePHI(b.getInt32Ty(),2);index->addIncoming(b.getInt32(0),check);
  auto *sum=b.CreatePHI(b.getInt64Ty(),2);sum->addIncoming(b.getInt64(0),check);
  auto *mixed=b.CreateAdd(seed,b.CreateMul(index,b.getInt32(1664525)));
- std::vector<Value *> args;for(unsigned i=0;i<source.arg_size();++i)args.push_back(argument(b,source,i,b.CreateAdd(mixed,b.getInt32(i*1013904223U))));
+ std::vector<Value *> args;for(unsigned i=0;i<source.arg_size();++i) {
+  auto *word=b.CreateAdd(mixed,b.getInt32(i*1013904223U));
+  if(buffers.count(i)) {
+   // Repeat seed-derived bytes; unsigned comparisons include equal inputs
+   // when the seed's low two bits are zero. No native kernel pointers.
+   auto *value=b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(mixed,b.getInt32(3)),b.getInt32(0)),mixed,word);
+   if(source.getName()=="__x64_sys_sched_get_priority_max" || source.getName()=="__x64_sys_sched_get_priority_min")value=b.CreateURem(mixed,b.getInt32(9));
+   for(unsigned byte=0;byte<footprints[i].bytes;++byte)b.CreateStore(b.CreateTrunc(b.CreateLShr(value,b.getInt32((byte%4)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers[i],b.getInt32(byte)));
+   args.push_back(buffers[i]);
+  }else args.push_back(argument(b,source,i,word));
+ }
  auto *call=b.CreateCall(&source,args);call->setCallingConv(source.getCallingConv());
  auto *nextSum=b.CreateAdd(sum,b.CreateZExtOrTrunc(call,b.getInt64Ty()));auto *next=b.CreateAdd(index,b.getInt32(1));
  index->addIncoming(next,loop);sum->addIncoming(nextSum,loop);
@@ -104,7 +124,9 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  return root;
 }
 int main(int argc,char **argv) {
- if(argc!=4)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
+ ownedMemory=argc==5 && std::string(argv[4])=="--owned-memory";
+ signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
+ if(argc!=4 && !ownedMemory && !signalInputs)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
  if(!module){diagnostic.print(argv[0],errs());return 3;}
  std::ifstream names(argv[2]);std::ofstream manifest(std::string(argv[3])+"/manifest.csv");
  manifest<<"id,function,entry,status,reason\n";std::string name;unsigned id=0;
@@ -112,9 +134,10 @@ int main(int argc,char **argv) {
  while(std::getline(names,name)) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
+  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs);}
   else if(!source->doesNotAccessMemory())error="needs owned memory or execution context; outside this pure-body protocol";
-  else if(!source->getReturnType()->isIntegerTy() || source->getReturnType()->getIntegerBitWidth()>64 || source->isVarArg() || source->arg_size()>5)error="unsupported scalar signature";
-  else for(auto &arg:source->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))error="unsupported value argument";
+  if(source && error.empty() && (!source->getReturnType()->isIntegerTy() || source->getReturnType()->getIntegerBitWidth()>64 || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
+  if(source && error.empty())for(auto &arg:source->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))error="unsupported value argument";
   if(error.empty())for(auto &block:*source)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())error="assembly needs a separate execution-context protocol";
   auto entry="wk_cost_"+std::to_string(id);
   if(error.empty()) {

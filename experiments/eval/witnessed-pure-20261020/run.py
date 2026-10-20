@@ -16,21 +16,23 @@ def main():
  p.add_argument('--jobs',type=int,default=4);p.add_argument('--source-ir',type=Path)
  p.add_argument('--image',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage'))
  p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--selected-run',type=Path,help='reuse retained derived selected units after a batch-assembly failure')
+ p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-witnessed-pure-20261020-16',help='retained verified runtime fixture tools')
+ p.add_argument('--functions',type=Path,default=HERE/'functions.txt');p.add_argument('--signal-inputs',action='store_true')
+ p.add_argument('--owned-memory',action='store_true');p.add_argument('--report-dir',type=Path)
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
  a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
  a.compiler,identity,census=freeze_compiler(a.compiler,work);stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
- packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,image=str(a.image),assembly_btf=str(image_btf),scope='279-name frozen U witnessed scope; memory-none scalar results only, NULL pointer words where unused; source uses full frozen pipeline, measurement caller keeps ordinary bounded loop; inclusive direct calls, no native-entry bindings'),indent=2).encode())
- for name in ('driver.cpp','control.cpp','functions.txt','run.py','report.py','filter.cpp'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
- bound=ROOT/'results/rt-sha-bound-20261020-03';source=ROOT/'results/rt-sha-init-20261020-03'
- for name,data in retained_work_members(bound,{'prepare.so','elf-link'}).items():(work/name).write_bytes(data);(work/name).chmod(0o755)
- for name in ('export_abi','context_object','compiled_imports'):(work/name).write_bytes((source/'work'/name).read_bytes());(work/name).chmod(0o755)
+ packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,fixture_tools=str(a.fixture_tools.resolve()),image=str(a.image),assembly_btf=str(image_btf),fixture='owned-readonly'if a.owned_memory else 'signal-classification'if a.signal_inputs else 'pure',owned_protocol='bounded-integer-v2'if a.owned_memory else None,scope=('279-name frozen U witnessed scope; owned bounded read-only input bytes'if a.owned_memory else '279-name frozen U witnessed scope; memory-none scalar results only, NULL pointer words where unused')+'; full source pipeline; ordinary bounded measurement loop; inclusive direct calls, no native-entry bindings'),indent=2).encode())
+ for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
+ packed(out/'functions.txt.gz',a.functions.read_bytes())
+ for name,data in retained_work_members(a.fixture_tools,{'prepare.so','elf-link','export_abi','context_object','compiled_imports'}).items():(work/name).write_bytes(data);(work/name).chmod(0o755)
  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','ipo','passes'],'llvm-flags').decode())
  command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'driver.cpp','-o',work/'driver'],'build-driver')
  command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'filter.cpp','-o',work/'filter'],'build-filter')
  if a.source_ir:(work/'source.bc').write_bytes(gzip.decompress(a.source_ir.read_bytes()))
  else:
-  names=','.join((HERE/'functions.txt').read_text().split())
+  names=','.join(a.functions.read_text().split())
   if a.selected_run:
    (work/'selected').mkdir()
    with tarfile.open(a.selected_run/'work.tar.gz','r:gz')as archive:
@@ -39,12 +41,13 @@ def main():
   else:command(out,[a.compiler/'units','--input',CANONICAL/'linked-ir.bc','--out',work/'selected','--select-function='+names],'select')
   with (work/'selected/functions-0.tsv').open()as stream:ids={row['function']:row['id']for row in csv.DictReader(stream,delimiter='\t')}
   (work/'filter-input.tsv').write_text(''.join(ids.get(name,'missing')+'\t'+name+'\n'for name in names.split(',')))
-  (work/'filtered').mkdir();command(out,[work/'filter',work/'filter-input.tsv',work/'selected',work/'filtered'],'filter-fixtures')
+  (work/'filtered').mkdir();command(out,[work/'filter',work/'filter-input.tsv',work/'selected',work/'filtered',*(['--owned-memory']if a.owned_memory else [])],'filter-fixtures')
+  if a.owned_memory:packed(out/'owned-inputs.csv.gz',(work/'filtered/owned-inputs.csv').read_bytes())
   packed(out/'eligibility.csv.gz',(work/'filtered/eligibility.csv').read_bytes())
   command(out,['llvm-link-18',*sorted((work/'filtered').glob('*.bc')),'-o',work/'selected.bc'],'source-link')
   command(out,[work/'export_abi',work/'selected.bc',work/'source.bc'],'source-abi')
  packed(out/'source.bc.gz',(work/'source.bc').read_bytes());drivers=work/'drivers';drivers.mkdir()
- command(out,[work/'driver',work/'source.bc',HERE/'functions.txt',drivers],'generate-drivers')
+ command(out,[work/'driver',work/'source.bc',a.functions,drivers,*(['--owned-memory']if a.owned_memory else ['--signal-inputs']if a.signal_inputs else [])],'generate-drivers')
  with (drivers/'manifest.csv').open()as stream:rows=list(csv.DictReader(stream))
  if(out/'eligibility.csv.gz').exists():
   with gzip.open(out/'eligibility.csv.gz','rt')as stream:eligibility={row['function']:row['reason']for row in csv.DictReader(stream)}
@@ -99,7 +102,7 @@ def main():
    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed')
    print(label+' complete',flush=True)
  # Import by path: the census and this study both have a report.py.
- spec=importlib.util.spec_from_file_location('wk_scalar_report',HERE/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);report.report(out,a.prior_run)
+ spec=importlib.util.spec_from_file_location('wk_scalar_report',HERE/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);report.report(out,a.prior_run,report_dir=a.report_dir)
 if __name__=='__main__':
  started=time.monotonic()
  try:main()
