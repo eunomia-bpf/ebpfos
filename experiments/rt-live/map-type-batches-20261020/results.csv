@@ -1,0 +1,43 @@
+check,value,unit,evidence
+array_map_check_btf,emitted,preparation_status,results/rt-map-type-batches-20261020-01/prepare/functions.json.gz
+map_check_no_btf,emitted,preparation_status,results/rt-map-type-batches-20261020-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_names_published,2,functions,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+typed_map_shapes,256,cases_per_execution,results/rt-map-type-batches-20261020-01/guest-checked/native/maps.csv.gz
+accepted_metadata_and_data_roundtrips,64,cases_per_execution,results/rt-map-type-batches-20261020-01/guest-checked/native/maps.csv.gz
+keyless_single_entry_data_maps,16,cases_per_execution,results/rt-map-type-batches-20261020-01/guest-checked/native/maps.csv.gz
+expected_EINVAL,128,cases_per_execution,results/rt-map-type-batches-20261020-01/guest-checked/native/maps.csv.gz
+perf_array_ENOTSUPP,64,cases_per_execution,results/rt-map-type-batches-20261020-01/guest-checked/native/maps.csv.gz
+first,256,native_matching_cases,results/rt-map-type-batches-20261020-01/guest-checked/compiled/maps-first.csv.gz
+restored,256,native_matching_cases,results/rt-map-type-batches-20261020-01/guest-checked/compiled/maps-restored.csv.gz
+array_map_check_btf,288,actual_published_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+map_check_no_btf,128,actual_published_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_array_map_check_btf,144,actual_workload_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_map_check_no_btf,64,actual_workload_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_array_map_check_btf,144,actual_workload_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_map_check_no_btf,64,actual_workload_entry_calls,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/link-journal.csv.gz
+array_map_check_btf,128,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+map_check_no_btf,13,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-map-type-batches-20261020-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+typed_map_native_comparisons,5,separate_native_matching_files,results/rt-map-type-batches-20261020-01/guest-checked/differential.json.gz
+initial_prog_array_assumption_exit,3,one_failed_native_boot; program_arrays_have_no_reject_BTF_callback,results/rt-map-type-batches-20261020-01/initial-prog-array-assumption/native/launch.rc.gz
+bpf_obj_name_cpy,emitted: ,preparation_status,results/rt-map-entry-batches-20261020-01/prepare/functions.json.gz
+bpf_array_get_next_key,native: native-entry: emitted_native_contract_argument_2,preparation_status,results/rt-map-entry-batches-20261020-01/prepare/functions.json.gz
+name_copy_failed_batch,2,old_bindings_preserved; zero_new_names,results/rt-map-entry-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+bpf_obj_name_cpy,-22,L1_admission_refusal; unbounded_pointer_offset,results/rt-map-entry-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+bpf_obj_name_cpy,0,actual_published_entry_calls,results/rt-map-entry-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+refused_batch_native_comparisons,5,separate_native_matching_files; name_copy_remains_native,results/rt-map-entry-batches-20261020-01/guest-checked/differential.json.gz
+object_name_shapes,546,map_and_tracepoint_program_names; all_bytes_and_lengths_0_through_16,results/rt-map-entry-batches-20261020-01/guest-checked/native/maps.csv.gz
+negative_batch_recheck,0,validated_expected_refusal_against_retained_KVM_outputs; no_new_boots,results/rt-map-entry-batches-20261020-01/refusal-check-command.json.gz
+initial_socket_filter_exit,3,one_failed_native_boot; unsupported_program_type; 273_map_cases_complete,results/rt-map-entry-batches-20261020-01/initial-socket-filter/native/launch.rc.gz
+match_u64,native-entry: no_entry_trace_site,host_preparation_refusal; no_L1_admission_or_execution,results/rt-signed-parser-batches-20261020-01/prepare/functions.json.gz
+kstrtoll,native-entry: no_entry_trace_site,host_preparation_refusal; no_L1_admission_or_execution,results/rt-signed-parser-batches-20261020-01/prepare/functions.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-map-type-batches-20261020-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-map-type-batches-20261020-01/guest-checked/compiled/version.gz
+kvm_boots,6,two_complete_pairs_plus_two_earlier_failed_native_fixture_boots,results/rt-map-type-batches-20261020-01/guest-checked/differential.json.gz
