@@ -1,0 +1,35 @@
+check,value,unit,evidence
+complete_getname,native,native-entry: replacement_result_not_scalar_or_void,results/rt-pathname-state-batches-20261020-02/prepare/functions.json.gz
+rcu_segcblist_disable,emitted,prepared_for_current_image,results/rt-pathname-state-batches-20261020-02/prepare/functions.json.gz
+ZSTD_resetDStream,emitted,prepared_for_current_image,results/rt-pathname-state-batches-20261020-02/prepare/functions.json.gz
+ZSTD_DCtx_setMaxWindowSize,emitted,prepared_for_current_image,results/rt-pathname-state-batches-20261020-02/prepare/functions.json.gz
+ZSTD_DCtx_setFormat,emitted,prepared_for_current_image,results/rt-pathname-state-batches-20261020-02/prepare/functions.json.gz
+ZSTD_DCtx_setParameter,emitted,prepared_for_current_image,results/rt-pathname-state-batches-20261020-02/prepare/functions.json.gz
+preliminary_scoped_preparation,2,candidates; same_pointer_result_boundary,results/rt-pathname-state-batches-20261020-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,7,active_bindings,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,7,active_bindings,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/commands.jsonl.gz
+newly_verified_batch,5,functions_published_through_framework_entry,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/commands.jsonl.gz
+cpu3_removal_and_return,16,cycles_per_execution; worker_affinity_and_data_checked,results/rt-pathname-state-batches-20261020-02/guest-checked/native/workers.csv.gz
+unlinked_open_file_lifetimes,2048,checked_files_per_execution,results/rt-pathname-state-batches-20261020-02/guest-checked/native/workers.csv.gz
+hotplug_first,16,native_matching_cycles,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/workers-first.csv.gz
+hotplug_restored,16,native_matching_cycles,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/workers-restored.csv.gz
+ZSTD_DCtx_setFormat,0,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+ZSTD_DCtx_setMaxWindowSize,0,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+ZSTD_DCtx_setParameter,0,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+ZSTD_resetDStream,0,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+rcu_segcblist_disable,0,actual_published_entry_calls; zero_does_not_establish_body_execution_or_inlining,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,7,descriptors,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/link-journal.csv.gz
+rcu_segcblist_disable,10,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/candidate5.verifier.gz
+ZSTD_resetDStream,13,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/candidate7.verifier.gz
+ZSTD_DCtx_setMaxWindowSize,19,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/candidate9.verifier.gz
+ZSTD_DCtx_setFormat,16,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/candidate11.verifier.gz
+ZSTD_DCtx_setParameter,89,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/session-0/candidate13.verifier.gz
+native_comparisons,5,separate_native_matching_files,results/rt-pathname-state-batches-20261020-02/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-pathname-state-batches-20261020-02/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-pathname-state-batches-20261020-02/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-pathname-state-batches-20261020-02/guest-checked/differential.json.gz
