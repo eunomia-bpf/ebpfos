@@ -92,6 +92,8 @@ only the variable to `control_license` preserves GPL metadata. The failed
 `differential/bpf-object.log` remains in
 `results/v-record-byte-forward-20261012/raw.tar.gz`; it is not an admission failure.
 
+The [October 20 scalar-writer caller control/CSV](../../experiments/p-asm-files/scalar-object-writers-20261020/analysis.md) repeats this assembler collision before KVM. Naming only the fixture global `fixture_license` preserves the GPL section; the failed preparation is retained with the withdrawn probe, and no admission claim uses it.
+
 ## Runtime storage-contract fixture recurrence, 2026-10-13
 
 The [loaded-runtime contract diagnostic](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)

@@ -93,11 +93,11 @@ def main():
     for name,annotation in [('context_acquire_write','context_acquire:lock'),
                             ('context_release_write','context_release:lock'),
                             ('context_try_write','context_try_acquire:1:lock')]:
-        assert (name,'arg:trusted',0) in found,name
-        assert (name,'arg:nullable',0) in found,name
+        assert (name,'arg:nonnull',0) in found,name
+        assert (name,'arg:trusted',0) not in found,name
         assert (name,annotation,-1) in found,name
-    for name in ('context_unknown_write','context_parameter_write'):
-        assert (name,'arg:nonnull',0) not in found,name
+    assert ('context_unknown_write','arg:nonnull',0) in found
+    assert ('context_parameter_write','arg:nonnull',0) not in found
     assert ('context_unknown_write','unknown_contract',-1) in found
     assert ('context_parameter_write','arg:untrusted',0) in found
     def parameter_record(path,name,index=0):
@@ -115,12 +115,13 @@ def main():
         assert (n,'arg:untrusted',0) in found,n
         assert 'ebpfos.typed.object' in next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line),n
     assert ('explicit','arg:untrusted',0) in found
-    for n in ('write','required'):
-        assert (n,'arg:trusted',0) in found,n
+    for n in ('required',):
+        assert (n,'arg:trusted',0) not in found,n
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
-        assert 'ebpfos.typed.object' in definition,n
+        assert 'ebpfos.typed.object' not in definition,n
+    assert ('write','arg:trusted',0) in found
     assert ('write','arg:nullable',0) in found
-    assert ('required','arg:nullable',0) in found
+    assert ('required','arg:nonnull',0) in found
     for n in ('unused','user','union_read','explicit','stack_reload','scalar_record_write','produced_dynamic','produced_bits'):
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
@@ -151,7 +152,7 @@ def main():
     for n in ('write','required'):
         definition=next(line for line in early_ir.splitlines()
             if line.startswith('define ') and '@'+n+'(' in line)
-        assert 'ebpfos.typed.object' in definition,n
+        assert ('ebpfos.typed.object' in definition)==(n=='write'),n
         assert body(before,n)==body(early_ir,n),n
     for n in ('stack_reload','user','union_read','produced_dynamic','produced_bits'):
         definition=next(line for line in early_ir.splitlines()
@@ -180,9 +181,12 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
     run('writer-native',['clang-18','-O2','-g','-target','bpf','-c',
         a.out/'writer-native.c','-o',a.out/'writer-native.o'])
     _,writer_tags,writer_before,writer_after=lower('writer-inputs',writers,a.out/'writer-native.o')
-    for name in ('indexed_writer','loaded_indexed_writer','allocated_writer','returning_writer'):
+    for name in ('indexed_writer','loaded_indexed_writer','returning_writer'):
         assert (name,'arg:trusted',0) in writer_tags,name
         assert body(writer_before,name)==body(writer_after,name),name
+    assert ('allocated_writer','arg:nonnull',0) in writer_tags
+    assert ('allocated_writer','arg:trusted',0) not in writer_tags
+    assert body(writer_before,'allocated_writer')==body(writer_after,'allocated_writer')
     assert ('allocated_reader','arg:untrusted',0) in writer_tags
     assert body(writer_before,'allocated_reader')==body(writer_after,'allocated_reader')
     for name in ('scalar_indexed_writer',):
@@ -203,7 +207,7 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
     wrong,_,_,_=lower('layout-mismatch',bad,a.out/'native.o');assert wrong['typed_object_parameters']==0,wrong
     nested=positive.replace('struct leaf { word value; };','struct leaf { unsigned value; unsigned padding; };')
     wrong_nested,_,_,_=lower('nested-layout-mismatch',nested,a.out/'native.o')
-    assert wrong_nested['typed_object_parameters']==11,wrong_nested
+    assert wrong_nested['typed_object_parameters']==6,wrong_nested
     (a.out/'flavour.c').write_text(SOURCE)
     run('flavour-native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'flavour.c','-o',a.out/'flavour-native.o'])
     ambiguous,_,_,_=lower('ambiguous',positive,a.out/'flavour-native.o');assert ambiguous['typed_object_parameters']==3,ambiguous
@@ -264,11 +268,11 @@ void caller(struct node *p) {if(p)proven(p);}
             '-passes=ebpfos-btf-native-object-arguments,verify',prepared,'-o',a.out/'proof-typed.bc'],env)
         run('proof-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'proof-typed.bc','-o',a.out/'proof-typed.o'])
         found_proof=tags(a.out/'proof-typed.o')
-        assert ('proven','arg:trusted',0)in found_proof
+        assert ('proven','arg:nonnull',0)in found_proof
         assert ('proven','arg:nullable',0)not in found_proof
-        for name in ('unknown','guarded'):
-            assert (name,'arg:trusted',0)in found_proof
-            assert (name,'arg:nullable',0)in found_proof
+        assert ('unknown','arg:nonnull',0)in found_proof
+        assert ('guarded','arg:trusted',0)in found_proof
+        assert ('guarded','arg:nullable',0)in found_proof
         null_env={**env,'EBPFOS_TYPE_BTF':str(a.trap_btf.resolve())}if a.trap_btf else env
         null_input=a.out/'proof-typed.bc'
         if a.bindings_plugin:
@@ -278,7 +282,7 @@ void caller(struct node *p) {if(p)proven(p);}
         check=json.loads(run('proof-null',['opt-18','-load-pass-plugin='+str(a.null_plugin.resolve()),
             '-passes=ebpfos-checked-null-uses,verify',null_input,'-o',a.out/'proof-checked.bc'],null_env))
         checks={row['function']:row['inserted_checks']for row in check['functions']}
-        assert checks['proven']==0 and checks['guarded']==0 and checks['unknown']==1,checks
+        assert checks['proven']==0 and checks['guarded']==0 and checks['unknown']==0,checks
         proof_controls=3
     print(json.dumps(dict(controls=40+proof_controls,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=16,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))

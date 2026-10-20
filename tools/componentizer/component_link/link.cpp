@@ -29,6 +29,7 @@
 #include "import_abi.h"
 #include "code_dependencies.h"
 #include "contextual_arguments.h"
+#include "scalar_object_writers.h"
 #include "composed_source_loops.h"
 #include "../linker_data_aliases.h"
 #include "../compiler_functions.h"
@@ -894,6 +895,8 @@ int main(int argc, char **argv) {
     if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();
   for (Function &function : *module)
     component_link::retainSourceParameters(function);
+  if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
+    component_link::lowerScalarObjectWriters(*module);
   component_scopes::Analysis effects(*module);
   SmallPtrSet<Function *, 32> privatePointerResults;
   for (Function &function : *module) {

@@ -12,6 +12,7 @@
 #include "debug_linkage.h"
 #include "component_link/promoted_pointer_debug.h"
 #include "component_link/transport_abi.h"
+#include "component_link/scalar_object_writers.h"
 #include "idioms/native_used_fields.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_argument_contracts.h"
@@ -1512,6 +1513,11 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // Its exact retained parameter and complete source object layout still
       // bind the existing kernel BTF type; the full read-use walk below must
       // close before any tag is added. Never override a mismatched prototype.
+      auto *scalarRecord=ebpfos::writableSourceRecordType(*argument,source);
+      if(scalarRecord && ebpfos::requiresIncomingMemoryObject(*argument,scalarRecord->getSizeInBits()/8) &&
+          ebpfos::writableSourceRecordArgument(*argument,source,true,{},true)) {
+        retained.push_back(node);continue;
+      }
       unsigned id=types.image.strip(proto ? btf_params(proto)[index-1].type :
           types.fromDebug(source),false);
       auto *pointer=types.image.type(id);
@@ -2154,8 +2160,9 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned trustedArguments=objectModel ? ebpfos::native_set::describeForwardedTrustedArguments(module,types,
         [&](unsigned id)->DIType * {auto *type=trustedTypes.get(id);return trustedTypes.supported ? type : nullptr;}) : 0;
     trustedDebug.finalize();
+    unsigned scalarObjectWriters=objectModel ? component_link::lowerScalarObjectWriters(module) : 0;
     unsigned objectParameters=objectModel ? typedObjectParameters(module,types) : 0;
-    changed |= objectParameters!=0;
+    changed |= objectParameters!=0 || scalarObjectWriters!=0;
     changed |= trustedArguments!=0;
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
     unsigned memoryEqualities=ebpfos::lowerFixedMemoryEquality(module);
@@ -2202,7 +2209,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"forwarded_trusted_arguments",trustedArguments},
+        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"scalar_object_writers",scalarObjectWriters},{"forwarded_trusted_arguments",trustedArguments},
         {"native_global_identities",globalIdentities},
         {"initializer_witnesses",initializerWitnesses},
         {"same_object_pointer_differences",pointerDifferences},
@@ -2839,6 +2846,7 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
           });
       debug.finalize();
       changed+=typedObjectParameters(module,types);
+      changed+=component_link::lowerScalarObjectWriters(module);
       count+=changed;
     } while(changed);
     if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
@@ -2889,10 +2897,19 @@ struct PublicationArguments : PassInfoMixin<PublicationArguments> {
         });
     debug.finalize();
     unsigned count=typedObjectParameters(module,types,true);
+    count+=component_link::lowerScalarObjectWriters(module);
     if(verifyModule(module,&errs()))report_fatal_error("invalid publication arguments");
     outs()<<json::Value(json::Object{{"publication_arguments",count},
         {"forwarded_arguments",forwarded}})<<'\n';
     return PreservedAnalyses::none();
+  }
+};
+
+struct ScalarObjectWriters : PassInfoMixin<ScalarObjectWriters> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    unsigned count=component_link::lowerScalarObjectWriters(module);
+    outs()<<json::Value(json::Object{{"scalar_object_writers",count}})<<'\n';
+    return count ? PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };
 
@@ -2912,6 +2929,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
+        else if (name=="ebpfos-scalar-object-writers")passes.addPass(ScalarObjectWriters());
         else if (name=="ebpfos-btf-publication-arguments")passes.addPass(PublicationArguments());
         else if (name=="ebpfos-btf-bound-object-consumers")passes.addPass(BoundObjectConsumers());
         else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
