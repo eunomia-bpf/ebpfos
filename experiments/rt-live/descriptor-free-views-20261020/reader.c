@@ -74,6 +74,9 @@ static int closed_views(uint64_t*oldshared,uint64_t*oldreadonly,uint64_t*oldpriv
  }
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%llu,%llu,%llu,%u,%u,%u,%u\n",sequence,slot,getpid(),getpgrp(),getuid(),(unsigned long long)held.oldst.st_dev,(unsigned long long)held.oldst.st_ino,(unsigned long long)held.newst.st_ino,checks,errors,oldrefs,newrefs);
  int log=open("/output/fdclosed-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 229;
+#ifdef RT_FDCLOSED_AFTER_CHECKED
+ if(!errors){int locked=RT_FDCLOSED_AFTER_CHECKED(source,moved,oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);if(locked)return locked;}
+#endif
  for(unsigned i=0;i<4;i++)if(munmap(source[i],4096))return 230;
  if(munmap(held.target,16384)||munmap(held.all,4096)||munmap(all,4096))return 231;held.active=0;return errors?232:0;
 }
@@ -92,5 +95,8 @@ static int audit_fdclosed(void)
  printf("windows,participants,stages,errors\n%u,2,4,%d\n",count,errors);
  if(munmap(all,4096))return 236;return errors?237:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_FDCLOSED_MAIN
+#define RT_FDCLOSED_MAIN __wrap_main
+#endif
+int RT_FDCLOSED_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--fdclosed-audit")?audit_fdclosed():retained_address_main(argc,argv);}
