@@ -18,16 +18,23 @@ def main():
  p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--selected-run',type=Path,help='reuse retained derived selected units after a batch-assembly failure')
  p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-witnessed-pure-20261020-16',help='retained verified runtime fixture tools')
  p.add_argument('--functions',type=Path,default=HERE/'functions.txt');p.add_argument('--signal-inputs',action='store_true')
- p.add_argument('--pure-void',action='store_true');p.add_argument('--owned-writes',action='store_true');p.add_argument('--owned-memory',action='store_true');p.add_argument('--owned-sparse',action='store_true');p.add_argument('--report-dir',type=Path)
+ p.add_argument('--pure-void',action='store_true');p.add_argument('--tnum-inputs',action='store_true');p.add_argument('--owned-writes',action='store_true');p.add_argument('--owned-memory',action='store_true');p.add_argument('--owned-sparse',action='store_true');p.add_argument('--report-dir',type=Path)
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
+ p.add_argument('--short-counts',action='store_true',help='price 0/4/16/64-call windows with 4096 replays after larger-window refusals')
  p.add_argument('--scale-counts',action='store_true',help='price 0/1024/4096/16384-call windows with 16 replays; default protocol unchanged')
- a=p.parse_args();a.owned_memory=a.owned_memory or a.owned_writes or a.owned_sparse;owned_flag='--owned-writes'if a.owned_writes else '--owned-sparse'if a.owned_sparse else '--owned-memory';out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
+ a=p.parse_args();
+ if a.scale_counts and a.short_counts:p.error('choose one measurement window')
+ a.owned_memory=a.owned_memory or a.owned_writes or a.owned_sparse;owned_flag='--owned-writes'if a.owned_writes else '--owned-sparse'if a.owned_sparse else '--owned-memory';out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
  a.compiler,identity,census=freeze_compiler(a.compiler,work);stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
  packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,fixture_tools=str(a.fixture_tools.resolve()),image=str(a.image),assembly_btf=str(image_btf),fixture='pure-void'if a.pure_void else 'owned-writes'if a.owned_writes else 'owned-readonly'if a.owned_memory else 'signal-classification'if a.signal_inputs else 'pure',owned_protocol='bounded-integer-writes-v1'if a.owned_writes else 'bounded-integer-v2'if a.owned_memory else None,scope=('279-name frozen U witnessed scope; fixed scalar writes to owned buffers; return and all output-byte hashes compared; hashing and preparation included'if a.owned_writes else '279-name frozen U witnessed scope; owned bounded read-only input bytes'if a.owned_memory else '279-name frozen U witnessed scope; memory-none scalar results only, NULL pointer words where unused')+'; full source pipeline; ordinary bounded measurement loop; inclusive direct calls, no native-entry bindings'),indent=2).encode())
  if a.owned_sparse:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='owned-sparse-readonly',owned_protocol='shared-sparse-integer-v1',scope='279-name frozen U witnessed scope; aliasable read-only arguments share an owned stack object up to 448 bytes; only statically read bytes initialized, with zero and nonzero words; recipe included in call price; unchanged source instructions and compiler passes; ordinary BPF calls, no native-entry bindings');packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
+ if a.tnum_inputs:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='tnum-step',scope='279-name witnessed tnum_step; valid disjoint value/mask words and four bound classes; exact memory-none BSR assembly accepted only in this optional fixture, source receives full compiler pipeline; no opcode or verifier changes');packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
+ if a.short_counts:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(max_count=64,replays=4096);packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  if a.scale_counts:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(max_count=16384,replays=16);packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  packed(out/'functions.txt.gz',a.functions.read_bytes())
@@ -46,13 +53,13 @@ def main():
   else:command(out,[a.compiler/'units','--input',CANONICAL/'linked-ir.bc','--out',work/'selected','--select-function='+names],'select')
   with (work/'selected/functions-0.tsv').open()as stream:ids={row['function']:row['id']for row in csv.DictReader(stream,delimiter='\t')}
   (work/'filter-input.tsv').write_text(''.join(ids.get(name,'missing')+'\t'+name+'\n'for name in names.split(',')))
-  (work/'filtered').mkdir();command(out,[work/'filter',work/'filter-input.tsv',work/'selected',work/'filtered',*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else [])],'filter-fixtures')
+  (work/'filtered').mkdir();command(out,[work/'filter',work/'filter-input.tsv',work/'selected',work/'filtered',*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--tnum-inputs']if a.tnum_inputs else [])],'filter-fixtures')
   if a.owned_memory:packed(out/'owned-inputs.csv.gz',(work/'filtered/owned-inputs.csv').read_bytes())
   packed(out/'eligibility.csv.gz',(work/'filtered/eligibility.csv').read_bytes())
   command(out,['llvm-link-18',*sorted((work/'filtered').glob('*.bc')),'-o',work/'selected.bc'],'source-link')
   command(out,[work/'export_abi',work/'selected.bc',work/'source.bc'],'source-abi')
  packed(out/'source.bc.gz',(work/'source.bc').read_bytes());drivers=work/'drivers';drivers.mkdir()
- command(out,[work/'driver',work/'source.bc',a.functions,drivers,*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--signal-inputs']if a.signal_inputs else []),*(['--scale-counts']if a.scale_counts else [])],'generate-drivers')
+ command(out,[work/'driver',work/'source.bc',a.functions,drivers,*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--signal-inputs']if a.signal_inputs else ['--tnum-inputs']if a.tnum_inputs else []),*(['--scale-counts']if a.scale_counts else ['--short-counts']if a.short_counts else [])],'generate-drivers')
  with (drivers/'manifest.csv').open()as stream:rows=list(csv.DictReader(stream))
  if(out/'eligibility.csv.gz').exists():
   with gzip.open(out/'eligibility.csv.gz','rt')as stream:eligibility={row['function']:row['reason']for row in csv.DictReader(stream)}
@@ -103,7 +110,7 @@ def main():
   for mode in ('native','compiled'):
    label=f'{mode}-{repeat}';files={'control':work/'control','manifest.csv':work/'manifest.csv'}
    if mode=='compiled':files.update({row['id']+'.o':work/(row['id']+'.o')for row in rows if row['status']=='ready'})
-   transport.guest(out,work,a.image,files,f'/control {mode}'+(' owned-writes'if a.owned_writes else ' owned-sparse'if a.owned_sparse else '')+(' --scale-counts'if a.scale_counts else '')+' > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label)
+   transport.guest(out,work,a.image,files,f'/control {mode}'+(' owned-writes'if a.owned_writes else ' owned-sparse'if a.owned_sparse else '')+(' --scale-counts'if a.scale_counts else ' --short-counts'if a.short_counts else '')+' > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label)
    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed')
    print(label+' complete',flush=True)
  # Import by path: the census and this study both have a report.py.

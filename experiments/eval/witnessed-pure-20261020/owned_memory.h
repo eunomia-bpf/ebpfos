@@ -3,9 +3,18 @@
 #pragma once
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/InlineAsm.h"
 #include <map>
 #include <algorithm>
 #include <set>
+static bool tnumRegisterAssembly(llvm::CallBase &call) {
+ auto *assembly=llvm::dyn_cast<llvm::InlineAsm>(call.getCalledOperand());
+ // This fixture executes the existing scalar BSR lowering and native BSR.
+ // Other assembly still needs its own memory/CPU execution recipe.
+ return assembly && !assembly->hasSideEffects() && call.doesNotAccessMemory() &&
+  assembly->getAsmString()=="bsrq $1,${0:q}" &&
+  assembly->getConstraintString()=="=r,r,0,~{dirflag},~{fpsr},~{flags}";
+}
 static bool pureFixtureBody(llvm::Function &function) {
  if(function.doesNotAccessMemory())return true;
  // Missing LLVM effect attributes do not imply actual effects. Inspect the

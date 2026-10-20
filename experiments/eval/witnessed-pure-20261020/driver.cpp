@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false;
 static unsigned maxCount=1024;
 #include <set>
 #include <string>
@@ -104,6 +104,16 @@ static Function *driver(Module &module,Function &source,const std::string &name,
   for(unsigned byte:bytes)b.CreateStore(b.CreateTrunc(b.CreateLShr(value,b.getInt32((byte%4)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers.begin()->second,b.getInt32(byte)));
  }
  std::vector<Value *> args;for(unsigned i=0;i<source.arg_size();++i) {
+  if(tnumInputs){
+   auto *wide=b.CreateZExt(mixed,b.getInt64Ty());
+   auto *mask=b.CreateAnd(b.CreateLShr(wide,8),b.getInt64(65535));
+   auto *value=b.CreateAnd(b.CreateOr(wide,b.getInt64(65536)),b.CreateNot(mask));
+   auto *choice=b.CreateAnd(mixed,b.getInt32(3));
+   auto *bound=b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(0)),b.CreateOr(value,mask),
+    b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(1)),b.CreateSub(value,b.getInt64(1)),
+     b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(2)),b.CreateAdd(value,b.CreateLShr(mask,1)),value)));
+   args.push_back(i==0?value:i==1?mask:bound);continue;
+  }
   auto *word=b.CreateAdd(mixed,b.getInt32(i*1013904223U));
   if(buffers.count(i)) {
    if(sparseInputs){args.push_back(buffers[i]);continue;}
@@ -144,13 +154,15 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  return root;
 }
 int main(int argc,char **argv) {
+ if(argc>4 && std::string(argv[argc-1])=="--short-counts") {maxCount=64;--argc;}
  if(argc>4 && std::string(argv[argc-1])=="--scale-counts") {maxCount=16384;--argc;}
  pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
+ tnumInputs=argc==5 && std::string(argv[4])=="--tnum-inputs";
  ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";
  sparseInputs=argc==5 && std::string(argv[4])=="--owned-sparse";
  ownedMemory=ownedWrites || sparseInputs || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
- if(argc!=4 && !ownedMemory && !signalInputs && !pureVoid)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
+ if(argc!=4 && !ownedMemory && !signalInputs && !pureVoid && !tnumInputs)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
  if(!module){diagnostic.print(argv[0],errs());return 3;}
  std::ifstream names(argv[2]);std::ofstream manifest(std::string(argv[3])+"/manifest.csv");
  manifest<<"id,function,entry,status,reason\n";std::string name;unsigned id=0;
@@ -158,6 +170,7 @@ int main(int argc,char **argv) {
  while(std::getline(names,name)) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
+  else if(tnumInputs && name!="tnum_step")error="tnum recipe requires tnum_step";
   else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs);}
   else if(!pureFixtureBody(*source))error="needs owned memory or execution context; outside this pure-body protocol";
   if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
@@ -165,7 +178,9 @@ int main(int argc,char **argv) {
   if(!ownedMemory && source && error.empty())for(auto &arg:source->args())if(arg.getType()->isPointerTy() &&
     (arg.hasNonNullAttr() || arg.getDereferenceableBytes() || arg.hasAttribute(Attribute::ByVal) || arg.hasAttribute(Attribute::StructRet) || arg.hasAttribute(Attribute::InAlloca) || arg.hasAttribute(Attribute::ByRef) || arg.hasAttribute(Attribute::Preallocated))) error="unused pointer requires allocated object; outside NULL-word protocol";
   if(source && error.empty())for(auto &arg:source->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))error="unsupported value argument";
-  if(error.empty())for(auto &block:*source)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())error="assembly needs a separate execution-context protocol";
+  if(tnumInputs && source && error.empty() && (source->arg_size()!=3 || !source->getReturnType()->isIntegerTy(64)))error="tnum recipe requires three scalar words and scalar result";
+  if(tnumInputs && source && error.empty())for(auto &arg:source->args())if(!arg.getType()->isIntegerTy(64))error="tnum recipe requires i64 words";
+  if(error.empty())for(auto &block:*source)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm() && !(tnumInputs && tnumRegisterAssembly(*call)))error="assembly needs a separate execution-context protocol";
   auto entry="wk_cost_"+std::to_string(id);
   if(error.empty()) {
    auto copy=CloneModule(*module);auto *f=copy->getFunction(name);

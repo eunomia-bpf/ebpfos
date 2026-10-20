@@ -44,3 +44,26 @@ Git CRC large agent,min_ratio_native_source,1.6684086777797784,,,results/wk-git-
 Git CRC large agent,max_ratio_native_source,1.7223350103587152,,,results/wk-git-crc-large-agent-20261020-01
 Git CRC large agent,min_ratio_native_zlib,2.2458779656937593,,,results/wk-git-crc-large-agent-20261020-01
 Git CRC large agent,max_ratio_native_zlib,2.3174563772717875,,,results/wk-git-crc-large-agent-20261020-01
+Tnum call fixture,candidates,1,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,original_source_bodies,1,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,compiled,1,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,common_priced,1,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,matched_groups,256,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,matched_request_results,1048576,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,priced_KVM_boots,4,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,source_subprogram_cap,2048,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,upstream_subprogram_cap,256,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,verifier_instruction_limit,1000000,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,cumulative_priced_names,18,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,priced_names_at_16384,11,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,witnessed_denominator,279,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,timing_KVM_boots,4,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,call_readback_KVM_boots,1,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,timed_requests,1048576,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,boundary_checks,256,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,comparison_KVM_boots,5,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,compiled_min_ns,10.583333333333332,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,compiled_max_ns,12.9375,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,native_min_ns,3.3125,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,native_max_ns,6.1875,,,results/wk-witnessed-tnum-20261020-03
+Tnum call fixture,earlier_KVM_boots,8,,,results/wk-witnessed-tnum-20261020-03

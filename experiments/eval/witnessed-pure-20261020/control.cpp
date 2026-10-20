@@ -18,6 +18,8 @@ extern "C" unsigned long long wk_native_clock() {
 static void fail(const char *text){perror(text);_exit(91);}
 struct item {unsigned id;std::string function,entry,status;int fd=-1;bpf_object *object=nullptr;};
 int main(int argc,char **argv) {
+ bool shortWindow=argc>2 && std::string(argv[argc-1])=="--short-counts";
+ if(shortWindow)--argc;
  bool scale=argc>2 && std::string(argv[argc-1])=="--scale-counts";
  if(scale)--argc;
  bool writes=argc==3 && std::string(argv[2])=="owned-writes";
@@ -54,21 +56,22 @@ int main(int argc,char **argv) {
  };
  bool owned=writes || sparse;for(auto &item:items)if(item.function=="gid_cmp" && item.status=="ready")owned=true;
  bool signal=items.size()==1 && items[0].function=="siginfo_layout";
- if(owned || signal) {
+ bool tnum=items.size()==1 && items[0].function=="tnum_step";
+ if(owned || signal || tnum) {
   std::ofstream checks("/output/correctness.csv");checks<<"id,function,seed,result\n";
   for(auto &item:items)if(item.status=="ready" && (!compiled || item.fd>=0))for(unsigned i=0;i<(signal?36U*144U:128U);++i) {
    request request={1,signal?i:i<64?i:~(i-64),0,0};invoke(item,request);
    checks<<item.id<<','<<item.function<<','<<request.seed<<','<<request.result<<'\n';
   }
  }
- for(auto &item:items)if(item.status=="ready" && (!compiled || item.fd>=0))for(unsigned i=0;i<8;++i){request request={256,item.id*1013904223U+i,0,0};invoke(item,request);}
+ for(auto &item:items)if(item.status=="ready" && (!compiled || item.fd>=0))for(unsigned i=0;i<8;++i){request request={shortWindow?16U:256U,item.id*1013904223U+i,0,0};invoke(item,request);}
  std::ofstream samples("/output/cases.csv");samples<<"id,function,block,count,seed,result,inner_ns,job_ns,replays\n";
  unsigned calls=0;
  for(unsigned block=0;block<32;++block)for(unsigned offset=0;offset<items.size();++offset) {
   auto &item=items[block&1?items.size()-1-offset:offset];if(item.status!="ready" || (compiled && item.fd<0))continue;
-  std::vector<unsigned> counts=scale?std::vector<unsigned>{0,1024,4096,16384}:std::vector<unsigned>{0,64,256,1024};if(block&1)std::reverse(counts.begin(),counts.end());
+  std::vector<unsigned> counts=shortWindow?std::vector<unsigned>{0,4,16,64}:scale?std::vector<unsigned>{0,1024,4096,16384}:std::vector<unsigned>{0,64,256,1024};if(block&1)std::reverse(counts.begin(),counts.end());
   for(unsigned count:counts){request request={count,(block+1)*2654435761U+item.id*1013904223U,0,0};auto begin=wk_native_clock();unsigned long long sum=0,expected=0;
-   unsigned replays=scale?16:256;
+   unsigned replays=shortWindow?4096:scale?16:256;
    for(unsigned replay=0;replay<replays;++replay){request.result=request.elapsed=0;invoke(item,request);if(replay && request.result!=expected)fail("repeated pure request changed");expected=request.result;sum+=request.elapsed;}
    auto elapsed=wk_native_clock()-begin;
    samples<<item.id<<','<<item.function<<','<<block<<','<<count<<','<<request.seed<<','<<request.result<<','<<sum/replays<<','<<elapsed<<','<<replays<<'\n';++calls;}
