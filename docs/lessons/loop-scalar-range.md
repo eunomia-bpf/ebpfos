@@ -124,3 +124,5 @@ reads, zero errors. This is a measured single-loop shape, not a general
 compiler liveness proof or live typed-object admission. Keep induction outside
 continuation storage when it is not live across the cut; use proper LLVM
 liveness and preserve PHI-edge semantics when folding the shape into a rule.
+
+The [RT BTF-name batch and CSV](../../experiments/rt-live/type-name-batches-20261020/analysis.md) reaches another loss after checked address lowering: LLVM proves at most 510 source backedges, but the emitted pointer comparison reaches the unchanged 8,193-jump rejection after 50,616 processed instructions. Exact-loop lowering now retains a constant maximum for pointer loops with early exits as an additional integer counter; all original conditions and effects remain. The repaired object admits after 98,659 processed instructions and executes 6,288 actual published calls with matching BTF decisions before and after rollback. Unknown maxima remain unchanged; this adds no guessed work cap or verifier exception.

@@ -6,6 +6,8 @@ p = argparse.ArgumentParser()
 p.add_argument('--work', type=Path, required=True)
 p.add_argument('--out', type=Path, required=True)
 p.add_argument('--null-pass', type=Path)
+p.add_argument('--roots', nargs='+', default=['perf_event_validate_size', 'btf_types_are_same', 'is_flex_arr'])
+p.add_argument('--loop-pass', type=Path)
 a = p.parse_args()
 w, r = a.work.resolve(), a.out.resolve()
 w.mkdir(parents=True, exist_ok=True)
@@ -20,7 +22,7 @@ def run(label, argv):
     print(label, q.returncode, q.stdout.decode()[-700:], q.stderr.decode()[-1300:], flush=True)
     q.check_returncode()
 
-roots = ['perf_event_validate_size', 'btf_types_are_same', 'is_flex_arr']
+roots = a.roots
 preps = []
 for name in ['preparation.json', 'extra-preparation.json']:
     preps += json.loads(Path('results/p-ksym-link-20261020/after', name).read_text())
@@ -50,6 +52,11 @@ for v in selected:
     (d / 'members').write_text(''.join(n + '\n' for n in members))
     (d / 'units.tsv').write_text('function\tunit\n' + ''.join(n + '\t' + str(u / f'{inventory[n][0]}-input.bc') + '\n' for n in members))
     run('compose-' + str(i), [Path('.build/p-ksym-link-20261020/after-linker').resolve(), '--compiled-units', '--units', d / 'units.tsv', '--members', d / 'members', '--entry', name, '--out', d / 'component.bc', '--graph', d / 'graph.tsv'])
+    if a.loop_pass:
+        run('source-bounds-' + str(i), ['opt-18', '-load-pass-plugin=' + str(a.loop_pass.resolve()),
+            '-passes=function(loop-simplify,ebpfos-exact-loop-counts),verify',
+            d / 'component.bc', '-o', d / 'bounded.bc'])
+        (d / 'component.bc').write_bytes((d / 'bounded.bc').read_bytes())
     raw = (d / 'component.bc').read_bytes()
     (r / f'{i}-composed.bc.gz').write_bytes(gzip.compress(raw))
     (u / f'{i}.bc').write_bytes(raw)

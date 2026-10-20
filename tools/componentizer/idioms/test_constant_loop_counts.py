@@ -14,7 +14,7 @@ class ConstantLoops(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             work=Path(temp)
             flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','--system-libs'],text=True).split()
-            subprocess.run(['clang++-18','-shared','-fPIC',HERE/'constant_loop_counts.cpp',*flags,'-std=c++17','-O2','-o',work/'pass.so'],check=True,capture_output=True)
+            subprocess.run(['clang++-18','-shared','-fPIC',HERE/'constant_loop_counts.cpp',*flags,'-std=c++17','-O2','-I',HERE.parents[2]/'kernel/tools/lib','-I',HERE.parents[2]/'kernel/tools/include','-l:libbpf.so.1','-o',work/'pass.so'],check=True,capture_output=True)
             subprocess.run(['clang-18','-O2','-emit-llvm','-c',HERE/'constant-loop-counts-fixture.c','-o',work/'original.bc'],check=True,capture_output=True)
             result=subprocess.run(['opt-18','-load-pass-plugin='+str(work/'pass.so'),'-passes=function(loop-simplify,ebpfos-constant-loop-counts,instcombine,simplifycfg,dce),verify',work/'original.bc','-o',work/'lowered.bc'],check=True,capture_output=True,text=True)
             self.assertIn('constant_loop_count fixed_pointer_loop backedges=7',result.stderr)

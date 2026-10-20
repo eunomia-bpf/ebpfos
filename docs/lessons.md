@@ -483,6 +483,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Constant scalar muxes can exhaust an otherwise compiling frame](lessons/constant-scalar-mux-live-values.md) — Ordinary CFG choices restored emission for select and bit-mask trees at greater code size, without an original SHA admission claim.
 
 
+- [Linux identifiers use the kernel character table](lessons/linux-identifier-character-table.md) — An ASCII test rejected native-accepted Latin-1 names; exhaustive byte-position tests retain Linux semantics.
+
 ## Verification model
 
 - [Reloaded continuation needs a command-cursor domain](lessons/px2-bpf-continuation-needs-cursor-domain.md) — A finite step quantum did not bound a fresh saved cursor; the prototype's explicit checked domain remains distinct from a Linux compiler rule.
