@@ -1,0 +1,37 @@
+kind,function,run,metric,value,detail
+admission,jiffies_to_clock_t,source,load_instructions,9,verified global functions 2
+admission,jiffies_64_to_clock_t,source,load_instructions,9,verified global functions 2
+admission,nsec_to_clock_t,source,load_instructions,8,verified global functions 2
+admission,clock_t_to_jiffies,source,load_instructions,13,verified global functions 2
+entry,jiffies_to_clock_t,source,prepared,1,
+entry,jiffies_64_to_clock_t,source,prepared,0,native-entry: no_entry_trace_site
+entry,nsec_to_clock_t,source,prepared,1,
+entry,clock_t_to_jiffies,source,prepared,1,
+publication,,run,active_after_command_0,3,"clock_t_to_jiffies,jiffies_to_clock_t,nsec_to_clock_t"
+publication,,run,active_after_command_1,0,
+publication,,run,active_after_command_2,3,"clock_t_to_jiffies,jiffies_to_clock_t,nsec_to_clock_t"
+publication,,run,active_after_command_3,0,
+clock checks,,run,native_comparisons,24,
+clock checks,,run,compiled_comparisons,120,
+observation,clock_t_to_jiffies,run,sampled_calls,0,ordinary syscalls/proc reads; no direct component test calls
+observation,jiffies_to_clock_t,run,sampled_calls,0,ordinary syscalls/proc reads; no direct component test calls
+observation,nsec_to_clock_t,run,sampled_calls,0,ordinary syscalls/proc reads; no direct component test calls
+publication,,batches,active_after_command_0,2,"clock_t_to_jiffies,jiffies_to_clock_t"
+publication,,batches,active_after_command_1,3,"clock_t_to_jiffies,jiffies_to_clock_t,nsec_to_clock_t"
+publication,,batches,active_after_command_2,0,
+publication,,batches,active_after_command_3,3,"clock_t_to_jiffies,jiffies_to_clock_t,nsec_to_clock_t"
+publication,,batches,active_after_command_4,2,"clock_t_to_jiffies,jiffies_to_clock_t"
+publication,,batches,active_after_command_5,0,
+clock checks,,batches,native_comparisons,24,
+clock checks,,batches,compiled_comparisons,168,
+observation,clock_t_to_jiffies,batches,sampled_calls,0,ordinary syscalls/proc reads; no direct component test calls
+observation,jiffies_to_clock_t,batches,sampled_calls,0,ordinary syscalls/proc reads; no direct component test calls
+observation,nsec_to_clock_t,batches,sampled_calls,0,ordinary syscalls/proc reads; no direct component test calls
+summary,,,admitted_source_functions,4,
+summary,,,bound_entry_names,3,
+summary,,,entry_refusals,1,
+summary,,,publication_batches,2,
+summary,,,compiled_native_equal_windows,12,
+summary,,,clock_comparisons,336,
+summary,,,observed_component_calls,0,
+summary,,,kvm_boots,5,
