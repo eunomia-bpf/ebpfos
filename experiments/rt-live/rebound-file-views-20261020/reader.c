@@ -69,6 +69,10 @@ static int rebound_views(void)
   REBOUND_CHECK("new private",newprivate[i]==wanted(sequence,i)+(i==slot?52000:51000));
  }
  atomic_fetch_or(&w->checked,1U<<slot);if(wait_bits(&w->checked,3))return 178;
+#ifdef RT_REBOUND_FIXED
+ int fixed=RT_REBOUND_FIXED(oldfd,newfd,oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);
+ if(fixed)return fixed;
+#endif
  if(!slot&&unlink(name))return 179;
  REBOUND_CHECK("old descriptor closed",close(oldfd)==0);REBOUND_CHECK("new descriptor closed",close(newfd)==0);
  atomic_fetch_or(&w->closed,1U<<slot);if(wait_bits(&w->closed,3))return 180;
@@ -106,5 +110,8 @@ static int audit_rebound(void)
 }
 int __wrap_execv(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=rebound_views();if(error)_exit(error);}return retained_transfer_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_REBOUND_MAIN
+#define RT_REBOUND_MAIN __wrap_main
+#endif
+int RT_REBOUND_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--rebound-audit")?audit_rebound():retained_transfer_main(argc,argv);}
