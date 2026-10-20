@@ -1,145 +1,31 @@
 scope,metric,value,owner,examples,source
-current census,measured,20965,,,results/wk-20261020T070321Z
-current census,compiled,15323,,,results/wk-20261020T070321Z
-current census,admitted,2988,,,results/wk-20261020T070321Z
-current census,closure_complete,2720,,,results/wk-20261020T070321Z
-first cause,dependency not compiled,8491,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T070321Z
-first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T070321Z
-first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T070321Z
-first cause,pointer_provenance: # invalid mem access '<symbol>',393,V,ZSTD_DCtx_setFormat; ZSTD_DCtx_setMaxWindowSize; ZSTD_DCtx_setParameter,results/wk-20261020T070321Z
-first cause,component_link: component unit ABI mismatch: <symbol>,302,V,__check_hid_generic; __create_dir; __hid_bus_driver_added,results/wk-20261020T070321Z
-first cause,component_link: component unit duplicate state needs binding: init_task,301,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T070321Z
-first cause,component_link: restored_callback_import do_no_restart_syscall arguments=#,286,SC,__bpf_struct_ops_map_free; __clocksource_select; __die,results/wk-20261020T070321Z
-first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T070321Z
-first cause,component_link: restored_callback_import __probestub_sched_set_state_tp arguments=#,190,SC,__alps_command_mode_write_reg; __bpf_tramp_image_put_deferred; __bpf_tramp_image_put_rcu,results/wk-20261020T070321Z
-first cause,pointer_provenance: # invalid mem access 'scalar',162,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T070321Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T070321Z
-first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T070321Z
-first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T070321Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,127,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T070321Z
-first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,112,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T070321Z
-first cause,loop_bound: infinite loop detected at insn #,106,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T070321Z
-first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,86,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T070321Z
-first cause,verifier_limit: The sequence of # jumps is too complex.,85,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bpf_strtoull,results/wk-20261020T070321Z
-first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T070321Z
-first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",81,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T070321Z
-OpenSSL streaming,priced_KVM_boots,4,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,checked_digests,2540,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,provider_receipts,2476,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,keeps,0,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,future_selected_jobs,0,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,future_original_jobs,2048,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,source_bodies,2,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,source_subprogram_cap,2048,WK,,experiments/eval/openssl-stream-20261020/results.csv
-OpenSSL streaming,upstream_subprogram_cap,256,WK,,experiments/eval/openssl-stream-20261020/results.csv
-import update,accepted_fixture_joins,7,WK,,experiments/eval/witnessed-pure-20261020/results.csv
-import update,identical_bound_callers,7,WK,,experiments/eval/witnessed-pure-20261020/results.csv
-import update,incomplete_type_refusals,1,V types,bpf_prog_load_check_attach,experiments/eval/witnessed-pure-20261020/results.csv
-witnessed owned memory,priced_function_union,10,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed owned memory,owned_memory_priced,3,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed owned memory,matched_timed_requests,196608,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed owned memory,matched_boundary_requests,768,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed owned memory,paired_ratio_median,0.8707551142159178,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed owned memory,paired_ratio_minimum,0.7702006694074675,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed owned memory,paired_ratio_maximum,1.1313307212305905,WK,__x64_sys_sched_get_priority_max; __x64_sys_sched_get_priority_min; gid_cmp,experiments/eval/witnessed-memory-20261020/results.csv
-witnessed signal classification,matched_timed_requests,65536,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-witnessed signal classification,matched_boundary_requests,10368,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-witnessed signal classification,observed_return_classes,11,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-witnessed signal classification,paired_ratio_minimum,5.127372627372628,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-witnessed signal classification,paired_ratio_maximum,6.447811447811447,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-witnessed signal classification,paired_ratio_median,5.787592037592038,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-witnessed signal classification,unchanged_source_instruction_slots,107,WK,siginfo_layout,experiments/eval/witnessed-signal-20261020/results.csv
-OpenSSL size curve,KVM_boots,4,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,checked_digests,2732,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,checked_provider_receipts,2348,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,priced_sizes,6,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,empty_ratio_min,1.1239458813060503,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,empty_ratio_max,1.1337434532961752,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,64MiB_ratio_min,2.109931587710075,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-OpenSSL size curve,64MiB_ratio_max,2.158996451228404,WK,,experiments/eval/openssl-size-curve-20261020/results.csv
-LLVM policy search,recipes,4,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
-LLVM policy search,distinct_objects,1,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
-LLVM policy search,KVM_boots,8,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
-LLVM policy search,checked_digests,856,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
-LLVM policy search,runner_seconds,269.9,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
-LLVM policy search,episode_wall_seconds,457.3,WK,O1; O2; Os; Oz,experiments/eval/sha-policy-search-20261020/results.csv
-private SHA helpers,KVM_boots,2,WK,,experiments/eval/sha-owned-specialization-20261020/results.csv
-private SHA helpers,checked_digests,214,WK,,experiments/eval/sha-owned-specialization-20261020/results.csv
-private SHA helpers,source_instruction_slots,1164,WK,,experiments/eval/sha-owned-specialization-20261020/results.csv
-current compiler checkpoint,compiled_originals,15323,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
-current compiler checkpoint,gained,0,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
-current compiler checkpoint,lost,0,WK,KVM admission pending,docs/history/wk-runs/wk-20261020T104727Z.csv
-witnessed replacement,replaceable_witnessed_targets,3,,read_null; write_full; write_null,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,witnessed_targets_tested,10,,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,not_global_targets,6,SC,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,matching_requests,589824,,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,fresh_attached_copies,192,,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,min_repeat_median_ns_per_call,-0.1009114583333337,,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,max_repeat_median_ns_per_call,1.090494791666667,,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,all_interquartile_ranges_span_zero,True,,,results/wk-witnessed-replacement-20261020-03
-witnessed replacement,argument_context_refusals,1,V,gid_cmp,results/wk-witnessed-replacement-20261020-02
-witnessed writes,additional_common_priced,1,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-witnessed writes,current_unique_witnessed_priced,11,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-witnessed writes,witnessed_candidates,279,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-witnessed writes,matched_timed_requests,65536,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-witnessed writes,matched_boundary_checks,256,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-witnessed writes,min_paired_native_ratio,1.254,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-witnessed writes,max_paired_native_ratio,1.353,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
-inline application,KVM_boots,4,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,matching_digests,2732,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,provider_receipts,2348,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,min_64MiB_gain_original_percent,2.35,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,max_64MiB_gain_original_percent,5.4,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,min_64MiB_gain_unchanged_percent,3.05,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,max_64MiB_gain_unchanged_percent,4.19,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,gain_rule_qualified_repeats,0,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-inline application,retention_decisions,0,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
-witnessed void,current_unique_witnessed_priced,12,,task_tick_stop,results/wk-witnessed-void-20261020-01
-witnessed void,additional_common_priced,1,,task_tick_stop,results/wk-witnessed-void-20261020-01
-witnessed void,matched_timed_requests,65536,,task_tick_stop,results/wk-witnessed-void-20261020-01
-witnessed void,min_paired_native_ratio,1.355,,task_tick_stop,results/wk-witnessed-void-20261020-01
-witnessed void,max_paired_native_ratio,1.475,,task_tick_stop,results/wk-witnessed-void-20261020-01
-witnessed void,stock_JIT_source_calls,1,,task_tick_stop,results/wk-witnessed-void-20261020-01
-witnessed void,supplemental_JIT_KVM_boots,3,,task_tick_stop,results/wk-witnessed-void-20261020-01
-backend policies,compiled_policies,6,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,distinct_objects,4,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,fresh_probe_KVM_boots,4,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,direct_admission_only_KVM_boots,1,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,fully_validated_digests,214,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,rejected_distinct_objects,2,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,fresh_admitted_distinct_objects,1,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,min_gain_original_percent,-12.33,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,max_gain_original_percent,-10.24,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-backend policies,new_retention_decisions,0,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
-witnessed scale,previously_priced_functions,12,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,common_priced_at_16384_calls,7,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,jump_sequence_refusals,5,U effects,gid_cmp; is_valid_gup_args; siginfo_layout,results/wk-witnessed-scale-20261020-01
-witnessed scale,small_bound_control_priced_functions,5,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,unchanged_source_helper_sets,12,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,measurement_KVM_boots,32,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,supplemental_stock_JIT_KVM_boots,1,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,matching_timed_requests,356352,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,matching_boundary_checks,11392,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,paired_min_ratio,1.151,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,paired_max_ratio,1.844,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,paired_median_ratio,1.372,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,control_callers_with_only_guard_change,5,,,results/wk-witnessed-scale-20261020-01
-witnessed scale,new_retention_decisions,0,,,results/wk-witnessed-scale-20261020-01
-agent SHA charged,source_policy_variants,4,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,emitted_source_policy_variants,0,U effects,inline2-selected; private2-selected; private4-selected,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,source_policy_verifier_loads,0,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,KVM_boots,4,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,validated_digests,1004,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,validated_receipts,940,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,keeps,0,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,future_horizon_per_trial,128,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,compiled_future_jobs,256,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,native_future_jobs,256,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,future_original_jobs,256,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,future_selected_jobs,0,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,future_min_ratio_native,1.9321776382623026,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,future_max_ratio_native,2.1593669540315017,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,candidate_calibration_min_ratio_native,1.9419539507666232,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,candidate_calibration_max_ratio_native,2.0521924043572235,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,accounted_net_min_ns,-1072779425233,,,results/wk-agent-sha-cost-20261020-01
-agent SHA charged,accounted_net_max_ns,-1028753067933,,,results/wk-agent-sha-cost-20261020-01
+current census,measured,20965,,,results/wk-20261020T104727Z
+current census,compiled,15323,,,results/wk-20261020T104727Z
+current census,admitted,2970,,,results/wk-20261020T104727Z
+current census,closure_complete,2695,,,results/wk-20261020T104727Z
+first cause,dependency not compiled,8578,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T104727Z
+first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T104727Z
+first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T104727Z
+first cause,component_link: component unit duplicate state needs binding: init_task,523,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T104727Z
+first cause,pointer_provenance: # invalid mem access '<symbol>',389,V,ZSTD_DCtx_setFormat; ZSTD_DCtx_setMaxWindowSize; ZSTD_DCtx_setParameter,results/wk-20261020T104727Z
+first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T104727Z
+first cause,pointer_provenance: # invalid mem access 'scalar',164,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T104727Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T104727Z
+first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T104727Z
+first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T104727Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,127,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T104727Z
+first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,117,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T104727Z
+first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,112,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T104727Z
+first cause,loop_bound: infinite loop detected at insn #,94,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T104727Z
+first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",82,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261020T104727Z
+first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T104727Z
+first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",81,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T104727Z
+first cause,verifier_limit: The sequence of # jumps is too complex.,79,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bpf_strtoull,results/wk-20261020T104727Z
+first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T104727Z
+first cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,71,P,___ratelimit; ___slab_alloc; __folio_batch_add_and_move,results/wk-20261020T104727Z
+native baseline comparison,original_calibration_min_ratio_openssl_default,9.144616786378487,,,results/wk-agent-sha-cost-20261020-01/episode
+native baseline comparison,original_calibration_max_ratio_openssl_default,10.381288495870596,,,results/wk-agent-sha-cost-20261020-01/episode
+native baseline comparison,retained_KVM_boots,4,,,results/wk-agent-sha-cost-20261020-01/episode
+native baseline comparison,additional_KVM_boots,0,,,results/wk-agent-sha-cost-20261020-01/episode
+native baseline comparison,matching_job_digests,1004,,,results/wk-agent-sha-cost-20261020-01/episode
+native baseline comparison,default_provider_future_jobs,0,,,results/wk-agent-sha-cost-20261020-01/episode

@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -104,6 +105,20 @@ class BundledCallsiteInputs(unittest.TestCase):
     def test_changed_source_btf_has_no_bundled_proof(self):
         self.btf.write_bytes(b'another source BTF')
         self.assertIsNone(self.configure().path)
+
+    def test_watcher_refreshes_live_facts_after_completed_build_retirement(self):
+        previous=run.SOURCE_CALLSITE_TYPES
+        self.addCleanup(setattr,run,'SOURCE_CALLSITE_TYPES',previous)
+        canonical=self.root/'canonical';canonical.mkdir()
+        (canonical/'vmlinux.btf').write_bytes(self.btf.read_bytes())
+        raw=self.root/'raw';raw.mkdir()
+        run.SOURCE_CALLSITE_TYPES=self.configure()
+        run.SOURCE_CALLSITE_TYPES.capture(self.root/'build',raw)
+        shutil.rmtree(self.root/'build')
+        with self.assertRaises(FileNotFoundError):run.SOURCE_CALLSITE_TYPES.digest()
+        with patch.object(run,'CANONICAL',canonical):run.refresh_watch_inputs(SimpleNamespace())
+        self.assertEqual(run.SOURCE_CALLSITE_TYPES.path,self.bundle)
+        self.assertEqual(run.SOURCE_CALLSITE_TYPES.digest(),SourceCallsiteTypes.bundled_digest())
 
     def test_explicit_and_environment_inputs_override_bundle_even_when_stale(self):
         external=self.root/'external.json';external.write_text('explicit proof is validated by compiler')

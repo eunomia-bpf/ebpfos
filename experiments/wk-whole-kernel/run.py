@@ -1774,6 +1774,13 @@ def resume_report(args):
     return identity['source_key']
 
 
+def refresh_watch_inputs(args):
+    # capture() points compilation at immutable build-local facts. Completed
+    # builds are retired before this watch loop; observe the live input again.
+    global SOURCE_CALLSITE_TYPES
+    SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(args, source_btf=CANONICAL/'vmlinux.btf')
+
+
 def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
@@ -1864,6 +1871,7 @@ def main():
         args.resume = resume_after_failure
         args.resume_verification = None
         if not args.watch: break
+        refresh_watch_inputs(args)
         print('watching for required input restoration' if missing_inputs else 'watching for compiler changes', flush=True)
         while True:
             try:
