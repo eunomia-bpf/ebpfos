@@ -103,7 +103,13 @@ static int audit_resize(void)
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);
  if(munmap(all,4096))return 249;return errors?250:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_RESIZE_EXEC
+#define RT_RESIZE_EXEC __wrap_execv
+#endif
+int RT_RESIZE_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=resized();if(error)_exit(error);}return retained_seal_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_RESIZE_MAIN
+#define RT_RESIZE_MAIN __wrap_main
+#endif
+int RT_RESIZE_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--resize-audit")?audit_resize():retained_seal_main(argc,argv);}

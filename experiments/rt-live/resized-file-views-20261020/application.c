@@ -2,7 +2,10 @@
 #define RT_SEAL_APPLICATION retained_seal_application
 #include "../sealed-file-views-20261020/application.c"
 #undef RT_SEAL_APPLICATION
-int __wrap_main(int argc,char **argv)
+#ifndef RT_RESIZE_APPLICATION
+#define RT_RESIZE_APPLICATION __wrap_main
+#endif
+int RT_RESIZE_APPLICATION(int argc,char **argv)
 {
  if(argc<2)return 220;unsigned blocks=strtoul(argv[1],0,10),count=1+5*blocks;
  if(!blocks||count>SEAL_WINDOWS)return 221;
