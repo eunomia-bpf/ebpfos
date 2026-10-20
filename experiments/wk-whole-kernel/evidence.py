@@ -406,6 +406,18 @@ def detailed_render(name, data):
 def render(name, data):
     text, table = detailed_render(name, data)
     summary = data.get('summary.json.gz', {})
+    identity = data.get('identity.json.gz', {})
+    if not summary and identity and not identity.get('kernel_build'):
+        checkpoint = data.get('compiler-checkpoint.json.gz', {})
+        compiled = (str(checkpoint['compiled_originals']) + '/20,965'
+                    if checkpoint else 'pending')
+        text = (f'{name}: host compilation {compiled}; full KVM admission and '
+                'closure counts remain pending. No entry execution or compiler delta is inferred. '
+                'Every callee remains a compiled-body obligation. '
+                'The canonical custom image retains the historical 2,048-subprogram cap '
+                'versus upstream256; upstream-stock admission remains unmeasured. '
+                f'[CSV]({name}.csv) retains compiler causes, overlapping source dependencies '
+                f'and actual cache work. Raw `results/{name}/`.\n')
     if summary.get('verifier_limitation') and not data.get('identity.json.gz', {}).get('kernel_build'):
         text = (f'{name}: {summary["compiled"]}/20,965 compiled, '
                 f'{summary["admitted"]}/20,965 own-body admitted and '

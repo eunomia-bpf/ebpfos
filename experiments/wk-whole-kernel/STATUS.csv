@@ -1,11 +1,13 @@
 scope,metric,value,owner,examples,source
-current census,compiled,pending,WK,,results/wk-20261020T070321Z/
+current census,compiled,15323,WK,,results/wk-20261020T070321Z/
 current census,own_body_admitted,pending,WK,,results/wk-20261020T070321Z/
 current census,closure_complete,pending,WK,,results/wk-20261020T070321Z/
 canonical source,subprogram cap,2048,,,docs/history/wk-runs/wk-closed-restart-20261020.md
 upstream v7.1.8,subprogram cap,256,,,docs/history/wk-runs/wk-closed-restart-20261020.md
-hook-free evaluation,original_initializers_exercised,2,WK,,experiments/eval/hook-free-sha-20261020/results.csv
-hook-free evaluation,linked_exports_priced,1,WK,,experiments/eval/hook-free-sha-20261020/results.csv
-hook-free evaluation,KVM_boots,4,WK,,experiments/eval/hook-free-sha-20261020/results.csv
-hook-free evaluation,keeps,0,WK,,experiments/eval/hook-free-sha-20261020/results.csv
-hook-free evaluation,future_compiled_original_jobs,2000,WK,,experiments/eval/hook-free-sha-20261020/results.csv
+hook-free evaluation,original_bodies_exercised,3,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+hook-free evaluation,linked_exports_priced,1,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+hook-free evaluation,priced_KVM_boots,8,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+hook-free evaluation,excluded_timing_KVM_boots,2,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+hook-free evaluation,keeps,0,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+hook-free evaluation,search_decisions,4,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+hook-free evaluation,future_compiled_original_jobs,4000,WK,,experiments/eval/hook-free-hash-20261020/results.csv

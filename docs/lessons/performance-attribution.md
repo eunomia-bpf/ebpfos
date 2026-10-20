@@ -1,5 +1,12 @@
 # Call-shape and noisy timings did not establish product speed
 
+The [October20 hook-free hashing run](../../experiments/eval/hook-free-hash-20261020/analysis.md)
+reverses the initializer-only request gain when the workload also executes
+Linux's compressor. The first two timing boots expose TSC refinement and
+inter-vCPU skew; HPET-selected repeats keep clock brackets in the prices.
+Do not extend initializer prices to complete hashing or force unstable TSC
+for finer timestamps. Earlier attempts remain charged and compressed.
+
 The [October19 Git policy study](../../experiments/eval/git-mmap-agent-20261019/analysis.md)
 retains a successful native-only sham whose logical phase is named proposal
 butwhose actual linked flag is0. The first PTE readback incorrectly expects
