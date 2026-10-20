@@ -1,0 +1,13 @@
+scope,control,rc,stage,instructions,global_functions
+corrected canonical KVM,0,0,load,19,3
+corrected canonical KVM,1,-13,load,9,0
+corrected canonical KVM,2,-2,open,0,0
+corrected canonical KVM,3,0,load,4,2
+corrected canonical KVM,4,0,load,10,2
+corrected canonical KVM,5,-13,load,13,0
+corrected canonical KVM,6,-13,load,13,0
+corrected canonical KVM,7,0,load,17,2
+corrected canonical KVM,8,0,load,13,3
+canonical source subprogram cap,BPF_MAX_SUBPROGS,2048,source inspection,,
+upstream v7.1.8 subprogram cap,BPF_MAX_SUBPROGS,256,source inspection,,
+host tests,batch/cause/preparation/closed-page/authority/resume/transport,137,passed,,

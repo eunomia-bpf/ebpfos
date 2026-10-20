@@ -984,10 +984,11 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 if rc: obj = None
             else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
             if obj:
-                from linked_authority import emit as emit_linked_authority
-                authority_source = (folder/'driver.bc' if standalone else
-                                    final_lowered_unit(folder, stages(build, None, None)))
-                emit_linked_authority(sys.modules[__name__], build, authority_source, folder, logs)
+                if KERNEL_BUILD:
+                    from linked_authority import emit as emit_linked_authority
+                    authority_source = (folder/'driver.bc' if standalone else
+                                        final_lowered_unit(folder, stages(build, None, None)))
+                    emit_linked_authority(sys.modules[__name__], build, authority_source, folder, logs)
                 object_bytes = obj.read_bytes()
                 packed_compiler_output(run/'load-objects'/f'{index}.o.gz', object_bytes, share=True)
                 row['verification'] = 'ready'
@@ -1212,7 +1213,7 @@ def load_protocol(run, cpus=4, memory_mb=GUEST_MEMORY_MB):
     return protocol
 
 
-def verify_all(build, run, indices, rows, jobs, batch_size):
+def verify_all(build, run, indices, rows, jobs, batch_size, guest_jobs=None):
     pending = list(indices)
     keys = {}; reused = {}; objects = {}
     if CACHE is not None:
@@ -1253,7 +1254,7 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
     for attempt in range(2):
         size = batch_size if not attempt else 1
         batches = [pending[i:i+size] for i in range(0, len(pending), size)]
-        guests = jobs; cpus = 4
+        guests = guest_jobs or min(jobs, max(1, (os.cpu_count() or 1) // 4)); cpus = 4
         completed = set()
         with ThreadPoolExecutor(max_workers=guests) as pool:
             futures = [pool.submit(guest, build, run, b,
@@ -1417,6 +1418,13 @@ def run_once(args):
     identities['source_btf'] = identities['vmlinux.btf']
     identities.update(source_types_input)
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
+    if not KERNEL_BUILD:
+        packed(run/'verifier-limitation.json.gz', json.dumps(dict(
+            image=identities['image.bzImage'],
+            text='Canonical custom Linux 2d3e88d9f: its pinned source has BPF_MAX_SUBPROGS=2048, '
+                 'versus upstream v7.1.8=256. The batch changes no limit; '
+                 'canonical-image verdicts do not establish upstream-stock admission.'
+        )).encode())
     if native_input:
         identities['native-set.def'] = digest(native_input)
         if NATIVE_REGISTRY:
@@ -1552,7 +1560,8 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     indices = [i for i,r in rows.items() if r['verification'] == 'ready']
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
     if CACHE is not None: CACHE.release_completed_phase()
-    verify_all(build, run, indices, rows, args.jobs, args.batch_size)
+    verify_all(build, run, indices, rows, args.jobs, args.batch_size,
+               guest_jobs=getattr(args, 'guest_jobs', None))
     original_names = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in original_names]
     packed_rows(run/'per-function.jsonl.gz', sorted(final, key=lambda r:r['id']))
@@ -1729,7 +1738,8 @@ def resume_verification(args):
             recovered.add(index)
     remaining = [i for i,r in rows.items() if r['verification']=='ready' and i not in recovered]
     print(f'recovered {len(recovered)} real KVM records; retry {len(remaining)} loads missing records',flush=True)
-    verify_all(build,run,remaining,rows,args.jobs,args.batch_size)
+    verify_all(build,run,remaining,rows,args.jobs,args.batch_size,
+               guest_jobs=getattr(args, 'guest_jobs', None))
     original_names = {o['function'] for o in original}
     final = [r for r in rows.values() if r['function'] in original_names]
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
@@ -1782,6 +1792,7 @@ def main():
     p.add_argument('--compare-stock', type=Path, help='freeze this audited stock run compiler and publish both-arm verdicts after fresh matching-L1 compilation; requires --kernel-build')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default --jobs)')
+    p.add_argument('--guest-jobs', type=int, help='concurrent four-vCPU KVM guests (default: one per four host CPUs, capped by --jobs)')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
@@ -1790,7 +1801,7 @@ def main():
     p.add_argument('--resume-verification', type=Path, help='recover completed KVM loads and retry results lost by interrupted serial transport')
     p.add_argument('--resume-report', type=Path, help='report and audit saved completed KVM work; no compilation or new loads')
     args = p.parse_args()
-    if args.jobs < 1 or args.batch_size < 1 or (args.load_jobs is not None and args.load_jobs < 1):
+    if args.jobs < 1 or args.batch_size < 1 or (args.load_jobs is not None and args.load_jobs < 1) or (args.guest_jobs is not None and args.guest_jobs < 1):
         p.error('positive jobs, load jobs and batch size required')
     if args.compare_stock:
         if not args.kernel_build or args.limit or args.resume or args.resume_verification or args.resume_report:
@@ -1873,6 +1884,7 @@ def main():
         if args.resume_report: argv.extend(['--resume-report', str(args.resume_report)])
         elif args.resume: argv.extend(['--resume', str(args.resume)])
         if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
+        if args.guest_jobs is not None: argv.extend(['--guest-jobs',str(args.guest_jobs)])
         if KERNEL_BUILD: argv.extend(['--kernel-build', str(KERNEL_BUILD)])
         if NATIVE_SET: argv.extend(['--native-set', str(NATIVE_SET)])
         if NATIVE_PREPARATION_SET: argv.extend(['--native-preparation-set', str(NATIVE_PREPARATION_SET)])

@@ -32,7 +32,7 @@ class PreparationResults:
                               else shutil.which('llc-18'))
         self.authority = (dict(tool=binary(build/'field-tool'),
                                btf=binary(runner.image_btf()), stage='llc input')
-                          if (build/'field-tool').is_file() else None)
+                          if getattr(runner, 'KERNEL_BUILD', None) and (build/'field-tool').is_file() else None)
 
     def unchanged(self):
         return all(self.cache.file(path) == identity

@@ -915,8 +915,12 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
         header += ' Single-pass loop-rule timing queued after initial cache population.'
     header += '\n'
-    from hub_board import preserve
-    header = preserve(header)
+    if not identity.get('kernel_build') and not identity.get('native_set'):
+        from closed_status import page
+        header = page(summary, identity, limit)
+    else:
+        from hub_board import preserve
+        header = preserve(header)
     with gzip.open(run/'STATUS.md.gz', 'wt') as stream: stream.write(header)
     # Alternate L1 rounds can finish beside the canonical watcher. Keep their
     # reports with their own image results unless publication was requested.

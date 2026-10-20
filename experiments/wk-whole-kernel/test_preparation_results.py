@@ -160,6 +160,7 @@ class TerminalPreparation(unittest.TestCase):
         self.assertFalse(before.restore(identity,0,self.root/'mutated'))
 
     def test_linked_authority_round_trip_and_tool_changes_invalidate(self):
+        self.runner.KERNEL_BUILD = self.root
         (self.root/'field-tool').write_bytes(b'field analysis')
         self.runner.image_btf=lambda:self.root/'vmlinux.btf'
         plan=self.plan();identity=self.identity(plan,True)
@@ -174,6 +175,18 @@ class TerminalPreparation(unittest.TestCase):
         changed=self.plan()
         self.assertNotEqual(identity,self.identity(changed,True))
         self.assertFalse(plan.restore(identity,3,self.root/'stale'))
+
+    def test_canonical_preparation_does_not_restore_l1_load_options(self):
+        (self.root/'field-tool').write_bytes(b'field analysis')
+        self.runner.image_btf=lambda:self.root/'vmlinux.btf'
+        canonical=self.plan();identity=self.identity(canonical,True)
+        self.runner.KERNEL_BUILD=self.root
+        l1=self.plan();l1_identity=self.identity(l1,True)
+        self.assertNotEqual(identity,l1_identity)
+        logs=self.logs()
+        logs['field-authority.tsv.gz']=gzip.compress(b'function\tbtf_id\toffset\tsize\n')
+        self.assertTrue(l1.save(l1_identity,b'ELF',logs))
+        self.assertFalse(canonical.restore(identity,3,self.root/'canonical'))
 
     def test_direct_unit_reached_inputs_still_invalidate(self):
         plan = self.plan(); identity = self.identity(plan, True)

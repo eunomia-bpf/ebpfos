@@ -6,8 +6,26 @@ Current whole-image admission and the sole controller's active snapshot are trac
 
 Run from the repository:
 
-The default uses every CPU: `--jobs N` sets the number of C++ readers,
-compiler workers and concurrent KVM guests. Readers extract referenced IR in
+```sh
+python3 experiments/wk-whole-kernel/run.py --jobs 16 --load-jobs 8 --guest-jobs 4 --batch-size 32 --watch
+```
+
+This is the compiled-callee path on the canonical image. It uses no
+native import set. Each original body has a compressed per-function result;
+global callees retain their bodies and BTF prototypes, and static helpers
+retain caller-context verification. Open dependencies remain failures.
+The one-page STATUS ranks the largest 20 measured causes and gives three
+examples per cause; the raw rows carry M2 idiom crossings and named closure
+flags. A partial diagnostic cannot replace the completed headline.
+The canonical kernel is the custom `2d3e88d9f` build: its pinned source has
+`BPF_MAX_SUBPROGS=2048`, versus upstream v7.1.8's 256. The batch changes no
+limit; its verdicts do not establish upstream-stock admission. A matching
+image with upstream limits is still needed for that requested arm.
+
+The default uses every CPU: `--jobs N` sets the number of C++ readers and
+compiler workers. `--guest-jobs N` controls concurrent KVM guests, defaulting
+to one four-vCPU guest per four host CPUs, capped by `--jobs`.
+Readers extract referenced IR in
 bounded ranges, releasing LLVM contexts between ranges. Each guest has four
 virtual CPUs and 4 GiB RAM. `--limit N` is a diagnostic prefix that never
 publishes a whole-image headline. `--batch-size N` changes only guest packing.

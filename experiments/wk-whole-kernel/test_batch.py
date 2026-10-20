@@ -1332,7 +1332,7 @@ def guest_controls(build, out):
     source = work/'controls.c'
     source.write_text('''struct wk_item { long value; };
 __attribute__((noinline)) long wk_good(struct wk_item *p, long n) { return p ? p->value + n : 0; }
-__attribute__((noinline)) long wk_bad(struct wk_item *p) { return p ? p[1].value : 0; }
+__attribute__((noinline)) long wk_bad(long address) { *(volatile long *)address = 1; return 0; }
 extern long wk_missing_source(long);
 __attribute__((noinline)) long wk_open(long n) { return wk_missing_source(n) + 1; }
 __attribute__((noinline)) void wk_empty(void) { }
@@ -1345,8 +1345,10 @@ __attribute__((noinline)) void wk_empty(void) { }
         stage, text, obj = run.lower(build,work/'units'/f'{index}.bc',folder,out/'compile'/str(index))
         assert obj, (name,stage,text)
         run.packed(out/'objects'/f'{index}.o.gz',obj.read_bytes())
-        run.packed(out/'units'/f'{index}.bc.gz',(folder/'types.bc').read_bytes())
-        rows[index] = dict(id=index,function=name,compiled=True,admitted=False)
+        run.packed(out/'units'/f'{index}.bc.gz',
+                   run.final_lowered_unit(folder, run.stages(build, None, None)).read_bytes())
+        rows[index] = dict(id=index,function=name,compiled=True,admitted=False,
+                           verification='pending')
     inventory = list(csv.DictReader((work/'units/functions-0.tsv').open(),delimiter='\t'))
     indices = run.assemble_all(build,out,work/'source.bc',inventory,rows,4)
     assert sorted(indices) == [0,1,2,3], rows
@@ -1364,7 +1366,7 @@ long wk_hidden_anchor(long n) { return wk_hidden(n); }
     subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',hidden/'driver.bc','-o',hidden/'test.o'],check=True)
     run.packed(out/'load-objects/4.o.gz',(hidden/'test.o').read_bytes())
     pair = work/'pair'; pair.mkdir(exist_ok=True)
-    (pair/'source.c').write_text('''__attribute__((noinline)) long wk_failing_callee(long n) { return *(volatile long *)n; }
+    (pair/'source.c').write_text('''__attribute__((noinline)) long wk_failing_callee(long n) { *(volatile long *)n = n; return n; }
 __attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_callee(n) + 1; }
 ''')
     subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',pair/'source.c','-o',pair/'source.bc'],check=True)
@@ -1427,7 +1429,8 @@ __attribute__((noinline,cold,section(".init.text"))) long wk_init_root(long n) {
     assert all(c['raw_function'].startswith('__wk_btf_') for c in collision['subprogram_verdicts']),collision
     run.packed(out/'duplicate-verdicts.json.gz',json.dumps(collision).encode())
     assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
-    assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]
+    assert measured[1]['rc'] != 0 and ('invalid' in measured[1]['verifier_log'] or
+                                     'cannot write' in measured[1]['verifier_log']), measured[1]
     assert measured[2]['rc'] != 0 and 'wk_missing_source' in measured[2]['libbpf_log'], measured[2]
     assert measured[3]['rc'] == 0 and measured[3]['global_functions'] > 1, measured[3]
     assert global_root_verified(measured[0]['verifier_log'],'wk_good'), measured[0]
@@ -1451,7 +1454,7 @@ __attribute__((noinline,cold,section(".init.text"))) long wk_init_root(long n) {
     assert not complete_functions([caller,callee],graph)
     run.packed(out/'pair-verdicts.json.gz',json.dumps(dict(caller=caller,callee=callee,evidence=evidence)).encode())
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
-    print('Canonical KVM controls: global admission, bounds rejection, unresolved callee rejection, pure void retained, static root withheld, caller admitted despite failing real global callee, libc-named body retained with unknown scalar input, native init sections placed for libbpf; closure withheld.')
+    print('Canonical KVM controls: global admission, forbidden scalar-address write rejection, unresolved callee rejection, pure void retained, static root withheld, caller admitted despite failing real global callee, libc-named body retained with unknown scalar input, original init sections placed for libbpf; closure withheld.')
 
 
 if __name__ == '__main__':
