@@ -1,0 +1,22 @@
+check,value,unit,evidence
+bpf_strncmp,emitted,preparation_status,results/rt-string-batches-20261020-01/prepare/functions.json.gz
+kstrtoull,native,preparation_status,results/rt-string-batches-20261020-01/prepare/functions.json.gz
+kstrtoull,native-entry: no_entry_trace_site,refusal_before_verification,results/rt-string-batches-20261020-01/prepare/functions.json.gz
+_kstrtoull,native,preparation_status,results/rt-string-batches-20261020-01/prepare/functions.json.gz
+_kstrtoull,native-entry: no_entry_trace_site,refusal_before_verification,results/rt-string-batches-20261020-01/prepare/functions.json.gz
+initial_fixture_native_failure,13,launch_rc_before_publication,results/rt-string-batches-20261020-01/guest/native/launch.rc.gz
+initial_fixture_expected_result,-76; actual -1,fixture_error,results/rt-string-batches-20261020-01/guest/native-serial.log.gz
+command_0_link,2,active_bindings,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/commands.jsonl.gz
+command_2_link,3,active_bindings,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/commands.jsonl.gz
+command_6_rollback,3,active_bindings,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/commands.jsonl.gz
+new_names_published,1,functions,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/commands.jsonl.gz
+separate_native_boot_differentials,5,files,results/rt-string-batches-20261020-01/guest-covered/differential.json.gz
+first,12288,exact_helper_result_comparisons,results/rt-string-batches-20261020-01/guest-covered/compiled/first.csv.gz
+restored,12288,exact_helper_result_comparisons,results/rt-string-batches-20261020-01/guest-covered/compiled/restored.csv.gz
+bpf_strncmp,24576,observed_published_entry_calls,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,observed_published_entry_calls,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,observed_published_entry_calls,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/call-counts.csv.gz
+new_component_stock_loads,1,successful_load_attempts,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/candidate5.load-attempts.csv.gz
+closed_component_descriptors,3,descriptors,results/rt-string-batches-20261020-01/guest-covered/compiled/session-0/link-journal.csv.gz
