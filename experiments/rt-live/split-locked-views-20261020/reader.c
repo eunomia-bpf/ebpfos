@@ -76,7 +76,11 @@ static int split_locked(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint
  atomic_fetch_or(&w->restored,1U<<slot);if(wait_bits(&w->restored,3))return 1;
  SPLIT_CHECK("close temporary descriptor",close(fd)==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,before,after);
- int log=open("/output/locksplit-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log)||munmap(all,4096))return 1;return errors?1:0;
+ int log=open("/output/locksplit-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 1;
+#ifdef RT_LOCKSPLIT_AFTER
+ if(!errors){int grow=RT_LOCKSPLIT_AFTER(source,moved,oldshared,newshared,sequence,slot);if(grow)return grow;}
+#endif
+ if(munmap(all,4096))return 1;return errors?1:0;
 }
 #undef SPLIT_CHECK
 static int audit_locksplit(void)
@@ -87,5 +91,8 @@ static int audit_locksplit(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].copied)!=expected;errors+=atomic_load(&all[i].written)!=expected;errors+=atomic_load(&all[i].checked)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LOCKSPLIT_MAIN
+#define RT_LOCKSPLIT_MAIN __wrap_main
+#endif
+int RT_LOCKSPLIT_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--locksplit-audit")?audit_locksplit():retained_lockmove_main(argc,argv);}

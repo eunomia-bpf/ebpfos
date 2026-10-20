@@ -35,3 +35,5 @@ changing any program, verifier rule or verifier budget. A replay of the
 previously failed archived controller/payload separately varies its inherited
 file limit. Raw: `results/ev-eval-20261016-09/`. This is descriptor capacity
 on cold preparation, not per-call instrumentation cost or a larger verifier.
+
+The [RT locked-growth comparison](../../experiments/rt-live/grown-locked-views-20261020/analysis.md) exposed another inherited resource difference: native readers received an 8 MiB memory-lock soft limit, while compiled readers inherited an unbounded limit. The initial pair failed a fixture assumption before any compiled growth checks. Readers now lower only their own soft limit to 64 KiB, leave hard limits unchanged, and record inherited limits; oversized growth then returns EAGAIN in both arms without changing mappings, values or lock accounting. The failure remains in compressed evidence.
