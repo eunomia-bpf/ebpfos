@@ -6,6 +6,13 @@ wastes compiler work and obscures the remaining typed-memory obligations.
 
 ## What happened
 
+The [October20 scalar cohort](../../experiments/eval/hook-free-scalars-20261020/analysis.md)
+initially carries canonical TZCNT descriptor33085 into the different runtime
+image, where that BTF ID is not a function. Rebinding only the existing
+assembly stage against the borrowed executing-image ELF selects41263 and
+restores four admissions (19→23). Earlier loads and prices stay in CSV;
+this is a batch image-binding repair, not a new lowering or compiler gain.
+
 On 2026-10-10 [895fe045](https://github.com/eunomia-bpf/ebpfos/commit/895fe045)
 reviewed six WK core failures. Canonical BTF lacked `local_add64` and
 `local_cmpxchg64`, although the MC rules existed. Four source bodies compiled

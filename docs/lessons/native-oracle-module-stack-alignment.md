@@ -8,6 +8,13 @@ On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) 
 
 ## Root cause
 
+The [October20 scalar overhead cohort](../../experiments/eval/hook-free-scalars-20261020/analysis.md)
+recurs in generated wrappers linked directly into selected kernel IR. Its
+first native KVM boot faults at the timer's aligned `movaps`, before pricing.
+The test-driver generator sets the separate userspace module boundary to16
+bytes; source instructions stay unchanged. The failed boot and corrected
+comparison remain in the cohort's CSV and compressed raw roots.
+
 The kernel and userspace wrapper have different stack ABI requirements. A kernel-wide eight-byte override was applied to a wrapper using the sixteen-byte SysV call ABI.
 
 ## Options and trade-offs

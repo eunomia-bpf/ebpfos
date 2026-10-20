@@ -11,3 +11,10 @@ hook-free evaluation,excluded_timing_KVM_boots,2,WK,,experiments/eval/hook-free-
 hook-free evaluation,keeps,0,WK,,experiments/eval/hook-free-hash-20261020/results.csv
 hook-free evaluation,search_decisions,4,WK,,experiments/eval/hook-free-hash-20261020/results.csv
 hook-free evaluation,future_compiled_original_jobs,4000,WK,,experiments/eval/hook-free-hash-20261020/results.csv
+scalar overhead,original_source_bodies,24,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+scalar overhead,candidate_names,26,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+scalar overhead,common_priced,23,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+scalar overhead,matched_request_results,5888,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+scalar overhead,priced_KVM_boots,4,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+scalar overhead,verifier_limit_unpriced,1,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+scalar overhead,batch_binding_admissions_restored,4,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
