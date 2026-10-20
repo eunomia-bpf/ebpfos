@@ -12,3 +12,5 @@
 Resume by applying the patch, running the existing typed-memory controls, then comparing the complete nine-name class through the shared source/verify/named-switch/differential pipeline. Only changed objects need fresh scoped verdicts. WK owns whole-image acceptance. Prior V regressions are repaired by e562534e7; their containing WK run remains pending.
 
 Interrupted diagnostic raw: `results/v-field-fills-20261019/`; `raw-files.csv` records compressed build receipts and setup snapshots. No canonical IR, BTF or image was copied. Owned scratch retirement follows pushed readback.
+
+Retired both owned build/raw roots after pushed report readback and raw-hash checks; `retirement.csv` records counts. Owned build roots remaining: zero.

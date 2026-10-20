@@ -1,0 +1,3 @@
+path,regular_files,symlinks,allocated_path_bytes,evidence
+.build/v-field-fills-20261019,4245,55,44314624,pushed report and raw hash readback; no active reader; no canonical input
+results/v-field-fills-20261019,10,0,40960,pushed report and raw hash readback; no active reader; no canonical input
