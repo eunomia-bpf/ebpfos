@@ -68,7 +68,11 @@ static int remap_views(int oldfd,int newfd,uint64_t*oldshared,uint64_t*oldreadon
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%llu,%llu,%llu,%u,%u\n",sequence,slot,getpid(),getpgrp(),getuid(),(unsigned long long)oldst.st_dev,(unsigned long long)oldst.st_ino,(unsigned long long)newst.st_ino,checks,errors);
  int log=open("/output/remap-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 231;
  for(unsigned i=0;i<4;i++)if(munmap(source[i],4096))return 232;
- if(munmap(target,16384)||munmap(all,4096))return 233;return errors?234:0;
+ if(munmap(target,16384)||munmap(all,4096))return 233;
+#ifdef RT_REMAP_NEXT
+ if(!errors){int rc=RT_REMAP_NEXT(oldfd,newfd,oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);if(rc)return rc;}
+#endif
+ return errors?234:0;
 }
 #undef REMAP_CHECK
 static int audit_remap(void)
