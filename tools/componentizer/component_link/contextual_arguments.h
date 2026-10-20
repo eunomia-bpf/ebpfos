@@ -101,11 +101,41 @@ inline void inlineStackPointerResults(
     passes.run(module);
   }
 }
+// An inferred nullable object interface cannot check a compulsory access
+// independently. Check private helpers in their actual caller states instead;
+// no input fact or interface obligation is inferred from the access itself.
+inline bool hasRequiredObjectArguments(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope=function.getSubprogram();
+  if(!scope)return false;
+  for(Argument &argument:function.args()) {
+    unsigned index=argument.getArgNo();
+    if(!function.getAttributes().hasParamAttr(index,"ebpfos.typed.object"))continue;
+    auto extent=function.getAttributes().getParamAttr(index,"ebpfos.record.writer.extent");
+    uint64_t bytes=0;
+    if(!extent.isStringAttribute() || extent.getValueAsString().getAsInteger(10,bytes) || !bytes)continue;
+    bool nullable=false;
+    for(DINode *node:scope->getRetainedNodes()) {
+      auto *variable=dyn_cast<DILocalVariable>(node);
+      if(!variable || variable->getScope()!=scope || variable->getArg()!=index+1)continue;
+      if(variable->getAnnotations().empty())continue;
+      for(Metadata *entry:variable->getAnnotations()->operands()) {
+        auto *pair=dyn_cast<MDTuple>(entry);
+        if(!pair || pair->getNumOperands()!=2)continue;
+        auto *kind=dyn_cast<MDString>(pair->getOperand(0));
+        auto *value=dyn_cast<MDString>(pair->getOperand(1));
+        nullable |= kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:nullable";
+      }
+    }
+    if(nullable && ebpfos::requiresIncomingMemoryObject(argument,bytes))return true;
+  }
+  return false;
+}
 // A source void/code pointer supplies no standalone memory extent. Do not
 // fabricate one: private members retain the ordinary caller verifier state.
 // This only chooses linkage; it changes no instruction, type, annotation,
 // budget, address target set or cross-component interface.
-inline bool hasContextualArguments(const llvm::Function &function) {
+inline bool hasContextualArguments(llvm::Function &function) {
   auto *scope = function.getSubprogram();
   if (!scope || !scope->getType()) return false;
   auto signature = scope->getType()->getTypeArray();
@@ -130,6 +160,6 @@ inline bool hasContextualArguments(const llvm::Function &function) {
     auto *base = unqualified(pointer->getBaseType());
     if (!base || llvm::isa<llvm::DISubroutineType>(base)) return true;
   }
-  return false;
+  return hasRequiredObjectArguments(function);
 }
 } // namespace component_link

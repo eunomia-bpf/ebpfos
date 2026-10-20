@@ -1,0 +1,744 @@
+scope,name,before,after,detail,before_rc,after_rc,before_stop,after_stop,after_class
+image,closure_complete,2720,2720,all 215 structurally closed affected roots covered; other evidence retained from frozen WK 070321; every admitted bit rebuilt from all saved global checks,,,,,
+image,independently_admitted_original_bodies,2988,2989,15323 compiled / 20965 original image functions; no recompilation gain,,,,,
+replay,selected_roots,475,475,215 closed affected roots plus 435 frozen nullable-object stops; union 475,,,,,
+replay,load_candidates,466,466,435 exact before objects reused; after 429 exact objects reused; object and field tables both equal; remaining loads executed in canonical KVM,,,,,
+replay,accepted_closed_original_loads,0,1,matched linker ecd8b8148 versus generic inferred-object linkage fix,,,,,
+replay,nullable_object_original_first_stops,388,388,matched linker ecd8b8148 versus generic inferred-object linkage fix,,,,,
+compiler,LLVM,,,LLVM 18.1.3; BPF v3; ordinary LLVM linker and codegen,,,,,
+admission,kernel,,,"canonical /workspaces/canonical/20261006-2d3e88d9f/image.bzImage; historical cap2048 kernel, distinct from upstream cap256; no kernel or budget change",,,,,
+execution,kernel,,,existing L1 e889334f16de13ede6fb42963758b99fa94b9fd016e1ee7588d0450b1286d9ae; native oracle runs separately on canonical Linux; execution is distinct from canonical admission,,,,,
+controls,compiler_cases,10,10,write/volatile/atomic; nullable/explicit/no-extent/readonly/entry/export/function-contract; LLVM body equivalence and codegen,,,,,
+controls,host_pairs,5130,5130,"diagnostics only; returns and all rb_node fields, including unchanged self pointer",,,,,
+differential,synthetic_KVM_pairs,0,257,"fixture-final: before load5, after load0, L1 execution0; separate native oracle",,,,,
+differential,original_kernel_KVM_pairs,0,257,"kernel-fixture: original ZSTD_DCtx_setFormat native IR versus actual compiled body; before load5, after load0, execution0",,,,,
+differential,original_kernel_state_bytes,0,24669944,257 snapshots of 95960-byte context plus 32-byte output; every byte equal,,,,,
+census,inferred_compulsory_object_helpers,252,252,228 also nullable; C++ LLVM inspection of all 15732 compiled-unit roots; no symbol cases in product,,,,,
+candidate,perf_ibs_set_period,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,forward_event_to_ibs,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,msr_event_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pebs_aliases_core2,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pebs_aliases_snb,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pebs_aliases_ivb,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pebs_aliases_skl,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,update_saved_topdown_regs,1,0,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,intel_put_event_constraints,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,intel_pebs_constraints,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,pebs_update_state,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,__intel_pmu_pebs_disable,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__intel_pmu_pebs_enable,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__setup_pebs_counter_group,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,arch_remove_reservations,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,fpstate_init_user,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,fpstate_reset,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,parse_legacy,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,init_irq_alloc_info,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,ioapic_set_alloc_attr,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,__cpuhp_invoke_callback_range,1,1,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,disable_pid_allocation,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__kthread_init_worker,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,ns_tree_node_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,ns_tree_root_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,set_cpus_allowed_common,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,update_rq_avg_idle,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,splice_balance_callbacks,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,avg_vruntime,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,init_entity_runnable_average,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,update_deadline,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,can_migrate_task,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,place_entity,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,init_cfs_rq,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,init_dl_rq_bw_ratio,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,set_next_task_idle,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,sugov_iowait_boost,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,sugov_iowait_apply,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,sugov_get_util,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,__init_waitqueue_head,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,__init_swait_queue_head,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,calc_load_fold_active,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,calc_global_load_tick,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,mutex_init_generic,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__init_rwsem,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,rt_mutex_base_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__rt_mutex_init,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,rt_mutex_proxy_unlock,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,freq_constraints_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,nbcon_seq_force,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,nbcon_write_context_set_buf,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,default_calc_sets,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rcu_tasks_rude_wait_gp,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_sync_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_barrier_callback,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_accelerate_cbs_unlocked,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rcu_gpnum_ovf,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rcu_cblist_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_cblist_flush_enqueue,2,2,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,rcu_cblist_dequeue,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_segcblist_add_len,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rcu_segcblist_inc_len,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_segcblist_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_segcblist_disable,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rcu_segcblist_insert_count,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rcu_segcblist_advance,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rcu_segcblist_accelerate,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,hrtimer_update_next_event,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__hrtimer_get_next_event,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,hrtimer_forward,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,alarm_forward,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,clockevents_config,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,clockevent_delta2ns,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,reset_direct,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,free_hash_entry,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,ftrace_init_trace_array,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,rb_add_timestamp,1,0,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,ring_buffer_set_time_stamp_abs,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,buffer_pipe_buf_release,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,fgraph_init_ops,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,event_trigger_count,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,event_trigger_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,set_named_trigger_data,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,event_enable_count_func,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,traceoff_count_func,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,traceon_count_func,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,dynevent_arg_init,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,dynevent_arg_pair_init,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,finalize_fetch_insn,1,1,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,traceprobe_finish_parse,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,bpf_mark_reg_unknown_imprecise,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,bpf_mark_reg_not_init,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,map_set_for_each_callback_args,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,init_func_state,2,1,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,assign_scalar_id_before_mov,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,coerce_reg_to_size_sx,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,coerce_subreg_to_size_sx,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,zext_32_to_64,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,reg_bounds_sync,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,reg_bounds_sanity_check,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,mark_ptr_not_null_reg,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__mark_reg_unknown,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,scalar32_min_max_add,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,scalar_min_max_add,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,mark_reg_invalid,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,set_timer_callback_state,1,0,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,set_find_vma_callback_state,1,0,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,set_loop_callback_state,1,0,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,set_user_ringbuf_callback_state,2,0,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,check_mem_reg,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,set_task_work_schedule_callback_state,1,0,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,coerce_reg_to_size,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,__update_reg_bounds,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__reg_deduce_bounds,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__update_reg32_bounds,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,scalar32_min_max_sub,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,scalar_min_max_sub,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,maybe_fork_scalars,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,bpf_dynptr_set_rdonly,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,bpf_dynptr_init,1,1,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,bpf_vlog_init,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,bpf_iter_get_info,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,bpf_image_ksym_init,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,bpf_stream_stage_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,btf_field_iter_init,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,ebpfos_component_gate_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,ebpfos_step_result_transfer,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,ebpfos_effect_scope_set_nowait,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,perf_swevent_start,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,perf_swevent_stop,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,perf_ctx_unlock,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,perf_event_update_time,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,perf_event__header_size,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,perf_event_itrace_started,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,perf_event__id_header_size,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,perf_output_skip,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,hw_breakpoint_start,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,hw_breakpoint_stop,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,xol_free_insn_slot,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,domain_dirty_limits,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,pcpu_chunk_refresh_hint,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,__kmem_cache_create_args,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,list_lru_isolate_move,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,list_lru_isolate,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,scan_shadow_nodes,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,vrm_uncharge,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,vms_complete_munmap_vmas,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,unlink_file_vma_batch_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,cdev_set_parent,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acct_arg_size,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,bprm_stack_limits,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,complete_getname,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,prune_dcache_sb,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,prune_icache_sb,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,mnt_release_group_id,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,simple_offset_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,proc_set_size,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,eventfs_dir_ino,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,sg_miter_get_next_page,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,sg_miter_start,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,__sg_page_iter_start,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,__kfifo_skip_r,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,__kfifo_out_r,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,__kfifo_init,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,ZSTD_copyDDictParameters,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,ZSTD_initDCtx_internal,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,ZSTD_insertBlock,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,ZSTD_decompressBegin_usingDDict,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,ZSTD_decompressBegin,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,ZSTD_resetDStream,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,ZSTD_DCtx_setMaxWindowSize,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,ZSTD_DCtx_setFormat,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,ZSTD_DCtx_setParameter,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,ZSTD_checkContinuity,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,crc32_validate,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,xz_dec_reset,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,lzma_len,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,bcj_apply,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,acpi_handle_list_replace,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_scan_hotplug_enabled,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_dev_resource_memory,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_dev_resource_io,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_dev_ioresource_flags,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,acpi_dev_resource_ext_address_space,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_decode_space,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,acpi_dev_resource_address_space,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_power_get_state,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_ds_method_data_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,acpi_ds_push_walk_state,2,2,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,acpi_ev_delete_gpe_xrupt,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,acpi_ns_get_internal_name_length,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,acpi_ps_get_next_package_length,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,acpi_tb_init_table_descriptor,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,acpi_thermal_get_temperature,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,card_remove,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,pnp_device_detach,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,pnp_device_attach,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,tty_port_unregister_device,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,tty_port_link_wq,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,__init_ldsem,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,vt_reldisp,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,gotoxy,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,rgb_foreground,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,rgb_background,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,uart_update_timeout,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,serial_base_port_set_tx,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,devres_set_node_dbginfo,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,input_set_timestamp,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,input_dev_poller_finalize,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,thermal_thresholds_init,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__resolve_freq,1,1,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,cpufreq_generic_init,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,cpufreq_enable_fast_switch,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,cpufreq_driver_resolve_freq,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,cpufreq_disable_fast_switch,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,cpufreq_boost_set_sw,1,0,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,cpufreq_generic_frequency_table_verify,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,cpufreq_frequency_table_verify,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,cpufreq_frequency_table_cpuinfo,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,cpufreq_table_validate_and_sort,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,gov_attr_set_init,2,2,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,msr_init_perf,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,amd_pstate_verify,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,amd_pstate_init_freq,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,amd_pstate_init_boost_support,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,shmem_init_perf,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_cpufreq_verify_policy,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_cpufreq_cpu_offline,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pstate_set_epp,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,intel_pstate_get_hwp_cap,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pstate_verify_cpu_policy,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,intel_pstate_update_perf_limits,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,intel_pstate_verify_policy,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pstate_set_policy,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pstate_cpu_offline,1,0,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,intel_pstate_cpu_exit,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,hid_report_set_tool,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,freader_init_from_file,1,1,required inferred object access / nullable required argument; parameters=5,,,,,
+candidate,freader_init_from_mem,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,klist_iter_init,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,mas_find_child,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,mas_pause,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,radix_tree_iter_resume,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,idr_get_free,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+candidate,xas_start,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,xas_pause,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,xas_find_marked,1,1,required inferred object access / nullable required argument; parameters=3,,,,,
+candidate,xas_find_conflict,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,xas_find,1,1,required inferred object access / nullable required argument; parameters=2,,,,,
+candidate,__xas_prev,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,__xas_next,1,1,required inferred object access / nullable required argument; parameters=1,,,,,
+candidate,insn_init,1,1,required inferred object access / nullable required argument; parameters=4,,,,,
+setup_attempt,initial_native_oracle_build,,,kernel-fixture.log: generated C newline quoting failed before execution; fixed generator; only final successful KVM run counted,,,,,
+root,ZSTD_DCtx_setFormat,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_DCtx_setMaxWindowSize,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_DCtx_setParameter,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_checkContinuity,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,ZSTD_copyDCtx,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,ZSTD_copyDDictParameters,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_decompressBegin,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_decompressBegin_usingDDict,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_initDCtx_internal,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ZSTD_initStaticDCtx,0,0,original,-22,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,ZSTD_initStaticDStream,0,0,original,-22,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,ZSTD_insertBlock,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,ZSTD_resetDStream,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__bpf_dynptr_write,0,0,original,-13,-13,R0 invalid mem access 'trusted_ptr_or_null_',R0 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__bpf_lru_list_rotate,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__bpf_lru_node_move,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__bpf_lru_node_move_to_free,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__collect_linked_regs,0,0,original,-13,-13,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__dequeue_entity,0,0,original,-13,-13,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,__device_links_queue_sync_state,0,0,original,-13,-13,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__ebpfos_callback_285,0,0,auxiliary,-22,-22,math between mem pointer and register with unbounded min value is not allowed,math between mem pointer and register with unbounded min value is not allowed,offset_bounds
+root,__ebpfos_callback_286,0,0,auxiliary,-22,-22,math between mem pointer and register with unbounded min value is not allowed,math between mem pointer and register with unbounded min value is not allowed,offset_bounds
+root,__futex_wake_mark,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__g_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__get_immptr,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__get_immv,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__get_immv32,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__hrtimer_get_next_event,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__hrtimer_setup,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__init_ldsem,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__init_rwsem,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__init_swait_queue_head,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__init_waitqueue_head,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__insert_resource,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__intel_pmu_pebs_enable,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__kfifo_dma_in_finish_r,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__kfifo_in,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__kfifo_in_r,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__kfifo_init,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,__kfifo_out_r,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,__kfifo_skip_r,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__kthread_init_worker,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__mark_reg_unknown,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__prepare_to_swait,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__put_unused_fd,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__rcu_free_sheaf_prepare,0,0,original,-13,-13,R0 invalid mem access 'trusted_ptr_or_null_',R0 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__reg_deduce_bounds,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__remove_hrtimer,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__request_resource,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__resolve_freq,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__rhashtable_walk_find_next,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__rt_mutex_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__sg_page_iter_dma_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__sg_page_iter_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__sg_page_iter_start,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__update_reg32_bounds,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__update_reg_bounds,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__xa_clear_mark,0,0,original,-2,-2,libbpf: failed to find BTF for extern 'xas_clear_mark' [35] section: -2,libbpf: failed to find BTF for extern 'xas_clear_mark' [35] section: -2,unresolved_symbol
+root,__xa_set_mark,0,0,original,-2,-2,libbpf: failed to find BTF for extern 'xas_set_mark' [35] section: -2,libbpf: failed to find BTF for extern 'xas_set_mark' [35] section: -2,unresolved_symbol
+root,__xas_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,__xas_prev,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,account_pipe_buffers,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,acpi_decode_space,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_dev_ioresource_flags,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_dev_resource_address_space,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_dev_resource_ext_address_space,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_dev_resource_io,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_dev_resource_memory,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_ev_get_gpe_device,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_get_resource_memory,0,1,original,-13,0,"R2 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",admitted,admitted
+root,acpi_ns_find_ini_methods,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_ns_get_internal_name_length,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_processor_setup_cpuidle_dev,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,acpi_rs_get_resource_source,0,0,original,-13,-13,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,acpi_tb_init_table_descriptor,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,add_event_to_ctx,0,0,original,,,error: unlowered x86 assembly: opcode=INC64m; KOperation binding missing: local_add64 in add_event_to_ctx at line 2156600143,error: unlowered x86 assembly: opcode=INC64m; KOperation binding missing: local_add64 in add_event_to_ctx at line 2156600143,not_compiled
+root,add_page_to_zone_llist,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,add_scalar_to_reg,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,alarm_forward,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,alps_process_bitmap,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,amd_pstate_update_min_max_limit,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,amd_put_event_constraints_f17h,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,anon_vma_ctor,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,anon_vma_interval_tree_insert,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,anon_vma_interval_tree_remove,0,0,original,-13,-13,"R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,arch_remove_reservations,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,assign_scalar_id_before_mov,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,avg_vruntime,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bcj_apply,0,0,original,-13,-13,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first","R7 pointer arithmetic on mem_or_null prohibited, null-check it first",pointer_provenance
+root,bpf_bt_sync_linked_regs,0,0,original,-13,-13,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,bpf_clear_singular_ids,0,0,original,-13,-13,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,bpf_dynptr_init,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,bpf_dynptr_set_null,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_dynptr_set_rdonly,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_image_ksym_init,0,0,original,-22,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,bpf_insn_successors,0,0,original,-13,-13,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,bpf_iter_get_info,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_live_stack_query_init,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,bpf_mark_reg_not_init,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_mark_reg_unknown_imprecise,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_mark_subprog_exc_cb,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,bpf_opt_hard_wire_dead_code_branches,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_remove_fastcall_spills_fills,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_selem_link_storage_nolock,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_stream_stage_commit,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_stream_stage_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bpf_vlog_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,bprm_stack_limits,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,btf_field_iter_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,btf_field_iter_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,btf_get,0,0,original,-13,-13,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,btf_set_base_btf,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,calc_global_load_tick,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,calc_load_fold_active,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,canon_copy_from_read_buf,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,card_remove,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cdev_set_parent,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,clear_all_pkt_pointers,0,0,original,-13,-13,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',pointer_provenance
+root,clockevent_delta2ns,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,clockevents_config,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,coerce_reg_to_size,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,coerce_reg_to_size_sx,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,coerce_subreg_to_size_sx,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,collect_event,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,collect_events,0,0,original,,,link_failure,link_failure,component_link
+root,complete_getname,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,copy_from_read_buf,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,copy_irq_alloc_info,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cortron_detect,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,count_mounts,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpu_topology_fixup_amd,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpudl_heapify,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpudl_heapify_up,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpufreq_driver_resolve_freq,0,0,original,-13,-13,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",verifier_failure,no_diagnostic_store
+root,cpufreq_frequency_table_cpuinfo,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpufreq_frequency_table_verify,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpufreq_generic_frequency_table_verify,0,0,original,-13,-13,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",verifier_failure,no_diagnostic_store
+root,cpufreq_generic_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,cpupri_set,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,crc32_validate,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,data_alloc,0,0,original,-13,-13,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,dec_vli,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,default_calc_sets,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,devpts_reconfigure,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,devres_node_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,devres_set_node_dbginfo,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,drain_zonestat,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,dynevent_arg_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,dynevent_arg_pair_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,dynevent_cmd_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ebpfos_component_gate_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ebpfos_component_gate_try_enter,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ebpfos_effect_scope_set_nowait,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ebpfos_step_result_transfer,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,echo_char,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,env_stack_push,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,event_enable_count_func,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,event_file_get,0,0,original,-13,-13,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,event_trigger_count,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,event_trigger_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,fgraph_init_ops,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,file_close_fd_locked,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,find_good_pkt_pointers,0,0,original,-13,-13,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,fpstate_init_user,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,fpstate_reset,0,0,original,-13,-13,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,freader_init_from_file,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,freader_init_from_mem,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,free_vmap_area_rb_augment_cb_propagate,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,freq_constraints_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ftrace_init_trace_array,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ftrace_ops_set_global_filter,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ftrace_rec_iter_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ftrace_reset_array_ops,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ftrace_traceoff,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ftrace_traceon,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,get_next_freq,0,0,original,-13,-13,R4 invalid mem access 'trusted_ptr_or_null_',R4 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,get_pi_state,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,get_push_task,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,gotoxy,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,gov_attr_set_init,0,0,original,-13,-13,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,hrtimer_forward,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,hrtimer_update_next_event,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,hw_breakpoint_start,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,hw_breakpoint_stop,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,in_task_stack,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,inflate_fast,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_cfs_rq,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_currently_empty_zone,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_dl_rq,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_dl_rq_bw_ratio,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_entity_runnable_average,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_func_state,0,0,original,-13,-13,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",other
+root,init_irq_alloc_info,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_once.15498,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,init_rt_rq,0,0,original,-13,-13,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,input_default_setkeycode,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,input_dev_poller_finalize,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,input_handle_abs_event,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,input_mt_assign_slots,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,input_mt_get_slot_by_key,0,0,original,-13,-13,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,input_set_timestamp,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insert_vmap_area,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_displacement,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_immediate,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_length,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_modrm,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_opcode,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_prefixes,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_get_sib,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,insn_init,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,insn_is_nop,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,install_unbound_pwq,0,0,original,-13,-13,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_commit_scheduling,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pebs_aliases_core2,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pebs_aliases_ivb,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pebs_aliases_skl,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pebs_aliases_snb,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pebs_constraints,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pmu_lbr_save_brstack,0,0,original,-13,-13,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pmu_pebs_add,0,0,original,,,link_failure,link_failure,component_link
+root,intel_pmu_pebs_del,0,0,original,,,link_failure,link_failure,component_link
+root,intel_pmu_set_acr_caused_constr,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pmu_setup_lbr_filter,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pstate_cpu_exit,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,intel_pstate_update_perf_limits,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,invalidate_dynptr,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,invalidate_non_owning_refs,0,0,original,-13,-13,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',pointer_provenance
+root,ioapic_set_alloc_attr,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,irq_chip_redirect_set_affinity,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,irq_fixup_move_pending,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,irq_resend_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,is_memory,0,0,original,-13,-13,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",other
+root,klist_class_dev_get,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,klist_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,klist_iter_init,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,klist_iter_init_node,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ladder_enable_device,0,0,original,-13,-13,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ladder_reflect,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ladder_select_state,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ldsem_down_read_trylock,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,list_lru_isolate,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,list_lru_isolate_move,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,llist_del_first,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,llist_del_first_this,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,lruvec_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,lzma_len,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,lzma_main,0,0,original,-13,-13,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,make_visible,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,map_set_for_each_callback_args,0,0,original,-13,-13,"R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,mark_ptr_not_null_reg,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mark_ptr_or_null_reg,0,0,original,-13,-13,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",R1 invalid mem access 'scalar',pointer_provenance
+root,mark_ptr_or_null_regs,0,0,original,-13,-13,"R3 unbounded memory access, make sure to bounds check any such access","R3 unbounded memory access, make sure to bounds check any such access",offset_bounds
+root,mark_reg_graph_node,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,mark_reg_invalid,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mark_reg_stack_read,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mark_reg_unknown,0,0,original,-13,-13,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,mas_ascend,0,0,original,-13,-13,R9 invalid mem access 'trusted_ptr_or_null_',R9 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_empty_area,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_empty_area_rev,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_find,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_find_child,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_find_range,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_find_rev_setup,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_next_node,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_next_setup,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_next_slot,0,0,original,-13,-13,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,mas_pause,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_prev_node,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_prev_setup,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_prev_slot,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_skip_node,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mas_state_walk,0,0,original,-13,-13,R3 invalid mem access 'scalar',R3 invalid mem access 'scalar',pointer_provenance
+root,mas_walk,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,maybe_widen_reg,0,0,original,-13,-13,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mem16_serial_out,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mem32_serial_out,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mem_serial_out,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mnt_add_to_ns,0,0,original,-13,-13,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mnt_idmap_get,0,0,original,-13,-13,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,mnt_set_mountpoint,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,move_linked_works,0,0,original,-13,-13,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,move_trip_to_sorted_list,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mtree_range_walk,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mutex_init_generic,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,mutex_trylock,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,nbcon_seq_force,0,0,original,-2,-2,libbpf: failed to find BTF for extern '_prb_read_valid' [92] section: -2,libbpf: failed to find BTF for extern '_prb_read_valid' [92] section: -2,unresolved_symbol
+root,nbcon_write_context_set_buf,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ns_tree_node_del,0,0,original,-13,-13,"R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",other
+root,ns_tree_node_init,0,0,original,-13,-13,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,ns_tree_root_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,page_cache_next_miss,0,0,original,-13,-13,R5 invalid mem access 'scalar',R5 invalid mem access 'scalar',pointer_provenance
+root,page_cache_prev_miss,0,0,original,-13,-13,R4 invalid mem access 'scalar',R4 invalid mem access 'scalar',pointer_provenance
+root,pagemap_scan_output,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pagemap_scan_test_walk,0,0,original,-13,-13,R3 invalid mem access 'trusted_ptr_or_null_',R3 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,path_check_mount,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pcpu_alloc_area,0,0,original,,,link_failure,link_failure,component_link
+root,pcpu_block_update_hint_alloc,0,0,original,-13,-13,R9 invalid mem access 'trusted_ptr_or_null_',R9 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pcpu_chunk_depopulated,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,pcpu_chunk_populated,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,pcpu_chunk_refresh_hint,0,0,original,-13,-13,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,pcpu_chunk_relocate,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pcpu_free_area,0,0,original,,,link_failure,link_failure,component_link
+root,pcpu_init_md_blocks,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pe_prog_is_valid_access,0,0,original,-13,-13,R5 invalid mem access 'trusted_ptr_or_null_',R5 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pebs_update_state,0,0,original,,,link_failure,link_failure,component_link
+root,perf_aux_output_flag,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_event__header_size,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_event__id_header_size,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_event_groups_insert,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_event_itrace_started,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_event_set_state,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_event_update_time,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_ibs_set_period,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_mmap_unaccount,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_output_copy,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_output_skip,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_swevent_del,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_swevent_start,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,perf_swevent_stop,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,place_entity,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,plist_add,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,plist_del,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,proc_set_size,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ps2_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pt_event_addr_filters_sync,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,pty_remove,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,radix_tree_iter_resume,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,radix_tree_next_chunk,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,radix_tree_node_ctor,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,radix_tree_tag_clear,0,0,original,-13,-13,R4 invalid mem access 'scalar',R4 invalid mem access 'scalar',pointer_provenance
+root,range_it_remove,0,0,original,-13,-13,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,range_tree_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,raw_tp_writable_prog_is_valid_access,0,0,original,-13,-13,R5 invalid mem access 'trusted_ptr_or_null_',R5 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_advance_iter,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_check_links,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_erase,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_erase_cached,0,0,original,-22,-22,infinite loop detected at insn 17,infinite loop detected at insn 17,loop_bound
+root,rb_erase_linked,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,rb_inc_iter,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_insert_color,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_iter_head_event,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_iter_reset,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_replace_node,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_replace_node_rcu,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_set_head_page,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rb_update_meta_page,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_cblist_dequeue,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_cblist_enqueue,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_cblist_flush_enqueue,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_cblist_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_gpnum_ovf,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_accelerate,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_add_len,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_advance,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_disable,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_enqueue,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_entrain,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_extract_done_cbs,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_extract_pend_cbs,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_inc_len,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_insert_count,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_insert_done_cbs,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_segcblist_insert_pend_cbs,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_sync_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rcu_watching_snap_save,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,reg_bounds_sync,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,regs_refine_cond_op,0,0,original,-13,-13,R5 invalid mem access 'trusted_ptr_or_null_',R5 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,release_lock_state,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,release_reference,0,0,original,-22,-22,R1 type=scalar expected=fp,R1 type=scalar expected=fp,other
+root,release_reference_state,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,remove_hrtimer,0,0,original,-13,-13,R6 invalid mem access 'mem_or_null',R6 invalid mem access 'mem_or_null',pointer_provenance
+root,rgb_background,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rgb_foreground,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rhashtable_walk_next,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rhashtable_walk_peek,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ring_buffer_record_disable,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,ring_buffer_record_disable_cpu,0,0,original,-13,-13,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,ring_buffer_record_enable,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,ring_buffer_record_enable_cpu,0,0,original,-13,-13,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,ring_buffer_record_off,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ring_buffer_record_on,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ring_buffer_set_clock,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,ring_buffer_set_time_stamp_abs,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rq_offline_rt,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rt_mutex_base_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rt_mutex_init_proxy_locked,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,rt_mutex_proxy_unlock,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,scalar32_min_max_add,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,scalar32_min_max_sub,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,scalar_min_max_add,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,scalar_min_max_sub,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,sched_get_rd,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,scrub_special_slot,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,seq_buf_putc,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,seq_buf_putmem,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,seq_buf_putmem_hex,0,0,original,-13,-13,R9 invalid mem access 'trusted_ptr_or_null_',R9 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,seq_buf_puts,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,set_callee_state,0,0,original,-13,-13,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,set_cpus_allowed_common,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,set_named_trigger_data,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,set_worker_dying,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,setup_sysctl_set,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,sg_miter_get_next_page,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,sg_miter_start,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,shmem_init_inode,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,sighand_ctor,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,simple_offset_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,splice_balance_callbacks,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,stack_trace_consume_entry,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,states_equal,0,0,original,,,link_failure,link_failure,component_link
+root,sugov_get_util,0,0,original,,,link_failure,link_failure,component_link
+root,sugov_iowait_apply,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,sugov_iowait_boost,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,swiotlb_bounce,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,sync_linked_regs,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,tasklet_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tasklet_setup,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,thermal_thresholds_init,0,0,original,-13,-13,"R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,timerqueue_add,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,timerqueue_del,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,timerqueue_linked_add,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tlb_gather_mmu_fullmm,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,topology_set_dom,0,0,original,-13,-13,"R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,trace_event_dyn_put_ref,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,trace_print_seq,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,trace_seq_putc,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,trace_seq_putmem,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,trace_seq_putmem_hex,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,trace_seq_puts,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,traceoff_count_func,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,traceoff_trigger,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,traceon_count_func,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,traceon_trigger,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,traceprobe_finish_parse,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tracer_tracing_disable,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tracer_tracing_enable,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tracer_tracing_off,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tracer_tracing_on,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,transfer_propagation,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,try_match_pkt_pointers,0,0,original,-13,-13,R9 invalid mem access 'trusted_ptr_or_null_',R9 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tty_buffer_set_limit,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tty_init_termios,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tty_port_link_device,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tty_port_link_wq,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,tty_standard_install,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,uart_update_timeout,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,umount_one,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,unlink_file_vma_batch_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,update_deadline,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,update_rq_avg_idle,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,vc_setGx,0,0,original,-13,-13,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,vgacon_save_screen,0,0,original,-13,-13,R7 invalid mem access 'trusted_ptr_or_null_',R7 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,workingset_age_nonresident,0,0,original,-13,-13,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,wq_update_node_max_active,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,x86_get_event_constraints,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,x86_pmu_extra_regs,0,0,original,-13,-13,R2 invalid mem access 'trusted_ptr_or_null_',R2 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xas_find,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xas_find_conflict,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xas_find_marked,0,0,original,-13,-13,R5 invalid mem access 'trusted_ptr_or_null_',R5 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xas_load,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xas_next_entry,0,0,original,-7,-7,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,verifier_limit
+root,xas_pause,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xas_start,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xz_dec_bcj_reset,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xz_dec_bcj_run,0,0,original,-13,-13,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,xz_dec_lzma2_run,0,0,original,-13,-13,"R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",pointer_provenance
+root,xz_dec_reset,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,zext_32_to_64,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,zlib_inflateIncomp,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,zlib_updatewindow,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,zone_pcp_init,0,0,original,-13,-13,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,zone_set_pageset_high_and_batch,0,0,original,-13,-13,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_',pointer_provenance
+root,zstd_init_dctx,0,0,original,-22,-22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
+root,zstd_init_dstream,0,0,original,-22,-22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,btf_prototype
