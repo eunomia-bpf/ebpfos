@@ -508,3 +508,10 @@ Change:
 - RT: the per-process versions demonstration.
 - WK: agent evolution and application benefit.
 - U: the safety experiment (RQ4). Inject faulty replacement versions (out of bounds, NULL, endless loop, wrong field writes) and show each is rejected or rolled back. Compare with native patching, where the same faults reach the running kernel.
+
+> 我们的路径是不是不对? — 这样还是太慢了而且太花 token?
+
+Coordinator change, 2026-10-20:
+- Three lanes instead of five. RT: per-process versions and linking. WK: evaluation, meaning agent evolution, overhead (taking over U's RQ2 work) and the paper numbers. P: compiler and coverage. U and V stop.
+- Fresh sessions with short standing tasks, so context does not grow without bound and each run stays cheap.
+- Reports are one short paragraph plus a CSV, with one commit per verified step and no long documents.
