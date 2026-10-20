@@ -54,7 +54,11 @@ class CheckedLoopIteratorState {
           if(use.getOperandNo()!=0)return false;
           pending.push_back(user);continue;
         }
-        if(llvm::isa<llvm::DbgInfoIntrinsic>(user))continue;
+        // Lifetime markers describe stack reuse; they neither expose the
+        // address nor read/write the iterator. The verifier still checks its
+        // initialized storage and every destroy on the added failure edge.
+        if(llvm::isa<llvm::DbgInfoIntrinsic>(user) ||
+           llvm::isa<llvm::LifetimeIntrinsic>(user))continue;
         auto *call=llvm::dyn_cast<llvm::CallBase>(user);
         if(!call || !iteratorCall(operation(*call)) || !call->isArgOperand(&use) ||
            call->getArgOperandNo(&use)!=0)return false;

@@ -178,3 +178,5 @@ check is changed. The corrected native/BPF guests match256 full8-KiB buffers.
 The failed invocation remains unexecuted evidence, and a larger serial export
 that timed out supplies no completed comparison. Production source bodies
 and the32 in-place links retain their ordinary checks.
+
+The October20 [RT BTF batch/CSV](../../experiments/rt-live/array-query-batches-20261020/analysis.md) repeats this exact boundary: the separately linked type-count body loads, then test-run returns -1/EPERM on input0 in both original and restored arms. All compiled-body execution counts remain0; the named publication transaction and its five workload controls pass separately.

@@ -1,0 +1,54 @@
+check,value,unit,evidence
+strlen,native-entry: no_entry_trace_site,refusal_before_publication,results/rt-string-query-batches-20261020-01/prepare/functions.json.gz
+sysfs_streq,native-entry: no_entry_trace_site,refusal_before_publication,results/rt-string-query-batches-20261020-01/prepare/functions.json.gz
+strcasecmp,native-entry: no_entry_trace_site,refusal_before_publication,results/rt-string-query-batches-20261020-01/prepare/functions.json.gz
+strspn,native-entry: no_entry_trace_site,refusal_before_publication,results/rt-string-query-batches-20261020-01/prepare/functions.json.gz
+bpf_prog_array_is_empty,native: emit: 1,preparation_status,results/rt-array-query-batches-20261020-01/cleanup/prepare/functions.json.gz
+bpf_prog_array_length,native: emit: 1,preparation_status,results/rt-array-query-batches-20261020-01/cleanup/prepare/functions.json.gz
+btf_nr_types,emitted: ,preparation_status,results/rt-array-query-batches-20261020-01/cleanup/prepare/functions.json.gz
+btf_named_start_id,emitted: ,preparation_status,results/rt-array-query-batches-20261020-01/cleanup/prepare/functions.json.gz
+iov_iter_npages,native: native-entry: no_entry_trace_site,preparation_status,results/rt-array-query-batches-20261020-01/cleanup/prepare/functions.json.gz
+program_array_8371,dummy_bpf_prog source layout mismatch,refusal_before_verification,results/rt-array-query-batches-20261020-01/prepare/8371/component/storage-8371.log.gz
+program_array_8373,dummy_bpf_prog source layout mismatch,refusal_before_verification,results/rt-array-query-batches-20261020-01/prepare/8373/component/storage-8373.log.gz
+initial_native_fixture,16,native_launch_rc_before_publication,results/rt-array-query-batches-20261020-01/guest/native/launch.rc.gz
+initial_native_lookup,ENOENT versus userspace type ID 61615,native_helper_and_libbpf_disagree,results/rt-array-query-batches-20261020-01/guest/native-serial.log.gz
+initial_named_query,3,unreleased_iterators_before_terminal,results/rt-array-query-batches-20261020-01/guest-final/compiled/session-0/candidate5.verifier.gz
+refused_batch_preserves_earlier_bindings,2,active_bindings,results/rt-array-query-batches-20261020-01/guest-final/compiled/session-0/commands.jsonl.gz
+lifetime_control_before,3,host_control_rc,results/rt-array-query-batches-20261020-01/cleanup-before-command.json.gz
+cleanup_controls_after,14,host_controls_passed,results/rt-array-query-batches-20261020-01/cleanup-controls-command.json.gz
+prepare_named_cleanup,0,generated_iterator_releases,results/rt-array-query-batches-20261020-01/prepare/9604/component/null-uses-0.log.gz
+cleanup/prepare_named_cleanup,3,generated_iterator_releases,results/rt-array-query-batches-20261020-01/cleanup/prepare/9604/component/null-uses-0.log.gz
+frozen_image_name_order,14,descending_adjacent_BTF_names,results/rt-array-query-batches-20261020-01/btf-order-command.json.gz
+native_verifier_image,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_version,results/rt-array-query-batches-20261020-01/guest-fixed/native/version.gz
+compiled_verifier_image,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_version,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/version.gz
+compiler,Ubuntu clang version 18.1.3 (1ubuntu1),host_compiler_version,results/rt-array-query-batches-20261020-01/compiler-command.json.gz
+command_0_link,2,active_bindings,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/commands.jsonl.gz
+new_names_published,2,functions,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/commands.jsonl.gz
+separate_native_boot_differentials,5,matching_files,results/rt-array-query-batches-20261020-01/guest-fixed/differential.json.gz
+native_helper_metadata_disagreements,64,of_512_lookup_cases_preserved,results/rt-array-query-batches-20261020-01/guest-fixed/native/queries.csv.gz
+first,512,native_matching_lookup_controls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/first.csv.gz
+first,1536,expected_EINVAL_helper_refusals,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/first.csv.gz
+first,32,typed_map_extent_data_and_metadata_controls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/first.csv.gz
+restored,512,native_matching_lookup_controls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/restored.csv.gz
+restored,1536,expected_EINVAL_helper_refusals,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/restored.csv.gz
+restored,32,typed_map_extent_data_and_metadata_controls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/restored.csv.gz
+btf_nr_types,0,observed_published_entry_calls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/call-counts.csv.gz
+btf_named_start_id,0,observed_published_entry_calls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,observed_published_entry_calls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,observed_published_entry_calls,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/call-counts.csv.gz
+out_of_line_native_query_callers,0,direct_call_or_jump_sites_in_image,results/rt-array-query-batches-20261020-01/native-callers-command.json.gz
+closed_component_descriptors,4,descriptors,results/rt-array-query-batches-20261020-01/guest-fixed/compiled/session-0/link-journal.csv.gz
+body-first-join,incompatible logical source prototype: btf_nr_types physical=1 discarded=0 registers=1 complete=1 source=0,source_join_refusal,results/rt-array-query-batches-20261020-01/body-first-join-command.json.gz
+body-opaque-join,incompatible logical source prototype: btf_nr_types physical=1 discarded=0 registers=1 complete=0 source=1,source_join_refusal,results/rt-array-query-batches-20261020-01/body-opaque-join-command.json.gz
+body-full-definition-join,incompatible logical source prototype: btf_nr_types physical=1 discarded=0 registers=1 complete=1 source=0,source_join_refusal,results/rt-array-query-batches-20261020-01/body-full-definition-join-command.json.gz
+body-address-join,incompatible logical source prototype: btf_named_start_id physical=0 discarded=0 registers=0 complete=1 source=1,source_join_refusal,results/rt-array-query-batches-20261020-01/body-address-join-command.json.gz
+type_count_body_source_join,0,host_join_rc,results/rt-array-query-batches-20261020-01/body-join-command.json.gz
+guest-body,1024,native_only_body_inputs,results/rt-array-query-batches-20261020-01/guest-body/native/body.csv.gz
+guest-body,0,compiled_body_executions,results/rt-array-query-batches-20261020-01/guest-body/compiled/session-0/commands.jsonl.gz
+guest-body-observed,1024,native_only_body_inputs,results/rt-array-query-batches-20261020-01/guest-body-observed/native/body.csv.gz
+guest-body-observed,0,compiled_body_executions,results/rt-array-query-batches-20261020-01/guest-body-observed/compiled/session-0/commands.jsonl.gz
+body_test_run,1,EPERM_before_invocation,results/rt-array-query-batches-20261020-01/guest-body-observed/compiled/session-0/stderr.gz

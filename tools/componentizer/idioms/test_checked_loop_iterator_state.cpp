@@ -11,6 +11,8 @@ target datalayout="e-p:64:64-i64:64-n32:64"
 declare i32 @bpf_iter_num_new(ptr,i32,i32) section ".ksyms"
 declare ptr @bpf_iter_num_next(ptr) section ".ksyms"
 declare void @bpf_iter_num_destroy(ptr) section ".ksyms"
+declare void @llvm.lifetime.start.p0(i64 immarg,ptr nocapture)
+declare void @llvm.lifetime.end.p0(i64 immarg,ptr nocapture)
 declare void @escape(ptr)
 )IR";
  struct Case {const char *name;std::string blocks;bool known;unsigned releases;};
@@ -21,6 +23,7 @@ declare void @escape(ptr)
  Case cases[]={
   {"one-live",allocate+first+tail,true,1},
   {"two-live",allocate+first+second+tail,true,2},
+  {"lifetime-marked",allocate+" call void @llvm.lifetime.start.p0(i64 16,ptr %a)\n"+first+second+" br i1 %q,label %latch,label %done\ndone:\n call void @bpf_iter_num_destroy(ptr %b)\n call void @bpf_iter_num_destroy(ptr %a)\n call void @llvm.lifetime.end.p0(i64 16,ptr %a)\n ret void\nlatch: ret void\n",true,2},
   {"destroyed-inner",allocate+first+second+" call void @bpf_iter_num_destroy(ptr %b)\n"+tail,true,1},
   {"destroyed-all",allocate+first+" call void @bpf_iter_num_destroy(ptr %a)\n"+tail,true,0},
   {"loop-reinitialize",allocate+first+second+" br label %loop\nloop:\n %v=call ptr @bpf_iter_num_next(ptr %a)\n br i1 %q,label %restart,label %latch\nrestart:\n call void @bpf_iter_num_destroy(ptr %a)\n %r=call i32 @bpf_iter_num_new(ptr %a,i32 0,i32 16)\n br label %loop\nlatch: ret void\n",true,2},
