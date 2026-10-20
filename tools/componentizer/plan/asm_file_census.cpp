@@ -2,9 +2,11 @@
 // Read-only join of the saved M2 graph and the configured machine image.
 #include "asm_object.h"
 #include "asm_module_symbols.h"
+#include "../idioms/assembly_dependencies.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/GlobalAlias.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include <algorithm>
 using namespace llvm;
@@ -34,11 +36,40 @@ Names ancestors(const std::map<std::string,Names> &parents, StringRef name) {
 struct Candidate {std::string file,object; bool bytesMatch=false;};
 }
 int main(int argc,char **argv) {
+  bool fromIR=argc==9 && StringRef(argv[1])=="--from-ir";
+  if (fromIR) {--argc;++argv;}
   if (argc!=8) {
     errs()<<"usage: asm-file-census M2.json IMAGE.elf LINKER.map ASSEMBLY.json OBJECTS.tsv ORIGINAL.bc OUT.json\n";
+    errs()<<"   or: asm-file-census --from-ir CATALOG.json IMAGE.elf LINKER.map - OBJECTS.tsv ORIGINAL.bc OUT.json\n";
     return 2;
   }
+  LLVMContext irContext; SMDiagnostic diagnostic;
+  auto module=parseIRFile(argv[6],diagnostic,irContext);
+  if (!module) {diagnostic.print(argv[0],errs());return 1;}
+  auto symbols=readLinkerSymbols(argv[3]);
   auto census=readJSON(argv[1]);
+  if (fromIR) {
+    // Recover the original M2 direct graph from its unchanged IR. The retained
+    // catalog supplies missing image names (including zero-sized symbols);
+    // exact linker-map extents select image definitions, not assembly text.
+    Names image;
+    for (auto &value:*census.getAsObject()->getArray("functions"))
+      image.insert(value.getAsObject()->getString("function")->str());
+    json::Array graph;
+    for (auto &function:*module) {
+      if (function.isIntrinsic()) continue;
+      if (!function.isDeclaration() && symbols.count(function.getName().str()))
+        image.insert(function.getName().str());
+      Names callees;
+      for (auto &instruction:instructions(function))
+        if (auto *call=dyn_cast<CallBase>(&instruction))
+          if (auto *target=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
+            if (!target->isIntrinsic()) callees.insert(target->getName().str());
+      graph.push_back(json::Object{{"function",function.getName()},
+          {"declaration",function.isDeclaration()},{"callees",names(callees)}});
+    }
+    census=json::Object{{"image_functions",names(image)},{"call_graph",std::move(graph)}};
+  }
   auto &root=*census.getAsObject();
   Names image,defined,missing;
   std::map<std::string,Names> parents;
@@ -51,14 +82,48 @@ int main(int argc,char **argv) {
   }
   for (auto &name:image) if (!defined.count(name)) missing.insert(name);
   census=nullptr;
-  auto binary=object::ObjectFile::createObjectFile(argv[2]);
+  auto imageBytes=StringRef(argv[2])=="-"?MemoryBuffer::getSTDIN():MemoryBuffer::getFile(argv[2]);
+  if (!imageBytes) {errs()<<imageBytes.getError().message();return 1;}
+  auto binary=object::ObjectFile::createObjectFile((*imageBytes)->getMemBufferRef());
   if (!binary) {errs()<<toString(binary.takeError());return 1;}
-  const auto &file=*binary->getBinary();
-  auto symbols=readLinkerSymbols(argv[3]);
+  const auto &file=**binary;
   auto records=readSectionRecords(file);
   ObjectDecoder decoder;
   std::map<std::string,std::vector<json::Object>> constraints;
-  auto assembly=readJSON(argv[4]);
+  json::Value assembly=nullptr;
+  if (StringRef(argv[4])=="-") {
+    // The same MC dependency decoder used by the M2 census, with the same
+    // conservative treatment of unexpanded operands and partial parses.
+    assembly_dependencies::Decoder transfers;
+    std::map<std::pair<std::string,unsigned>,assembly_dependencies::Decoded> cache;
+    json::Array sites;
+    for (auto &function:*module) {
+      unsigned ordinal=0;
+      for (auto &instruction:instructions(function)) {
+        ++ordinal;
+        auto *call=dyn_cast<CallBase>(&instruction);
+        if (!call || !call->isInlineAsm()) continue;
+        auto *inlineAsm=cast<InlineAsm>(call->getCalledOperand());
+        auto key=std::make_pair(inlineAsm->getAsmString(),unsigned(inlineAsm->getDialect()));
+        auto found=cache.find(key);
+        if (found==cache.end()) found=cache.emplace(key,transfers.decode(key.first,key.second)).first;
+        const auto &decoded=found->second;
+        json::Array calls,branches;
+        for (const auto &transfer:decoded.transfers) {
+          if (!missing.count(transfer.target)) continue;
+          (transfer.kind=="call"?calls:branches).push_back(json::Object{
+              {"symbol",transfer.target},{"local_label",transfer.local},
+              {"temporary_symbol",transfer.temporary}});
+        }
+        if (calls.empty() && branches.empty()) continue;
+        sites.push_back(json::Object{{"function",function.getName()},
+            {"instruction",ordinal},{"constraints",inlineAsm->getConstraintString()},
+            {"mc_parse_failed",decoded.failed},{"unexpanded_template",StringRef(key.first).contains('$')},
+            {"calls",std::move(calls)},{"branches",std::move(branches)}});
+      }
+    }
+    assembly=json::Object{{"inline_sites",std::move(sites)}};
+  } else assembly=readJSON(argv[4]);
   for (auto &site:*assembly.getAsObject()->getArray("inline_sites")) {
     auto &s=*site.getAsObject(); Names targets;
     for (StringRef kind:{"calls","branches"})
@@ -75,9 +140,6 @@ int main(int argc,char **argv) {
         {"unexpanded_template",*s.getBoolean("unexpanded_template")}});
   }
   assembly=nullptr;
-  LLVMContext irContext; SMDiagnostic diagnostic;
-  auto module=parseIRFile(argv[6],diagnostic,irContext);
-  if (!module) {diagnostic.print(argv[0],errs());return 1;}
   auto moduleSymbols=readModuleSymbols(module->getModuleInlineAsm());
   std::map<std::string,std::vector<Candidate>> sources;
   std::ifstream objects(argv[5]); std::string line;
@@ -209,6 +271,7 @@ int main(int argc,char **argv) {
   std::sort(rows.begin(),rows.end(),[](auto &a,auto &b){return a.blocked!=b.blocked?a.blocked>b.blocked:a.name<b.name;});
   json::Array functions;for (auto &row:rows) functions.push_back(std::move(row.data));
   json::Object result{{"schema",1},{"read_only",true},{"image_functions",int64_t(image.size())},
+    {"graph_source",fromIR?"original IR direct graph reconstructed with retained image catalog and linker map":"saved M2 graph"},
     {"missing_ir_bodies",int64_t(missing.size())},{"missing_map_extents",absent},
     {"decode_failures",decodeFailed},{"functions_with_source_candidates",withSources},
     {"module_asm_parse_failed",moduleSymbols.parseFailed},
