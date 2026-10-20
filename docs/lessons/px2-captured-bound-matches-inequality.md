@@ -95,6 +95,12 @@ Use the same run and inputs for source-form comparisons. Inspect optimized
 IR, unlinked bytes/relocations, loaded function lengths and JIT separately.
 Before changing stride or allowing body mutation, restate equivalence
 rather than inheriting this unit-stride result.
+The [CRC call fixture/CSV](../../experiments/eval/git-crc-calls-20261020/analysis.md)
+repeats the captured-input issue: reloading request count/length after an opaque
+export call leaves both 64/1,024-call drivers at 1,000,001 processed instructions.
+Capturing both once admits the intended fixed 1,024-call window; this repairs
+only the measurement driver, keeps CRC body bytes and budgets unchanged, and
+does not isolate which captured field accounts for the admission change.
 
 ## Related lessons
 

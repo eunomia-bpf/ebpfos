@@ -1,0 +1,141 @@
+kind,function,gained_admission,gained_closure,old_first_cause,owner,idioms,old_verifier_class,old_verifier_message,old_instruction,new_instructions,old_closure_blocker,responsible_commit,scope,rank,functions,examples
+gained_function,__control_devkmsg,0,1,callee closure incomplete,callees,"[""kernel_global_write"", ""native_effect:read_only""]",,,,560,,,snapshot delta; causal commit not isolated,,,
+gained_function,__e820__mapped_all,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,41,128,,,snapshot delta; causal commit not isolated,,,
+gained_function,__get_type_size,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,471,,,snapshot delta; causal commit not isolated,,,
+gained_function,__next_mem_pfn_range,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,136,,,snapshot delta; causal commit not isolated,,,
+gained_function,__next_zones_zonelist,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,158,,,snapshot delta; causal commit not isolated,,,
+gained_function,__pick_last_entity,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,93,,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_ev_find_region_handler,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,105,,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_fwnode_property_present,1,0,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"[""native_effect:may_write""]",memory_bounds,"invalid access to memory, mem_size=64 off=504 size=8",58,11,uncompiled_callee,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_get_subtable_type,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,411,,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_hw_get_access_bit_width,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,89,,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_node_prop_get,1,0,pointer_provenance: # invalid mem access 'scalar',V,"[""native_effect:list_or_tree"", ""native_effect:may_write""]",pointer_provenance,R1 invalid mem access 'scalar',49,39,uncompiled_callee,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_ns_get_next_node_typed,0,1,callee closure incomplete,callees,"[""kernel_global_write"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,152,,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_tb_get_rsdp_length,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,128,,,snapshot delta; causal commit not isolated,,,
+gained_function,acpi_ut_stricmp,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,126,,,snapshot delta; causal commit not isolated,,,
+gained_function,alternatives_text_reserved,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound""]",,,,223,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_core_calc_enumval_relo,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,182,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_cpumask_acquire,1,1,return_abi: At subprogram exit the register # is not a scalar value (mem),V,"[""kernel_field_write"", ""reference_count""]",return_abi,At subprogram exit the register R0 is not a scalar value (mem),20,16,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_find_containing_subprog,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,147,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_find_linfo,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,151,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_find_subprog,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,33,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_iter_num_next,1,1,return_abi: At subprogram exit the register # is not a scalar value (mem),V,"[""kernel_field_write""]",return_abi,At subprogram exit the register R0 is not a scalar value (mem),13,10,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_prog_array_is_empty,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,82,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_prog_array_length,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,238,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_struct_ops_find,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,47,117,,,snapshot delta; causal commit not isolated,,,
+gained_function,bpf_struct_ops_find_value,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,47,117,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_name_by_offset,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,117,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_named_start_id,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,101,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_nr_types,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,147,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_str_by_offset,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,117,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_type_by_id,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,114,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_type_id_resolve,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,233,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_type_name,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,238,,,snapshot delta; causal commit not isolated,,,
+gained_function,btf_types_are_same,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,257,,,snapshot delta; causal commit not isolated,,,
+gained_function,bvec_npages,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,469,,,snapshot delta; causal commit not isolated,,,
+gained_function,check_attach_modify_return,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,193,,,snapshot delta; causal commit not isolated,,,
+gained_function,check_ram_in_range_map,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,349,,,snapshot delta; causal commit not isolated,,,
+gained_function,component_compare_dev_name,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,19,,,snapshot delta; causal commit not isolated,,,
+gained_function,d_ancestor,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,99,,,snapshot delta; causal commit not isolated,,,
+gained_function,device_match_name,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,19,,,snapshot delta; causal commit not isolated,,,
+gained_function,dma_coherent_ok,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,273,,,snapshot delta; causal commit not isolated,,,
+gained_function,dma_direct_get_required_mask,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,246,,,snapshot delta; causal commit not isolated,,,
+gained_function,dma_direct_need_sync,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,270,,,snapshot delta; causal commit not isolated,,,
+gained_function,dma_direct_supported,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,252,,,snapshot delta; causal commit not isolated,,,
+gained_function,e820__get_entry_type,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,14,,,snapshot delta; causal commit not isolated,,,
+gained_function,e820__mapped_all,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,6,,,snapshot delta; causal commit not isolated,,,
+gained_function,find_instance,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""native_effect:no_memory""]",,,,124,,,snapshot delta; causal commit not isolated,,,
+gained_function,find_lock_state,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""pointer_traversal_candidate""]",verifier_limit,The sequence of 8193 jumps is too complex.,75,126,,,snapshot delta; causal commit not isolated,,,
+gained_function,from_mnt_ns,1,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,[],return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),5,2,,,snapshot delta; causal commit not isolated,,,
+gained_function,ftrace_graph_get_ret_stack,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""pointer_traversal_candidate""]",verifier_limit,The sequence of 8193 jumps is too complex.,63,109,,,snapshot delta; causal commit not isolated,,,
+gained_function,futex_top_waiter,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound""]",,,,169,,,snapshot delta; causal commit not isolated,,,
+gained_function,hid_check_keys_pressed,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,120,,,snapshot delta; causal commit not isolated,,,
+gained_function,hw_protection_action_parse,0,1,callee closure incomplete,callees,"[""kernel_global_write"", ""native_effect:read_only""]",,,,19,,,snapshot delta; causal commit not isolated,,,
+gained_function,hw_protection_setup,0,1,callee closure incomplete,callees,"[""native_effect:may_write""]",,,,3,,,snapshot delta; causal commit not isolated,,,
+gained_function,iov_npages,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""tagged_pointer_candidate""]",,,,474,,,snapshot delta; causal commit not isolated,,,
+gained_function,irqd_cfg,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,78,,,snapshot delta; causal commit not isolated,,,
+gained_function,is_flex_arr,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,144,,,snapshot delta; causal commit not isolated,,,
+gained_function,m_next,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,201,,,snapshot delta; causal commit not isolated,,,
+gained_function,match_id,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""loop_no_static_bound""]",,,,161,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_estimated_nr_free_pages,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,10,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_is_map_memory,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,128,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_is_memory,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,113,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_is_region_memory,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,129,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_is_reserved,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,113,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_reserved_kern_size,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,239,,,snapshot delta; causal commit not isolated,,,
+gained_function,memblock_search_pfn_nid,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,144,,,snapshot delta; causal commit not isolated,,,
+gained_function,mnt_ns_loop,1,0,pointer_provenance: # invalid mem access 'scalar',V,"[""per_cpu""]",pointer_provenance,R1 invalid mem access 'scalar',81,76,uncompiled_callee,,snapshot delta; causal commit not isolated,,,
+gained_function,num_digits,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,138,,,snapshot delta; causal commit not isolated,,,
+gained_function,peek_old_byte,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,172,,,snapshot delta; causal commit not isolated,,,
+gained_function,perf_event_groups_next,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,233,,,snapshot delta; causal commit not isolated,,,
+gained_function,perf_event_validate_size,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,206,,,snapshot delta; causal commit not isolated,,,
+gained_function,platform_get_mem_or_io,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,37,84,,,snapshot delta; causal commit not isolated,,,
+gained_function,platform_get_resource,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,53,91,,,snapshot delta; causal commit not isolated,,,
+gained_function,platform_get_resource_byname,1,0,verifier_limit: The sequence of # jumps is too complex.,U,"[""native_effect:read_only"", ""pointer_traversal_candidate""]",verifier_limit,The sequence of 8193 jumps is too complex.,51,94,,,snapshot delta; causal commit not isolated,,,
+gained_function,pnp_get_resource,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,178,,,snapshot delta; causal commit not isolated,,,
+gained_function,pnp_is_active,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,606,,,snapshot delta; causal commit not isolated,,,
+gained_function,pnp_range_reserved,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,189,,,snapshot delta; causal commit not isolated,,,
+gained_function,pnpacpi_setup,0,1,callee closure incomplete,callees,"[""kernel_global_write"", ""native_effect:read_only""]",,,,105,,,snapshot delta; causal commit not isolated,,,
+gained_function,power_supply_charge_behaviour_parse,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,30,,,snapshot delta; causal commit not isolated,,,
+gained_function,power_supply_ext_has_property,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,172,,,snapshot delta; causal commit not isolated,,,
+gained_function,printk_parse_prefix,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,261,,,snapshot delta; causal commit not isolated,,,
+gained_function,propagation_would_overmount,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,114,,,snapshot delta; causal commit not isolated,,,
+gained_function,r_next,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,102,,,snapshot delta; causal commit not isolated,,,
+gained_function,range_tree_find,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound""]",,,,222,,,snapshot delta; causal commit not isolated,,,
+gained_function,rb_next,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,165,,,snapshot delta; causal commit not isolated,,,
+gained_function,rb_prev,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,165,,,snapshot delta; causal commit not isolated,,,
+gained_function,ring_buffer_desc,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,88,128,,,snapshot delta; causal commit not isolated,,,
+gained_function,scalar_reg_for_stack,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,142,,,snapshot delta; causal commit not isolated,,,
+gained_function,scc_visit_lookup,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""native_effect:read_only""]",verifier_limit,The sequence of 8193 jumps is too complex.,50,113,,,snapshot delta; causal commit not isolated,,,
+gained_function,seq_hlist_start,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,18,71,,,snapshot delta; causal commit not isolated,,,
+gained_function,seq_hlist_start_head,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,21,77,,,snapshot delta; causal commit not isolated,,,
+gained_function,seq_hlist_start_head_rcu,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,21,77,,,snapshot delta; causal commit not isolated,,,
+gained_function,seq_hlist_start_rcu,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,18,71,,,snapshot delta; causal commit not isolated,,,
+gained_function,seq_list_start,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""list_or_tree""]",verifier_limit,The sequence of 8193 jumps is too complex.,28,94,,,snapshot delta; causal commit not isolated,,,
+gained_function,seq_list_start_rcu,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""list_or_tree""]",verifier_limit,The sequence of 8193 jumps is too complex.,28,94,,,snapshot delta; causal commit not isolated,,,
+gained_function,serial_base_match,0,1,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,228,,,snapshot delta; causal commit not isolated,,,
+gained_function,serial_core_ctrl_find,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""pointer_traversal_candidate""]",verifier_limit,The sequence of 8193 jumps is too complex.,63,133,,,snapshot delta; causal commit not isolated,,,
+gained_function,set_max_threads,0,1,callee closure incomplete,callees,"[""kernel_global_write"", ""native_effect:read_only""]",,,,24,,,snapshot delta; causal commit not isolated,,,
+gained_function,sg_nents,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""tagged_pointer_candidate""]",,,,148,,,snapshot delta; causal commit not isolated,,,
+gained_function,sg_nents_for_len,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""tagged_pointer_candidate""]",,,,267,,,snapshot delta; causal commit not isolated,,,
+gained_function,stat_seq_next,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,255,,,snapshot delta; causal commit not isolated,,,
+gained_function,strcasecmp,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,106,,,snapshot delta; causal commit not isolated,,,
+gained_function,strcspn,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,252,,,snapshot delta; causal commit not isolated,,,
+gained_function,strnchrnul,1,1,verifier_limit: The sequence of # jumps is too complex.,U,[],verifier_limit,The sequence of 8193 jumps is too complex.,37,101,,,snapshot delta; causal commit not isolated,,,
+gained_function,strspn,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,261,,,snapshot delta; causal commit not isolated,,,
+gained_function,sysfs_streq,0,1,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,274,,,snapshot delta; causal commit not isolated,,,
+gained_function,t_next.7629,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,123,,,snapshot delta; causal commit not isolated,,,
+gained_function,t_next.8193,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,135,,,snapshot delta; causal commit not isolated,,,
+gained_function,thermal_thresholds_handle,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,342,,,snapshot delta; causal commit not isolated,,,
+gained_function,timerqueue_iterate_next,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,167,,,snapshot delta; causal commit not isolated,,,
+gained_function,touch_overlay_get_touchscreen_abs,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,108,,,snapshot delta; causal commit not isolated,,,
+gained_function,touch_overlay_mapped_touchscreen,0,1,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,79,,,snapshot delta; causal commit not isolated,,,
+gained_function,trace_probe_get_file_link,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound""]",,,,116,,,snapshot delta; causal commit not isolated,,,
+gained_function,trace_probe_log_init,1,1,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),V,"[""kernel_field_write"", ""kernel_global_write""]",return_abi,At subprogram exit the register R0 is not a scalar value (mem_or_null),17,9,,,snapshot delta; causal commit not isolated,,,
+gain_cluster,,0,27,callee closure incomplete,callees,"[""loop_no_static_bound""]",,,,,,,,1,27,__next_zones_zonelist; acpi_hw_get_access_bit_width; acpi_ut_stricmp
+gain_cluster,,0,19,callee closure incomplete,callees,"[""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,,,,,2,19,__get_type_size; __next_mem_pfn_range; acpi_ev_find_region_handler
+gain_cluster,,0,11,callee closure incomplete,callees,"[""native_effect:read_only""]",,,,,,,,3,11,acpi_get_subtable_type; acpi_tb_get_rsdp_length; bpf_find_subprog
+gain_cluster,,11,11,verifier_limit: The sequence of # jumps is too complex.,U,[],,,,,,,,4,11,__e820__mapped_all; bpf_struct_ops_find; bpf_struct_ops_find_value
+gain_cluster,,0,6,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound""]",,,,,,,,5,6,perf_event_validate_size; pnp_get_resource; pnp_is_active
+gain_cluster,,0,4,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound""]",,,,,,,,6,4,alternatives_text_reserved; futex_top_waiter; range_tree_find
+gain_cluster,,0,4,callee closure incomplete,callees,"[""kernel_global_write"", ""native_effect:read_only""]",,,,,,,,7,4,__control_devkmsg; hw_protection_action_parse; pnpacpi_setup
+gain_cluster,,0,4,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,,,,,8,4,rb_next; rb_prev; stat_seq_next
+gain_cluster,,0,3,callee closure incomplete,callees,"[""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,,,,,9,3,hid_check_keys_pressed; t_next.8193; thermal_thresholds_handle
+gain_cluster,,0,3,callee closure incomplete,callees,"[""loop_no_static_bound"", ""tagged_pointer_candidate""]",,,,,,,,10,3,iov_npages; sg_nents; sg_nents_for_len
+gain_cluster,,3,3,verifier_limit: The sequence of # jumps is too complex.,U,"[""pointer_traversal_candidate""]",,,,,,,,11,3,find_lock_state; ftrace_graph_get_ret_stack; serial_core_ctrl_find
+gain_cluster,,0,2,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate"", ""tagged_pointer_candidate""]",,,,,,,,12,2,m_next; perf_event_groups_next
+gain_cluster,,2,2,verifier_limit: The sequence of # jumps is too complex.,U,"[""list_or_tree""]",,,,,,,,13,2,seq_list_start; seq_list_start_rcu
+gain_cluster,,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""list_or_tree"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,,,,,14,1,__pick_last_entity
+gain_cluster,,0,1,callee closure incomplete,callees,"[""container_of_candidate"", ""loop_no_static_bound""]",,,,,,,,15,1,match_id
+gain_cluster,,0,1,callee closure incomplete,callees,"[""kernel_global_write"", ""loop_no_static_bound"", ""pointer_traversal_candidate""]",,,,,,,,16,1,acpi_ns_get_next_node_typed
+gain_cluster,,0,1,callee closure incomplete,callees,"[""loop_no_static_bound"", ""native_effect:no_memory""]",,,,,,,,17,1,find_instance
+gain_cluster,,0,1,callee closure incomplete,callees,"[""native_effect:may_write""]",,,,,,,,18,1,hw_protection_setup
+gain_cluster,,1,0,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,"[""native_effect:may_write""]",,,,,,,,19,1,acpi_fwnode_property_present
+gain_cluster,,1,0,pointer_provenance: # invalid mem access 'scalar',V,"[""native_effect:list_or_tree"", ""native_effect:may_write""]",,,,,,,,20,1,acpi_node_prop_get
+gain_cluster,,1,0,pointer_provenance: # invalid mem access 'scalar',V,"[""per_cpu""]",,,,,,,,21,1,mnt_ns_loop
+gain_cluster,,1,1,return_abi: At subprogram exit the register # is not a scalar value (mem),V,"[""kernel_field_write"", ""reference_count""]",,,,,,,,22,1,bpf_cpumask_acquire
+gain_cluster,,1,1,return_abi: At subprogram exit the register # is not a scalar value (mem),V,"[""kernel_field_write""]",,,,,,,,23,1,bpf_iter_num_next
+gain_cluster,,1,1,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),V,"[""kernel_field_write"", ""kernel_global_write""]",,,,,,,,24,1,trace_probe_log_init
+gain_cluster,,1,1,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,[],,,,,,,,25,1,from_mnt_ns
+gain_cluster,,1,0,verifier_limit: The sequence of # jumps is too complex.,U,"[""native_effect:read_only"", ""pointer_traversal_candidate""]",,,,,,,,26,1,platform_get_resource_byname
+gain_cluster,,1,1,verifier_limit: The sequence of # jumps is too complex.,U,"[""native_effect:read_only""]",,,,,,,,27,1,scc_visit_lookup

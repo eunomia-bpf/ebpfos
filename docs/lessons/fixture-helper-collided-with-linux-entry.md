@@ -31,3 +31,8 @@ repeats the private-name problem at link time: two built-in family oracles
 both define `write_closure_driver` and `closure_answer`. The failed link is
 retained in `results/p-rdmsr-unchecked-20261011/kernel-build.log`; native-only
 symbol renaming fixes it without changing either tested source operation.
+The [CRC call fixture/CSV](../../experiments/eval/git-crc-calls-20261020/analysis.md)
+repeats this with two native oracle versions defining `wk_crc_license`: attempt
+`results/wk-git-crc-calls-20261020-01/` stops at host linking with zero KVM boots.
+Native-only license-symbol names separate the two versions; tested CRC bodies
+and the compiled component's license stay unchanged.
