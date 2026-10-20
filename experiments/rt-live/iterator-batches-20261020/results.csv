@@ -1,0 +1,18 @@
+check,value,unit,evidence
+bpf_iter_num_destroy,emitted,preparation_status,results/rt-iterator-batches-20261020-01/prepare/functions.json.gz
+bpf_iter_num_new,emitted,preparation_status,results/rt-iterator-batches-20261020-01/prepare/functions.json.gz
+bpf_iter_num_next,native,preparation_status,results/rt-iterator-batches-20261020-01/prepare/functions.json.gz
+bpf_iter_num_next,native-entry: replacement_result_not_scalar_or_void,refusal,results/rt-iterator-batches-20261020-01/prepare/functions.json.gz
+command_0_link,1,active_bindings,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_1_link,2,active_bindings,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_3_unlink,0,active_bindings,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_4_rollback,2,active_bindings,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/commands.jsonl.gz
+separate_native_boot_differentials,2,files,results/rt-iterator-batches-20261020-01/guest/differential.json.gz
+first.csv,4608,matching_iterator_cases,results/rt-iterator-batches-20261020-01/guest/compiled/first.csv.gz
+restored.csv,4608,matching_iterator_cases,results/rt-iterator-batches-20261020-01/guest/compiled/restored.csv.gz
+invalid_range_cases,64,cases_per_execution,results/rt-iterator-batches-20261020-01/guest/native/iterator.csv.gz
+oversized_range_cases,128,cases_per_execution,results/rt-iterator-batches-20261020-01/guest/native/iterator.csv.gz
+bpf_iter_num_new,9216,published_entry_calls,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+bpf_iter_num_destroy,9216,published_entry_calls,results/rt-iterator-batches-20261020-01/guest/compiled/session-0/call-counts.csv.gz
+new_published_names,0,functions,results/rt-iterator-batches-20261020-01/prepare/functions.json.gz
