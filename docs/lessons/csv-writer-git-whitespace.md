@@ -18,7 +18,7 @@ Valid CSV formatting can still conflict with repository publication checks. Open
 
 ## What happened
 
-The [October 20 pointer-result extract/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) repeats default CRLF in 1,143 rows. Worktree checks omit the new untracked CSV; the owned staged check stops the commit without changing foreign staging. Explicit writer LF terminators preserve every parsed field. The refusal summary and parsed-value readback remain in `results/p-pointer-results-20261020/`; compiler and KVM results are unchanged.
+The [October 20 pointer-result extract/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) repeats default CRLF in 1,143 rows. Worktree checks omit the new untracked CSV; the owned staged check stops the commit without changing foreign staging. Explicit writer LF terminators preserve every parsed field. The refusal summary and parsed-value readback remain in `results/p-pointer-results-20261020/`; compiler and KVM results are unchanged. The [scalar-writer extract/CSV](../../experiments/p-asm-files/scalar-object-writers-20261020/analysis.md) repeats this on 607 records; LF preserves every parsed cell. Its reconstructed refusal and value comparison remain in `results/p-scalar-object-writers-20261020/publication-normalization.json` and `publication-reproduced-check.log.gz`; no compiler or KVM result changes.
 
 On 2026-10-10 [47979988](https://github.com/eunomia-bpf/ebpfos/commit/47979988) recorded the failure and preserved-value correction below.
 
