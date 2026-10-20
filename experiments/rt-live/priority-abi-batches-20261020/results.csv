@@ -1,0 +1,38 @@
+kind,function,arm,phase,metric,value,detail
+WK selection,__x64_sys_sched_get_priority_max,,,id,4743,closure-complete source; existing RT name; selects distinct integer-input queries rather than configured ENOSYS bodies
+WK selection,__x64_sys_sched_get_priority_min,,,id,4744,closure-complete source; existing RT name; selects distinct integer-input queries rather than configured ENOSYS bodies
+source admission,__x64_sys_sched_get_priority_min,,,instructions,22,
+source admission,__x64_sys_sched_get_priority_max,,,instructions,22,
+publication,,compiled,0,active_names,1,link
+publication,,compiled,1,active_names,2,link
+publication,,compiled,2,active_names,0,unlink
+publication,,compiled,3,active_names,2,rollback
+publication,,compiled,4,active_names,1,rollback
+publication,,compiled,5,active_names,0,unlink
+differential,,native,0,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,native,0,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,0,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,0,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,1,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,1,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,2,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,2,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,3,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,3,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,4,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,4,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,5,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,5,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,6,group_0_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+differential,,compiled,6,group_1_syscalls,8322,distinct unprivileged caller; signed low-word policy; five high words and 4096 generated register values; positive and EINVAL results
+observed entry,__x64_sys_sched_get_priority_max,compiled,,calls,33288,removable counters; ordinary Linux syscall instruction
+observed entry,__x64_sys_sched_get_priority_min,compiled,,calls,16644,removable counters; ordinary Linux syscall instruction
+publication,,,,checked_entry_bytes,10,
+unavailable source,__x64_sys_getresuid,,,compiled,0,checked user-store assembly requires linked register ABI/DF effects; no verifier or execution claim
+unavailable source,__x64_sys_getresgid,,,compiled,0,checked user-store assembly requires linked register ABI/DF effects; no verifier or execution claim
+earlier preparation,,,,execution_credit,0,incorrect workload transport path rejected before guest launch; corrected basename in fresh output
+summary,,,,differential_windows,8,
+summary,,,,checked_syscalls,133152,
+summary,,,,observed_compiled_calls,49932,
+summary,,,,verified_names,2,
+summary,,,,new_unique_function_names,0,
