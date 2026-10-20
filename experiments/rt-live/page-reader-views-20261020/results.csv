@@ -1,0 +1,120 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,receipt-observed,native,0,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,native,1,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,native,,native,,median_ns,183091825,,,observer excluded from price
+joint completion,receipt-observed,native,,native,,max_ns,183091825,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,median_ns,163061003,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,max_ns,163061003,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,median_ns,163877066,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,max_ns,163877066,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,median_ns,163898416,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,max_ns,163898416,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,median_ns,154873320,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,max_ns,154873320,,,observer excluded from price
+shared object,receipt-observed,compiled,0,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,compiled,1,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,compiled,,native,,median_ns,167547687,,,observer excluded from price
+joint completion,receipt-observed,compiled,,native,,max_ns,167547687,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,median_ns,152800129,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,max_ns,152800129,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,median_ns,777680466,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,max_ns,777680466,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,median_ns,81972659,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,max_ns,81972659,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,median_ns,1082403068,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,max_ns,1082403068,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,154793979.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,231716543,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,153044364.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,453366889,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,154017990.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,609311764,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,149624528.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,501191594,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,152201379.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,1348661224,,,whole page-reader pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,161134858.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,842540702,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,160065517.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,208926724,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,796421065.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,881740586,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,82480008.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,101841817,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,780949960.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,1094453524,,,whole page-reader pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.4875226056819145,0.47295993464116226,0.5328050791138809,median completion gain 48.8131%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.5147600979075274,0.5043864525981487,0.5491512845181389,median completion gain 48.4711%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.10088054888924838,0.09656928941005104,0.10892362202760575,median completion gain 89.6437%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,149469802.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,351964284,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,152189567.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,193982900,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,153709435.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,419249586,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,151037872.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,574836467,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,152986844.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,216159906,,,whole page-reader pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,149984756.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,252970700,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,147588406.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,283440734,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,765746660.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,1323602981,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,72557174.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,583383737,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,745146912.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,1013813433,,,whole page-reader pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.49196390259042166,0.4713620679982752,0.5065243690570532,median completion gain 51.6236%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.5058633682275155,0.4758378270294893,0.5274148564730058,median completion gain 50.8382%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.09508905706918647,0.09382782792209848,0.09739777776787066,median completion gain 90.5247%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,kvm_boots,6,,,
+summary,,,,,,checked_mapped_reads,280800,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,4211691,,,
+summary,,,,,,new_linked_names,0,,,
+credentials,receipt-observed,native,,,,unprivileged_readers,12,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,receipt-observed,compiled,,,,unprivileged_readers,12,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,receipt-observed,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+credentials,priced-1,native,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,priced-1,compiled,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,priced-1,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+credentials,priced-2,native,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,priced-2,compiled,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,priced-2,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version3,34,,,actual UID 2071; child 83
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version4,402,,,actual UID 2072; child 84
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version3,402,,,actual UID 2072; child 78
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version3,34,,,actual UID 2071; child 83
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version4,402,,,actual UID 2072; child 84
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version4,34,,,actual UID 2071; child 82
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version4,402,,,actual UID 2072; child 80
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version3,34,,,actual UID 2071; child 77
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version3,402,,,actual UID 2072; child 81
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version4,402,,,actual UID 2072; child 80
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version4,34,,,actual UID 2071; child 79
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version4,34,,,actual UID 2071; child 82
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version3,402,,,actual UID 2072; child 78
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version4,34,,,actual UID 2071; child 79
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version3,34,,,actual UID 2071; child 77
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version3,402,,,actual UID 2072; child 81
+summary,,,,,,unprivileged_reader_entries,3488,,,
+writable shared state,receipt-observed,native,,,,shared_increments,3072,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+writable shared state,receipt-observed,compiled,,,,shared_increments,3072,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+shared window policies,receipt-observed,compiled,,,,distinct_versions_in_one_shared_window,2,,,both per-process and reverse assignments retained; selected view slots 3/4
+writable shared state,priced-1,native,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+writable shared state,priced-1,compiled,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+shared window policies,priced-1,compiled,,,,distinct_versions_in_one_shared_window,64,,,both per-process and reverse assignments retained; selected view slots 3/4
+writable shared state,priced-2,native,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+writable shared state,priced-2,compiled,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+shared window policies,priced-2,compiled,,,,distinct_versions_in_one_shared_window,64,,,both per-process and reverse assignments retained; selected view slots 3/4
+summary,,,,,,checked_shared_increments,335872,,,
