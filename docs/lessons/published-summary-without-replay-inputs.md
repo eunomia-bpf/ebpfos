@@ -38,3 +38,5 @@ Before rebooting a compiler guest, inspect where each required output lives and 
 
 
 The [364-cohort cost study/raw-retirement CSV](../../experiments/eval/linked364-costs/analysis.md) retires eight materialized guest-output folders only after every file matches its existing output.tar.gz member and the analysis/extracts are pushed. The report reader now consumes the exact archived member when its per-file gzip view is absent. Recomputing all generic CSVs and counts from the retained archives is byte-identical. This preserves replay inputs while removing duplicate raw views; no source graph, KVM result or measured cost changes.
+
+The [October20 function batches](../../experiments/rt-live/function-batches-20261020/analysis.md) initially referenced a retired compiler native-set path and failed before KVM. The repaired run borrows the surviving coherent catalogue in place and retains the selected source units, closed-import declaration, prepared objects, commands and failures under the cited raw root. A historical absolute path does not establish a surviving replay input; canonical IR, BTF and images remain uncopied.

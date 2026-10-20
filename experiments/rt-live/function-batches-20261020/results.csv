@@ -1,0 +1,54 @@
+kind,run,function,status,metric,value,detail
+source admission,pipeline-fixed,int_sqrt,native-boundary,admitted,0,LLVM ERROR: native inline __fls: original body is not a single fixed-argument scalar or void boundary
+source admission,pipeline-fixed,gcd,native-boundary,admitted,0,LLVM ERROR: native inline variable__ffs: original body is not a single fixed-argument scalar or void boundary
+source admission,pipeline-fixed,rtc_month_days,load,admitted,1,
+source graph,pipeline-fixed,rtc_month_days,admitted,load_instructions,48,global functions 3
+source admission,pipeline-fixed,rtc_year_days,load,admitted,1,
+source graph,pipeline-fixed,rtc_year_days,admitted,load_instructions,102,global functions 2
+source admission,closed-pipeline,gcd,load,admitted,1,
+source graph,closed-pipeline,gcd,admitted,load_instructions,241,global functions 5
+source admission,closed-pipeline,int_sqrt,load,admitted,1,
+source graph,closed-pipeline,int_sqrt,admitted,load_instructions,146,global functions 5
+publication,run,,link_all,active_after_command_0,2,"rtc_month_days,rtc_year_days"
+publication,run,,unlink,active_after_command_1,0,
+publication,run,,rollback,active_after_command_2,2,"rtc_month_days,rtc_year_days"
+publication,run,,rollback,active_after_command_3,0,
+observation,run,rtc_month_days,no execution credit,sampled_calls,0,
+observation,run,rtc_year_days,no execution credit,sampled_calls,0,
+workload,run,,native-equal,compiled_windows,5,
+image,run,,,sha256,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,existing L1; source/kernel/verifier limits unchanged
+publication,closed-run,,link_all,active_after_command_0,2,"gcd,int_sqrt"
+publication,closed-run,,unlink,active_after_command_1,0,
+publication,closed-run,,rollback,active_after_command_2,2,"gcd,int_sqrt"
+publication,closed-run,,rollback,active_after_command_3,0,
+observation,closed-run,gcd,no execution credit,sampled_calls,0,
+observation,closed-run,int_sqrt,no execution credit,sampled_calls,0,
+workload,closed-run,,native-equal,compiled_windows,5,
+image,closed-run,,,sha256,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,existing L1; source/kernel/verifier limits unchanged
+publication,combined-batch,,link_all,active_after_command_0,4,"gcd,int_sqrt,rtc_month_days,rtc_year_days"
+publication,combined-batch,,unlink,active_after_command_1,0,
+publication,combined-batch,,rollback,active_after_command_2,4,"gcd,int_sqrt,rtc_month_days,rtc_year_days"
+publication,combined-batch,,rollback,active_after_command_3,0,
+observation,combined-batch,gcd,no execution credit,sampled_calls,0,
+observation,combined-batch,int_sqrt,no execution credit,sampled_calls,0,
+observation,combined-batch,rtc_month_days,no execution credit,sampled_calls,0,
+observation,combined-batch,rtc_year_days,no execution credit,sampled_calls,0,
+workload,combined-batch,,native-equal,compiled_windows,5,
+image,combined-batch,,,sha256,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,existing L1; source/kernel/verifier limits unchanged
+publication,explicit-batches,,link,active_after_command_0,2,"rtc_month_days,rtc_year_days"
+publication,explicit-batches,,link,active_after_command_1,4,"gcd,int_sqrt,rtc_month_days,rtc_year_days"
+publication,explicit-batches,,unlink,active_after_command_2,0,
+publication,explicit-batches,,rollback,active_after_command_3,4,"gcd,int_sqrt,rtc_month_days,rtc_year_days"
+publication,explicit-batches,,rollback,active_after_command_4,2,"rtc_month_days,rtc_year_days"
+publication,explicit-batches,,unlink,active_after_command_5,0,
+observation,explicit-batches,gcd,no execution credit,sampled_calls,0,
+observation,explicit-batches,int_sqrt,no execution credit,sampled_calls,0,
+observation,explicit-batches,rtc_month_days,no execution credit,sampled_calls,0,
+observation,explicit-batches,rtc_year_days,no execution credit,sampled_calls,0,
+workload,explicit-batches,,native-equal,compiled_windows,7,
+image,explicit-batches,,,sha256,aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,existing L1; source/kernel/verifier limits unchanged
+summary,,,,admitted_source_roots,4,
+summary,,,,explicit_publication_batches,2,
+summary,,,,names_per_batch,2,
+summary,,,,compiled_native_equal_windows,22,
+summary,,,,kvm_boots,10,
