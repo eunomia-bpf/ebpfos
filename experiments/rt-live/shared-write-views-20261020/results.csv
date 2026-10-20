@@ -1,0 +1,464 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,receipt-observed,native,0,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,native,1,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,native,,native,,median_ns,62070129,,,observer excluded from price
+joint completion,receipt-observed,native,,native,,max_ns,62070129,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,median_ns,47284636,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,max_ns,47284636,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,median_ns,59844807,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,max_ns,59844807,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,median_ns,63975072,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,max_ns,63975072,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,median_ns,67459453,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,max_ns,67459453,,,observer excluded from price
+shared object,receipt-observed,compiled,0,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,compiled,1,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,compiled,,native,,median_ns,72934152,,,observer excluded from price
+joint completion,receipt-observed,compiled,,native,,max_ns,72934152,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,median_ns,69523674,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,max_ns,69523674,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,median_ns,227660645,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,max_ns,227660645,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,median_ns,42298143,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,max_ns,42298143,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,median_ns,225460406,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,max_ns,225460406,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,50315079.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,99922683,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,48576486.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,82463245,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,48318155.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,75666894,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,47960897.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,69060427,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,49187549.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,72474433,,,whole SQLite pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,48491279.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,72860670,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,46136626.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,62709669,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,204719994.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,277976292,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,49775824.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,470535938,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,203717661.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,245631165,,,whole SQLite pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.97115421664441,0.8898399420498679,1.1184173872988208,median completion gain -2.6490%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,1.0135561030620226,0.9395390902596801,1.1191609816903563,median completion gain -7.8879%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.24497505358948568,0.21282784312440967,0.25931484674812316,median completion gain 75.6859%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,43304066.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,94661957,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,43599823.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,47756548,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,43189134.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,56618229,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,43607722.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,77032005,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,43258230.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,49419836,,,whole SQLite pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,45556466.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,123593652,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,44907011.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,58454408,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,200599275.5,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,231797238,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,41393445.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,54617764,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,200581555.0,,,whole SQLite pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,268254194,,,whole SQLite pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.907268664831345,0.8774871576199148,0.9353728008961033,median completion gain 9.1382%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.9401234487440915,0.9102411571814267,0.9628443728172312,median completion gain 7.8241%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.20656794419167226,0.20200405714888264,0.21139643953807669,median completion gain 79.3651%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,kvm_boots,6,,,
+summary,,,,,,checked_queries,70200,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,12532075,,,
+summary,,,,,,new_linked_names,0,,,
+credentials,receipt-observed,native,,,,nonroot_CLI_processes,12,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,receipt-observed,compiled,,,,nonroot_CLI_processes,12,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,receipt-observed,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+credentials,priced-1,native,,,,nonroot_CLI_processes,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,priced-1,compiled,,,,nonroot_CLI_processes,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,priced-1,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+credentials,priced-2,native,,,,nonroot_CLI_processes,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,priced-2,compiled,,,,nonroot_CLI_processes,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,priced-2,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version4,10,,,actual UID 2071; child 79
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version3,102,,,actual UID 2072; child 82
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version3,102,,,actual UID 2072; child 77
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version3,136,,,actual UID 2072; child 82
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version4,44,,,actual UID 2071; child 81
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version3,10,,,actual UID 2071; child 84
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version4,136,,,actual UID 2072; child 83
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version4,102,,,actual UID 2072; child 80
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version4,102,,,actual UID 2072; child 83
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version4,44,,,actual UID 2071; child 79
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version3,10,,,actual UID 2071; child 78
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version3,44,,,actual UID 2071; child 84
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version4,10,,,actual UID 2071; child 81
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version3,136,,,actual UID 2072; child 77
+nonroot CLI entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version4,136,,,actual UID 2072; child 80
+nonroot CLI entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version3,44,,,actual UID 2071; child 78
+summary,,,,,,nonroot_CLI_compiled_entries,1168,,,
+warm-up affinity,receipt-observed,native,,,,stable_CPU_samples,2,,,pin before warm-up; retain the original migration rejection
+writable shared state,receipt-observed,native,,,,shared_increments,3072,,,6 two-UID windows; 256 increments per caller; each sees 512 through a second writable MAP_SHARED alias; future windows stay zero
+warm-up affinity,receipt-observed,compiled,,,,stable_CPU_samples,2,,,pin before warm-up; retain the original migration rejection
+writable shared state,receipt-observed,compiled,,,,shared_increments,3072,,,6 two-UID windows; 256 increments per caller; each sees 512 through a second writable MAP_SHARED alias; future windows stay zero
+shared window policies,receipt-observed,compiled,,1,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,receipt-observed,compiled,,2,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,receipt-observed,compiled,,3,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,receipt-observed,compiled,,4,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,receipt-observed,compiled,,5,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+warm-up affinity,priced-1,native,,,,stable_CPU_samples,2,,,pin before warm-up; retain the original migration rejection
+writable shared state,priced-1,native,,,,shared_increments,82432,,,161 two-UID windows; 256 increments per caller; each sees 512 through a second writable MAP_SHARED alias; future windows stay zero
+warm-up affinity,priced-1,compiled,,,,stable_CPU_samples,2,,,pin before warm-up; retain the original migration rejection
+writable shared state,priced-1,compiled,,,,shared_increments,82432,,,161 two-UID windows; 256 increments per caller; each sees 512 through a second writable MAP_SHARED alias; future windows stay zero
+shared window policies,priced-1,compiled,,1,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,2,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,3,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,4,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,5,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,6,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,7,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,8,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,9,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,10,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,11,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,12,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,13,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,14,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,15,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,16,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,17,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,18,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,19,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,20,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,21,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,22,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,23,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,24,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,25,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,26,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,27,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,28,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,29,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,30,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,31,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,32,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,33,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,34,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,35,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,36,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,37,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,38,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,39,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,40,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,41,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,42,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,43,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,44,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,45,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,46,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,47,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,48,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,49,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,50,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,51,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,52,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,53,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,54,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,55,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,56,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,57,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,58,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,59,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,60,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,61,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,62,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,63,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,64,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,65,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,66,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,67,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,68,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,69,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,70,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,71,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,72,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,73,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,74,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,75,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,76,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,77,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,78,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,79,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,80,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,81,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,82,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,83,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,84,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,85,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,86,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,87,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,88,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,89,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,90,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,91,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,92,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,93,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,94,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,95,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,96,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,97,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,98,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,99,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,100,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,101,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,102,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,103,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,104,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,105,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,106,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,107,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,108,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,109,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,110,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,111,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,112,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,113,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,114,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,115,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,116,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,117,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,118,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,119,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,120,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,121,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,122,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,123,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,124,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,125,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,126,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,127,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,128,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,129,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,130,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,131,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,132,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,133,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,134,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,135,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,136,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,137,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,138,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,139,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,140,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,141,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,142,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,143,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,144,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,145,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,146,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,147,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,148,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,149,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,150,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,151,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,152,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,153,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,154,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,155,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,156,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,157,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,158,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,159,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-1,compiled,,160,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+warm-up affinity,priced-2,native,,,,stable_CPU_samples,2,,,pin before warm-up; retain the original migration rejection
+writable shared state,priced-2,native,,,,shared_increments,82432,,,161 two-UID windows; 256 increments per caller; each sees 512 through a second writable MAP_SHARED alias; future windows stay zero
+warm-up affinity,priced-2,compiled,,,,stable_CPU_samples,2,,,pin before warm-up; retain the original migration rejection
+writable shared state,priced-2,compiled,,,,shared_increments,82432,,,161 two-UID windows; 256 increments per caller; each sees 512 through a second writable MAP_SHARED alias; future windows stay zero
+shared window policies,priced-2,compiled,,1,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,2,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,3,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,4,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,5,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,6,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,7,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,8,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,9,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,10,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,11,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,12,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,13,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,14,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,15,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,16,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,17,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,18,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,19,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,20,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,21,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,22,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,23,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,24,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,25,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,26,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,27,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,28,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,29,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,30,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,31,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,32,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,33,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,34,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,35,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,36,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,37,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,38,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,39,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,40,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,41,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,42,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,43,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,44,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,45,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,46,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,47,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,48,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,49,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,50,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,51,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,52,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,53,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,54,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,55,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,56,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,57,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,58,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,59,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,60,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,61,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,62,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,63,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,64,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,65,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,66,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,67,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,68,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,69,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,70,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,71,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,72,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,73,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,74,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,75,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,76,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,77,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,78,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,79,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,80,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,81,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,82,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,83,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,84,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,85,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,86,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,87,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,88,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,89,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,90,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,91,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,92,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,93,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,94,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,95,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,96,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,97,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,98,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,99,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,100,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,101,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,102,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,103,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,104,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,105,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,106,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,107,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,108,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,109,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,110,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,111,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,112,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,113,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,114,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,115,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,116,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,117,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,118,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,119,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,120,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,121,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,122,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,123,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,124,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,125,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,126,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,127,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,128,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,129,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,130,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,131,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,132,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,133,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,134,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,135,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,136,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,137,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,138,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,139,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,140,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,141,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,142,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,143,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,144,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,145,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,146,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,147,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,148,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,149,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,150,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,151,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,152,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,153,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,154,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,155,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,156,,co_running_versions,1,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,157,,co_running_versions,2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,158,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,159,,co_running_versions,1;2,,,same writable counter window; application row supplies the selected logical policy
+shared window policies,priced-2,compiled,,160,,co_running_versions,0,,,same writable counter window; application row supplies the selected logical policy
+PID source join,pipeline,,,,,__x64_sys_getpid,1,,,old tool treats --source-closure as a filename
+PID source join,pipeline,,,,,__x64_sys_gettid,1,,,old tool treats --source-closure as a filename
+PID source join,closure-pipeline,,,,,__x64_sys_gettid,0,,,original provider joins; no native helper substitute
+PID source join,closure-pipeline,,,,,__x64_sys_getpid,0,,,original provider joins; no native helper substitute
+PID closure refusal,,,,,,__x64_sys_gettid,0,,,"joined original source still requires a linked scalar register ABI; not compiled, verified or published"
+PID closure refusal,,,,,,__x64_sys_getpid,0,,,"joined original source still requires a linked scalar register ABI; not compiled, verified or published"
+counterexample,unpinned-cpu,native,,,,warm_migrations,1,,,both queries return the expected values and exit successfully; migration causes readiness failure
+earlier incomplete pair,initial-priced-1,native,,,,launch_rc,6,,,warm-up before CPU pinning; no completed differential
+earlier incomplete pair,captured-native-failure,native,,,,launch_rc,6,,,warm-up before CPU pinning; no completed differential
+earlier incomplete pair,trace-native-failure,native,,,,launch_rc,6,,,warm-up before CPU pinning; no completed differential
+incomplete pair timing,initial-priced-1,compiled,,native,,median_ns,77913853.5,,,all 32 blocks retained; native warm-up failed; no gain claim
+incomplete pair timing,initial-priced-1,compiled,,unchanged,,median_ns,60412106.0,,,all 32 blocks retained; native warm-up failed; no gain claim
+incomplete pair timing,initial-priced-1,compiled,,eager,,median_ns,250275076.0,,,all 32 blocks retained; native warm-up failed; no gain claim
+incomplete pair timing,initial-priced-1,compiled,,per-process,,median_ns,68116379.0,,,all 32 blocks retained; native warm-up failed; no gain claim
+incomplete pair timing,initial-priced-1,compiled,,reverse,,median_ns,268708799.5,,,all 32 blocks retained; native warm-up failed; no gain claim
+summary,,,,,,checked_shared_increments,335872,,,
+summary,,,,,,shared_alias_participants,1312,,,

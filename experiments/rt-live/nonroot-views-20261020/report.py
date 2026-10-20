@@ -5,7 +5,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('process_report',Path(__file__).resolve().parents[1]/'process-benefit-20261020/report.py')
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 
-def report(raw,destination):
+def report(raw,destination,earlier=('observed','fixed-observed')):
  observed='receipt-observed';base.report(raw,destination,observed=observed)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  # Multiple diagnostic execs make the generic collector omit descendant credit;
@@ -52,7 +52,7 @@ def report(raw,destination):
   add(kind='nonroot CLI entry',run=observed,arm='compiled',group=group,metric=function+':version'+version,value=row['calls'],detail='actual UID '+row['uid']+'; child '+row['tgid'])
  assert seen=={(g,n,v)for g in ['0','1']for n in ['__x64_sys_mmap','__x64_sys_munmap']for v in ['3','4']}
  add(kind='summary',metric='nonroot_CLI_compiled_entries',value=nonroot_calls)
- for run in ['observed','fixed-observed']:
+ for run in earlier:
   for arm in ['native','compiled']:
    code=gzip.decompress((raw/run/arm/'launch.rc.gz').read_bytes()).decode().strip()
    add(kind='earlier fixture failure',run=run,arm=arm,metric='launch_rc',value=code,detail='observed: missing bundled loader for real CLI; fixed-observed: workload passes but diagnostic map-name discovery fails')
