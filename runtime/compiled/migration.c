@@ -106,23 +106,48 @@ long long ebpfos_migration_abort_prepare(struct ebpfos_execution_inventory *inve
 #endif
  return prepare_abort(domain,token,error,EBPFOS_MIGRATION_ABORTING);
 }
-long long ebpfos_migration_publish_prepare(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+long long ebpfos_migration_publish_claim(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
  struct ebpfos_migration_domain *domain,ebpfos_u64 token)
 {
  if(!inventory || !binding || !domain)return -EINVAL;
  struct ebpfos_migration_cursor *cursor=&domain->cursor;
- struct ebpfos_effect_ledger *ledger=&domain->journal;
  int error=command(inventory,binding,cursor,token,EBPFOS_MIGRATION_PUBLISHING);
  if(error)return error;
  if(!cursor->expected || cursor->completed!=cursor->expected){
   release_command(cursor,EBPFOS_MIGRATION_PUBLISHING);return -EAGAIN;
  }
+ return token;
+}
+long long ebpfos_migration_publish_ready(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+ struct ebpfos_migration_domain *domain,ebpfos_u64 token)
+{
+ if(!inventory || !binding || !domain)return -EINVAL;
+ struct ebpfos_migration_cursor *cursor=&domain->cursor;
+ if(__sync_val_compare_and_swap(&cursor->phase,0,0)!=EBPFOS_MIGRATION_PUBLISHING)return -ESTALE;
+ int error=owned(inventory,binding,cursor,token);if(error)return error;
+ struct ebpfos_effect_ledger *ledger=&domain->journal;
  error=ebpfos_effect_apply(ledger,&domain->exports,token);
  if(!error)error=ebpfos_effect_commit(ledger);
  if(error)return prepare_abort(domain,token,error,EBPFOS_MIGRATION_PUBLISHING);
  cursor->error=0;return token;
 }
-int ebpfos_migration_complete(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+long long ebpfos_migration_publish_failed(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+ struct ebpfos_migration_domain *domain,ebpfos_u64 token,int error)
+{
+ if(!inventory || !binding || !domain)return -EINVAL;
+ struct ebpfos_migration_cursor *cursor=&domain->cursor;
+ if(__sync_val_compare_and_swap(&cursor->phase,0,0)!=EBPFOS_MIGRATION_PUBLISHING)return -ESTALE;
+ int status=owned(inventory,binding,cursor,token);if(status)return status;
+ return prepare_abort(domain,token,error,EBPFOS_MIGRATION_PUBLISHING);
+}
+long long ebpfos_migration_publish_prepare(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+ struct ebpfos_migration_domain *domain,ebpfos_u64 token)
+{
+ long long claimed=ebpfos_migration_publish_claim(inventory,binding,domain,token);
+ if(claimed<0)return claimed;
+ return ebpfos_migration_publish_ready(inventory,binding,domain,token);
+}
+int ebpfos_migration_prepared(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
  struct ebpfos_migration_domain *domain,ebpfos_u64 token)
 {
  if(!inventory || !binding || !domain)return -EINVAL;
@@ -130,6 +155,15 @@ int ebpfos_migration_complete(struct ebpfos_execution_inventory *inventory,struc
  unsigned phase=__sync_val_compare_and_swap(&cursor->phase,0,0);
  if(phase!=EBPFOS_MIGRATION_ABORTING && phase!=EBPFOS_MIGRATION_PUBLISHING)return -ESTALE;
  int error=owned(inventory,binding,cursor,token);if(error)return error;
+ return phase;
+}
+int ebpfos_migration_complete(struct ebpfos_execution_inventory *inventory,struct ebpfos_entry_binding *binding,
+ struct ebpfos_migration_domain *domain,ebpfos_u64 token)
+{
+ int phase=ebpfos_migration_prepared(inventory,binding,domain,token);
+ if(phase<0)return phase;
+ struct ebpfos_migration_cursor *cursor=&domain->cursor;
+ int error;
  struct ebpfos_effect_ledger *ledger=&domain->journal;
  if(phase==EBPFOS_MIGRATION_ABORTING){
   if(ledger->state!=EBPFOS_EFFECT_ROLLED_BACK || ledger->applied)return -EAGAIN;

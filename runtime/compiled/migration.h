@@ -67,6 +67,23 @@ long long ebpfos_migration_abort_prepare(struct ebpfos_execution_inventory *,str
  struct ebpfos_migration_domain *,ebpfos_u64 token,int error);
 long long ebpfos_migration_publish_prepare(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
  struct ebpfos_migration_domain *,ebpfos_u64 token);
+/* Cold external registrations may need publication under the same reserved
+ * writer. Claim validates completion and owns the publication command before
+ * any external change. The owner then publishes its reversible code/effects
+ * and calls ready, or undoes them and calls failed. Ready may select ABORTING
+ * on a journal refusal; the owner must undo its external changes before
+ * complete. No call to complete, or domain reuse, may precede those inverses.
+ */
+long long ebpfos_migration_publish_claim(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token);
+long long ebpfos_migration_publish_ready(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token);
+long long ebpfos_migration_publish_failed(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token,int error);
+/* Validate a retained ready command before its external inverse. Returns its
+ * PUBLISHING/ABORTING phase, or a negative error; no state is changed. */
+int ebpfos_migration_prepared(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
+ struct ebpfos_migration_domain *,ebpfos_u64 token);
 int ebpfos_migration_complete(struct ebpfos_execution_inventory *,struct ebpfos_entry_binding *,
  struct ebpfos_migration_domain *,ebpfos_u64 token);
 #ifdef EBPFOS_TEST_MIGRATION_ABORT_HOLD

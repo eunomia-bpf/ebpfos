@@ -54,3 +54,18 @@ source explanations from observed task-work traces.
 [callback identity](px1-work-callback-identity.md).
 
 The [October19 RT candidate retirement](../../experiments/rt-live/memory-release-20261019-01-analysis.md) observes four root program IDs still available immediately after workload join,including in a guest without probes. Closing the producer FDs and reaping children did not establish completed kernel reference release. A bounded cold status read observes all four IDs become ENOENT on its fifth read in both final compiled guests;two fresh reloads then retire too. Source inspection suggests deferred task/file/observer teardown,but does not isolate the holder of each delayed reference. Keep immediate readbacks,explicit probe ownership and later ID removal separate;ID removal is not a direct physical JIT-page reclamation measurement. No forced synchronous kernel release,per-call work or verifier rule is introduced. Raw:`results/rt-memory-release-20261019-01/`.
+
+
+The [October 20 compiled BPF inverse](../../experiments/rt-component-runtime/sha-init/layout-analysis.md)
+recurs with a directly executable consequence. `sys_close` called from the
+compiled runtime returned before final link release: 32 calls admitted on
+another CPU before the manager returned still executed the replacement,
+although the published binding selected the base. Native Linux run separately
+had zero such calls. Explicit BPF_LINK_DETACH now removes a BPF-to-BPF extension
+synchronously before admission opens; descriptor release remains deferred and
+retains normal lifetimes. L1 records the exact attached link, so later release
+of a detached descriptor cannot remove a newer registration of the same
+resident program. The fixed pause-before-return differential observes zero
+wrong versions; layout rollback also reattaches within that same invocation.
+This changes link publication, not final file/program reclamation or verifier
+semantics. Raw counterexample and fixed runs are named in that analysis.

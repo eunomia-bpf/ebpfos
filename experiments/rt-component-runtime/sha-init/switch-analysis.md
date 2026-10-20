@@ -66,3 +66,12 @@ the protocol separately from the third attempt's added cost/code observations.
 This tests a code-only binding and compatible state layouts. Source registration
 inverses, changed-layout publication, general executable-reference retirement
 and after-handoff loading are not established by this finite execution.
+
+The later [layout/detach analysis](layout-analysis.md) narrows the inverse
+claim above: these original runs sampled source calls after the runtime
+invocation returned. A deterministic two-CPU test then observed 32 wrong
+versions while the inverse had reopened admission but deferred final file
+release had not detached the link. The current runtime explicitly detaches
+before descriptor close and admission release; the fresh focused test and
+both API regressions run on the corrected L1 image. Historical timings and
+code readbacks above remain measurements of their original image.

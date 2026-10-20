@@ -38,7 +38,8 @@ static int publish(struct ebpfos_extension_domain *domain,
   }else{
    int inverse=0;
    if(domain->bound){
-    inverse=ebpfos_program_close(domain->link_fd);
+    inverse=ebpfos_program_detach_link(domain->link_fd);
+    if(!inverse)inverse=ebpfos_program_close(domain->link_fd);
     if(!inverse){domain->bound=0;domain->link_fd=0;}
    }
    if(!inverse && ledger)inverse=ebpfos_effect_rollback(ledger,&domain->exports);
@@ -75,7 +76,8 @@ static int restore(struct ebpfos_extension_domain *domain,
    else if(ledger->state!=EBPFOS_EFFECT_REMOVED)error=ebpfos_effect_rollback(ledger,&domain->exports);
   }
   if(!error && domain->bound){
-   error=ebpfos_program_close(domain->link_fd);
+   error=ebpfos_program_detach_link(domain->link_fd);
+   if(!error)error=ebpfos_program_close(domain->link_fd);
    if(!error){domain->bound=0;domain->link_fd=0;}
   }
   if(!error){

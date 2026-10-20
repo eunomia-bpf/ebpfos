@@ -1,0 +1,17 @@
+mode,trial,destination,copy_ns,publish_ns
+native,0,2,1440,453253
+native,0,1,1530,472125
+native,1,2,1470,440432
+native,1,1,1480,453573
+native,2,2,1500,492728
+native,2,1,1490,445683
+native,3,2,1510,631340
+native,3,1,1501,537811
+compiled,0,2,5294,1350238
+compiled,0,1,5263,1885891
+compiled,1,2,5403,2388681
+compiled,1,1,5564,307022
+compiled,2,2,5483,306942
+compiled,2,1,5173,280104
+compiled,3,2,5403,457591
+compiled,3,1,11288,524855

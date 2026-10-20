@@ -1,0 +1,5 @@
+run,mode,requests,source_initializers,inverse_windows,calls_before_inverse_return,wrong_selected_version,other_failures
+rt-sha-detach-counterexample-20261020-01,native,48,96,8,32,0,0
+rt-sha-detach-counterexample-20261020-01,compiled,48,96,8,32,32,0
+rt-sha-detach-fixed-20261020-01,native,48,96,8,32,0,0
+rt-sha-detach-fixed-20261020-01,compiled,48,96,8,32,0,0

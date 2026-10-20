@@ -4,6 +4,10 @@
 #include "../../../runtime/compiled/load.h"
 #ifdef RT_SHA_SWITCH
 #include "../../../runtime/compiled/extension.h"
+#ifdef RT_SHA_LAYOUT
+#include "../../../runtime/compiled/extension_layout.h"
+#include "layout_types.h"
+#endif
 #endif
 struct rt_sha_manager_state {
  struct ebpfos_link_contract required,candidate;
@@ -31,6 +35,9 @@ struct rt_sha_manager_state {
  struct ebpfos_extension_domain domain;
  struct ebpfos_execution_slot slots[2];
  struct ebpfos_drain_scan scan;
+#ifdef RT_SHA_LAYOUT
+ struct ebpfos_extension_layout layout;
+#endif
 #endif
 };
 struct rt_sha_command {unsigned int operation;int result;

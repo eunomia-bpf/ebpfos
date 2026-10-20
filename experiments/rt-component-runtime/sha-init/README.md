@@ -63,3 +63,25 @@ python3 experiments/rt-component-runtime/sha-init/run_bound.py --effects --out r
 [Effect analysis](effects-analysis.md), [counts](effects-results.csv),
 [ledger](effects-ledger.csv). The selected source functions register no
 timers, work or callbacks; those source effect families remain unestablished.
+
+Step 5 changes the owned SHA-224 context from 104 to 112 bytes. Both BTF
+layouts generate the current-state migration and its checked inverse. The
+compiled runtime publishes the changed code, exports and layout users under
+one closed epoch, reversing partial publication before reopening the old graph:
+
+```sh
+python3 experiments/rt-component-runtime/sha-init/run_bound.py --layout \
+  --kernel-build .build/rt-sha-detach-image-20261020/image-c \
+  --libbpf /workspaces/canonical/wk-live-20261017/runtime358/image/tools/bpf/resolve_btfids/libbpf/libbpf.a \
+  --out results/NEW-RUN
+```
+
+[Layout and detachment analysis](layout-analysis.md), [layout counts](layout-results.csv),
+[object histories](layout-states.csv), [attempts](layout-attempts.csv),
+[detachment counterexample and repair](detach-results.csv). The same image
+and archive arguments apply to `--detach-window`, `--effects` and `--switch`.
+The explicit L1 detach operation publishes removal synchronously; descriptor
+close alone can defer it until after the compiled runtime has returned.
+All users of this private allocation are supplied by the experiment; general
+layout-user discovery, source registration closure and runtime self-switching
+remain separate obligations in the frozen switching list.

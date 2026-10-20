@@ -8,9 +8,9 @@ metadata by symbol, BTF prototype and interface layout versions, refuses
 incomplete scans, missing/ambiguous exports and incompatible layouts, and
 selects an opaque code handle. It uses no native service or ordinary-call
 lookup. [KVM analysis/CSV](../experiments/rt-component-runtime/link-analysis.md)
-records the incomplete-scan counterexample and its correction. Complete
-loading, code-reference lifetime, direct-call publication and quiescence
-remain unimplemented; this policy is not the full runtime.
+records the incomplete-scan counterexample and its correction. At that first measurement, loading, code-reference lifetime, direct-call
+publication and quiescence remained unimplemented; subsequent steps below
+add these separately scoped mechanisms.
 The [next loading measurement](../experiments/rt-component-runtime/loaded-analysis.md)
 connects that policy to actual resident min/max exports in one multi-entry
 object. Its C++ controller is bootstrap/test code, not an OS runtime.
@@ -640,3 +640,17 @@ The [native-import candidate measurement](../experiments/rt-component-runtime/na
 The [sixth BusyBox group](../experiments/rt-component-runtime/native-entry/sigabi-analysis.md) adds the configured original sigaction_compat_abi entry: fifteen real Linux entries, with this image's weak compatibility hook explicitly empty. Separate KVM passes 352 current checks and a fresh 709-check preceding native-import regression. Eight calls remain in one version while their callers hold signal locks;32 raw signal-action/mask/restoration cases and nine BusyBox outputs match native, and the registration inverse preserves five journals. This does not exercise compatibility-enabled flag mutation or change a source layout.
 
 The [tracefs callback measurement](../experiments/rt-component-runtime/native-entry/tracefs-analysis.md) extends real BusyBox replacement to sixteen originals in seven groups. Original tracefs_d_revalidate uses the existing checked read-only source interface; no native dependency or new rule. Separate KVM passes 422 current checks and a fresh 352-check preceding pair: eight held switches, 32 path/file cases, an open file retained across all epochs and exact callback result/count prefixes. Entry removal preserves six journals. Instrumented four-case batches measure 41.401 us native versus 79.235 us compiled; no zero-overhead claim. Source layout migration remains open.
+
+
+The [SHA component runtime sequence](../experiments/rt-component-runtime/sha-init/README.md)
+uses two closure-complete exported Linux initializers without native callees.
+`compiled/extension.c` joins actual BPF-to-BPF binding with the execution
+inventory and export ledger. `compiled/extension_layout.c` reserves that writer
+across generated object copies, direct-code patching, export publication and
+failure inverses. The new graph opens only after all three agree. The owner
+supplies complete objects/users and disjoint inactive destinations. Inverse
+publication uses synchronous link detach before descriptor close; final file
+release can otherwise lag behind admission. Exact-link ownership prevents an
+old detached descriptor from unpatching a later same-program registration.
+General discovery, source timer/work producers and independent whole-runtime
+handover remain outside this private component measurement.

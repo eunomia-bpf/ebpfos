@@ -1,0 +1,13 @@
+run,kvm_boots,outcome,evidence
+rt-sha-layout-20261020-01,0,host refusal,SHA256 source global requires allocation relayout; choose SHA224 in same group
+rt-sha-layout-20261020-02,0,host refusal,retained source ABI metadata still describes old SHA224 type
+rt-sha-layout-20261020-03,1,native setup failure,unused shared maps removed from manager; reuse unchanged base maps
+rt-sha-layout-20261020-04,2,compiled recovery pending,deferred link release blocks immediate rollback rebind; admission remains closed
+rt-sha-layout-20261020-05,2,finite differential passes,four cold reentries finish inverse; still uses descriptor close before explicit detach repair
+rt-sha-detach-counterexample-20261020-01,2,counterexample reproduced,legacy runtime admits32 wrong-version calls before manager return; native0
+rt-sha-detach-image-20261020,0,image rebuilt,first catalog format refused; C-format baseline catalog links frozen L1 commit
+rt-sha-detach-fixed-20261020-01,2,PASS,both guests0 wrong versions in32 calls before inverse return
+rt-sha-layout-20261020-06,2,PASS,generated forward/inverse and publication failure recovery agree
+rt-sha-switch-detach-regression-20261020-01,2,PASS,code-only switching regression
+rt-sha-effects-detach-regression-20261020-01,2,PASS,export journal regression
+rt-sha-layout-host-20261020,0,host diagnostics PASS,two valid caller accepts;two old caller refusals;two native-host value checks

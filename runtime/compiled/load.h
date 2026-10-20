@@ -62,6 +62,11 @@ int ebpfos_program_update_tracing(unsigned int link_fd,unsigned int new_program_
  * FD remains owned and open, but cannot be updated back into a live binding.
  * Success includes callback quiescence; repeated detach is harmless. */
 int ebpfos_program_detach_tracing(unsigned int link_fd);
+/* Publish link removal independently of final descriptor release. For a BPF
+ * extension this synchronously unpatches its exact direct-code registration;
+ * complete execution drain and retained code references remain the owner's
+ * obligations. A later close only releases the owned descriptor. */
+int ebpfos_program_detach_link(unsigned int link_fd);
 /* Only the reference owner may close. Live call/entry references and complete
  * quiescence are the publisher's obligations; close is not a drain primitive. */
 int ebpfos_program_close(unsigned int fd);

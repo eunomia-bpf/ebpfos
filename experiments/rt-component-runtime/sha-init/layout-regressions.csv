@@ -1,0 +1,5 @@
+run,mode,requests,linux_initializers,benchmark_calls,held_calls,publications,held_patch_refusals,late_entry_refusals,stale_inverse_refusals,failures
+rt-sha-switch-detach-regression-20261020-01,native,528,1056,1048576,16,16,16,16,8,0
+rt-sha-switch-detach-regression-20261020-01,compiled,528,1056,1048576,16,16,16,16,8,0
+rt-sha-effects-detach-regression-20261020-01,native,528,1056,1048576,16,16,16,16,8,0
+rt-sha-effects-detach-regression-20261020-01,compiled,528,1056,1048576,16,16,16,16,8,0

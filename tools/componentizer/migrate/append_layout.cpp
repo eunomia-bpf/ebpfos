@@ -5,6 +5,7 @@
 // its own fields exactly once. Escapes, dynamic addresses and by-value users
 // are refused rather than receiving an incomplete relayout.
 #include "../../ownership/btf_model.h"
+#include "layout_metadata.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -206,6 +207,7 @@ int main(int argc,char **argv) {
   }
   builder.replaceArrays(after,builder.getOrCreateArray(members));builder.finalize();
   ValueToValueMapTy mapped;mapped.MD()[before].reset(after);
+  layout_metadata::sourceCopies(*module,mapped,{{before,after}});
   for(auto &function:*module) {
    mapped[&function]=&function;
    for(auto &argument:function.args())mapped[&argument]=&argument;
@@ -216,7 +218,7 @@ int main(int argc,char **argv) {
   for(auto &metadata:module->named_metadata())for(unsigned i=0;i<metadata.getNumOperands();++i)
    metadata.setOperand(i,MapMetadata(metadata.getOperand(i),mapped,flags));
   for(auto &function:*module) {
-   if(auto *scope=function.getSubprogram())function.setSubprogram(cast<DISubprogram>(MapMetadata(scope,mapped,flags)));
+   layout_metadata::function(function,mapped,flags);
    for(auto &instruction:instructions(function))RemapInstruction(&instruction,mapped,flags);
   }
   if(verifyModule(*module,&errs()))throw std::runtime_error("invalid evolved source IR");

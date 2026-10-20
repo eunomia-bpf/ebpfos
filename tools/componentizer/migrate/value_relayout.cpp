@@ -3,6 +3,7 @@
 // Packed loads/stores keep their widths; only their register representation
 // changes when retained fields move inside a machine word.
 #include "value_layout.h"
+#include "layout_metadata.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -216,12 +217,13 @@ int main(int argc,char **argv) {
   };
   build(source.at(a.id),a.id,z.id);builder.finalize();ValueToValueMapTy mapped;
   for(auto &[before,after]:mappedTypes)mapped.MD()[before].reset(after);
+  layout_metadata::sourceCopies(*module,mapped,mappedTypes);
   for(auto &function:*module){mapped[&function]=&function;for(auto &argument:function.args())mapped[&argument]=&argument;
    for(auto &block:function){mapped[&block]=&block;for(auto &instruction:block)mapped[&instruction]=&instruction;}}
   for(auto &global:module->globals())mapped[&global]=&global;
   auto flags=RF_IgnoreMissingLocals|RF_ReuseAndMutateDistinctMDs;
   for(auto &metadata:module->named_metadata())for(unsigned i=0;i<metadata.getNumOperands();++i)metadata.setOperand(i,MapMetadata(metadata.getOperand(i),mapped,flags));
-  for(auto &function:*module){if(auto *scope=function.getSubprogram())function.setSubprogram(cast<DISubprogram>(MapMetadata(scope,mapped,flags)));for(auto &instruction:instructions(function))RemapInstruction(&instruction,mapped,flags);}
+  for(auto &function:*module){layout_metadata::function(function,mapped,flags);for(auto &instruction:instructions(function))RemapInstruction(&instruction,mapped,flags);}
   if(verifyModule(*module,&errs()))throw std::runtime_error("invalid value-relayout IR");
   std::error_code error;raw_fd_ostream output(argv[6],error,sys::fs::OF_None);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
   e2::writeJson(argv[7],json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},

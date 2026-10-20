@@ -2,6 +2,18 @@
 
 Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
 
+The [October 20 SHA layout migration](../../experiments/rt-component-runtime/sha-init/layout-analysis.md)
+exposes the same metadata-graph obligation in a retained source contract.
+Relayout updated the instruction debug type while a distinct
+`ebpfos.source.value-abi` record still named the old layout; the typed import
+checker correctly refused the new caller. Tail and value relayout now map
+all function metadata and reconcile only complete structurally identical
+copies of the old source type, preserving qualifiers and annotations. Actual
+SHA KVM publication passes with the new caller and the old caller refuses;
+six host controls separately cover tail/reordered layouts and native values.
+This repairs compiler metadata, without weakening source contracts or the
+verifier. Raw failed and repaired attempts are cited in that analysis.
+
 The [active October 13 adoption readback/CSV](../history/wk-runs/wk-20261013T184705Z-callback-metadata-adoption.md)
 records all seven prior DWARF crashes returning codegen exit 0 in the frozen
 full batch, including `tnum_sbin` and both VGA functions. This
