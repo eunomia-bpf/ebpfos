@@ -1,0 +1,34 @@
+check,value,unit,evidence
+perf_swevent_start,emitted,preparation_status,results/rt-software-event-batches-20261020-01/prepare/functions.json.gz
+perf_swevent_stop,emitted,preparation_status,results/rt-software-event-batches-20261020-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_names_published,2,functions,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+software_event_control_cases,64,per_execution,results/rt-software-event-batches-20261020-01/guest-checked/native/events.csv.gz
+all_page_fault_cases,32,per_execution,results/rt-software-event-batches-20261020-01/guest-checked/native/events.csv.gz
+minor_page_fault_cases,32,per_execution,results/rt-software-event-batches-20261020-01/guest-checked/native/events.csv.gz
+new_anonymous_pages_touched_across_four_control_phases,3328,per_execution,results/rt-software-event-batches-20261020-01/guest-checked/native/events.csv.gz
+closed_original_descriptors_with_live_alias,64,per_execution,results/rt-software-event-batches-20261020-01/guest-checked/native/events.csv.gz
+active_period_changes,64,per_execution,results/rt-software-event-batches-20261020-01/guest-checked/native/events.csv.gz
+first,64,native_matching_cases,results/rt-software-event-batches-20261020-01/guest-checked/compiled/events-first.csv.gz
+restored,64,native_matching_cases,results/rt-software-event-batches-20261020-01/guest-checked/compiled/events-restored.csv.gz
+perf_swevent_start,128,actual_published_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+perf_swevent_stop,128,actual_published_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_perf_swevent_start,64,actual_workload_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_perf_swevent_stop,64,actual_workload_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_perf_swevent_start,64,actual_workload_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_perf_swevent_stop,64,actual_workload_entry_calls,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/link-journal.csv.gz
+perf_swevent_start,8,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+perf_swevent_stop,8,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-software-event-batches-20261020-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,5,separate_native_matching_files,results/rt-software-event-batches-20261020-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-software-event-batches-20261020-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-software-event-batches-20261020-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_complete_native_compiled_pair,results/rt-software-event-batches-20261020-01/guest-checked/differential.json.gz
+ring_buffer_record_off,native-entry: no_entry_trace_site,host_preparation_only; no_published_calls_or_KVM_run,results/rt-trace-buffer-batches-20261020-01/prepare/functions.json.gz
+ring_buffer_record_on,native-entry: no_entry_trace_site,host_preparation_only; no_published_calls_or_KVM_run,results/rt-trace-buffer-batches-20261020-01/prepare/functions.json.gz
