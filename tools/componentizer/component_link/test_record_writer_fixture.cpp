@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Call an original record computation on private caller-owned test storage.
+#include "../idioms/writable_source_record_arguments.h"
+#include <llvm/IRReader/IRReader.h>
+#include <llvm/IR/DIBuilder.h>
+#include <llvm/IR/IRBuilder.h>
+#include <llvm/IR/Verifier.h>
+#include <llvm/Bitcode/BitcodeWriter.h>
+#include <llvm/Support/SourceMgr.h>
+#include <llvm/Support/FileSystem.h>
+using namespace llvm;
+int main(int argc,char **argv) {
+  if(argc!=5)return 2;
+  LLVMContext context;SMDiagnostic error;
+  auto module=parseIRFile(argv[1],error,context);
+  if(!module){error.print(argv[0],errs());return 3;}
+  auto *function=module->getFunction(argv[2]);
+  if(!function || function->isDeclaration() || function->arg_empty() ||
+      function->arg_size()>5 || !function->getSubprogram())return 4;
+  auto signature=function->getSubprogram()->getType()->getTypeArray();
+  if(signature.size()!=function->arg_size()+1)return 5;
+  auto *record=ebpfos::writableSourceRecordType(*function->getArg(0),
+      dyn_cast_or_null<DIType>(signature[1]));
+  uint64_t extent=record ? record->getSizeInBits()/8 : 0;
+  if(!extent || extent>1024*1024)return 6;
+  auto *result=function->getReturnType();
+  if(!result->isVoidTy() && (!result->isIntegerTy() || result->getIntegerBitWidth()>64))return 7;
+  for(unsigned i=1;i<function->arg_size();++i)
+    if(!function->getArg(i)->getType()->isIntegerTy() ||
+        function->getArg(i)->getType()->getIntegerBitWidth()>64)return 8;
+  auto *word=Type::getInt64Ty(context);
+  auto *bytes=ArrayType::get(Type::getInt8Ty(context),(extent+7)&~uint64_t(7));
+  auto *state=StructType::get(context,{ArrayType::get(word,5),word,bytes});
+  auto *io=new GlobalVariable(*module,state,false,GlobalValue::ExternalLinkage,
+      Constant::getNullValue(state),"io");io->setSection(".bss.wkio");io->setAlignment(Align(8));
+  auto *packet=Function::Create(FunctionType::get(Type::getInt32Ty(context),
+      {PointerType::get(context,0)},false),GlobalValue::ExternalLinkage,"packet",*module);
+  packet->setSection("socket");DIBuilder debug(*module,true);
+  auto *file=debug.createFile("original-record-writer-fixture",".");
+  auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,file,"original record fixture",false,"",0);
+  auto *scope=debug.createFunction(file,"packet","packet",file,1,
+      debug.createSubroutineType(debug.getOrCreateTypeArray({
+          debug.createBasicType("int",32,dwarf::DW_ATE_signed),debug.createPointerType(nullptr,64)})),
+      1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  scope->replaceUnit(unit);packet->setSubprogram(scope);
+  IRBuilder<> builder(BasicBlock::Create(context,"entry",packet));
+  builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
+  SmallVector<Value *,5> arguments{builder.CreateStructGEP(state,io,2)};
+  for(unsigned i=1;i<function->arg_size();++i) {
+    auto *address=builder.CreateInBoundsGEP(state,io,{builder.getInt32(0),builder.getInt32(0),builder.getInt32(i)});
+    arguments.push_back(builder.CreateTruncOrBitCast(builder.CreateLoad(word,address),function->getArg(i)->getType()));
+  }
+  auto *call=builder.CreateCall(function,arguments);call->setCallingConv(function->getCallingConv());
+  Value *value=result->isVoidTy() ? builder.getInt64(0) : builder.CreateZExtOrBitCast(call,word);
+  builder.CreateStore(value,builder.CreateStructGEP(state,io,1));builder.CreateRet(builder.getInt32(0));
+  debug.finalize();
+  auto write=[&](const char *path) {
+    std::error_code ec;raw_fd_ostream output(path,ec);
+    if(ec || verifyModule(*module,&errs()))return false;
+    WriteBitcodeToFile(*module,output);return true;
+  };
+  if(!write(argv[3]))return 9;
+  module->setTargetTriple("bpf");module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
+  if(!write(argv[4]))return 10;
+  outs()<<"source_object_bytes="<<extent<<" storage_bytes="<<bytes->getNumElements()<<'\n';
+}

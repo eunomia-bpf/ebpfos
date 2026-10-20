@@ -41,18 +41,11 @@ inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
         else if(value->getString()=="arg:nullable")nullable=true;
         else ordinary=false;
       }
-      auto *type=dyn_cast_or_null<DIType>(signature[index]);
-      SmallPtrSet<DIType *,8> seen;
-      while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-        if(!seen.insert(type).second || !derived->getAnnotations().empty()) {type=nullptr;break;}
-        unsigned tag=derived->getTag();
-        if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
-            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
-        type=derived->getBaseType();
-      }
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(type);
-      auto *record=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-          !pointer->getDWARFAddressSpace() ? dyn_cast_or_null<DICompositeType>(pointer->getBaseType()):nullptr;
+      // Resolve the same complete source layout as the access proof. A
+      // typedef is transparent; pointee qualifiers, tags and partial layouts
+      // remain excluded by that shared resolver and the subsequent use walk.
+      auto *record=ebpfos::writableSourceRecordType(*function.getArg(index-1),
+          dyn_cast_or_null<DIType>(signature[index]));
       if(!ordinary || (!plain && (!trusted || !nullable)) || !record || record->isForwardDecl() ||
           record->getTag()!=dwarf::DW_TAG_structure_type || !record->getSizeInBits() ||
           record->getSizeInBits()%8 ||

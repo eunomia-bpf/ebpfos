@@ -45,12 +45,25 @@ N word optional_fill(struct numeric *p,word x) {if(p)__builtin_memset(p,0,sizeof
 N word conditional_fill(struct numeric *p,word x) {if(x)__builtin_memset(p,0,sizeof(*p));return x;}
 N word dynamic_fill(struct numeric *p,word x) {__builtin_memset(p,0,x);return x;}
 N word empty_fill(struct numeric *p,word x) {__builtin_memset(p,0,0);return x;}
+typedef struct node node_alias;
+typedef node_alias node_alias_again;
+N word alias_writer(node_alias_again *p,word x) {p->value=x;return x;}
+N word alias_clear(node_alias *p,word x) {p->next=0;return x;}
+N word alias_optional(node_alias *p,word x) {if(p)p->value=x;return x;}
+N word alias_qualified(const node_alias *p,word x) {((node_alias *)p)->value=x;return x;}
+N word alias_live_pointer(node_alias *p,word x) {p->next=(void *)x;return x;}
+union numbers {word a;unsigned b[2];};
+typedef union numbers number_alias;
+N word union_writer(number_alias *p,word x) {p->a=x;return x;}
+union mixed {word a;struct node *next;};
+N word union_pointer(union mixed *p,word x) {p->next=(void *)x;return x;}
+N word union_partial(union mixed *p,word x) {p->a=(unsigned)x;return x;}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 '''
 (a.out/'source.c').write_text(source)
 run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
-text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record'}
+text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear'}
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
@@ -69,7 +82,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else {'required','after_call','branches','zero_pointer','integer_clear'}),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else selected-{'alias_writer','alias_clear'}),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
