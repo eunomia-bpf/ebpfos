@@ -8,8 +8,17 @@
 struct held_cli {pid_t pid;FILE *input,*output;};
 static pid_t cli_start(int input,int output[2]){
  pid_t child=fork();if(child)return child;
- if(dup2(input,0)<0||dup2(output[1],1)<0)_exit(126);
- close(input);close(output[0]);close(output[1]);
+ /* Either standard descriptor may be available to open/pipe2. Preserve both
+  * sources before overwriting either destination, then let dup2 clear CLOEXEC
+  * on the final descriptors. Closing an original fd 0/1 would close the new
+  * stream; dup2(fd,fd) would instead retain its old CLOEXEC flag. */
+ int saved_input=fcntl(input,F_DUPFD_CLOEXEC,3);
+ int saved_output=fcntl(output[1],F_DUPFD_CLOEXEC,3);
+ if(saved_input<0||saved_output<0||dup2(saved_input,0)<0||dup2(saved_output,1)<0)_exit(126);
+ close(saved_input);close(saved_output);
+ if(input>1)close(input);
+ if(output[0]>1)close(output[0]);
+ if(output[1]>1)close(output[1]);
  execl("/ld.so","/ld.so","--library-path","/","/sqlite3","-batch",NULL);_exit(127);
 }
 static int cli_hold(struct held_cli *client){
