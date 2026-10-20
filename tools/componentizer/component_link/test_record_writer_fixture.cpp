@@ -10,14 +10,23 @@
 #include <llvm/Support/FileSystem.h>
 using namespace llvm;
 int main(int argc,char **argv) {
-  bool records=argc==6 && StringRef(argv[5])=="--record-inputs";
-  if(argc!=5 && !records)return 2;
+  bool records=false,addresses=false;unsigned recordArgument=0;
+  if(argc<5)return 2;
+  for(int i=5;i<argc;++i) {
+    StringRef option(argv[i]);
+    if(option=="--record-inputs")records=true;
+    else if(option=="--address-inputs")addresses=true;
+    else if(option.consume_front("--record-argument=")) {
+      if(option.getAsInteger(10,recordArgument))return 2;
+    } else return 2;
+  }
+  if(records && (addresses || recordArgument))return 2;
   LLVMContext context;SMDiagnostic error;
   auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 3;}
   auto *function=module->getFunction(argv[2]);
   if(!function || function->isDeclaration() || function->arg_empty() ||
-      function->arg_size()>5 || !function->getSubprogram())return 4;
+      function->arg_size()>5 || recordArgument>=function->arg_size() || !function->getSubprogram())return 4;
   auto signature=function->getSubprogram()->getType()->getTypeArray();
   if(signature.size()!=function->arg_size()+1)return 5;
   SmallVector<uint64_t,5> extents(function->arg_size(),0);
@@ -25,14 +34,15 @@ int main(int argc,char **argv) {
   if(records && function->arg_size()>4)return 6; // input word4 carries the NULL mask
   for(unsigned i=0;i<function->arg_size();++i) {
     auto *argument=function->getArg(i);
-    if(argument->getType()->isPointerTy() && (!i || records)) {
-      auto *record=i ? dyn_cast_or_null<DICompositeType>(ebpfos::representationRecord(argument,true)) :
+    if(argument->getType()->isPointerTy() && (i==recordArgument || records)) {
+      auto *record=i!=recordArgument ? dyn_cast_or_null<DICompositeType>(ebpfos::representationRecord(argument,true)) :
           ebpfos::writableSourceRecordType(*argument,dyn_cast_or_null<DIType>(signature[i+1]));
       uint64_t bytes=record ? record->getSizeInBits()/8 : 0;
       if(!bytes || bytes>1024*1024 || storage>1024*1024-((bytes+7)&~uint64_t(7)))return 6;
       extents[i]=bytes;extent+=bytes;storage+=(bytes+7)&~uint64_t(7);
-    } else if(!i || !argument->getType()->isIntegerTy() ||
-        argument->getType()->getIntegerBitWidth()>64)return 8;
+    } else if(i==recordArgument ||
+        (!(argument->getType()->isIntegerTy() && argument->getType()->getIntegerBitWidth()<=64) &&
+         !(addresses && ebpfos::argumentPointerRepresentation(*argument))))return 8;
   }
   auto *result=function->getReturnType();
   // Observe the original pointer result only as address bits. This test
@@ -74,7 +84,10 @@ int main(int argc,char **argv) {
       arguments.push_back(address);offset+=(extents[i]+7)&~uint64_t(7);
     } else {
       auto *address=builder.CreateInBoundsGEP(state,io,{builder.getInt32(0),builder.getInt32(0),builder.getInt32(i)});
-      arguments.push_back(builder.CreateTruncOrBitCast(builder.CreateLoad(word,address),function->getArg(i)->getType()));
+      auto *bits=builder.CreateLoad(word,address);
+      auto *type=function->getArg(i)->getType();
+      arguments.push_back(type->isPointerTy() ? builder.CreateIntToPtr(bits,type) :
+          builder.CreateTruncOrBitCast(bits,type));
     }
   }
   auto *call=builder.CreateCall(function,arguments);call->setCallingConv(function->getCallingConv());

@@ -55,7 +55,7 @@ inline bool addressRepresentationResult(const llvm::Function &function) {
 // Complete mutable output slots can observe loaded
 // address representations; no dereference or unknown escape. Loaded bits can
 // return through the existing scalar result ABI, with source contracts retained.
-inline bool numericPointerRead(llvm::Value &root) {
+static inline bool numericPointerRead(llvm::Value &root) {
   using namespace llvm;
   if (!root.getType()->isPointerTy() || root.getType()->getPointerAddressSpace()) return false;
   SmallVector<Value *, 8> pending{&root};
@@ -140,9 +140,10 @@ inline bool loadedPointerRepresentation(llvm::Value &root) {
 // A source pointer argument used solely for comparisons and full-slot address
 // observations supplies representation bits, not a consumed reference. Every
 // use, including siblings of this derived view, must be closed; source argument
-// annotations remain excluded. The caller keeps its lifetime obligations and
+// annotations remain excluded, except compiler-inferred object roles used
+// solely to recover layout. The caller keeps its lifetime obligations and
 // the destination acquires neither ownership nor a dereference capability.
-inline bool argumentPointerRepresentation(llvm::Value &root) {
+static inline bool argumentPointerRepresentation(llvm::Value &root) {
   using namespace llvm;
   Value *value=&root;
   SmallPtrSet<Value *,16> seen;
@@ -150,7 +151,7 @@ inline bool argumentPointerRepresentation(llvm::Value &root) {
     if(auto *argument=dyn_cast<Argument>(value)) {
       if(argument->hasByValAttr() || argument->hasInAllocaAttr() ||
           argument->hasPreallocatedAttr())return false;
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument)));
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument,false,false,true)));
       return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
           pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
           pointer->getSizeInBits()==64 && numericPointerRead(*argument);

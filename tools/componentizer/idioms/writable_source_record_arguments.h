@@ -241,7 +241,7 @@ inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
   }
   return false;
 }
-inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source,
+static inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source,
     bool optional=false,std::function<bool(llvm::Value *)> defaultObject={},
     bool scalarStorageOnly=false,bool allowNullSlots=false) {
   using namespace llvm;
@@ -340,9 +340,9 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0),true);
       },optional,defaultObject,
       [&](uint64_t offset,uint64_t bytes) {
-        // Read only complete unowned address representations whose actual
-        // users stay numeric. This view cannot authorize pointer writes,
-        // atomics, dereferences or loads from RCU/owned/qualified slots.
+        // Complete unowned address slots can be read numerically or receive
+        // closed incoming address observations. Actual users must stay bits;
+        // this grants no pointer capability, atomic access or owned/RCU slot.
         return scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
       });

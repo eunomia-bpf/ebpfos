@@ -896,9 +896,10 @@ int main(int argc, char **argv) {
     if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();
   for (Function &function : *module)
     component_link::retainSourceParameters(function);
-  if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
+  if (CompiledUnits && Triple(module->getTargetTriple()).isBPF()) {
     component_link::lowerRecordRepresentationReaders(*module);
     component_link::lowerScalarObjectWriters(*module);
+  }
   component_scopes::Analysis effects(*module);
   SmallPtrSet<Function *, 32> privatePointerResults;
   for (Function &function : *module) {

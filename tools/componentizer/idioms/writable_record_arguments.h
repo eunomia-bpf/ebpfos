@@ -117,11 +117,11 @@ inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
 }
 
 template<class ScalarSpan,class PointerSpan,class ForwardView,class NullSlotSpan>
-inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
+static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
                                     PointerSpan pointerSpan,ForwardView forwardView,NullSlotSpan nullSlotSpan,
                                     bool optional=false,
                                     std::function<bool(llvm::Value *)> defaultObject={},
-                                    std::function<bool(uint64_t,uint64_t)> numericReadSpan={}) {
+                                    std::function<bool(uint64_t,uint64_t)> numericRepresentationSpan={}) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
@@ -391,6 +391,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
            argumentPointerRepresentation(*store->getValueOperand()) ||
            incomingAddressCopyValue(*store->getValueOperand()) ||
            mutableAddressCopy(*store->getValueOperand()));
+      // A closed incoming argument can contribute only address bits. Require
+      // a complete unowned slot and all numeric uses of that argument; a live
+      // dereference, explicit ownership, atomic or partial store still fails.
+      bool numericArgumentSlot = store && !store->isAtomic() && scalar->isPointerTy() &&
+          numericRepresentationSpan && writerPointerSlots(range,value,bytes.getFixedValue(),layout,numericRepresentationSpan) &&
+          argumentPointerRepresentation(*store->getValueOperand());
       // Compare a complete unowned address slot as integer bits only when
       // every use stays numeric. A separate read span allows this observation
       // without permitting live pointer stores or checked pointee accesses.
@@ -401,7 +407,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool numericSlotRead=read && !read->isAtomic() && scalar->isIntegerTy() &&
           range.low==range.high &&
           (pointerSpan(offset,bytes.getFixedValue()) ||
-           (numericReadSpan && numericReadSpan(offset,bytes.getFixedValue()))) &&
+           (numericRepresentationSpan && numericRepresentationSpan(offset,bytes.getFixedValue()))) &&
           numericAddressUses(*read);
       auto *exchange=dyn_cast<AtomicRMWInst>(user);
       bool numericExchange=exchange && exchange->getOperation()==AtomicRMWInst::Xchg &&
@@ -418,7 +424,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         bool numericRead=load && !load->isAtomic() && numericPointerRead(*load) &&
             writerPointerSlots(range,value,bytes.getFixedValue(),layout,
                 [&](uint64_t at,uint64_t width) {return pointerSpan(at,width) ||
-                    (numericReadSpan && numericReadSpan(at,width));});
+                    (numericRepresentationSpan && numericRepresentationSpan(at,width));});
         // Only numeric representations can use a bounded slot sequence.
         // A checked pointee-read graph keeps its existing fixed-slot rule.
         bool checkedRead=load && !load->isAtomic() && range.low==range.high &&
@@ -426,7 +432,7 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         auto *userInput=store ? dyn_cast<Argument>(store->getValueOperand()) : nullptr;
         bool userCopy=userInput && userAddressArgument(*userInput) &&
             userAddressStorage(value,userAddressType(scalarArgumentSource(*userInput)));
-        if(!literalSlot && !literalScalar && !copiedSlot && !numericRead && !checkedRead && !userCopy)return false;
+        if(!literalSlot && !literalScalar && !copiedSlot && !numericArgumentSlot && !numericRead && !checkedRead && !userCopy)return false;
       } else if (!literalSlot && !numericSlotRead && !numericExchange && !numericUserCopy && !scalarInterval(range, bytes.getFixedValue(),value)) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
@@ -445,13 +451,13 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
   return writes;
 }
 template<class ScalarSpan,class PointerSpan,class ForwardView>
-inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
+static inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
                                     PointerSpan pointerSpan,ForwardView forwardView) {
   return boundedRecordWriterView(argument,scalarSpan,pointerSpan,forwardView,
       [](uint64_t,uint64_t){return false;});
 }
 template<class ScalarSpan,class PointerSpan>
-inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
+static inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
                                     PointerSpan pointerSpan) {
   return boundedRecordWriterView(argument,scalarSpan,pointerSpan,
       [](llvm::CallBase &,llvm::Use &,int64_t)->llvm::Argument * {return nullptr;});

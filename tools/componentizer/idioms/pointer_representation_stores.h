@@ -56,7 +56,7 @@ inline bool localPointerRepresentationStorage(llvm::Value &address) {
 // An ordinary full-slot copy observes address bits, without establishing an
 // owned reference or pointee access. Only declared mutable, unannotated output
 // pointer slots qualify; the stock verifier still checks actual writable bytes.
-inline bool pointerRepresentationStorage(llvm::Value *address) {
+static inline bool pointerRepresentationStorage(llvm::Value *address) {
   using namespace llvm;
   if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())return false;
   auto *instruction=dyn_cast<Instruction>(address);
@@ -71,8 +71,9 @@ inline bool pointerRepresentationStorage(llvm::Value *address) {
   if(!argument || argument->hasByValAttr() || argument->hasInAllocaAttr() ||
       argument->hasPreallocatedAttr())return false;
   // arg:nonnull constrains the output address, not its slot ownership.
-  // Keep checking the exact unannotated source fields after ABI recovery.
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument, false, true)));
+  // Recover compiler-inferred object roles for layout only. Keep checking
+  // exact unannotated source fields; this supplies no writable capability.
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument, false, true, true)));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
       !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
       pointer->getSizeInBits()!=64)return false;
@@ -84,7 +85,7 @@ inline bool pointerRepresentationStorage(llvm::Value *address) {
         return pointerSourceSpan(pointer->getBaseType(),offset,bytes,8);
       });
 }
-inline bool pointerRepresentationStore(llvm::StoreInst &store) {
+static inline bool pointerRepresentationStore(llvm::StoreInst &store) {
   auto *value=store.getValueOperand();
   return !store.isAtomic() && value->getType()->isPointerTy() &&
       !value->getType()->getPointerAddressSpace() &&

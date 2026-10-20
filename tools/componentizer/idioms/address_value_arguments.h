@@ -52,7 +52,7 @@ inline bool unusedAddressArgument(llvm::Argument &argument) {
 // Hashing and comparing an incoming address consumes its representation, even
 // when the hash indexes a different object. Close every pointer use: no
 // dereference, reconstructed pointer, escaped call or acquired memory authority.
-inline bool numericAddressArgument(llvm::Argument &argument) {
+static inline bool numericAddressArgument(llvm::Argument &argument) {
   using namespace llvm;
   SmallVector<Value *, 8> pending{&argument}; SmallPtrSet<Value *, 16> seen;
   bool observed = false;
@@ -331,7 +331,7 @@ inline bool nullableReadOffsets(llvm::Argument &argument, llvm::DominatorTree &d
   return false;
 }
 
-inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false,
+static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOnly = false,
                                            llvm::Function *only = nullptr,
                                            llvm::ArrayRef<unsigned> zeroExtentInputs = {}) {
   using namespace llvm;
@@ -604,6 +604,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
         eligible &= variable->getType() == signature[argument.getArgNo() + 1];
         auto *annotations = variable->getAnnotations().get();
         if (!annotations) return;
+        // Inferred object roles can outlive preparation of a closed numeric
+        // address argument. Recheck all uses and the exact source profile;
+        // only its representation crosses the existing address-word ABI.
+        if(numeric && argumentPointerRepresentation(argument) &&
+            scalarArgumentSource(argument,false,false,true)==signature[argument.getArgNo()+1])return;
         for (const MDOperand &metadata : annotations->operands()) {
           auto *annotation = dyn_cast_or_null<MDNode>(metadata.get());
           auto *kind = annotation && annotation->getNumOperands() == 2 ?
