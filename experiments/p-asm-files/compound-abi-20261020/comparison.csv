@@ -1,0 +1,87 @@
+kind,id,function,metric,before,after,delta,closure_blocker,detail
+root,41,initcall_debug_enable,first_stop,ABI mismatch: trace_initcall_finish_cb,ABI mismatch: trace_initcall_finish_cb,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,301,perf_ibs_fetch_init,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,302,perf_ibs_op_init,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: ibs_caps,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,303,perf_ibs_init,first_stop,ABI mismatch: perf_ibs_check_period,ABI mismatch: perf_ibs_check_period,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,328,forward_event_to_ibs,first_stop,ABI mismatch: perf_ibs_check_period,ABI mismatch: perf_ibs_check_period,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,329,__initstub__kmod_msr__421_243_msr_init6,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,567,knc_pmu_init,first_stop,ABI mismatch: x86_get_event_constraints,ABI mismatch: x86_get_event_constraints,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,646,__initstub__kmod_pt__457_1893_pt_init3,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,782,gp_user_force_sig_segv,first_stop,ABI mismatch: __probestub_mmap_lock_start_locking,duplicate state needs binding: init_task,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,1071,__x64_sys_mmap,first_stop,ABI mismatch: __probestub_mmap_lock_acquire_returned,duplicate state needs binding: init_user_ns,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,1074,__initstub__kmod_ksysfs__325_401_boot_params_ksysfs_init3,first_stop,ABI mismatch: boot_params_data_read,ABI mismatch: boot_params_data_read,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,1437,update_regset_xstate_info,first_stop,ABI mismatch: genregs_get,ABI mismatch: genregs_get,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,1438,task_user_regset_view,first_stop,ABI mismatch: genregs_get,ABI mismatch: genregs_get,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,2132,assign_irq_vector_any_locked,first_stop,ABI mismatch: __probestub_vector_alloc,duplicate state needs binding: __cpu_online_mask,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,2436,bad_area_access_error,first_stop,ABI mismatch: __probestub_mmap_lock_released,libbpf: failed to find BTF for extern '__do_trace_mmap_lock_released' [333] section: -2,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,3051,__initstub__kmod_resource__451_2204_iomem_init_inode5,first_stop,ABI mismatch: simple_statfs,ABI mismatch: simple_statfs,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,3053,iomem_fs_init_fs_context,first_stop,ABI mismatch: simple_statfs,ABI mismatch: simple_statfs,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,3646,__initstub__kmod_params__459_960_param_sysfs_init4,first_stop,ABI mismatch: uevent_filter,ABI mismatch: uevent_filter,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,3647,param_sysfs_init,first_stop,ABI mismatch: uevent_filter,ABI mismatch: uevent_filter,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4382,sched_set_stop_task,first_stop,ABI mismatch: balance_rt,ABI mismatch: balance_rt,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4420,__setscheduler_class,first_stop,ABI mismatch: balance_dl,ABI mismatch: balance_dl,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4461,yield_task_fair,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4462,yield_to_task_fair,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4464,pick_task_fair,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4482,update_curr_fair,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4526,fair_server_init,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4527,fair_server_pick_task,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4637,yield_task_dl,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4641,put_prev_task_dl,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4650,task_tick_dl,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4654,get_prio_dl,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4656,update_curr_dl,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4693,dl_server_update_idle,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4694,dl_server_update,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4749,put_prev_task_idle,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4752,task_tick_idle,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4755,update_curr_idle,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,4803,init_wait_var_entry,first_stop,ABI mismatch: var_wake_function,ABI mismatch: var_wake_function,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,5116,__initstub__kmod_qos__547_540_cpu_latency_qos_init7,first_stop,ABI mismatch: cpu_latency_qos_read,ABI mismatch: cpu_latency_qos_read,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,5117,cpu_latency_qos_init,first_stop,ABI mismatch: cpu_latency_qos_read,ABI mismatch: cpu_latency_qos_read,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,5590,unregister_irq_proc,first_stop,ABI mismatch: proc_misc_d_delete,ABI mismatch: proc_misc_d_delete,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,5591,unregister_handler_proc,first_stop,ABI mismatch: proc_misc_d_delete,ABI mismatch: proc_misc_d_delete,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6354,hrtimer_sleeper_start_expires,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6390,schedule_hrtimeout_range,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6391,schedule_hrtimeout,first_stop,ABI mismatch: __probestub_hrtimer_start,duplicate state needs binding: __tracepoint_hrtimer_start,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6758,kallsyms_open,first_stop,ABI mismatch: s_next,ABI mismatch: s_next,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6764,__initstub__kmod_kallsyms__554_880_bpf_ksym_iter_register7,first_stop,ABI mismatch: bpf_iter_ksym_seq_stop,ABI mismatch: bpf_iter_ksym_seq_stop,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6792,cpu_stop_create,first_stop,ABI mismatch: balance_rt,ABI mismatch: balance_rt,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,6964,ftrace_free_init_mem,first_stop,ABI mismatch: ftrace_free_mem,ABI mismatch: ftrace_free_mem,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7107,ring_buffer_meta_seq_init,first_stop,ABI mismatch: rbm_start,ABI mismatch: rbm_start,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7301,show_traces_open,first_stop,ABI mismatch: t_next.7629,ABI mismatch: t_next.7629,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7559,tracing_saved_cmdlines_open,first_stop,ABI mismatch: saved_cmdlines_next,ABI mismatch: saved_cmdlines_next,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7766,ftrace_event_show_triggers_open,first_stop,ABI mismatch: t_next.8193,ABI mismatch: t_next.8193,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7772,ftrace_event_show_filters_open,first_stop,ABI mismatch: t_next.8193,ABI mismatch: t_next.8193,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7784,ftrace_event_avail_open,first_stop,ABI mismatch: t_next.8193,ABI mismatch: t_next.8193,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7959,__initstub__kmod_bpf_trace__845_3404_bpf_trace_kfuncs_init7,first_stop,ABI mismatch: bpf_session_filter,ABI mismatch: bpf_session_filter,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,7960,bpf_trace_kfuncs_init,first_stop,ABI mismatch: bpf_session_filter,ABI mismatch: bpf_session_filter,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8133,__initstub__kmod_trace_dynevent__428_287_init_dynamic_event5,first_stop,ABI mismatch: dyn_event_seq_next,ABI mismatch: dyn_event_seq_next,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8134,init_dynamic_event,first_stop,ABI mismatch: dyn_event_seq_next,ABI mismatch: dyn_event_seq_next,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8608,mark_chain_precision,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8670,prepare_func_exit,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8700,get_constant_map_key,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8705,check_mem_size_reg,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8710,record_func_key,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8719,update_loop_inline_state,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8734,loop_flag_is_zero,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8770,check_kfunc_mem_size_reg,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8789,check_stack_write,first_stop,ABI mismatch: verbose,ABI mismatch: verbose,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8824,bpf_mkobj_ops,first_stop,ABI mismatch: inode_init_owner,ABI mismatch: inode_init_owner,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8828,bpf_mkdir,first_stop,ABI mismatch: bpf_symlink,ABI mismatch: bpf_symlink,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8836,bpf_mkmap,first_stop,ABI mismatch: bpffs_map_open,ABI mismatch: bpffs_map_open,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8837,bpf_mklink,first_stop,ABI mismatch: bpf_iter_link_replace,ABI mismatch: bpf_iter_link_replace,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8838,bpf_mkprog,first_stop,ABI mismatch: inode_init_owner,ABI mismatch: inode_init_owner,0,uncompiled_callee,admitted_before=false;admitted_after=false
+root,8851,bpf_copy_from_user_task_str,first_stop,ABI mismatch: __probestub_mmap_lock_start_locking,duplicate state needs binding: __tracepoint_mmap_lock_start_locking,1,uncompiled_callee,admitted_before=false;admitted_after=false
+root,9153,task_vma_seq_start,first_stop,ABI mismatch: __probestub_mmap_lock_released,duplicate state needs binding: init_task,1,uncompiled_callee,admitted_before=false;admitted_after=false
+summary,,,captured_ABI_refused_roots,75,46,-29,,All remaining ABI refusals in the prior 123-root matched replay; not all image entry refusals.
+summary,,,largest_ABI_symbol_hrtimer_start,23,0,-23,,__probestub_hrtimer_start
+summary,,,new_state_binding_stops,0,28,28,,
+summary,,,new_KVM_load_attempts,0,1,1,,"libbpf unresolved import; verifier not reached; canonical 2d3e88d9f image, BPF_MAX_SUBPROGS=2048 versus upstream 256."
+summary,,,matched_admitted_roots,0,0,0,,Observed whole-image admission delta +0; absolute image admission headline pending WK.
+summary,,,matched_complete_closures,0,0,0,,All 75 source closures retain uncompiled_callee; observed whole-image closure delta +0; absolute headline pending WK.
+summary,,,original_image_compiled_functions,15323,15323,0,,Frozen 20965 original image bodies; no source compilation changes in this linker step.
+summary,,,compiler_controls,,110,,,36 new compound controls plus 74 existing callback/packet controls.
+summary,,,native_host_differential_pairs,,12593,,,"3341 new plus 9252 existing; host diagnostics, not eBPF execution."
+summary,,,host_composition_checks,,1542,,,514 new plus 1028 existing; argument-producing effects retained.
+summary,,,new_positive_shapes_rejected_by_baseline,13,0,-13,,13 candidate positive shapes; LLVM verifier and BPF object generation pass; provider instructions compare unchanged in these controls.

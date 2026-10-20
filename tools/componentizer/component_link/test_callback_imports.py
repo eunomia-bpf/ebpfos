@@ -56,26 +56,29 @@ def case(count,pointers,width=64,mode='forward'):
  shim='unsigned long invoke(void *f, void *p, unsigned long x) { return ((unsigned long (*)('+', '.join(ctypes)+'))f)('+', '.join(args)+'); }\n'
  return caller,provider,original,shim
 
-def packet_case(registers):
- caller,provider,original,_=case(4,{0,2})
- header='!12 = !{!4, !10, !4, !10, !4}'
+def packet_case(registers,width=64):
+ caller,provider,original,_=case(4,{0,2},width)
+ scalar='!4' if width==64 else '!5';word='i'+str(width)
+ header='!12 = !{!4, !10, '+scalar+', !10, '+scalar+'}'
  source=['!4']*6
- for physical,logical in enumerate(registers):source[logical]='!10' if physical in {0,2} else '!4'
+ for physical,logical in enumerate(registers):source[logical]='!10' if physical in {0,2} else scalar
  descriptor='r'+''.join(str(i)+',' for i in registers)+';'+''.join(str(i)+':i64;' for i in range(6) if i not in registers)
- extra='\n!20 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)\n!21 = !DISubroutineType(types: !22)\n!22 = !{!4, !10, !4, !10, !4, !20}\n'
+ extra='\n!20 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)\n!21 = !DISubroutineType(types: !22)\n!22 = !{!4, !10, '+scalar+', !10, '+scalar+', !20}\n'
  def transform(text):
   text=text.replace(header,'!12 = !{!4, '+', '.join(source)+'}')
-  text=text.replace('!17 = !{!4, !6, !4, !6, !4}', '!17 = !{!4, !6, !4, !6, !4, !20}')
-  text=text.replace('!17 = !{!4, !10, !4, !10, !4}', '!17 = !{!4, !10, !4, !10, !4, !20}')
+  for pointer in ['!6','!10']:
+   old='!17 = !{!4, '+pointer+', '+scalar+', '+pointer+', '+scalar+'}'
+   text=text.replace(old,old[:-1]+', !20}')
   text=text.replace(' !ebpfos.source.value-abi !13',' !ebpfos.source.value-abi !13 !ebpfos.source.transport-abi !13')
-  text=text.replace('i64 %a3)', 'i64 %a3, ptr %tail) "ebpfos.scalar-tail"="'+descriptor+'"')
+  text=text.replace(word+' %a3)',word+' %a3, ptr %tail) "ebpfos.scalar-tail"="'+descriptor+'"')
   text=text.replace(' %sum0 =', ' %tailvalue = load volatile i64, ptr %tail\n %sum0 =')
   text=text.replace('ret i64 %sum2', ' %result = add i64 %sum2, %tailvalue\n ret i64 %result')
   return text+extra
  provider=transform(provider);original=transform(original)
  caller=transform(caller).replace('type: !11, flags: DIFlagPrototyped, spFlags: 0)', 'type: !21, flags: DIFlagPrototyped, spFlags: 0)')
- caller=caller.replace('i64 @provider(ptr, i64, ptr, i64)', 'i64 @provider(ptr, i64, ptr, i64, ptr) "ebpfos.scalar-tail"="'+descriptor+'"')
- shim='unsigned long invoke(void *f, void *p, unsigned long x) { unsigned long tail[2]={x^73UL, x}; return ((unsigned long (*)(void *,unsigned long,void *,unsigned long,void *))f)(p,x^2UL,p,x^4UL,tail); }\n'
+ caller=caller.replace('i64 @provider(ptr, '+word+', ptr, '+word+')', 'i64 @provider(ptr, '+word+', ptr, '+word+', ptr) "ebpfos.scalar-tail"="'+descriptor+'"')
+ ctype='unsigned long'if width==64 else'unsigned int'
+ shim='unsigned long invoke(void *f, void *p, unsigned long x) { unsigned long tail[2]={x^73UL, x}; return ((unsigned long (*)(void *,'+ctype+',void *,'+ctype+',void *))f)(p,x^2UL,p,x^4UL,tail); }\n'
  return caller,provider,original,shim
 
 def main():

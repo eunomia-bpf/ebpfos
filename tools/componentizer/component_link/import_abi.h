@@ -344,8 +344,14 @@ namespace component_link::compiled_import {
 // An explicit native replacement may use this only after resolving the
 // declaration to a real compiled definition; ordinary native imports exclude it.
 static bool normalizeArgumentExtensions(Function &declaration,const Function &provider,
-                                       bool replaceNative=false) {
- if(declaration.getFunctionType()!=provider.getFunctionType() ||
+                                       bool replaceNative=false,bool unusedPointers=false) {
+ // A separately erased, unobserved pointer can coexist with an unchanged
+ // narrow scalar input. Compose these proofs only for compiled definitions;
+ // the pointer proof and full callback/source checks still run at the join.
+ if((declaration.getFunctionType()!=provider.getFunctionType() &&
+     (!unusedPointers || replaceNative || provider.getSection()==".ksyms" ||
+      (!unusedPointerDifferences(declaration,provider) &&
+       !unusedPointerDifferences(declaration,provider,true)))) ||
     declaration.isVarArg() || provider.hasLocalLinkage() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
@@ -395,9 +401,9 @@ inline Function *adapt(Function &declaration,Function &provider) {
     declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail"))
   return repackPacketArguments(declaration,provider);
  if(!complete)return nullptr;
- if(normalizeArgumentExtensions(declaration,provider))return &declaration;
- if(declaration.getFunctionType()==provider.getFunctionType() ||
-    !component_link::sameUnitSourceTypes(declaration,provider))return nullptr;
+ bool normalized=normalizeArgumentExtensions(declaration,provider,false,true);
+ if(declaration.getFunctionType()==provider.getFunctionType())return normalized?&declaration:nullptr;
+ if(!component_link::sameUnitSourceTypes(declaration,provider))return nullptr;
  if(restoreUnusedPointerDefinition(declaration,provider))return &declaration;
  if((!unusedPointerArguments(declaration,provider) && !restoredPointerArguments(declaration,provider)) ||
     !sameRegisterABI(declaration,provider))return nullptr;
