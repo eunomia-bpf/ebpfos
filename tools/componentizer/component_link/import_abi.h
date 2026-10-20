@@ -336,6 +336,7 @@ static Function *bindDiscardedResult(Function &old,const Function &provider)
 } // namespace component_link::compiled_import
 #include "packet_import.h"
 #include "symbol_result_import.h"
+#include "packet_result_import.h"
 namespace component_link::compiled_import {
 // Independently checked BPF globals accept unconstrained scalar registers.
 // finalizeSubprograms removes native caller-extension preconditions from their
@@ -396,6 +397,8 @@ inline Function *adapt(Function &declaration,Function &provider) {
     declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF()))return nullptr;
+ if(complete)
+  if(auto *result=bindPacketResult(declaration,provider))return result;
  if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
   return restorePacketArguments(declaration,provider);
  if(provider.hasFnAttribute("ebpfos.scalar-tail") &&

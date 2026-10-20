@@ -3,6 +3,7 @@
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
 #include "finite_result_globals.h"
+#include "scalar_source_bits.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -152,6 +153,13 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
     // this result convention too. Keep such interfaces on their source result
     // ABI until both adaptations can be composed for address-bearing callers.
     bool symbolInputs=resultSignature->getTypeArray().size()==old->arg_size()+1;
+    bool scalarPacket=compiled && old->hasFnAttribute("ebpfos.scalar-tail") &&
+        resultSignature->getTypeArray().size()>1;
+    if(scalarPacket)
+      for(unsigned i=1;i<resultSignature->getTypeArray().size();++i) {
+        auto width=scalarSourceWidth(dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[i]));
+        scalarPacket&=width && width<=64;
+      }
     if(compiled && symbolInputs)
       for(Argument &argument:old->args()) {
         auto *source=dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[argument.getArgNo()+1]);
@@ -165,6 +173,9 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
         // promotion changes the callable input interface and needs restoration.
         symbolInputs&=source && ((source->getTag()==dwarf::DW_TAG_pointer_type)==argument.getType()->isPointerTy());
       }
+    // A packet carrying only source scalars changes their transport, not
+    // their address role. The ordinary importer still checks its exact layout.
+    symbolInputs|=scalarPacket;
     SmallVector<CallInst *,8> calls;
     bool closed=true;
     for(Use &use:old->uses()) {
