@@ -20,9 +20,10 @@ int main(int argc,char **argv) {
   module->setTargetTriple(reference->getTargetTriple());module->setDataLayout(reference->getDataLayout());
   std::error_code error;raw_fd_ostream out(argv[4],error,sys::fs::OF_None);if(error)return 5;WriteBitcodeToFile(*module,out);return 0;
  }
+ bool pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  bool writes=argc==5 && std::string(argv[4])=="--owned-writes";
  bool owned=writes || (argc==5 && std::string(argv[4])=="--owned-memory");
- if(argc!=4 && !owned)return 2;
+ if(argc!=4 && !owned && !pureVoid)return 2;
  std::ifstream inputs(argv[1]);std::ofstream report(std::string(argv[3])+"/eligibility.csv");
  std::ofstream contracts(std::string(argv[3])+"/owned-inputs.csv");contracts<<"function,argument,bytes,alignment\n";
  report<<"function,reason\n";std::string line;
@@ -34,7 +35,10 @@ int main(int argc,char **argv) {
   if(!function || function->isDeclaration())reason="no source body";
   else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes);}
   else if(!function->doesNotAccessMemory())reason="needs owned memory or execution context; outside pure-body protocol";
-  if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !(writes && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
+  if(pureVoid && function && reason.empty() && !function->getReturnType()->isVoidTy())reason="non-void body; measured by separate protocol";
+  if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !((writes || pureVoid) && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
+  if(pureVoid && function && reason.empty())for(auto &arg:function->args())if(arg.getType()->isPointerTy() &&
+    (arg.hasNonNullAttr() || arg.getDereferenceableBytes() || arg.hasAttribute(Attribute::ByVal) || arg.hasAttribute(Attribute::StructRet) || arg.hasAttribute(Attribute::InAlloca) || arg.hasAttribute(Attribute::ByRef) || arg.hasAttribute(Attribute::Preallocated))) reason="unused pointer requires allocated object; outside NULL-word protocol";
   if(function && reason.empty()) {
    for(auto &arg:function->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))reason="unsupported value argument";
    for(auto &block:*function)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())reason="assembly needs separate execution-context protocol";

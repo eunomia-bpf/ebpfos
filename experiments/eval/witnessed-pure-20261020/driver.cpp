@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false;
 #include <set>
 #include <string>
 #include <vector>
@@ -129,10 +129,11 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  return root;
 }
 int main(int argc,char **argv) {
+ pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";
  ownedMemory=ownedWrites || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
- if(argc!=4 && !ownedMemory && !signalInputs)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
+ if(argc!=4 && !ownedMemory && !signalInputs && !pureVoid)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
  if(!module){diagnostic.print(argv[0],errs());return 3;}
  std::ifstream names(argv[2]);std::ofstream manifest(std::string(argv[3])+"/manifest.csv");
  manifest<<"id,function,entry,status,reason\n";std::string name;unsigned id=0;
@@ -142,7 +143,10 @@ int main(int argc,char **argv) {
   if(!source || source->isDeclaration())error="no source body";
   else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites);}
   else if(!source->doesNotAccessMemory())error="needs owned memory or execution context; outside this pure-body protocol";
-  if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !(ownedWrites && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
+  if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
+  if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !((ownedWrites || pureVoid) && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
+  if(pureVoid && source && error.empty())for(auto &arg:source->args())if(arg.getType()->isPointerTy() &&
+    (arg.hasNonNullAttr() || arg.getDereferenceableBytes() || arg.hasAttribute(Attribute::ByVal) || arg.hasAttribute(Attribute::StructRet) || arg.hasAttribute(Attribute::InAlloca) || arg.hasAttribute(Attribute::ByRef) || arg.hasAttribute(Attribute::Preallocated))) error="unused pointer requires allocated object; outside NULL-word protocol";
   if(source && error.empty())for(auto &arg:source->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))error="unsupported value argument";
   if(error.empty())for(auto &block:*source)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())error="assembly needs a separate execution-context protocol";
   auto entry="wk_cost_"+std::to_string(id);

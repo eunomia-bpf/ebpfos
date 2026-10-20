@@ -94,3 +94,20 @@ inline application,min_64MiB_gain_unchanged_percent,3.05,,rt_sha_apply; sha256_b
 inline application,max_64MiB_gain_unchanged_percent,4.19,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
 inline application,gain_rule_qualified_repeats,0,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
 inline application,retention_decisions,0,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+witnessed void,current_unique_witnessed_priced,12,,task_tick_stop,results/wk-witnessed-void-20261020-01
+witnessed void,additional_common_priced,1,,task_tick_stop,results/wk-witnessed-void-20261020-01
+witnessed void,matched_timed_requests,65536,,task_tick_stop,results/wk-witnessed-void-20261020-01
+witnessed void,min_paired_native_ratio,1.355,,task_tick_stop,results/wk-witnessed-void-20261020-01
+witnessed void,max_paired_native_ratio,1.475,,task_tick_stop,results/wk-witnessed-void-20261020-01
+witnessed void,stock_JIT_source_calls,1,,task_tick_stop,results/wk-witnessed-void-20261020-01
+witnessed void,supplemental_JIT_KVM_boots,3,,task_tick_stop,results/wk-witnessed-void-20261020-01
+backend policies,compiled_policies,6,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,distinct_objects,4,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,fresh_probe_KVM_boots,4,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,direct_admission_only_KVM_boots,1,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,fully_validated_digests,214,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,rejected_distinct_objects,2,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,fresh_admitted_distinct_objects,1,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,min_gain_original_percent,-12.33,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,max_gain_original_percent,-10.24,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01
+backend policies,new_retention_decisions,0,,basic; pbqp; schedule,results/wk-sha-backend-search-20261020-01

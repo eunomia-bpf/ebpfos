@@ -977,6 +977,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [JIT inspection section contents](lessons/objcopy-section-flags-lost-contents.md) — Measurement: explicit objcopy flags can drop captured instruction bytes; preserve contents before interpreting missing calls.
+
 - [Opaque fentry argument observations](lessons/opaque-fentry-argument-observation.md) — A working count-only probe did not authorize direct access to an incomplete argument; a checked stock helper supplied the counted-only observation.
 
 - [Differential request words were mislabeled as call arguments](lessons/differential-request-words-versus-call-arguments.md) — An extract shifted names across transport words and omitted caller masks, misdescribing the domain of a matching four-argument comparison.
