@@ -74,7 +74,11 @@ static int interval_views(int oldfd,int newfd,uint64_t*oldshared,uint64_t*oldrea
  }
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%llu,%llu,%llu,%u,%u\n",sequence,slot,getpid(),getpgrp(),getuid(),(unsigned long long)oldst.st_dev,(unsigned long long)oldst.st_ino,(unsigned long long)newst.st_ino,checks,errors);
  int log=open("/output/interval-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 211;
- if(munmap(base,16384)||munmap(all,4096))return 212;return errors?213:0;
+ if(munmap(base,16384)||munmap(all,4096))return 212;
+#ifdef RT_INTERVAL_NEXT
+ if(!errors){int rc=RT_INTERVAL_NEXT(oldfd,newfd,oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);if(rc)return rc;}
+#endif
+ return errors?213:0;
 }
 #undef INTERVAL_CHECK
 static int audit_interval(void)
