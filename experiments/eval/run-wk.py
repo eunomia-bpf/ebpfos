@@ -20,10 +20,11 @@ def main():
  steps.append(('native-baselines','native-baselines-20261020'))
  steps.append(('agent-native-future','agent-native-future-20261020'))
  steps.append(('witnessed-constants','witnessed-constants-20261020'))
+ steps.append(('witnessed-sparse','witnessed-sparse-20261020'))
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-constants':command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--jobs',str(a.jobs)]
+  if label in ('witnessed-constants','witnessed-sparse'):command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--jobs',str(a.jobs)]
   elif label == 'agent-native-future':command+=['--source-run',str(a.out.resolve()/'application'),'--candidate-run',str(a.out.resolve()/'owned-inline'),'--search-run',str(a.out.resolve()/'agent-sha-cost')]
   elif label == 'native-baselines':command+=['--source-run',str(a.out.resolve()/'agent-sha-cost')]
   elif label == 'agent-sha-cost':command+=['--compiler',str(compiler.resolve()),'--jobs',str(min(a.jobs,4)),'--source-run',str(a.out.resolve()/'application'),'--fallback-run',str(a.out.resolve()/'owned-inline')]

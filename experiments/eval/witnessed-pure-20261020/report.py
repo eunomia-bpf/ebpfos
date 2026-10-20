@@ -7,7 +7,7 @@ def records(raw,name):
  with gzip.open(raw/(name+'.gz'),'rt')as stream:return list(csv.DictReader(stream))
 def report(raw,prior_runs=(),import_check=None,report_dir=None):
  destination=Path(report_dir)if report_dir else HERE;destination.mkdir(parents=True,exist_ok=True)
- context=json.loads(gzip.decompress((raw/'context.json.gz').read_bytes()));pure_void=context.get('fixture')=='pure-void';writes=context.get('fixture')=='owned-writes';owned=writes or context.get('fixture')=='owned-readonly';signal=context.get('fixture')=='signal-classification'
+ context=json.loads(gzip.decompress((raw/'context.json.gz').read_bytes()));pure_void=context.get('fixture')=='pure-void';writes=context.get('fixture')=='owned-writes';owned=writes or context.get('fixture')in ('owned-readonly','owned-sparse-readonly');signal=context.get('fixture')=='signal-classification'
  maximum=context.get('max_count',1024);replays=context.get('replays',256);counts=(maximum//16,maximum//4,maximum);difference=maximum-maximum//4
  manifest=records(raw,'manifest.csv');rows=[];prices=[];common=[];matched=0;repeated=0;boundary_matched=0;return_classes=set();source_slots={};calls_retained={}
  for item in manifest:

@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false;
 static unsigned maxCount=1024;
 #include <set>
 #include <string>
@@ -77,7 +77,13 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  auto *loop=BasicBlock::Create(c,"loop",root),*done=BasicBlock::Create(c,"done",root),*bad=BasicBlock::Create(c,"invalid",root);
  b.SetInsertPoint(entry);auto *request=root->getArg(0);
  std::map<unsigned,OwnedInput> footprints;std::map<unsigned,Value *> buffers;
- if(ownedMemory){if(!ownedInputs(source,footprints,ownedWrites).empty())return nullptr;for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}}
+ if(ownedMemory){
+  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs).empty())return nullptr;
+  if(sparseInputs){
+   unsigned bytes=0,alignment=1;for(auto &item:footprints){bytes=std::max(bytes,item.second.bytes);alignment=std::max(alignment,item.second.alignment);}
+   auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),bytes));buffer->setAlignment(Align(alignment));for(auto &item:footprints)buffers[item.first]=buffer;
+  }else for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}
+ }
  auto field=[&](unsigned i){return b.CreateStructGEP(record,request,i);};
  auto *count=b.CreateLoad(b.getInt32Ty(),field(0)),*seed=b.CreateLoad(b.getInt32Ty(),field(1));
  Value *clock=native?module.getOrInsertFunction("wk_native_clock",FunctionType::get(b.getInt64Ty(),false)).getCallee():ConstantExpr::getIntToPtr(b.getInt64(5),b.getPtrTy());
@@ -90,9 +96,17 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  b.SetInsertPoint(loop);auto *index=b.CreatePHI(b.getInt32Ty(),2);index->addIncoming(b.getInt32(0),check);
  auto *sum=b.CreatePHI(b.getInt64Ty(),2);sum->addIncoming(b.getInt64(0),check);
  auto *mixed=b.CreateAdd(seed,b.CreateMul(index,b.getInt32(1664525)));
+ if(sparseInputs){
+  std::set<unsigned> bytes;for(auto &item:footprints)bytes.insert(item.second.readBytes.begin(),item.second.readBytes.end());
+  // Read-only arguments may alias. Initialize exactly the bytes read by the
+  // unchanged body, including a zero-input branch, in one owned stack object.
+  auto *value=b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(mixed,b.getInt32(3)),b.getInt32(0)),b.getInt32(0),mixed);
+  for(unsigned byte:bytes)b.CreateStore(b.CreateTrunc(b.CreateLShr(value,b.getInt32((byte%4)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers.begin()->second,b.getInt32(byte)));
+ }
  std::vector<Value *> args;for(unsigned i=0;i<source.arg_size();++i) {
   auto *word=b.CreateAdd(mixed,b.getInt32(i*1013904223U));
   if(buffers.count(i)) {
+   if(sparseInputs){args.push_back(buffers[i]);continue;}
    // Repeat seed-derived bytes; unsigned comparisons include equal inputs
    // when the seed's low two bits are zero. No native kernel pointers.
    auto *value=b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(mixed,b.getInt32(3)),b.getInt32(0)),mixed,word);
@@ -133,7 +147,8 @@ int main(int argc,char **argv) {
  if(argc>4 && std::string(argv[argc-1])=="--scale-counts") {maxCount=16384;--argc;}
  pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";
- ownedMemory=ownedWrites || (argc==5 && std::string(argv[4])=="--owned-memory");
+ sparseInputs=argc==5 && std::string(argv[4])=="--owned-sparse";
+ ownedMemory=ownedWrites || sparseInputs || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
  if(argc!=4 && !ownedMemory && !signalInputs && !pureVoid)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
  if(!module){diagnostic.print(argv[0],errs());return 3;}
@@ -143,7 +158,7 @@ int main(int argc,char **argv) {
  while(std::getline(names,name)) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
-  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites);}
+  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs);}
   else if(!pureFixtureBody(*source))error="needs owned memory or execution context; outside this pure-body protocol";
   if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
   if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !((ownedWrites || pureVoid) && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";

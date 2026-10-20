@@ -21,7 +21,8 @@ int main(int argc,char **argv) {
  bool scale=argc>2 && std::string(argv[argc-1])=="--scale-counts";
  if(scale)--argc;
  bool writes=argc==3 && std::string(argv[2])=="owned-writes";
- if(argc!=2 && !writes)return 2;bool compiled=std::string(argv[1])=="compiled";
+ bool sparse=argc==3 && std::string(argv[2])=="owned-sparse";
+ if(argc!=2 && !writes && !sparse)return 2;bool compiled=std::string(argv[1])=="compiled";
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))fail("affinity");
  {std::ofstream clock("/sys/devices/system/clocksource/clocksource0/current_clocksource");clock<<"hpet";if(!clock)fail("select HPET");}
  usleep(2000000);std::string clock;
@@ -51,7 +52,7 @@ int main(int argc,char **argv) {
    if(rc || options.retval){fprintf(stderr,"BPF request id=%u rc=%d retval=%u errno=%d\n",item.id,rc,options.retval,errno);fail("BPF request");}
   }else if(wk_scalar_native_invoke(item.id,&request))fail("native request");
  };
- bool owned=writes;for(auto &item:items)if(item.function=="gid_cmp" && item.status=="ready")owned=true;
+ bool owned=writes || sparse;for(auto &item:items)if(item.function=="gid_cmp" && item.status=="ready")owned=true;
  bool signal=items.size()==1 && items[0].function=="siginfo_layout";
  if(owned || signal) {
   std::ofstream checks("/output/correctness.csv");checks<<"id,function,seed,result\n";

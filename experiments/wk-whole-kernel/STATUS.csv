@@ -49,3 +49,14 @@ witnessed constant calls,new_witnessed_functions,4,,,results/wk-witnessed-consta
 witnessed constant calls,total_witnessed_functions,16,,,results/wk-witnessed-constants-20261020-01
 witnessed constant calls,timing_KVM_boots,8,,,results/wk-witnessed-constants-20261020-01
 witnessed constant calls,call_readback_KVM_boots,4,,,results/wk-witnessed-constants-20261020-01
+witnessed sparse calls,new_priced_names,1,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,cumulative_priced_names,17,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,witnessed_denominator,279,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,timing_KVM_boots,8,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,call_readback_KVM_boots,1,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,timed_requests,65536,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,boundary_checks,256,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,refused_16384_call_copies,2,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,min_ratio_native,1.485180375995032,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,max_ratio_native,1.6682564597923206,,,results/wk-witnessed-sparse-20261020-01
+witnessed sparse calls,priced_names_at_16384,11,,,results/wk-witnessed-sparse-20261020-01
