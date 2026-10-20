@@ -66,9 +66,10 @@ def report(raw,destination):
  for metric,value in [('orphan_participants',participants),('orphan_checks',checks),('orphan_exits_observed',children)]:add(kind='summary',metric=metric,value=value)
  retained=json.loads(gzip.decompress((raw/'retained-detached-report-command.json.gz').read_bytes()));assert retained['rc']==0 and retained['equal']
  add(kind='fixture composition',metric='retained_detached_report_bytes_equal',value=1)
- initial=json.loads(gzip.decompress((raw/'initial-reader-build-command.json.gz').read_bytes()))
- assert initial['rc']==1 and 'SYS_pidfd_open'in initial['stderr']
- add(kind='fixture correction',metric='initial_missing_syscall_header_build_rc',value=1)
+ if (raw/'initial-reader-build-command.json.gz').exists():
+  initial=json.loads(gzip.decompress((raw/'initial-reader-build-command.json.gz').read_bytes()))
+  assert initial['rc']==1 and 'SYS_pidfd_open'in initial['stderr']
+  add(kind='fixture correction',metric='initial_missing_syscall_header_build_rc',value=1)
  add(kind='summary',metric='mediators_reaped',value=children)
  with destination.open('w')as stream:
   writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows)

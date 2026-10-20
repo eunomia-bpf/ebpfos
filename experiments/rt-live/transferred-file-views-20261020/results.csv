@@ -1,0 +1,386 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,receipt-observed,native,0,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,native,1,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,native,,native,,median_ns,392214309,,,observer excluded from price
+joint completion,receipt-observed,native,,native,,max_ns,392214309,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,median_ns,335882330,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,max_ns,335882330,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,median_ns,263131382,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,max_ns,263131382,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,median_ns,481010221,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,max_ns,481010221,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,median_ns,340822266,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,max_ns,340822266,,,observer excluded from price
+shared object,receipt-observed,compiled,0,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,compiled,1,,,device:inode,3:21,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,compiled,,native,,median_ns,312780514,,,observer excluded from price
+joint completion,receipt-observed,compiled,,native,,max_ns,312780514,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,median_ns,176277111,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,max_ns,176277111,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,median_ns,912124233,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,max_ns,912124233,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,median_ns,139892345,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,max_ns,139892345,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,median_ns,785057191,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,max_ns,785057191,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,161757866.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,195624405,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,165494866.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,267376494,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,156602111.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,224719695,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,156302850.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,186268245,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,162128954.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,789529067,,,whole page-reader pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,178519933.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,685597649,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,172969141.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,296256567,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,827922100.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,1144230954,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,96168742.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,155566401,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,809320097.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,2743213492,,,whole page-reader pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.5303137503198163,0.48356768944390516,0.5674356925294504,median completion gain 46.1300%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.5547740042621407,0.5248498187571571,0.5791268973528255,median completion gain 44.4012%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.11519666891520436,0.10661299713400989,0.12812690959591014,median completion gain 88.3843%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,275605030.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,931115527,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,280191823.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,1256398248,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,277115833.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,903908217,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,241979098.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,477859907,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,277775132.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,679874118,,,whole page-reader pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:20,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,164131693.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,294607750,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,157517338.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,922992292,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,774146913.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,939300453,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,81280682.5,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,122730720,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,771666932.0,,,whole page-reader pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,1056619190,,,whole page-reader pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.5076614454872548,0.488526667843707,0.5290110297773645,median completion gain 50.4784%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.5251097060720848,0.4980479910620772,0.540117571171421,median completion gain 48.3989%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.10626715068379143,0.10187922629168593,0.10822541150274448,median completion gain 89.5006%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,completed_kvm_boots,6,,,
+summary,,,,,,checked_mapped_reads,280800,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,10474550,,,
+summary,,,,,,new_linked_names,0,,,
+credentials,receipt-observed,native,,,,unprivileged_readers,12,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,receipt-observed,compiled,,,,unprivileged_readers,12,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,receipt-observed,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+credentials,priced-1,native,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,priced-1,compiled,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,priced-1,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+credentials,priced-2,native,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+credentials,priced-2,compiled,,,,unprivileged_readers,322,,,two distinct UIDs; supplementary group 603; fs group 502; shared root-owned inode mode 0440; read succeeds and writes fail EACCES
+lifetime,priced-2,compiled,,,,producer_handles_retired_before_work,8,,,all eight program IDs absent after receiver descendants drain
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version4,90,,,actual UID 2132; child 196
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version3,90,,,actual UID 2132; child 176
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version3,458,,,actual UID 2133; child 175
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version4,461,,,actual UID 2133; child 195
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version4,90,,,actual UID 2132; child 215
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version4,93,,,actual UID 2132; child 196
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_munmap:version3,90,,,actual UID 2132; child 235
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version4,458,,,actual UID 2133; child 236
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version3,461,,,actual UID 2133; child 175
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version4,93,,,actual UID 2132; child 215
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version3,461,,,actual UID 2133; child 216
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version3,93,,,actual UID 2132; child 176
+unprivileged reader entry,receipt-observed,compiled,0,,,__x64_sys_mmap:version3,93,,,actual UID 2132; child 235
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_mmap:version4,461,,,actual UID 2133; child 236
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version3,458,,,actual UID 2133; child 216
+unprivileged reader entry,receipt-observed,compiled,1,,,__x64_sys_munmap:version4,458,,,actual UID 2133; child 195
+summary,,,,,,unprivileged_reader_entries,4408,,,
+writable shared state,receipt-observed,native,,,,shared_increments,3072,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+writable shared state,receipt-observed,compiled,,,,shared_increments,3072,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+shared window policies,receipt-observed,compiled,,,,distinct_versions_in_one_shared_window,2,,,both per-process and reverse assignments retained; selected view slots 3/4
+writable shared state,priced-1,native,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+writable shared state,priced-1,compiled,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+shared window policies,priced-1,compiled,,,,distinct_versions_in_one_shared_window,64,,,both per-process and reverse assignments retained; selected view slots 3/4
+writable shared state,priced-2,native,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+writable shared state,priced-2,compiled,,,,shared_increments,82432,,,two distinct UIDs; both read 512 through a second shared writable alias; future windows stay zero
+shared window policies,priced-2,compiled,,,,distinct_versions_in_one_shared_window,64,,,both per-process and reverse assignments retained; selected view slots 3/4
+summary,,,,,,checked_shared_increments,335872,,,
+shared mapping holes,receipt-observed,native,,,,hole_remap_checks,12,,,mapping offset4096; middle page unmapped and remapped at file offset8192; retained alias and pread see both writers; future cells remain zero
+shared mapping holes,receipt-observed,compiled,,,,hole_remap_checks,12,,,mapping offset4096; middle page unmapped and remapped at file offset8192; retained alias and pread see both writers; future cells remain zero
+shared mapping holes,receipt-observed,compiled,,,,mixed_view_windows,2,,,two UIDs concurrently use different already-linked component views3/4
+shared mapping holes,priced-1,native,,,,hole_remap_checks,322,,,mapping offset4096; middle page unmapped and remapped at file offset8192; retained alias and pread see both writers; future cells remain zero
+shared mapping holes,priced-1,compiled,,,,hole_remap_checks,322,,,mapping offset4096; middle page unmapped and remapped at file offset8192; retained alias and pread see both writers; future cells remain zero
+shared mapping holes,priced-1,compiled,,,,mixed_view_windows,64,,,two UIDs concurrently use different already-linked component views3/4
+shared mapping holes,priced-2,native,,,,hole_remap_checks,322,,,mapping offset4096; middle page unmapped and remapped at file offset8192; retained alias and pread see both writers; future cells remain zero
+shared mapping holes,priced-2,compiled,,,,hole_remap_checks,322,,,mapping offset4096; middle page unmapped and remapped at file offset8192; retained alias and pread see both writers; future cells remain zero
+shared mapping holes,priced-2,compiled,,,,mixed_view_windows,64,,,two UIDs concurrently use different already-linked component views3/4
+summary,,,,,,hole_remap_checks,1312,,,
+summary,,,,,,alias_and_pread_value_checks,5248,,,
+kernel and compiler,receipt-observed,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+retained private copies,receipt-observed,native,,,,private_copy_checks,120,,,
+shared file seals,receipt-observed,native,,,,participant_cases,12,,,same inherited memfd; initial writable aliases survive FUTURE_WRITE; new writes/protection upgrades fail; final WRITE seal succeeds after both users unmap; final values and size retained
+shared file seals,receipt-observed,native,,,,seal_checks,282,,,
+shared file seals,receipt-observed,native,,,,live_write_seal_EBUSY,6,,,
+kernel and compiler,receipt-observed,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+retained private copies,receipt-observed,compiled,,,,private_copy_checks,120,,,
+shared file seals,receipt-observed,compiled,,,,participant_cases,12,,,same inherited memfd; initial writable aliases survive FUTURE_WRITE; new writes/protection upgrades fail; final WRITE seal succeeds after both users unmap; final values and size retained
+shared file seals,receipt-observed,compiled,,,,seal_checks,282,,,
+shared file seals,receipt-observed,compiled,,,,live_write_seal_EBUSY,6,,,
+shared file seals,receipt-observed,compiled,,,,mixed_view_windows,2,,,two unprivileged UIDs use different already-linked mmap/munmap views3/4 with fixed shared layouts
+kernel and compiler,priced-1,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+retained private copies,priced-1,native,,,,private_copy_checks,3220,,,
+shared file seals,priced-1,native,,,,participant_cases,322,,,same inherited memfd; initial writable aliases survive FUTURE_WRITE; new writes/protection upgrades fail; final WRITE seal succeeds after both users unmap; final values and size retained
+shared file seals,priced-1,native,,,,seal_checks,7567,,,
+shared file seals,priced-1,native,,,,live_write_seal_EBUSY,161,,,
+kernel and compiler,priced-1,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+retained private copies,priced-1,compiled,,,,private_copy_checks,3220,,,
+shared file seals,priced-1,compiled,,,,participant_cases,322,,,same inherited memfd; initial writable aliases survive FUTURE_WRITE; new writes/protection upgrades fail; final WRITE seal succeeds after both users unmap; final values and size retained
+shared file seals,priced-1,compiled,,,,seal_checks,7567,,,
+shared file seals,priced-1,compiled,,,,live_write_seal_EBUSY,161,,,
+shared file seals,priced-1,compiled,,,,mixed_view_windows,64,,,two unprivileged UIDs use different already-linked mmap/munmap views3/4 with fixed shared layouts
+best uniform comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.5547740042621407,0.5248498187571571,0.5791268973528255,32 matched blocks; observer absent; 95% paired bootstrap interval
+best uniform comparison,priced-1,compiled,,per-process,unchanged,median_completion_gain_percent,44.40121447905781,,,full concurrent page-reader pair including shared-state controls; no SQLite or individual-call cost claim
+kernel and compiler,priced-2,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+retained private copies,priced-2,native,,,,private_copy_checks,3220,,,
+shared file seals,priced-2,native,,,,participant_cases,322,,,same inherited memfd; initial writable aliases survive FUTURE_WRITE; new writes/protection upgrades fail; final WRITE seal succeeds after both users unmap; final values and size retained
+shared file seals,priced-2,native,,,,seal_checks,7567,,,
+shared file seals,priced-2,native,,,,live_write_seal_EBUSY,161,,,
+kernel and compiler,priced-2,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+retained private copies,priced-2,compiled,,,,private_copy_checks,3220,,,
+shared file seals,priced-2,compiled,,,,participant_cases,322,,,same inherited memfd; initial writable aliases survive FUTURE_WRITE; new writes/protection upgrades fail; final WRITE seal succeeds after both users unmap; final values and size retained
+shared file seals,priced-2,compiled,,,,seal_checks,7567,,,
+shared file seals,priced-2,compiled,,,,live_write_seal_EBUSY,161,,,
+shared file seals,priced-2,compiled,,,,mixed_view_windows,64,,,two unprivileged UIDs use different already-linked mmap/munmap views3/4 with fixed shared layouts
+best uniform comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.5251097060720848,0.4980479910620772,0.540117571171421,32 matched blocks; observer absent; 95% paired bootstrap interval
+best uniform comparison,priced-2,compiled,,per-process,unchanged,median_completion_gain_percent,48.398898004488565,,,full concurrent page-reader pair including shared-state controls; no SQLite or individual-call cost claim
+summary,,,,,,seal_participants,1312,,,
+summary,,,,,,seal_windows,656,,,
+summary,,,,,,seal_checks,30832,,,
+summary,,,,,,retained_private_copy_checks,13120,,,
+summary,,,,,,native_comparisons,66,,,
+fixture build,,,,,,application-build_rc,0,,,
+fixture build,,,,,,reader-build_rc,0,,,
+fixture build,,,,,,retained-reader-build_rc,0,,,
+shared shrink and grow,receipt-observed,native,,,,participant_cases,12,,,"same memfd shrinks while both groups retain shared, readonly and private COW aliases; tail reads SIGBUS; regrowth discards old bytes and private COW pages; both groups then publish checked new bytes"
+shared shrink and grow,receipt-observed,native,,,,expected_SIGBUS_children_drained,36,,,
+shared shrink and grow,receipt-observed,native,,,,resize_checks,324,,,
+shared shrink and grow,receipt-observed,compiled,,,,participant_cases,12,,,"same memfd shrinks while both groups retain shared, readonly and private COW aliases; tail reads SIGBUS; regrowth discards old bytes and private COW pages; both groups then publish checked new bytes"
+shared shrink and grow,receipt-observed,compiled,,,,expected_SIGBUS_children_drained,36,,,
+shared shrink and grow,receipt-observed,compiled,,,,resize_checks,324,,,
+shared shrink and grow,receipt-observed,compiled,,,,mixed_view_windows,2,,,different already-linked mmap/munmap views3/4; fixed layouts; all fault-probe children waited before regrowth
+shared shrink and grow,priced-1,native,,,,participant_cases,322,,,"same memfd shrinks while both groups retain shared, readonly and private COW aliases; tail reads SIGBUS; regrowth discards old bytes and private COW pages; both groups then publish checked new bytes"
+shared shrink and grow,priced-1,native,,,,expected_SIGBUS_children_drained,966,,,
+shared shrink and grow,priced-1,native,,,,resize_checks,8694,,,
+shared shrink and grow,priced-1,compiled,,,,participant_cases,322,,,"same memfd shrinks while both groups retain shared, readonly and private COW aliases; tail reads SIGBUS; regrowth discards old bytes and private COW pages; both groups then publish checked new bytes"
+shared shrink and grow,priced-1,compiled,,,,expected_SIGBUS_children_drained,966,,,
+shared shrink and grow,priced-1,compiled,,,,resize_checks,8694,,,
+shared shrink and grow,priced-1,compiled,,,,mixed_view_windows,64,,,different already-linked mmap/munmap views3/4; fixed layouts; all fault-probe children waited before regrowth
+shared shrink and grow,priced-2,native,,,,participant_cases,322,,,"same memfd shrinks while both groups retain shared, readonly and private COW aliases; tail reads SIGBUS; regrowth discards old bytes and private COW pages; both groups then publish checked new bytes"
+shared shrink and grow,priced-2,native,,,,expected_SIGBUS_children_drained,966,,,
+shared shrink and grow,priced-2,native,,,,resize_checks,8694,,,
+shared shrink and grow,priced-2,compiled,,,,participant_cases,322,,,"same memfd shrinks while both groups retain shared, readonly and private COW aliases; tail reads SIGBUS; regrowth discards old bytes and private COW pages; both groups then publish checked new bytes"
+shared shrink and grow,priced-2,compiled,,,,expected_SIGBUS_children_drained,966,,,
+shared shrink and grow,priced-2,compiled,,,,resize_checks,8694,,,
+shared shrink and grow,priced-2,compiled,,,,mixed_view_windows,64,,,different already-linked mmap/munmap views3/4; fixed layouts; all fault-probe children waited before regrowth
+summary,,,,,,resize_participants,1312,,,
+summary,,,,,,resize_checks,35424,,,
+summary,,,,,,SIGBUS_children_drained,3936,,,
+fixture composition,,,,,,retained_detached_application_build_rc,0,,,
+fixture composition,,,,,,retained_seal_report_bytes_equal,1,,,
+shared hole punch,receipt-observed,native,,,,participant_cases,12,,,same memfd and unchanged three-page size; alternate whole middle-page/eight-byte punches; shared/readonly aliases follow zeroed bytes; both private COW copies retain old contents through shared refill; first/last pages retained
+shared hole punch,receipt-observed,native,,,,punch_checks,396,,,
+shared hole punch,receipt-observed,native,,,,whole_page_windows,3,,,
+shared hole punch,receipt-observed,native,,,,partial_page_windows,3,,,
+shared hole punch,receipt-observed,native,,,,missing_KEEP_SIZE_EOPNOTSUPP,6,,,
+shared hole punch,receipt-observed,compiled,,,,participant_cases,12,,,same memfd and unchanged three-page size; alternate whole middle-page/eight-byte punches; shared/readonly aliases follow zeroed bytes; both private COW copies retain old contents through shared refill; first/last pages retained
+shared hole punch,receipt-observed,compiled,,,,punch_checks,396,,,
+shared hole punch,receipt-observed,compiled,,,,whole_page_windows,3,,,
+shared hole punch,receipt-observed,compiled,,,,partial_page_windows,3,,,
+shared hole punch,receipt-observed,compiled,,,,missing_KEEP_SIZE_EOPNOTSUPP,6,,,
+shared hole punch,receipt-observed,compiled,,,,mixed_view_windows,2,,,different already-linked mmap/munmap views3/4; fixed layouts and inherited file authority
+shared hole punch,priced-1,native,,,,participant_cases,322,,,same memfd and unchanged three-page size; alternate whole middle-page/eight-byte punches; shared/readonly aliases follow zeroed bytes; both private COW copies retain old contents through shared refill; first/last pages retained
+shared hole punch,priced-1,native,,,,punch_checks,10626,,,
+shared hole punch,priced-1,native,,,,whole_page_windows,81,,,
+shared hole punch,priced-1,native,,,,partial_page_windows,80,,,
+shared hole punch,priced-1,native,,,,missing_KEEP_SIZE_EOPNOTSUPP,161,,,
+shared hole punch,priced-1,compiled,,,,participant_cases,322,,,same memfd and unchanged three-page size; alternate whole middle-page/eight-byte punches; shared/readonly aliases follow zeroed bytes; both private COW copies retain old contents through shared refill; first/last pages retained
+shared hole punch,priced-1,compiled,,,,punch_checks,10626,,,
+shared hole punch,priced-1,compiled,,,,whole_page_windows,81,,,
+shared hole punch,priced-1,compiled,,,,partial_page_windows,80,,,
+shared hole punch,priced-1,compiled,,,,missing_KEEP_SIZE_EOPNOTSUPP,161,,,
+shared hole punch,priced-1,compiled,,,,mixed_view_windows,64,,,different already-linked mmap/munmap views3/4; fixed layouts and inherited file authority
+shared hole punch,priced-2,native,,,,participant_cases,322,,,same memfd and unchanged three-page size; alternate whole middle-page/eight-byte punches; shared/readonly aliases follow zeroed bytes; both private COW copies retain old contents through shared refill; first/last pages retained
+shared hole punch,priced-2,native,,,,punch_checks,10626,,,
+shared hole punch,priced-2,native,,,,whole_page_windows,81,,,
+shared hole punch,priced-2,native,,,,partial_page_windows,80,,,
+shared hole punch,priced-2,native,,,,missing_KEEP_SIZE_EOPNOTSUPP,161,,,
+shared hole punch,priced-2,compiled,,,,participant_cases,322,,,same memfd and unchanged three-page size; alternate whole middle-page/eight-byte punches; shared/readonly aliases follow zeroed bytes; both private COW copies retain old contents through shared refill; first/last pages retained
+shared hole punch,priced-2,compiled,,,,punch_checks,10626,,,
+shared hole punch,priced-2,compiled,,,,whole_page_windows,81,,,
+shared hole punch,priced-2,compiled,,,,partial_page_windows,80,,,
+shared hole punch,priced-2,compiled,,,,missing_KEEP_SIZE_EOPNOTSUPP,161,,,
+shared hole punch,priced-2,compiled,,,,mixed_view_windows,64,,,different already-linked mmap/munmap views3/4; fixed layouts and inherited file authority
+summary,,,,,,punch_participants,1312,,,
+summary,,,,,,punch_checks,43296,,,
+summary,,,,,,whole_page_windows,330,,,
+summary,,,,,,partial_page_windows,326,,,
+fixture composition,,,,,,retained_resize_report_bytes_equal,1,,,
+fork shared state,receipt-observed,native,,,,participants,24,,,"two parent/child pairs; same inherited memfd and process group; child maps two fresh aliases, shared writes visible across groups, parent/child private copies isolated; both children reaped before parent refill"
+fork shared state,receipt-observed,native,,,,checks,408,,,
+fork shared state,receipt-observed,native,,,,children_drained,12,,,
+fork shared state,receipt-observed,compiled,,,,participants,24,,,"two parent/child pairs; same inherited memfd and process group; child maps two fresh aliases, shared writes visible across groups, parent/child private copies isolated; both children reaped before parent refill"
+fork shared state,receipt-observed,compiled,,,,checks,408,,,
+fork shared state,receipt-observed,compiled,,,,children_drained,12,,,
+inherited version calls,receipt-observed,compiled,,,,fork_child_compiled_entries,64,,,eight child PIDs: exactly two mmap and six munmap calls each in the inherited physical version3/4; warm-up/native children have none
+fork shared state,priced-1,native,,,,participants,644,,,"two parent/child pairs; same inherited memfd and process group; child maps two fresh aliases, shared writes visible across groups, parent/child private copies isolated; both children reaped before parent refill"
+fork shared state,priced-1,native,,,,checks,10948,,,
+fork shared state,priced-1,native,,,,children_drained,322,,,
+fork shared state,priced-1,compiled,,,,participants,644,,,"two parent/child pairs; same inherited memfd and process group; child maps two fresh aliases, shared writes visible across groups, parent/child private copies isolated; both children reaped before parent refill"
+fork shared state,priced-1,compiled,,,,checks,10948,,,
+fork shared state,priced-1,compiled,,,,children_drained,322,,,
+fork shared state,priced-2,native,,,,participants,644,,,"two parent/child pairs; same inherited memfd and process group; child maps two fresh aliases, shared writes visible across groups, parent/child private copies isolated; both children reaped before parent refill"
+fork shared state,priced-2,native,,,,checks,10948,,,
+fork shared state,priced-2,native,,,,children_drained,322,,,
+fork shared state,priced-2,compiled,,,,participants,644,,,"two parent/child pairs; same inherited memfd and process group; child maps two fresh aliases, shared writes visible across groups, parent/child private copies isolated; both children reaped before parent refill"
+fork shared state,priced-2,compiled,,,,checks,10948,,,
+fork shared state,priced-2,compiled,,,,children_drained,322,,,
+summary,,,,,,fork_participants,2624,,,
+summary,,,,,,fork_checks,44608,,,
+summary,,,,,,fork_children_drained,1312,,,
+fixture composition,,,,,,retained_punch_report_bytes_equal,1,,,
+exec shared state,receipt-observed,native,,,,participants,24,,,"two fork/exec writers; original descriptors retained, CLOEXEC copies closed, old mappings dropped; three fresh aliases; shared writes cross groups and private copies remain isolated; children reaped before parent refill"
+exec shared state,receipt-observed,native,,,,checks,432,,,
+exec shared state,receipt-observed,native,,,,children_drained,12,,,
+exec shared state,receipt-observed,compiled,,,,participants,24,,,"two fork/exec writers; original descriptors retained, CLOEXEC copies closed, old mappings dropped; three fresh aliases; shared writes cross groups and private copies remain isolated; children reaped before parent refill"
+exec shared state,receipt-observed,compiled,,,,checks,432,,,
+exec shared state,receipt-observed,compiled,,,,children_drained,12,,,
+inherited version calls,receipt-observed,compiled,,,,exec_child_compiled_entries,64,,,eight child PIDs: exactly four mmap and four munmap calls each in the inherited physical version3/4; warm-up/native children have none
+exec shared state,priced-1,native,,,,participants,644,,,"two fork/exec writers; original descriptors retained, CLOEXEC copies closed, old mappings dropped; three fresh aliases; shared writes cross groups and private copies remain isolated; children reaped before parent refill"
+exec shared state,priced-1,native,,,,checks,11592,,,
+exec shared state,priced-1,native,,,,children_drained,322,,,
+exec shared state,priced-1,compiled,,,,participants,644,,,"two fork/exec writers; original descriptors retained, CLOEXEC copies closed, old mappings dropped; three fresh aliases; shared writes cross groups and private copies remain isolated; children reaped before parent refill"
+exec shared state,priced-1,compiled,,,,checks,11592,,,
+exec shared state,priced-1,compiled,,,,children_drained,322,,,
+exec shared state,priced-2,native,,,,participants,644,,,"two fork/exec writers; original descriptors retained, CLOEXEC copies closed, old mappings dropped; three fresh aliases; shared writes cross groups and private copies remain isolated; children reaped before parent refill"
+exec shared state,priced-2,native,,,,checks,11592,,,
+exec shared state,priced-2,native,,,,children_drained,322,,,
+exec shared state,priced-2,compiled,,,,participants,644,,,"two fork/exec writers; original descriptors retained, CLOEXEC copies closed, old mappings dropped; three fresh aliases; shared writes cross groups and private copies remain isolated; children reaped before parent refill"
+exec shared state,priced-2,compiled,,,,checks,11592,,,
+exec shared state,priced-2,compiled,,,,children_drained,322,,,
+summary,,,,,,exec_participants,2624,,,
+summary,,,,,,exec_checks,47232,,,
+summary,,,,,,exec_children_drained,1312,,,
+fixture composition,,,,,,retained_fork_report_bytes_equal,1,,,
+permission shared state,receipt-observed,native,,,,participants,12,,,"root removes mode bits after both unprivileged opens; fresh opens, shared writable RO-fd mmap and mprotect fail EACCES; RO-fd pwrite fails EBADF; actual RO writes fault SIGSEGV and children are reaped; retained writable descriptors and private copies preserve Linux semantics"
+permission shared state,receipt-observed,native,,,,checks,312,,,
+permission shared state,receipt-observed,native,,,,SIGSEGV_children_drained,12,,,
+permission shared state,receipt-observed,compiled,,,,participants,12,,,"root removes mode bits after both unprivileged opens; fresh opens, shared writable RO-fd mmap and mprotect fail EACCES; RO-fd pwrite fails EBADF; actual RO writes fault SIGSEGV and children are reaped; retained writable descriptors and private copies preserve Linux semantics"
+permission shared state,receipt-observed,compiled,,,,checks,312,,,
+permission shared state,receipt-observed,compiled,,,,SIGSEGV_children_drained,12,,,
+permission shared state,receipt-observed,compiled,,,,fault_child_component_calls,0,,,fault probes perform no mmap/munmap; CLI and post-exec writer calls remain attributed to the selected version
+permission shared state,priced-1,native,,,,participants,322,,,"root removes mode bits after both unprivileged opens; fresh opens, shared writable RO-fd mmap and mprotect fail EACCES; RO-fd pwrite fails EBADF; actual RO writes fault SIGSEGV and children are reaped; retained writable descriptors and private copies preserve Linux semantics"
+permission shared state,priced-1,native,,,,checks,8372,,,
+permission shared state,priced-1,native,,,,SIGSEGV_children_drained,322,,,
+permission shared state,priced-1,compiled,,,,participants,322,,,"root removes mode bits after both unprivileged opens; fresh opens, shared writable RO-fd mmap and mprotect fail EACCES; RO-fd pwrite fails EBADF; actual RO writes fault SIGSEGV and children are reaped; retained writable descriptors and private copies preserve Linux semantics"
+permission shared state,priced-1,compiled,,,,checks,8372,,,
+permission shared state,priced-1,compiled,,,,SIGSEGV_children_drained,322,,,
+permission shared state,priced-2,native,,,,participants,322,,,"root removes mode bits after both unprivileged opens; fresh opens, shared writable RO-fd mmap and mprotect fail EACCES; RO-fd pwrite fails EBADF; actual RO writes fault SIGSEGV and children are reaped; retained writable descriptors and private copies preserve Linux semantics"
+permission shared state,priced-2,native,,,,checks,8372,,,
+permission shared state,priced-2,native,,,,SIGSEGV_children_drained,322,,,
+permission shared state,priced-2,compiled,,,,participants,322,,,"root removes mode bits after both unprivileged opens; fresh opens, shared writable RO-fd mmap and mprotect fail EACCES; RO-fd pwrite fails EBADF; actual RO writes fault SIGSEGV and children are reaped; retained writable descriptors and private copies preserve Linux semantics"
+permission shared state,priced-2,compiled,,,,checks,8372,,,
+permission shared state,priced-2,compiled,,,,SIGSEGV_children_drained,322,,,
+summary,,,,,,permission_participants,1312,,,
+summary,,,,,,permission_checks,34112,,,
+summary,,,,,,permission_SIGSEGV_children_drained,1312,,,
+fixture composition,,,,,,retained_exec_report_bytes_equal,1,,,
+detached shared state,receipt-observed,native,,,,participants,24,,,"children leave original process groups and sessions with setsid, then exec; fresh shared/read-only/private mappings observe cross-session writes while parents retain private copies; children reaped before refill and next protocol"
+detached shared state,receipt-observed,native,,,,checks,456,,,
+detached shared state,receipt-observed,native,,,,session_children_drained,12,,,
+detached shared state,receipt-observed,compiled,,,,participants,24,,,"children leave original process groups and sessions with setsid, then exec; fresh shared/read-only/private mappings observe cross-session writes while parents retain private copies; children reaped before refill and next protocol"
+detached shared state,receipt-observed,compiled,,,,checks,456,,,
+detached shared state,receipt-observed,compiled,,,,session_children_drained,12,,,
+inherited version calls,receipt-observed,compiled,,,,detached_child_compiled_entries,64,,,eight session-leader PIDs: exactly four mmap and four munmap calls each in inherited physical version3/4 after setsid and exec; warm-up/native children have none
+detached shared state,priced-1,native,,,,participants,644,,,"children leave original process groups and sessions with setsid, then exec; fresh shared/read-only/private mappings observe cross-session writes while parents retain private copies; children reaped before refill and next protocol"
+detached shared state,priced-1,native,,,,checks,12236,,,
+detached shared state,priced-1,native,,,,session_children_drained,322,,,
+detached shared state,priced-1,compiled,,,,participants,644,,,"children leave original process groups and sessions with setsid, then exec; fresh shared/read-only/private mappings observe cross-session writes while parents retain private copies; children reaped before refill and next protocol"
+detached shared state,priced-1,compiled,,,,checks,12236,,,
+detached shared state,priced-1,compiled,,,,session_children_drained,322,,,
+detached shared state,priced-2,native,,,,participants,644,,,"children leave original process groups and sessions with setsid, then exec; fresh shared/read-only/private mappings observe cross-session writes while parents retain private copies; children reaped before refill and next protocol"
+detached shared state,priced-2,native,,,,checks,12236,,,
+detached shared state,priced-2,native,,,,session_children_drained,322,,,
+detached shared state,priced-2,compiled,,,,participants,644,,,"children leave original process groups and sessions with setsid, then exec; fresh shared/read-only/private mappings observe cross-session writes while parents retain private copies; children reaped before refill and next protocol"
+detached shared state,priced-2,compiled,,,,checks,12236,,,
+detached shared state,priced-2,compiled,,,,session_children_drained,322,,,
+summary,,,,,,detached_participants,2624,,,
+summary,,,,,,detached_checks,49856,,,
+summary,,,,,,detached_session_children_drained,1312,,,
+fixture composition,,,,,,retained_permission_report_bytes_equal,1,,,
+summary,,,,,,earlier_failed_pair_kvm_boots,2,,,
+summary,,,,,,total_kvm_boots,8,,,
+orphan shared state,receipt-observed,native,,,,participants,24,,,"immediate parents exit; children are adopted, become new session leaders and exec; process descriptors witness their exit and deny nonparent waits with ECHILD; shared writes and private copies remain correct"
+orphan shared state,receipt-observed,native,,,,checks,480,,,
+orphan shared state,receipt-observed,native,,,,orphan_exits_observed,12,,,
+orphan shared state,receipt-observed,compiled,,,,participants,24,,,"immediate parents exit; children are adopted, become new session leaders and exec; process descriptors witness their exit and deny nonparent waits with ECHILD; shared writes and private copies remain correct"
+orphan shared state,receipt-observed,compiled,,,,checks,480,,,
+orphan shared state,receipt-observed,compiled,,,,orphan_exits_observed,12,,,
+inherited version calls,receipt-observed,compiled,,,,orphan_child_compiled_entries,64,,,"eight adopted child PIDs: exactly four mmap and four munmap calls each in inherited physical version3/4 after parent exit, setsid and exec; mediators and warm-up/native children have none"
+orphan shared state,priced-1,native,,,,participants,644,,,"immediate parents exit; children are adopted, become new session leaders and exec; process descriptors witness their exit and deny nonparent waits with ECHILD; shared writes and private copies remain correct"
+orphan shared state,priced-1,native,,,,checks,12880,,,
+orphan shared state,priced-1,native,,,,orphan_exits_observed,322,,,
+orphan shared state,priced-1,compiled,,,,participants,644,,,"immediate parents exit; children are adopted, become new session leaders and exec; process descriptors witness their exit and deny nonparent waits with ECHILD; shared writes and private copies remain correct"
+orphan shared state,priced-1,compiled,,,,checks,12880,,,
+orphan shared state,priced-1,compiled,,,,orphan_exits_observed,322,,,
+orphan shared state,priced-2,native,,,,participants,644,,,"immediate parents exit; children are adopted, become new session leaders and exec; process descriptors witness their exit and deny nonparent waits with ECHILD; shared writes and private copies remain correct"
+orphan shared state,priced-2,native,,,,checks,12880,,,
+orphan shared state,priced-2,native,,,,orphan_exits_observed,322,,,
+orphan shared state,priced-2,compiled,,,,participants,644,,,"immediate parents exit; children are adopted, become new session leaders and exec; process descriptors witness their exit and deny nonparent waits with ECHILD; shared writes and private copies remain correct"
+orphan shared state,priced-2,compiled,,,,checks,12880,,,
+orphan shared state,priced-2,compiled,,,,orphan_exits_observed,322,,,
+summary,,,,,,orphan_participants,2624,,,
+summary,,,,,,orphan_checks,52480,,,
+summary,,,,,,orphan_exits_observed,1312,,,
+fixture composition,,,,,,retained_detached_report_bytes_equal,1,,,
+summary,,,,,,mediators_reaped,1312,,,
+transferred shared state,receipt-observed,native,,,,participants,12,,,"new file created by one unprivileged group after view selection; a group-writable directory publishes the file to a distinct-UID peer, then mode0000 and unlink remove future name authority; both descriptors close before shared/read-only/private mappings are checked"
+transferred shared state,receipt-observed,native,,,,checks,288,,,
+transferred shared state,receipt-observed,native,,,,new_files,6,,,
+transferred shared state,receipt-observed,compiled,,,,participants,12,,,"new file created by one unprivileged group after view selection; a group-writable directory publishes the file to a distinct-UID peer, then mode0000 and unlink remove future name authority; both descriptors close before shared/read-only/private mappings are checked"
+transferred shared state,receipt-observed,compiled,,,,checks,288,,,
+transferred shared state,receipt-observed,compiled,,,,new_files,6,,,
+transferred shared state,receipt-observed,compiled,,,,files_shared_by_different_compiled_versions,2,,,
+retained version calls,receipt-observed,compiled,,,,transfer_selected_participants,8,,,all eight sampled selected CLI PIDs execute exclusively physical version3/4; warm-up/native cells have none; the protocol adds five mmap and five munmap calls to each selected CLI
+transferred shared state,priced-1,native,,,,participants,322,,,"new file created by one unprivileged group after view selection; a group-writable directory publishes the file to a distinct-UID peer, then mode0000 and unlink remove future name authority; both descriptors close before shared/read-only/private mappings are checked"
+transferred shared state,priced-1,native,,,,checks,7728,,,
+transferred shared state,priced-1,native,,,,new_files,161,,,
+transferred shared state,priced-1,compiled,,,,participants,322,,,"new file created by one unprivileged group after view selection; a group-writable directory publishes the file to a distinct-UID peer, then mode0000 and unlink remove future name authority; both descriptors close before shared/read-only/private mappings are checked"
+transferred shared state,priced-1,compiled,,,,checks,7728,,,
+transferred shared state,priced-1,compiled,,,,new_files,161,,,
+transferred shared state,priced-1,compiled,,,,files_shared_by_different_compiled_versions,64,,,
+transferred shared state,priced-2,native,,,,participants,322,,,"new file created by one unprivileged group after view selection; a group-writable directory publishes the file to a distinct-UID peer, then mode0000 and unlink remove future name authority; both descriptors close before shared/read-only/private mappings are checked"
+transferred shared state,priced-2,native,,,,checks,7728,,,
+transferred shared state,priced-2,native,,,,new_files,161,,,
+transferred shared state,priced-2,compiled,,,,participants,322,,,"new file created by one unprivileged group after view selection; a group-writable directory publishes the file to a distinct-UID peer, then mode0000 and unlink remove future name authority; both descriptors close before shared/read-only/private mappings are checked"
+transferred shared state,priced-2,compiled,,,,checks,7728,,,
+transferred shared state,priced-2,compiled,,,,new_files,161,,,
+transferred shared state,priced-2,compiled,,,,files_shared_by_different_compiled_versions,64,,,
+summary,,,,,,transfer_participants,1312,,,
+summary,,,,,,transfer_checks,31488,,,
+summary,,,,,,transferred_new_files,656,,,
+summary,,,,,,files_shared_by_different_compiled_versions,130,,,
+fixture composition,,,,,,retained_orphan_report_bytes_equal,1,,,
+fixture correction,,,,,,initial_socket_setup_exit,230,,,native and compiled application exit before participants; no socket transfer result claimed; two failed boots retained

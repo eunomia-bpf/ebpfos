@@ -141,7 +141,13 @@ static int audit_orphan(void)
  printf("windows,participants,stages,errors\n%u,4,8,%d\n",count,errors);
  if(munmap(all,8192))return 128;return errors?129:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_ORPHAN_EXEC
+#define RT_ORPHAN_EXEC __wrap_execv
+#endif
+#ifndef RT_ORPHAN_MAIN
+#define RT_ORPHAN_MAIN __wrap_main
+#endif
+int RT_ORPHAN_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=orphan_views();if(error)_exit(error);}return retained_detached_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+int RT_ORPHAN_MAIN(int argc,char**argv)
 {if(argc==9&&!strcmp(argv[1],"--orphan-writer"))return orphan_writer(argv);return argc==2&&!strcmp(argv[1],"--orphan-audit")?audit_orphan():retained_detached_main(argc,argv);}
