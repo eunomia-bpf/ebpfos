@@ -88,6 +88,9 @@ static int rebound_views(void)
  }
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%llu,%llu,%llu,%u,%u\n",sequence,slot,getpid(),getpgrp(),uid,creator,(unsigned long long)oldst.st_dev,(unsigned long long)oldst.st_ino,(unsigned long long)newst.st_ino,checks,errors);
  int log=open("/output/rebound-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 181;
+ #ifdef RT_REBOUND_AFTER_CLOSE
+ if(!errors){int closed=RT_REBOUND_AFTER_CLOSE(oldshared,oldreadonly,oldprivate,newshared,newreadonly,newprivate,sequence,slot);if(closed)return closed;}
+#endif
  if(munmap(oldshared,4096)||munmap(oldreadonly,4096)||munmap(oldprivate,4096)||munmap(newshared,4096)||munmap(newreadonly,4096)||munmap(newprivate,4096))return 182;
  atomic_fetch_or(&w->finished,1U<<slot);if(wait_bits(&w->finished,3))return 183;
  if(munmap(all,8192))return 184;return errors?185:0;

@@ -68,6 +68,9 @@ static int retained_views(int oldfd,int newfd,uint64_t*oldshared,uint64_t*oldrea
  }
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%llu,%llu,%llu,%u,%u\n",sequence,slot,getpid(),getpgrp(),getuid(),(unsigned long long)oldst.st_dev,(unsigned long long)oldst.st_ino,(unsigned long long)newst.st_ino,checks,errors);
  int log=open("/output/retained-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 211;
+ #ifdef RT_RETAINED_HOLD
+ if(!errors){int held=RT_RETAINED_HOLD(source,target,all,&oldst,&newst,sequence,slot);if(held)return held<0?-held:0;}
+#endif
  for(unsigned i=0;i<4;i++)if(munmap(source[i],4096))return 212;
  if(munmap(target,16384)||munmap(all,4096))return 213;return errors?214:0;
 }
