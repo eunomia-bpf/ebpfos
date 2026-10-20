@@ -97,7 +97,8 @@ def main():
     lift_second=second_object and not args.assembly_overlay
     if lift_second:
         if not args.set_object: raise ValueError('--set-object required for memory pilot')
-        (build/'set-selection.txt').write_text('copy_page\n' if strings else 'memset_orig\n')
+        (build/'set-selection.txt').write_text('copy_page\n' if strings else
+            'memset\nmemset_orig\n' if args.memory_overlap else 'memset_orig\n')
         command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline',*feature_options])
     command('opt', ['opt-18','-passes=internalize,default<O2>,verify',
         # Retain fixture-buffer BTF linkage: libbpf uses a page-aligned mmapable
@@ -105,6 +106,9 @@ def main():
         '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer'+(',destination,source' if memory else ''),
         build/('memory.bc' if lift_second else 'lifted.bc'),'-o',build/'final.bc'])
     loop_flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','--system-libs'],text=True).split()
+    plugin_dependencies = ['-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include'),
+                           '-l:libbpf.so.1', '-lelf', '-lz']
+    loop_flags += plugin_dependencies
     command('constant-loop-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_loop_counts.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-loop-counts.so'])
     command('constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
         '-passes=function(loop-simplify,ebpfos-constant-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
@@ -141,7 +145,7 @@ def main():
         '-passes=function(loop-simplify,ebpfos-exact-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
-        ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
+        ROOT/'tools/componentizer/component_link/subprograms.cpp',*plugin_dependencies,'-o',build/'subprograms.so'])
     command('subprograms',['opt-18','-load-pass-plugin='+str(build/'subprograms.so'),
         '-passes=ebpfos-component-subprograms,verify',build/'final.bc','-o',build/'final.bc'])
     codegen_error=None

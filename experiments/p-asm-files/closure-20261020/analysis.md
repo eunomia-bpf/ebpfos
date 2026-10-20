@@ -31,6 +31,24 @@ of 606. Exposing an omitted graph edge is not a new source failure or an
 admission loss. The [named transitions](transitions.csv) retain all movements.
 No closure-complete verifier headline is measured by this compiler run.
 
+A second compiler run binds existing single-instruction KOperations using
+WK's retained binding pass and the actual L1 image BTF from the memory test.
+It registers no native Linux functions. **46 bodies and five caller variants
+lift; 47 aliases and 27 unavailable bodies remain.** It is a separate prepared
+cohort: descriptor binding also lowers CPU idioms before the structural
+snapshot, changing indirect-call counts. Its missing-body baseline still
+matches 13,767; after lifting it is 14,366. Nine existing roots leave that
+barrier for closed, unverified direct graphs: `__rdmsr_safe_regs_on_cpu`,
+`__wrmsr_safe_regs_on_cpu`, `copy_user_flushcache`, `csum_and_copy_from_user`,
+`csum_and_copy_to_user`, `csum_partial_copy_nocheck`, `fixup_bad_iret`,
+`folio_copy` and `folio_mc_copy`. The named extract is authoritative;
+608 entries remain, so this is not a net closure or admission gain.
+[L1 counts/identities](l1-counts.csv), [all movements](l1-transitions.csv),
+[all body requirements](l1-functions.csv). No new KOperation is implemented
+or kernel image built. Raw `batch-l1-closure-command.json`,
+`batch-l1-closure.log`, `assembly-l1-report.json` and `closure-l1.json` retain
+the actual compiler invocation and outcomes in the same results directory.
+
 The [120-body table](functions.csv) records exact remaining requirements.
 Notably, `copy_mc_enhanced_fast_string` needs the real faulting-REP descriptor;
 `__switch_to_asm` needs its incoming architectural stack/task context;

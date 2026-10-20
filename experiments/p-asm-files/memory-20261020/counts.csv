@@ -1,0 +1,19 @@
+metric,value
+native_cases,1024
+bpf_cases,1024
+matching,True
+guest_success,True
+canonical_load,results/p-asm-memory-20261020-complete/bpf-verifier.log
+numeric_cases,1024
+numeric_differences,0
+byte_comparisons,2097152
+source_functions,"[""memmove"", ""memset"", ""memset_orig""]"
+stock_processed_instructions,369038
+stock_processed_limit,1000000
+stock_jited_bytes,8422
+path,/workspaces/repository/.build/p-native-binding-bulk-20261014/entry-site-image-20261019/image/arch/x86/boot/bzImage
+sha256,e889334f16de13ede6fb42963758b99fa94b9fd016e1ee7588d0450b1286d9ae
+object,/workspaces/repository/.build/p-asm-memory-20261020-complete/closure.o
+object_sha256,ce351cd2fb6cacb19282499c3b907a973021ba10757fea3f18363c3522949813
+native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+native_IR_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea

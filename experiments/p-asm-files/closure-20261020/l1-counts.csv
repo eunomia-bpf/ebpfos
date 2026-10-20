@@ -1,0 +1,15 @@
+metric,before,after
+closed_direct_graph_unverified,5822,5617
+closure_reaches_unavailable_body,13767,14366
+closure_reaches_unresolved_indirect_call,1376,1028
+no_root_ir_body,497,451
+image_functions,,21462
+left_closure_reaches_unavailable_body,,9
+entered_closure_reaches_unavailable_body,,608
+selected,,120
+lifted,,46
+caller_variants,,5
+assembly_aliases,,47
+unavailable,,27
+.build/wk-whole-kernel/wk-open-image-20261019T194106Z/kop-bindings.so_sha256,,11477b09633f63081cd8980f86ca0042f5133b65f254ecec521d2ef088f5178d
+.build/p-native-binding-bulk-20261014/entry-site-image-20261019/image/vmlinux_sha256,,15eb417ca35679ab2fbec79addf17155aae5205a47ff89a0216617438d674e93

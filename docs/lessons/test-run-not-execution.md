@@ -2,6 +2,13 @@
 
 An admitted BPF object may lack a usable execution method on the configured guest. Load success followed by an unsupported test-run is not a function execution result.
 
+The [October20 file-assembly memory rerun](../../experiments/p-asm-files/memory-20261020/analysis.md)
+repeats this distinction: canonical stock admits all three lifted memory bodies
+at 369,038 processed instructions, then test-run returns `-524`. The unchanged
+object executes on the existing L1 test-run image; 1,024 separate-native pairs
+and the independent full-buffer model match. Stock admission and different-image
+execution remain separate evidence; no kernel change or whole-image gain follows.
+
 The [October19 address-word entry application](../../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/analysis.md)
 adds 3 checked links but records 0 new-target calls. Address-based disassembly,
 including aliases,finds 0 direct calls/jumps to the retained RCU/Intel entries
