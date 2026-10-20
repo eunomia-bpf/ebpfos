@@ -5,3 +5,5 @@ privileged_wrt_inode_uidgid,own,0,0,btf_prototype: Caller passes invalid args in
 privileged_wrt_inode_uidgid,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),25,V
 bpf_prog_load_check_attach,own,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,V
 bpf_prog_load_check_attach,complete,0,0,btf_prototype: Caller passes invalid args into func## ('<symbol>'),13,V
+bpf_ebpfos_effect_cpu_feature,own,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
+bpf_ebpfos_effect_cpu_feature,complete,0,0,"other: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",23,V
