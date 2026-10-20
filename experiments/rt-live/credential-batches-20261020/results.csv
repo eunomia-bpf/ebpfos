@@ -1,0 +1,46 @@
+kind,function,run,metric,value,detail
+source-body admission,__x64_sys_geteuid,final-query-pipeline,load_instructions,18,verified global functions 2
+source-body admission,__x64_sys_getuid,final-query-pipeline,load_instructions,18,verified global functions 2
+source-body admission,__x64_sys_getegid,final-query-pipeline,load_instructions,18,verified global functions 2
+source-body admission,__x64_sys_getgid,final-query-pipeline,load_instructions,18,verified global functions 2
+published object admission,__x64_sys_getgid,final-query-batches,stock_load_rc,0,explicit RCU scope checked in actual loaded entry object
+published object admission,__x64_sys_getuid,final-query-batches,stock_load_rc,0,explicit RCU scope checked in actual loaded entry object
+published object admission,__x64_sys_geteuid,final-query-batches,stock_load_rc,0,explicit RCU scope checked in actual loaded entry object
+published object admission,__x64_sys_getegid,final-query-batches,stock_load_rc,0,explicit RCU scope checked in actual loaded entry object
+entry,__x64_sys_getuid,final-query-pipeline,prepared,1,
+entry,__x64_sys_geteuid,final-query-pipeline,prepared,1,
+entry,__x64_sys_getgid,final-query-pipeline,prepared,1,
+entry,__x64_sys_getegid,final-query-pipeline,prepared,1,
+publication,,final-query-batches,active_after_command_0,2,"link:__x64_sys_geteuid,__x64_sys_getuid"
+publication,,final-query-batches,active_after_command_1,4,"link:__x64_sys_getegid,__x64_sys_geteuid,__x64_sys_getgid,__x64_sys_getuid"
+publication,,final-query-batches,active_after_command_2,0,unlink:
+publication,,final-query-batches,active_after_command_3,4,"rollback:__x64_sys_getegid,__x64_sys_geteuid,__x64_sys_getgid,__x64_sys_getuid"
+publication,,final-query-batches,active_after_command_4,2,"rollback:__x64_sys_geteuid,__x64_sys_getuid"
+publication,,final-query-batches,active_after_command_5,0,unlink:
+differential,,final-query-batches,native_getter_checks,1028,two children; distinct real/effective/saved credentials; independent getresuid/getresgid oracle; unchanged parent
+differential,,final-query-batches,compiled_getter_checks,7196,two children; distinct real/effective/saved credentials; independent getresuid/getresgid oracle; unchanged parent
+observation,__x64_sys_getegid,final-query-batches,compiled_entry_calls,514,removable counters; ordinary syscall instruction; no direct component test calls
+observation,__x64_sys_geteuid,final-query-batches,compiled_entry_calls,1028,removable counters; ordinary syscall instruction; no direct component test calls
+observation,__x64_sys_getgid,final-query-batches,compiled_entry_calls,514,removable counters; ordinary syscall instruction; no direct component test calls
+observation,__x64_sys_getuid,final-query-batches,compiled_entry_calls,1036,removable counters; ordinary syscall instruction; no direct component test calls
+publication,,final-query-batches,checked_entry_bytes,20,
+image,,final-query-batches,native_image_sha256,91592c51238b5fd87091909b4406f45057c1616e0b223c9b3d6185770ce0f74d,
+image,,final-query-batches,compiled_image_sha256,91592c51238b5fd87091909b4406f45057c1616e0b223c9b3d6185770ce0f74d,
+L1 build,,framework-image,configured_unit,checked_dispatch,
+L1 build,,framework-image,configured_unit,function_entries,
+L1 build,,framework-image,configured_unit,function_views,
+L1 build,,framework-image,configured_unit,task_views,
+L1 build,,,configuration_tests,3,new units; CFI/direct-call conditions; architecture/KOperation conditions
+BTF repair,,,retained_table_function_types,21,metadata only; original LLVM signatures and actual ELF table targets; no admission or execution credit for these additional types
+earlier refusal,,pipeline,rows,4,missing original getter BTF / retained source layout drift; see raw rows
+earlier refusal,,table-pipeline,rows,4,missing original getter BTF / retained source layout drift; see raw rows
+earlier refusal,,batches,first_link_errno,-125,manager_load -22; missing bpf_ebpfos_function_entries_open_many in retained L1 archive; no binding credit
+earlier refusal,,final-batches,entry_context_errno,-95,implicit runner RCU duty refused; nonblocking scalar read queries now acquire/release stock RCU explicitly
+existing controls,,,native_context_path_comparisons,375000,plus 20 existing context controls; implicit RCU duty still refuses
+compiler controls,,,query_scope_cases,17,"read/branch/terminal/current-task paths; writes, atomic/volatile access, pointer escape, unknown calls/asm, existing scopes; caller memory effects invalidated"
+summary,,,admitted_source_functions,4,
+summary,,,bound_entry_names,4,
+summary,,,publication_batches,2,
+summary,,,native_equal_workload_windows,8,
+summary,,,credential_getter_checks,8224,
+summary,,,observed_compiled_entries,3092,

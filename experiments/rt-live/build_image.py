@@ -16,6 +16,16 @@ LINK_OBJECTS=('init/version-timestamp.o',)
 def dependency_objects(base,members):
  return list(dict.fromkeys([*members,*(str(base/name) for name in LINK_OBJECTS)]))
 
+def configured_support_units(base,source):
+ """Let the frozen Linux Makefile select L1 objects for the retained config."""
+ script=(f'include {base}/include/config/auto.conf\n'
+         f'include {source}/kernel/ebpfos/Makefile\n'
+         "rt-support-units:\n\t@printf '%s\\n' $(obj-y)\n")
+ units=subprocess.check_output(['make','--no-print-directory','-s','-f','-',
+                                'rt-support-units'],input=script,text=True)
+ return {'kernel/ebpfos/'+str(Path(unit).with_suffix(''))
+         for unit in units.split()}
+
 def support_command(base,source,original_source,stem,target):
  """Reuse the configured C recipe for a newly landed L1 translation unit."""
  saved=base/str(Path(stem).parent)/('.'+Path(stem).name+'.o.cmd')
@@ -101,18 +111,19 @@ def main():
  original_source=(base/'source').resolve()
  objects={stem for stem in ['kernel/bpf/'+s for s in ['syscall','trampoline','btf','verifier']]+
           ['kernel/ebpfos/'+s for s in ['percpu_stores','percpu_arithmetic','locked_bits']]}
- # Refresh the existing substrate together; new units may not yet be members
- # of the retained archive. Their callers still rebuild by header dependency.
+ # Include newly landed configured units as well as retained archive members.
+ # Their callers still rebuild by header dependency.
  objects.update(str(Path(s).relative_to(base).with_suffix(''))for s in members
                 if Path(s).parent==base/'kernel/ebpfos')
- objects.update(a.support_unit)
+ support_units=configured_support_units(base,source)|set(a.support_unit)
+ objects.update(support_units)
  entry_rows=[]
  if a.entry_functions:
   from runtime.native_entries import reservation_sources,source_member
   entry_rows=reservation_sources(a.entry_functions,base,ROOT/'kernel')
   objects.update(str(source_member(row).with_suffix(''))for row in entry_rows if not row.get('source_error'))
   (o/'native-entry-intake.json.gz').write_bytes(gzip.compress(json.dumps(entry_rows).encode()))
- for stem in a.support_unit:
+ for stem in support_units:
   if not(source/(stem+'.c')).is_file():raise RuntimeError('missing frozen support source: '+stem)
  dependencies={};round_number=0
  while True:
@@ -143,7 +154,7 @@ def main():
   suffix=str(base/(stem+'.o'))
   count=sum(s.endswith(suffix)for s in members)
   auxiliary=stem+'.o' in LINK_OBJECTS
-  if count!=1 and not(count==0 and (stem in a.support_unit or auxiliary)):raise RuntimeError('archive must contain exactly one '+stem)
+  if count!=1 and not(count==0 and (stem in support_units or auxiliary)):raise RuntimeError('archive must contain exactly one '+stem)
   target=w/'objects'/(stem+'.o');target.parent.mkdir(parents=True,exist_ok=True)
   args=support_command(base,source,original_source,stem,target)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')

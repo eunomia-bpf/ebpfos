@@ -8,6 +8,7 @@
 #include "native_storage_inputs.h"
 #include "../component_link/unreachable_exits.h"
 #include "../component_link/code_address_arguments.h"
+#include "../component_link/native_query_scopes.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
@@ -805,6 +806,12 @@ int main(int argc, char **argv) {
       StringRef selected=StringRef(name).trim();
       if (selected.empty() || !names.insert(selected.str()).second) {
         errs()<<"empty or duplicate component entry\n";return 1;
+      }
+      if(PublishedContracts) {
+        ebpfos::BTF image(Btf.c_str());
+        if(auto *query=m->getFunction(selected))
+          if(component_link::protectNativeReadQuery(*query,image))
+            errs()<<"NATIVE_QUERY_RCU "<<selected<<'\n';
       }
       Function *caller=nullptr;
       if (appendLoadEntry(m,c,selected,Btf,"_"+std::to_string(ordinal++),&caller))return 1;
