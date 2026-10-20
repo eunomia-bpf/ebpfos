@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,signalInputs=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false;
 #include <set>
 #include <string>
 #include <vector>
@@ -76,7 +76,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  auto *loop=BasicBlock::Create(c,"loop",root),*done=BasicBlock::Create(c,"done",root),*bad=BasicBlock::Create(c,"invalid",root);
  b.SetInsertPoint(entry);auto *request=root->getArg(0);
  std::map<unsigned,OwnedInput> footprints;std::map<unsigned,Value *> buffers;
- if(ownedMemory){if(!ownedInputs(source,footprints).empty())return nullptr;for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}}
+ if(ownedMemory){if(!ownedInputs(source,footprints,ownedWrites).empty())return nullptr;for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}}
  auto field=[&](unsigned i){return b.CreateStructGEP(record,request,i);};
  auto *count=b.CreateLoad(b.getInt32Ty(),field(0)),*seed=b.CreateLoad(b.getInt32Ty(),field(1));
  Value *clock=native?module.getOrInsertFunction("wk_native_clock",FunctionType::get(b.getInt64Ty(),false)).getCallee():ConstantExpr::getIntToPtr(b.getInt64(5),b.getPtrTy());
@@ -101,7 +101,12 @@ static Function *driver(Module &module,Function &source,const std::string &name,
   }else args.push_back(argument(b,source,i,word));
  }
  auto *call=b.CreateCall(&source,args);call->setCallingConv(source.getCallingConv());
- auto *nextSum=b.CreateAdd(sum,b.CreateZExtOrTrunc(call,b.getInt64Ty()));auto *next=b.CreateAdd(index,b.getInt32(1));
+ Value *observed=source.getReturnType()->isVoidTy()?static_cast<Value *>(b.getInt64(0)):b.CreateZExtOrTrunc(call,b.getInt64Ty());
+ if(ownedWrites)for(auto &item:footprints)for(unsigned byte=0;byte<item.second.bytes;++byte) {
+  auto *value=b.CreateZExt(b.CreateLoad(b.getInt8Ty(),b.CreateGEP(b.getInt8Ty(),buffers[item.first],b.getInt32(byte))),b.getInt64Ty());
+  observed=b.CreateXor(b.CreateMul(observed,b.getInt64(1099511628211ULL)),value);
+ }
+ auto *nextSum=b.CreateAdd(sum,observed);auto *next=b.CreateAdd(index,b.getInt32(1));
  index->addIncoming(next,loop);sum->addIncoming(nextSum,loop);
  b.CreateCondBr(b.CreateICmpULT(next,count),loop,done);
  b.SetInsertPoint(done);auto *result=b.CreatePHI(b.getInt64Ty(),2);result->addIncoming(b.getInt64(0),check);result->addIncoming(nextSum,loop);
@@ -124,7 +129,8 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  return root;
 }
 int main(int argc,char **argv) {
- ownedMemory=argc==5 && std::string(argv[4])=="--owned-memory";
+ ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";
+ ownedMemory=ownedWrites || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
  if(argc!=4 && !ownedMemory && !signalInputs)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
  if(!module){diagnostic.print(argv[0],errs());return 3;}
@@ -134,9 +140,9 @@ int main(int argc,char **argv) {
  while(std::getline(names,name)) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
-  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs);}
+  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites);}
   else if(!source->doesNotAccessMemory())error="needs owned memory or execution context; outside this pure-body protocol";
-  if(source && error.empty() && (!source->getReturnType()->isIntegerTy() || source->getReturnType()->getIntegerBitWidth()>64 || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
+  if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !(ownedWrites && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";
   if(source && error.empty())for(auto &arg:source->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))error="unsupported value argument";
   if(error.empty())for(auto &block:*source)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())error="assembly needs a separate execution-context protocol";
   auto entry="wk_cost_"+std::to_string(id);

@@ -78,3 +78,19 @@ witnessed replacement,min_repeat_median_ns_per_call,-0.1009114583333337,,,result
 witnessed replacement,max_repeat_median_ns_per_call,1.090494791666667,,,results/wk-witnessed-replacement-20261020-03
 witnessed replacement,all_interquartile_ranges_span_zero,True,,,results/wk-witnessed-replacement-20261020-03
 witnessed replacement,argument_context_refusals,1,V,gid_cmp,results/wk-witnessed-replacement-20261020-02
+witnessed writes,additional_common_priced,1,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+witnessed writes,current_unique_witnessed_priced,11,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+witnessed writes,witnessed_candidates,279,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+witnessed writes,matched_timed_requests,65536,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+witnessed writes,matched_boundary_checks,256,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+witnessed writes,min_paired_native_ratio,1.254,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+witnessed writes,max_paired_native_ratio,1.353,,is_valid_gup_args,results/wk-witnessed-writes-20261020-03
+inline application,KVM_boots,4,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,matching_digests,2732,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,provider_receipts,2348,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,min_64MiB_gain_original_percent,2.35,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,max_64MiB_gain_original_percent,5.4,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,min_64MiB_gain_unchanged_percent,3.05,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,max_64MiB_gain_unchanged_percent,4.19,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,gain_rule_qualified_repeats,0,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01
+inline application,retention_decisions,0,,rt_sha_apply; sha256_blocks_generic,results/wk-openssl-inline-20261020-01

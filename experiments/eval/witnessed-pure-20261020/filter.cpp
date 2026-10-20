@@ -20,7 +20,8 @@ int main(int argc,char **argv) {
   module->setTargetTriple(reference->getTargetTriple());module->setDataLayout(reference->getDataLayout());
   std::error_code error;raw_fd_ostream out(argv[4],error,sys::fs::OF_None);if(error)return 5;WriteBitcodeToFile(*module,out);return 0;
  }
- bool owned=argc==5 && std::string(argv[4])=="--owned-memory";
+ bool writes=argc==5 && std::string(argv[4])=="--owned-writes";
+ bool owned=writes || (argc==5 && std::string(argv[4])=="--owned-memory");
  if(argc!=4 && !owned)return 2;
  std::ifstream inputs(argv[1]);std::ofstream report(std::string(argv[3])+"/eligibility.csv");
  std::ofstream contracts(std::string(argv[3])+"/owned-inputs.csv");contracts<<"function,argument,bytes,alignment\n";
@@ -31,16 +32,16 @@ int main(int argc,char **argv) {
   auto module=id=="missing"?nullptr:parseIRFile(std::string(argv[2])+"/"+id+".bc",diagnostic,context);
   auto *function=module?module->getFunction(name):nullptr;
   if(!function || function->isDeclaration())reason="no source body";
-  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs);}
+  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes);}
   else if(!function->doesNotAccessMemory())reason="needs owned memory or execution context; outside pure-body protocol";
-  if(function && reason.empty() && (!function->getReturnType()->isIntegerTy() || function->getReturnType()->getIntegerBitWidth()>64 || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
+  if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !(writes && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
   if(function && reason.empty()) {
    for(auto &arg:function->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))reason="unsupported value argument";
    for(auto &block:*function)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm())reason="assembly needs separate execution-context protocol";
   }
   report<<name<<','<<reason<<'\n';
   if(!reason.empty())continue;
-  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
+  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs,writes);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
   internalizeModule(*module,[&](const GlobalValue &value){return value.getName()==name;});
   ModuleAnalysisManager analyses;GlobalDCEPass().run(*module,analyses);
   std::error_code error;raw_fd_ostream out(std::string(argv[3])+"/"+id+".bc",error,sys::fs::OF_None);if(error)return 3;WriteBitcodeToFile(*module,out);

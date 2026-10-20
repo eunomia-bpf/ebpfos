@@ -18,7 +18,8 @@ extern "C" unsigned long long wk_native_clock() {
 static void fail(const char *text){perror(text);_exit(91);}
 struct item {unsigned id;std::string function,entry,status;int fd=-1;bpf_object *object=nullptr;};
 int main(int argc,char **argv) {
- if(argc!=2)return 2;bool compiled=std::string(argv[1])=="compiled";
+ bool writes=argc==3 && std::string(argv[2])=="owned-writes";
+ if(argc!=2 && !writes)return 2;bool compiled=std::string(argv[1])=="compiled";
  cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);if(sched_setaffinity(0,sizeof(affinity),&affinity))fail("affinity");
  {std::ofstream clock("/sys/devices/system/clocksource/clocksource0/current_clocksource");clock<<"hpet";if(!clock)fail("select HPET");}
  usleep(2000000);std::string clock;
@@ -48,7 +49,7 @@ int main(int argc,char **argv) {
    if(rc || options.retval){fprintf(stderr,"BPF request id=%u rc=%d retval=%u errno=%d\n",item.id,rc,options.retval,errno);fail("BPF request");}
   }else if(wk_scalar_native_invoke(item.id,&request))fail("native request");
  };
- bool owned=false;for(auto &item:items)if(item.function=="gid_cmp" && item.status=="ready")owned=true;
+ bool owned=writes;for(auto &item:items)if(item.function=="gid_cmp" && item.status=="ready")owned=true;
  bool signal=items.size()==1 && items[0].function=="siginfo_layout";
  if(owned || signal) {
   std::ofstream checks("/output/correctness.csv");checks<<"id,function,seed,result\n";

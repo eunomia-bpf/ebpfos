@@ -14,6 +14,7 @@ def main():
  p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
  p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T070321Z')
  p.add_argument('--owned-specialize',action='store_true',help='make source helpers private to the existing owned-state component, then use LLVM Attributor/IPSCCP')
+ p.add_argument('--owned-inline',action='store_true',help='inline component-private source helpers, preserving the typed public command and owned layout')
  p.add_argument('--optimization',choices=['O1','O2','O3','Os','Oz'],default='O3');p.add_argument('--repeats',type=int,choices=[1,2],default=1);p.add_argument('--report-dir',type=Path)
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
  a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
@@ -24,14 +25,14 @@ def main():
  headers=w/'experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'runtime/compiled';runtime.mkdir(parents=True)
  (headers/'manager.h').write_bytes((w/'manager.h').read_bytes())
  for name in ['load.h','link.h']:(runtime/name).write_bytes((w/name).read_bytes())
- a.compiler,context,census=freeze_compiler(a.compiler,w);context['agent_optimization']='owned specialization'if a.owned_specialize else a.optimization;context['probe_repeats']=a.repeats;packed(out/'context.json.gz',json.dumps(context).encode())
+ a.compiler,context,census=freeze_compiler(a.compiler,w);context['agent_optimization']='inline private helpers'if a.owned_inline else ('owned specialization'if a.owned_specialize else a.optimization);context['probe_repeats']=a.repeats;packed(out/'context.json.gz',json.dumps(context).encode())
  started=time.monotonic()
- if a.owned_specialize:
+ if a.owned_specialize or a.owned_inline:
   policy=HERE.parent/'sha-owned-specialization-20261020/policy.cpp';packed(out/'policy.cpp.gz',policy.read_bytes())
   flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','ipo'],'llvm-flags').decode())
   command(out,['clang++-18',*flags,'-std=c++17','-O2',policy,'-o',w/'owned-policy'],'build-owned-policy')
-  command(out,[w/'owned-policy',w/'proposal.bc',w/'policy.bc'],'source-policy')
-  current=w/'optimized.bc';command(out,['opt-18','-passes=attributor,ipsccp,function(instcombine,simplifycfg),globaldce',w/'policy.bc','-o',current],'owned-specialization')
+  command(out,[w/'owned-policy',w/'proposal.bc',w/'policy.bc',*(['inline-private']if a.owned_inline else [])],'source-policy')
+  current=w/'optimized.bc';command(out,['opt-18','-passes='+('always-inline,'if a.owned_inline else '')+'attributor,ipsccp,function(instcombine,simplifycfg),globaldce',w/'policy.bc','-o',current],'owned-specialization')
  else:
   command(out,[w/'optimize',w/'proposal.bc',w/'policy.bc','rt_sha_apply'],'source-policy')
   current=w/'optimized.bc';command(out,['opt-18','-passes=default<'+a.optimization+'>','-unroll-threshold=0','-unroll-full-max-count=0','-unroll-allow-partial=false','-unroll-runtime=false',w/'policy.bc','-o',current],a.optimization+'-no-unroll')

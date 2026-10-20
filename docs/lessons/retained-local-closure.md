@@ -27,3 +27,5 @@ The C++ linker retained required bodies, traversed their calls and emitted entri
 ## Notice it early
 
 Use a two-level private helper chain whose inner helper has no outside callable contract. Inspect the final call graph and object: every required body and real outside dependency must survive, and private helpers need no invented public entry.
+
+The [October20 WK writable-buffer fixture/CSV](../../experiments/eval/witnessed-writes-20261020/analysis.md) initially rejects `is_valid_gup_args` after ABI normalization adds a public forwarding entry around its original fastcc body. The fixture now follows only structural forwarding calls with identical prototypes, unchanged positional arguments and unchanged returns, and includes callee allocation requirements. Tests reject shifted arguments and stronger unprovided contracts. The compiler and adapter remain unchanged; four KVM runs match65536 timed return/output hashes and256 boundary checks. The earlier host-only stop remains under `results/wk-witnessed-writes-20261020-02/`; the measured run is `results/wk-witnessed-writes-20261020-03/`.

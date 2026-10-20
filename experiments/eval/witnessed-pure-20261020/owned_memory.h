@@ -4,13 +4,46 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include <map>
-struct OwnedInput { unsigned bytes=0, alignment=1; };
-static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedInput> &inputs) {
- using namespace llvm;
- if(function.doesNotAccessMemory())return "pure body; measured by separate pure protocol";
- for(auto &block:function)for(auto &instruction:block) {
+#include <algorithm>
+#include <set>
+struct OwnedInput { unsigned bytes=0, alignment=1; bool writable=false; };
+static llvm::Function *ownedForwarder(llvm::Function &function) {
+ using namespace llvm;if(function.size()!=1)return nullptr;CallInst *call=nullptr;ReturnInst *returned=nullptr;
+ for(auto &instruction:function.front()) {
   if(isa<DbgInfoIntrinsic>(instruction))continue;
-  if(auto *load=dyn_cast<LoadInst>(&instruction)) {
+  if(auto *candidate=dyn_cast<CallInst>(&instruction)){if(call)return nullptr;call=candidate;}
+  else if(auto *candidate=dyn_cast<ReturnInst>(&instruction)){if(returned)return nullptr;returned=candidate;}
+  else return nullptr;
+ }
+ if(!call || !returned || !call->getCalledFunction() || call->getCalledFunction()->isDeclaration() || call->getFunctionType()!=function.getFunctionType())return nullptr;
+ for(unsigned index=0;index<function.arg_size();++index)if(call->getArgOperand(index)!=function.getArg(index))return nullptr;
+ if(function.getReturnType()->isVoidTy()){if(returned->getReturnValue())return nullptr;}
+ else if(returned->getReturnValue()!=call)return nullptr;
+ return call->getCalledFunction();
+}
+static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedInput> &inputs,bool writes=false,std::set<llvm::Function *> *visited=nullptr) {
+ using namespace llvm;
+ std::set<Function *> localVisited;if(!visited)visited=&localVisited;
+ if(!visited->insert(&function).second)return "needs recursive-call input protocol";
+ if(function.doesNotAccessMemory())return "pure body; measured by separate pure protocol";
+ if(writes && ownedForwarder(function)) {
+  auto reason=ownedInputs(*ownedForwarder(function),inputs,true,visited);if(!reason.empty())return reason;
+ }else for(auto &block:function)for(auto &instruction:block) {
+  if(isa<DbgInfoIntrinsic>(instruction))continue;
+  if(writes && (isa<StoreInst>(instruction) || isa<MemSetInst>(instruction))) {
+   Value *pointer=nullptr;uint64_t bytes=0;unsigned alignment=1;
+   if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+    if(store->isVolatile() || store->isAtomic() || !store->getValueOperand()->getType()->isIntegerTy() || store->getValueOperand()->getType()->getIntegerBitWidth()>64)return "needs volatile or atomic or pointer-bearing output protocol";
+    pointer=store->getPointerOperand();bytes=function.getParent()->getDataLayout().getTypeStoreSize(store->getValueOperand()->getType()).getFixedValue();alignment=store->getAlign().value();
+   }else {
+    auto *set=cast<MemSetInst>(&instruction);auto *length=dyn_cast<ConstantInt>(set->getLength());
+    if(set->isVolatile() || !length || length->getValue().getActiveBits()>64)return "needs dynamic or volatile output protocol";
+    pointer=set->getDest();bytes=length->getZExtValue();alignment=set->getDestAlign().valueOrOne().value();
+   }
+   int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,function.getParent()->getDataLayout());auto *argument=dyn_cast<Argument>(base);
+   if(!argument || argument->getType()->getPointerAddressSpace()!=0 || offset<0 || offset%alignment || bytes>128 || uint64_t(offset)>128-bytes)return "needs dynamic or global or larger output protocol";
+   auto &input=inputs[argument->getArgNo()];input.bytes=std::max(input.bytes,unsigned(offset+bytes));input.alignment=std::max(input.alignment,alignment);input.writable=true;
+  }else if(auto *load=dyn_cast<LoadInst>(&instruction)) {
    if(load->isVolatile() || load->isAtomic() || load->getMetadata(LLVMContext::MD_range) || !load->getType()->isIntegerTy() || load->getType()->getIntegerBitWidth()>64)return "needs volatile or atomic or pointer-bearing input protocol";
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,function.getParent()->getDataLayout());
    auto *argument=dyn_cast<Argument>(base);
@@ -20,6 +53,7 @@ static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedI
   }else if(instruction.mayReadOrWriteMemory() || isa<CallBase>(instruction))return "needs effects or calls or execution-context protocol";
  }
  if(inputs.empty())return "no bounded read-only input found";
+ if(writes && std::none_of(inputs.begin(),inputs.end(),[](const auto &item){return item.second.writable;}))return "no bounded writable input found";
  for(auto &argument:function.args())if(argument.getType()->isPointerTy()) {
   auto required=argument.getDereferenceableBytes();
   if(inputs.count(argument.getArgNo()))required=std::max(required,argument.getDereferenceableOrNullBytes());

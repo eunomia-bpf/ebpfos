@@ -10,18 +10,22 @@ def main():
  global ACTIVE
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-batch-20261020-03')
+ p.add_argument('--candidate-run',type=Path,help='use this already compiled, contract-checked proposal with the original retained controls')
  p.add_argument('--protocol',choices=['stream','size-curve'],default='stream');p.add_argument('--report-dir',type=Path)
  p.add_argument('--kernel-build',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image'))
  a=p.parse_args();started=time.monotonic();out=a.out.resolve();out.mkdir();ACTIVE=out;w=out/'work';w.mkdir()
  source=a.source_run.resolve();study=HERE if a.protocol=='stream'else HERE.parent/'openssl-size-curve-20261020'
  for name in ('run.py','control.cpp','report.py'):packed(out/(name+'.gz'),((study if name in ('control.cpp','report.py')else HERE)/name).read_bytes())
- packed(out/'plan.json.gz',json.dumps(dict(source_run=str(source),protocol=a.protocol,bytes=64<<20,priced_sizes=([0,64,4096,65536,1048576,64<<20]if a.protocol=='size-curve'else[64<<20]),blocks=32,repeats=2,future_jobs=1024 if a.protocol=='stream'else 0,
+ packed(out/'plan.json.gz',json.dumps(dict(source_run=str(source),candidate_run=str(a.candidate_run.resolve())if a.candidate_run else None,protocol=a.protocol,bytes=64<<20,priced_sizes=([0,64,4096,65536,1048576,64<<20]if a.protocol=='size-curve'else[64<<20]),blocks=32,repeats=2,future_jobs=1024 if a.protocol=='stream'else 0,
   orders='all six permutations of baseline, unchanged replacement and proposal; reversed in repeat two; native default follows each triplet',
   keep='at least 5 percent and 24/32 paired wins against BOTH original and unchanged replacement, plus 1024-job payback'if a.protocol=='stream'else 'no agent retention decision in overhead protocol',
   costs='prior search prefix plus archive restoration/control build, independent native boot and entire compiled evaluation before decision; excludes historical fixture authoring'if a.protocol=='stream'else 'overhead protocol has no selection fee or retention decision; controller does not consume setup-cost argument',
-  scope='unmodified OpenSSL process, hot file, public provider, BPF-to-BPF replacement; source bodies and all BPF objects reused unchanged'),indent=2).encode())
+  scope='unmodified OpenSSL process, hot file, public provider, BPF-to-BPF replacement; retained original and unchanged controls; '+('proposal restored from candidate_run'if a.candidate_run else 'all BPF objects reused unchanged')),indent=2).encode())
  names={'base.o','unchanged.o','proposal.o','manager.o','required.bin','candidate.bin','wksha.so'}
  for name,data in retained_work_members(source,names).items():(w/name).write_bytes(data)
+ if a.candidate_run:
+  candidate=a.candidate_run.resolve();(w/'proposal.o').write_bytes(gzip.decompress((candidate/'proposal.o.gz').read_bytes()))
+  packed(out/'proposal.o.gz',(w/'proposal.o').read_bytes())
  relocations=command(out,['llvm-readelf-18','--relocs',w/'wksha.so'],'provider-relocations')
  if b'__fentry__'in relocations:raise RuntimeError('native provider retains inherited profiling calls')
  for name in ('manager.h','api.h'):(w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
