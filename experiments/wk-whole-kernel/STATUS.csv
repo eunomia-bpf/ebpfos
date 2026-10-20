@@ -79,3 +79,25 @@ Git CRC application,min_ratio_native_zlib,2.1027416129460916,,,results/wk-git-cr
 Git CRC application,max_ratio_native_zlib,2.1367954091425436,,,results/wk-git-crc-agent-20261020-07
 Git CRC application,min_policy_slowdown_percent,11.066081072407696,,,results/wk-git-crc-agent-20261020-07
 Git CRC application,max_policy_slowdown_percent,13.3317090520078,,,results/wk-git-crc-agent-20261020-07
+Git CRC large agent,original_future_jobs,8192,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,proposal_future_jobs,0,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,native_source_future_jobs,8192,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,native_zlib_future_jobs,8192,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,KVM_boots,6,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,earlier_KVM_boots,14,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,complete,1,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,checked_Git_jobs,24906,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,checked_CRC_boundaries,360,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,decisions_completed,2,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,keeps,0,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,source_subprogram_cap,2048,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,upstream_subprogram_cap,256,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,min_gain_original_percent,29.611770607927955,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,max_gain_original_percent,29.83596575379113,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,min_ratio_native_source,1.6684086777797784,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,max_ratio_native_source,1.7223350103587152,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,min_ratio_native_zlib,2.2458779656937593,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC large agent,max_ratio_native_zlib,2.3174563772717875,,,results/wk-git-crc-large-agent-20261020-01
+Git CRC scale,KVM_boots,12,,,results/wk-git-crc-scale-20261020-01
+Git CRC scale,checked_Git_jobs,360,,,results/wk-git-crc-scale-20261020-01
+Git CRC scale,checked_CRC_boundaries,720,,,results/wk-git-crc-scale-20261020-01

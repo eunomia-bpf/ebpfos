@@ -6,15 +6,16 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 sys.path.insert(0,str(HERE));import prepare
 def packed(path,value):path.write_bytes(gzip.compress(json.dumps(value,indent=2).encode()))
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T153528Z');p.add_argument('--authoring-start',help='UTC ISO timestamp charged as current authoring prefix');p.add_argument('--source-run',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);a=p.parse_args();out=a.out.resolve();out.mkdir();started=time.time_ns();authoring=int(datetime.datetime.fromisoformat(a.authoring_start).timestamp()*1e9)if a.authoring_start else started
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T153528Z');p.add_argument('--authoring-start',help='UTC ISO timestamp charged as current authoring prefix');p.add_argument('--source-run',type=Path);p.add_argument('--object-bytes',type=int,default=2048);p.add_argument('--report-dir',type=Path);p.add_argument('--prior-run',type=Path,action='append',default=[]);a=p.parse_args();out=a.out.resolve();out.mkdir();started=time.time_ns();authoring=int(datetime.datetime.fromisoformat(a.authoring_start).timestamp()*1e9)if a.authoring_start else started
  plan=dict(objects=32,bytes_per_object=2048,blocks=32,copies=2,future_jobs=4096,qualification_blocks=2,qualification_future=0,minimum_gain_percent=5,minimum_wins=24,criterion='gain and paired wins against BOTH original and unchanged compiled replacement, plus fixed 4096-job credit >= charged current prefix; separate native source/zlib are descriptive controls',orders='all six compiled treatment permutations, reversed copy two; native source/zlib alternate and reverse by copy, including every future job',authoring_start_ns=authoring,scope='unmodified Git index-pack; public userspace zlib API adapter; original Linux byte-table CRC and complete four-byte slicing source proposal as hook-free BPF components; no native kernel call substitution',call_binding='crc32_le retains its global BTF prototype and independent verifier entry; outlined private helpers remain static in their caller context',proposal='four-byte slicing, four 256-entry tables (4096 readonly bytes versus original 1024); earlier nibble source was host-tested but never priced because baseline packaging stopped first',cost_scope='current authoring wall, host compilation, failed/current pilots and own preceding native evaluation plus compiled calibration; prior completed future job walls subtracted; earlier idea/tool history, post-decision reporting and money/token fees excluded; accounted net is an upper bound')
+ plan['bytes_per_object']=a.object_bytes
  packed(out/'plan.json.gz',plan);packed(out/'host-load.json.gz',dict(UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),cpus=os.cpu_count(),loadavg=os.getloadavg(),isolated=False))
  plan['source_form']='unit-stride four-byte chunk counter and three explicit tail bytes; preceding length-decrement/tail-loop proposal refused at 8193 jumps before pricing';packed(out/'plan.json.gz',plan)
  packed(out/'prior-attempts.json.gz',[dict(raw=str(p.resolve()),**json.loads(gzip.decompress((p/'state.json.gz').read_bytes())))for p in a.prior_run])
  for name in ['api.h','component.cpp','caller.cpp','candidate.cpp','provider.cpp','control.cpp','test_native.cpp','test_linkage.py','prepare.py','run.py','report.py']:(out/(name+'.gz')).write_bytes(gzip.compress((HERE/name).read_bytes()))
  status=dict(phase='preparing',complete=False,KVM_boots=0);packed(out/'state.json.gz',status)
  try:
-  w=prepare.prepare(out,a.compiler,a.source_run)
+  w=prepare.prepare(out,a.compiler,a.source_run,a.object_bytes)
   path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('git_crc_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   (out/'transport.py.gz').write_bytes(gzip.compress(path.read_bytes()))
   files={n:w/n for n in ['control','base.o','unchanged.o','proposal.o','manager.o','required.bin','candidate.bin','wkcrc.so','input.pack','expected.idx','expected.hash']}
@@ -39,5 +40,6 @@ def main():
    with tarfile.open(out/'work.tar.gz','w:gz')as archive:
     for entry in w.iterdir():
      if not entry.name.endswith('-guest'):archive.add(entry,arcname='work/'+entry.name)
-  spec=importlib.util.spec_from_file_location('git_crc_report',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.report(out)
+  spec=importlib.util.spec_from_file_location('git_crc_report',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);reader.report(out,a.report_dir)
+ if not status['complete']:raise SystemExit(1)
 if __name__=='__main__':main()

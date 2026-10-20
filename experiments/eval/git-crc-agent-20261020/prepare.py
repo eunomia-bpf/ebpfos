@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
 sys.path.insert(0,str(HERE.parent));from compiler_inputs import freeze_compiler
 IMAGE=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
-def prepare(out,compiler,source_run=None):
+def prepare(out,compiler,source_run=None,object_bytes=2048):
  started=time.monotonic();w=out/'work';w.mkdir();source=ROOT/'results/wk-openssl-batch-20261020-03'
  tools=retained_work_members(source,{'manager.o','prepare.so','elf-link','contract','context_object','compiled_imports','export_abi'})
  for name,data in tools.items():(w/name).write_bytes(data);(w/name).chmod(0o755)
@@ -67,7 +67,7 @@ def prepare(out,compiler,source_run=None):
  command(out,['clang++-18','-std=c++17','-O2','-fPIC','-shared',*includes,HERE/'provider.cpp',w/'native-source.o','-Wl,-Bsymbolic','-l:libbpf.so.1','-o',w/'wkcrc.so'],'provider')
  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',IMAGE/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
  repo=w/'fixture.git';command(out,['git','init','--bare','--initial-branch=main','-q',repo],'fixture-init');rng=random.Random(0x574b435243);objects=[]
- for index in range(32):objects.append(command(out,['git','--git-dir='+str(repo),'hash-object','-w','--stdin'],'fixture-object-'+str(index),input=rng.randbytes(2048)).strip().decode())
+ for index in range(32):objects.append(command(out,['git','--git-dir='+str(repo),'hash-object','-w','--stdin'],'fixture-object-'+str(index),input=rng.randbytes(object_bytes)).strip().decode())
  payload=command(out,['git','--git-dir='+str(repo),'pack-objects','--stdout'],'fixture-pack',input=('\n'.join(objects)+'\n').encode());(w/'input.pack').write_bytes(payload);packed(out/'input.pack.gz',payload)
  expected=command(out,['git','index-pack','-o',w/'expected.idx',w/'input.pack'],'fixture-index',cwd='/var/tmp').strip();(w/'expected.hash').write_bytes(expected);packed(out/'expected.idx.gz',(w/'expected.idx').read_bytes());packed(out/'expected.hash.gz',expected)
  adapter_env=dict(os.environ,WK_CRC_MODE='native',WK_CRC_RECEIPT=str(w/'host-adapter.csv'))
