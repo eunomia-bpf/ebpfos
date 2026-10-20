@@ -123,3 +123,24 @@ Tnum untimed caller,source_slots,80,,,results/wk-witnessed-tnum-outer-20261020-0
 Tnum untimed caller,old_caller_slots,48,,,results/wk-witnessed-tnum-outer-20261020-02
 Tnum untimed caller,new_caller_slots,83,,,results/wk-witnessed-tnum-outer-20261020-02
 Tnum untimed caller,prior_rejected_clock_KVM_boots,1,,,results/wk-witnessed-tnum-outer-20261020-02
+Owned immutable table fixture,witnessed_priced_names,19,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,witnessed_denominator,279,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,priced_at16384_calls,12,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,KVM_boots,10,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,earlier_KVM_boots,10,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,matched_timed_requests,6295552,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,matched_boundary_hashes,1280,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,compiled_ns_copy1,48.70182291666667,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,compiled_ns_copy2,49.29512532552083,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,native_ns_copy1,35.62300618489583,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,native_ns_copy2,34.92134602864583,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,ratio_copy1,1.3671452281114969,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,ratio_copy2,1.4116043890485852,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,interleaved_clock_copy1,hpet,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,interleaved_clock_copy2,hpet,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,source_slots,114,,,results/wk-witnessed-tables-20261020-03
+Owned immutable table fixture,source_table_bytes,5,,,results/wk-witnessed-tables-20261020-03
+Owned baud type stop,KVM_boots,0,V,,results/wk-witnessed-baud-20261020-02
+Owned baud type stop,priced_names,0,V,,results/wk-witnessed-baud-20261020-02
+Owned baud type stop,source_argument,44-byte scalar array,V,,results/wk-witnessed-baud-20261020-02
+Owned baud type stop,caller_argument,struct ktermios,V,,results/wk-witnessed-baud-20261020-02

@@ -30,6 +30,8 @@ def main():
  steps.append(('git-crc-latest-agent','git-crc-latest-agent-20261020'))
  steps.append(('witnessed-tnum-clock','witnessed-tnum-clock-20261020'))
  steps.append(('witnessed-tnum-outer','witnessed-tnum-outer-20261020'))
+ steps.append(('witnessed-tables','witnessed-tables-20261020'))
+ steps.append(('witnessed-baud','witnessed-baud-20261020'))
  commands=[]
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
@@ -40,7 +42,7 @@ def main():
   elif label == 'git-crc-calls':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'git-crc-agent')]
   elif label == 'git-crc-large-agent':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'git-crc-agent'),'--profile-run',str(a.out.resolve()/'git-crc-scale')]
   elif label == 'git-crc-scale':command+=['--source-run',str(a.out.resolve()/'git-crc-agent')]
-  elif label in ('witnessed-constants','witnessed-sparse','witnessed-tnum'):command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--jobs',str(a.jobs)]
+  elif label in ('witnessed-constants','witnessed-sparse','witnessed-tnum','witnessed-tables','witnessed-baud'):command+=['--compiler',str(compiler.resolve()),'--selected-run',str(a.out.resolve()/'witnessed'),'--jobs',str(a.jobs)]
   elif label == 'agent-native-future':command+=['--source-run',str(a.out.resolve()/'application'),'--candidate-run',str(a.out.resolve()/'owned-inline'),'--search-run',str(a.out.resolve()/'agent-sha-cost')]
   elif label == 'native-baselines':command+=['--source-run',str(a.out.resolve()/'agent-sha-cost')]
   elif label == 'agent-sha-cost':command+=['--compiler',str(compiler.resolve()),'--jobs',str(min(a.jobs,4)),'--source-run',str(a.out.resolve()/'application'),'--fallback-run',str(a.out.resolve()/'owned-inline')]

@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false,tableInputs=false;
 static unsigned maxCount=1024;
 #include <set>
 #include <string>
@@ -78,7 +78,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  b.SetInsertPoint(entry);auto *request=root->getArg(0);
  std::map<unsigned,OwnedInput> footprints;std::map<unsigned,Value *> buffers;
  if(ownedMemory){
-  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs).empty())return nullptr;
+  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs,tableInputs).empty())return nullptr;
   if(sparseInputs){
    unsigned bytes=0,alignment=1;for(auto &item:footprints){bytes=std::max(bytes,item.second.bytes);alignment=std::max(alignment,item.second.alignment);}
    auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),bytes));buffer->setAlignment(Align(alignment));for(auto &item:footprints)buffers[item.first]=buffer;
@@ -121,9 +121,27 @@ static Function *driver(Module &module,Function &source,const std::string &name,
    // when the seed's low two bits are zero. No native kernel pointers.
    auto *value=b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(mixed,b.getInt32(3)),b.getInt32(0)),mixed,word);
    if(source.getName()=="__x64_sys_sched_get_priority_max" || source.getName()=="__x64_sys_sched_get_priority_min")value=b.CreateURem(mixed,b.getInt32(9));
+   if(tableInputs && source.getName()=="build_open_flags" && i==0) {
+    // open_how: bounded flag/mode/resolve combinations, including errors.
+    const uint64_t flags[]={0,1,2,3,64,65,65536,2097152,4259840,2147483648ULL,1024,512,524288,1052672,131072,2048};
+    Value *flag=b.getInt64(flags[0]);auto *which=b.CreateAnd(mixed,b.getInt32(15));
+    for(unsigned k=1;k<16;++k)flag=b.CreateSelect(b.CreateICmpEQ(which,b.getInt32(k)),b.getInt64(flags[k]),flag);
+    auto *mode=b.CreateSelect(b.CreateICmpNE(b.CreateAnd(flag,b.getInt64(4194368)),b.getInt64(0)),b.CreateZExt(b.CreateAnd(b.CreateLShr(mixed,4),b.getInt32(511)),b.getInt64Ty()),b.getInt64(0));
+    auto *resolve=b.CreateZExt(b.CreateAnd(b.CreateLShr(mixed,13),b.getInt32(127)),b.getInt64Ty());
+    for(unsigned byte=0;byte<footprints[i].bytes;++byte){auto *field=byte<8?flag:byte<16?mode:resolve;b.CreateStore(b.CreateTrunc(b.CreateLShr(field,b.getInt64((byte%8)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers[i],b.getInt32(byte)));}
+    args.push_back(buffers[i]);continue;
+   }
    for(unsigned byte=0;byte<footprints[i].bytes;++byte)b.CreateStore(b.CreateTrunc(b.CreateLShr(value,b.getInt32((byte%4)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers[i],b.getInt32(byte)));
    args.push_back(buffers[i]);
-  }else args.push_back(argument(b,source,i,word));
+  }else {
+   if(tableInputs && source.getName()=="tty_termios_encode_baud_rate") {
+    const unsigned rates[]={0,50,75,110,300,1200,2400,4800,9600,19200,38400,57600,115200,230400,4000000,12345};
+    Value *rate=b.getInt32(rates[0]);auto *which=b.CreateAnd(b.CreateAdd(mixed,b.getInt32(i*3)),b.getInt32(15));
+    for(unsigned k=1;k<16;++k)rate=b.CreateSelect(b.CreateICmpEQ(which,b.getInt32(k)),b.getInt32(rates[k]),rate);
+    word=rate;
+   }
+   args.push_back(argument(b,source,i,word));
+  }
  }
  auto *call=b.CreateCall(&source,args);call->setCallingConv(source.getCallingConv());
  Value *observed=source.getReturnType()->isVoidTy()?static_cast<Value *>(b.getInt64(0)):b.CreateZExtOrTrunc(call,b.getInt64Ty());
@@ -157,7 +175,8 @@ int main(int argc,char **argv) {
  while(argc>4){auto flag=std::string(argv[argc-1]);if(flag=="--short-counts")maxCount=64;else if(flag=="--scale-counts")maxCount=16384;else if(flag=="--outer-clock")outerClock=true;else break;--argc;}
  pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  tnumInputs=argc==5 && std::string(argv[4])=="--tnum-inputs";
- ownedWrites=argc==5 && std::string(argv[4])=="--owned-writes";
+ tableInputs=argc==5 && std::string(argv[4])=="--owned-tables";
+ ownedWrites=tableInputs || argc==5 && std::string(argv[4])=="--owned-writes";
  sparseInputs=argc==5 && std::string(argv[4])=="--owned-sparse";
  ownedMemory=ownedWrites || sparseInputs || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
@@ -170,7 +189,7 @@ int main(int argc,char **argv) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
   else if(tnumInputs && name!="tnum_step")error="tnum recipe requires tnum_step";
-  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs);}
+  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs,tableInputs);}
   else if(!pureFixtureBody(*source))error="needs owned memory or execution context; outside this pure-body protocol";
   if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
   if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !((ownedWrites || pureVoid) && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";

@@ -55,6 +55,7 @@ def report(raw,report_dir=None):
   context=json.loads(gzip.decompress((raw/(label+'-context.json.gz')).read_bytes()));rows.append(dict(kind='compiler',arm=label,metric='source_key',value=context['compiler_identity']['source_key'],scope='borrowed objects; no recompilation or compiler-source change'))
  code=json.loads(gzip.decompress((raw/'prior-code-readback.json.gz').read_bytes()));rows.extend(dict(r,kind='code_comparison')for r in code['sections'])
  for metric,value in [('KVM_boots',2),('timed_requests',requests),('boundary_checks',boundaries),('witnessed_priced_names',18),('witnessed_denominator',279),('maximum_calls',64),('copies',2),('blocks_per_copy',48),('replays',4096),('subprogram_cap',2048),('upstream_subprogram_cap',256),('instruction_limit',1000000)]:rows.append(dict(kind='count',metric=metric,value=value))
+ if plan.get('function'):rows=[r for r in rows if not(r['kind']=='count'and r['metric']=='witnessed_priced_names')]
  fields=list(dict.fromkeys(k for r in rows for k in r));s=io.StringIO(newline='');w=csv.DictWriter(s,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows);data=s.getvalue().encode()
  if len(data)>1_000_000:raise ValueError('CSV exceeds1MB')
  body=next(r for r in code['sections']if r['part']=='body');caller=next(r for r in code['sections']if r['part']=='caller')
@@ -63,6 +64,9 @@ def report(raw,report_dir=None):
  ratios=[r['ratio']for r in comparisons if r['arm']=='latest'];controls=[r for r in comparisons if r['arm']=='older-copy']
  direction='changes direction'if (ratios[0]-1)*(ratios[1]-1)<0 else 'has matching signs'
  text=(f'Interleaved tnum_step snapshot timing {direction}: latest/earlier median ratios {ratios[0]:.3f}x and {ratios[1]:.3f}x. Latest costs {latest[0]:.3f}–{latest[1]:.3f}ns, earlier {older[0]:.3f}–{older[1]:.3f}ns, native {native[0]:.3f}–{native[1]:.3f}ns per call. Identical-copy control medians differ by {min(duplicate):.3f}–{max(duplicate):.3f}ns, but IQR bounds span {min(r["q25"]for r in controls):.3f} to {max(r["q75"]for r in controls):.3f}ns; a stable timing change remains unresolved. Two KVM guests check {requests:,} requests/{boundaries:,} boundaries, balance all 24 orders and switch arms every 64 requests; six stock-JIT source calls remain. {code_text} Prices use 64−16-call windows and include recipe/loop/sum. Coverage stays 18/279; larger windows remain refused. No application benefit inferred. Generic extensions/cap 2048 versus upstream 256; budget unchanged. [CSV](results.csv); raw `{raw.relative_to(ROOT)}/`.\n')
+ if plan.get('function'):
+  compiled=[summaries[(c,a)]for c in [1,2]for a in ARMS[1:]]
+  text=(f'Interleaved {plan["function"]}: three identical independently loaded compiled callers cost {min(compiled):.3f}–{max(compiled):.3f}ns versus {native[0]:.3f}–{native[1]:.3f}ns native per call in two KVM guests. All {requests:,} requests/{boundaries:,} boundaries match; six stock-JIT source calls remain. {code_text} Paired64−16-call estimates include argument preparation,output handling,loop and varying test-API/control work; shared-host effects remain. Generic extensions/cap2048 versus upstream256,budget unchanged. [CSV](results.csv); raw `{raw.relative_to(ROOT)}/`.\n')
  destination.mkdir(parents=True,exist_ok=True);(destination/'analysis.md').write_text(text);(destination/'results.csv').write_bytes(data)
  for name,value in [('analysis.md.gz',text.encode()),('report.csv.gz',data),('executed-report.py.gz',Path(__file__).read_bytes())]:(raw/name).write_bytes(gzip.compress(value))
  print(text,flush=True)

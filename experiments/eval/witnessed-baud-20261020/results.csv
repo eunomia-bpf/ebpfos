@@ -1,0 +1,11 @@
+id,function,entry,status,reason,kind,protocol,raw,owner,scope,part,canonical_prototype,type_versions,KVM_boots,metric,value
+0,tty_termios_encode_baud_rate,wk_cost_0,compiler_failure,link-independent: incompatible prototype or type version: tty_termios_encode_baud_rate ,compiler_failure,scale,results/wk-witnessed-baud-20261020-02/scale,V,host compiler outcome; no admission or price,,,,,,
+,,,,,callable_contract,,,,C++/libbpf BTF model readback of emitted object; host diagnostic,body,"[""fn"",""void"",[""ptr(array[44]([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]))"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]",{},,,
+,,,,,callable_contract,,,,C++/libbpf BTF model readback of emitted object; host diagnostic,caller,"[""fn"",""void"",[""ptr(struct ktermios)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]","{""ktermios"": ""fb08b3a3d7e1b3e95b4ee654ee12c2b31495f3cd950e66e61facf41dd6ea282f""}",,,
+,,,,,prior_attempt,,results/wk-witnessed-baud-20261020-01,,host preparation/compile-only attempt; no guest execution,,,,0,,
+,,,,,earlier_study_count,,results/wk-witnessed-baud-20261020-01,,"prior independent copies; context only, not a compiler effect",,,,,KVM_boots,0
+,,,,,earlier_study_count,,results/wk-witnessed-baud-20261020-01,,"prior independent copies; context only, not a compiler effect",,,,,new_priced_names,0
+,,,,,earlier_study_count,,results/wk-witnessed-baud-20261020-01,,"prior independent copies; context only, not a compiler effect",,,,,witnessed_denominator,279
+,,,,,study_count,,,,,,,,,KVM_boots,0
+,,,,,study_count,,,,,,,,,new_priced_names,0
+,,,,,study_count,,,,,,,,,witnessed_denominator,279

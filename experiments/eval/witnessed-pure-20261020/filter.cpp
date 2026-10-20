@@ -22,7 +22,8 @@ int main(int argc,char **argv) {
  }
  bool pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  bool tnum=argc==5 && std::string(argv[4])=="--tnum-inputs";
- bool writes=argc==5 && std::string(argv[4])=="--owned-writes";
+ bool tables=argc==5 && std::string(argv[4])=="--owned-tables";
+ bool writes=tables || argc==5 && std::string(argv[4])=="--owned-writes";
  bool sparse=argc==5 && std::string(argv[4])=="--owned-sparse";
  bool owned=writes || sparse || (argc==5 && std::string(argv[4])=="--owned-memory");
  if(argc!=4 && !owned && !pureVoid && !tnum)return 2;
@@ -36,7 +37,7 @@ int main(int argc,char **argv) {
   auto *function=module?module->getFunction(name):nullptr;
   if(!function || function->isDeclaration())reason="no source body";
   else if(tnum && name!="tnum_step")reason="tnum recipe requires tnum_step";
-  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes,nullptr,sparse);}
+  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes,nullptr,sparse,tables);}
   else if(!pureFixtureBody(*function))reason="needs owned memory or execution context; outside pure-body protocol";
   if(pureVoid && function && reason.empty() && !function->getReturnType()->isVoidTy())reason="non-void body; measured by separate protocol";
   if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !((writes || pureVoid) && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
@@ -50,7 +51,7 @@ int main(int argc,char **argv) {
   }
   report<<name<<','<<reason<<'\n';
   if(!reason.empty())continue;
-  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs,writes,nullptr,sparse);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
+  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs,writes,nullptr,sparse,tables);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
   internalizeModule(*module,[&](const GlobalValue &value){return value.getName()==name;});
   ModuleAnalysisManager analyses;GlobalDCEPass().run(*module,analyses);
   std::error_code error;raw_fd_ostream out(std::string(argv[3])+"/"+id+".bc",error,sys::fs::OF_None);if(error)return 3;WriteBitcodeToFile(*module,out);
