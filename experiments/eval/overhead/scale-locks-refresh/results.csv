@@ -1,0 +1,7 @@
+function,compiled,compiler_stage,verifier_attempted,admitted,entry_prepared,stop,new_body_price
+tty_lock,1,ready,0,0,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2,0
+tty_lock_interruptible,1,ready,0,0,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2,0
+drivers_autoprobe_store,1,ready,1,1,1,,0
+update_per_cpu_data_slice_size,1,ready,0,0,0,libbpf: failed to find BTF for extern 'last_level_cache_is_valid' [17] section: -2,0
+sync_lazytime,0,types,0,0,0,"unresolved indirect call: void (ptr), source line 1747",0
+refcount_warn_saturate,0,source-intake,0,0,0,configured C source absent from selected tree,0
