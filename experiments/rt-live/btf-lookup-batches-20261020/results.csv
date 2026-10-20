@@ -1,0 +1,71 @@
+check,value,unit,evidence
+btf_find_by_name_kind,native: emit: existing_packed_callers,preparation_status,results/rt-btf-lookup-batches-20261020-01/prepare/functions.json.gz
+btf_ctx_arg_idx,emitted: ,preparation_status,results/rt-btf-lookup-batches-20261020-01/prepare/functions.json.gz
+btf_check_sorted,emitted: ,preparation_status,results/rt-btf-lookup-batches-20261020-01/prepare/functions.json.gz
+btf_ctx_arg_idx,1,selected_native_direct_caller_witness,results/rt-btf-lookup-batches-20261020-01/native-callers-command.json.gz
+btf_check_sorted,1,selected_native_direct_caller_witness,results/rt-btf-lookup-batches-20261020-01/native-callers-command.json.gz
+bpf_session_filter,session_kfunc_set_ids,unbound_live_BTF_ID_table; no object or publication,results/rt-btf-lookup-batches-20261020-01/filters/prepare/7961/component/storage-7961.log.gz
+bpf_d_path_allowed,btf_allowlist_d_path,unbound_live_BTF_ID_table; no object or publication,results/rt-btf-lookup-batches-20261020-01/filters/prepare/8018/component/storage-8018.log.gz
+outer_source_bound,16,bits represented by one numeric iterator,results/rt-btf-lookup-batches-20261020-01/source-bounds-9591-command.json.gz
+_parse_integer,native-entry: no_entry_trace_site,host preparation refusal; not admitted or executed,results/rt-integer-parser-batches-20261020-01/prepare/functions.json.gz
+_parse_integer_limit,native-entry: no_entry_trace_site,host preparation refusal; not admitted or executed,results/rt-integer-parser-batches-20261020-01/prepare/functions.json.gz
+initial_test_header,1,host build failure; missing forward declaration corrected,results/rt-btf-lookup-batches-20261020-01/initial-context-driver-build-command.json.gz
+guest-checked,-125,"atomic_refusal; both old bindings preserved, rollback and removal complete",results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked,0,new_names_published,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked:btf_ctx_arg_idx,-22,current_L1_admission_errno,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked:btf_check_sorted,-13,current_L1_admission_errno,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked:offset0,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-checked/native/contexts.csv.gz
+guest-checked:offset8,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-checked/native/contexts.csv.gz
+guest-checked:offset4,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-checked/native/contexts.csv.gz
+guest-checked:offset-8,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-checked/native/contexts.csv.gz
+guest-checked:first,128,native_matching_cases; candidate functions not running,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/contexts-first.csv.gz
+guest-checked:restored,128,native_matching_cases; candidate functions not running,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/contexts-restored.csv.gz
+guest-checked:__x64_sys_getuid,771,actual_old_compiled_entry_calls,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked:__x64_sys_geteuid,771,actual_old_compiled_entry_calls,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked,2,old_component_descriptors_closed,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/link-journal.csv.gz
+guest-checked,5,separate_native_matching_files,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked:native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-btf-lookup-batches-20261020-01/guest-checked/native/version.gz
+guest-checked:compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/version.gz
+guest-checked:btf_ctx_arg_idx,infinite loop detected,raw_verifier_refusal,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+guest-checked:btf_ctx_arg_idx,768,processed_instructions; unchanged 1000000 limit,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+guest-checked:btf_check_sorted,reference type('UNKNOWN ') size cannot be determined,raw_verifier_refusal,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/candidate6.verifier.gz
+guest-checked:btf_check_sorted,2,processed_instructions; unchanged 1000000 limit,results/rt-btf-lookup-batches-20261020-01/guest-checked/compiled/session-0/candidate6.verifier.gz
+guest-source-loop,-125,"atomic_refusal; both old bindings preserved, rollback and removal complete",results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/commands.jsonl.gz
+guest-source-loop,0,new_names_published,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/commands.jsonl.gz
+guest-source-loop:btf_ctx_arg_idx,-7,current_L1_admission_errno,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/commands.jsonl.gz
+guest-source-loop:offset0,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/native/contexts.csv.gz
+guest-source-loop:offset8,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/native/contexts.csv.gz
+guest-source-loop:offset4,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/native/contexts.csv.gz
+guest-source-loop:offset-8,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/native/contexts.csv.gz
+guest-source-loop:first,128,native_matching_cases; candidate functions not running,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/contexts-first.csv.gz
+guest-source-loop:restored,128,native_matching_cases; candidate functions not running,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/contexts-restored.csv.gz
+guest-source-loop:__x64_sys_getuid,771,actual_old_compiled_entry_calls,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/call-counts.csv.gz
+guest-source-loop:__x64_sys_geteuid,771,actual_old_compiled_entry_calls,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/call-counts.csv.gz
+guest-source-loop,2,old_component_descriptors_closed,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/link-journal.csv.gz
+guest-source-loop,5,separate_native_matching_files,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/commands.jsonl.gz
+guest-source-loop:native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/native/version.gz
+guest-source-loop:compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/version.gz
+guest-source-loop:btf_ctx_arg_idx,8193 jumps,raw_verifier_refusal,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/candidate5.verifier.gz
+guest-source-loop:btf_ctx_arg_idx,196699,processed_instructions; unchanged 1000000 limit,results/rt-btf-lookup-batches-20261020-01/guest-source-loop/compiled/session-0/candidate5.verifier.gz
+guest-refusal,-125,"atomic_refusal; both old bindings preserved, rollback and removal complete",results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/commands.jsonl.gz
+guest-refusal,0,new_names_published,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/commands.jsonl.gz
+guest-refusal:btf_ctx_arg_idx,-22,current_L1_admission_errno,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/commands.jsonl.gz
+guest-refusal:btf_check_sorted,-13,current_L1_admission_errno,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/commands.jsonl.gz
+guest-refusal:offset0,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-refusal/native/contexts.csv.gz
+guest-refusal:offset8,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-refusal/native/contexts.csv.gz
+guest-refusal:offset4,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-refusal/native/contexts.csv.gz
+guest-refusal:offset-8,32,native_tracing_program_load_cases_per_execution,results/rt-btf-lookup-batches-20261020-01/guest-refusal/native/contexts.csv.gz
+guest-refusal:first,128,native_matching_cases; candidate functions not running,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/contexts-first.csv.gz
+guest-refusal:restored,128,native_matching_cases; candidate functions not running,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/contexts-restored.csv.gz
+guest-refusal:__x64_sys_getuid,771,actual_old_compiled_entry_calls,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/call-counts.csv.gz
+guest-refusal:__x64_sys_geteuid,771,actual_old_compiled_entry_calls,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/call-counts.csv.gz
+guest-refusal,2,old_component_descriptors_closed,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/link-journal.csv.gz
+guest-refusal,5,separate_native_matching_files,results/rt-btf-lookup-batches-20261020-01/guest-refusal/differential.json.gz
+guest-refusal:native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-btf-lookup-batches-20261020-01/guest-refusal/native/version.gz
+guest-refusal:compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/version.gz
+guest-refusal:btf_ctx_arg_idx,infinite loop detected,raw_verifier_refusal,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/candidate5.verifier.gz
+guest-refusal:btf_ctx_arg_idx,768,processed_instructions; unchanged 1000000 limit,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/candidate5.verifier.gz
+guest-refusal:btf_check_sorted,reference type('UNKNOWN ') size cannot be determined,raw_verifier_refusal,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/candidate6.verifier.gz
+guest-refusal:btf_check_sorted,2,processed_instructions; unchanged 1000000 limit,results/rt-btf-lookup-batches-20261020-01/guest-refusal/compiled/session-0/candidate6.verifier.gz
+explicit_refusal_control,0,framework_run_rc; admission failure remains expected,results/rt-btf-lookup-batches-20261020-01/run-command.json.gz
+total_native_comparisons,15,matching_files_across_three_separate_native/compiled_pairs,results/rt-btf-lookup-batches-20261020-01/guest-refusal/differential.json.gz
