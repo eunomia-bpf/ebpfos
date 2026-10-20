@@ -1,6 +1,6 @@
 scope,name,before,after,detail,before_rc,after_rc,before_stop,after_stop,after_class
-image,closure_complete,2720,2720,all 215 structurally closed affected roots covered; other evidence retained from frozen WK 070321; every admitted bit rebuilt from all saved global checks,,,,,
-image,independently_admitted_original_bodies,2988,2989,15323 compiled / 20965 original image functions; no recompilation gain,,,,,
+image,closure_complete,2716,2716,all affected closed roots replayed; base is completed contract-repair after state2716; all admitted bits rebuilt; prior frozen-only comparison2720->2720 retained in raw,,,,,
+image,independently_admitted_original_bodies,2892,2893,15323 compiled / 20965 original image functions; no recompilation gain,,,,,
 replay,selected_roots,475,475,215 closed affected roots plus 435 frozen nullable-object stops; union 475,,,,,
 replay,load_candidates,466,466,435 exact before objects reused; after 429 exact objects reused; object and field tables both equal; remaining loads executed in canonical KVM,,,,,
 replay,accepted_closed_original_loads,0,1,matched linker ecd8b8148 versus generic inferred-object linkage fix,,,,,
