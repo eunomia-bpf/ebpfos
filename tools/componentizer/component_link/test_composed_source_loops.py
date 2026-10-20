@@ -45,12 +45,13 @@ for arm,linker in [('before',a.before),('after',a.after)]:
  log=run(arm,[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--entry','composed','--entry','short_loop','--entry','unproved','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')])
  text=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-']);texts[arm]=text
  assert ('finite_memory_loop_iterator composed ' in log)==(arm=='after')
+ assert ('finite_memory_loop_iterator helper ' in log)==(arm=='after')
  assert 'finite_memory_loop_iterator short_loop ' not in log and 'finite_memory_loop_iterator unproved ' not in log
  run(arm+'-host',['clang-18','-O2','-Wno-override-module','-target','x86_64-linux-gnu',a.out/(arm+'.bc'),a.out/'host.c','-o',a.out/arm])
  outputs[arm]=run(arm+'-execute',[a.out/arm])
 assert outputs['before']==outputs['after'] and len(outputs['after'].splitlines())==1026
 body=lambda text,name:re.search(r'^define [^\n]*@'+name+r'\(.*?^}',text,re.M|re.S).group(0)
-for name in ['helper','short_loop','unproved']:
+for name in ['short_loop','unproved']:
  assert re.sub(r'!\d+','!md',body(texts['before'],name))==re.sub(r'!\d+','!md',body(texts['after'],name)),name
 # Recomposition retains the iterator resource checks and is idempotent.
 for name in ['helper','composed','short_loop','unproved']:
@@ -58,4 +59,4 @@ for name in ['helper','composed','short_loop','unproved']:
 (a.out/'again.tsv').write_text('function\tunit\n'+''.join(n+'\tagain-'+n+'.bc\n' for n in ['helper','composed','short_loop','unproved']))
 log=run('again',[a.after.resolve(),'--compiled-units','--units',a.out/'again.tsv','--members',a.out/'members','--entry','composed','--entry','short_loop','--entry','unproved','--out',a.out/'again.bc','--graph',a.out/'again-graph.tsv'])
 assert 'finite_memory_loop_iterator ' not in log
-summary=dict(host_matches=1026,unchanged_bodies=3,idempotent=1);(a.out/'summary.json').write_text(json.dumps(summary));print(summary)
+summary=dict(host_matches=1026,selected_bodies=2,unchanged_bodies=2,idempotent=1);(a.out/'summary.json').write_text(json.dumps(summary));print(summary)

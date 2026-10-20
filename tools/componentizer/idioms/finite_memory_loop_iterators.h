@@ -344,9 +344,9 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
-// Keep large source-bounded loops inline when a pointer result cannot use
-// scalar callback return storage, or a looping prefix callee needs the call
-// frames. Both choices preserve the original bound and pointer SSA.
+// Keep large source-bounded loops inline when pointer results, looping callees
+// or callback grouping would consume additional call frames. The original
+// bound, exits, argument contracts and pointer SSA stay in the source function.
 struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
@@ -376,11 +376,16 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
       // A callback cannot transport a pointer result through scalar saved
       // state. Keep the proved source loop and pointer PHIs in this function,
       // using the same inline iterator representation as loop-calling bodies.
-      if(!callingLoop && !pointerResult)continue;
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
       if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
           maximum->getAPInt().ult(8192))continue;
+      // bpf_loop accepts at most 2^23 callbacks. A larger proved source
+      // traversal would require nested callbacks, in addition to source calls
+      // and the outlined step/read helpers. Express that same finite bound
+      // with inline numeric iterators instead; change no verifier limit.
+      bool groupedCallbacks=maximum->getAPInt().uge(uint64_t(1)<<23);
+      if(!callingLoop && !pointerResult && !groupedCallbacks)continue;
       plans.push_back({&function,all.front()->getHeader(),maximum->getAPInt().getActiveBits()});
     }
     bool changed=false;
