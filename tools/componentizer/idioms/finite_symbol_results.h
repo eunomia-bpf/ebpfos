@@ -112,7 +112,7 @@ inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
 // A finite choice of source argument or fixed symbol addresses is a scalar result ABI.
 // Decode at every direct caller using the same actual arguments/symbol offsets;
 // never convert the selector to an address or infer a pointee from its bits.
-inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
+inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArguments=false) {
   using namespace llvm;
   const auto &layout=module.getDataLayout();
   if(layout.getPointerSizeInBits(0)!=64 || layout.isNonIntegralAddressSpace(0))return 0;
@@ -121,17 +121,31 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
   unsigned changed=0;
   for(Function *old:functions) {
     auto *scope=old->getSubprogram();
+    // At the compiled BPF ABI boundary, direct C calls also transport a
+    // finite argument/NULL choice. Source/native preparation keeps its
+    // existing fastcc restriction. Address-bearing interfaces remain fixed.
+    bool compiled=compiledArguments && Triple(module.getTargetTriple()).isBPF() &&
+        old->getCallingConv()==CallingConv::C;
+    if(compiledArguments && !compiled)continue;
     if(old->isDeclaration() || old->isInterposable() || old->isVarArg() ||
         // LLVM's private fast convention already excludes native C/assembly
         // entry points. Their callers need a separate result-ABI adaptation;
         // an empty LLVM use list is not evidence that assembly never calls them.
-        old->getCallingConv()!=CallingConv::Fast ||
+        (old->getCallingConv()!=CallingConv::Fast && !compiled) ||
+        (compiled && (old->getSection()==".ksyms" ||
+                      old->hasFnAttribute("ebpfos.source.callable-registers") ||
+                      old->getMetadata("ebpfos.native.entry"))) ||
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize) ||
         !old->getReturnType()->isPointerTy() || old->getReturnType()->getPointerAddressSpace() ||
         old->isUsedByMetadata() || !scope || !scope->getType() ||
         scope->getType()->getTypeArray().size()!=old->arg_size()+1)continue;
-    if(!component_link::parameterTypeMatches(
-        dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0]),old->getReturnType(),layout))continue;
+    auto *resultSignature=scope->getType();
+    if(compiled)
+      if(auto *original=old->getMetadata("ebpfos.source.value-abi");original && original->getNumOperands()==1)
+        resultSignature=dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
+    if(!resultSignature || !resultSignature->getTypeArray().size() ||
+        !component_link::parameterTypeMatches(
+        dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[0]),old->getReturnType(),layout))continue;
     SmallVector<CallInst *,8> calls;
     bool closed=true;
     for(Use &use:old->uses()) {
@@ -169,6 +183,10 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module) {
       }
       if(auto *constant=dyn_cast<Constant>(value)) {
         if(!isa<ConstantPointerNull>(constant)) {
+          // Separately compiled callers retain their own actual arguments.
+          // A new fixed-symbol decoder would additionally need its data
+          // definition at every caller; this ABI does not invent that export.
+          if(compiled)return false;
           APInt offset(64,0);
           auto *root=dyn_cast<GlobalVariable>(constant->stripAndAccumulateConstantOffsets(layout,offset,false));
           // Selecting a fixed address does not inspect or freeze its contents.

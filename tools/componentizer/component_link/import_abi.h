@@ -335,6 +335,7 @@ static Function *bindDiscardedResult(Function &old,const Function &provider)
 }
 } // namespace component_link::compiled_import
 #include "packet_import.h"
+#include "symbol_result_import.h"
 namespace component_link::compiled_import {
 // Independently checked BPF globals accept unconstrained scalar registers.
 // finalizeSubprograms removes native caller-extension preconditions from their
@@ -401,6 +402,7 @@ inline Function *adapt(Function &declaration,Function &provider) {
     declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail"))
   return repackPacketArguments(declaration,provider);
  if(!complete)return nullptr;
+ if(auto *result=bindArgumentResult(declaration,provider))return result;
  bool normalized=normalizeArgumentExtensions(declaration,provider,false,true);
  if(declaration.getFunctionType()==provider.getFunctionType())return normalized?&declaration:nullptr;
  if(!component_link::sameUnitSourceTypes(declaration,provider))return nullptr;

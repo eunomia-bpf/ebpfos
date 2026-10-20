@@ -7,6 +7,7 @@
 #include "idioms/byval_arguments.h"
 #include "idioms/finite_global_loads.h"
 #include "idioms/integer_result_abi.h"
+#include "idioms/finite_symbol_results.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallBitVector.h"
 #include "llvm/IR/DIBuilder.h"
@@ -28,6 +29,10 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     changed |= component_link::lowerMultiplyOverflow(module);
     changed |= ebpfos::lowerIntegerSRetABI(module) != 0;
     changed |= ebpfos::explicitByvalArguments(module) != 0;
+    if(Triple(module.getTargetTriple()).isBPF())
+      // A caller forwarding a decoded argument choice can itself use the
+      // same result ABI. Each iteration removes pointer-returning functions.
+      while(ebpfos::lowerFiniteSymbolResults(module,true))changed=true;
     // LLVM may leave an unused scalar formal as undef/poison after optimizing
     // a private callee. BPF calls must still supply a scalar register for its
     // independent prototype check. Pick a valid refinement of that undefined
