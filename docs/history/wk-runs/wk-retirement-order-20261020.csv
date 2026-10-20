@@ -1,0 +1,6 @@
+metric,value,unit,scope
+retired_output_trees,6,directories,"units, objects and load-objects in two already-published completed runs"
+net_shared_free_space_change,11650404352,bytes,measured during repair; concurrent filesystem writers were not controlled
+sampled_used_space,84.31146830641774,percent,sample after repair; filesystem is shared with concurrent writers; 2026-10-20T16:47:20Z
+sampled_free_space,21028663296,bytes,sample after repair; filesystem is shared with concurrent writers
+new_KVM_boots,0,boots,host file-retirement diagnostic only; no compiler/verifier result changes
