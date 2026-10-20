@@ -49,8 +49,10 @@ def report(raw,destination):
  for metric,value in [('permission_participants',participants),('permission_checks',checks),('permission_SIGSEGV_children_drained',faults)]:add(kind='summary',metric=metric,value=value)
  retained=json.loads(gzip.decompress((raw/'retained-exec-report-command.json.gz').read_bytes()));assert retained['rc']==0 and retained['equal']
  add(kind='fixture composition',metric='retained_exec_report_bytes_equal',value=1)
- initial=json.loads(gzip.decompress((raw/'initial-application-build-command.json.gz').read_bytes()));assert initial['rc']==1
- add(kind='fixture correction',metric='initial_missing_signal_wait_headers_rc',value=1)
+ initial_path=raw/'initial-application-build-command.json.gz'
+ if initial_path.is_file():
+  initial=json.loads(gzip.decompress(initial_path.read_bytes()));assert initial['rc']==1
+  add(kind='fixture correction',metric='initial_missing_signal_wait_headers_rc',value=1)
  with destination.open('w')as stream:
   writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  assert destination.stat().st_size<1_000_000

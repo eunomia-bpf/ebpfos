@@ -96,7 +96,13 @@ static int audit_permission(void)
  printf("windows,participants,stages,errors\n%u,2,6,%d\n",count,errors);
  if(munmap(all,4096))return 245;return errors?246:0;
 }
-int __wrap_execv(const char*path,char*const argv[])
+#ifndef RT_PERMISSION_EXEC
+#define RT_PERMISSION_EXEC __wrap_execv
+#endif
+int RT_PERMISSION_EXEC(const char*path,char*const argv[])
 {if(getenv("RT_PAGE_READER")){int error=permission_views();if(error)_exit(error);}return retained_exec_exec(path,argv);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PERMISSION_MAIN
+#define RT_PERMISSION_MAIN __wrap_main
+#endif
+int RT_PERMISSION_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--permission-audit")?audit_permission():retained_exec_main(argc,argv);}
