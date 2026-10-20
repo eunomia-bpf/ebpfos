@@ -44,6 +44,13 @@ class MissingCalls(unittest.TestCase):
         self.assertEqual(self.screen(targets=()), [])
         self.assertEqual(self.rows[0]['verification'], 'pending')
 
+    def test_closed_census_cannot_exempt_native_spelling_from_closure(self):
+        self.inventory[0]['native_callees'] = 'missing'
+        joined = join(self.inventory, {0: {'missing'}}, {0: {'missing'}}, allow_native=False)
+        self.assertEqual(joined[0]['native_callees'], '')
+        rows = [dict(function='caller', admitted=True), dict(function='missing', admitted=False)]
+        self.assertEqual(complete_functions(rows, {r['function']: r for r in joined}), set())
+
     def test_native_edges_and_declarations_keep_load_path(self):
         self.inventory[0]['native_callees'] = 'missing'
         self.assertEqual(self.screen(), [])
@@ -164,6 +171,24 @@ class EmittedObjects(unittest.TestCase):
             self.assertEqual(available_compiled_members('caller',graph,rows),{'caller'})
             self.assertEqual(available_compiled_members('ordinary',graph,rows),{'ordinary','missing'})
             self.assertEqual(join(inventory,{0:{'missing'}})[0]['native_callees'],'')
+            # The actual closed runner has no selected import set. Reuse this
+            # real ELF, not a guessed relocation list: native spelling cannot
+            # remove the uncompiled provider from its closure obligations.
+            raw=work/'raw';(raw/'objects').mkdir(parents=True)
+            packed(raw/'objects/0.o.gz',obj.read_bytes())
+            packed(raw/'functions.tsv.gz',b'id\tfunction\tcallees\tnative_callees\tindirect\n'
+                   b'0\tcaller\tmissing\t\t0\n1\tmissing\t\t\t0\n')
+            class ClosedRunner:
+                packed=staticmethod(packed)
+                @staticmethod
+                def cached_command(name,argv,log,inputs,outputs,timeout):
+                    result=subprocess.run(argv,capture_output=True,text=True,timeout=timeout)
+                    packed(log,result.stdout.encode()+result.stderr.encode())
+                    return result.returncode,result.stdout+result.stderr
+            self.setUp()
+            actual=retain(ClosedRunner(),self.build,raw,self.inventory,self.rows)
+            self.assertEqual(actual[0]['native_callees'],'')
+            self.assertEqual(self.rows[0]['emitted_uncompiled_callees'],['missing'])
 
     def test_real_elf_relocation_and_retained_refusal(self):
         with tempfile.TemporaryDirectory(dir=self.root) as folder:

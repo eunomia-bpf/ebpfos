@@ -979,3 +979,5 @@ through ambiguous/unverified offers and execute both useful versions. The BPF
 update regression remains host-fixture evidence;those KVM graphs use C joins.
 These identities select real implementations and do not supply argument or
 shared-state compatibility authority. New own-entry names remain zero.
+
+The [October20 closed-census dependency controls](../history/wk-runs/wk-closed-restart-20261020.md) use an actual C++ ELF reader and .ksyms FUNC input to reproduce a graph-accounting trap: declaration spelling alone could exempt an unavailable provider as native. The compiled-callee batch now retains every emitted call as an eBPF obligation without an explicitly selected historical import set. A missing provider blocks load preparation and closure; no object is rewritten and no body verdict is invented. Twelve host controls pass. Canonical source has the historical 2048-subprogram cap versus upstream256, so its separately measured KVM verdicts remain canonical-image evidence.

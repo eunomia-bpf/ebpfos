@@ -1,2 +1,9 @@
-scope,metric,value,unit,raw_source
-incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+function,compiled,admitted,instructions,stage,first_message
+trace_raw_output_initcall_start,1,0,35,libbpf_failure,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [136] section: -2
+trace_raw_output_initcall_level,1,0,43,libbpf_failure,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [136] section: -2
+trace_raw_output_initcall_finish,1,0,45,libbpf_failure,libbpf: failed to find BTF for extern 'trace_raw_output_prep' [136] section: -2
+trace_event_raw_event_initcall_start,0,0,,not_compiled,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in trace_event_raw_event_initcall_start
+perf_trace_initcall_start,0,0,,not_compiled,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in perf_trace_initcall_start
+trace_event_raw_event_initcall_level,0,0,,not_compiled,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in trace_event_raw_event_initcall_level
+perf_trace_initcall_level,0,0,,not_compiled,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in perf_trace_initcall_level
+trace_event_raw_event_initcall_finish,0,0,,not_compiled,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in trace_event_raw_event_initcall_finish

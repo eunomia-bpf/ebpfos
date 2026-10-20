@@ -8,7 +8,7 @@ Canonical image `b068d04e3e74`, custom Linux `2d3e88d9f`: pinned source subprogr
 
 [Restart analysis/CSV](../../docs/history/wk-runs/wk-closed-restart-20261020.md): 137 host checks and nine corrected KVM controls pass. Five objects load, three reject forbidden writes, one stops at an unresolved external; no entry executes. The driver repair removes unsupported L1 load options from canonical preparation. No idiom fixes or admission gains are claimed.
 
-Active diagnostic: `results/wk-20261020T064313Z/` (eight-original prefix; global call-binding preparation). The full batch will record every original function, instruction count, first compiler/verifier stop, M2 idiom crossings and closure conjunction. Its largest 20 cause clusters, owners and three examples replace this pending page when audited. New delta unavailable.
+**Active full census:** `results/wk-20261020T070321Z/`, running under a detached compiler-change watcher. The [eight-original diagnostic](../../docs/history/wk-runs/wk-20261020T064313Z.md) completed (three compiled, zero admitted); its global preparation is reused. Every original will retain instruction count, first compiler/verifier stop, M2 idiom crossings and closure conjunction. The audited report supplies the top 20 causes, owners and three examples. New full counts/delta pending. Twelve further real-ELF dependency controls pass (149 host checks total); .ksyms spelling cannot exempt an eBPF callee.
 
 [Superseded native-boundary status](../../docs/history/wk-runs/wk-before-closed-restart-20261020.md) preserves the preceding results; its controller and STATUS observers are stopped. Raw remains compressed under `results/`. All-eBPF boot/BusyBox untested.
 

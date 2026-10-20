@@ -45,12 +45,12 @@ def unresolved_direct_calls(obj):
     return targets
 
 
-def join(inventory, calls, native_calls=None):
+def join(inventory, calls, native_calls=None, *, allow_native=True):
     native_calls = native_calls or {}
     return [dict(row, callees=','.join(sorted(
         set(filter(None, row['callees'].split(','))) | calls.get(int(row['id']), set()))),
         native_callees=','.join(sorted(set(filter(None, row.get('native_callees', '').split(','))) |
-            (native_calls.get(int(row['id']), set()) & calls.get(int(row['id']), set())))))
+            (native_calls.get(int(row['id']), set()) & calls.get(int(row['id']), set())))) if allow_native else '')
         for row in inventory]
 
 
@@ -132,7 +132,11 @@ def retain(runner, build, run, inventory, rows):
             source.write_bytes((run/'functions.tsv.gz').read_bytes())
         with gzip.open(source, 'rt') as stream:
             original = list(csv.DictReader(stream, delimiter='\t'))
-        joined = join(original, calls, native_calls)
+        # ELF extern FUNC spelling is not an authorization to substitute a
+        # native body. The compiled-callee census must retain these edges as
+        # eBPF obligations, even when a declaration appears in .ksyms.
+        joined = join(original, calls, native_calls, allow_native=bool(
+            getattr(runner, 'NATIVE_SET', None) or getattr(runner, 'NATIVE_UNITS', None)))
         refusals = refuse_missing_calls(joined, rows, calls,
             lambda index: gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
             if (run/'objects'/f'{index}.o.gz').is_file()

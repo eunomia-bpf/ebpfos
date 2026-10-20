@@ -47,11 +47,23 @@ No matching image with unchanged upstream limits was found in the existing
 canonical/build image roots. Compilation and canonical diagnostics proceed;
 the upstream-stock arm remains unmeasured.
 
-The eight-original diagnostic `results/wk-20261020T064313Z/` is still in
-whole-image call-binding preparation. No completed whole-image count or new
-delta is available. The full watcher follows after this diagnostic's global
-preparation has joined, reusing compressed P9 artifacts. Canonical IR, BTF
-and images are borrowed, never copied. Rerun:
+The [eight-original diagnostic](wk-20261020T064313Z.md) completed: three
+compiled, zero own-body admissions, five CPU/context assembly stops and three
+unresolved-helper stops before body verification. Its global preparation
+populated P9; after natural diagnostic exit, the detached owner launched the
+sole full census `results/wk-20261020T070321Z/` with 16 compiler workers,
+eight linkers and four four-vCPU/4-GiB guests. New full counts/delta remain
+pending. Canonical IR, BTF and images are borrowed, never copied.
+
+A further 12 host tests (including actual C++ ELF relocation readers) pass,
+bringing this restart's host checks to149. A real .ksyms FUNC fixture confirms
+that the prior dependency join could exempt a provider as native based on
+ELF spelling alone. Without a selected import set, the closed census now
+retains every such edge as an eBPF obligation: a missing compiled provider
+blocks the load and closure. No body/verifier semantics or object bytes are
+rewritten. The watcher uses this join and reruns after compiler changes.
+Raw launch receipt: `results/wk-closed-restart-20261020/full-watch-launch.json.gz`.
+Rerun:
 
 ```sh
 python3 experiments/wk-whole-kernel/run.py --jobs 16 --load-jobs 8 --guest-jobs 4 --batch-size 32 --watch
