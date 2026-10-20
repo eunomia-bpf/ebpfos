@@ -1515,7 +1515,7 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // close before any tag is added. Never override a mismatched prototype.
       auto *scalarRecord=ebpfos::writableSourceRecordType(*argument,source);
       if(scalarRecord && ebpfos::requiresIncomingMemoryObject(*argument,scalarRecord->getSizeInBits()/8) &&
-          ebpfos::writableSourceRecordArgument(*argument,source,true,{},true)) {
+          ebpfos::writableSourceRecordArgument(*argument,source,true,{},true,true)) {
         retained.push_back(node);continue;
       }
       unsigned id=types.image.strip(proto ? btf_params(proto)[index-1].type :

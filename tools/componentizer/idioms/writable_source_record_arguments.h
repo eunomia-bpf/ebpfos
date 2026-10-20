@@ -243,7 +243,7 @@ inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
 }
 inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source,
     bool optional=false,std::function<bool(llvm::Value *)> defaultObject={},
-    bool scalarStorageOnly=false) {
+    bool scalarStorageOnly=false,bool allowNullSlots=false) {
   using namespace llvm;
   auto *record=writableSourceRecordType(argument,source);if(!record)return false;
   uint64_t bytes=record->getSizeInBits()/8;
@@ -334,7 +334,9 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
         return extent && scalarSourceSpan(record,uint64_t(offset),extent) ? formal : nullptr;
       },
       [&](uint64_t offset,uint64_t bytes) {
-        return !scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
+        // Full-slot NULL stores erase representation only. Live pointer
+        // reads/copies still require pointerSpan above and remain excluded.
+        return (!scalarStorageOnly || allowNullSlots) && pointerSourceSpan(record,offset,bytes,
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0),true);
       },optional,defaultObject);
 }

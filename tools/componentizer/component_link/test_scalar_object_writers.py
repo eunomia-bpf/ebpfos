@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scalar-only object writers preserve code and explicit/pointer contracts."""
+"""Scalar/NULL record writers preserve code and explicit pointer contracts."""
 import argparse,json,re,subprocess
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
@@ -27,21 +27,33 @@ N word zero_extent(void *p,word x) {*(word *)p=x;return x;}
 N word scalar(word p,word x) {return p+x;}
 N word pointer_write(struct node *p,word x) {p->next=(void *)x;return x;}
 N word zero_pointer(struct node *p,word x) {p->next=0;return x;}
+N word integer_clear(struct node *p,word x) {*(word *)&p->next=0;return x;}
+N word partial_clear(struct node *p,word x) {*(unsigned *)&p->next=0;return x;}
+N word sentinel(struct node *p,word x) {p->next=(void *)-1L;return x;}
+N word atomic_clear(struct node *p,word x) {__atomic_store_n(&p->next,0,__ATOMIC_RELAXED);return x;}
+N word conditional_clear(struct node *p,word x) {if(x)p->next=0;return x;}
+N word optional_clear(struct node *p,word x) {if(p)p->next=0;return x;}
+N word loaded_clear(struct node *p,word x) {word y=p->next==0;p->next=0;return y+x;}
+struct protected_node {struct node *const next;word value;};
+N word const_clear(struct protected_node *p,word x) {*(struct node **)&p->next=0;return x;}
+struct tagged_node {struct node *next __attribute__((btf_decl_tag("owned")));word value;};
+N word tagged_clear(struct tagged_node *p,word x) {p->next=0;return x;}
 N word qualified(const struct node *p,word x) {((struct node *)p)->value=x;return x;}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
+N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 '''
 (a.out/'source.c').write_text(source)
 run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
-text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','qualified','typed_caller'];selected={'required','after_call','branches'}
+text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear'}
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
 for n in names:
- if n not in ['explicit','scalar','typed_caller']:
+ if n not in ['explicit','scalar','typed_caller','typed_clear_caller']:
   text,c=re.subn(r'(^define[^\n]*@'+n+r'\(ptr)',r'\1 "ebpfos.typed.object"',text,flags=re.M);assert c==1,n
 for n,scope in scopes.items():
  if n=='scalar':continue
- tag='!900006'if n=='typed_caller'else'!900004'if n=='unknown_tag'else'!900005'if n=='already_required'else'!900000'
+ tag='!900006'if n in ['typed_caller','typed_clear_caller']else'!900004'if n=='unknown_tag'else'!900005'if n=='already_required'else'!900000'
  text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
 text+='\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n!900003 = !{!"btf_decl_tag",!"arg:readonly"}\n!900004 = !{!900001,!900002,!900003}\n!900005 = !{!900001}\n!900006 = !{!900001,!900007}\n!900007 = !{!"btf_decl_tag",!"arg:nonnull"}\n'
 (a.out/'input.ll').write_text(text);run('assemble',['llvm-as-18',a.out/'input.ll','-o',a.out/'input.bc']);(a.out/'members').write_text('\n'.join(names)+'\n')
@@ -51,16 +63,17 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=16 required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else set()),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=16 required=[01]$',log,re.M));assert reports[arm]==(selected if arm=='after'else {'required','after_call','branches'}),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
 for n in names:
- if n=='typed_caller':continue
+ if n in ['typed_caller','typed_clear_caller']:continue
  run('same-'+n,['llvm-diff-18',a.out/'before.bc',a.out/'after.bc',n])
 def body(ir,name):return re.search(r'^define[^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',ir,re.M|re.S)[1]
-assert '@required('in body(texts['before'],'typed_caller')
+assert '@required('not in body(texts['before'],'typed_caller')
 assert '@required('not in body(texts['after'],'typed_caller') and 'store i64'in body(texts['after'],'typed_caller')
+assert '@zero_pointer('not in body(texts['after'],'typed_clear_caller') and 'store ptr null'in body(texts['after'],'typed_clear_caller')
 # Replay the actual compiled linker: no second strengthening or source rewrite.
 for n in names:run('again-extract-'+n,['llvm-extract-18','--func='+n,a.out/'after.bc','-o',a.out/('again-'+n+'.bc')])
 (a.out/'again-units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/('again-'+n+'.bc')).resolve())+'\n'for n in names))
@@ -68,5 +81,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected),unchanged_profiles=len(names)-len(selected),source_bodies_unchanged=len(names)-1,typed_caller_store_exposed=1,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected),unchanged_profiles=len(names)-len(selected),source_bodies_unchanged=len(names)-2,typed_caller_store_exposed=2,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)

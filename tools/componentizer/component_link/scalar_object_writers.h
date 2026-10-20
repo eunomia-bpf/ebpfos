@@ -7,10 +7,11 @@
 
 namespace component_link {
 // A closed scalar-field writer needs its complete source byte extent, rather
-// than nominal identity for unrelated pointer members. Recheck every access;
-// no retained extent can substitute for the scalar-only use proof. Explicit
-// source profiles stay intact. Real typed callers use the existing memory
-// writer inliner, retaining their field, stored-value and lifetime checks.
+// than nominal identity for unrelated pointer members. Complete NULL stores
+// may clear unowned pointer representations without granting pointee access.
+// Recheck every access; no retained extent substitutes for this use proof.
+// Explicit source profiles stay intact. Real typed callers use the existing
+// memory writer inliner, retaining field, stored-value and lifetime checks.
 inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
   using namespace llvm;
   unsigned count=0;
@@ -55,7 +56,7 @@ inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
       if(!ordinary || (!plain && (!trusted || !nullable)) || !record || record->isForwardDecl() ||
           record->getTag()!=dwarf::DW_TAG_structure_type || !record->getSizeInBits() ||
           record->getSizeInBits()%8 ||
-          !ebpfos::writableSourceRecordArgument(*function.getArg(index-1),dyn_cast<DIType>(signature[index]),true,{},true)) {
+          !ebpfos::writableSourceRecordArgument(*function.getArg(index-1),dyn_cast<DIType>(signature[index]),true,{},true,true)) {
         retained.push_back(node);continue;
       }
       auto *argument=function.getArg(index-1);
