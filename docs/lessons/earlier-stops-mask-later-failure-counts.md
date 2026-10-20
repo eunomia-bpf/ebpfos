@@ -148,3 +148,5 @@ data never becomes callable. Supplying the complete checked boundary admits
 one original helper;the other still refuses pointer trust,and a larger source
 graph refuses callbacks. Discovery,registration,admission and own-entry linking
 remain separate outcomes;the new linked-name gain is zero.
+
+The [RT parameter batch and CSV](../../experiments/rt-live/parameter-batches-20261020/analysis.md) initially tested a nonconstant `__szk` argument with stack-backed dynamic-buffer data, so Linux rejected the data before checking the size. Moving the payload to a map exposed a second earlier refusal: an unbounded size exceeded the buffer. Constraining that negative input to 1–8 bytes reaches the intended known-constant refusal while preserving the eight-byte buffer check. Keep the earlier logs and require the intended diagnostic; a generic program-load failure does not establish which argument contract was checked.
