@@ -1,0 +1,35 @@
+check,value,unit,evidence
+bloom_map_mem_usage,emitted,prepared_for_current_image,results/rt-owned-accounting-batches-20261020-01/prepare/functions.json.gz
+trie_mem_usage,native,native-entry: no_entry_trace_site,results/rt-owned-accounting-batches-20261020-01/prepare/functions.json.gz
+stack_map_mem_usage,emitted,prepared_for_current_image,results/rt-owned-accounting-batches-20261020-01/prepare/functions.json.gz
+trie_check_btf,native,native-entry: no_entry_trace_site,results/rt-owned-accounting-batches-20261020-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/commands.jsonl.gz
+bloom_cases,64,native_cases_per_execution,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+bloom_minimum_reported_bytes,344,bytes,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+bloom_maximum_reported_bytes,8528,bytes,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+bloom_distinct_reported_sizes,5,sizes,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+stack_cases,32,native_cases_per_execution,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+stack_minimum_reported_bytes,376,bytes,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+stack_maximum_reported_bytes,792,bytes,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+stack_distinct_reported_sizes,8,sizes,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/maps.csv.gz
+maps_first,96,native_matching_cases; three_reports_and_original_descriptor_retired,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,96,native_matching_cases; three_reports_and_original_descriptor_retired,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/maps-restored.csv.gz
+bloom_map_mem_usage,384,actual_published_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+stack_map_mem_usage,192,actual_published_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_bloom_map_mem_usage,192,actual_workload_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_stack_map_mem_usage,96,actual_workload_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_bloom_map_mem_usage,192,actual_workload_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_stack_map_mem_usage,96,actual_workload_entry_calls,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/link-journal.csv.gz
+bloom_map_mem_usage,21,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+stack_map_mem_usage,40,processed_instructions_at_L1_admission; unchanged_1000000_limit,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,5,separate_native_matching_files,results/rt-owned-accounting-batches-20261020-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-owned-accounting-batches-20261020-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-owned-accounting-batches-20261020-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-owned-accounting-batches-20261020-01/guest-checked/differential.json.gz
