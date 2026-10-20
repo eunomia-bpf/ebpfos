@@ -18,3 +18,11 @@ scalar overhead,matched_request_results,5888,WK,,experiments/eval/hook-free-scal
 scalar overhead,priced_KVM_boots,4,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
 scalar overhead,verifier_limit_unpriced,1,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
 scalar overhead,batch_binding_admissions_restored,4,WK,,experiments/eval/hook-free-scalars-20261020/results.csv
+OpenSSL application,priced_KVM_boots,4,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,checked_application_digests,4492,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,provider_receipts,4428,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,original_source_bodies,2,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,runtime_proposals,2,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,keeps,0,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,compiler_rejected_policy,1,WK,,experiments/eval/openssl-sha-20261020/results.csv
+OpenSSL application,future_original_compiled_jobs,2000,WK,,experiments/eval/openssl-sha-20261020/results.csv

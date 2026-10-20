@@ -4,6 +4,12 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [October 20 OpenSSL application/CSV](../../experiments/eval/openssl-sha-20261020/analysis.md)
+repeats this at 16 MiB: verbose logging returns ENOSPC after reporting the
+SHA body safe at 101,298 processed instructions. Statistics logging admits
+the byte-identical baseline and proposal objects; four KVM boots then run
+the application. The logging repair changes no instructions or verifier budget.
+
 The [October 20 scalar-helper replay/CSV](../../experiments/p-asm-files/scalar-log-20261020/analysis.md)
 loads the identical 180-instruction object at 198,437 processed instructions
 in both attempts. Falling back after 64 MiB to level one loses its root's
