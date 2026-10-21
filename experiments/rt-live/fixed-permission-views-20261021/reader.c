@@ -8,6 +8,9 @@ static int fixed_permissions(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,
 #undef RT_LAZYFORK_AFTER
 #undef RT_LAZYFORK_MAIN
 #include "state.h"
+#ifndef RT_FIXEDPERM_AFTER
+#define RT_FIXEDPERM_AFTER(source,moved,oldshared,newshared,sequence,slot) 0
+#endif
 #define PERM_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"fixedperm seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
 static int fixed_permissions(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint64_t*newshared,unsigned sequence,unsigned slot)
 {
@@ -62,7 +65,7 @@ static int fixed_permissions(uint64_t**source,uint64_t**moved,uint64_t*oldshared
  atomic_fetch_or(&w->restored,1U<<slot);if(wait_bits(&w->restored,3))return 1;
  PERM_CHECK("close writable descriptor",close(fd)==0);PERM_CHECK("close read-only descriptor",close(readonly)==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,before,after);
- if(lazy_log("/output/fixedperm-participants.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:0;
+ if(lazy_log("/output/fixedperm-participants.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:RT_FIXEDPERM_AFTER(source,moved,oldshared,newshared,sequence,slot);
 }
 #undef PERM_CHECK
 static int fixedperm_init(void)
@@ -74,5 +77,8 @@ static int audit_fixedperm(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].copied)!=expected;errors+=atomic_load(&all[i].failed)!=expected;errors+=atomic_load(&all[i].shared_written)!=expected;errors+=atomic_load(&all[i].replaced)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,6,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_FIXEDPERM_MAIN
+#define RT_FIXEDPERM_MAIN __wrap_main
+#endif
+int RT_FIXEDPERM_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--fixedperm-init"))return fixedperm_init();if(argc==2&&!strcmp(argv[1],"--fixedperm-audit"))return audit_fixedperm();return retained_lazyfork_main(argc,argv);}
