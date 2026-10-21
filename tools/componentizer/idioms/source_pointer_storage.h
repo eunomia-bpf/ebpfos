@@ -17,6 +17,20 @@ inline llvm::DIType *mutableStorageType(llvm::DIType *type) {
   }
   return type;
 }
+// A complete empty C struct occupies no bytes. Its member is layout only:
+// flexible arrays, incomplete layouts, const and ownership tags are not empty
+// storage, even when the retained member size is zero.
+inline bool emptySourceRecordMember(llvm::DIDerivedType &member,uint64_t containerBits) {
+  using namespace llvm;
+  auto *record=dyn_cast_or_null<DICompositeType>(mutableStorageType(member.getBaseType()));
+  return member.getTag()==dwarf::DW_TAG_member && !member.isStaticMember() &&
+      !member.getSizeInBits() && member.getOffsetInBits()<=containerBits &&
+      !(member.getOffsetInBits()%8) && !member.isBitField() &&
+      member.getAnnotations().empty() && record &&
+      record->getTag()==dwarf::DW_TAG_structure_type && !record->isForwardDecl() &&
+      record->getAnnotations().empty() && !record->getSizeInBits() &&
+      record->getElements().empty();
+}
 // A complete object copy preserves representation bits, including union views.
 // It neither moves a reference nor makes a copied pointer dereferenceable.
 // Exclude declared ownership, const members and foreign address spaces; pointer

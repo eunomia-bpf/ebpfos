@@ -136,6 +136,37 @@ N word padding_deref(struct padded_rcu *p,word x) {p->tag=x;return p->next->valu
 N word padding_negative(struct padded_rcu *p,word x) {__builtin_memset((char *)p-1,0,1);return x;}
 struct __attribute__((packed)) packed_rcu {unsigned char tag;struct node __attribute__((btf_type_tag("rcu"))) *next;};
 N word padding_packed(struct packed_rcu *p,word x) {__builtin_memset((char *)p+1,0,7);return x;}
+struct empty_record {};
+union empty_number {const unsigned readonly;unsigned value;};
+struct empty_mixed {struct empty_record marker;struct node *next;union empty_number number;word tail;};
+struct empty_rcu_mixed {struct empty_record marker;struct node __attribute__((btf_type_tag("rcu"))) *next;union empty_number number;word tail;};
+N word empty_ctor(struct empty_mixed *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+N word empty_rcu_ctor(struct empty_rcu_mixed *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+struct empty_padded {unsigned char head;struct empty_record marker;struct node *next;};
+N word empty_gap(struct empty_padded *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+struct empty_inner {struct empty_record marker;union empty_number number;};
+struct empty_outer {struct node *next;struct empty_inner inner;};
+N word empty_nested(struct empty_outer *p,word x) {p->next=0;p->inner.number.value=x;return x;}
+union empty_union {struct empty_record marker;const unsigned readonly;unsigned value;};
+struct empty_union_record {union empty_union number;struct node *next;};
+N word empty_union_writer(struct empty_union_record *p,word x) {p->number.value=x;return x;}
+struct empty_plain {struct empty_record marker;struct node *next;word value;};
+N word empty_zero(struct empty_plain *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+struct empty_scalar {struct empty_record marker;word value;};
+N word empty_numeric(struct empty_scalar *p,word x) {p->value=x;return x;}
+struct empty_tail {union empty_number number;struct empty_record marker;struct node *next;};
+N word empty_late(struct empty_tail *p,word x) {p->number.value=x;return x;}
+struct empty_const_record {unsigned char head;const struct empty_record marker;struct node *next;};
+N word empty_const(struct empty_const_record *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+struct empty_owned_record {unsigned char head;struct empty_record marker __attribute__((btf_decl_tag("owned")));struct node *next;};
+N word empty_owned_member(struct empty_owned_record *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+struct zero_array {unsigned char data[0];};
+struct empty_array_record {unsigned char head;struct zero_array marker;struct node *next;};
+N word empty_zero_array(struct empty_array_record *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+struct empty_owned_pointer {struct empty_record marker;struct node *next __attribute__((btf_decl_tag("owned")));};
+N word empty_owned_slot(struct empty_owned_pointer *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+N word empty_nonzero_full(struct empty_mixed *p,word x) {__builtin_memset(p,0x5a,sizeof(*p));return x;}
+N word empty_live(struct empty_plain *p,struct node *q) {p->next=q;return q->value;}
 N word typed_numeric_caller(struct node *p,word x) {return loaded_clear(p,x);}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
@@ -154,6 +185,10 @@ padding_selected={'clear_padded_rcu','padding_rcu_nonzero_gap','padding_const_no
 padding_preserved={'padding_rcu','padding_const','padding_owned_type'}
 padding_controls=padding_selected|padding_preserved|{'clear_padded_owned_type','clear_padded_const','padding_cross','padding_rcu_partial','padding_rcu_nonzero','padding_deref','padding_negative','padding_packed'}
 names+=sorted(padding_controls)
+empty_selected={'empty_ctor','empty_rcu_ctor','empty_gap','empty_nested','empty_union_writer'}
+empty_preserved={'empty_zero','empty_numeric','empty_late'}
+empty_controls=empty_selected|empty_preserved|{'empty_const','empty_owned_member','empty_zero_array','empty_owned_slot','empty_nonzero_full','empty_live'}
+names+=sorted(empty_controls)
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
@@ -178,7 +213,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved if arm=='after'else selected|self_selected|literal_selected|untrusted_selected|padding_preserved),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved if arm=='after'else selected|self_selected|literal_selected|untrusted_selected|padding_preserved|padding_selected|empty_preserved),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
@@ -197,5 +232,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved),before_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_preserved),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved),before_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_preserved|padding_selected|empty_preserved),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)

@@ -228,6 +228,7 @@ The [P record-link replay](../../experiments/p-asm-files/self-record-contracts-2
 The [literal-marker follow-up](../../experiments/p-asm-files/literal-record-contracts-20261021/analysis.md) also needs the existing literal-value proof and complete unowned-slot coverage before selecting that memory interface. Literal choices supply no pointee authority; dynamic or loaded values, atomic stores and ownership annotations keep their existing obligations.
 The [untrusted-address follow-up](../../experiments/p-asm-files/untrusted-record-contracts-20261021/analysis.md) retains that qualifier while closing numeric uses and complete unowned slots. It adds no trust: dereferences, escapes and additional ownership tags still refuse the representation-only interface.
 The [qualified-padding follow-up](../../experiments/p-asm-files/qualified-record-padding-20261021/analysis.md) uses qualified types only to establish member extents. Intersecting accesses keep their original permission checks; nonzero padding controls distinguish this rule from the existing zero-span proof.
+The [empty-member follow-up](../../experiments/p-asm-files/empty-source-members-20261021/analysis.md) shares the existing clear-proof check with scalar and union analyses: only complete empty C structs with mutable, unannotated storage qualify; missing layouts, zero-length arrays and const or tagged members retain their exclusions.
 
 The [BTF projection follow-up](../../experiments/pp-process-versions/projection-analysis.md)
 exposes a second declaration-walk trap: stripping every derived debug type

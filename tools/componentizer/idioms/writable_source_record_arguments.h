@@ -99,6 +99,7 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
     if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
     if(member->isStaticMember())continue;
     uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    if(emptySourceRecordMember(*member,bits))continue;
     auto *base=mutableStorageType(member->getBaseType());
     if(member->isBitField()) {
       // A byte span can cross numeric bitfield units and adjacent padding.
