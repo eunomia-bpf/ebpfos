@@ -21,6 +21,10 @@ bundle,members,288410,results/wk-20261020T153528Z/link-bundle.json.gz,wk-2026102
 bundle,member_bytes,64052989,results/wk-20261020T153528Z/link-bundle.json.gz,wk-20261020T153528Z,link
 bundle,archive_bytes,102412959,results/wk-20261020T153528Z/link-bundle.json.gz,wk-20261020T153528Z,link
 bundle,seconds,355.33963484410197,results/wk-20261020T153528Z/link-bundle.json.gz,wk-20261020T153528Z,link
+bundle,members,343841,results/wk-20261021T030949Z/link-bundle.json.gz,wk-20261021T030949Z,link
+bundle,member_bytes,78978964,results/wk-20261021T030949Z/link-bundle.json.gz,wk-20261021T030949Z,link
+bundle,archive_bytes,124912030,results/wk-20261021T030949Z/link-bundle.json.gz,wk-20261021T030949Z,link
+bundle,seconds,555.5674036815763,results/wk-20261021T030949Z/link-bundle.json.gz,wk-20261021T030949Z,link
 observation,observed_ns,1792552769474859376,plan.json.gz,,
 observation,work_alias,.build/wk-whole-kernel/20261021T030949Z/source-units,plan.json.gz,,
 observation,work_backing,/var/tmp/ebpfos-wk-cache/unit-work/20261021T030949Z,plan.json.gz,,
@@ -30,7 +34,7 @@ observation,partial_batch,wk-20261021T030949Z,plan.json.gz,,
 observation,scope,derived compiler intermediates only; original linked IR/BTF/images borrowed; no kernel execution claim,plan.json.gz,,
 sharing,byte_identical_field_files,28,results/wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz,,
 count,new_KVM_calls,0,,,
-count,bundled_members,913754,,,
+count,bundled_members,1257595,,,
 shared_driver_audit,test_leaf_symbols.py,7,test_leaf_symbols.py.log.gz,,
 shared_driver_audit,test_native_dependencies.py,7,test_native_dependencies.py.log.gz,,
 shared_driver_audit,test_compile_materialization.py,2,test_compile_materialization.py.log.gz,,

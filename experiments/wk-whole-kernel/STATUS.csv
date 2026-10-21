@@ -45,3 +45,14 @@ Current balanced CRC source pack,exact_Git_jobs,3080,,,results/wk-git-crc-source
 Current balanced CRC source pack,timed_Git_jobs,3072,,,results/wk-git-crc-source-balanced-20261021-01
 Current balanced CRC source pack,CRC_boundaries,240,,,results/wk-git-crc-source-balanced-20261021-01
 Current balanced CRC source pack,complete,True,,,results/wk-git-crc-source-balanced-20261021-01
+Required non-null object replay,attempted_KVM_boots,1,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,completed_KVM_boots,0,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,timed_requests,0,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,boundary_checks,0,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,stock_JIT_source_calls,0,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,new_priced_names,0,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,coverage_priced_names,20,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,coverage_denominator,279,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,complete,False,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,packaging_attempts,7,,,results/wk-witnessed-required-object-refresh-20261021-01
+Required non-null object replay,all_packaging_KVM_attempts,4,,,results/wk-witnessed-required-object-refresh-20261021-01

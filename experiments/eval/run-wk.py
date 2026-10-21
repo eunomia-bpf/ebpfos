@@ -58,6 +58,7 @@ def main():
  steps.append(('witnessed-window-refresh','witnessed-window-refresh-20261021'))
  steps.append(('git-crc-resident-refresh','git-crc-resident-refresh-20261021'))
  steps.append(('git-crc-source-balanced','git-crc-source-balanced-20261021'))
+ steps.append(('witnessed-required-object','witnessed-required-object-refresh-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:

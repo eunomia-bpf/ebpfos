@@ -1,5 +1,7 @@
 # Testing rules with no expected admission gain
 
+The [October21 required-object readback and CSV](../../experiments/eval/witnessed-required-object-refresh-20261021/analysis.md) repeat the bprm_stack_limits witness after stronger mandatory-object contracts. The generated and loaded BPF ELF objects are byte-identical to the preceding attempt; its implementation already carries arg:nonnull. One KVM guest repeats the fixed-memory/typed-write-authority refusal, with no new price and20/279 historical coverage. The report retains the stable compiler keys, emitted parameter readback, exact object comparison and first rejection.
+
 The [October19 Git target audit/CSV](../../experiments/eval/git-mmap-agent-20261019/candidate-audit.csv)
 excludes file_ra_state_init as a block-I/O optimization on the current census
 image: CONFIG_BLOCK is disabled. A linked function name alone does not supply

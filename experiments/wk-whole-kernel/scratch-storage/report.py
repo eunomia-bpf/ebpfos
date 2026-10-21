@@ -9,6 +9,7 @@ def report(raw,dest=None):
  bundles=[('wk-20261020T191837Z','link'),('wk-20261020T191837Z','rows'),('wk-20261020T225407Z','rows')]
  if(ROOT/'results/wk-20261020T225407Z/link-bundle.json.gz').exists():bundles.append(('wk-20261020T225407Z','link'))
  if(ROOT/'results/wk-20261020T153528Z/link-bundle.json.gz').exists():bundles.append(('wk-20261020T153528Z','link'))
+ if(ROOT/'results/wk-20261021T030949Z/link-bundle.json.gz').exists():bundles.append(('wk-20261021T030949Z','link'))
  for run,kind in bundles:
   p=ROOT/'results'/run/(kind+'-bundle.json.gz');data=read(p);assert data['pushed_analysis_and_CSV']and data['zip_CRC_complete']and data['sample_byte_equal'];members+=data['members'];size+=data['archive_bytes']
   for metric in ['members','member_bytes','archive_bytes','seconds']:rows.append(dict(kind='bundle',run=run,bundle=kind,metric=metric,value=data[metric],source=str(p.relative_to(ROOT))))
