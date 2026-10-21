@@ -8,6 +8,9 @@ static int seal_mappings(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,unsi
 #undef RT_CLONE_AFTER
 #undef RT_CLONE_MAIN
 #include "state.h"
+#ifndef RT_SEALMAP_AFTER
+#define RT_SEALMAP_AFTER(source,moved,oldshared,newshared,sequence,slot,aliases) 0
+#endif
 #ifndef SYS_mseal
 #define SYS_mseal 462 /* frozen x86-64 syscall table */
 #endif
@@ -60,7 +63,7 @@ static int seal_mappings(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uin
  errno=0;rc=msync(source[0],4096,MS_SYNC|MS_INVALIDATE);saved=errno;SEAL_CHECK("original mapping remains locked",rc==-1&&saved==EBUSY);
  SEAL_CHECK("release guard prefix",munmap(guard,4096)==0);SEAL_CHECK("release guard suffix",munmap(guard+8192,4096)==0);long after=locked_kb();SEAL_CHECK("original accounting restored",after==before);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,before,after);
- if(lazy_log("/output/sealmap-participants.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:0; /* Sealed aliases remain until reader exit. */
+ if(lazy_log("/output/sealmap-participants.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:RT_SEALMAP_AFTER(source,moved,oldshared,newshared,sequence,slot,alias); /* Sealed aliases remain until reader exit. */
 }
 #undef SEAL_CHECK
 static int sealmap_init(void)
@@ -72,5 +75,8 @@ static int audit_sealmap(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].sealed)!=expected;errors+=atomic_load(&all[i].written)!=expected;errors+=atomic_load(&all[i].checked)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_SEALMAP_MAIN
+#define RT_SEALMAP_MAIN __wrap_main
+#endif
+int RT_SEALMAP_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--sealmap-init"))return sealmap_init();if(argc==2&&!strcmp(argv[1],"--sealmap-audit"))return audit_sealmap();return retained_clone_main(argc,argv);}
