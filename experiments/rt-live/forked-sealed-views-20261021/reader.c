@@ -8,6 +8,9 @@ static int seal_children(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,unsi
 #undef RT_SEALMAP_AFTER
 #undef RT_SEALMAP_MAIN
 #include "state.h"
+#ifndef RT_SEALCHILD_AFTER
+#define RT_SEALCHILD_AFTER(source,moved,oldshared,newshared,sequence,slot,aliases) 0
+#endif
 #define CHILDSEAL_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"sealchild seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
 static int sealed_child(uint64_t**source,unsigned sequence,unsigned slot,uint64_t**aliases,struct sealchild_window*w)
 {
@@ -58,7 +61,7 @@ static int seal_children(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uin
  errno=0;int result=msync(source[0],4096,MS_SYNC|MS_INVALIDATE),saved=errno;CHILDSEAL_CHECK("parent original lock remains",result==-1&&saved==EBUSY);
  long after=locked_kb();CHILDSEAL_CHECK("original parent accounting restored",after==before);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);
- if(lazy_log("/output/sealchild-parents.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:0;
+ if(lazy_log("/output/sealchild-parents.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:RT_SEALCHILD_AFTER(source,moved,oldshared,newshared,sequence,slot,aliases);
 }
 #undef CHILDSEAL_CHECK
 static int sealchild_init(void)
@@ -70,5 +73,8 @@ static int audit_sealchild(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].child_ready)!=expected;errors+=atomic_load(&all[i].done)!=expected;errors+=atomic_load(&all[i].checked)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_SEALCHILD_MAIN
+#define RT_SEALCHILD_MAIN __wrap_main
+#endif
+int RT_SEALCHILD_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--sealchild-init"))return sealchild_init();if(argc==2&&!strcmp(argv[1],"--sealchild-audit"))return audit_sealchild();return retained_sealmap_main(argc,argv);}
