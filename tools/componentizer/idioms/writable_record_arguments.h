@@ -419,9 +419,14 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
            (numericRepresentationSpan && numericRepresentationSpan(offset,bytes.getFixedValue()))) &&
           numericAddressUses(*read);
       auto *exchange=dyn_cast<AtomicRMWInst>(user);
+      // The checked exchange observes complete unowned address bits, like
+      // numeric slot reads. Scalar-only writers keep that storage view;
+      // neither the old word nor the stored bits gain pointee authority.
       bool numericExchange=exchange && exchange->getOperation()==AtomicRMWInst::Xchg &&
           scalar->isIntegerTy(64) && exchange->getMetadata("ebpfos.pointer.representation.exchange") &&
-          writerPointerSlots(range,value,8,layout,pointerSpan) && numericAddressUses(*exchange);
+          writerPointerSlots(range,value,8,layout,
+              [&](uint64_t at,uint64_t width) {return pointerSpan(at,width) ||
+                  (numericRepresentationSpan && numericRepresentationSpan(at,width));}) && numericAddressUses(*exchange);
       auto *userCopy=store ? store->getMetadata("ebpfos.user.address.copy") : nullptr;
       auto *userType=userCopy && userCopy->getNumOperands()==1 ?
           dyn_cast_or_null<DIDerivedType>(userCopy->getOperand(0)) : nullptr;

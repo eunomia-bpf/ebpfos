@@ -2850,6 +2850,11 @@ static unsigned readonlyChains(Module &module) {
 struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     unsigned restored=ebpfos::native_set::restoreNativeCallWitnesses(module);
+    // Expose checked address-bit exchanges before inferring nominal object
+    // roles. Preserve their mandatory source accesses before those roles
+    // and later packet guards obscure the ordinary source descriptions.
+    unsigned exchanges=ebpfos::lowerPointerExchangeValues(module);
+    unsigned required=exchanges ? ebpfos::retainRequiredMemoryArguments(module) : 0;
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
@@ -2874,7 +2879,8 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
       count+=changed;
     } while(changed);
     if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
-    outs()<<json::Value(json::Object{{"native_object_arguments",count},{"restored_native_calls",restored}})<<'\n';
+    outs()<<json::Value(json::Object{{"native_object_arguments",count},{"restored_native_calls",restored},
+        {"required_memory_arguments",required},{"pointer_exchanges",exchanges}})<<'\n';
     // Nullable forwarding may also preserve a pointer selection as control
     // flow without adding an argument description.
     return PreservedAnalyses::none();

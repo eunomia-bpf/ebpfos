@@ -1,0 +1,78 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3037,3038,1,20965 original functions; configured-image coverage; matched receipts,results/p-atomic-slot-contracts-20261021
+whole_image,named,3218,3219,1,20965 original functions; configured-image coverage; matched receipts,results/p-atomic-slot-contracts-20261021
+matched_relink,roots,1,1,0,,results/p-atomic-slot-contracts-20261021
+matched_relink,candidates,1,1,0,,results/p-atomic-slot-contracts-20261021
+matched_relink,program_loads,0,1,1,,results/p-atomic-slot-contracts-20261021
+matched_relink,closed_program_loads,0,1,1,,results/p-atomic-slot-contracts-20261021
+whole_image,compiled_before,,15323,,,results/p-atomic-slot-contracts-20261021
+whole_image,compiled_after,,15323,,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,btf_prototype,72,72,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,call_structure,24,24,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,component_link,95,95,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,global_linkage,3,3,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,linked_codegen,1,1,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,loop_bound,107,107,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,memory_alignment,12,12,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,memory_bounds,61,61,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,native_catalog,1,1,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,no_diagnostic,2,2,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,no_diagnostic_store,38,38,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,no_named_root_verdict,15919,15919,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,not_compiled,171,171,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,offset_bounds,125,125,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,other,119,119,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,ownership,2,2,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,pointer_provenance,549,548,-1,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,return_abi,56,56,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,stack,5,5,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,unresolved_symbol,290,290,0,,results/p-atomic-slot-contracts-20261021
+whole_image_stop,verifier_limit,95,95,0,,results/p-atomic-slot-contracts-20261021
+closure_changes,gained,,1,,rt_mutex_init_proxy_locked,results/p-atomic-slot-contracts-20261021
+closure_changes,lost,,0,,,results/p-atomic-slot-contracts-20261021
+root_before,rt_mutex_init_proxy_locked,,pointer_provenance,,R1 invalid mem access 'trusted_ptr_or_null_',results/p-atomic-slot-contracts-20261021
+root_after,rt_mutex_init_proxy_locked,,admitted,,,results/p-atomic-slot-contracts-20261021
+census,compiled_units,,15732,,C++ LLVM IR opcode scan,results/p-atomic-slot-contracts-20261021/all-exchanges.tsv
+census,pointer=0;checked_numeric=0,,153,,,results/p-atomic-slot-contracts-20261021
+census,pointer=0;checked_numeric=1,,1,,,results/p-atomic-slot-contracts-20261021
+census,pointer=1;checked_numeric=0,,20,,,results/p-atomic-slot-contracts-20261021
+source,paired_compilations,,20,,Same current whole-module prepared source; only types.so differs,results/p-atomic-slot-contracts-20261021
+paired_source,save_builtin_microcode,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,proc_do_cad_pid,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,__kthread_create_on_node,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,kthreadd,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,rt_mutex_init_proxy_locked,compiled,compiled,,Final bitcode identical: False,results/p-atomic-slot-contracts-20261021
+paired_source,bpf_iter_link_replace,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,do_call_rcu_ttrace,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,__free_by_rcu,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,bpf_stream_print_stack,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,bpf_stream_stage_commit,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,__bpf_get_stackid,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,cleanup_vm_area_work,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,free_deferred_objects,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,delayed_fput,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,flush_delayed_fput,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,delayed_mntput,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,pidfs_free_attr_work,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,lwq_dequeue_all,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,__lwq_dequeue,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+paired_source,tty_buffer_free_all,compiled,compiled,,Final bitcode identical: True,results/p-atomic-slot-contracts-20261021
+source,changed_units,,1,,rt_mutex_init_proxy_locked,results/p-atomic-slot-contracts-20261021
+source,final_pilot_identical,,True,,Final unit and ELF match the KVM-admitted pilot byte for byte,results/p-atomic-slot-contracts-20261021
+source_graph,related_roots,,1,,Original M2 closure edges retained,results/p-atomic-slot-contracts-20261021
+host_controls,exchange-tests,,13,,"{""accepted"": 3, ""admission_claim"": false, ""excluded"": 10, ""execution_claim"": false, ""old_profile_regression_detected"": true, ""profiles"": {""after"": {""domain"": [""arg:nullable"", ""arg:trusted""], ""escaped_old"": [""arg:nullable"", ""arg:trusted""], ""followed"": [""arg:nullable"", ""arg:trusted""], ""frozen"": [""arg:nullable"", ""arg:trusted""], ""incoming_owned"": [""arg:nullable"", ""arg:trusted""], ""init"": [""arg:nonnull""], ""loaded"": [""arg:nullable"", ""arg:trusted""], ""optional"": [""arg:nullable"", ""arg:trusted""], ""owned"": [""arg:nullable"", ""arg:trusted""], ""partial"": [""arg:nullable"", ""arg:trusted""], ""release"": [""arg:nonnull""], ""unbounded"": [""arg:nullable"", ""arg:trusted""], ""volatile_init"": [""arg:nonnull""]}, ""before"": {""domain"": [""arg:nullable"", ""arg:trusted""], ""escaped_old"": [""arg:nullable"", ""arg:trusted""], ""followed"": [""arg:nullable"", ""arg:trusted""], ""frozen"": [""arg:nullable"", ""arg:trusted""], ""incoming_owned"": [""arg:nullable"", ""arg:trusted""], ""init"": [""arg:nullable"", ""arg:trusted""], ""loaded"": [""arg:nullable"", ""arg:trusted""], ""optional"": [""arg:nullable"", ""arg:trusted""], ""owned"": [""arg:nullable"", ""arg:trusted""], ""partial"": [""arg:nullable"", ""arg:trusted""], ""release"": [""arg:nullable"", ""arg:trusted""], ""unbounded"": [""arg:nullable"", ""arg:trusted""], ""volatile_init"": [""arg:nullable"", ""arg:trusted""]}}}",results/p-atomic-slot-contracts-20261021/exchange-tests
+host_controls,existing-exchange-tests,,14,,"{""excluded"": 9, ""idempotent"": true, ""kvm_execution_claim"": false, ""logical_source_abi_retained"": true, ""lowered"": 5, ""ordering_and_volatile_retained"": true, ""stock_admission_claim"": false}",results/p-atomic-slot-contracts-20261021/existing-exchange-tests
+host_controls,object-tests,,43,,"{""controls"": 43, ""source_bodies_unchanged"": 19, ""typed_parameters"": 13, ""unused_inputs_untagged"": true, ""wide_packet_checked"": true}",results/p-atomic-slot-contracts-20261021/object-tests
+strict_l1,before_root_loads,,0,,"Separate KVM kernel; original root load, without fixture",results/p-atomic-slot-contracts-20261021
+strict_l1,after_root_loads,,1,,"Separate KVM kernel; original root load, without fixture",results/p-atomic-slot-contracts-20261021
+differential,canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""rt_mutex_init_proxy_locked"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 32, ""rc"": 6}",results/p-atomic-slot-contracts-20261021
+differential,canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""rt_mutex_init_proxy_locked"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 32, ""rc"": 0}",results/p-atomic-slot-contracts-20261021
+differential,l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""rt_mutex_init_proxy_locked"", ""mode"": ""l1"", ""object_bytes"": 32, ""rc"": 6}",results/p-atomic-slot-contracts-20261021
+differential,l1_after,,40,,"{""arm"": ""after"", ""cases"": 40, ""function"": ""rt_mutex_init_proxy_locked"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 32, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-atomic-slot-contracts-20261021
+differential,native_source,,unmodified extracted canonical function,,llvm-diff passes; native oracle runs separately; all 32 bytes compared without pointer normalization,results/p-atomic-slot-contracts-20261021/graphs
+compiler,LLVM,,18.1.3,,C++ LLVM passes and MC; libbpf C API; custom bpf-codegen links libLLVM-18,results/p-prepared-pointer-cohort-20261021/compiler-version.txt
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-atomic-slot-contracts-20261021
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-atomic-slot-contracts-20261021
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-atomic-slot-contracts-20261021
+kernel_limitation,canonical,,configured image; not upstream-stock admission,,"BPF_MAX_SUBPROGS=2048 versus upstream 7.1.8=256; retained NULL/typed-byte-call gaps; TEST_RUN=-524, so canonical checks load only",results/p-atomic-slot-contracts-20261021
+diagnostic,remaining_pointer_stop_cohort,,549,,C++ source-use census; speculative copy and return probes made no product changes,results/p-joined-address-inputs-20261021
