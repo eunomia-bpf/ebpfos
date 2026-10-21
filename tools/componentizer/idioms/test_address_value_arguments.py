@@ -119,7 +119,7 @@ define internal i64 @forward(ptr %output, ptr %input) !dbg !20 {
         ('stored-incoming', 'store ptr %a, ptr %b\n ret i64 %n', slots, '', slot_signature, '', True),
         ('stored-incoming-nonnull-output', 'store ptr %a, ptr %b\n ret i64 %n', slots+'\n!17 = !{!18}\n!18 = !{!"btf_decl_tag", !"arg:nonnull"}', '', slot_signature, '', True),
         ('stored-incoming-nonnull-owned', 'store ptr %a, ptr %b\n ret i64 %n', slots+'\n!17 = !{!18}\n!18 = !{!"btf_decl_tag", !"arg:nonnull"}', '', slot_signature, ', annotations: !7', False),
-        ('stored-incoming-dereference', 'store ptr %a, ptr %b\n %x = load i64, ptr %a\n ret i64 %x', slots, '', slot_signature, '', False),
+        ('stored-incoming-dereference', 'store ptr %a, ptr %b\n %x = load i64, ptr %a\n ret i64 %x', slots, '', slot_signature, '', True),
         ('stored-incoming-atomic', 'store atomic ptr %a, ptr %b release, align 8\n ret i64 %n', slots, '', slot_signature, '', False),
         ('stored-incoming-external', 'store ptr %a, ptr @external_slot\n ret i64 %n', slots + '\n@external_slot = global ptr null', '', slot_signature, '', False),
         ('stored-incoming-owned', 'store ptr %a, ptr %b\n ret i64 %n', slots, '', slot_signature, ', annotations: !7', False),
@@ -173,6 +173,8 @@ define i64 @caller(i64 %n, ptr %memory) {
 ''', '', None, '', True),
         ('load', '%x = load i64, ptr %a\n ret i64 %x', '', '', None, '', True),
         ('retained-read-graph', '%x = load volatile i64, ptr %a\n ret i64 %x', '', '"ebpfos.read.graph"="read"', None, '', True),
+        ('inferred-read-role', '%x = load i64, ptr %a\n ret i64 %x', '', '"ebpfos.address.value"="read" "ebpfos.typed.object" "ebpfos.inferred.read.object"', None, '', True),
+        ('nominal-read-role', '%x = load i64, ptr %a\n ret i64 %x', '', '"ebpfos.address.value"="read" "ebpfos.typed.object"', None, '', False),
         ('retained-graph-write', 'store i64 %n, ptr %a\n ret i64 %n', '', '"ebpfos.read.graph"="read"', None, '', False),
         ('retained-graph-atomic', '%x = load atomic i64, ptr %a seq_cst, align 8\n ret i64 %x', '', '"ebpfos.read.graph"="read"', None, '', False),
         ('retained-graph-escape', '%r = call i64 @unknown(ptr %a)\n ret i64 %r', 'declare i64 @unknown(ptr)', '"ebpfos.read.graph"="read"', None, '', False),
@@ -223,7 +225,7 @@ declare void @llvm.dbg.value(metadata, metadata, metadata)
             run(name + '-repeat', [*opt, output, '-o', a.out / (name + '-twice.bc')])
             twice = run(name + '-twice-ir', ['llvm-dis-18', a.out / (name + '-twice.bc'), '-o', '-'])
             assert text.splitlines()[1:] == twice.splitlines()[1:]
-            if name in ('load', 'volatile-read', 'nonnull-read', 'pointer-read', 'pointer-chain'):
+            if name in ('load', 'volatile-read', 'nonnull-read', 'pointer-read', 'pointer-chain', 'stored-incoming-dereference'):
                 assert '__ebpfos_read_' in text and 'arg:untrusted' in text
                 assert 'read.address' in text and 'inttoptr' in text
             if name.startswith('unused'):
@@ -528,11 +530,9 @@ word indexed_loaded(const struct node *p,word n) {
         assert '"ebpfos.address.value"="read"' in prototype and '"ebpfos.read.graph"="read"' in prototype,prototype
         prototype=next(l for l in lowered_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
         assert 'ebpfos.source.value-abi' in prototype,prototype
-        if name=='indexed_forward':
-            # The required-memory pass retains this real, dereferenced node
-            # input rather than turning it into an optional scalar packet.
-            assert '(ptr ' in prototype and '"ebpfos.required.memory.extent"="16"' in prototype,prototype
-        else:assert '%scalar_tail' in prototype,prototype
+        # The closed input uses checked readers; a retained extent for its
+        # former memory parameter cannot pin the address-word interface.
+        assert '%scalar_tail' in prototype,prototype
     loaded_header=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@indexed_loaded(' in l)
     assert '"ebpfos.address.value"="read"' not in loaded_header,loaded_header
     run('returned-index-repeat',[*opt,lowered,'-o',a.out/'returned-index-repeat.bc'])
@@ -594,9 +594,7 @@ word indexed_loaded(const struct node *p,word n) {
         run('returned-extracted-'+name+'-lower',[*opt,extracted/(row['id']+'.bc'),'-o',lowered])
         text=run('returned-extracted-'+name+'-ir',['llvm-dis-18',lowered,'-o','-'])
         header=next(l for l in text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
-        if name=='indexed_forward':
-            assert '(ptr ' in header and '"ebpfos.required.memory.extent"="16"' in header,header
-        else:assert '%scalar_tail' in header,header
+        assert '%scalar_tail' in header,header
         if name=='forwarded':
             declaration=next(l for l in text.splitlines() if l.startswith('declare ') and '@identity(' in l)
             assert 'ptr nocapture readonly' in declaration and 'ebpfos.source.value-abi' in declaration,declaration

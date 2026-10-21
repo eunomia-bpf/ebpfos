@@ -164,8 +164,18 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         returnedPointer=true;continue;
       }
       if(auto *store=dyn_cast<StoreInst>(user);store &&
-          store->getValueOperand()==value && ebpfos::pointerRepresentationStore(*store) &&
-          ebpfos::loadedReadAddress(*value))continue;
+          store->getValueOperand()==value && ebpfos::pointerRepresentationStore(*store)) {
+        if(ebpfos::loadedReadAddress(*value))continue;
+        // An incoming read cursor can also be reported as address bits in a
+        // complete unowned slot. Keep closing every sibling cursor use and
+        // transport the input as a word before the store; ptrtoint alone does
+        // not remove a verifier pointer capability. The destination retains
+        // its independent writable-storage contract.
+        if(incomingViews.contains(value)) {
+          wordAddress=true;indexed=true;continue;
+        }
+        return false;
+      }
       if (value->getType()->isIntegerTy(64)) {
         // Integral 64-bit round trips retain the original address bits. Do
         // not reconstruct a capability: every downstream load is separately

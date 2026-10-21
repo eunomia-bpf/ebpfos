@@ -199,12 +199,12 @@ inline bool readAddressArgument(llvm::Argument &argument,
             !callee->getAttributes().hasParamAttr(call->getArgOperandNo(&use),
                                                  "ebpfos.address.word")) return false;
       }
-      // An unowned output slot can observe loaded address representations.
-      // This consumes only bits: neither the incoming address nor its loaded
-      // value obtains writable memory authority through the argument record.
+      // A complete unowned output slot observes address representations.
+      // The closed input graph, including every sibling use of a saved cursor,
+      // is transported as words before this store. Neither an incoming cursor
+      // nor a loaded address obtains writable authority from those bits.
       if (auto *store = dyn_cast<StoreInst>(user); store &&
-          store->getValueOperand() == value && pointerRepresentationStore(*store) &&
-          loadedPointerRepresentation(*value)) continue;
+          store->getValueOperand() == value && pointerRepresentationStore(*store)) continue;
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getPointerOperand() != value || !integer->getType()->isIntegerTy() ||
             integer->getType()->getIntegerBitWidth() > 64) return false;
@@ -532,15 +532,25 @@ static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool des
             return attribute.getKindAsString() == "ebpfos.btf.pointee" ||
                 // A closed numeric graph observes only address bits. These
                 // inferred object roles must not pin that representation to
-                // a nominal pointer; declaration contracts below still
-                // exclude trusted, nonnull and other stronger interfaces.
-                (numeric && (attribute.getKindAsString() == "ebpfos.typed.object" ||
+                // a nominal pointer. A closed read graph may likewise drop
+                // an inferred read-only role. Declaration contracts below
+                // still exclude trusted, nonnull and stronger interfaces.
+                ((numeric || (read && old->getAttributes().hasParamAttr(
+                     argument.getArgNo(),"ebpfos.inferred.read.object"))) &&
+                            (attribute.getKindAsString() == "ebpfos.typed.object" ||
                              attribute.getKindAsString() == "ebpfos.inferred.read.object")) ||
                 // Like LLVM nonnull, this compiler fact carries no value or
                 // capability once every non-debug use is absent. Declaration
                 // contracts below remain checked; live pointers keep the fact.
                 (unused && attribute.getKindAsString() == "ebpfos.inferred.nonnull") ||
                 attribute.getKindAsString() == "ebpfos.address.value" ||
+                // This extent records a source access through the old
+                // pointer. A closed representation graph has no such memory
+                // parameter: its reads are checked independently. Retain no
+                // pointer requirement on the new scalar word. Explicit source
+                // contracts are still excluded by the declaration checks.
+                ((read || numeric || unused || code) &&
+                 attribute.getKindAsString() == "ebpfos.required.memory.extent") ||
                 (attribute.getKindAsString() == "ebpfos.read.graph" &&
                  attribute.getValueAsString() == "read");
           // These are optimizer facts about the original pointer, not a
