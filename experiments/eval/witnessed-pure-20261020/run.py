@@ -23,12 +23,14 @@ def main():
  p.add_argument('--owned-tables',action='store_true',help='bounded writable objects with immutable integer-array source tables');p.add_argument('--owned-map',action='store_true',help='read-only scalar fields in fixture-owned data up to16KiB, retaining initialized source integer globals');p.add_argument('--outer-clock',action='store_true',help='omit per-request timer reads in the measurement caller only');p.add_argument('--compile-only',action='store_true',help='retain compiled fixtures without launching the timing controller')
  p.add_argument('--short-counts',action='store_true',help='price 0/4/16/64-call windows with 4096 replays after larger-window refusals')
  p.add_argument('--scale-counts',action='store_true',help='price 0/1024/4096/16384-call windows with 16 replays; default protocol unchanged')
+ p.add_argument('--compiled-unit-bodies',action='store_true',help='apply the standard compiled-unit linker to each lowered source body before binding its caller')
+ p.add_argument('--compose-ir',action='store_true',help='compose the prototype-bound body and caller before final BPF emission, preserving noinline global functions')
  a=p.parse_args();
  if a.scale_counts and a.short_counts:p.error('choose one measurement window')
  a.owned_writes=a.owned_writes or a.owned_tables or a.owned_sparse_writes
  a.owned_sparse=a.owned_sparse or a.owned_map or a.owned_sparse_writes
  a.owned_memory=a.owned_memory or a.owned_writes or a.owned_sparse;owned_flag='--owned-sparse-writes'if a.owned_sparse_writes else '--owned-tables'if a.owned_tables else '--owned-writes'if a.owned_writes else '--owned-map'if a.owned_map else '--owned-sparse'if a.owned_sparse else '--owned-memory';out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
- a.compiler,identity,census=freeze_compiler(a.compiler,work);stages=identity['lowering_stages']
+ a.compiler,identity,census=freeze_compiler(a.compiler,work,include_linker=a.compiled_unit_bodies);stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
  packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,fixture_tools=str(a.fixture_tools.resolve()),image=str(a.image),assembly_btf=str(image_btf),fixture='pure-void'if a.pure_void else 'owned-writes'if a.owned_writes else 'owned-readonly'if a.owned_memory else 'signal-classification'if a.signal_inputs else 'pure',owned_protocol='bounded-integer-writes-v1'if a.owned_writes else 'bounded-integer-v2'if a.owned_memory else None,scope=('279-name frozen U witnessed scope; fixed scalar writes to owned buffers; return and all output-byte hashes compared; hashing and preparation included'if a.owned_writes else '279-name frozen U witnessed scope; owned bounded read-only input bytes'if a.owned_memory else '279-name frozen U witnessed scope; memory-none scalar results only, NULL pointer words where unused')+'; full source pipeline; ordinary bounded measurement loop; inclusive direct calls, no native-entry bindings'),indent=2).encode())
  if a.owned_tables:
@@ -41,7 +43,11 @@ def main():
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='tnum-step',scope='279-name witnessed tnum_step; valid disjoint value/mask words and four bound classes; exact memory-none BSR assembly accepted only in this optional fixture, source receives full compiler pipeline; no opcode or verifier changes');packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  if a.owned_sparse_writes:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='owned-sparse-writes',owned_protocol='bounded-sparse-writes-v1',scope='279-name witnessed scope; zero-initialized complete owned objects up to448bytes, bounded scalar inputs, exact written-byte hashes plus return; bprm_stack_limits uses varied argc/envc,stack-top and resource limits, covering success/error inputs; original source and compiler passes unchanged; recipe,loop,hashing,test API included');packed(out/'context.json.gz',json.dumps(context).encode())
- for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
+ if a.compiled_unit_bodies:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context['compiled_unit_bodies']=True;context['scope']+='; standard compiled-unit leaf linking before caller binding';packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.compose_ir:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context['compose_ir']=True;context['scope']+='; compose prototype-bound prepared IR without optimization before final BPF emission';packed(out/'context.json.gz',json.dumps(context).encode())
+ for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h','license.cpp'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
  if a.short_counts:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(max_count=64,replays=4096);packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  if a.outer_clock:
@@ -53,6 +59,7 @@ def main():
  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','ipo','passes'],'llvm-flags').decode())
  command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'driver.cpp','-o',work/'driver'],'build-driver')
  command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'filter.cpp','-o',work/'filter'],'build-filter')
+ if a.compose_ir:command(out,['clang++-18','-target','bpf','-fshort-wchar','-emit-llvm','-c',HERE/'license.cpp','-o',work/'fixture-license.bc'],'fixture-license')
  if a.source_ir:(work/'source.bc').write_bytes(gzip.decompress(a.source_ir.read_bytes()))
  else:
   names=','.join(a.functions.read_text().split())
@@ -101,9 +108,18 @@ def main():
     # Normalize ordinary subprogram sections after all new helpers exist.
     normalized=directory/'sections.bc';command(directory,[work/'context_object',current,normalized,row['entry'],row['function'],'wk_cost_license'],'helper-sections')
     target=directory/'prepared.bc';command(directory,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(work/'prepare.so'),'-passes=ebpfos-component-elf,verify',normalized,'-o',target],'prepare')
+    if part=='body'and a.compiled_unit_bodies:
+     members=directory/'members';members.write_text(row['function']+'\n');units=directory/'units.tsv';units.write_text('function\tunit\n'+row['function']+'\tprepared.bc\n');linked=directory/'linked.bc'
+     command(directory,[a.compiler/'linker','--compiled-units','--units',units,'--members',members,'--entry',row['function'],'--out',linked,'--graph',directory/'linked-graph.tsv'],'compiled-unit-link')
+     normalized=directory/'linked-sections.bc';command(directory,[work/'context_object',linked,normalized,row['entry'],row['function'],'wk_cost_license'],'linked-sections')
+     command(directory,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(work/'prepare.so'),'-passes=ebpfos-component-elf,verify',normalized,'-o',target],'linked-prepare')
     command(directory,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',target,'-o',work/(row['id']+'-'+part+'.o')],'emit')
     packed(out/(row['id']+'-'+part+'.o.gz'),(work/(row['id']+'-'+part+'.o')).read_bytes())
-   command(directory,[work/'elf-link',work/(row['id']+'.o'),work/(row['id']+'-body.o'),work/(row['id']+'-caller.o')],'link-independent')
+   if a.compose_ir:
+    joined=directory/'joined.bc';command(directory,['llvm-link-18',work/row['id']/'body/prepared.bc',work/row['id']/'caller/prepared.bc',work/'fixture-license.bc','-o',joined],'compose-prepared-ir')
+    command(directory,['opt-18','-passes=verify',joined,'-disable-output'],'verify-composed-ir')
+    command(directory,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',joined,'-o',work/(row['id']+'.o')],'emit-composed-ir')
+   else:command(directory,[work/'elf-link',work/(row['id']+'.o'),work/(row['id']+'-body.o'),work/(row['id']+'-caller.o')],'link-independent')
    packed(out/(row['id']+'.o.gz'),(work/(row['id']+'.o')).read_bytes());row['reason']=''
   except RuntimeError as error:row.update(status='compiler_failure',reason=str(error).replace('\n',' ')[:1500])
   return row

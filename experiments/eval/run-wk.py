@@ -7,6 +7,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path);p.add_argument('--refresh-compiler',action='store_true',help='build and freeze current passes before the evaluation stages')
  p.add_argument('--jobs',type=int,default=8);p.add_argument('--dry-run',action='store_true')
+ p.add_argument('--keep-going',action='store_true',help='attempt every stage after a refusal; retain failures and return nonzero after the last stage')
  a=p.parse_args();compiler=a.compiler
  if a.refresh_compiler and compiler is not None:p.error('choose --compiler or --refresh-compiler')
  if a.refresh_compiler:compiler=a.out.resolve()/'compiler'
@@ -49,11 +50,13 @@ def main():
  steps.append(('git-crc-amortization','git-crc-amortization-20261021'))
  steps.append(('git-crc-balanced','git-crc-balanced-20261021'))
  steps.append(('witnessed-sparse-writes','witnessed-sparse-writes-20261021'))
+ steps.append(('witnessed-linked-bodies','witnessed-linked-bodies-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-request-windows':command+=['--pure-run',str(a.out.resolve()/'witnessed-untimed-pure'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale'),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh')]
+  if label == 'witnessed-linked-bodies':command+=['--compiler',str(compiler.resolve()),'--prior-run',str(a.out.resolve()/'witnessed-sparse-writes'),'--compose-ir']
+  elif label == 'witnessed-request-windows':command+=['--pure-run',str(a.out.resolve()/'witnessed-untimed-pure'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale'),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh')]
   elif label == 'witnessed-sparse-writes':command+=['--compiler',str(compiler.resolve())]
   elif label == 'git-crc-balanced':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack'),'--resident-run',str(a.out.resolve()/'git-crc-resident')]
   elif label == 'git-crc-amortization':command+=['--source-run',str(a.out.resolve()/'git-crc-resident')]
@@ -100,6 +103,9 @@ def main():
   (out/(label+'.log.gz')).write_bytes(gzip.compress(log.read_bytes()));log.unlink()
   receipts.append(dict(study=label,command=command,returncode=result.returncode,seconds=time.monotonic()-started))
   (out/'orchestration.json.gz').write_bytes(gzip.compress(json.dumps(receipts,indent=2).encode()))
-  if result.returncode:raise SystemExit(label+' failed; see '+str(out/(label+'.log.gz')))
-  print(label+' complete',flush=True)
+  if result.returncode:
+   print(label+' failed; see '+str(out/(label+'.log.gz')),flush=True)
+   if not a.keep_going:raise SystemExit(1)
+  else:print(label+' complete',flush=True)
+ if any(r['returncode']for r in receipts):raise SystemExit(1)
 if __name__=='__main__':main()

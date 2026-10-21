@@ -59,3 +59,14 @@ Witnessed sparse-write fixture,new_priced_names,0,,,results/wk-witnessed-sparse-
 Witnessed sparse-write fixture,coverage_priced_names,19,,,results/wk-witnessed-sparse-writes-20261021-02
 Witnessed sparse-write fixture,coverage_denominator,279,,,results/wk-witnessed-sparse-writes-20261021-02
 Witnessed sparse-write fixture,complete,False,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed linked-body fixture,attempted_KVM_boots,1,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,completed_KVM_boots,0,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,timed_requests,0,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,boundary_checks,0,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,stock_JIT_source_calls,0,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,new_priced_names,0,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,coverage_priced_names,19,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,coverage_denominator,279,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,complete,False,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,packaging_attempts,4,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked-body fixture,all_packaging_KVM_attempts,2,,,results/wk-witnessed-linked-bodies-20261021-04
