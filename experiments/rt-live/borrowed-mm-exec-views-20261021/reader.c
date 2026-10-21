@@ -51,6 +51,9 @@ static int borrowed_after_exec(char**argv)
  atomic_fetch_or(&w->read,1U<<slot);if(wait_bits(&w->read,3))return 1;long after=active_locked_kb();BORROW_CHECK("new mm remains unlocked",after==before);BORROW_CHECK("new mm removes shared-state view",munmap(all,8192)==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),parent,getpgrp(),getuid(),checks,errors,before,after);return lazy_log("/output/borrowed-after.csv",row,n,sizeof(row))||errors?1:0;
 }
+#ifndef RT_BORROWED_AFTER
+#define RT_BORROWED_AFTER(sequence,slot) 0
+#endif
 static int borrowed_exec(unsigned sequence,unsigned slot)
 {
  unsigned checks=0,errors=0;long before=active_locked_kb();BORROW_CHECK("parent starts with page locks",before==8);
@@ -66,7 +69,7 @@ static int borrowed_exec(unsigned sequence,unsigned slot)
  for(unsigned i=0;i<2;i++){uint64_t*p=borrowed_alias(slot,i);BORROW_CHECK("new child mm leaves parent aliases intact",p[0]==wanted(sequence,0)+(i?53000:43000)&&p[1]==wanted(sequence,1)+(i?53000:43000));}
  errno=0;int result=mprotect(borrowed_alias(slot,0),4096,PROT_READ),saved=errno;BORROW_CHECK("parent alias seal survives shared-mm exec",result==-1&&saved==EPERM);long after=active_locked_kb();BORROW_CHECK("parent page lock accounting stays intact",after==before);
  atomic_fetch_or(&w->done,1U<<slot);if(wait_bits(&w->done,3))return 1;BORROW_CHECK("parent removes private page",munmap(private,4096)==0);BORROW_CHECK("parent removes clone stack",munmap(stack,65536)==0);BORROW_CHECK("parent removes control view",munmap(all,8192)==0);
- char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);return lazy_log("/output/borrowed-parents.csv",row,n,sizeof(row))||errors?1:0;
+ char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);int logged=lazy_log("/output/borrowed-parents.csv",row,n,sizeof(row))||errors;return logged?1:RT_BORROWED_AFTER(sequence,slot);
 }
 #undef BORROW_CHECK
 static int borrowed_init(void)
@@ -77,7 +80,10 @@ static int borrowed_audit(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected||atomic_load(&all[i].before)!=expected||atomic_load(&all[i].prechecked)!=expected||atomic_load(&all[i].opened)!=expected||atomic_load(&all[i].after)!=expected||atomic_load(&all[i].read)!=expected||atomic_load(&all[i].done)!=expected;for(unsigned j=0;j<2;j++)errors+=all[i].values[j]!=(i<count?wanted(i,j)+375000:0);}
  printf("windows,participants,stages,errors\n%u,2,7,%d\n",count,errors);if(munmap(all,8192))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_BORROWED_MAIN
+#define RT_BORROWED_MAIN __wrap_main
+#endif
+int RT_BORROWED_MAIN(int argc,char**argv)
 {
  if(argc==6&&!strcmp(argv[1],"--borrowed-exec-child"))return borrowed_after_exec(argv);
  if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_active_main(argc,argv)||borrowed_init();
