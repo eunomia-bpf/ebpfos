@@ -30,6 +30,7 @@
 #include "code_dependencies.h"
 #include "contextual_arguments.h"
 #include "scalar_object_writers.h"
+#include "../idioms/scalar_arg_packet_lowering.h"
 #include "record_representation_readers.h"
 #include "composed_source_loops.h"
 #include "../linker_data_aliases.h"
@@ -899,6 +900,8 @@ int main(int argc, char **argv) {
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF()) {
     component_link::lowerRecordRepresentationReaders(*module);
     component_link::lowerScalarObjectWriters(*module);
+    ModuleAnalysisManager packetAnalyses;
+    ebpfos::scalar_packets_detail::ScalarPackets(true).run(*module,packetAnalyses);
   }
   component_scopes::Analysis effects(*module);
   SmallPtrSet<Function *, 32> privatePointerResults;

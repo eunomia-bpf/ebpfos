@@ -213,7 +213,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved if arm=='after'else selected|self_selected|literal_selected|untrusted_selected|padding_preserved|padding_selected|empty_preserved),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved if arm=='after'else selected|self_selected|literal_selected|untrusted_selected|padding_preserved|padding_selected|empty_preserved|empty_selected),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
@@ -232,5 +232,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved),before_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_preserved|padding_selected|empty_preserved),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved),before_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_preserved|padding_selected|empty_preserved|empty_selected),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
