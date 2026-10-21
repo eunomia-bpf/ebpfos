@@ -12,6 +12,26 @@ from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_interrupted_failure_receipt_keeps_raw_and_partial_scope(self):
+        for payload in [b'', gzip.compress(b'{'), gzip.compress(b'{"failure":1}')[:-5]]:
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as directory:
+                run = Path(directory)/'wk-host-control'; run.mkdir()
+                path = run/'batch-failure.json.gz'; path.write_bytes(payload)
+                data = metadata(run.parent, run)
+                self.assertEqual(path.read_bytes(), payload)
+                failure = data['batch-failure.json.gz']['failure']
+                self.assertEqual(failure['type'], 'IncompleteFailureRecord')
+                self.assertIn(str(len(payload))+' saved bytes', failure['message'])
+                text, table = render(run.name, data)
+                self.assertIn('IncompleteFailureRecord', text)
+                self.assertIn('stock_admission_complete,False', table)
+
+    def test_interrupted_summary_remains_an_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)/'wk-host-control'; run.mkdir()
+            (run/'summary.json.gz').write_bytes(b'')
+            with self.assertRaises(ValueError): metadata(run.parent, run)
+
     def test_runtime_source_bundle_keeps_admitted_auxiliary_callees(self):
         from zipfile import ZipFile
         with tempfile.TemporaryDirectory() as directory:

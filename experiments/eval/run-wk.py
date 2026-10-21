@@ -62,11 +62,15 @@ def main():
  steps.append(('git-crc-source-resident','git-crc-source-resident-20261021'))
  steps.append(('git-crc-concurrent','git-crc-concurrent-20261021'))
  steps.append(('git-crc-eight','git-crc-eight-20261021'))
+ steps.append(('git-crc-heldout','git-crc-heldout-20261021'))
+ steps.append(('rq2-intake','rq2-intake-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'git-crc-eight':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack')]
+  if label == 'rq2-intake':pass
+  elif label == 'git-crc-heldout':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack')]
+  elif label == 'git-crc-eight':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack')]
   elif label == 'git-crc-concurrent':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack'),'--resident-run',str(a.out.resolve()/'git-crc-resident-refresh')]
   elif label == 'git-crc-source-resident':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack'),'--uniform-run',str(a.out.resolve()/'git-crc-resident-refresh')]
   elif label == 'git-crc-source-balanced':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--resident-run',str(a.out.resolve()/'git-crc-resident-refresh')]

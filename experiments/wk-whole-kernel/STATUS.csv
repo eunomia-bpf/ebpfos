@@ -86,3 +86,21 @@ Eight-byte CRC proposal,host_compiled_all_arms,True,,,results/wk-git-crc-eight-2
 Eight-byte CRC proposal,actual_KVM_attempts,4,,,results/wk-git-crc-eight-20261021-01
 Eight-byte CRC proposal,proposal_Git_calibration_jobs,64,,,results/wk-git-crc-eight-20261021-01
 Eight-byte CRC proposal,proposal_future_jobs,0,,,results/wk-git-crc-eight-20261021-01
+Different future pack CRC,KVM_boots,4,,,results/wk-git-crc-heldout-20261021-01
+Different future pack CRC,checked_Git_jobs,35136,,,results/wk-git-crc-heldout-20261021-01
+Different future pack CRC,CRC_boundaries,480,,,results/wk-git-crc-heldout-20261021-01
+Different future pack CRC,decisions,2,,,results/wk-git-crc-heldout-20261021-01
+Different future pack CRC,reuse_keeps,2,,,results/wk-git-crc-heldout-20261021-01
+Different future pack CRC,history_keeps,0,,,results/wk-git-crc-heldout-20261021-01
+Different future pack CRC,complete,True,,,results/wk-git-crc-heldout-20261021-01
+Inherited U RQ2,requested,279,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,inherited_body_matched,229,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,inherited_suspended_only,2,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,inherited_sampled,233,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,inherited_active,235,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,unpriced,50,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,controlled_fixture_names,20,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,controlled_overlap_with_inherited_body_names,19,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,inherited_protocols,28,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,inherited_function_protocol_prices,348,,,results/wk-rq2-intake-20261021-02
+Inherited U RQ2,new_KVM_boots,0,,,results/wk-rq2-intake-20261021-02

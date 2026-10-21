@@ -27,6 +27,18 @@ def analysis_limitation_text(text):
     return re.sub(r'(?P<prefix>\[[^\]\n]*\]\()(?P<target>[^)\s]+)\)', relocate, text)
 
 
+def decode_metadata(name, payload):
+    try:
+        return json.loads(gzip.decompress(payload))
+    except (OSError, EOFError, ValueError) as error:
+        if name != 'batch-failure.json.gz':
+            raise
+        # A stopped writer can leave its failure receipt empty or truncated.
+        # Keep those bytes and report the lost diagnostic; they are no verdict.
+        return dict(failure=dict(type='IncompleteFailureRecord',
+            message=f'{name}: {len(payload)} saved bytes; {type(error).__name__}: {error}'))
+
+
 def metadata(results, source):
     names = ['summary.json.gz', 'identity.json.gz', 'single-pass-timing.json.gz',
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
@@ -53,11 +65,11 @@ def metadata(results, source):
                 with gzip.open(auxiliary, 'rt') as stream:
                     rows.extend(json.loads(line) for line in stream)
             capture(source, rows)
-        return {name:json.loads(gzip.decompress((source/name).read_bytes()))
+        return {name:decode_metadata(name, (source/name).read_bytes())
                 for name in names if (source/name).exists()}
     # Retention has already preserved compact metadata from external archives.
     with tarfile.open(results/'wk-history'/source.name, 'r:gz') as archive:
-        return {name:json.loads(gzip.decompress(archive.extractfile(name).read()))
+        return {name:decode_metadata(name, archive.extractfile(name).read())
                 for name in names if name in archive.getnames()}
 
 
