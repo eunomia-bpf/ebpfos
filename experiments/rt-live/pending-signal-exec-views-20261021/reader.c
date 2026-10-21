@@ -34,12 +34,15 @@ static int pending_log(const char*phase,unsigned sequence,unsigned slot,unsigned
 {char row[256];int n=snprintf(row,sizeof(row),"%s,%u,%u,%d,%d,%u,%u,%u,%d,%d\n",phase,sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,pending_calls,pending_signo);return lazy_log("/output/pending-signals.csv",row,n,sizeof(row))||errors?1:0;}
 static int pending_payloads(unsigned sequence,unsigned slot,unsigned first,unsigned end)
 {for(unsigned i=first;i<end;i++){char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%d,%d,%d,%d\n",sequence,slot,getpid(),getpgrp(),getuid(),i,pending_values[i],pending_pids[i],pending_uids[i],pending_codes[i]);if(lazy_log("/output/pending-payloads.csv",row,n,sizeof(row)))return 1;}return 0;}
+#ifndef RT_PENDING_BEFORE_AFTER
+#define RT_PENDING_BEFORE_AFTER(context) 0
+#endif
 static int pending_before(struct concurrent_context*c)
 {
  unsigned sequence=c->sequence,slot=c->slot,checks=0,errors=0;pending_signo=SIGRTMIN;pending_base=wanted(sequence,slot)+480000;pending_pid=getpid();pending_uid=getuid();sigset_t mask,waiting;
  PENDING_CHECK("real-time signal starts blocked in child",sigprocmask(SIG_SETMASK,0,&mask)==0&&sigismember(&mask,pending_signo)==1);PENDING_CHECK("install old-image caught disposition",pending_install()==0);
  for(unsigned i=0;i<3;i++){union sigval value={.sival_int=pending_base+(int)i};PENDING_CHECK("queue blocked payload before exec",sigqueue(pending_pid,pending_signo,value)==0);}
- PENDING_CHECK("queued signal is pending before exec",sigpending(&waiting)==0&&sigismember(&waiting,pending_signo)==1);PENDING_CHECK("blocked old-image handler has not run",pending_calls==0&&pending_errors==0);c->private[4]=wanted(sequence,slot)+481000;PENDING_CHECK("publish queued phase through shared memory",c->private[4]==wanted(sequence,slot)+481000);return pending_log("before",sequence,slot,checks,errors);
+ PENDING_CHECK("queued signal is pending before exec",sigpending(&waiting)==0&&sigismember(&waiting,pending_signo)==1);PENDING_CHECK("blocked old-image handler has not run",pending_calls==0&&pending_errors==0);c->private[4]=wanted(sequence,slot)+481000;PENDING_CHECK("publish queued phase through shared memory",c->private[4]==wanted(sequence,slot)+481000);int logged=pending_log("before",sequence,slot,checks,errors);return logged?1:RT_PENDING_BEFORE_AFTER(c);
 }
 static int pending_new_before(unsigned sequence,unsigned slot)
 {
@@ -68,5 +71,8 @@ static int pending_drained(struct concurrent_context*c)
 #undef PENDING_CHECK
 static int pending_init(void)
 {return lazy_init_file("/output/pending-signals.csv",0,"phase,sequence,slot,pid,pgrp,uid,checks,errors,handler_calls,signal\n",0620)||lazy_init_file("/output/pending-payloads.csv",0,"sequence,slot,pid,pgrp,uid,index,value,source_pid,source_uid,code\n",0620);}
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PENDING_MAIN
+#define RT_PENDING_MAIN __wrap_main
+#endif
+int RT_PENDING_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_signal_main(argc,argv)||pending_init();return retained_signal_main(argc,argv);}
