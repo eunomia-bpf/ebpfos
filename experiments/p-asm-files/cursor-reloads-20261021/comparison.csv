@@ -1,0 +1,641 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3052,3058,6,20965 original functions; retained whole-image bank with matched source replacements; configured-image coverage,results/p-cursor-reloads-20261021
+whole_image,named,3234,3238,4,20965 original functions; retained whole-image bank with matched source replacements; configured-image coverage,results/p-cursor-reloads-20261021
+whole_image,compiled,15341,15341,0,,results/p-cursor-reloads-20261021
+matched_relink,roots,280,280,0,,results/p-cursor-reloads-20261021
+matched_relink,candidates,280,280,0,,results/p-cursor-reloads-20261021
+matched_relink,program_loads,0,6,6,,results/p-cursor-reloads-20261021
+matched_relink,closed_program_loads,0,6,6,,results/p-cursor-reloads-20261021
+complete_closure_change,gains,,6,,FSE_initDState; ZSTD_initFseState; cmdline_parse_stack_guard_gap; memparse; parse_alloc_mptable_opt; set_buf_size,results/p-cursor-reloads-20261021
+complete_closure_change,losses,,0,,,results/p-cursor-reloads-20261021
+starting_failure_class,scalar_dereference,,151,,Typed entry failures require actual pointer producers/context; numeric bits cannot establish authority,results/p-cursor-reloads-20261021
+starting_failure_class,nullable_memory,,111,,Typed entry failures require actual pointer producers/context; numeric bits cannot establish authority,results/p-cursor-reloads-20261021
+starting_failure_class,typed_pointer_producer,,230,,Typed entry failures require actual pointer producers/context; numeric bits cannot establish authority,results/p-cursor-reloads-20261021
+starting_failure_class,verifier_work,,99,,Typed entry failures require actual pointer producers/context; numeric bits cannot establish authority,results/p-cursor-reloads-20261021
+source,source_recompilations,,262,,Same previously prepared source and frozen compiler dependencies in both arms,results/p-cursor-reloads-20261021
+source,changed_units,,4,,Same previously prepared source and frozen compiler dependencies in both arms,results/p-cursor-reloads-20261021
+source,closed,,23,,Same previously prepared source and frozen compiler dependencies in both arms,results/p-cursor-reloads-20261021
+source,before_stale,,0,,Same previously prepared source and frozen compiler dependencies in both arms,results/p-cursor-reloads-20261021
+source,abi_changed_bodies,,23,,Same previously prepared source and frozen compiler dependencies in both arms,results/p-cursor-reloads-20261021
+paired_source,memparse,compiled,compiled,,Final bitcode identical: False,results/p-cursor-reloads-20261021
+paired_source,FSE_initDState,compiled,compiled,,Final bitcode identical: False,results/p-cursor-reloads-20261021
+paired_source,ZSTD_initFseState,compiled,compiled,,Final bitcode identical: False,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_fast,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_fast_continue,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_fast_extDict,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_safe,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_safe_forceExtDict,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_safe_partial,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_safe_withPrefix64k,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,LZ4_decompress_safe_withSmallPrefix,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ZSTD_DDictHashSet_emplaceDDict,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ZSTD_execSequenceEnd,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ZSTD_execSequenceEndSplitLitBuffer,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ZSTD_safecopyDstBeforeSrc,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__bpf_list_del,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__change_pid,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__device_links_supplier_defer_sync,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__ftrace_hash_rec_update,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__init_page_from_nid,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__ioapic_write_entry,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__pause_named_trigger,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__seq_puts,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__show_smap,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,__tlb_gather_mmu,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_ex_unlink_mutex,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_global_event_handler,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_memory_hotplug_init,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_ns_get_attached_data,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_rs_set_resource_source,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_ut_pop_generic_state,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,acpi_ut_update_interfaces,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,anon_pipe_buf_try_steal,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,apic_mem_wait_icr_idle,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,arch_set_cpu_capacity,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,arch_uprobe_copy_ixol,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,attach_pid,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,backing_file_set_user_path,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,base64_decode,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,base64_encode,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bcj_apply,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bind_mode_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bitmap_cut,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bitmap_parse,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bitmap_remap,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bitmap_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bloom_map_push_elem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_array_map_seq_next,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_dynptr_from_mem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_get_func_ip_kprobe,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_get_kfunc_addr,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_iter_kmem_cache_show_fdinfo,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_ksym_find,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_mprog_delete,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_mprog_insert,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_obj_name_cpy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_array_copy_info,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_array_delete_safe,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_array_delete_safe_at,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_array_update_at,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_fill_jited_linfo,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_ksym_find,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_prog_stream_init,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_read_branch_records,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,bpf_seq_write,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,btf_parse_graph_root,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,buffer_pipe_buf_get,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,call_direct_funcs,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,change_pid,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,clear_all_pkt_pointers,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,clear_buffer_attributes,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,clear_pfnblock_bit,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,cmdline_find_option,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,cmdline_parse_stack_guard_gap,compiled,compiled,,Final bitcode identical: False,results/p-cursor-reloads-20261021
+paired_source,cmdline_proc_show,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,cpu_vm_stats_fold,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,crng_fast_key_erasure,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,date_str,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,decode_bug,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,dequeue_pushable_dl_task,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,dma_set_mask,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,do_collect,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,do_reset,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,early_initrdmem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ebpfos_function_ftrace,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,emit_align,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,emit_cfi,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,eprobe_dyn_event_match,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,escaped_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,event_trigger_parse_num,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,event_trigger_separate_filter,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,exchange_tids,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,execdomains_proc_show,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,file_init_path,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,find_canonical_prog_ctx_type,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,find_event_field,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,find_mergeable_anon_vma,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,find_vma_prev,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,finish_no_open,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,flush_signal_handlers,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,fn_bare_num,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,fn_caps_on,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,fn_caps_toggle,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,folio_copy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,folio_mc_copy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,fourcc_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ftrace_find_event,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ftrace_find_rec_direct,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ftrace_find_tramp_ops_any,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ftrace_find_unique_ops,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ftrace_ops_test,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ftrace_rec_iter_start,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,generic_pipe_buf_get,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,get_links,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,get_option,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,get_work_pool,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,glob_match_len,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hex_range,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hex_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,housekeeping_test_cpu,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hpet_clkevt_set_next_event,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hpet_clkevt_set_state_oneshot,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hpet_clkevt_set_state_shutdown,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hpet_restart_counter,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,htab_lru_map_lookup_elem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,htab_lru_percpu_map_lookup_percpu_elem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,hybrid_set_cpu_capacity,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,i8042_kbd_bind_notifier,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,i8042_set_reset,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,init_pageblock_migratetype,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,inode_nohighmem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,input_handlers_seq_next,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,integral_cutoff_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,intel_pmu_pebs_data_source_adl,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,intel_pmu_pebs_data_source_arl_h,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,intel_pmu_pebs_data_source_lnl,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,intel_pmu_pebs_data_source_mtl,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,intel_pstate_suspend,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,invalidate_non_owning_refs,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,io_apic_modify_irq,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,iov_iter_bvec_advance,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,iov_iter_folioq_advance,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,iov_iter_iovec_advance,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ip4_addr_string_sa,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ip4_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,ip6_compressed_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,is_named_trigger,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,juggle_array,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,k_d_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,k_i_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,k_lock,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,k_po_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,k_pu_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,kernel_init_pages,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,kill_device,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,kprobe_prog_is_valid_access,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,lookup_mountpoint,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,lzo1x_decompress_safe,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,mac_address_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,map_kernel_pages_prepare,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,mark_ptr_or_null_reg,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,mas_state_walk,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,match_strlcpy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,memblock_trim_memory,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,memcmp_pages,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,memmap_init_range,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,mte_dead_walk,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,native_apic_mem_eoi,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,native_apic_mem_write,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,native_io_apic_read,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,num_to_str,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,number,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,offset_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,overlap_memmap_init,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,page_cache_next_miss,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,page_cache_prev_miss,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,pagemap_scan_pte_hole,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,param_set_bint,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,param_set_bool_enable_only,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,param_set_invbool,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,param_set_uint_minmax,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,perf_assign_events,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,perf_mmap_to_page,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,pnp_get_resource_value,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,populate_pte,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,propagate_has_child_subreaper,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,propagate_mount_busy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,pvm_determine_end_from_reverse,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,radix_tree_gang_lookup_tag,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,radix_tree_tag_clear,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,range_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,raw_spin_lock_irqsave_check_contention,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,rb_erase,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,rb_insert_color,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,rb_next_postorder,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,rb_range_buffer,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,rcu_tasks_pertask,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,regex_match_glob,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,remap_pfn_range_prepare,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,render_sigset_t,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,report_descriptor_read,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,resource_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,rtc_str,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,save_args,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,screen_glyph,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_buf_print_seq,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_pad,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_put_decimal_ll,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_put_decimal_ull_width,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_put_hex_ll,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_putc,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,seq_write,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,serio_set_bind_mode,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_pfnblock_bit,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_preempt_buddy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_primary_fwnode,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_secondary_fwnode,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_task_stack_end_magic,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_tlb_ubc_flush_pending,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,set_vsyscall_pgtable_user_bits,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,show_sb_opts,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,show_vfsmnt_opts,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,slope_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,sparse_init_subsection_map,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,srcu_get_delay,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,stpcpy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,strcat,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,strcpy,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,strim,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,string_escape_mem,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,string_nocheck,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,string_unescape,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,strsep,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,sustainable_power_store,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,swiotlb_init_io_tlb_pool,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,sysfs_bin_attr_simple_read,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,t_mod_start,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,t_next,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,t_probe_next,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,t_show.7630,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,time_str,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,timespec64_str,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,topo_register_apic,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,trace_print_bputs_msg_only,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,transfer_pid,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,uart_parse_options,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,uid_hash_find,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,update_traceon_count,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,update_vsyscall,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,update_vsyscall_tz,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,utf8s_to_utf16s,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,uuid_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,vc_uniscr_copy_area,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,verify_insn,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,verify_opcode,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,vmemmap_use_new_sub_pmd,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,vmstat_show,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,vsscanf,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,widen_string,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,x86_perf_get_lbr,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,xattr_list_one,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+paired_source,xol_fault,compiled,compiled,,Final bitcode identical: True,results/p-cursor-reloads-20261021
+root_transition,FSE_decompress_wksp_bmi2,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,FSE_decompress_wksp_body_bmi2,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,FSE_initDState,scalar_dereference,program_load,,before: R1 invalid mem access 'scalar'; after: ,results/p-cursor-reloads-20261021
+root_transition,HUF_decompress1X1_DCtx_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,HUF_decompress1X2_DCtx_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,HUF_decompress1X_DCtx_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,HUF_decompress4X_hufOnly_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,HUF_readDTableX1_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,HUF_readDTableX2_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_fast,nullable_memory,nullable_memory,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_fast_continue,nullable_memory,nullable_memory,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_fast_extDict,nullable_memory,nullable_memory,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_safe,nullable_memory,nullable_memory,,"before: R4 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R4 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_safe_forceExtDict,nullable_memory,nullable_memory,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_safe_partial,nullable_memory,nullable_memory,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R5 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_safe_withPrefix64k,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,LZ4_decompress_safe_withSmallPrefix,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,ZSTD_DDictHashSet_emplaceDDict,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ZSTD_decodeLiteralsBlock,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,ZSTD_decodeLiteralsBlock_wrapper,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,ZSTD_decompressBegin_usingDict,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,ZSTD_execSequenceEnd,nullable_memory,nullable_memory,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R5 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,ZSTD_execSequenceEndSplitLitBuffer,nullable_memory,nullable_memory,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,ZSTD_initFseState,scalar_dereference,program_load,,before: R1 invalid mem access 'scalar'; after: ,results/p-cursor-reloads-20261021
+root_transition,ZSTD_loadDEntropy,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-cursor-reloads-20261021
+root_transition,ZSTD_safecopyDstBeforeSrc,nullable_memory,nullable_memory,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,__bpf_list_del,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__change_pid,nullable_memory,nullable_memory,,"before: R0 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R0 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,__device_links_supplier_defer_sync,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,__ftrace_hash_rec_update,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__init_page_from_nid,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__ioapic_write_entry,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__pause_named_trigger,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__seq_puts,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__show_smap,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,__tlb_gather_mmu,nullable_memory,nullable_memory,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,acpi_ex_unlink_mutex,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,acpi_global_event_handler,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,acpi_memory_hotplug_init,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,acpi_ns_get_attached_data,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,acpi_rs_set_resource_source,nullable_memory,nullable_memory,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,acpi_ut_pop_generic_state,scalar_dereference,scalar_dereference,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,acpi_ut_update_interfaces,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,anon_pipe_buf_try_steal,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,apic_mem_wait_icr_idle,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,arch_set_cpu_capacity,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,arch_uprobe_copy_ixol,nullable_memory,nullable_memory,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,attach_pid,nullable_memory,nullable_memory,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,backing_file_set_user_path,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,base64_decode,nullable_memory,nullable_memory,,before: R3 invalid mem access 'mem_or_null'; after: R3 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,base64_encode,nullable_memory,nullable_memory,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bcj_apply,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bind_mode_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,bitmap_cut,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bitmap_parse,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bitmap_remap,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bitmap_string,nullable_memory,nullable_memory,,"before: R4 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R4 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bloom_map_push_elem,nullable_memory,nullable_memory,,before: R8 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,bpf_array_map_seq_next,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_dynptr_from_mem,scalar_dereference,scalar_dereference,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_get_func_ip_kprobe,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_get_kfunc_addr,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,bpf_iter_kmem_cache_show_fdinfo,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_ksym_find,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_mprog_delete,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_mprog_insert,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_obj_name_cpy,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bpf_prog_array_copy_info,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,bpf_prog_array_delete_safe,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,bpf_prog_array_delete_safe_at,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,bpf_prog_array_update_at,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,bpf_prog_fill_jited_linfo,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_prog_ksym_find,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_prog_stream_init,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_read_branch_records,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,bpf_seq_write,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,btf_parse_graph_root,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,buffer_pipe_buf_get,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,call_direct_funcs,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,change_pid,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,clear_all_pkt_pointers,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,clear_buffer_attributes,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,clear_pfnblock_bit,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,cmdline_find_option,nullable_memory,nullable_memory,,before: R5 invalid mem access 'mem_or_null'; after: R5 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,cmdline_parse_core,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-cursor-reloads-20261021
+root_transition,cmdline_parse_kernelcore,loop_bound,loop_bound,,before: infinite loop detected at insn 74; after: infinite loop detected at insn 74,results/p-cursor-reloads-20261021
+root_transition,cmdline_parse_movablecore,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-cursor-reloads-20261021
+root_transition,cmdline_parse_stack_guard_gap,scalar_dereference,program_load,,before: R1 invalid mem access 'scalar'; after: ,results/p-cursor-reloads-20261021
+root_transition,cmdline_proc_show,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,cpu_vm_stats_fold,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,crng_fast_key_erasure,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,date_str,scalar_dereference,scalar_dereference,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,decode_bug,scalar_dereference,scalar_dereference,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,dequeue_pushable_dl_task,nullable_memory,nullable_memory,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,dma_set_mask,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,do_collect,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,do_reset,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,early_initrd,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,early_initrdmem,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ebpfos_function_ftrace,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,emit_align,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,emit_cfi,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,eprobe_dyn_event_match,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,escaped_string,nullable_memory,nullable_memory,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,event_trigger_parse_num,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,event_trigger_separate_filter,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,exchange_tids,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,execdomains_proc_show,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,file_init_path,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,find_canonical_prog_ctx_type,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,find_event_field,nullable_memory,nullable_memory,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,find_mergeable_anon_vma,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,find_vma_prev,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,finish_no_open,nullable_memory,nullable_memory,,before: At subprogram exit the register R0 is not a scalar value (mem_or_null); after: At subprogram exit the register R0 is not a scalar value (mem_or_null),results/p-cursor-reloads-20261021
+root_transition,flush_signal_handlers,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,fn_bare_num,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,fn_caps_on,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,fn_caps_toggle,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,folio_copy,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,folio_mc_copy,nullable_memory,nullable_memory,,before: R0 invalid mem access 'mem_or_null'; after: R0 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,fourcc_string,nullable_memory,nullable_memory,,before: R9 invalid mem access 'mem_or_null'; after: R9 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,ftrace_find_event,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ftrace_find_rec_direct,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ftrace_find_tramp_ops_any,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ftrace_find_unique_ops,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ftrace_ops_test,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ftrace_rec_iter_start,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,generic_pipe_buf_get,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,get_links,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,get_option,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,get_work_pool,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,glob_match_len,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,hex_range,scalar_dereference,scalar_dereference,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,hex_string,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,housekeeping_test_cpu,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,hpet_clkevt_set_next_event,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,hpet_clkevt_set_state_oneshot,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,hpet_clkevt_set_state_shutdown,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,hpet_restart_counter,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,htab_lru_map_lookup_elem,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,htab_lru_percpu_map_lookup_percpu_elem,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,hybrid_set_cpu_capacity,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,i8042_kbd_bind_notifier,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,i8042_set_reset,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,init_pageblock_migratetype,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,inode_nohighmem,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,input_handlers_seq_next,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,integral_cutoff_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,intel_pmu_pebs_data_source_adl,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,intel_pmu_pebs_data_source_arl_h,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,intel_pmu_pebs_data_source_lnl,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,intel_pmu_pebs_data_source_mtl,scalar_dereference,scalar_dereference,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,intel_pstate_suspend,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,invalidate_non_owning_refs,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,io_apic_modify_irq,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,iov_iter_bvec_advance,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,iov_iter_folioq_advance,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,iov_iter_iovec_advance,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,ip4_addr_string_sa,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,ip4_string,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,ip6_compressed_string,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,is_named_trigger,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,juggle_array,nullable_memory,nullable_memory,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,k_d_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,k_i_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,k_lock,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,k_po_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,k_pu_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,kernel_init_pages,nullable_memory,nullable_memory,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,kill_device,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,kprobe_prog_is_valid_access,nullable_memory,nullable_memory,,before: R4 invalid mem access 'mem_or_null'; after: R4 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,lookup_mountpoint,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,lzo1x_decompress_safe,nullable_memory,nullable_memory,,before: R5 invalid mem access 'mem_or_null'; after: R5 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,mac_address_string,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,map_kernel_pages_prepare,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,mark_ptr_or_null_reg,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,mas_state_walk,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,match_strlcpy,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,memblock_trim_memory,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,memcmp_pages,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,memmap_init_range,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,memparse,scalar_dereference,program_load,,before: R1 invalid mem access 'scalar'; after: ,results/p-cursor-reloads-20261021
+root_transition,mte_dead_walk,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,native_apic_mem_eoi,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,native_apic_mem_write,scalar_dereference,scalar_dereference,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,native_io_apic_read,scalar_dereference,scalar_dereference,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,num_to_str,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,number,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,offset_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,overlap_memmap_init,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,page_cache_next_miss,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,page_cache_prev_miss,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,pagemap_scan_pte_hole,scalar_dereference,scalar_dereference,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,param_set_bint,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,param_set_bool_enable_only,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,param_set_invbool,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,param_set_uint_minmax,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,parse_alloc_mptable_opt,scalar_dereference,program_load,,before: R1 invalid mem access 'scalar'; after: ,results/p-cursor-reloads-20261021
+root_transition,perf_assign_events,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,perf_mmap_to_page,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,pnp_get_resource_value,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,populate_pte,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,propagate_has_child_subreaper,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,propagate_mount_busy,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,pvm_determine_end_from_reverse,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,radix_tree_gang_lookup_tag,nullable_memory,nullable_memory,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,radix_tree_tag_clear,scalar_dereference,scalar_dereference,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,range_string,nullable_memory,nullable_memory,,before: R8 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,raw_spin_lock_irqsave_check_contention,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,rb_erase,scalar_dereference,scalar_dereference,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,rb_insert_color,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,rb_next_postorder,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,rb_range_buffer,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,rcu_tasks_pertask,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,regex_match_glob,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,remap_pfn_range_prepare,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,render_sigset_t,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,report_descriptor_read,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,resource_string,nullable_memory,nullable_memory,,before: R8 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,rtc_str,nullable_memory,nullable_memory,,before: At subprogram exit the register R0 is not a scalar value (mem_or_null); after: At subprogram exit the register R0 is not a scalar value (mem_or_null),results/p-cursor-reloads-20261021
+root_transition,save_args,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,screen_glyph,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_buf_print_seq,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_pad,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_put_decimal_ll,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_put_decimal_ull_width,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_put_hex_ll,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_putc,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,seq_write,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,serio_set_bind_mode,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,set_buf_size,scalar_dereference,program_load,,before: R1 invalid mem access 'scalar'; after: ,results/p-cursor-reloads-20261021
+root_transition,set_pfnblock_bit,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,set_preempt_buddy,nullable_memory,nullable_memory,,before: R2 invalid mem access 'mem_or_null'; after: R2 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,set_primary_fwnode,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,set_secondary_fwnode,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,set_task_stack_end_magic,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,set_tlb_ubc_flush_pending,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,set_vsyscall_pgtable_user_bits,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,show_sb_opts,nullable_memory,nullable_memory,,before: R9 invalid mem access 'mem_or_null'; after: R9 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,show_vfsmnt_opts,nullable_memory,nullable_memory,,before: R4 invalid mem access 'mem_or_null'; after: R4 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,slope_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,sparse_init_subsection_map,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,srcu_get_delay,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,stpcpy,nullable_memory,nullable_memory,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,strcat,nullable_memory,nullable_memory,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,strcpy,nullable_memory,nullable_memory,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,strim,nullable_memory,nullable_memory,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,string_escape_mem,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,string_nocheck,nullable_memory,nullable_memory,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,string_unescape,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,strsep,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,sustainable_power_store,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,swiotlb_init_io_tlb_pool,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,sysfs_bin_attr_simple_read,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,t_mod_start,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,t_next,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,t_probe_next,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,t_show.7630,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,time_str,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,timespec64_str,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,topo_register_apic,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,trace_print_bputs_msg_only,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,transfer_pid,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,uart_parse_options,nullable_memory,nullable_memory,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,uid_hash_find,nullable_memory,nullable_memory,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,update_traceon_count,scalar_dereference,scalar_dereference,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,update_vsyscall,scalar_dereference,scalar_dereference,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,update_vsyscall_tz,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,utf8s_to_utf16s,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,uuid_string,nullable_memory,nullable_memory,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,vc_uniscr_copy_area,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,verify_insn,nullable_memory,nullable_memory,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,verify_opcode,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,vmemmap_use_new_sub_pmd,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,vmstat_show,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,vsscanf,nullable_memory,nullable_memory,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-cursor-reloads-20261021
+root_transition,widen_string,nullable_memory,nullable_memory,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-cursor-reloads-20261021
+root_transition,x86_perf_get_lbr,scalar_dereference,scalar_dereference,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,xattr_list_one,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+root_transition,xol_fault,scalar_dereference,scalar_dereference,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-cursor-reloads-20261021
+transition_count,call_structure -> call_structure,,12,,,results/p-cursor-reloads-20261021
+transition_count,loop_bound -> loop_bound,,1,,,results/p-cursor-reloads-20261021
+transition_count,nullable_memory -> nullable_memory,,111,,,results/p-cursor-reloads-20261021
+transition_count,other -> other,,2,,,results/p-cursor-reloads-20261021
+transition_count,scalar_dereference -> program_load,,6,,,results/p-cursor-reloads-20261021
+transition_count,scalar_dereference -> scalar_dereference,,148,,,results/p-cursor-reloads-20261021
+verdict_reuse,before,,280,,Exact ELF and field-authority table; completed KVM receipts retained,results/p-cursor-reloads-20261021
+whole_image_frontier,before_btf_prototype,,71,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_call_structure,,24,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_component_link,,162,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_linked_codegen,,1,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_loop_bound,,108,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_memory_alignment,,12,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_memory_bounds,,55,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_native_catalog,,1,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_no_diagnostic,,2,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_no_diagnostic_store,,46,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_not_compiled,,205,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_nullable_memory,,111,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_offset_bounds,,127,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_other,,78,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_ownership,,2,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_pointer_provenance,,82,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_program_load,,3,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_return_abi,,55,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_scalar_dereference,,151,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_stack,,5,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_typed_pointer_producer,,230,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_unmeasured,,15756,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_unresolved_symbol,,345,,,results/p-cursor-reloads-20261021
+whole_image_frontier,before_verifier_limit,,99,,,results/p-cursor-reloads-20261021
+verdict_reuse,after,,257,,Exact ELF and field-authority table; completed KVM receipts retained,results/p-cursor-reloads-20261021
+whole_image_frontier,after_btf_prototype,,71,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_call_structure,,24,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_component_link,,162,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_linked_codegen,,1,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_loop_bound,,108,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_memory_alignment,,12,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_memory_bounds,,55,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_native_catalog,,1,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_no_diagnostic,,2,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_no_diagnostic_store,,46,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_not_compiled,,205,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_nullable_memory,,111,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_offset_bounds,,127,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_other,,78,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_ownership,,2,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_pointer_provenance,,82,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_program_load,,3,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_return_abi,,55,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_scalar_dereference,,147,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_stack,,5,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_typed_pointer_producer,,230,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_unmeasured,,15756,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_unresolved_symbol,,345,,,results/p-cursor-reloads-20261021
+whole_image_frontier,after_verifier_limit,,99,,,results/p-cursor-reloads-20261021
+host_controls,cursor_layout_and_graphs,,15,,"4 positive/11 excluded: qualifiers, ownership, pointer overlap, atomics, writes, composed debug expressions and allocation size",results/p-cursor-reloads-20261021
+host_controls,address_ABI,,70,,"Idempotence, caller/callee extraction, source ABI, narrowing and ownership exclusions",results/p-cursor-reloads-20261021
+host_controls,returned_views,,30,,,results/p-cursor-reloads-20261021
+preexisting_test_failure,read_chain_count,78,79,1,Both frozen compilers emit 79 rather than expected 78; function bodies are identical between arms; diagnostic only,results/p-cursor-reloads-20261021/read-controls.log
+differential,memparse_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""memparse"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 72, ""rc"": 6}",results/p-cursor-reloads-20261021/graph-canonical
+differential,memparse_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""memparse"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 72, ""rc"": 0}",results/p-cursor-reloads-20261021/graph-canonical
+differential,memparse_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""memparse"", ""mode"": ""l1"", ""object_bytes"": 72, ""rc"": 6}",results/p-cursor-reloads-20261021/graph-l1
+differential,memparse_l1_after,,21,,"{""arm"": ""after"", ""cases"": 21, ""function"": ""memparse"", ""internal_pointer_slots_normalized"": true, ""mode"": ""l1"", ""object_bytes"": 72, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-cursor-reloads-20261021/graph-l1
+differential,memparse_final_unit_equal,,True,,Unmodified canonical kernel IR recompiled natively in separate Linux KVM; returns and all object bytes compared; declared pointer slots normalized,results/p-cursor-reloads-20261021
+differential,FSE_initDState_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""FSE_initDState"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 648, ""rc"": 6}",results/p-cursor-reloads-20261021/graph-canonical
+differential,FSE_initDState_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""FSE_initDState"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 648, ""rc"": 0}",results/p-cursor-reloads-20261021/graph-canonical
+differential,FSE_initDState_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""FSE_initDState"", ""mode"": ""l1"", ""object_bytes"": 648, ""rc"": 6}",results/p-cursor-reloads-20261021/graph-l1
+differential,FSE_initDState_l1_after,,45,,"{""arm"": ""after"", ""cases"": 45, ""function"": ""FSE_initDState"", ""internal_pointer_slots_normalized"": true, ""mode"": ""l1"", ""object_bytes"": 648, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-cursor-reloads-20261021/graph-l1
+differential,FSE_initDState_final_unit_equal,,True,,Unmodified canonical kernel IR recompiled natively in separate Linux KVM; returns and all object bytes compared; declared pointer slots normalized,results/p-cursor-reloads-20261021
+differential,ZSTD_initFseState_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""ZSTD_initFseState"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 648, ""rc"": 6}",results/p-cursor-reloads-20261021/graph-canonical
+differential,ZSTD_initFseState_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ZSTD_initFseState"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 648, ""rc"": 0}",results/p-cursor-reloads-20261021/graph-canonical
+differential,ZSTD_initFseState_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""ZSTD_initFseState"", ""mode"": ""l1"", ""object_bytes"": 648, ""rc"": 6}",results/p-cursor-reloads-20261021/graph-l1
+differential,ZSTD_initFseState_l1_after,,45,,"{""arm"": ""after"", ""cases"": 45, ""function"": ""ZSTD_initFseState"", ""internal_pointer_slots_normalized"": true, ""mode"": ""l1"", ""object_bytes"": 648, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-cursor-reloads-20261021/graph-l1
+differential,ZSTD_initFseState_final_unit_equal,,True,,Unmodified canonical kernel IR recompiled natively in separate Linux KVM; returns and all object bytes compared; declared pointer slots normalized,results/p-cursor-reloads-20261021
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-cursor-reloads-20261021
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-cursor-reloads-20261021
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-cursor-reloads-20261021
+compiler,LLVM,,18.1.3,,"C++ LLVM passes, LLVM MC/BPF backend and libbpf C API; no kernel or verifier changes",results/p-cursor-reloads-20261021
+kernel_limitation,canonical,,"configured-image coverage, not upstream-stock admission",,Retained configured BPF_MAX_SUBPROGS=2048 versus upstream 7.1.8=256; NULL/typed-byte-call gaps; canonical TEST_RUN=-524; strict-L1 used for execution,results/p-cursor-reloads-20261021

@@ -47,7 +47,14 @@ class PointerSourceDescriptions {
     };
     auto bind = [&](Value *value, DILocalVariable *variable, DIExpression *expression, bool address, DILocation *location) {
       if (!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
-          expression->getNumElements()) return;
+          !expression) return;
+      // Optimized address-taken locals can use dbg.value(address, deref)
+      // instead of dbg.declare(address). Both describe the same complete
+      // stack object. Keep fragments, offsets and composed expressions out;
+      // the address path below still checks the exact fixed allocation size.
+      if (!address && !variable->getArg() && expression->getNumElements()==1 &&
+          expression->getElement(0)==dwarf::DW_OP_deref) address=true;
+      else if (expression->getNumElements()) return;
       // These checked argument tags change the caller's obligations, not the
       // source record layout at this exact formal. Recover only that layout;
       // it supplies no trust, extent, lifetime or permission to a loaded value.

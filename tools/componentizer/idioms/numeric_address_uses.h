@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "writable_scalar_arguments.h"
+#include "scalar_source_storage.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
@@ -43,7 +44,8 @@ inline bool numericAddressIndex(llvm::User &user, llvm::Value &, llvm::Use &use)
       isa<AllocaInst>(base) || isa<LoadInst>(base) || isa<CallInst>(base);
 }
 // An integer address observation may be written into a declared mutable
-// scalar output slot. Prove its actual source width and constant byte offset;
+// scalar output slot or scalar bytes in a mixed record. Prove the actual
+// source width and constant byte offset;
 // the destination gains bits, never a pointer capability or owned reference.
 // Keep the original store, volatility and caller's writable-object obligation.
 inline bool scalarAddressObservationStore(llvm::User &user,llvm::Value &value,
@@ -58,10 +60,16 @@ inline bool scalarAddressObservationStore(llvm::User &user,llvm::Value &value,
   auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
       store->getPointerOperand(),offset,layout));
   if(!argument || offset<0)return false;
-  uint64_t extent=writableScalarExtent(*argument,scalarArgumentSource(*argument,false,true));
   auto bytes=layout.getTypeStoreSize(value.getType());
-  return extent && !bytes.isScalable() && uint64_t(offset)<extent &&
-      bytes.getFixedValue()<=extent-uint64_t(offset);
+  if(bytes.isScalable())return false;
+  auto *source=scalarArgumentSource(*argument,false,true,true);
+  uint64_t extent=writableScalarExtent(*argument,source);
+  if(extent && uint64_t(offset)<extent && bytes.getFixedValue()<=extent-uint64_t(offset))return true;
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
+  return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+      pointer->getSizeInBits()==64 && !pointer->getDWARFAddressSpace() &&
+      pointer->getAnnotations().empty() &&
+      scalarSourceSpan(pointer->getBaseType(),uint64_t(offset),bytes.getFixedValue());
 }
 // A registered native scalar parameter consumes the original address bits at
 // the checked native boundary. It supplies no BPF pointer capability. Ordinary
