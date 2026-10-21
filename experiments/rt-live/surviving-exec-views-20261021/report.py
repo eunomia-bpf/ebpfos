@@ -5,7 +5,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('lastthread_report',Path(__file__).resolve().parents[1]/'last-thread-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
+def report(raw,destination,leader_state="Z"):
  previous.report(raw,destination)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);transitions=checks_total=mixed_windows=0
@@ -22,13 +22,13 @@ def report(raw,destination):
    for key,v in grouped.items():
     a,b=pre[key],post[key];assert v['checks']=='14'and a['checks']=='15'and b['checks']=='22'
     assert all(p['errors']=='0'for p in [v,a,b])and v['before_kb']==v['after_kb']=='8'
-    assert all(p['before_kb']==p['after_kb']=='0'for p in [a,b])and a['leader_state']=='Z'
+    assert all(p['before_kb']==p['after_kb']=='0'for p in [a,b])and a['leader_state']==leader_state
     assert all(v[k]==earlier[key][k]for k in ['pid','pgrp','uid'])and (v['pgrp'],v['uid'])==(credentials[v['pid']]['pgrp'],credentials[v['pid']]['uid'])
     assert a['tid']!=a['tgid']and b['tid']==b['tgid']==a['tgid']==v['child']
     assert all((p['ppid'],p['pgrp'],p['uid'])==(v['pid'],v['pgrp'],v['uid'])for p in [a,b])
    assert table('surviving-audit.csv')==[dict(windows=str(count),participants='2',stages='7',errors='0')]
    transitions+=2*count;checks_total+=102*count
-   add(kind='surviving worker exec',run=run,arm=arm,metric='parent_child_transitions',value=2*count,detail='worker joins zombie leader, then exec takes former leader PID; both images check shared values before either publishes next phase; fresh pages replace child sealed aliases; parents retain original shared/private views, seals and locks')
+   add(kind='surviving worker exec',run=run,arm=arm,metric='parent_child_transitions',value=2*count,detail=('worker joins zombie leader'if leader_state=='Z'else'worker observes sleeping live leader')+', then exec takes former leader PID; both images check shared values before either publishes next phase; fresh pages replace child sealed aliases; parents retain original shared/private views, seals and locks')
    for metric,value in [('parent_checks',28*count),('before_exec_checks',30*count),('after_exec_checks',44*count),('thread_ID_changes',2*count),('former_sealed_pages_replaced',4*count)]:add(kind='surviving worker exec',run=run,arm=arm,metric=metric,value=value)
    if arm=='compiled':
     policies={(v['pid'],int(v['sequence'])):int(v['version'])for g in range(2)for v in table(f'applications-{g}.csv')}

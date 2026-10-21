@@ -8,7 +8,7 @@ static int surviving_exec(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,uns
 #undef RT_LASTTHREAD_AFTER
 #undef RT_LASTTHREAD_MAIN
 #include "state.h"
-struct surviving_context {uint64_t*source[4],*moved[4],*controlled[2];unsigned sequence,slot;pid_t parent;pthread_t leader;struct surviving_window*window;};
+struct surviving_context {uint64_t*source[4],*moved[4],*controlled[2];unsigned sequence,slot;pid_t parent;pthread_t leader;struct surviving_window*window;int live_leader;atomic_uint leader_ready;};
 #define SURVIVE_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"surviving-exec seq %u slot %u tid %ld %s errno %d\n",sequence,slot,syscall(SYS_gettid),label,errno);}}while(0)
 static struct surviving_window*surviving_map(void)
 {int fd=open("/surviving-stages",O_RDWR|O_CLOEXEC);if(fd<0)return MAP_FAILED;void*p=mmap(0,8192,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);if(close(fd))return MAP_FAILED;return p;}
@@ -33,10 +33,17 @@ static int after_worker_exec(char**argv)
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%ld,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,syscall(SYS_gettid),getpid(),getppid(),getpgrp(),getuid(),checks,errors,before,after);
  return lazy_log("/output/surviving-after.csv",row,n,sizeof(row))||errors?1:0;
 }
+static int live_leader_sleeping(void)
+{
+ char path[96];snprintf(path,sizeof(path),"/proc/%d/task/%d/stat",getpid(),getpid());uint64_t start=now();
+ do{char buffer[1024];int fd=open(path,O_RDONLY|O_CLOEXEC);if(fd<0)return 1;ssize_t n=read(fd,buffer,sizeof(buffer)-1);if(close(fd)||n<=0)return 1;buffer[n]=0;char*p=strrchr(buffer,')');if(p&&p[1]==' '&&p[2]=='S')return 0;sched_yield();}while(now()-start<5000000000ULL);
+ return 1;
+}
 static void*exec_surviving_worker(void*argument)
 {
  struct surviving_context*c=argument;unsigned sequence=c->sequence,slot=c->slot,checks=0,errors=0;struct surviving_window*w=c->window;void*answer=0;
- SURVIVE_CHECK("join exited child leader",pthread_join(c->leader,&answer)==0);SURVIVE_CHECK("leader exit result",answer==(void*)(uintptr_t)0x726574);SURVIVE_CHECK("leader is a zombie before exec",zombie_leader()==0);
+ if(c->live_leader){SURVIVE_CHECK("leader reached live wait",wait_bits(&c->leader_ready,1)==0);SURVIVE_CHECK("leader is sleeping before worker exec",live_leader_sleeping()==0);SURVIVE_CHECK("live leader still exists",pthread_kill(c->leader,0)==0);}
+ else{SURVIVE_CHECK("join exited child leader",pthread_join(c->leader,&answer)==0);SURVIVE_CHECK("leader exit result",answer==(void*)(uintptr_t)0x726574);SURVIVE_CHECK("leader is a zombie before exec",zombie_leader()==0);}
  pid_t tid=syscall(SYS_gettid),tgid=getpid();SURVIVE_CHECK("worker has its own thread ID",tid!=tgid&&getppid()==c->parent);long before=active_locked_kb();SURVIVE_CHECK("worker inherited no locks",before==0);
  uint64_t*scratch=mmap(0,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);SURVIVE_CHECK("worker allocates scratch",scratch!=MAP_FAILED);if(scratch==MAP_FAILED)_exit(1);scratch[0]=wanted(sequence,slot)+362000;SURVIVE_CHECK("worker scratch writable",scratch[0]==wanted(sequence,slot)+362000);SURVIVE_CHECK("worker drops scratch",munmap(scratch,4096)==0);
  errno=0;int result=mprotect(c->controlled[0],4096,PROT_READ),saved=errno;SURVIVE_CHECK("worker inherits old alias seal",result==-1&&saved==EPERM);errno=0;result=munmap(c->controlled[1],4096);saved=errno;SURVIVE_CHECK("worker inherits new alias seal",result==-1&&saved==EPERM);
@@ -45,7 +52,7 @@ static void*exec_surviving_worker(void*argument)
  for(unsigned j=0;j<2;j++)SURVIVE_CHECK("both workers write shared state before exec",w->values[j]==wanted(sequence,j)+358000);
  atomic_fetch_or(&w->prechecked,1U<<slot);if(wait_bits(&w->prechecked,3))_exit(1);
  long after=active_locked_kb();SURVIVE_CHECK("worker stays unlocked before exec",after==before);
- char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%d,%u,%u,%u,%ld,%ld,Z\n",sequence,slot,tid,tgid,getppid(),getpgrp(),getuid(),checks,errors,before,after);if(lazy_log("/output/surviving-before.csv",row,n,sizeof(row))||errors)_exit(1);
+ char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%d,%u,%u,%u,%ld,%ld,%c\n",sequence,slot,tid,tgid,getppid(),getpgrp(),getuid(),checks,errors,before,after,c->live_leader?'S':'Z');if(lazy_log("/output/surviving-before.csv",row,n,sizeof(row))||errors)_exit(1);
  char seq[24],part[24],oldtid[24],oldtgid[24],parent[24],oldaddr[32],newaddr[32];snprintf(seq,sizeof(seq),"%u",sequence);snprintf(part,sizeof(part),"%u",slot);snprintf(oldtid,sizeof(oldtid),"%d",tid);snprintf(oldtgid,sizeof(oldtgid),"%d",tgid);snprintf(parent,sizeof(parent),"%d",c->parent);snprintf(oldaddr,sizeof(oldaddr),"%llu",(unsigned long long)(uintptr_t)c->controlled[0]);snprintf(newaddr,sizeof(newaddr),"%llu",(unsigned long long)(uintptr_t)c->controlled[1]);char*args[]={"/shared-test","--surviving-exec-child",seq,part,oldtid,oldtgid,parent,oldaddr,newaddr,0};syscall(SYS_execve,args[0],args,environ);_exit(127);
 }
 static int surviving_exec(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint64_t*newshared,unsigned sequence,unsigned slot,uint64_t**inherited,uint64_t**controlled)
@@ -53,7 +60,7 @@ static int surviving_exec(uint64_t**source,uint64_t**moved,uint64_t*oldshared,ui
  struct surviving_window*all=surviving_map();if(all==MAP_FAILED)return 1;struct surviving_window*w=all+sequence;unsigned checks=0,errors=0;long before=locked_kb();SURVIVE_CHECK("parent original locks",before==8);
  w->values[slot]=wanted(sequence,slot)+356000;atomic_fetch_or(&w->ready,1U<<slot);if(wait_bits(&w->ready,3))return 1;
  pid_t parent=getpid(),child=fork();SURVIVE_CHECK("fork child for surviving exec",child>=0);if(child<0)return 1;
- if(!child){struct surviving_context*c=calloc(1,sizeof(*c));if(!c)_exit(1);for(unsigned i=0;i<4;i++){c->source[i]=source[i];c->moved[i]=moved[i];}for(unsigned i=0;i<2;i++)c->controlled[i]=controlled[i];c->sequence=sequence;c->slot=slot;c->parent=parent;c->leader=pthread_self();c->window=w;pthread_t worker;if(pthread_create(&worker,0,exec_surviving_worker,c))_exit(1);pthread_exit((void*)(uintptr_t)0x726574);}
+ if(!child){struct surviving_context*c=calloc(1,sizeof(*c));if(!c)_exit(1);for(unsigned i=0;i<4;i++){c->source[i]=source[i];c->moved[i]=moved[i];}for(unsigned i=0;i<2;i++)c->controlled[i]=controlled[i];c->sequence=sequence;c->slot=slot;c->parent=parent;c->leader=pthread_self();c->window=w;c->live_leader=getenv("RT_FIXTURE_LIVE_LEADER")!=0;pthread_t worker;if(pthread_create(&worker,0,exec_surviving_worker,c))_exit(1);if(c->live_leader){atomic_store(&c->leader_ready,1);for(;;)pause();}pthread_exit((void*)(uintptr_t)0x726574);}
  int status=-1;SURVIVE_CHECK("drain execed surviving worker",waitpid(child,&status,0)==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0);
  for(unsigned j=0;j<2;j++){
   SURVIVE_CHECK("parents see both new-image writes",w->values[j]==wanted(sequence,j)+359000);
@@ -74,5 +81,8 @@ static int audit_surviving(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].before)!=expected;errors+=atomic_load(&all[i].prechecked)!=expected;errors+=atomic_load(&all[i].opened)!=expected;errors+=atomic_load(&all[i].after)!=expected;errors+=atomic_load(&all[i].read)!=expected;errors+=atomic_load(&all[i].done)!=expected;for(unsigned j=0;j<2;j++)errors+=all[i].values[j]!=(i<count?wanted(i,j)+359000:0);}
  printf("windows,participants,stages,errors\n%u,2,7,%d\n",count,errors);if(munmap(all,8192))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_SURVIVING_MAIN
+#define RT_SURVIVING_MAIN __wrap_main
+#endif
+int RT_SURVIVING_MAIN(int argc,char**argv)
 {if(argc==9&&!strcmp(argv[1],"--surviving-exec-child"))return after_worker_exec(argv);if(argc==2&&!strcmp(argv[1],"--surviving-init"))return surviving_init();if(argc==2&&!strcmp(argv[1],"--surviving-audit"))return audit_surviving();return retained_lastthread_main(argc,argv);}
