@@ -1,0 +1,36 @@
+check,value,unit,evidence
+account_pipe_buffers,emitted,preparation_status,results/rt-pipe-trace-batches-20261021-01/prepare/functions.json.gz
+ring_buffer_record_enable,native,native-entry: no_entry_trace_site,results/rt-pipe-trace-batches-20261021-01/prepare/functions.json.gz
+ring_buffer_record_disable,native,native-entry: no_entry_trace_site,results/rt-pipe-trace-batches-20261021-01/prepare/functions.json.gz
+btf_get,emitted,preparation_status,results/rt-pipe-trace-batches-20261021-01/prepare/functions.json.gz
+workingset_age_nonresident,emitted,preparation_status,results/rt-pipe-trace-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+pipe_resize_first,64,native_matching_pipes;65536_grow;full_shrink_EBUSY;4096_shrink;12288_data_bytes;descriptor_duplication,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+pipe_resize_restored,64,native_matching_pipes;65536_grow;full_shrink_EBUSY;4096_shrink;12288_data_bytes;descriptor_duplication,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+BTF_lookup_first,50,native_matching_syscall_program_queries;task_struct_found;vmlinux_returns_no_module_descriptor,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/queries-first.csv.gz
+BTF_lookup_restored,50,native_matching_syscall_program_queries;task_struct_found;vmlinux_returns_no_module_descriptor,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/queries-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+account_pipe_buffers,0,actual_published_entry_calls;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+btf_get,0,actual_published_entry_calls;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+workingset_age_nonresident,0,actual_published_entry_calls;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_account_pipe_buffers,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_btf_get,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_workingset_age_nonresident,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_account_pipe_buffers,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_btf_get,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_workingset_age_nonresident,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,5,descriptors,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+account_pipe_buffers,16,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+btf_get,21,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+workingset_age_nonresident,11,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-pipe-trace-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-pipe-trace-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-pipe-trace-batches-20261021-01/guest-checked/compiled/version.gz
+final_kvm_boots,2,one_native_one_compiled,results/rt-pipe-trace-batches-20261021-01/guest-checked/differential.json.gz
+initial_native_query_refusal,1,raw_tracepoint_helper_not_eligible;corrected_to_supported_syscall_program;no_compiled_boot,results/rt-pipe-trace-batches-20261021-01/unsupported-query-type/guest-checked/native-serial.log.gz
+total_kvm_boots,3,initial_native_refusal_plus_final_pair,results/rt-pipe-trace-batches-20261021-01/unsupported-query-type/guest-checked/native-serial.log.gz
