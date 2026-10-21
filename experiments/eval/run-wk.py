@@ -44,11 +44,15 @@ def main():
  steps.append(('git-crc-resident','git-crc-resident-20261021'))
  steps.append(('witnessed-leaf-refresh','witnessed-leaf-refresh-20261021'))
  steps.append(('witnessed-untimed-scale','witnessed-untimed-scale-20261021'))
+ steps.append(('witnessed-untimed-pure','witnessed-untimed-pure-20261021'))
+ steps.append(('git-crc-amortization','git-crc-amortization-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label in ('witnessed-leaf-refresh','witnessed-untimed-scale'):command+=['--compiler',str(compiler.resolve())]
+  if label == 'git-crc-amortization':command+=['--source-run',str(a.out.resolve()/'git-crc-resident')]
+  elif label == 'witnessed-untimed-pure':command+=['--compiler',str(compiler.resolve()),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale')]
+  elif label in ('witnessed-leaf-refresh','witnessed-untimed-scale'):command+=['--compiler',str(compiler.resolve())]
   elif label in ('git-crc-reuse','git-crc-resident'):command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack')]
   elif label == 'witnessed-paired-memory':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'witnessed-scale/memory')]
   elif label == 'witnessed-paired-scale':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'witnessed-tables/scale')]

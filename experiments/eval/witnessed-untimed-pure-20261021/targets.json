@@ -1,0 +1,68 @@
+[
+  {
+    "label": "__x64_sys_ioperm",
+    "function": "__x64_sys_ioperm",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-scale-20261020-01/pure"
+  },
+  {
+    "label": "__x64_sys_iopl",
+    "function": "__x64_sys_iopl",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-scale-20261020-01/pure"
+  },
+  {
+    "label": "inode_just_drop",
+    "function": "inode_just_drop",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-scale-20261020-01/pure"
+  },
+  {
+    "label": "read_null",
+    "function": "read_null",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-scale-20261020-01/pure"
+  },
+  {
+    "label": "write_full",
+    "function": "write_full",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-scale-20261020-01/pure"
+  },
+  {
+    "label": "write_null",
+    "function": "write_null",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-scale-20261020-01/pure"
+  },
+  {
+    "label": "task_tick_stop",
+    "function": "task_tick_stop",
+    "fixture": "void",
+    "source_run": "results/wk-witnessed-scale-20261020-01/void"
+  },
+  {
+    "label": "__x64_sys_rseq",
+    "function": "__x64_sys_rseq",
+    "fixture": "pure",
+    "source_run": "results/wk-witnessed-constants-20261020-01/scalar"
+  },
+  {
+    "label": "arch_cpu_idle_exit",
+    "function": "arch_cpu_idle_exit",
+    "fixture": "void",
+    "source_run": "results/wk-witnessed-constants-20261020-01/void"
+  },
+  {
+    "label": "arch_cpu_idle_prepare",
+    "function": "arch_cpu_idle_prepare",
+    "fixture": "void",
+    "source_run": "results/wk-witnessed-constants-20261020-01/void"
+  },
+  {
+    "label": "sigaction_compat_abi",
+    "function": "sigaction_compat_abi",
+    "fixture": "void",
+    "source_run": "results/wk-witnessed-constants-20261020-01/void"
+  }
+]

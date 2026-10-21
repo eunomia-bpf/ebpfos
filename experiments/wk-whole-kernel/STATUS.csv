@@ -23,3 +23,21 @@ first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descripto
 first cause,verifier_limit: The sequence of # jumps is too complex.,81,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261020T225407Z
 first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T225407Z
 first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",77,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T225407Z
+All priced fixtures interleaved,completed_KVM_boots,22,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,attempted_KVM_boots,22,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,timed_requests,270336,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,boundary_checks,11264,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,priced_names,19,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,denominator,279,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,priced_at16384,19,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,interleaved_at16384,19,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,cohort_functions,19,,,results/wk-witnessed-untimed-pure-20261021-01
+All priced fixtures interleaved,stock_JIT_source_calls,66,,,results/wk-witnessed-untimed-pure-20261021-01
+Resident CRC observed prefixes,copy1_positive_through8192_from_jobs,5944,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy1_full_reuse_fee_ns,42899382694,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy1_final_reuse_balance_ns,16469120686,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy1_final_balance_after_authoring_ns,-17192494663292,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy2_positive_through8192_from_jobs,5337,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy2_full_reuse_fee_ns,45728173355,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy2_final_reuse_balance_ns,25284600165,,,results/wk-git-crc-amortization-20261021-01
+Resident CRC observed prefixes,copy2_final_balance_after_authoring_ns,-17183679183813,,,results/wk-git-crc-amortization-20261021-01
