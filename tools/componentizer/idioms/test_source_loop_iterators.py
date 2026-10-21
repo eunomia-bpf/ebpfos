@@ -38,7 +38,7 @@ if __name__=='__main__':
   ('unproved',HELPER,CALLER.replace('%again=icmp ult i32 %next,%n','%read=load volatile i32,ptr @effect\n %again=icmp ne i32 %read,0'),False),
   ('leaf','define internal i64 @helper(i32 %n) {ret i64 1}\n',CALLER,True),
   ('declared','declare i64 @helper(i32)\n',CALLER,True),
-  ('single_callback_limit','declare i64 @helper(i32)\n',CALLER.replace('icmp ult i32 %next,%n','icmp ult i32 %next,8388608'),False),
+  ('single_callback_limit','declare i64 @helper(i32)\n',CALLER.replace('icmp ult i32 %next,%n','icmp ult i32 %next,8388608'),True),
   ('grouped_callback_limit','declare i64 @helper(i32)\n',CALLER.replace('icmp ult i32 %next,%n','icmp ult i32 %next,8388609'),True),
   ('aggregate',HELPER,CALLER.replace('define i64 @caller','define {i64} @caller').replace('ret i64 %prefix','%r=insertvalue {i64} poison,i64 %prefix,0\n ret {i64} %r'),False)]
  pointer=CALLER.replace('define i64 @caller(i32 %n)', 'define ptr @caller(i32 %n,ptr %base)').replace('ret i64 %prefix','%r=getelementptr i8,ptr %base,i64 %prefix\n ret ptr %r')
@@ -83,8 +83,8 @@ exit:
   changed=body(original)!=body(text);assert changed==expected,(name,p.stderr)
   assert text.count('store volatile i32')==1,name
   if expected:
-   bits=24 if name=='grouped_callback_limit' else 32
-   assert 'bpf_iter_num_next' in text and 'finite_memory_loop_iterator caller state_bits='+str(bits)+' digits=2' in p.stderr,p.stderr
+   bits=23 if name=='single_callback_limit'else 24 if name=='grouped_callback_limit' else 32
+   assert 'bpf_iter_num_next' in text and 'finite_memory_loop_iterator caller state_bits='+str(bits)+' digits='+str((bits+22)//23) in p.stderr,p.stderr
    assert 'llvm.loop.mustprogress' not in text
   print(name,'selected' if changed else 'unchanged')
  print('source_bound_controls=17 errors=0')

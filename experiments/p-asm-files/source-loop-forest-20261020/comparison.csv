@@ -1,0 +1,373 @@
+kind,name,before,after,delta,detail,raw
+measurement,closure_complete,2998,3001,3,Original image closure graph; matched roots for load counts,results/p-source-loop-forest-20261020/measurement-summary.json
+measurement,named,3178,3181,3,Original image closure graph; matched roots for load counts,results/p-source-loop-forest-20261020/measurement-summary.json
+measurement,program_loads,115,118,3,Original image closure graph; matched roots for load counts,results/p-source-loop-forest-20261020/measurement-summary.json
+measurement,closed_program_loads,114,117,3,Original image closure graph; matched roots for load counts,results/p-source-loop-forest-20261020/measurement-summary.json
+measurement,roots,189,189,0,Original image closure graph; matched roots for load counts,results/p-source-loop-forest-20261020/measurement-summary.json
+measurement,compiled_original_functions,15323,15323,0,Denominator 20965; compiled units unchanged,results/p-source-loop-forest-20261020
+measurement,compiled_units,15732,15732,0,Existing units retained; change is source-loop representation after composition,results/p-source-loop-forest-20261020
+measurement,losses,0,0,0,All 115 previous program loads retained; whole-image complete set has no losses,results/p-source-loop-forest-20261020
+matched_root,perf_ibs_set_period,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/312.json
+matched_root,intel_pebs_aliases_core2,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/356.json
+matched_root,intel_pebs_aliases_snb,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/362.json
+matched_root,intel_pebs_aliases_ivb,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/363.json
+matched_root,intel_pebs_aliases_skl,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/368.json
+matched_root,pt_buffer_reset_offsets,-13,-13,0,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-source-loop-forest-20261020/after/partial/668.json
+matched_root,pt_buffer_reset_markers,-13,-13,0,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-source-loop-forest-20261020/after/partial/669.json
+matched_root,pt_topa_entry_for_page,-7,0,1,before: The sequence of 8193 jumps is too complex.; after: ,results/p-source-loop-forest-20261020/after/partial/671.json
+matched_root,arch_remove_reservations,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/1283.json
+matched_root,fpstate_init_user,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/1356.json
+matched_root,init_amd_cacheinfo,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/1463.json
+matched_root,init_irq_alloc_info,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/2108.json
+matched_root,copy_irq_alloc_info,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/2109.json
+matched_root,ioapic_set_alloc_attr,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/2201.json
+matched_root,update_rq_avg_idle,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4383.json
+matched_root,splice_balance_callbacks,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4401.json
+matched_root,init_entity_runnable_average,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4457.json
+matched_root,init_cfs_rq,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4530.json
+matched_root,init_dl_rq_bw_ratio,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4569.json
+matched_root,init_dl_rq,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4692.json
+matched_root,sugov_iowait_boost,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4848.json
+matched_root,sugov_iowait_apply,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4850.json
+matched_root,calc_load_fold_active,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4883.json
+matched_root,calc_global_load_tick,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4886.json
+matched_root,sched_get_rd,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4902.json
+matched_root,mutex_init_generic,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/4981.json
+matched_root,__init_rwsem,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5015.json
+matched_root,rt_mutex_base_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5082.json
+matched_root,__rt_mutex_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5083.json
+matched_root,irq_resend_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5438.json
+matched_root,default_calc_sets,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5605.json
+matched_root,rcu_gpnum_ovf,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5824.json
+matched_root,rcu_segcblist_add_len,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5931.json
+matched_root,rcu_segcblist_inc_len,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5932.json
+matched_root,rcu_segcblist_disable,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5934.json
+matched_root,rcu_segcblist_insert_count,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/5944.json
+matched_root,hrtimer_forward,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/6362.json
+matched_root,alarm_forward,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/6545.json
+matched_root,clockevent_delta2ns,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/6564.json
+matched_root,get_pi_state,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/6674.json
+matched_root,ops_equal,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/6879.json
+matched_root,ring_buffer_record_on,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7044.json
+matched_root,ring_buffer_record_off,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7045.json
+matched_root,ring_buffer_record_enable,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7047.json
+matched_root,ring_buffer_record_disable,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7049.json
+matched_root,ring_buffer_set_time_stamp_abs,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7116.json
+matched_root,err_pos,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/7388.json
+matched_root,fgraph_retrieve_data,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/7647.json
+matched_root,fgraph_retrieve_parent_data,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/7648.json
+matched_root,event_file_get,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7703.json
+matched_root,event_trigger_count,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7851.json
+matched_root,event_trigger_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7852.json
+matched_root,set_named_trigger_data,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/7873.json
+matched_root,trace_event_dyn_put_ref,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8145.json
+matched_root,dynevent_arg_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8153.json
+matched_root,dynevent_arg_pair_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8154.json
+matched_root,traceprobe_finish_parse,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8186.json
+matched_root,bpf_map_inc_not_zero,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/8528.json
+matched_root,bpf_mark_reg_unknown_imprecise,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8589.json
+matched_root,bpf_mark_reg_not_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8590.json
+matched_root,coerce_reg_to_size_sx,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8653.json
+matched_root,coerce_subreg_to_size_sx,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8654.json
+matched_root,zext_32_to_64,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8655.json
+matched_root,reg_bounds_sync,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8656.json
+matched_root,find_prev_entry,-7,0,1,before: The sequence of 8193 jumps is too complex.; after: ,results/p-source-loop-forest-20261020/after/partial/8673.json
+matched_root,__mark_reg_unknown,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8685.json
+matched_root,scalar32_min_max_add,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8691.json
+matched_root,scalar_min_max_add,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8692.json
+matched_root,mark_reg_invalid,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8712.json
+matched_root,coerce_reg_to_size,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8793.json
+matched_root,__update_reg_bounds,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8803.json
+matched_root,__reg_deduce_bounds,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8804.json
+matched_root,__update_reg32_bounds,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8805.json
+matched_root,scalar32_min_max_sub,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8806.json
+matched_root,scalar_min_max_sub,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/8807.json
+matched_root,bpf_task_acquire,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/8913.json
+matched_root,bpf_strtol,-22,-22,0,before: R4 type=scalar expected=fp; after: R4 type=scalar expected=fp,results/p-source-loop-forest-20261020/after/partial/8968.json
+matched_root,__bpf_strtoull,-7,0,1,before: The sequence of 8193 jumps is too complex.; after: ,results/p-source-loop-forest-20261020/after/partial/8969.json
+matched_root,bpf_strtoul,-22,-22,0,before: R4 type=scalar expected=fp; after: R4 type=scalar expected=fp,results/p-source-loop-forest-20261020/after/partial/8970.json
+matched_root,bpf_dynptr_set_rdonly,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/9004.json
+matched_root,bpf_dynptr_set_null,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/9008.json
+matched_root,fill_from_stack,-7,-22,0,before: The sequence of 8193 jumps is too complex.; after: infinite loop detected at insn 275,results/p-source-loop-forest-20261020/after/partial/9085.json
+matched_root,clear_stack_for_all_offs,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9087.json
+matched_root,arg_track_eq,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9088.json
+matched_root,trie_lookup_elem,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9348.json
+matched_root,longest_prefix_match,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9353.json
+matched_root,btf_get,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/9586.json
+matched_root,btf_find_next_decl_tag,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9623.json
+matched_root,btf_name_valid_identifier,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9653.json
+matched_root,btf_ctx_arg_offset,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/9717.json
+matched_root,bpf_stream_stage_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/9819.json
+matched_root,range_tree_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/9867.json
+matched_root,ebpfos_step_result_transfer,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10069.json
+matched_root,ebpfos_effect_scope_set_nowait,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10181.json
+matched_root,perf_swevent_start,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10390.json
+matched_root,perf_swevent_stop,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10391.json
+matched_root,refcount_inc_not_zero,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/10533.json
+matched_root,perf_event_itrace_started,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10598.json
+matched_root,perf_event__id_header_size,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10616.json
+matched_root,hw_breakpoint_start,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10737.json
+matched_root,hw_breakpoint_stop,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/10738.json
+matched_root,pgdat_balanced,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11316.json
+matched_root,lruvec_lru_size,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11335.json
+matched_root,__absent_pages_in_range,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11606.json
+matched_root,get_pfn_range_for_nid,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11610.json
+matched_root,node_map_pfn_alignment,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11611.json
+matched_root,early_calculate_totalpages,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11634.json
+matched_root,vma_interval_tree_iter_first,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/11825.json
+matched_root,workingset_age_nonresident,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/11853.json
+matched_root,anon_vma_ctor,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/12215.json
+matched_root,unlink_file_vma_batch_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/12388.json
+matched_root,reserve_mem_find_by_name_nolock,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/12553.json
+matched_root,cdev_set_parent,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/12964.json
+matched_root,bprm_stack_limits,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/13047.json
+matched_root,account_pipe_buffers,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/13069.json
+matched_root,complete_getname,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/13221.json
+matched_root,simple_offset_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/13937.json
+matched_root,refcount_inc_not_zero.15179,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/14258.json
+matched_root,llist_add.15339,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/14352.json
+matched_root,refcount_inc_not_zero.15343,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/14359.json
+matched_root,proc_set_size,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/14612.json
+matched_root,utf16s_to_utf8s,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/14985.json
+matched_root,bitmap_remap,-13,-13,0,"before: R4 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-source-loop-forest-20261020/after/partial/15114.json
+matched_root,bitmap_find_next_zero_area_off,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15118.json
+matched_root,bitmap_bitremap,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15120.json
+matched_root,sg_miter_start,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15153.json
+matched_root,__sg_page_iter_start,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15167.json
+matched_root,xas_next_entry,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15180.json
+matched_root,__find_nth_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15237.json
+matched_root,_find_first_zero_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15245.json
+matched_root,_find_first_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15246.json
+matched_root,_find_first_andnot_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15247.json
+matched_root,_find_first_and_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15248.json
+matched_root,_find_first_and_and_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15249.json
+matched_root,__find_nth_and_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15250.json
+matched_root,__find_nth_and_andnot_bit,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15251.json
+matched_root,match_string,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15374.json
+matched_root,__sysfs_match_string,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15383.json
+matched_root,xxh32,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15529.json
+matched_root,ZSTD_initDCtx_internal,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15608.json
+matched_root,ZSTD_findFrameSizeInfo,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15622.json
+matched_root,ZSTD_resetDStream,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15662.json
+matched_root,ZSTD_DCtx_setMaxWindowSize,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15663.json
+matched_root,ZSTD_DCtx_setFormat,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15665.json
+matched_root,ZSTD_DCtx_setParameter,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15666.json
+matched_root,xz_dec_reset,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/15724.json
+matched_root,glob_match_str,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/15753.json
+matched_root,acpi_get_resource_memory,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/16140.json
+matched_root,acpi_info_matches_ids,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/16157.json
+matched_root,acpi_dev_resource_memory,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/16199.json
+matched_root,acpi_dev_resource_io,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/16200.json
+matched_root,acpi_dev_ioresource_flags,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/16201.json
+matched_root,acpi_dev_resource_ext_address_space,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/16204.json
+matched_root,acpi_decode_space,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/16205.json
+matched_root,map_madt_entry,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/16240.json
+matched_root,acpi_data_get_property,-7,-22,0,before: The sequence of 8193 jumps is too complex.; after: infinite loop detected at insn 76,results/p-source-loop-forest-20261020/after/partial/16390.json
+matched_root,acpi_dev_get_property,-22,-22,0,"before: invalid access to memory, mem_size=0 off=0 size=1; after: invalid access to memory, mem_size=0 off=0 size=1",results/p-source-loop-forest-20261020/after/partial/16397.json
+matched_root,card_remove,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/17450.json
+matched_root,match_device,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/17476.json
+matched_root,gotoxy,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/18004.json
+matched_root,rgb_foreground,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/18061.json
+matched_root,rgb_background,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/18063.json
+matched_root,uart_update_timeout,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/18109.json
+matched_root,devres_set_node_dbginfo,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/18898.json
+matched_root,auxiliary_match_id,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/19105.json
+matched_root,input_set_timestamp,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/19262.json
+matched_root,input_dev_poller_finalize,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/19365.json
+matched_root,__power_supply_is_supplied_by,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/19655.json
+matched_root,cpufreq_generic_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/19938.json
+matched_root,cpufreq_table_index_unsorted,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/19961.json
+matched_root,cpufreq_frequency_table_get_index,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/19964.json
+matched_root,intel_pstate_update_perf_limits,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/20105.json
+matched_root,intel_pstate_cpu_exit,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/20111.json
+matched_root,hid_find_field,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20312.json
+matched_root,hidinput_get_led_field,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20332.json
+matched_root,hidinput_count_leds,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20334.json
+matched_root,hidinput_setkeycode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-source-loop-forest-20261020/after/partial/20340.json
+matched_root,hidinput_getkeycode,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20341.json
+matched_root,hidinput_locate_usage,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20346.json
+matched_root,hid_ignore,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20354.json
+matched_root,freader_init_from_mem,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/20403.json
+matched_root,get_options,-7,-22,0,before: The sequence of 8193 jumps is too complex.; after: infinite loop detected at insn 38,results/p-source-loop-forest-20261020/after/partial/20415.json
+matched_root,klist_iter_init,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/20493.json
+matched_root,mas_pause,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/20631.json
+matched_root,radix_tree_iter_resume,0,0,0,before: ; after: ,results/p-source-loop-forest-20261020/after/partial/20667.json
+matched_root,strstr,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20722.json
+matched_root,strnstr,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20728.json
+matched_root,strcspn,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/20737.json
+matched_root,try_get_uprobe,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/after/partial/21429.json
+jump_class_next_barrier,ZSTD_findFrameSizeInfo,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__absent_pages_in_range,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__bpf_strtoull,8193 jumps,admitted,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__find_nth_and_andnot_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__find_nth_and_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__find_nth_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__power_supply_is_supplied_by,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,__sysfs_match_string,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,_find_first_and_and_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,_find_first_and_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,_find_first_andnot_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,_find_first_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,_find_first_zero_bit,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,acpi_data_get_property,8193 jumps,infinite loop detected at insn 76,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,acpi_info_matches_ids,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,arg_track_eq,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,auxiliary_match_id,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,bitmap_bitremap,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,bitmap_find_next_zero_area_off,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,bpf_map_inc_not_zero,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,bpf_task_acquire,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,btf_ctx_arg_offset,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,btf_find_next_decl_tag,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,btf_name_valid_identifier,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,clear_stack_for_all_offs,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,cpufreq_frequency_table_get_index,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,cpufreq_table_index_unsorted,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,early_calculate_totalpages,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,err_pos,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,fgraph_retrieve_data,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,fgraph_retrieve_parent_data,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,fill_from_stack,8193 jumps,infinite loop detected at insn 275,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,find_prev_entry,8193 jumps,admitted,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,get_options,8193 jumps,infinite loop detected at insn 38,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,get_pfn_range_for_nid,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,get_pi_state,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,glob_match_str,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,hid_find_field,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,hid_ignore,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,hidinput_count_leds,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,hidinput_get_led_field,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,hidinput_locate_usage,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,init_amd_cacheinfo,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,llist_add.15339,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,longest_prefix_match,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,lruvec_lru_size,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,map_madt_entry,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,match_device,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,match_string,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,node_map_pfn_alignment,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,ops_equal,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,pgdat_balanced,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,pt_topa_entry_for_page,8193 jumps,admitted,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,refcount_inc_not_zero,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,refcount_inc_not_zero.15179,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,refcount_inc_not_zero.15343,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,reserve_mem_find_by_name_nolock,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,strcspn,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,strnstr,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,strstr,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,trie_lookup_elem,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,try_get_uprobe,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,utf16s_to_utf8s,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,vma_interval_tree_iter_first,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,xas_next_entry,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_next_barrier,xxh32,8193 jumps,The sequence of 8193 jumps is too complex.,,Same source body and source bound,results/p-source-loop-forest-20261020
+jump_class_summary,The sequence of 8193 jumps is too complex.,66,60,,Post-lowering outcome of initial 66 jump-complexity stops,results/p-source-loop-forest-20261020
+jump_class_summary,admitted,66,3,,Post-lowering outcome of initial 66 jump-complexity stops,results/p-source-loop-forest-20261020
+jump_class_summary,infinite loop detected at insn 76,66,1,,Post-lowering outcome of initial 66 jump-complexity stops,results/p-source-loop-forest-20261020
+jump_class_summary,infinite loop detected at insn 275,66,1,,Post-lowering outcome of initial 66 jump-complexity stops,results/p-source-loop-forest-20261020
+jump_class_summary,infinite loop detected at insn 38,66,1,,Post-lowering outcome of initial 66 jump-complexity stops,results/p-source-loop-forest-20261020
+source_loop_census,pt_topa_entry_for_page,0,51,51,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,fgraph_retrieve_parent_data,0,43,43,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,find_prev_entry,0,34,34,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,__bpf_strtoull,0,52,52,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,fill_from_stack,0,66,66,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,__find_nth_bit,0,29,29,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,__find_nth_and_bit,0,29,29,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,__find_nth_and_andnot_bit,0,29,29,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,xxh32,0,134,134,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,acpi_info_matches_ids,0,76,76,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,acpi_data_get_property,0,33,33,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,hid_find_field,0,33,33,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,hidinput_get_led_field,0,33,33,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,hidinput_count_leds,0,28,28,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,hidinput_locate_usage,0,66,66,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,get_options,0,29,29,"Added IR instructions, NOT arguments; source proof selects leaf loops",results/p-source-loop-forest-20261020/census.tsv
+source_loop_census,changed_source_functions,0,16,16,Generic C++ census; admission is measured separately,results/p-source-loop-forest-20261020
+strict_root_before,pt_topa_entry_for_page,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/671.json
+strict_root_before,fgraph_retrieve_parent_data,,-22,,rc=0 means program admitted; kernel btf_id 33068 is not a function,results/p-source-loop-forest-20261020/strict-before/partial/7648.json
+strict_root_before,find_prev_entry,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/8673.json
+strict_root_before,__bpf_strtoull,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/8969.json
+strict_root_before,fill_from_stack,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/9085.json
+strict_root_before,__find_nth_bit,,-22,,rc=0 means program admitted; kernel btf_id 33085 is not a function,results/p-source-loop-forest-20261020/strict-before/partial/15237.json
+strict_root_before,__find_nth_and_bit,,-22,,rc=0 means program admitted; kernel btf_id 33085 is not a function,results/p-source-loop-forest-20261020/strict-before/partial/15250.json
+strict_root_before,__find_nth_and_andnot_bit,,-22,,rc=0 means program admitted; kernel btf_id 33085 is not a function,results/p-source-loop-forest-20261020/strict-before/partial/15251.json
+strict_root_before,xxh32,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/15529.json
+strict_root_before,acpi_info_matches_ids,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/16157.json
+strict_root_before,acpi_data_get_property,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/16390.json
+strict_root_before,hid_find_field,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/20312.json
+strict_root_before,hidinput_get_led_field,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/20332.json
+strict_root_before,hidinput_count_leds,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/20334.json
+strict_root_before,hidinput_locate_usage,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/20346.json
+strict_root_before,get_options,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-before/partial/20415.json
+strict_summary,before,,0,,16 matched standalone roots; no native lifetime/context input binding,results/p-source-loop-forest-20261020
+strict_root_after,pt_topa_entry_for_page,,0,,rc=0 means program admitted; ,results/p-source-loop-forest-20261020/strict-after/partial/671.json
+strict_root_after,fgraph_retrieve_parent_data,,-22,,rc=0 means program admitted; kernel btf_id 33068 is not a function,results/p-source-loop-forest-20261020/strict-after/partial/7648.json
+strict_root_after,find_prev_entry,,0,,rc=0 means program admitted; ,results/p-source-loop-forest-20261020/strict-after/partial/8673.json
+strict_root_after,__bpf_strtoull,,0,,rc=0 means program admitted; ,results/p-source-loop-forest-20261020/strict-after/partial/8969.json
+strict_root_after,fill_from_stack,,-22,,rc=0 means program admitted; infinite loop detected at insn 275,results/p-source-loop-forest-20261020/strict-after/partial/9085.json
+strict_root_after,__find_nth_bit,,-22,,rc=0 means program admitted; kernel btf_id 33085 is not a function,results/p-source-loop-forest-20261020/strict-after/partial/15237.json
+strict_root_after,__find_nth_and_bit,,-22,,rc=0 means program admitted; kernel btf_id 33085 is not a function,results/p-source-loop-forest-20261020/strict-after/partial/15250.json
+strict_root_after,__find_nth_and_andnot_bit,,-22,,rc=0 means program admitted; kernel btf_id 33085 is not a function,results/p-source-loop-forest-20261020/strict-after/partial/15251.json
+strict_root_after,xxh32,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-after/partial/15529.json
+strict_root_after,acpi_info_matches_ids,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-after/partial/16157.json
+strict_root_after,acpi_data_get_property,,-22,,rc=0 means program admitted; infinite loop detected at insn 76,results/p-source-loop-forest-20261020/strict-after/partial/16390.json
+strict_root_after,hid_find_field,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-after/partial/20312.json
+strict_root_after,hidinput_get_led_field,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-after/partial/20332.json
+strict_root_after,hidinput_count_leds,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-after/partial/20334.json
+strict_root_after,hidinput_locate_usage,,-7,,rc=0 means program admitted; The sequence of 8193 jumps is too complex.,results/p-source-loop-forest-20261020/strict-after/partial/20346.json
+strict_root_after,get_options,,-22,,rc=0 means program admitted; infinite loop detected at insn 38,results/p-source-loop-forest-20261020/strict-after/partial/20415.json
+strict_summary,after,,3,,16 matched standalone roots; no native lifetime/context input binding,results/p-source-loop-forest-20261020
+private_graph_canonical_before,__bpf_strtoull,,0,,"{""load_only"": true, ""object_bytes"": 32777, ""rc"": 6}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_canonical_after,__bpf_strtoull,,0,,"{""load_only"": true, ""object_bytes"": 32777, ""rc"": 0}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_l1_before,__bpf_strtoull,,0,,"{""object_bytes"": 32777, ""rc"": 6}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_l1_after,__bpf_strtoull,,275,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 32777, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_canonical_before,find_prev_entry,,0,,"{""load_only"": true, ""object_bytes"": 185440, ""rc"": 6}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_canonical_after,find_prev_entry,,0,,"{""load_only"": true, ""object_bytes"": 185440, ""rc"": 0}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_l1_before,find_prev_entry,,0,,"{""object_bytes"": 185440, ""rc"": 6}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_l1_after,find_prev_entry,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 185440, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_canonical_before,pt_topa_entry_for_page,,0,,"{""load_only"": true, ""object_bytes"": 8320, ""rc"": 6}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_canonical_after,pt_topa_entry_for_page,,0,,"{""load_only"": true, ""object_bytes"": 8320, ""rc"": 0}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_l1_before,pt_topa_entry_for_page,,0,,"{""object_bytes"": 8320, ""rc"": 6}",results/p-source-loop-forest-20261020/graph-summary.json
+private_graph_l1_after,pt_topa_entry_for_page,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 8320, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-source-loop-forest-20261020/graph-summary.json
+differential,separate_native_vs_strict_l1,0,787,787,275 parser +256 explored-state graph +256 ToPA graph cases; return and every logical object byte match; only declared pointer slots and pointer returns normalized; no pointer-producer or P7/P8 credit,results/p-source-loop-forest-20261020/graph-summary.json
+native_source_body,__bpf_strtoull,original canonical IR,llvm-diff equal,0,Native original runs separately; compiled BPF uses actual prepared units,results/p-source-loop-forest-20261020/graphs/__bpf_strtoull/original-unchanged.log
+native_source_body,find_prev_entry,original canonical IR,llvm-diff equal,0,Native original runs separately; compiled BPF uses actual prepared units,results/p-source-loop-forest-20261020/graphs/find_prev_entry/original-unchanged.log
+native_source_body,pt_topa_entry_for_page,original canonical IR,llvm-diff equal,0,Native original runs separately; compiled BPF uses actual prepared units,results/p-source-loop-forest-20261020/graphs/pt_topa_entry_for_page/original-unchanged.log
+limitation,canonical_test_run,,-524,,Canonical iterator fixture execution unsupported; final canonical fixtures load only; execution uses strict L1 image,results/p-source-loop-forest-20261020/pre-clean-graph-canonical
+controls,source_bounds,17,17,0,All selected/refused controls pass; short/unproved/aggregate/address-space cases retained,results/p-source-loop-forest-20261020/source-controls-final.log
+forest_control,source_functions,,5,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+forest_control,selected_loops,,4,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+forest_control,selected_functions,,3,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+forest_control,unchanged_functions,,2,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+forest_control,host_diagnostic_matches,,45,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+forest_control,idempotent,,True,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+forest_control,volatile_stores_preserved,,6,,Host result/effect comparisons are diagnostics; includes disjoint and nested leaf loops,results/p-source-loop-forest-20261020/forest-controls-final-verified/summary.json
+controls,source_progress,4,4,0,"Source-pure promise captured; three zero-divisor paths retained, including erased source effect",results/p-source-loop-forest-20261020/progress-controls-final.log
+actual_recomposition,__bpf_strtoull,,True,,No extra iterator insertion; llvm-diff equal,results/p-source-loop-forest-20261020/actual-idempotence.json
+actual_recomposition,find_prev_entry,,True,,No extra iterator insertion; llvm-diff equal,results/p-source-loop-forest-20261020/actual-idempotence.json
+actual_recomposition,pt_topa_entry_for_page,,True,,No extra iterator insertion; llvm-diff equal,results/p-source-loop-forest-20261020/actual-idempotence.json
+final_artifacts,final-fixture-comparison.json,,6,,Final rebuilt load ELFs and applicable field tables or fixture inputs equal executed files,results/p-source-loop-forest-20261020/final-fixture-comparison.json
+final_artifacts,final-strict-comparison.json,,32,,Final rebuilt load ELFs and applicable field tables or fixture inputs equal executed files,results/p-source-loop-forest-20261020/final-strict-comparison.json
+final_artifacts,whole_image_candidate_receipts,,189,,All final candidate ELF/field tables byte-identical to same-image KVM receipts,results/p-source-loop-forest-20261020/verify-final.log
+toolchain,clang,,0,,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin",results/p-source-loop-forest-20261020/toolchain.json
+toolchain,llvm,,0,,18.1.3,results/p-source-loop-forest-20261020/toolchain.json
+toolchain,libbpf-pkgconfig,,1,,"Package libbpf was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libbpf.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libbpf', required by 'virtual:world', not found",results/p-source-loop-forest-20261020/toolchain.json
+toolchain,libbpf-package,,0,,libbpf1:amd64	1:1.3.0-2build2,results/p-source-loop-forest-20261020/toolchain.json
+toolchain,differential_libbpf_archive,,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a,,Actual statically linked runner archive; host package query is informational,results/p-source-loop-forest-20261020/graph-runner-command.json
+toolchain,custom_backend_version,,unsupported rc=2,,No --version support; frozen bpf-codegen binary retained from baseline,results/p-source-loop-forest-20261020
+kernel,canonical,,Linux 7.1.8 #10 Oct 6 2026,,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage; known NULL/typed-byte call gaps; compiler coverage headline,results/p-source-loop-forest-20261020/graph-canonical/serial.log
+kernel,strict_l1,,Linux 7.1.8 #6 Oct 12 2026,,.build/p-native-binding-bulk-20261014/entry-site-image-20261019/image/arch/x86/boot/bzImage,results/p-source-loop-forest-20261020/graph-l1/serial.log
+withdrawn_prototype,readonly_record_extents,2998,2997,-1,439 matched roots; no gains; lost acpi_dev_resource_ext_address_space; NOT retained,results/p-record-reader-extents-20261020/measurement-summary.json
+withdrawn_prototype,largest_nullable_class,323,323,0,Retained product leaves this class open; prototype could not justify safe coverage gain,results/p-record-reader-extents-20261020/measurement-summary.json
+unretained_probe,census.tsv,,1,unmeasured,Only hrtimer_update_next_event candidate; closure needs live pointer input; no whole-image gain measured; not product,results/p-loaded-record-bits-20261020/census.tsv
+unretained_probe,word-census.tsv,,1,unmeasured,Only hrtimer_update_next_event candidate; closure needs live pointer input; no whole-image gain measured; not product,results/p-loaded-record-bits-20261020/word-census.tsv
+unretained_probe,readonly_reader_census,,12,unmeasured,12 bounded argument candidates across 11 roots; led to withdrawn prototype,results/p-loaded-record-bits-20261020/reader-census.tsv
+raw_bookkeeping_correction,previous_unit_updates,,existing_address_word_transport_applied,,Removed false source_instructions_equal flag from prior untracked raw unit updates and script; previous committed report made no full-IR equality claim,results/p-incoming-record-bits-20261020/unit-updates.json
+fixture_cleanup,unused_external_ctype,,ordinary globaldce,,Removed unused external declaration after composing prepared BPF units; no handwritten data or function replacement; earlier failed fixtures retain zero execution credit,results/p-source-loop-forest-20261020/prepare-graphs.py

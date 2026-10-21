@@ -344,9 +344,10 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
-// Keep large source-bounded loops inline when pointer results, looping callees
-// or callback grouping would consume additional call frames. The original
-// bound, exits, argument contracts and pointer SSA stay in the source function.
+// Express each large proved leaf loop with the existing inline numeric
+// iterators. Separate loops retain separate lifetimes; nested source loops
+// keep their original pointer SSA and exits. Already represented loops stay
+// intact, so repeated compilation cannot add another iterator layer.
 struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
@@ -360,33 +361,29 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
           (!function.getReturnType()->isVoidTy() && !function.getReturnType()->isIntegerTy() &&
            !pointerResult))continue;
       auto &loops=functions.getResult<LoopAnalysis>(function);
-      auto all=loops.getLoopsInPreorder();
-      if(all.size()!=1 || !all.front()->getSubLoops().empty())continue;
-      auto *latch=all.front()->getLoopLatch();
-      auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
-      if(!edge || !edge->isConditional() ||
-          (edge->getSuccessor(0)!=all.front()->getHeader() &&
-           edge->getSuccessor(1)!=all.front()->getHeader()))continue;
-      bool callingLoop=false;
-      for(Instruction &instruction:instructions(function))
-        if(auto *call=dyn_cast<CallBase>(&instruction))
-          if(auto *callee=call->getCalledFunction();callee && !callee->isDeclaration() &&
-              callee!=&function && !functions.getResult<LoopAnalysis>(*callee).empty())
-            callingLoop=true;
-      // A callback cannot transport a pointer result through scalar saved
-      // state. Keep the proved source loop and pointer PHIs in this function,
-      // using the same inline iterator representation as loop-calling bodies.
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
-      auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
-      if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
-          maximum->getAPInt().ult(8192))continue;
-      // bpf_loop accepts at most 2^23 callbacks. A larger proved source
-      // traversal would require nested callbacks, in addition to source calls
-      // and the outlined step/read helpers. Express that same finite bound
-      // with inline numeric iterators instead; change no verifier limit.
-      bool groupedCallbacks=maximum->getAPInt().uge(uint64_t(1)<<23);
-      if(!callingLoop && !pointerResult && !groupedCallbacks)continue;
-      plans.push_back({&function,all.front()->getHeader(),maximum->getAPInt().getActiveBits()});
+      for(Loop *loop:loops.getLoopsInPreorder()) {
+        if(!loop->getSubLoops().empty())continue;
+        bool represented=false;
+        for(BasicBlock *block:loop->blocks())for(Instruction &instruction:*block)
+          if(auto *call=dyn_cast<CallBase>(&instruction))
+            if(auto *callee=call->getCalledFunction();callee && callee->isDeclaration() &&
+                callee->getSection()==".ksyms" &&
+                nativeEssentialName(callee->getName())=="bpf_iter_num_next")represented=true;
+        if(represented)continue;
+        auto *latch=loop->getLoopLatch();
+        auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
+        if(!edge || !edge->isConditional() ||
+            (edge->getSuccessor(0)!=loop->getHeader() &&
+             edge->getSuccessor(1)!=loop->getHeader()))continue;
+        auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
+        if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
+            maximum->getAPInt().ult(8192))continue;
+        // The bound is a source ScalarEvolution proof. Representation choice
+        // changes neither that bound nor a verifier limit; short and unproved
+        // loops retain their existing representation.
+        plans.push_back({&function,loop->getHeader(),maximum->getAPInt().getActiveBits()});
+      }
     }
     bool changed=false;
     for(auto plan:plans) {
