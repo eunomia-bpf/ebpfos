@@ -8,6 +8,9 @@ static int clone_mappings(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,uns
 #undef RT_FIXEDPERM_AFTER
 #undef RT_FIXEDPERM_MAIN
 #include "state.h"
+#ifndef RT_CLONE_AFTER
+#define RT_CLONE_AFTER(source,moved,oldshared,newshared,sequence,slot) 0
+#endif
 #define CLONE_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"clone seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
 static int clone_mappings(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint64_t*newshared,unsigned sequence,unsigned slot)
 {
@@ -58,7 +61,7 @@ static int clone_mappings(uint64_t**source,uint64_t**moved,uint64_t*oldshared,ui
  CLONE_CHECK("release old shared clone",munmap(oldclone,4096)==0);CLONE_CHECK("release new shared clone",munmap(newclone,4096)==0);
  long after=locked_kb();CLONE_CHECK("original accounting restored",after==before);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,before,after);
- if(lazy_log("/output/clone-participants.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:0;
+ if(lazy_log("/output/clone-participants.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:RT_CLONE_AFTER(source,moved,oldshared,newshared,sequence,slot);
 }
 #undef CLONE_CHECK
 static int clone_init(void)
@@ -70,5 +73,8 @@ static int audit_clone(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].cloned)!=expected;errors+=atomic_load(&all[i].written)!=expected;errors+=atomic_load(&all[i].checked)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_CLONE_MAIN
+#define RT_CLONE_MAIN __wrap_main
+#endif
+int RT_CLONE_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--clone-init"))return clone_init();if(argc==2&&!strcmp(argv[1],"--clone-audit"))return audit_clone();return retained_fixedperm_main(argc,argv);}
