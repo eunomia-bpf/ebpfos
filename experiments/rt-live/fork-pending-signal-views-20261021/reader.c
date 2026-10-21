@@ -32,6 +32,9 @@ static int fork_pending_child(struct concurrent_context*c,pid_t parent)
  c->private[5]=wanted(sequence,slot)+491000;FORK_PENDING_CHECK("child writes its private marker",c->private[5]==wanted(sequence,slot)+491000);
  return fork_pending_log("child",sequence,slot,parent,0,checks,errors,c->private[5]);
 }
+#ifndef RT_FORK_PENDING_AFTER
+#define RT_FORK_PENDING_AFTER(context) 0
+#endif
 static int fork_pending(struct concurrent_context*c)
 {
  unsigned sequence=c->sequence,slot=c->slot,checks=0,errors=0;pid_t parent=getpid();c->private[5]=wanted(sequence,slot)+490000;FORK_PENDING_CHECK("prepare parent private marker",c->private[5]==wanted(sequence,slot)+490000);
@@ -47,8 +50,11 @@ static int fork_pending(struct concurrent_context*c)
  FORK_PENDING_CHECK("child private write stays out of parent mm",c->private[5]==wanted(sequence,slot)+490000);
  FORK_PENDING_CHECK("parent keeps original expected sender",pending_pid==parent&&pending_uid==getuid()&&pending_base==(int)(wanted(sequence,slot)+480000));
  FORK_PENDING_CHECK("child handler leaves parent stack data intact",signal_calls==6&&signal_errors==0&&signals_sentinel()==signal_word);
- return fork_pending_log("parent",sequence,slot,parent,child,checks,errors,c->private[5]);
+ int logged=fork_pending_log("parent",sequence,slot,parent,child,checks,errors,c->private[5]);return logged?1:RT_FORK_PENDING_AFTER(c);
 }
 #undef FORK_PENDING_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_FORK_PENDING_MAIN
+#define RT_FORK_PENDING_MAIN __wrap_main
+#endif
+int RT_FORK_PENDING_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_pending_main(argc,argv)||lazy_init_file("/output/fork-pending.csv",0,"phase,sequence,slot,pid,parent,pgrp,uid,child,checks,errors,handler_calls,marker\n",0620);return retained_pending_main(argc,argv);}
