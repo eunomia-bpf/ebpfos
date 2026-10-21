@@ -14,6 +14,18 @@ struct concurrent_context {struct concurrent_window*w;volatile uint64_t*private,
 #ifndef RT_CONCURRENT_PARENT_AFTER
 #define RT_CONCURRENT_PARENT_AFTER(context) 0
 #endif
+#ifndef RT_CONCURRENT_PREPARE
+#define RT_CONCURRENT_PREPARE(context) 0
+#endif
+#ifndef RT_CONCURRENT_CLONE_FLAGS
+#define RT_CONCURRENT_CLONE_FLAGS (CLONE_VM|SIGCHLD)
+#endif
+#ifndef RT_CONCURRENT_NEW_MM
+#define RT_CONCURRENT_NEW_MM(sequence,slot) 0
+#endif
+#ifndef RT_CONCURRENT_PARENT_LIVE
+#define RT_CONCURRENT_PARENT_LIVE(context) 0
+#endif
 #define CONCURRENT_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"concurrent-mm seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
 static struct concurrent_window*concurrent_map(void)
 {int fd=open("/concurrent-stages",O_RDWR|O_CLOEXEC);if(fd<0)return MAP_FAILED;void*p=mmap(0,16384,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);if(close(fd))return MAP_FAILED;return p;}
@@ -56,6 +68,7 @@ static int concurrent_child(void*argument)
 static int concurrent_after_exec(char**argv)
 {
  unsigned sequence=strtoul(argv[2],0,10),slot=strtoul(argv[3],0,10),checks=0,errors=0;pid_t oldpid=atoi(argv[4]),parent=atoi(argv[5]);
+ if(RT_CONCURRENT_NEW_MM(sequence,slot))return 1;
  CONCURRENT_CHECK("exec keeps child identity and new group",getpid()==oldpid&&syscall(SYS_gettid)==oldpid&&getppid()==parent&&getpgrp()==oldpid);long before=active_locked_kb();CONCURRENT_CHECK("new child mm has no page locks",before==0);
  struct concurrent_window*all=concurrent_map();CONCURRENT_CHECK("reopen cross-version shared control",all!=MAP_FAILED);if(all==MAP_FAILED)return 1;struct concurrent_window*w=all+sequence;for(unsigned j=0;j<2;j++)CONCURRENT_CHECK("read both pre-exec shared writes",w->values[j]==wanted(sequence,j)+430000);
  volatile uint64_t*pages[2];for(unsigned i=0;i<2;i++){
@@ -76,12 +89,14 @@ static int concurrent_exec(unsigned sequence,unsigned slot)
  struct concurrent_window*all=concurrent_map();CONCURRENT_CHECK("map parent shared control",all!=MAP_FAILED);if(all==MAP_FAILED)return 1;struct concurrent_window*w=all+sequence;
  void*stack=mmap(0,65536,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK,-1,0);CONCURRENT_CHECK("allocate distinct child stack",stack!=MAP_FAILED);if(stack==MAP_FAILED)return 1;volatile uint64_t*private=mmap(0,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CONCURRENT_CHECK("allocate shared-mm private page",private!=MAP_FAILED);if(private==MAP_FAILED)return 1;private[0]=wanted(sequence,slot)+415000;private[511]=wanted(sequence,slot)+415001;
  struct concurrent_context context={.w=w,.private=private,.sequence=sequence,.slot=slot,.parent=getpid(),.pgrp=getpgrp()};atomic_fetch_or(&w->ready,1U<<slot);if(wait_bits(&w->ready,3))return 1;
- pid_t child=clone(concurrent_child,(char*)stack+65536,CLONE_VM|SIGCHLD,&context);CONCURRENT_CHECK("clone returns while child shares mm",child>0);if(child<0)return 1;
+ if(RT_CONCURRENT_PREPARE(&context))return 1;
+ pid_t child=clone(concurrent_child,(char*)stack+65536,RT_CONCURRENT_CLONE_FLAGS,&context);CONCURRENT_CHECK("clone returns while child shares mm",child>0);if(child<0)return 1;
  CONCURRENT_CHECK("child is ready for concurrent calls",concurrent_epoch(&context,&context.child_ready,1)==0);CONCURRENT_CHECK("child changed parent private page",private[0]==wanted(sequence,slot)+416000&&private[511]==wanted(sequence,slot)+416001);
  CONCURRENT_CHECK("parent completes shared-mm rounds",concurrent_rounds(&context,0,&round_checks)==0);private[0]=wanted(sequence,slot)+417000;private[511]=wanted(sequence,slot)+417001;atomic_store(&context.parent_ready,1);
  if(concurrent_mask(&w->opened,1U<<slot))return 1;volatile uint64_t*scratch=mmap(0,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);CONCURRENT_CHECK("parent maps while new child mm is live",scratch!=MAP_FAILED);if(scratch==MAP_FAILED)return 1;scratch[0]=434;scratch[511]=435;CONCURRENT_CHECK("parent live scratch is writable",scratch[0]==434&&scratch[511]==435);
  CONCURRENT_CHECK("old private page survives child exec",private[0]==wanted(sequence,slot)+417000&&private[511]==wanted(sequence,slot)+417001);for(unsigned i=0;i<2;i++){volatile uint64_t*p=borrowed_alias(slot,i);CONCURRENT_CHECK("old aliases survive while child replacements are live",p[0]==wanted(sequence,0)+(i?53000:43000)&&p[1]==wanted(sequence,1)+(i?53000:43000));}
  CONCURRENT_CHECK("parent locks survive concurrent child exec",active_locked_kb()==before);errno=0;int result=mprotect(borrowed_alias(slot,0),4096,PROT_READ),saved=errno;CONCURRENT_CHECK("old parent alias remains sealed",result==-1&&saved==EPERM);
+ if(RT_CONCURRENT_PARENT_LIVE(&context))return 1;
  atomic_fetch_or(&w->parent_live,1U<<slot);if(wait_bits(&w->parent_live,3)||wait_bits(&w->read,3))return 1;for(unsigned j=0;j<2;j++)CONCURRENT_CHECK("parent reads both new-mm shared writes",w->values[j]==wanted(sequence,j)+431000);atomic_fetch_or(&w->parent_checked,1U<<slot);if(concurrent_mask(&w->child_read,1U<<slot))return 1;
  CONCURRENT_CHECK("parent removes live scratch",munmap((void*)scratch,4096)==0);int status=-1;CONCURRENT_CHECK("drain child with separate mm",waitpid(child,&status,0)==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0);CONCURRENT_CHECK("private page stays unchanged after child drain",private[0]==wanted(sequence,slot)+417000&&private[511]==wanted(sequence,slot)+417001);long after=active_locked_kb();CONCURRENT_CHECK("parent page locks remain intact",after==before);
  if(RT_CONCURRENT_PARENT_AFTER(&context))return 1;
