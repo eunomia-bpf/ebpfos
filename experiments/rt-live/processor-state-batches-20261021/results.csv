@@ -1,0 +1,56 @@
+check,value,unit,evidence
+fpstate_init_user,emitted,preparation_status,results/rt-processor-state-batches-20261021-01/prepare/functions.json.gz
+arch_remove_reservations,emitted,preparation_status,results/rt-processor-state-batches-20261021-01/prepare/functions.json.gz
+copy_irq_alloc_info,emitted,preparation_status,results/rt-processor-state-batches-20261021-01/prepare/functions.json.gz
+ioapic_set_alloc_attr,emitted,preparation_status,results/rt-processor-state-batches-20261021-01/prepare/functions.json.gz
+irq_resend_init,emitted,preparation_status,results/rt-processor-state-batches-20261021-01/prepare/functions.json.gz
+default_calc_sets,emitted,preparation_status,results/rt-processor-state-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,8,active_bindings,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,8,active_bindings,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+concurrent_fork_exec_children,128,per_execution;SIGUSR1_delivered;exec_resets_inherited_rounding;parent_rounding_preserved,results/rt-processor-state-batches-20261021-01/guest-checked/native/maps.csv.gz
+live_terminal_pairs,64,per_execution;simultaneous_master_slave_pairs;64_bit_data_equal,results/rt-processor-state-batches-20261021-01/guest-checked/native/maps.csv.gz
+process_and_terminal_first,192,native_matching_cases,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+process_and_terminal_restored,192,native_matching_cases,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+cpu_hotplug_first,16,native_matching_cycles;cpu3_restored_online;all_children_drained;2048_unlinked_file_values,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/hotplug-first.csv.gz
+cpu_hotplug_restored,16,native_matching_cycles;cpu3_restored_online;all_children_drained;2048_unlinked_file_values,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/hotplug-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+arch_remove_reservations,0,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+copy_irq_alloc_info,0,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+default_calc_sets,0,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+fpstate_init_user,0,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+ioapic_set_alloc_attr,0,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+irq_resend_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_arch_remove_reservations,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_copy_irq_alloc_info,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_default_calc_sets,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_fpstate_init_user,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_ioapic_set_alloc_attr,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_3_irq_resend_init,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_arch_remove_reservations,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_copy_irq_alloc_info,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_default_calc_sets,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_fpstate_init_user,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_ioapic_set_alloc_attr,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_8_irq_resend_init,0,actual_workload_parent_entries;descendants_separate;zero_is_admission_only,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,8,descriptors,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+fpstate_init_user,11,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+arch_remove_reservations,70,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+copy_irq_alloc_info,36,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+ioapic_set_alloc_attr,28,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/candidate11.verifier.gz
+irq_resend_init,7,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/candidate13.verifier.gz
+default_calc_sets,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/session-0/candidate15.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-processor-state-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-processor-state-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-processor-state-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-processor-state-batches-20261021-01/guest-checked/differential.json.gz
+bpf_mark_reg_unknown_imprecise,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8589/image-link.log.gz
+bpf_mark_reg_not_init,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8590/image-link.log.gz
+__mark_reg_unknown,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8685/image-link.log.gz
+zext_32_to_64,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8655/image-link.log.gz
+scalar_min_max_add,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8692/image-link.log.gz
+scalar32_min_max_add,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8691/image-link.log.gz
+__update_reg32_bounds,image-link: 7,host_image_layout_refusal;no_KVM_or_admission_credit,results/rt-processor-state-batches-20261021-01/register-layout-refusals/prepare/8805/image-link.log.gz
