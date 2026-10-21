@@ -1,0 +1,838 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3037,3037,0,20965 original functions; matched receipts; configured-image coverage,results/p-prepared-pointer-cohort-20261021
+retained_headline,closure_complete,3037,3037,0,Prior published state before this matched relink,results/p-prepared-pointer-cohort-20261021
+whole_image,named,3219,3218,-1,20965 original functions; matched receipts; configured-image coverage,results/p-prepared-pointer-cohort-20261021
+retained_headline,named,3218,3218,0,Prior published state before this matched relink,results/p-prepared-pointer-cohort-20261021
+matched_roots,roots,418,418,0,,results/p-prepared-pointer-cohort-20261021
+matched_roots,candidates,411,412,1,,results/p-prepared-pointer-cohort-20261021
+matched_roots,program_loads,2,2,0,,results/p-prepared-pointer-cohort-20261021
+matched_roots,closed_program_loads,1,1,0,,results/p-prepared-pointer-cohort-20261021
+matched_stop,admitted,2,2,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,btf_prototype,11,30,19,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,call_structure,12,12,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,component_link,5,5,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,linked_codegen,2,1,-1,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,loop_bound,7,7,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,memory_bounds,13,13,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,native_catalog,0,1,1,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,offset_bounds,1,1,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,other,12,10,-2,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,pointer_provenance,348,315,-33,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,stack,4,4,0,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+matched_stop,unresolved_symbol,1,17,16,First load stop; distinct from named-body admission,results/p-prepared-pointer-cohort-20261021
+compiled_originals,before,,15323,,,results/p-prepared-pointer-cohort-20261021
+compiled_originals,after,,15323,,,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,None,15919,15919,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,btf_prototype,54,72,18,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,call_structure,24,24,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,component_link,95,95,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,global_linkage,3,3,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,linked_codegen,2,1,-1,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,loop_bound,107,107,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,memory_alignment,12,12,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,memory_bounds,61,61,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,native_catalog,0,1,1,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,no_diagnostic,2,2,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,no_diagnostic_store,38,38,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,not_compiled,171,171,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,offset_bounds,125,125,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,other,120,119,-1,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,ownership,2,2,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,pointer_provenance,581,549,-32,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,return_abi,56,56,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,stack,5,5,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,unresolved_symbol,274,290,16,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+whole_image_stop,verifier_limit,95,95,0,Unadmitted named bodies; retained failures plus matched replay,results/p-prepared-pointer-cohort-20261021
+matched_root,FSE_decompress_wksp_bmi2,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,FSE_decompress_wksp_body_bmi2,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,FSE_initDState,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_decompress1X1_DCtx_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_decompress1X2_DCtx_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_decompress1X_DCtx_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_decompress4X_hufOnly_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_fillDTableX2ForWeight,pointer_provenance,btf_prototype,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#2 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+pointer_exit,HUF_fillDTableX2ForWeight,pointer_provenance,btf_prototype,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#2 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_readDTableX1_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,HUF_readDTableX2_wksp,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_fast,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_fast_continue,linked_codegen,pointer_provenance,,"before: bpf_natural_spills LZ4_decompress_fast_continue slots=1; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_fast_extDict,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_fast_usingDict,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe_continue,linked_codegen,linked_codegen,,"before: kernel-src/lib/lz4/lz4defs.h:156:10: in function LZ4_decompress_safe_continue i32 (ptr, ptr, ptr, i32, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.; after: kernel-src/lib/lz4/lz4defs.h:156:10: in function LZ4_decompress_safe_continue i32 (ptr, ptr, ptr, i32, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe_forceExtDict,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe_partial,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe_usingDict,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe_withPrefix64k,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,LZ4_decompress_safe_withSmallPrefix,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_DDictHashSet_emplaceDDict,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_decodeLiteralsBlock,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_decodeLiteralsBlock_wrapper,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_decompressBegin_usingDict,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_execSequenceEnd,pointer_provenance,pointer_provenance,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R5 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_execSequenceEndSplitLitBuffer,pointer_provenance,pointer_provenance,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_initFseState,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_loadDEntropy,call_structure,call_structure,,before: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(); after: recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932(),results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_safecopy,pointer_provenance,btf_prototype,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#4 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+pointer_exit,ZSTD_safecopy,pointer_provenance,btf_prototype,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#4 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+matched_root,ZSTD_safecopyDstBeforeSrc,pointer_provenance,pointer_provenance,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,__bpf_list_del,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__change_pid,pointer_provenance,pointer_provenance,,"before: R0 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R0 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,__device_links_supplier_defer_sync,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,__ebpfos_direct_varargs_sscanf,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=0 off=0 size=1; after: invalid access to memory, mem_size=0 off=0 size=1",results/p-prepared-pointer-cohort-20261021
+matched_root,__find_governor,pointer_provenance,unresolved_symbol,,before: R1 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncasecmp' [16] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,__find_governor,pointer_provenance,unresolved_symbol,,before: R1 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncasecmp' [16] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,__ftrace_hash_rec_update,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__init_page_from_nid,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__ioapic_write_entry,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__pause_named_trigger,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__radix_tree_lookup,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__remove_shared_vm_struct,pointer_provenance,unresolved_symbol,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [117] section: -2",results/p-prepared-pointer-cohort-20261021
+pointer_exit,__remove_shared_vm_struct,pointer_provenance,unresolved_symbol,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [117] section: -2",results/p-prepared-pointer-cohort-20261021
+matched_root,__seq_puts,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__set_pfnblock_flags_mask,pointer_provenance,btf_prototype,,before: R4 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,__set_pfnblock_flags_mask,pointer_provenance,btf_prototype,,before: R4 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,__show_smap,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,__tlb_gather_mmu,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,__vma_link_file,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [118] section: -2; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [118] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ex_unlink_mutex,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_fwnode_property_read_string_array,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_get_ref_args,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=0 off=0 size=1; after: invalid access to memory, mem_size=0 off=0 size=1",results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_global_event_handler,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_gpe_set_masked_gpes,other,unresolved_symbol,,before: R1 type=scalar expected=fp; after: libbpf: failed to find BTF for extern 'strncasecmp' [76] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_memory_hotplug_init,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_node_prop_get,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=0 off=0 size=1; after: invalid access to memory, mem_size=0 off=0 size=1",results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ns_get_attached_data,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_rs_set_resource_source,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ut_get_expected_return_types,component_link,component_link,,before: component unit ABI mismatch: strlen; after: component unit ABI mismatch: strlen,results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ut_pop_generic_state,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ut_safe_strcat,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ut_safe_strcpy,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,acpi_ut_update_interfaces,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,address_val,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,adjust_dual,pointer_provenance,btf_prototype,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#1 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+pointer_exit,adjust_dual,pointer_provenance,btf_prototype,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#1 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+matched_root,anon_pipe_buf_try_steal,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,apic_ipi_shorthand,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,apic_mem_wait_icr_idle,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,arch_set_cpu_capacity,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,arch_uprobe_copy_ixol,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,atkbd_set_force_release,pointer_provenance,unresolved_symbol,,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: libbpf: failed to find BTF for extern 'strncasecmp' [144] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,atkbd_set_force_release,pointer_provenance,unresolved_symbol,,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: libbpf: failed to find BTF for extern 'strncasecmp' [144] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,attach_pid,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,backing_file_set_user_path,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,base64_decode,pointer_provenance,pointer_provenance,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 invalid mem access 'mem_or_null'",results/p-prepared-pointer-cohort-20261021
+matched_root,base64_encode,pointer_provenance,pointer_provenance,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bcj_apply,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bind_mode_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,bitmap_cut,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bitmap_list_string,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-prepared-pointer-cohort-20261021
+matched_root,bitmap_parse,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bitmap_parselist,pointer_provenance,unresolved_symbol,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'strncasecmp' [28] section: -2",results/p-prepared-pointer-cohort-20261021
+pointer_exit,bitmap_parselist,pointer_provenance,unresolved_symbol,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'strncasecmp' [28] section: -2",results/p-prepared-pointer-cohort-20261021
+matched_root,bitmap_remap,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bitmap_string,pointer_provenance,pointer_provenance,,"before: R4 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R4 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bloom_map_push_elem,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_array_map_seq_next,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_dynptr_from_mem,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_ebpfos_x86_clflush,pointer_provenance,pointer_provenance,,before: Possibly NULL pointer passed to trusted arg0; after: Possibly NULL pointer passed to trusted arg0,results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_ebpfos_x86_clflushopt,pointer_provenance,pointer_provenance,,before: Possibly NULL pointer passed to trusted arg0; after: Possibly NULL pointer passed to trusted arg0,results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_ebpfos_x86_clwb,pointer_provenance,pointer_provenance,,before: Possibly NULL pointer passed to trusted arg0; after: Possibly NULL pointer passed to trusted arg0,results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_ebpfos_x86_prefetcht0,pointer_provenance,pointer_provenance,,before: Possibly NULL pointer passed to trusted arg0; after: Possibly NULL pointer passed to trusted arg0,results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_ebpfos_x86_prefetchw,pointer_provenance,pointer_provenance,,before: Possibly NULL pointer passed to trusted arg0; after: Possibly NULL pointer passed to trusted arg0,results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_get_func_ip_kprobe,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_get_kfunc_addr,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_iter_kmem_cache_show_fdinfo,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_jit_get_func_addr,offset_bounds,offset_bounds,,before: value -2147483648 makes func pointer be out of bounds; after: value -2147483648 makes func pointer be out of bounds,results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_ksym_find,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_list_pop_back,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_list_pop_front,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_mprog_delete,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_mprog_insert,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_obj_name_cpy,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_array_copy_info,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_array_delete_safe,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_array_delete_safe_at,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_array_update_at,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_fill_jited_linfo,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_get_file_line,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_ksym_find,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_prog_stream_init,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_read_branch_records,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,bpf_seq_write,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,btf_parse_graph_root,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,btf_type_ids_nocast_alias,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,buffer_pipe_buf_get,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,call_direct_funcs,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,change_pid,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,check_for_nsfs_mounts,loop_bound,loop_bound,,before: infinite loop detected at insn 56; after: infinite loop detected at insn 56,results/p-prepared-pointer-cohort-20261021
+matched_root,check_pointer,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-prepared-pointer-cohort-20261021
+matched_root,clear_all_pkt_pointers,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,clear_buffer_attributes,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,clear_pfnblock_bit,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,clock,pointer_provenance,pointer_provenance,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,cmdline_find_option,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'mem_or_null'; after: R5 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,cmdline_parse_core,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,cmdline_parse_kernelcore,loop_bound,loop_bound,,before: infinite loop detected at insn 72; after: infinite loop detected at insn 72,results/p-prepared-pointer-cohort-20261021
+matched_root,cmdline_parse_movablecore,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,cmdline_parse_stack_guard_gap,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,cmdline_proc_show,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,cpu_init_udelay,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,cpu_vm_stats_fold,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,cpuidle_find_governor,pointer_provenance,unresolved_symbol,,before: R6 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncasecmp' [17] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,cpuidle_find_governor,pointer_provenance,unresolved_symbol,,before: R6 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncasecmp' [17] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,crng_fast_key_erasure,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,date_str,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,decode_bug,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,default_pointer,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,detach_pid,pointer_provenance,pointer_provenance,,"before: R0 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R0 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,device_node_string,pointer_provenance,pointer_provenance,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,device_store_bool,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'mem_or_null'; after: R2 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,dma_set_mask,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,do_collect,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,do_header,component_link,component_link,,before: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import; after: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,results/p-prepared-pointer-cohort-20261021
+matched_root,do_reset,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,early_initrd,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,early_initrdmem,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,early_parse_cmdline,loop_bound,loop_bound,,before: infinite loop detected at insn 65; after: infinite loop detected at insn 65,results/p-prepared-pointer-cohort-20261021
+matched_root,ebpfos_function_ftrace,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,emit_align,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,emit_cfi,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,emit_indirect_jump,pointer_provenance,btf_prototype,,before: R3 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_indirect_jump,pointer_provenance,btf_prototype,,before: R3 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_insn_suffix_SIB,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_insn_suffix_SIB,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_ldx,pointer_provenance,btf_prototype,,before: R0 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_ldx,pointer_provenance,btf_prototype,,before: R0 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_ldx_index,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_ldx_index,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_mov_imm32,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#2 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_mov_imm32,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#2 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_mov_imm64,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_mov_imm64,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_mov_reg,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#2 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_mov_reg,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#2 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_store_stack_imm64,pointer_provenance,btf_prototype,,before: R2 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_store_stack_imm64,pointer_provenance,btf_prototype,,before: R2 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_stx,pointer_provenance,btf_prototype,,before: R0 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_stx,pointer_provenance,btf_prototype,,before: R0 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,emit_stx_index,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,emit_stx_index,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,eprobe_dyn_event_match,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,escaped_string,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,event_enable_count_probe,pointer_provenance,native_catalog,,before: R0 invalid mem access 'scalar'; after: kernel btf_id 41127 is not a function,results/p-prepared-pointer-cohort-20261021
+pointer_exit,event_enable_count_probe,pointer_provenance,native_catalog,,before: R0 invalid mem access 'scalar'; after: kernel btf_id 41127 is not a function,results/p-prepared-pointer-cohort-20261021
+matched_root,event_trigger_parse_num,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,event_trigger_separate_filter,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,events_ht_sysfs_show,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,exchange_tids,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,execdomains_proc_show,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,fetch_item,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,file_init_path,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,filter_build_regex,component_link,component_link,,before: component unit ABI mismatch: regex_match_end; after: component unit ABI mismatch: regex_match_end,results/p-prepared-pointer-cohort-20261021
+matched_root,find_canonical_prog_ctx_type,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,find_event_field,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,find_pid_ns,memory_bounds,memory_bounds,,before: access beyond struct spinlock at off 0 size 16; after: access beyond struct spinlock at off 0 size 16,results/p-prepared-pointer-cohort-20261021
+matched_root,find_task_by_pid_ns,memory_bounds,memory_bounds,,before: access beyond struct spinlock at off 0 size 16; after: access beyond struct spinlock at off 0 size 16,results/p-prepared-pointer-cohort-20261021
+matched_root,find_task_by_vpid,other,other,,"before: R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0); after: R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",results/p-prepared-pointer-cohort-20261021
+matched_root,find_vpid,other,other,,"before: R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0); after: R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",results/p-prepared-pointer-cohort-20261021
+matched_root,flags_string,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,flush_signal_handlers,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,fn_bare_num,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,fn_caps_on,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,fn_caps_toggle,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,folio_copy,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,folio_mc_copy,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'mem_or_null'; after: R0 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,format_flags,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-prepared-pointer-cohort-20261021
+matched_root,fourcc_string,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'mem_or_null'; after: R9 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_find_event,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_find_rec_direct,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_find_tramp_ops_any,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_find_unique_ops,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_hash_rec_update_modify,component_link,component_link,,before: compiled_argument_extensions __ftrace_hash_rec_update attributes=1; after: compiled_argument_extensions __ftrace_hash_rec_update attributes=1,results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_ops_test,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_rec_iter_start,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_traceoff_count,memory_bounds,memory_bounds,,before: access beyond struct list_head at off 0 size 592; after: access beyond struct list_head at off 0 size 592,results/p-prepared-pointer-cohort-20261021
+matched_root,ftrace_traceon_count,memory_bounds,memory_bounds,,before: access beyond struct list_head at off 0 size 592; after: access beyond struct list_head at off 0 size 592,results/p-prepared-pointer-cohort-20261021
+matched_root,generic_pipe_buf_get,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,get_links,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,get_option,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,get_options,loop_bound,loop_bound,,before: infinite loop detected at insn 38; after: infinite loop detected at insn 38,results/p-prepared-pointer-cohort-20261021
+matched_root,get_work_pool,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,glob_match_len,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,hex_range,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hex_string,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,hid_compare_device_paths,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,housekeeping_test_cpu,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hpet_clkevt_set_next_event,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hpet_clkevt_set_state_oneshot,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hpet_clkevt_set_state_shutdown,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hpet_restart_counter,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hrtimer_reprogram,pointer_provenance,unresolved_symbol,,before: R0 invalid mem access 'scalar'; after: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,results/p-prepared-pointer-cohort-20261021
+pointer_exit,hrtimer_reprogram,pointer_provenance,unresolved_symbol,,before: R0 invalid mem access 'scalar'; after: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,results/p-prepared-pointer-cohort-20261021
+matched_root,htab_lru_map_lookup_elem,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,htab_lru_percpu_map_lookup_percpu_elem,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hybrid_set_capacity_of_cpus,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,hybrid_set_cpu_capacity,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,i8042_kbd_bind_notifier,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,i8042_set_reset,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,idr_find,memory_bounds,memory_bounds,,before: access beyond struct spinlock at off 0 size 16; after: access beyond struct spinlock at off 0 size 16,results/p-prepared-pointer-cohort-20261021
+matched_root,idt_setup_from_table,pointer_provenance,btf_prototype,,"before: R4 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#1 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+pointer_exit,idt_setup_from_table,pointer_provenance,btf_prototype,,"before: R4 pointer arithmetic on mem_or_null prohibited, null-check it first; after: arg#1 has unsupported set of tags",results/p-prepared-pointer-cohort-20261021
+matched_root,init_pageblock_migratetype,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,inode_nohighmem,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,input_handlers_seq_next,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,input_mt_assign_slots,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-prepared-pointer-cohort-20261021
+matched_root,integral_cutoff_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,intel_pmu_pebs_data_source_adl,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,intel_pmu_pebs_data_source_arl_h,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,intel_pmu_pebs_data_source_lnl,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,intel_pmu_pebs_data_source_mtl,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,intel_pstate_suspend,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,invalidate_non_owning_refs,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,io_apic_modify_irq,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,iov_iter_advance,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,iov_iter_bvec_advance,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,iov_iter_folioq_advance,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,iov_iter_iovec_advance,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,ip4_addr_string,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,ip4_addr_string_sa,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,ip4_string,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,ip6_addr_string,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,ip6_addr_string_sa,pointer_provenance,pointer_provenance,,before: R6 bitwise operator |= on pointer prohibited; after: R6 bitwise operator |= on pointer prohibited,results/p-prepared-pointer-cohort-20261021
+matched_root,ip6_compressed_string,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,ip_addr_string,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,is_named_trigger,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,juggle_array,pointer_provenance,pointer_provenance,,"before: R3 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,k_d_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,k_i_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,k_lock,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,k_po_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,k_pu_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,kernel_init_pages,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,kill_device,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,kprobe_prog_is_valid_access,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'mem_or_null'; after: R4 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,loglevel,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,lookup_mountpoint,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,lzo1x_decompress_safe,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'mem_or_null'; after: R5 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,mac_address_string,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,map_kernel_pages_prepare,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,match_hex,stack,stack,,before: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1; after: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1,results/p-prepared-pointer-cohort-20261021
+matched_root,match_int,stack,stack,,before: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1; after: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1,results/p-prepared-pointer-cohort-20261021
+matched_root,match_number,stack,stack,,before: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1; after: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1,results/p-prepared-pointer-cohort-20261021
+matched_root,match_octal,stack,stack,,before: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1; after: invalid variable-offset write to stack R4 var_off=(0x0; 0xffffffffffffffff) off=0 size=1,results/p-prepared-pointer-cohort-20261021
+matched_root,match_strlcpy,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,match_token,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-prepared-pointer-cohort-20261021
+matched_root,maxcpus,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,memblock_trim_memory,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,memcmp_pages,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,memmap_init_range,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,memparse,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,mmap_action_prepare,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,mnt_ns_loop,admitted,admitted,,before: ; after: ,results/p-prepared-pointer-cohort-20261021
+matched_root,mte_dead_walk,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,mutex_trylock,pointer_provenance,pointer_provenance,,before: R3 bitwise operator |= on pointer prohibited; after: R3 bitwise operator |= on pointer prohibited,results/p-prepared-pointer-cohort-20261021
+matched_root,native_apic_mem_eoi,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,native_apic_mem_write,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,native_io_apic_read,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,netdev_bits,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,nrcpus,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,num_to_str,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,number,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,offset_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,overlap_memmap_init,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,param_set_bint,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,param_set_bool_enable_only,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,param_set_invbool,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,param_set_uint_minmax,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,parse_alloc_mptable_opt,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,parse_header.24796,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,pause_named_trigger,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,perf_assign_events,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'mem_or_null'; after: R9 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,perf_mmap_to_page,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,pnp_get_resource_value,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,pnp_setup_reserve_dma,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,pnp_setup_reserve_io,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,pnp_setup_reserve_irq,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,pnp_setup_reserve_mem,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,populate_pte,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,post_alloc_hook,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,prb_init,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,prep_compound_page,pointer_provenance,pointer_provenance,,before: R3 bitwise operator |= on pointer prohibited; after: R7 bitwise operator |= on pointer prohibited,results/p-prepared-pointer-cohort-20261021
+matched_root,prep_new_page,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,proc_pid_arch_status,admitted,admitted,,before: ; after: ,results/p-prepared-pointer-cohort-20261021
+matched_root,process_pointer,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-prepared-pointer-cohort-20261021
+matched_root,propagate_has_child_subreaper,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,propagate_mount_busy,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,pvm_determine_end_from_reverse,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,radix_tree_lookup,memory_bounds,memory_bounds,,before: access beyond struct spinlock at off 0 size 16; after: access beyond struct spinlock at off 0 size 16,results/p-prepared-pointer-cohort-20261021
+matched_root,radix_tree_lookup_slot,memory_bounds,memory_bounds,,before: access beyond struct spinlock at off 0 size 16; after: access beyond struct spinlock at off 0 size 16,results/p-prepared-pointer-cohort-20261021
+matched_root,radix_tree_tag_clear,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R4 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,range_string,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,raw_spin_lock_irqsave_check_contention,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,rb_next_postorder,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,rb_range_buffer,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,rcu_tasks_pertask,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,regex_match_glob,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,remap_pfn_range_prepare,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,render_cap_t,pointer_provenance,unresolved_symbol,,before: R1 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'seq_put_hex_ll' [87] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,render_cap_t,pointer_provenance,unresolved_symbol,,before: R1 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'seq_put_hex_ll' [87] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,render_sigset_t,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,report_descriptor_read,pointer_provenance,pointer_provenance,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,requeue_task_rt,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,requeue_task_rt,pointer_provenance,btf_prototype,,before: R5 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,resource_or_range,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,resource_string,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,restore_regs,pointer_provenance,btf_prototype,,before: R0 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,restore_regs,pointer_provenance,btf_prototype,,before: R0 invalid mem access 'scalar'; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,rtc_str,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,rwsem_spin_on_owner,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,save_args,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,save_register_state,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#2 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit,save_register_state,pointer_provenance,btf_prototype,,before: R1 invalid mem access 'scalar'; after: arg#2 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+matched_root,screen_glyph,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_buf_print_seq,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_hlist_next_percpu,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 invalid mem access 'trusted_ptr_or_null_'",results/p-prepared-pointer-cohort-20261021
+matched_root,seq_pad,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_put_decimal_ll,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_put_decimal_ull,btf_prototype,btf_prototype,,before: Caller passes invalid args into func#2 ('__wk_btf_7365715f7075745f646563696d616c5f756c6c5f7769647468'); after: Caller passes invalid args into func#2 ('__wk_btf_7365715f7075745f646563696d616c5f756c6c5f7769647468'),results/p-prepared-pointer-cohort-20261021
+matched_root,seq_put_decimal_ull_width,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_put_hex_ll,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_putc,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,seq_write,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,serio_set_bind_mode,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,set_buf_size,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,set_pfnblock_bit,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,set_preempt_buddy,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'mem_or_null'; after: R2 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,set_primary_fwnode,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,set_secondary_fwnode,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,set_task_stack_end_magic,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,set_tlb_ubc_flush_pending,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,set_vsyscall_pgtable_user_bits,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,setup_panic_sys_info,loop_bound,loop_bound,,before: infinite loop detected at insn 32; after: infinite loop detected at insn 32,results/p-prepared-pointer-cohort-20261021
+matched_root,setup_possible_cpus,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,setup_print_fatal_signals,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,setup_show_lapic,loop_bound,loop_bound,,before: infinite loop detected at insn 71; after: infinite loop detected at insn 71,results/p-prepared-pointer-cohort-20261021
+matched_root,show_sb_opts,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'mem_or_null'; after: R9 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,show_vfsmnt_opts,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'mem_or_null'; after: R4 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,show_vma_header_prefix,pointer_provenance,unresolved_symbol,,before: R3 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'seq_put_hex_ll' [73] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,show_vma_header_prefix,pointer_provenance,unresolved_symbol,,before: R3 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'seq_put_hex_ll' [73] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,simple_ioremap_prepare,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strntoll,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=1 off=1 size=1; after: invalid access to memory, mem_size=1 off=1 size=1",results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strntoul,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strntoull,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strtol,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=1 off=1 size=1; after: invalid access to memory, mem_size=1 off=1 size=1",results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strtoll,btf_prototype,btf_prototype,,before: Caller passes invalid args into func#2 ('__wk_btf_73696d706c655f7374726e746f6c6c'); after: Caller passes invalid args into func#2 ('__wk_btf_73696d706c655f7374726e746f6c6c'),results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strtoul,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,simple_strtoull,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,slope_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,sort_insn_array_uniq,pointer_provenance,unresolved_symbol,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern '__sort_r' [24] section: -2",results/p-prepared-pointer-cohort-20261021
+pointer_exit,sort_insn_array_uniq,pointer_provenance,unresolved_symbol,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern '__sort_r' [24] section: -2",results/p-prepared-pointer-cohort-20261021
+matched_root,sparse_init_subsection_map,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,special_hex_number,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,srcu_get_delay,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,sscanf,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=0 off=0 size=1; after: invalid access to memory, mem_size=0 off=0 size=1",results/p-prepared-pointer-cohort-20261021
+matched_root,stpcpy,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,strcat,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,strcpy,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,strim,pointer_provenance,pointer_provenance,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,string,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-prepared-pointer-cohort-20261021
+matched_root,string_escape_mem,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,string_nocheck,pointer_provenance,pointer_provenance,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,string_unescape,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,strsep,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,sustainable_power_store,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,swiotlb_init_io_tlb_pool,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,sys_info_parse_param,loop_bound,loop_bound,,before: infinite loop detected at insn 31; after: infinite loop detected at insn 31,results/p-prepared-pointer-cohort-20261021
+matched_root,sysfs_bin_attr_simple_read,pointer_provenance,pointer_provenance,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,t_mod_start,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,t_next,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,t_probe_next,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,t_show.7630,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,time64_str,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,time_and_date,btf_prototype,btf_prototype,,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,time_str,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,timer_list_next,pointer_provenance,unresolved_symbol,,before: R6 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'move_iter' [58] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,timer_list_next,pointer_provenance,unresolved_symbol,,before: R6 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'move_iter' [58] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,timespec64_str,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,tlb_gather_mmu,other,other,,before: cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128; after: cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128,results/p-prepared-pointer-cohort-20261021
+matched_root,tlb_gather_mmu_vma,other,other,,before: cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128; after: cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128,results/p-prepared-pointer-cohort-20261021
+matched_root,topo_register_apic,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,topology_register_boot_apic,component_link,component_link,,before: compiled_argument_extensions topo_register_apic attributes=1; after: compiled_argument_extensions topo_register_apic attributes=1,results/p-prepared-pointer-cohort-20261021
+matched_root,transfer_pid,pointer_provenance,pointer_provenance,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,uart_parse_earlycon,pointer_provenance,unresolved_symbol,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'strncmp' [25] section: -2",results/p-prepared-pointer-cohort-20261021
+pointer_exit,uart_parse_earlycon,pointer_provenance,unresolved_symbol,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'strncmp' [25] section: -2",results/p-prepared-pointer-cohort-20261021
+matched_root,uart_parse_options,pointer_provenance,pointer_provenance,,"before: R8 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,uid_hash_find,pointer_provenance,pointer_provenance,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,unpause_named_trigger,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,update_traceon_count,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,update_vsyscall,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,update_vsyscall_tz,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,utf8s_to_utf16s,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,uuid_string,pointer_provenance,pointer_provenance,,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,vc_uniscr_copy_area,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,vdso_setup,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,verify_insn,pointer_provenance,pointer_provenance,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,verify_opcode,pointer_provenance,pointer_provenance,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,vfs_parse_comma_sep,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,vma_interval_tree_insert_after,pointer_provenance,unresolved_symbol,,before: R6 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,vma_interval_tree_insert_after,pointer_provenance,unresolved_symbol,,before: R6 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,vma_interval_tree_remove,pointer_provenance,unresolved_symbol,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [47] section: -2",results/p-prepared-pointer-cohort-20261021
+pointer_exit,vma_interval_tree_remove,pointer_provenance,unresolved_symbol,,"before: R5 pointer arithmetic on mem_or_null prohibited, null-check it first; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [47] section: -2",results/p-prepared-pointer-cohort-20261021
+matched_root,vmemmap_set_pmd,btf_prototype,btf_prototype,,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-prepared-pointer-cohort-20261021
+matched_root,vmemmap_use_new_sub_pmd,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,vmstat_show,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,vsscanf,pointer_provenance,pointer_provenance,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-prepared-pointer-cohort-20261021
+matched_root,widen_string,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,write_iter_null,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,x86_fwspec_is_hpet,pointer_provenance,unresolved_symbol,,before: R2 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncmp' [21] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,x86_fwspec_is_hpet,pointer_provenance,unresolved_symbol,,before: R2 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncmp' [21] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,x86_fwspec_is_ioapic,pointer_provenance,unresolved_symbol,,before: R2 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncmp' [21] section: -2,results/p-prepared-pointer-cohort-20261021
+pointer_exit,x86_fwspec_is_ioapic,pointer_provenance,unresolved_symbol,,before: R2 invalid mem access 'scalar'; after: libbpf: failed to find BTF for extern 'strncmp' [21] section: -2,results/p-prepared-pointer-cohort-20261021
+matched_root,x86_perf_get_lbr,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,xattr_list_one,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,xol_fault,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-prepared-pointer-cohort-20261021
+matched_root,xxh64_update,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'mem_or_null'; after: R9 invalid mem access 'mem_or_null',results/p-prepared-pointer-cohort-20261021
+matched_root,xz_dec_bcj_run,pointer_provenance,pointer_provenance,,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-prepared-pointer-cohort-20261021
+matched_root,yield_task_rt,other,btf_prototype,,before: R1 type=scalar expected=fp; after: arg#1 has unsupported set of tags,results/p-prepared-pointer-cohort-20261021
+pointer_exit_count,btf_prototype,,18,,,results/p-prepared-pointer-cohort-20261021
+pointer_exit_count,native_catalog,,1,,,results/p-prepared-pointer-cohort-20261021
+pointer_exit_count,unresolved_symbol,,15,,,results/p-prepared-pointer-cohort-20261021
+named_body_change,acpi_gpe_set_masked_gpes,True,False,,Old affected-call receipt retired; later failure retained,results/p-prepared-pointer-cohort-20261021
+named_body_change_scope,acpi_gpe_set_masked_gpes,,unresolved strncasecmp,,One body receipt retired after bitmap_parselist changed; no complete closure lost,results/p-prepared-pointer-cohort-20261021
+preparation,source_units_compiled,308,309,1,Replaying normal C++ whole-module preparation restores six-argument call lowering,results/p-prepared-pointer-cohort-20261021/compile-summary.json
+preparation,ready_roots_stale_vs_current,399,412,13,13 stale cursor-result/scalar-tail interface refusals cleared; no handwritten adapters,results/p-prepared-pointer-cohort-20261021
+preparation,whole_module_input,,.build/p-pointer-cohort-refresh-20261021/current-prepared/linked.bc,,Existing prepared canonical source replayed with frozen C++ units --prepare before extraction,results/p-pointer-cohort-refresh-20261021/current-prepare-command.json
+source_unit,early_initrdmem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,do_collect,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,do_reset,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,parse_header.24796,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_vsyscall_pgtable_user_bits,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,perf_assign_events,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,intel_pmu_pebs_data_source_adl,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,intel_pmu_pebs_data_source_mtl,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,intel_pmu_pebs_data_source_arl_h,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,intel_pmu_pebs_data_source_lnl,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,x86_perf_get_lbr,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,decode_bug,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,idt_setup_from_table,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,arch_set_cpu_capacity,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,topo_register_apic,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,apic_mem_wait_icr_idle,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,x86_fwspec_is_ioapic,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,x86_fwspec_is_hpet,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__ioapic_write_entry,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,native_io_apic_read,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,io_apic_modify_irq,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,native_apic_mem_eoi,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,native_apic_mem_write,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hpet_clkevt_set_state_oneshot,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hpet_clkevt_set_next_event,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hpet_clkevt_set_state_shutdown,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hpet_restart_counter,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,verify_insn,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,vmemmap_use_new_sub_pmd,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,populate_pte,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_cfi,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_store_stack_imm64,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,save_args,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_mov_imm64,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_align,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_ldx,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_mov_imm32,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_stx,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_indirect_jump,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_mov_reg,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_insn_suffix_SIB,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_ldx_index,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,emit_stx_index,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_task_stack_end_magic,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,execdomains_proc_show,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,uid_hash_find,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,flush_signal_handlers,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,propagate_has_child_subreaper,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,get_work_pool,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,attach_pid,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__change_pid,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,change_pid,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,exchange_tids,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,transfer_pid,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,param_set_uint_minmax,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,param_set_invbool,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,param_set_bool_enable_only,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,param_set_bint,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_preempt_buddy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,requeue_task_rt,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,housekeeping_test_cpu,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,mutex_trylock,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,rwsem_spin_on_owner,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,prb_init,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,rcu_tasks_pertask,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,raw_spin_lock_irqsave_check_contention,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,srcu_get_delay,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,dma_set_mask,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,swiotlb_init_io_tlb_pool,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hrtimer_reprogram,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,timer_list_next,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,update_vsyscall,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,update_vsyscall_tz,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__ftrace_hash_rec_update,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ftrace_ops_test,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ftrace_find_rec_direct,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,call_direct_funcs,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ftrace_find_tramp_ops_any,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ftrace_find_unique_ops,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ftrace_rec_iter_start,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,t_next,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,t_mod_start,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,rb_range_buffer,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,buffer_pipe_buf_get,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,t_show.7630,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ftrace_find_event,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,update_traceon_count,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,find_event_field,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,event_enable_count_probe,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,regex_match_glob,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,event_trigger_separate_filter,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,event_trigger_parse_num,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,is_named_trigger,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__pause_named_trigger,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,eprobe_dyn_event_match,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_seq_write,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_get_func_ip_kprobe,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_read_branch_records,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,kprobe_prog_is_valid_access,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_fill_jited_linfo,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_ksym_find,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_ksym_find,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_array_delete_safe,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_array_delete_safe_at,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_array_update_at,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_array_copy_info,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_get_file_line,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_obj_name_cpy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_get_kfunc_addr,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,clear_all_pkt_pointers,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,invalidate_non_owning_refs,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,save_register_state,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__bpf_list_del,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_dynptr_from_mem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,htab_lru_map_lookup_elem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,htab_lru_percpu_map_lookup_percpu_elem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_array_map_seq_next,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bloom_map_push_elem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,sort_insn_array_uniq,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_mprog_insert,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_mprog_delete,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,find_canonical_prog_ctx_type,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,btf_parse_graph_root,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,btf_type_ids_nocast_alias,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_prog_stream_init,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_iter_kmem_cache_show_fdinfo,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ebpfos_function_ftrace,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_ebpfos_x86_clflush,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_ebpfos_x86_clflushopt,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_ebpfos_x86_clwb,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_ebpfos_x86_prefetcht0,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bpf_ebpfos_x86_prefetchw,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,perf_mmap_to_page,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,verify_opcode,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,arch_uprobe_copy_ixol,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,xol_fault,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,folio_mc_copy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,folio_copy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,memcmp_pages,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,cpu_vm_stats_fold,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,vmstat_show,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,cmdline_parse_core,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__init_page_from_nid,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,memmap_init_range,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,overlap_memmap_init,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,vma_interval_tree_remove,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,vma_interval_tree_insert_after,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,map_kernel_pages_prepare,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,remap_pfn_range_prepare,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,cmdline_parse_stack_guard_gap,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__tlb_gather_mmu,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_tlb_ubc_flush_pending,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,pvm_determine_end_from_reverse,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__remove_shared_vm_struct,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__vma_link_file,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__set_pfnblock_flags_mask,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,kernel_init_pages,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,prep_compound_page,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_pfnblock_bit,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,clear_pfnblock_bit,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,init_pageblock_migratetype,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,memblock_trim_memory,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,sparse_init_subsection_map,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,backing_file_set_user_path,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,file_init_path,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,generic_pipe_buf_get,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,anon_pipe_buf_try_steal,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,inode_nohighmem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,check_for_nsfs_mounts,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,mnt_ns_loop,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,lookup_mountpoint,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_write,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_putc,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_put_decimal_ull_width,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_put_decimal_ll,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_pad,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_hlist_next_percpu,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__seq_puts,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_put_hex_ll,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,xattr_list_one,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,propagate_mount_busy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,show_sb_opts,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,show_vfsmnt_opts,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,show_vma_header_prefix,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__show_smap,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,render_sigset_t,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,render_cap_t,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,cmdline_proc_show,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,get_links,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,sysfs_bin_attr_simple_read,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,utf8s_to_utf16s,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,match_strlcpy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bitmap_remap,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bitmap_cut,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,iov_iter_iovec_advance,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,iov_iter_bvec_advance,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,iov_iter_folioq_advance,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,base64_encode,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,base64_decode,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bitmap_parselist,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bitmap_parse,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,string_unescape,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,string_escape_mem,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,strim,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,xxh64_update,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,lzo1x_decompress_safe,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_safe,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_safe_withPrefix64k,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_safe_withSmallPrefix,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_safe_forceExtDict,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_safe_partial,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_safe_continue,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_fast,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_fast_extDict,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,LZ4_decompress_fast_continue,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,HUF_fillDTableX2ForWeight,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ZSTD_DDictHashSet_emplaceDDict,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ZSTD_initFseState,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ZSTD_execSequenceEnd,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ZSTD_safecopy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ZSTD_execSequenceEndSplitLitBuffer,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ZSTD_safecopyDstBeforeSrc,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,FSE_initDState,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bcj_apply,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,glob_match_len,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_global_event_handler,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_fwnode_property_read_string_array,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_get_ref_args,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_node_prop_get,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_ex_unlink_mutex,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_ns_get_attached_data,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_rs_set_resource_source,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_ut_update_interfaces,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_ut_pop_generic_state,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,acpi_memory_hotplug_init,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,pnp_get_resource_value,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,k_lock,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,fn_caps_toggle,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,fn_caps_on,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,fn_bare_num,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,screen_glyph,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,clear_buffer_attributes,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,vc_uniscr_copy_area,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,juggle_array,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,uart_parse_options,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,uart_parse_earlycon,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,crng_fast_key_erasure,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_secondary_fwnode,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,set_primary_fwnode,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,kill_device,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,device_store_bool,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__device_links_supplier_defer_sync,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bind_mode_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,serio_set_bind_mode,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,i8042_kbd_bind_notifier,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,i8042_set_reset,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,input_handlers_seq_next,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,adjust_dual,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__find_governor,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,offset_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,slope_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,integral_cutoff_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,k_d_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,k_i_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,k_pu_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,k_po_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,sustainable_power_store,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hybrid_set_cpu_capacity,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,intel_pstate_suspend,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,cpuidle_find_governor,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,fetch_item,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,report_descriptor_read,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hid_compare_device_paths,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,memparse,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,get_option,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,mte_dead_walk,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,radix_tree_tag_clear,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,__radix_tree_lookup,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,rb_next_postorder,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,seq_buf_print_seq,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,strsep,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,strcpy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,strcat,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,stpcpy,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,vsscanf,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,simple_strntoull,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,number,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hex_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,bitmap_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,mac_address_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,escaped_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,uuid_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,fourcc_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,string_nocheck,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,widen_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,rtc_str,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,timespec64_str,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,date_str,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,time_str,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ip4_addr_string_sa,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ip6_addr_string_sa,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ip6_compressed_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,ip4_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,range_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,resource_string,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,hex_range,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,num_to_str,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,cmdline_find_option,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_unit,t_probe_next,,compiled,,Final bitcode identical to retained unit: False,results/p-prepared-pointer-cohort-20261021
+source_cohort,recompiled,,309,,,results/p-prepared-pointer-cohort-20261021
+source_graph,related_roots,,15845,,,results/p-prepared-pointer-cohort-20261021
+source_graph,structurally_closed_related,,410,,"All original M2 edges, including functions referenced by data, remain obligations",results/p-prepared-pointer-cohort-20261021
+receipt_retirement,unchanged_call_free_units,,11,,"Existing C++ ELF call reader; only unchanged units with no emitted external calls, no source indirect calls and no assembly are exempt",results/p-prepared-pointer-cohort-20261021/caller-calls.tsv
+receipt_preserved,__irq_msi_compose_msg,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,acpi_fwnode_device_dma_supported,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,acpi_fwnode_device_get_dma_attr,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,acpi_fwnode_device_is_available,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,acpi_fwnode_get_parent,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,acpi_node_get_parent,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,device_match_acpi_dev,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,device_match_acpi_handle,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,is_acpi_data_node,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,is_acpi_device_node,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+receipt_preserved,restore_override_callbacks,,unchanged call-free definition,,An M2 data-address dependency alone does not change this body; closure edge retained,results/p-prepared-pointer-cohort-20261021
+host_controls,cursor_result_contracts,,14,,"{""admission_claim"": false, ""excluded_results"": 10, ""execution_claim"": false, ""extracted_source_types"": true, ""idempotent"": true, ""linker_rejects_return_convention_mismatch"": true, ""loop_phi"": true, ""offset_results"": 4, ""source_stores_preserved"": true}",results/p-prepared-pointer-cohort-20261021/cursor-tests
+fresh_kvm_loads,p-pointer-cohort-refresh-20261021/before,,400,,Real canonical KVM load checks; identical ELF and field-authority receipts reused,results/p-prepared-pointer-cohort-20261021
+fresh_kvm_loads,p-pointer-cohort-refresh-20261021/after,,192,,Real canonical KVM load checks; identical ELF and field-authority receipts reused,results/p-prepared-pointer-cohort-20261021
+fresh_kvm_loads,p-prepared-pointer-cohort-20261021/after,,76,,Real canonical KVM load checks; identical ELF and field-authority receipts reused,results/p-prepared-pointer-cohort-20261021
+compiler,implementation,,existing frozen C++ pipeline,,"No new lowering implementation; replay normal whole-module preparation, per-unit passes and compiled-unit linker",results/p-prepared-pointer-cohort-20261021
+compiler,LLVM,,18.1.3,,clang++ and llvm-config 18.1.3; custom bpf-codegen links libLLVM-18; --version is unsupported,results/p-prepared-pointer-cohort-20261021/compiler-version.txt
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,Configured canonical image used for real KVM BPF_PROG_LOAD checks,results/p-prepared-pointer-cohort-20261021
+kernel_limitation,subprogram_budget,,2048; upstream 7.1.8: 256,,Retained NULL/typed-byte-call gaps also remain; these counts do not establish upstream-stock admission,results/p-prepared-pointer-cohort-20261021
+execution,differential_cases,,0,,No new admitted program or complete closure; this step makes no BPF execution or native differential claim,results/p-prepared-pointer-cohort-20261021
