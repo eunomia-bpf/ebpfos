@@ -1,5 +1,7 @@
 # Resident copies of one BPF object reversed the timing comparison
 
+The [WK concurrent Git measurement](../../experiments/eval/git-crc-concurrent-20261021/analysis.md) also changes the resident-copy population when concurrency increases. Its first schedule always used worker0 for one job; the corrected schedule balances all4 singleton workers and all6 pairs. Eight actual KVM guests remain in the [CSV](../../experiments/eval/git-crc-concurrent-20261021/results.csv), with the earlier schedule marked separately. The corrected four-job source-pack runs cost0.973–1.058x native-source time; this range crosses parity. Scheduling, active copies and shared-host timing prevent isolated bottleneck or JIT-placement attribution.
+
 Repeated timing samples from one loaded program can understate variation relevant to loading and replacing components. Copies of identical BPF code can reverse a comparison even when each copy has a narrow timing spread.
 
 Read first: equal ELF bytes, verifier work or code size cannot choose a general

@@ -67,3 +67,11 @@ Latest host compilation checkpoint,compiled_originals,15321,,,results/wk-2026102
 Latest host compilation checkpoint,compiled_auxiliary,410,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
 Latest host compilation checkpoint,compiled_total,15731,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
 Latest host compilation checkpoint,original_denominator,20965,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
+Concurrent Git batches,attempted_KVM_boots,4,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,completed_KVM_boots,4,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,exact_Git_jobs,10816,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,timed_Git_jobs,10752,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,CRC_boundaries,1920,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,compiled_provider_requests,2436304,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,complete,True,,,results/wk-git-crc-concurrent-20261021-02
+Concurrent Git batches,all_protocol_KVM_boots,8,,,results/wk-git-crc-concurrent-20261021-02
