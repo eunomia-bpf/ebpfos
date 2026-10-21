@@ -1,0 +1,35 @@
+check,value,unit,evidence
+sighand_ctor,native,native-entry: emitted_native_contract_argument_0,results/rt-process-init-batches-20261021-01/prepare/functions.json.gz
+fpstate_reset,emitted,preparation_status,results/rt-process-init-batches-20261021-01/prepare/functions.json.gz
+ns_tree_node_init,emitted,preparation_status,results/rt-process-init-batches-20261021-01/prepare/functions.json.gz
+__kthread_init_worker,emitted,preparation_status,results/rt-process-init-batches-20261021-01/prepare/functions.json.gz
+ns_tree_root_init,emitted,preparation_status,results/rt-process-init-batches-20261021-01/prepare/functions.json.gz
+__init_ldsem,emitted,preparation_status,results/rt-process-init-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,7,active_bindings,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_rollback,7,active_bindings,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+concurrent_fork_exec_children,128,per_execution;SIGUSR1_delivered;exec_resets_inherited_rounding;parent_rounding_preserved,results/rt-process-init-batches-20261021-01/guest-checked/native/maps.csv.gz
+live_terminal_pairs,64,per_execution;simultaneous_master_slave_pairs;64_bit_data_equal,results/rt-process-init-batches-20261021-01/guest-checked/native/maps.csv.gz
+process_and_terminal_first,192,native_matching_cases,results/rt-process-init-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+process_and_terminal_restored,192,native_matching_cases,results/rt-process-init-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+__init_ldsem,0,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__kthread_init_worker,0,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+fpstate_reset,524,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+ns_tree_node_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+ns_tree_root_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_3_fpstate_reset,129,actual_workload_parent_entries;own_exec_and_128_forks;descendants_separate,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_7_fpstate_reset,129,actual_workload_parent_entries;own_exec_and_128_forks;descendants_separate,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,7,descriptors,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+fpstate_reset,46,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+ns_tree_node_init,10,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+__kthread_init_worker,24,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+ns_tree_root_init,10,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/candidate11.verifier.gz
+__init_ldsem,19,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-process-init-batches-20261021-01/guest-checked/compiled/session-0/candidate13.verifier.gz
+native_comparisons,5,separate_native_matching_files,results/rt-process-init-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-process-init-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-process-init-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-process-init-batches-20261021-01/guest-checked/differential.json.gz
