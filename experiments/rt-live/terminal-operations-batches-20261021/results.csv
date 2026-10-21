@@ -1,0 +1,39 @@
+check,value,unit,evidence
+con_open_address_formals_erased,1,two_native_and_compiled_arguments;logical_layout_still_refused;no_guest_load,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+con_open,native,emit: logical_argument_layout,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+pty_write_room,emitted,prepared_before_guest_admission,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+con_close_address_formals_erased,1,two_native_and_compiled_arguments;logical_layout_still_refused;no_guest_load,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+con_close,native,emit: logical_argument_layout,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+con_throttle,emitted,prepared_before_guest_admission,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+con_is_visible,emitted,prepared_before_guest_admission,results/rt-terminal-operations-batches-20261021-01/functions.json.gz
+initial_scope,2,pre_guest_argument_layout_refusals,results/rt-terminal-operations-batches-20261021-01/initial-functions.json.gz
+command_0_link,2,active_bindings,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+process_and_terminal_cases,192,native_cases_per_execution,results/rt-terminal-operations-batches-20261021-01/guest-checked/native/maps.csv.gz
+terminal_operation_cases,64,per_execution;both_output_flows_stop_resume;both_payload_directions_match_with_guards;console_cell_and_cursor_restore,results/rt-terminal-operations-batches-20261021-01/guest-checked/native/console.csv.gz
+maps_first,192,native_matching_cases,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+con_is_visible,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+con_throttle,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+pty_write_room,1024,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_con_is_visible,0,actual_console_parent_entries,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_con_throttle,0,actual_console_parent_entries,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_pty_write_room,512,actual_console_parent_entries,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_con_is_visible,0,actual_console_parent_entries,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_con_throttle,0,actual_console_parent_entries,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_pty_write_room,512,actual_console_parent_entries,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,5,descriptors,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+pty_write_room,48,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+con_throttle,6,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+con_is_visible,33,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-terminal-operations-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-terminal-operations-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-terminal-operations-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-terminal-operations-batches-20261021-01/guest-checked/differential.json.gz
