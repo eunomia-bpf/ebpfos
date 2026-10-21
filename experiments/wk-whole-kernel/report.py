@@ -924,10 +924,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         from hub_board import preserve
         header = preserve(header)
     with gzip.open(run/'STATUS.md.gz', 'wt') as stream: stream.write(header)
-    # Alternate L1 rounds can finish beside the canonical watcher. Keep their
-    # reports with their own image results unless publication was requested.
-    if not limit and not identity.get('kernel_build') and not identity.get('compiler_snapshot'):
-        (HERE/'STATUS.md').write_text(header)
-        if (run/'STATUS.csv.gz').is_file():
-            (HERE/'STATUS.csv').write_bytes(gzip.decompress((run/'STATUS.csv.gz').read_bytes()))
+    # Report construction precedes audit_results. Keep prospective counts in
+    # this run until publish_status installs them after the saved-record audit;
+    # another owned publisher can otherwise commit the live headline early.
     return summary

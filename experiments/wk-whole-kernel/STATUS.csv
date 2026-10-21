@@ -23,3 +23,12 @@ first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited,
 first cause,verifier_limit: The sequence of # jumps is too complex.,79,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261021T030949Z
 first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261021T030949Z
 first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",76,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261021T030949Z
+Frozen paired OpenSSL compiler refresh,KVM_boots,2,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,checked_digests,3068,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,provider_receipts,2636,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,adjacent_source_pairs,1296,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,future_jobs,0,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,agent_decisions,0,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,new_witnessed_names,0,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,complete,True,,,results/wk-openssl-compiler-refresh-20261021-01
+Frozen paired OpenSSL compiler refresh,actual_KVM_attempts,2,,,results/wk-openssl-compiler-refresh-20261021-01

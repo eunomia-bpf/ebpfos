@@ -116,6 +116,8 @@ class Results(unittest.TestCase):
             folder=results/'wk-20261009T000001Z'; folder.mkdir()
             (folder/'load-objects').mkdir()
             (folder/'load-objects/0.o.gz').write_bytes(gzip.compress(b'real compiled object'))
+            (root/'STATUS.md').write_text('previous audited counts\n')
+            (root/'STATUS.csv').write_text('scope,metric,value\nprevious,admitted,0\n')
             identity=dict(input={'linked-ir.bc':'ir','vmlinux.btf':'btf','image.bzImage':'stock'})
             with gzip.open(folder/'identity.json.gz','wt') as f:json.dump(identity,f)
             rows=[dict(id=0,function='body',compiled=True,admitted=True,
@@ -127,6 +129,10 @@ class Results(unittest.TestCase):
                  patch.object(report,'refresh_failure_diagnostics'), \
                  patch.object(report,'enrich_compiler_failures'):
                 summary=report.publish(folder,rows,inventory,0)
+            self.assertEqual((root/'STATUS.md').read_text(),'previous audited counts\n')
+            self.assertEqual((root/'STATUS.csv').read_text(),'scope,metric,value\nprevious,admitted,0\n')
+            self.assertTrue((folder/'STATUS.md.gz').exists())
+            self.assertTrue((folder/'STATUS.csv.gz').exists())
             with patch('run.invoke',return_value=(1,'own-body verdicts differ from named stock successes')):
                 with self.assertRaisesRegex(RuntimeError,'saved compiler/KVM result audit'):
                     run.audit_results(folder)

@@ -1,0 +1,11 @@
+scope,metric,value,source
+observed_race,commit,a0c79ad16d5ae56b78bc24d5ad450c454af8263a,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,commit_UTC,2026-10-21T05:58:11Z,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,audit_receipt_mtime_UTC,2026-10-21T06:00:14.840282+00:00,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,audit_compiled,15283,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,audit_admitted,3123,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,audit_closure_complete,2904,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,host_controls,69,results/wk-headline-audit-order-20261021-01/observation.json.gz
+observed_race,new_KVM_calls,0,results/wk-headline-audit-order-20261021-01/observation.json.gz
+repair,prior_shared_STATUS_preserved_before_audit,true,experiments/wk-whole-kernel/test_batch.py
+repair,failed_audit_preserves_raw,true,experiments/wk-whole-kernel/test_batch.py
