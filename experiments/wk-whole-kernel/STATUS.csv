@@ -70,3 +70,23 @@ Witnessed linked-body fixture,coverage_denominator,279,,,results/wk-witnessed-li
 Witnessed linked-body fixture,complete,False,,,results/wk-witnessed-linked-bodies-20261021-04
 Witnessed linked-body fixture,packaging_attempts,4,,,results/wk-witnessed-linked-bodies-20261021-04
 Witnessed linked-body fixture,all_packaging_KVM_attempts,2,,,results/wk-witnessed-linked-bodies-20261021-04
+Witnessed linked frontier,targets,2,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,compiled,1,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,fully_loaded_paired_functions,1,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,new_priced_names,1,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,coverage_priced_names,20,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,coverage_denominator,279,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,KVM_attempts,2,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,matching_timed_requests,24576,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,boundary_checks,1024,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed linked frontier,complete,True,,,results/wk-witnessed-linked-frontier-20261021-01
+Witnessed current linked cohort,targets,19,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,compiled,19,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,fully_loaded_paired_functions,19,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,currently_priced,19,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,historically_priced,19,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,coverage_denominator,279,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,KVM_attempts,38,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,matching_timed_requests,466944,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,boundary_checks,19456,,,results/wk-witnessed-linked-cohort-20261021-01
+Witnessed current linked cohort,complete,True,,,results/wk-witnessed-linked-cohort-20261021-01
