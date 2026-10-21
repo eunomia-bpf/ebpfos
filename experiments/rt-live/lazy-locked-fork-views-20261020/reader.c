@@ -8,6 +8,9 @@ static int lazy_locked(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,unsign
 #undef RT_LOCKGROW_AFTER
 #undef RT_LOCKGROW_MAIN
 #include "state.h"
+#ifndef RT_LAZYFORK_AFTER
+#define RT_LAZYFORK_AFTER(source,moved,oldshared,newshared,sequence,slot) 0
+#endif
 static int residents(void*p){unsigned char v[3]={0};if(mincore(p,12288,v))return -1;return !!(v[0]&1)+!!(v[1]&1)+!!(v[2]&1);}
 static int lazy_log(const char*path,const char*row,int n,size_t capacity)
 {int fd=open(path,O_WRONLY|O_APPEND|O_CLOEXEC);return fd<0||n<0||(size_t)n>=capacity||write(fd,row,n)!=n||close(fd);}
@@ -76,7 +79,7 @@ static int lazy_locked(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint6
  long after=locked_kb();LAZY_CHECK("original accounting restored",after==before);
  atomic_fetch_or(&w->restored,1U<<slot);if(wait_bits(&w->restored,3))return 1;LAZY_CHECK("close temporary descriptor",close(fd)==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld,%d,%d,%d,%d\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after,shared_before,shared_locked,private_before,private_locked);
- if(lazy_log("/output/lazyfork-parents.csv",row,n,sizeof(row))||munmap(all,8192))return 1;return errors?1:0;
+ if(lazy_log("/output/lazyfork-parents.csv",row,n,sizeof(row))||munmap(all,8192))return 1;return errors?1:RT_LAZYFORK_AFTER(source,moved,oldshared,newshared,sequence,slot);
 }
 #undef LAZY_CHECK
 static int lazy_init_file(const char*path,off_t length,const char*header,mode_t mode)
@@ -90,5 +93,8 @@ static int audit_lazy(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].copied)!=expected;errors+=atomic_load(&all[i].locked)!=expected;errors+=atomic_load(&all[i].child_done)!=expected;errors+=atomic_load(&all[i].private_written)!=expected;errors+=atomic_load(&all[i].shared_written)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,7,%d\n",count,errors);if(munmap(all,8192))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LAZYFORK_MAIN
+#define RT_LAZYFORK_MAIN __wrap_main
+#endif
+int RT_LAZYFORK_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--lazyfork-init"))return lazy_init();if(argc==2&&!strcmp(argv[1],"--lazyfork-audit"))return audit_lazy();return retained_lockgrow_main(argc,argv);}
