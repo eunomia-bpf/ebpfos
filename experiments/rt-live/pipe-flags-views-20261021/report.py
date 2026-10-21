@@ -5,7 +5,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('sighand_exec_report',Path(__file__).resolve().parents[1]/'sighand-exec-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
+def report(raw,destination,child_extra_calls=(0,0)):
  previous.report(raw,destination,additional_child_calls=(1,1))
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);children_total=checks_total=words_total=0
@@ -34,12 +34,12 @@ def report(raw,destination):
      if not wanted:assert not actual and not uid_actual;continue
      assert {int(v['version'])for v in actual}=={wanted}and all(v['tgid']==child['pid']for v in actual)
      assert {slots[v['slot']]for v in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}and all(v['tgid']==child['pid']and v['uid']==child['uid']for v in uid_actual)
-     for function in ['__x64_sys_mmap','__x64_sys_munmap']:
-      calls=sum(int(v['calls'])for v in actual if v['function']==function);assert calls==1 and calls==sum(int(v['calls'])for v in uid_actual if slots[v['slot']]==(function,wanted));entries+=calls
+     for function,extra in zip(['__x64_sys_mmap','__x64_sys_munmap'],child_extra_calls):
+      calls=sum(int(v['calls'])for v in actual if v['function']==function);assert calls==1+extra and calls==sum(int(v['calls'])for v in uid_actual if slots[v['slot']]==(function,wanted));entries+=calls
      selected+=1
-    assert selected==8 and entries==16
+    assert selected==8 and entries==16+8*sum(child_extra_calls)
     add(kind='retained version calls',run=run,arm=arm,metric='pipe_flags_selected_children',value=selected)
-    add(kind='retained version calls',run=run,arm=arm,metric='pipe_flags_child_entries',value=entries,detail='new process groups retain versions 3/4 and original UIDs; exactly one mmap and one munmap per selected child')
+    add(kind='retained version calls',run=run,arm=arm,metric='pipe_flags_child_entries',value=entries,detail='new process groups retain versions 3/4 and original UIDs; exactly one mmap and one munmap per selected child'if child_extra_calls==(0,0)else'new process groups retain versions 3/4 and original UIDs through additional child work; entries include both address spaces')
   def normalized(arm):return sorted(tuple(v[k]for k in ['phase','sequence','slot','checks','errors','value'])for v in base.table(raw/run,arm,'pipe-flags.csv'))
   assert normalized('native')==normalized('compiled');add(kind='shared pipe status after exec',run=run,metric='native_matching_pipe_flag_phase_records',value=4*count)
  for metric,number in [('pipe_flags_native_compiled_children',children_total),('pipe_flags_checks',checks_total),('pipe_flags_ordered_words',words_total)]:add(kind='summary',metric=metric,value=number)
