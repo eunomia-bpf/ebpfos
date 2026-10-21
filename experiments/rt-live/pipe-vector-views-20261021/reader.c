@@ -12,6 +12,9 @@ static void vector_setup(struct iovec*v,unsigned char*storage)
 static int vector_matches(const unsigned char*storage,const unsigned char*expected,unsigned length,unsigned char guard)
 {unsigned char touched[96]={0};unsigned consumed=0;for(unsigned i=0;i<5;i++){unsigned n=vector_lengths[i];if(n>length-consumed)n=length-consumed;if(memcmp(storage+vector_offsets[i],expected+consumed,n))return 0;memset(touched+vector_offsets[i],1,n);consumed+=n;}if(consumed!=length)return 0;for(unsigned i=0;i<96;i++)if(!touched[i]&&storage[i]!=guard)return 0;return 1;}
 #define VECTOR_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"pipe vectors seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
+#ifndef RT_PIPE_VECTOR_AFTER
+#define RT_PIPE_VECTOR_AFTER(sequence,slot,parent,child,fds,copies,file) 0
+#endif
 static int pipe_vector(unsigned sequence,unsigned slot,int parent,int child,int*fds,int*copies,int file)
 {
  unsigned checks=0,errors=0;uint64_t value=wanted(sequence,slot)+530000,words[4],guards[2]={0},zero[4]={0};unsigned char expected[32],first[96],last[96],gather[96];struct iovec v[5];int source=-1,destination=-1;
@@ -29,8 +32,12 @@ static int pipe_vector(unsigned sequence,unsigned slot,int parent,int child,int*
  VECTOR_CHECK("file guards remain unchanged",pread(file,guards,sizeof(guards),0)==sizeof(guards)&&guards[0]==value+101&&guards[1]==value+102&&pread(file,guards,sizeof(guards),128)==sizeof(guards)&&guards[0]==value+101&&guards[1]==value+102);
  struct stat info;VECTOR_CHECK("file bytes current offset and size remain unchanged",pread(file,words,sizeof(words),64)==sizeof(words)&&!memcmp(words,zero,sizeof(words))&&lseek(file,0,SEEK_CUR)==256&&fstat(file,&info)==0&&info.st_size==4096);
  VECTOR_CHECK("final queues and descriptor flags are unchanged",ioctl(fds[0],FIONREAD,&source)==0&&source==32&&ioctl(copies[0],FIONREAD,&destination)==0&&destination==0&&fcntl(fds[0],F_GETFD)==0&&fcntl(fds[1],F_GETFD)==0&&fcntl(copies[0],F_GETFD)==FD_CLOEXEC&&fcntl(copies[1],F_GETFD)==FD_CLOEXEC);
+ if(RT_PIPE_VECTOR_AFTER(sequence,slot,parent,child,fds,copies,file))return 1;
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%d,%u,%u,32,17,15,32,%d,%llu\n",sequence,slot,getpid(),parent,getpgrp(),getuid(),child,checks,errors,empty_error,(unsigned long long)value);return lazy_log("/output/pipe-vector.csv",row,n,sizeof(row))||errors?1:0;
 }
 #undef VECTOR_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PIPE_VECTOR_MAIN
+#define RT_PIPE_VECTOR_MAIN __wrap_main
+#endif
+int RT_PIPE_VECTOR_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_pipe_pressure_main(argc,argv)||lazy_init_file("/output/pipe-vector.csv",0,"sequence,slot,pid,parent,pgrp,uid,child,checks,errors,read_full,read_prefix,read_tail,write_full,empty_errno,value\n",0620);return retained_pipe_pressure_main(argc,argv);}
