@@ -1,0 +1,714 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3001,3019,18,Canonical compiler coverage; original M2 graph; not upstream-stock whole-image execution,results/p-self-record-contracts-20261021/measurement-summary.json
+whole_image,named,3181,3199,18,Canonical compiler coverage; original M2 graph; not upstream-stock whole-image execution,results/p-self-record-contracts-20261021/measurement-summary.json
+matched_roots,program_loads,118,136,18,Canonical compiler coverage; original M2 graph; not upstream-stock whole-image execution,results/p-self-record-contracts-20261021/measurement-summary.json
+matched_roots,closed_program_loads,117,135,18,Canonical compiler coverage; original M2 graph; not upstream-stock whole-image execution,results/p-self-record-contracts-20261021/measurement-summary.json
+matched_roots,roots,441,441,0,Canonical compiler coverage; original M2 graph; not upstream-stock whole-image execution,results/p-self-record-contracts-20261021/measurement-summary.json
+whole_image,compiled_originals,15323,15323,0,20965 original functions; 15732 compiled units retained,results/p-self-record-contracts-20261021
+largest_class,trusted_nullable,323,305,-18,All 323 retained class members and 118 previous program loads relinked; all previous successes retained,results/p-self-record-contracts-20261021
+nullable_root,collect_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,x86_pmu_extra_regs,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,amd_put_event_constraints_f17h,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,perf_ibs_set_period,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,x86_get_event_constraints,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,intel_pebs_aliases_core2,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,intel_pebs_aliases_snb,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,intel_pebs_aliases_ivb,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,intel_pebs_aliases_skl,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,intel_pmu_set_acr_caused_constr,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,intel_commit_scheduling,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,intel_pebs_constraints,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,intel_pmu_lbr_save_brstack,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,intel_pmu_setup_lbr_filter,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pt_event_addr_filters_sync,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,pt_topa_entry_for_page,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,in_task_stack,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,arch_remove_reservations,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,fpstate_init_user,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,fpstate_reset,-13,0,1,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: ",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,topology_set_dom,-13,-13,0,"before: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cpu_topology_fixup_amd,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,init_irq_alloc_info,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,copy_irq_alloc_info,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ioapic_set_alloc_attr,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,sighand_ctor,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tasklet_setup,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tasklet_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__request_resource,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__insert_resource,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,install_unbound_pwq,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,set_worker_dying,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,move_linked_works,-13,-13,0,"before: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,wq_update_node_max_active,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__kthread_init_worker,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ns_tree_node_init,-13,0,1,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: ",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ns_tree_root_init,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,set_cpus_allowed_common,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,update_rq_avg_idle,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,splice_balance_callbacks,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,avg_vruntime,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,init_entity_runnable_average,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__dequeue_entity,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,place_entity,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,init_cfs_rq,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,init_dl_rq_bw_ratio,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,init_rt_rq,-13,0,1,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: ",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,get_push_task,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rq_online_rt,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rq_offline_rt,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,dequeue_pushable_task,-13,-13,0,"before: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,enqueue_pushable_task,-13,-13,0,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cpudl_heapify,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cpudl_heapify_up,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,enqueue_pushable_dl_task,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,init_dl_rq,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,sugov_iowait_boost,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,sugov_iowait_apply,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,get_next_freq,-13,-13,0,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rate_limit_us_store,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__init_waitqueue_head,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__init_swait_queue_head,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,calc_load_fold_active,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,calc_global_load_tick,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__prepare_to_swait,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cpupri_set,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,sched_get_rd,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,mutex_init_generic,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__init_rwsem,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rt_mutex_base_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__rt_mutex_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rt_mutex_init_proxy_locked,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rt_mutex_proxy_unlock,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,freq_constraints_init,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,nbcon_write_context_set_buf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,data_alloc,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,data_push_tail,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,irq_resend_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,irq_chip_redirect_set_affinity,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,irq_fixup_move_pending,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,default_calc_sets,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_sync_init,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rcu_gpnum_ovf,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_watching_snap_save,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_cblist_init,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_cblist_enqueue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_cblist_flush_enqueue,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_cblist_dequeue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rcu_segcblist_add_len,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rcu_segcblist_inc_len,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_init,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rcu_segcblist_disable,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_enqueue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_entrain,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_extract_done_cbs,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_extract_pend_cbs,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rcu_segcblist_insert_count,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_insert_done_cbs,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_insert_pend_cbs,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_advance,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rcu_segcblist_accelerate,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,swiotlb_bounce,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,stack_trace_consume_entry,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__remove_hrtimer,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,hrtimer_update_next_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__hrtimer_get_next_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__hrtimer_setup,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,hrtimer_forward,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,alarmtimer_enqueue,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,alarm_forward,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,clockevent_delta2ns,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__futex_unqueue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__futex_queue,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__futex_wake_mark,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ftrace_ops_set_global_filter,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ftrace_rec_iter_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ftrace_init_trace_array,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ftrace_reset_array_ops,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__g_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_check_links,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_set_head_page,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_update_meta_page,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ring_buffer_record_on,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ring_buffer_record_off,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ring_buffer_record_enable_cpu,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ring_buffer_record_enable,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ring_buffer_record_disable_cpu,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ring_buffer_record_disable,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_iter_reset,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_inc_iter,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_iter_head_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_advance_iter,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ring_buffer_set_clock,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ring_buffer_set_time_stamp_abs,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tracer_tracing_on,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tracer_tracing_off,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tracer_tracing_disable,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tracer_tracing_enable,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,trace_seq_puts,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,trace_seq_putmem_hex,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,trace_seq_putmem,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,trace_seq_putc,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,trace_print_seq,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ftrace_traceoff,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ftrace_traceon,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,fgraph_init_ops,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,event_file_get,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,event_trigger_count,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,event_trigger_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,set_named_trigger_data,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,event_enable_count_func,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,traceoff_trigger,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,traceoff_count_func,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,traceon_trigger,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,traceon_count_func,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,raw_tp_writable_prog_is_valid_access,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pe_prog_is_valid_access,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,trace_event_dyn_put_ref,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,dynevent_cmd_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,dynevent_arg_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,dynevent_arg_pair_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,traceprobe_finish_parse,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_mark_subprog_exc_cb,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,bpf_mark_reg_unknown_imprecise,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,bpf_mark_reg_not_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_bt_sync_linked_regs,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,map_set_for_each_callback_args,-13,-13,0,"before: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_clear_singular_ids,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mark_reg_unknown,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,assign_scalar_id_before_mov,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,coerce_reg_to_size_sx,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,coerce_subreg_to_size_sx,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,zext_32_to_64,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,reg_bounds_sync,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,find_prev_entry,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,regs_refine_cond_op,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,sync_linked_regs,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mark_ptr_not_null_reg,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,try_match_pkt_pointers,-13,-13,0,before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R9 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__mark_reg_unknown,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,find_good_pkt_pointers,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,release_reference_state,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,scalar32_min_max_add,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,scalar_min_max_add,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__collect_linked_regs,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,maybe_widen_reg,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,mark_reg_invalid,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,invalidate_dynptr,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,release_lock_state,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mark_reg_graph_node,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,set_callee_state,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,coerce_reg_to_size,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,scrub_special_slot,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mark_reg_stack_read,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__update_reg_bounds,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__reg_deduce_bounds,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__update_reg32_bounds,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,scalar32_min_max_sub,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,scalar_min_max_sub,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__bpf_dynptr_write,-13,-13,0,before: R0 invalid mem access 'trusted_ptr_or_null_'; after: R0 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__bpf_strtoull,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,bpf_dynptr_set_rdonly,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,bpf_dynptr_set_null,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_vlog_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_insn_successors,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_live_stack_query_init,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_iter_get_info,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__bpf_lru_list_rotate,-13,-13,0,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__bpf_lru_node_move,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__bpf_lru_node_move_to_free,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_selem_link_storage_nolock,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_opt_hard_wire_dead_code_branches,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_remove_fastcall_spills_fills,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,btf_get,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,btf_set_base_btf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,env_stack_push,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,bpf_stream_stage_commit,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,bpf_stream_stage_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,range_it_remove,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,range_tree_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,btf_field_iter_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,btf_field_iter_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ebpfos_component_gate_init,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ebpfos_step_result_transfer,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ebpfos_effect_scope_set_nowait,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,perf_swevent_start,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,perf_swevent_stop,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_event_set_state,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_event_update_time,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_event_groups_insert,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_event__header_size,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rotate_ctx,-13,-13,0,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,perf_event_itrace_started,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,perf_event__id_header_size,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_mmap_unaccount,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_swevent_del,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_aux_output_flag,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_output_copy,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,perf_output_skip,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,hw_breakpoint_start,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,hw_breakpoint_stop,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,shmem_init_inode,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,lruvec_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,drain_zonestat,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,init_currently_empty_zone,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pcpu_chunk_relocate,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pcpu_chunk_populated,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pcpu_chunk_refresh_hint,-13,-13,0,"before: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pcpu_chunk_depopulated,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pcpu_init_md_blocks,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pcpu_block_update_hint_alloc,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,vma_interval_tree_insert,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,anon_vma_interval_tree_insert,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,anon_vma_interval_tree_remove,-13,-13,0,"before: R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,list_lru_isolate_move,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,list_lru_isolate,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,workingset_age_nonresident,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tlb_gather_mmu_fullmm,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,anon_vma_ctor,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insert_vmap_area,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,free_vmap_area_rb_augment_cb_propagate,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,unlink_file_vma_batch_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,add_page_to_zone_llist,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,zone_set_pageset_high_and_batch,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,zone_pcp_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__rcu_free_sheaf_prepare,-13,-13,0,before: R0 invalid mem access 'trusted_ptr_or_null_'; after: R0 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,cdev_set_parent,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,bprm_stack_limits,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,account_pipe_buffers,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,complete_getname,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,path_check_mount,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__put_unused_fd,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,file_close_fd_locked,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mnt_add_to_ns,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mnt_set_mountpoint,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,make_visible,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,count_mounts,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,attach_mnt,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,simple_offset_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,transfer_propagation,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,umount_one,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mnt_idmap_get,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pagemap_scan_test_walk,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pagemap_scan_output,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,init_once.15498,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,proc_set_size,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,setup_sysctl_set,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,devpts_reconfigure,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,sg_miter_get_next_page,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__sg_page_iter_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,sg_miter_start,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,__sg_page_iter_start,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__sg_page_iter_dma_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,llist_del_first_this,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,llist_del_first,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__kfifo_skip_r,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__kfifo_in_r,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__kfifo_in,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__kfifo_dma_in_finish_r,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rhashtable_walk_peek,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__rhashtable_walk_find_next,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rhashtable_walk_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,inflate_fast,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,zlib_updatewindow,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,zlib_inflateIncomp,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ZSTD_copyDDictParameters,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ZSTD_initDCtx_internal,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ZSTD_copyDCtx,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ZSTD_decompressBegin_usingDDict,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ZSTD_decompressBegin,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ZSTD_resetDStream,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ZSTD_DCtx_setMaxWindowSize,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ZSTD_DCtx_setFormat,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,ZSTD_DCtx_setParameter,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,dec_vli,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,crc32_validate,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,xz_dec_reset,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xz_dec_lzma2_run,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,lzma_main,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,lzma_len,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xz_dec_bcj_run,-13,-13,0,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xz_dec_bcj_reset,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,vgacon_save_screen,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,acpi_get_resource_memory,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,acpi_dev_resource_memory,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,acpi_dev_resource_io,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,acpi_dev_ioresource_flags,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,acpi_dev_resource_ext_address_space,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,acpi_decode_space,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,acpi_ev_get_gpe_device,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,acpi_ns_find_ini_methods,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,acpi_ns_get_internal_name_length,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,acpi_rs_get_resource_source,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,acpi_tb_init_table_descriptor,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,acpi_processor_setup_cpuidle_dev,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,card_remove,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tty_standard_install,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tty_init_termios,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,echo_char,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,canon_copy_from_read_buf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,copy_from_read_buf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tty_buffer_set_limit,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tty_port_link_wq,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tty_port_link_device,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,tty_port_install,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__init_ldsem,-13,0,1,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,pty_remove,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,gotoxy,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,vc_setGx,-13,-13,0,"before: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rgb_foreground,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,rgb_background,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,uart_update_timeout,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mem32_serial_out,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mem16_serial_out,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mem_serial_out,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__device_links_queue_sync_state,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,klist_class_dev_get,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,devres_node_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,devres_set_node_dbginfo,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ps2_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,input_handle_abs_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,input_set_timestamp,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,input_default_setkeycode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,input_mt_get_slot_by_key,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,input_mt_assign_slots,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,input_dev_poller_finalize,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,atkbd_set_force_release,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,psmouse_set_int_attr,-13,-13,0,"before: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cortron_detect,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,alps_process_bitmap,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,move_trip_to_sorted_list,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,thermal_thresholds_init,-13,0,1,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: ",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__resolve_freq,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,cpufreq_generic_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cpufreq_frequency_table_verify,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,cpufreq_frequency_table_cpuinfo,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,gov_attr_set_init,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,amd_pstate_update_min_max_limit,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,intel_pstate_update_perf_limits,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,intel_pstate_cpu_exit,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ladder_enable_device,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ladder_select_state,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,ladder_reflect,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,hidinput_setkeycode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,freader_init_from_mem,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,klist_iter_init_node,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,klist_iter_init,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,klist_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_ascend,-13,-13,0,before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R9 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_find_child,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mtree_range_walk,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_empty_area_rev,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_empty_area,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_skip_node,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_prev_setup,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_prev_slot,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_prev_node,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_walk,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_next_setup,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_next_slot,-13,-13,0,"before: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_next_node,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,mas_pause,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_find_rev_setup,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_find_range,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,mas_find,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,plist_add,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,plist_del,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,radix_tree_next_chunk,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+retained_root,radix_tree_iter_resume,0,0,0,before: ; after: ,results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,radix_tree_node_ctor,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_replace_node_rcu,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_replace_node,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_insert_color,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_erase_linked,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,rb_erase,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,seq_buf_puts,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,seq_buf_putc,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,seq_buf_putmem,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,seq_buf_putmem_hex,-13,-13,0,before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R9 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,timerqueue_linked_add,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,timerqueue_del,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,timerqueue_add,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xas_load,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xas_start,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xas_pause,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xas_find_marked,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xas_find_conflict,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,xas_find,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__xas_prev,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__xas_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_is_nop,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_prefixes,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_opcode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_modrm,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_sib,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_displacement,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_immediate,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__get_immptr,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__get_immv32,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,__get_immv,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+nullable_root,insn_get_length,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/after/verdicts.json
+census,fpstate_reset,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,sighand_ctor,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,__kthread_init_worker,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,ns_tree_node_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,ns_tree_root_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,init_rt_rq,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,__init_waitqueue_head,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,__init_swait_queue_head,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,freq_constraints_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,rcu_sync_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,rcu_cblist_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,rcu_segcblist_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,ftrace_init_trace_array,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,ebpfos_component_gate_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,init_once.15498,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,ZSTD_decompressBegin,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,__init_ldsem,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+census,thermal_thresholds_init,0,1,1,Changed arguments; complete use proof selects only scalar/NULL/address observations and links inside one source record,results/p-self-record-contracts-20261021/census-v2.tsv
+unchanged_original_code,ZSTD_decompressBegin,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,__init_ldsem,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,__init_swait_queue_head,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,__init_waitqueue_head,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,__kthread_init_worker,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,ebpfos_component_gate_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,fpstate_reset,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,freq_constraints_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,ftrace_init_trace_array,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,init_once.15498,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,init_rt_rq,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,ns_tree_node_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,ns_tree_root_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,rcu_cblist_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,rcu_segcblist_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,rcu_sync_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,sighand_ctor,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+unchanged_original_code,thermal_thresholds_init,same instructions,same executable sections,0,llvm-diff and every executable ELF section equal; only checked ABI metadata changes,results/p-self-record-contracts-20261021/unit-code-comparison.json
+strict_summary,before,,0,,18 matched standalone roots; separate L1 image,results/p-self-record-contracts-20261021
+strict_root_before,fpstate_reset,,-13,,"rc=0 means actual load; R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,sighand_ctor,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,__kthread_init_worker,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,ns_tree_node_init,,-13,,"rc=0 means actual load; R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,ns_tree_root_init,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,init_rt_rq,,-22,,rc=0 means actual load; kernel btf_id 33060 is not a function,results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,__init_waitqueue_head,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,__init_swait_queue_head,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,freq_constraints_init,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,rcu_sync_init,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,rcu_cblist_init,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,rcu_segcblist_init,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,ftrace_init_trace_array,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,ebpfos_component_gate_init,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,init_once.15498,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,ZSTD_decompressBegin,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,__init_ldsem,,-13,,rc=0 means actual load; R1 invalid mem access 'trusted_ptr_or_null_',results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_root_before,thermal_thresholds_init,,-13,,"rc=0 means actual load; R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-self-record-contracts-20261021/strict-before/verdicts.json
+strict_summary,after,,17,,18 matched standalone roots; separate L1 image,results/p-self-record-contracts-20261021
+strict_root_after,fpstate_reset,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,sighand_ctor,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,__kthread_init_worker,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,ns_tree_node_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,ns_tree_root_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,init_rt_rq,,-22,,rc=0 means actual load; kernel btf_id 33060 is not a function,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,__init_waitqueue_head,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,__init_swait_queue_head,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,freq_constraints_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,rcu_sync_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,rcu_cblist_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,rcu_segcblist_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,ftrace_init_trace_array,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,ebpfos_component_gate_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,init_once.15498,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,ZSTD_decompressBegin,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,__init_ldsem,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+strict_root_after,thermal_thresholds_init,,0,,rc=0 means actual load; ,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+private_graph_canonical_before,ZSTD_decompressBegin,,0,,"{""load_only"": true, ""object_bytes"": 95960, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,ZSTD_decompressBegin,,0,,"{""load_only"": true, ""object_bytes"": 95960, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,ZSTD_decompressBegin,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 95960, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,ZSTD_decompressBegin,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 95960, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,__init_ldsem,,0,,"{""load_only"": true, ""object_bytes"": 48, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,__init_ldsem,,0,,"{""load_only"": true, ""object_bytes"": 48, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,__init_ldsem,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 48, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,__init_ldsem,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 48, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,__init_swait_queue_head,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,__init_swait_queue_head,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,__init_swait_queue_head,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,__init_swait_queue_head,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,__init_waitqueue_head,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,__init_waitqueue_head,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,__init_waitqueue_head,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,__init_waitqueue_head,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,__kthread_init_worker,,0,,"{""load_only"": true, ""object_bytes"": 56, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,__kthread_init_worker,,0,,"{""load_only"": true, ""object_bytes"": 56, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,__kthread_init_worker,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 56, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,__kthread_init_worker,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 56, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,ebpfos_component_gate_init,,0,,"{""load_only"": true, ""object_bytes"": 32, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,ebpfos_component_gate_init,,0,,"{""load_only"": true, ""object_bytes"": 32, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,ebpfos_component_gate_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 32, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,ebpfos_component_gate_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 32, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,fpstate_reset,,0,,"{""load_only"": true, ""object_bytes"": 4224, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,fpstate_reset,,0,,"{""load_only"": true, ""object_bytes"": 4224, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,fpstate_reset,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 4224, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,fpstate_reset,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 4224, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,freq_constraints_init,,0,,"{""load_only"": true, ""object_bytes"": 160, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,freq_constraints_init,,0,,"{""load_only"": true, ""object_bytes"": 160, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,freq_constraints_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 160, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,freq_constraints_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 160, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,ftrace_init_trace_array,,0,,"{""load_only"": true, ""object_bytes"": 592, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,ftrace_init_trace_array,,0,,"{""load_only"": true, ""object_bytes"": 592, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,ftrace_init_trace_array,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 592, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,ftrace_init_trace_array,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 592, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,init_once.15498,,0,,"{""load_only"": true, ""object_bytes"": 576, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,init_once.15498,,0,,"{""load_only"": true, ""object_bytes"": 576, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,init_once.15498,,0,,"{""expected_binding_refusal"": false, ""object_bytes"": 576, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,init_once.15498,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 576, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,init_rt_rq,,0,,"{""load_only"": true, ""object_bytes"": 1664, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,init_rt_rq,,0,,"{""load_only"": true, ""object_bytes"": 1664, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,init_rt_rq,,0,,"{""expected_binding_refusal"": false, ""object_bytes"": 1664, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,init_rt_rq,,0,,"{""expected_binding_refusal"": true, ""object_bytes"": 1664, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,ns_tree_node_init,,0,,"{""load_only"": true, ""object_bytes"": 40, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,ns_tree_node_init,,0,,"{""load_only"": true, ""object_bytes"": 40, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,ns_tree_node_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 40, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,ns_tree_node_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 40, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,ns_tree_root_init,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,ns_tree_root_init,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,ns_tree_root_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,ns_tree_root_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,rcu_cblist_init,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,rcu_cblist_init,,0,,"{""load_only"": true, ""object_bytes"": 24, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,rcu_cblist_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,rcu_cblist_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 24, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,rcu_segcblist_init,,0,,"{""load_only"": true, ""object_bytes"": 120, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,rcu_segcblist_init,,0,,"{""load_only"": true, ""object_bytes"": 120, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,rcu_segcblist_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 120, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,rcu_segcblist_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 120, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,rcu_sync_init,,0,,"{""load_only"": true, ""object_bytes"": 48, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,rcu_sync_init,,0,,"{""load_only"": true, ""object_bytes"": 48, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,rcu_sync_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 48, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,rcu_sync_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 48, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,sighand_ctor,,0,,"{""load_only"": true, ""object_bytes"": 2080, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,sighand_ctor,,0,,"{""load_only"": true, ""object_bytes"": 2080, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,sighand_ctor,,0,,"{""expected_binding_refusal"": false, ""object_bytes"": 2080, ""rc"": 6}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,sighand_ctor,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 2080, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_before,thermal_thresholds_init,,0,,"{""load_only"": true, ""object_bytes"": 992, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_canonical_after,thermal_thresholds_init,,0,,"{""load_only"": true, ""object_bytes"": 992, ""rc"": 0}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_before,thermal_thresholds_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 992, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+private_graph_l1_after,thermal_thresholds_init,,256,,"{""internal_pointer_slots_normalized"": true, ""object_bytes"": 992, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-self-record-contracts-20261021/graph-summary.json
+differential,strict_l1_unique_inputs,0,4352,4352,17 original functions x256 complete-object byte patterns; original native Linux runs separately; every return and logical byte equal after private address normalization,results/p-self-record-contracts-20261021/graph-summary.json
+differential,before_bpf_cases,,3840,,15 previously callable private forms match original native oracle; independent global-entry refusals remain in baseline,results/p-self-record-contracts-20261021/graph-summary.json
+differential,after_bpf_cases,,4352,,17 corrected private forms match; total BPF/native comparisons 8192,results/p-self-record-contracts-20261021/graph-summary.json
+native_original,ZSTD_decompressBegin,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/ZSTD_decompressBegin/original-unchanged.log
+native_original,__init_ldsem,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/__init_ldsem/original-unchanged.log
+native_original,__init_swait_queue_head,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/__init_swait_queue_head/original-unchanged.log
+native_original,__init_waitqueue_head,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/__init_waitqueue_head/original-unchanged.log
+native_original,__kthread_init_worker,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/__kthread_init_worker/original-unchanged.log
+native_original,ebpfos_component_gate_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/ebpfos_component_gate_init/original-unchanged.log
+native_original,fpstate_reset,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/fpstate_reset/original-unchanged.log
+native_original,freq_constraints_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/freq_constraints_init/original-unchanged.log
+native_original,ftrace_init_trace_array,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/ftrace_init_trace_array/original-unchanged.log
+native_original,init_once.15498,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/init_once.15498/original-unchanged.log
+native_original,init_rt_rq,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/init_rt_rq/original-unchanged.log
+native_original,ns_tree_node_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/ns_tree_node_init/original-unchanged.log
+native_original,ns_tree_root_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/ns_tree_root_init/original-unchanged.log
+native_original,rcu_cblist_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/rcu_cblist_init/original-unchanged.log
+native_original,rcu_segcblist_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/rcu_segcblist_init/original-unchanged.log
+native_original,rcu_sync_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/rcu_sync_init/original-unchanged.log
+native_original,sighand_ctor,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/sighand_ctor/original-unchanged.log
+native_original,thermal_thresholds_init,original canonical IR,llvm-diff equal,0,No handwritten function replacement; original globals retain exact initializers; private state supplies no live kernel lifetime/context,results/p-self-record-contracts-20261021/graphs/thermal_thresholds_init/original-unchanged.log
+open_binding,init_rt_rq,trusted nullable refusal,kernel btf_id 33060 is not a function,,Canonical admission only; strict image needs matching bit64 single-instruction KOperation binding; no compiled execution credit,results/p-self-record-contracts-20261021/strict-after/verdicts.json
+executor_limitation,canonical_syscall_test_run,,-524,,"All loaded canonical private fixtures refuse syscall test-run, including functions without iterators; final canonical fixtures are load-only. This narrows prior attribution to iterators. Native and strict L1 execute separately.",results/p-self-record-contracts-20261021/initial-graph-canonical/
+observation_correction,ns_tree_node_init,address word differs across allocations,source parent/color word normalized,,"Initial 256 results differ only in raw self-address at offset 0; final schema observes ns_node.__rb_parent_color as object/offset, preserving all other bytes",results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,ZSTD_decompressBegin,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,__init_ldsem,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,__init_swait_queue_head,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,__init_waitqueue_head,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,__kthread_init_worker,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,ebpfos_component_gate_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,fpstate_reset,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,freq_constraints_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,ftrace_init_trace_array,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,init_once.15498,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,ns_tree_node_init,,256,,Differing aligned word offsets [0]; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,ns_tree_root_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,rcu_cblist_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,rcu_segcblist_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,rcu_sync_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,sighand_ctor,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+initial_observation,thermal_thresholds_init,,0,,Differing aligned word offsets []; initial incorrect observation is not claimed as a matching differential,results/p-self-record-contracts-20261021/raw-observation-differences.json
+writer_controls,controls,,73,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,bounded_writer_profiles,,19,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,before_profiles,,15,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,unchanged_profiles,,54,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,source_bodies_unchanged,,70,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,typed_caller_store_exposed,,3,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,idempotent,,1,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+writer_controls,llvm_pointer_facts_added,,0,,"Includes 17 same-record controls; 4 additional profiles, 2 already handled and 11 conservatively excluded",results/p-self-record-contracts-20261021/writer-controls-final/summary.json
+type_controls,existing,43,43,0,Normal BTF/packet pipeline retains existing exclusions and unobserved inputs,results/p-self-record-contracts-20261021/final-types-controls.log
+representation_controls,controls,,17,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,inferred_readers_recovered,,3,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,bounded_writers_recovered,,7,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,source_bodies_unchanged,,17,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,normal_pipeline_cases,,3,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,idempotent,,True,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,shared_plugin_cases,,20,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+representation_controls,llvm_pointer_facts_added,,0,,Includes 20 mixed-plugin cases,results/p-self-record-contracts-20261021/final-representation-controls/summary.json
+final_artifacts,final-fixture-comparison.json,,36,,Current ELFs equal actual executed/loaded KVM files; differential layouts and input requests equal,results/p-self-record-contracts-20261021/final-fixture-comparison.json
+final_artifacts,final-strict-comparison.json,,36,,Current ELFs equal actual executed/loaded KVM files; differential layouts and input requests equal,results/p-self-record-contracts-20261021/final-strict-comparison.json
+receipt_reuse,before,,416,,416 exact ELF/field-table receipts reused; 25 fresh canonical KVM loads,results/p-self-record-contracts-20261021/verify.log
+receipt_reuse,after,,440,,440 exact ELF/field-table receipts reused including executed pilot; 1 fresh canonical KVM load,results/p-self-record-contracts-20261021/verify.log
+toolchain,clang,,0,,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin",results/p-self-record-contracts-20261021/toolchain.json
+toolchain,llvm,,0,,18.1.3,results/p-self-record-contracts-20261021/toolchain.json
+toolchain,custom-bpf-codegen,,2,,unsupported codegen argument: --version,results/p-self-record-contracts-20261021/toolchain.json
+toolchain,libbpf_static_archive,,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a,,Actual differential runner archive,results/p-self-record-contracts-20261021/graph-runner-command.json
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,Canonical source/image runs separately from strict L1; syscall KVM fixtures only,results/p-self-record-contracts-20261021/graph-native/serial.log
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,Canonical source/image runs separately from strict L1; syscall KVM fixtures only,results/p-self-record-contracts-20261021/graph-canonical/serial.log
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,Canonical source/image runs separately from strict L1; syscall KVM fixtures only,results/p-self-record-contracts-20261021/graph-l1/serial.log
+kernel_limitation,canonical_subprogram_budget,,2048 vs upstream v7.1.8 256,,"Existing canonical-image divergence, unchanged here; coverage headline is not upstream-stock whole-image admission",experiments/wk-whole-kernel/run.py
+withdrawn_prototype,required_typed_objects,,227,unmeasured,247 parameter candidates among 323; no product change or full-image measurement,results/p-required-object-contracts-20261021/v2-census.tsv
+withdrawn_pilot,canonical,10,0,,No program loads; first form has invalid trusted+nonnull tag combination; corrected trusted-only form exposes missing typed producers; not retained,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,rcu_cblist_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,thermal_thresholds_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,ns_tree_root_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,ns_tree_node_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,__init_waitqueue_head,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,perf_aux_output_flag,,-13, ,R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,sighand_ctor,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,rt_mutex_proxy_unlock,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,rcu_cblist_dequeue,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot_canonical,perf_swevent_del,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-canonical/verdicts.json
+withdrawn_pilot,l1,10,0,,No program loads; first form has invalid trusted+nonnull tag combination; corrected trusted-only form exposes missing typed producers; not retained,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,rcu_cblist_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,thermal_thresholds_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,ns_tree_root_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,ns_tree_node_init,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,__init_waitqueue_head,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,perf_aux_output_flag,,-13, ,R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,sighand_ctor,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,rt_mutex_proxy_unlock,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,rcu_cblist_dequeue,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot_l1,perf_swevent_del,,-22, ,arg#0 has invalid combination of tags,results/p-required-object-contracts-20261021/pilot-l1/verdicts.json
+withdrawn_pilot-v2,canonical,10,0,,No program loads; first form has invalid trusted+nonnull tag combination; corrected trusted-only form exposes missing typed producers; not retained,results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,rcu_cblist_init,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,thermal_thresholds_init,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,ns_tree_root_init,,-13, ,,results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,ns_tree_node_init,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,__init_waitqueue_head,,-13, ,,results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,perf_aux_output_flag,,-13, ,R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,sighand_ctor,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,rt_mutex_proxy_unlock,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,rcu_cblist_dequeue,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2_canonical,perf_swevent_del,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-canonical/verdicts.json
+withdrawn_pilot-v2,l1,10,0,,No program loads; first form has invalid trusted+nonnull tag combination; corrected trusted-only form exposes missing typed producers; not retained,results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,rcu_cblist_init,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,thermal_thresholds_init,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,ns_tree_root_init,,-13, ,,results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,ns_tree_node_init,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,__init_waitqueue_head,,-13, ,,results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,perf_aux_output_flag,,-13, ,R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,sighand_ctor,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,rt_mutex_proxy_unlock,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,rcu_cblist_dequeue,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+withdrawn_pilot-v2_l1,perf_swevent_del,,-13, ,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-object-contracts-20261021/pilot-v2-l1/verdicts.json
+census,read_only_instruction_order,,323,,C++ sorted current nullable class by original IR body size; diagnostic metadata addresses are not source identity,results/p-nullable-census-20261021/census.tsv

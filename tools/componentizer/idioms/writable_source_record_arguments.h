@@ -345,6 +345,13 @@ static inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::D
         // this grants no pointer capability, atomic access or owned/RCU slot.
         return scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
             argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
+      },
+      [&](uint64_t offset,uint64_t bytes) {
+        // A closed in-object link stays within the same allocation and cannot
+        // extend its lifetime. Every use and target remains source-checked;
+        // loaded pointers, external values and owned slots still fail.
+        return scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
+            argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
       });
 }
 // A source container_of view may extend beyond its declared member pointee.

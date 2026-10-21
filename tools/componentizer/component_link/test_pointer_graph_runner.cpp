@@ -16,7 +16,7 @@ extern "C" int packet(void *);
 #include <vector>
 #include <fstream>
 #include <string>
-struct Object {unsigned long offset,bytes,fill;};
+struct Object {unsigned long offset,bytes,fill;int input=-1;};
 #ifndef NATIVE_ORACLE
 static int diagnostic(libbpf_print_level,const char *format,va_list args) {
   return std::vfprintf(stderr,format,args);
@@ -33,6 +33,11 @@ int main(int argc,char **argv) {
   while(layout>>kind) {
     if(kind=="state")layout>>stateBytes>>header>>objectsCount;
     else if(kind=="object") {Object object{};layout>>object.offset>>object.bytes>>object.fill;objects.push_back(object);}
+    else if(kind=="fill_word") {
+      unsigned index=0,input=0;layout>>index>>input;
+      if(index>=objects.size() || input>=5)return 3;
+      objects[index].input=int(input);
+    }
     else if(kind=="result_pointer") {unsigned value=0;layout>>value;pointerResult=value;}
     else if(kind=="pointer") {unsigned long offset=0;layout>>offset;pointers.push_back(offset);}
     else return 3;
@@ -59,7 +64,7 @@ int main(int argc,char **argv) {
   while(std::fscanf(requests,"%lu %lu %lu %lu %lu",&state[0],&state[1],&state[2],&state[3],&state[4])==5) {
     std::memset(state.data()+5,0,stateBytes-40);
     auto *bytes=reinterpret_cast<unsigned char *>(state.data())+header;
-    for(auto object:objects)std::memset(bytes+object.offset,object.fill,object.bytes);
+    for(auto object:objects)std::memset(bytes+object.offset,object.input<0 ? object.fill : state[object.input]&255,object.bytes);
 #ifdef NATIVE_ORACLE
     std::memcpy(io,state.data(),stateBytes);if(packet(nullptr))return 10;std::memcpy(state.data(),io,stateBytes);
 #else

@@ -121,13 +121,18 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
                                     PointerSpan pointerSpan,ForwardView forwardView,NullSlotSpan nullSlotSpan,
                                     bool optional=false,
                                     std::function<bool(llvm::Value *)> defaultObject={},
-                                    std::function<bool(uint64_t,uint64_t)> numericRepresentationSpan={}) {
+                                    std::function<bool(uint64_t,uint64_t)> numericRepresentationSpan={},
+                                    std::function<bool(uint64_t,uint64_t)> sameObjectPointerSpan={}) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
   SmallVector<std::pair<Value *, WriterOffsets>, 16> pending{{&argument, {}}};
   DenseMap<Value *, WriterOffsets> seen;
   bool writes = false;
+  auto linkSpan=[&](uint64_t offset,uint64_t bytes) {
+    return pointerSpan(offset,bytes) ||
+        (sameObjectPointerSpan && sameObjectPointerSpan(offset,bytes));
+  };
   auto scalarInterval=[&](WriterOffsets range,uint64_t bytes,Value *address) {
     if(range.low<0 || range.high<range.low || !bytes ||
         uint64_t(range.high)>UINT64_MAX-bytes)return false;
@@ -336,9 +341,9 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
                 !__builtin_add_overflow(target.high,root->second.low,&target.high) &&
                 !__builtin_add_overflow(origin.low,root->second.low,&origin.low) &&
                 !__builtin_add_overflow(origin.high,root->second.low,&origin.high) &&
-                writerPointerSlots(target,store->getPointerOperand(),width,layout,pointerSpan) &&
+                writerPointerSlots(target,store->getPointerOperand(),width,layout,linkSpan) &&
                 ((origin.low==origin.high && origin.low>=0 && scalarSpan(origin.low,1)) ||
-                 writerPointerSlots(origin,store->getValueOperand(),width,layout,pointerSpan))) {
+                 writerPointerSlots(origin,store->getValueOperand(),width,layout,linkSpan))) {
               // Every source target is inside this same object, including
               // bounded array selections. Preserve the address, index and
               // original store: no external reference or lifetime is gained.

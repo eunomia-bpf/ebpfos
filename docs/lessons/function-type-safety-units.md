@@ -224,6 +224,7 @@ compiler actually accepts that counterexample. The repaired argument-origin
 walk refuses it and leaves the valid native constructor object byte-identical.
 This supplies no ownership proof; the owner still establishes the table and
 view lifetime.
+The [P record-link replay](../../experiments/p-asm-files/self-record-contracts-20261021/analysis.md) reuses a bounded-memory interface only after proving every stored address stays inside the same complete source record, with no external pointer, owned slot or later dereference. Preserve the stores and caller checks; merely strengthening a typed parameter supplies no typed producer. Declare integer address observations as well as pointer fields when comparing private records across separate native and eBPF allocations.
 
 The [BTF projection follow-up](../../experiments/pp-process-versions/projection-analysis.md)
 exposes a second declaration-walk trap: stripping every derived debug type

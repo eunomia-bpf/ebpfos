@@ -13,6 +13,7 @@
 #include <llvm/Support/SourceMgr.h>
 #include <fstream>
 #include <sstream>
+#include <set>
 using namespace llvm;
 static DIType *strip(DIType *type) {
   while(auto *d=dyn_cast_or_null<DIDerivedType>(type)) {
@@ -44,6 +45,29 @@ static std::pair<uint64_t,DIType *> field(const Object &object,StringRef path) {
     offset+=found->getOffsetInBits()/8;type=found->getBaseType();
   }
   return {offset,strip(type)};
+}
+// Observe declared pointer representations, without following their targets.
+// Only private object/offset values are normalized by the separate runners.
+static void pointerSlots(DIType *type,uint64_t offset,uint64_t extent,
+                         std::set<uint64_t> &slots,unsigned depth=0) {
+  type=strip(type);if(!type || depth>32 || offset>=extent)return;
+  if(auto *pointer=dyn_cast<DIDerivedType>(type)) {
+    if(pointer->getTag()==dwarf::DW_TAG_pointer_type && pointer->getSizeInBits()==64 && extent-offset>=8)slots.insert(offset);
+    return;
+  }
+  auto *record=dyn_cast<DICompositeType>(type);if(!record || record->isForwardDecl())return;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=record->getBaseType();uint64_t bits=element ? element->getSizeInBits():0;
+    if(bits && !(bits%8))for(uint64_t i=0;i<record->getSizeInBits()/bits;++i) {
+      if(i>(extent-offset)/(bits/8))break;
+      pointerSlots(element,offset+i*(bits/8),extent,slots,depth+1);
+    }
+  } else if(record->getTag()==dwarf::DW_TAG_structure_type || record->getTag()==dwarf::DW_TAG_union_type)
+    for(DINode *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
+      if(member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember() &&
+          !member->isBitField() && !(member->getOffsetInBits()%8) &&
+          member->getOffsetInBits()/8<extent-offset)
+        pointerSlots(member->getBaseType(),offset+member->getOffsetInBits()/8,extent,slots,depth+1);
 }
 int main(int argc,char **argv) {
   if(argc!=7)return 2;
@@ -111,6 +135,10 @@ int main(int argc,char **argv) {
   std::ofstream layout(argv[6]);layout<<"state "<<header+storage<<' '<<header<<' '<<objects.size()<<'\n';
   for(unsigned i=0;i<objects.size();++i) {
     const auto &o=objects[i];layout<<"object "<<o.offset<<' '<<o.bytes<<' '<<o.fill<<'\n';
+    if(auto input=(*descriptions)[i].getAsObject()->getInteger("fill_word")) {
+      if(*input<0 || *input>=5)return 8;
+      layout<<"fill_word "<<i<<' '<<*input<<'\n';
+    }
     builder.CreateStore(builder.CreatePtrToInt(address(i),word),builder.CreateInBoundsGEP(state,io,{builder.getInt32(0),builder.getInt32(2),builder.getInt32(i)}));
   }
   auto locate=[&](const json::Object &o)->std::tuple<unsigned,uint64_t,unsigned> {
@@ -119,6 +147,12 @@ int main(int argc,char **argv) {
     if(!bytes || bytes>8 || object>=objects.size() || offset>=objects[object].bytes || bytes>objects[object].bytes-offset)report_fatal_error("graph field outside allocation");
     return {object,offset,bytes};
   };
+  std::set<uint64_t> observed;
+  for(unsigned i=0;i<objects.size();++i)
+    if((*descriptions)[i].getAsObject()->getBoolean("observe_pointers").value_or(false)) {
+      std::set<uint64_t> slots;pointerSlots(objects[i].type,0,objects[i].bytes,slots);
+      for(uint64_t offset:slots)observed.insert(objects[i].offset+offset);
+    }
   if(auto *set=schema->getArray("set"))for(auto &entry:*set) {
     auto *o=entry.getAsObject();auto [object,offset,bytes]=locate(*o);Value *bits=value(*o->get("value"));
     if(bits->getType()->isPointerTy())bits=builder.CreatePtrToInt(bits,word);
@@ -127,8 +161,19 @@ int main(int argc,char **argv) {
   if(auto *links=schema->getArray("links"))for(auto &entry:*links) {
     auto *o=entry.getAsObject();auto [object,offset,bytes]=locate(*o);if(bytes!=8)return 9;
     Value *target=value(*o->get("value"));if(!target->getType()->isPointerTy())return 9;
-    builder.CreateAlignedStore(target,address(object,offset),Align(1));layout<<"pointer "<<objects[object].offset+offset<<'\n';
+    builder.CreateAlignedStore(target,address(object,offset),Align(1));observed.insert(objects[object].offset+offset);
   }
+  for(unsigned i=0;i<objects.size();++i)
+    if(auto *words=(*descriptions)[i].getAsObject()->getArray("observe_words"))
+      for(const auto &entry:*words) {
+        auto name=entry.getAsString();if(!name)return 9;
+        auto [offset,type]=field(objects[i],*name);
+        auto *number=dyn_cast_or_null<DIBasicType>(type);
+        if(!number || number->getSizeInBits()!=64 || offset>=objects[i].bytes ||
+            objects[i].bytes-offset<8)return 9;
+        observed.insert(objects[i].offset+offset);
+      }
+  for(uint64_t offset:observed)layout<<"pointer "<<offset<<'\n';
   if(auto *payloads=schema->getArray("payload"))for(auto &entry:*payloads) {
     auto *o=entry.getAsObject();unsigned object=o->getInteger("object").value();Value *offset=value(*o->get("offset"));
     Value *target=builder.CreateInBoundsGEP(builder.getInt8Ty(),address(object),offset);
