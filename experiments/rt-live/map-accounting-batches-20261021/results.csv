@@ -1,0 +1,68 @@
+check,value,unit,evidence
+htab_map_mem_usage,emit: missing_compiled_dependency,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+ringbuf_map_mem_usage,native-entry: no_entry_trace_site,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+bpf_struct_ops_map_mem_usage,emitted,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+queue_stack_map_mem_usage,native-entry: no_entry_trace_site,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+__init_waitqueue_head,emitted,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+bpf_map_offload_map_mem_usage,native-entry: no_entry_trace_site,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+__init_swait_queue_head,emitted,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_is_null,emitted,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_is_rdonly,emitted,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_size,emitted,preparation_status;refused_functions_not_published,results/rt-map-accounting-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/commands.jsonl.gz
+command_2_link,7,active_bindings,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/commands.jsonl.gz
+command_7_rollback,7,active_bindings,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/commands.jsonl.gz
+map_accounting_cases,64,per_execution;hash_queue_stack_ring;original_descriptor_closed,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/native/maps.csv.gz
+pipe_child_exchanges,64,per_execution;empty_poll_readiness_reply_and_drained_child,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/native/maps.csv.gz
+pipe_words_checked,2048,per_execution;ordered_256_byte_messages,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/native/maps.csv.gz
+dynamic_pointer_cases,50,per_execution;40_valid_local_buffers;10_EINVAL_null_descriptors;zero_one_16_32_byte_extents,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/native/queries.csv.gz
+maps_first,128,native_matching_cases,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/maps-first.csv.gz
+queries_first,50,native_matching_cases,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/queries-first.csv.gz
+maps_restored,128,native_matching_cases,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/maps-restored.csv.gz
+queries_restored,50,native_matching_cases,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/queries-restored.csv.gz
+__init_swait_queue_head,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+__init_waitqueue_head,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+bpf_dynptr_is_rdonly,100,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+bpf_dynptr_size,100,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+bpf_struct_ops_map_mem_usage,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts.csv.gz
+command_4_bpf_dynptr_is_rdonly,50,actual_workload_entry_calls,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts-pid.csv.gz
+command_4_bpf_dynptr_size,50,actual_workload_entry_calls,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts-pid.csv.gz
+command_9_bpf_dynptr_is_rdonly,50,actual_workload_entry_calls,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts-pid.csv.gz
+command_9_bpf_dynptr_size,50,actual_workload_entry_calls,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,7,descriptors,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/link-journal.csv.gz
+bpf_struct_ops_map_mem_usage,51,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/candidate5.verifier.gz
+__init_waitqueue_head,17,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/candidate7.verifier.gz
+__init_swait_queue_head,18,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/candidate9.verifier.gz
+bpf_dynptr_is_rdonly,26,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/candidate11.verifier.gz
+bpf_dynptr_size,35,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/session-0/candidate13.verifier.gz
+final_native_comparisons,7,separate_native_matching_files,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/compiled/version.gz
+earlier_admission_native_comparisons,5,before_adding_three_live_queries,results/rt-map-accounting-batches-20261021-01/admission-guest-checked/differential.json.gz
+__init_swait_queue_head,0,earlier_batch_actual_calls;admission_only,results/rt-map-accounting-batches-20261021-01/admission-guest-checked/compiled/session-0/call-counts.csv.gz
+__init_waitqueue_head,0,earlier_batch_actual_calls;admission_only,results/rt-map-accounting-batches-20261021-01/admission-guest-checked/compiled/session-0/call-counts.csv.gz
+bpf_struct_ops_map_mem_usage,0,earlier_batch_actual_calls;admission_only,results/rt-map-accounting-batches-20261021-01/admission-guest-checked/compiled/session-0/call-counts.csv.gz
+client_format_build_failure,1,host_build_failure;fixed_uint64_printing_before_KVM,results/rt-map-accounting-batches-20261021-01/format-map-driver-build-command.json.gz
+htab_map_mem_usage,emit: missing_compiled_dependency,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/initial-prepare/functions.json.gz
+ringbuf_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/initial-prepare/functions.json.gz
+bpf_struct_ops_map_mem_usage,emitted,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/initial-prepare/functions.json.gz
+htab_map_mem_usage,emit: missing_compiled_dependency,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/accounting-prepare/functions.json.gz
+ringbuf_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/accounting-prepare/functions.json.gz
+bpf_struct_ops_map_mem_usage,emitted,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/accounting-prepare/functions.json.gz
+queue_stack_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/accounting-prepare/functions.json.gz
+bpf_map_offload_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/accounting-prepare/functions.json.gz
+htab_map_mem_usage,emit: missing_compiled_dependency,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+ringbuf_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+bpf_struct_ops_map_mem_usage,emitted,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+queue_stack_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+__init_waitqueue_head,emitted,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+bpf_map_offload_map_mem_usage,native-entry: no_entry_trace_site,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+__init_swait_queue_head,emitted,earlier_scoped_preparation,results/rt-map-accounting-batches-20261021-01/wait-prepare/functions.json.gz
+stack_buffer_client_rejection,1,failed_native_boot;map_value_buffer_passes_with_unchanged_verifier,results/rt-map-accounting-batches-20261021-01/stack-buffer-final-guest/native-serial.log.gz
+mixed_batch_refusal_preserves_prior_bindings,1,all_six_additions_unpublished,results/rt-map-accounting-batches-20261021-01/reference-refusal-mapped-final-guest/compiled/session-0/commands.jsonl.gz
+bpf_dynptr_is_null,-22,L1_rejects_generated_reference_argument_contract;not_in_final_batch,results/rt-map-accounting-batches-20261021-01/reference-refusal-mapped-final-guest/compiled/session-0/candidate11.verifier.gz
+kvm_boots,7,three_native_compiled_pairs_plus_one_failed_native_client_boot,results/rt-map-accounting-batches-20261021-01/admitted-final-guest/differential.json.gz

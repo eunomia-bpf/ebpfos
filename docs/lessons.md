@@ -1570,3 +1570,5 @@ The [native observer/direct-entry coexistence lesson](lessons/observer-occupies-
 - [Userspace kernel-log input policy](lessons/devkmsg-native-input-policy.md) — Native `/dev/kmsg` rewrites a zero userspace facility to LOG_USER and rate-limits records by default; preserve failed native controls before comparing compiled behavior.
 
 - [Bulk-memory NULL guards must precede the operation](lessons/bulk-memory-null-guard-order.md) — Leading intrinsics escaped later scalar checks;dynamic zero-byte operations must preserve their no-access path.
+
+- [Dynamic-pointer backing storage](lessons/dynptr-backing-storage.md) — The frozen L1 helper rejected stack storage; owned map-value backing admitted the local-buffer client.
