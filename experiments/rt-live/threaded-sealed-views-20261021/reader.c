@@ -9,6 +9,9 @@ static int sealed_threads(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,uns
 #undef RT_SEALEXEC_MAIN
 #include <pthread.h>
 #include "state.h"
+#ifndef RT_THREADSEAL_AFTER
+#define RT_THREADSEAL_AFTER(source,moved,oldshared,newshared,sequence,slot,inherited,controlled) 0
+#endif
 struct threadseal_context {uint64_t **source,**moved,*oldshared,*newshared,**inherited,**controlled;unsigned sequence,slot;struct threadseal_window*window;pid_t tid;};
 #define THREADSEAL_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"threadseal seq %u slot %u tid %ld %s errno %d\n",sequence,slot,syscall(SYS_gettid),label,errno);}}while(0)
 static void*sealed_worker(void*argument)
@@ -61,7 +64,8 @@ static int sealed_threads(uint64_t**source,uint64_t**moved,uint64_t*oldshared,ui
  errno=0;result=mprotect(controlled[0],4096,PROT_READ);int saved=errno;THREADSEAL_CHECK("worker preserves parent seal",result==-1&&saved==EPERM);
  errno=0;result=msync(source[0],4096,MS_SYNC|MS_INVALIDATE);saved=errno;THREADSEAL_CHECK("worker preserves parent lock",result==-1&&saved==EBUSY);long after=locked_kb();THREADSEAL_CHECK("parent lock accounting unchanged",after==before);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),context.tid,getpgrp(),getuid(),checks,errors,before,after);
- return lazy_log("/output/threadseal-parents.csv",row,n,sizeof(row))||munmap(all,4096)||errors?1:0;
+ if(lazy_log("/output/threadseal-parents.csv",row,n,sizeof(row))||munmap(all,4096)||errors)return 1;
+ return RT_THREADSEAL_AFTER(source,moved,oldshared,newshared,sequence,slot,inherited,controlled);
 }
 #undef THREADSEAL_CHECK
 static int threadseal_init(void)
@@ -73,5 +77,8 @@ static int audit_threadseal(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].written)!=expected;errors+=atomic_load(&all[i].parents)!=expected;errors+=atomic_load(&all[i].restored)!=expected;errors+=atomic_load(&all[i].done)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_THREADSEAL_MAIN
+#define RT_THREADSEAL_MAIN __wrap_main
+#endif
+int RT_THREADSEAL_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--threadseal-init"))return threadseal_init();if(argc==2&&!strcmp(argv[1],"--threadseal-audit"))return audit_threadseal();return retained_sealexec_main(argc,argv);}
