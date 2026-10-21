@@ -7,6 +7,9 @@ static int pipe_transfer(unsigned,unsigned,int,int,int*);
 #undef RT_PIPE_EXEC_MAIN
 #include <sys/ioctl.h>
 #define TRANSFER_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"pipe transfer seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
+#ifndef RT_PIPE_TRANSFER_BEFORE_MOVE
+#define RT_PIPE_TRANSFER_BEFORE_MOVE(sequence,slot,parent,child,fds,copies,file) 0
+#endif
 static int pipe_transfer(unsigned sequence,unsigned slot,int parent,int child,int*fds)
 {
  unsigned checks=0,errors=0;uint64_t value=wanted(sequence,slot)+530000,words[4]={0},sentinel[2]={value+101,value+102},guard[2]={0};int copies[2]={-1,-1},available=-1;
@@ -22,6 +25,7 @@ static int pipe_transfer(unsigned sequence,unsigned slot,int parent,int child,in
  int file=memfd_create("pipe-transfer",MFD_CLOEXEC);TRANSFER_CHECK("create destination memory file",file>=0);if(file<0)return 1;
  TRANSFER_CHECK("size destination and establish untouched guards",ftruncate(file,4096)==0&&pwrite(file,sentinel,sizeof(sentinel),0)==sizeof(sentinel)&&pwrite(file,sentinel,sizeof(sentinel),128)==sizeof(sentinel));
  TRANSFER_CHECK("establish independent current file offset",lseek(file,256,SEEK_SET)==256);
+ if(RT_PIPE_TRANSFER_BEFORE_MOVE(sequence,slot,parent,child,fds,copies,file))return 1;
  off_t position=64;TRANSFER_CHECK("splice first half into explicit offset",splice(fds[0],0,file,&position,16,SPLICE_F_MOVE|SPLICE_F_NONBLOCK)==16&&position==80);
  TRANSFER_CHECK("first splice consumes only half the source",ioctl(fds[0],FIONREAD,&available)==0&&available==16);
  TRANSFER_CHECK("splice remaining half",splice(fds[0],0,file,&position,16,SPLICE_F_MOVE|SPLICE_F_NONBLOCK)==16&&position==96);
@@ -38,5 +42,8 @@ static int pipe_transfer(unsigned sequence,unsigned slot,int parent,int child,in
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%d,%u,%u,%llu\n",sequence,slot,getpid(),parent,getpgrp(),getuid(),child,checks,errors,(unsigned long long)value);return lazy_log("/output/pipe-transfer.csv",row,n,sizeof(row))||errors?1:0;
 }
 #undef TRANSFER_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PIPE_TRANSFER_MAIN
+#define RT_PIPE_TRANSFER_MAIN __wrap_main
+#endif
+int RT_PIPE_TRANSFER_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_pipe_exec_main(argc,argv)||lazy_init_file("/output/pipe-transfer.csv",0,"sequence,slot,pid,parent,pgrp,uid,child,checks,errors,value\n",0620);return retained_pipe_exec_main(argc,argv);}
