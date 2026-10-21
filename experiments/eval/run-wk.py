@@ -42,11 +42,13 @@ def main():
  steps.append(('witnessed-paired-memory','witnessed-paired-memory-20261020'))
  steps.append(('git-crc-reuse','git-crc-reuse-20261021'))
  steps.append(('git-crc-resident','git-crc-resident-20261021'))
+ steps.append(('witnessed-leaf-refresh','witnessed-leaf-refresh-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label in ('git-crc-reuse','git-crc-resident'):command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack')]
+  if label == 'witnessed-leaf-refresh':command+=['--compiler',str(compiler.resolve())]
+  elif label in ('git-crc-reuse','git-crc-resident'):command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack')]
   elif label == 'witnessed-paired-memory':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'witnessed-scale/memory')]
   elif label == 'witnessed-paired-scale':command+=['--compiler',str(compiler.resolve()),'--source-run',str(a.out.resolve()/'witnessed-tables/scale')]
   elif label == 'openssl-paired':command+=['--source-run',str(a.out.resolve()/'sha-compiler-refresh/build')]

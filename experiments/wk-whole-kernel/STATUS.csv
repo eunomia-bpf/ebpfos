@@ -84,3 +84,11 @@ Resident CRC reuse evaluation,new_witnessed_names,0,,,results/wk-git-crc-residen
 Resident CRC reuse evaluation,witnessed_priced,19,,,results/wk-git-crc-resident-20261021-01
 Resident CRC reuse evaluation,witnessed_denominator,279,,,results/wk-git-crc-resident-20261021-01
 Resident CRC reuse evaluation,priced_at16384_calls,12,,,results/wk-git-crc-resident-20261021-01
+Current large-window overhead,completed_KVM_boots,4,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,attempted_KVM_boots,4,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,timed_requests,49152,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,boundary_checks,2048,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,priced_names,19,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,denominator,279,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,priced_at16384,13,,,results/wk-witnessed-leaf-refresh-20261021-01
+Current large-window overhead,stock_JIT_source_calls,12,,,results/wk-witnessed-leaf-refresh-20261021-01
