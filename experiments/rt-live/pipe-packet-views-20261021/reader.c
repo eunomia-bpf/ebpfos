@@ -6,6 +6,9 @@ static int pipe_packet(unsigned,unsigned,int,int,int*,int*,int);
 #include "../pipe-fault-views-20261021/reader.c"
 #undef RT_PIPE_FAULT_MAIN
 #define PACKET_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"pipe packet seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
+#ifndef RT_PIPE_PACKET_AFTER
+#define RT_PIPE_PACKET_AFTER(sequence,slot,parent,child,fds,copies,file) 0
+#endif
 static int pipe_packet(unsigned sequence,unsigned slot,int parent,int child,int*fds,int*copies,int file)
 {
  unsigned checks=0,errors=0;uint64_t value=wanted(sequence,slot)+530000,payload[516],target[8],guard[2],zero[4]={0};int queued=-1,source=-1,flags=fcntl(copies[1],F_GETFL),alias=fcntl(copies[1],F_DUPFD_CLOEXEC,3);
@@ -39,8 +42,12 @@ static int pipe_packet(unsigned sequence,unsigned slot,int parent,int child,int*
  PACKET_CHECK("file guards remain unchanged",pread(file,guard,sizeof(guard),0)==sizeof(guard)&&guard[0]==value+101&&guard[1]==value+102&&pread(file,guard,sizeof(guard),128)==sizeof(guard)&&guard[0]==value+101&&guard[1]==value+102);
  struct stat info;PACKET_CHECK("file bytes offset and size remain unchanged",pread(file,target,32,64)==32&&!memcmp(target,zero,32)&&lseek(file,0,SEEK_CUR)==256&&fstat(file,&info)==0&&info.st_size==4096);
  PACKET_CHECK("descriptor flags remain unchanged",fcntl(fds[0],F_GETFD)==0&&fcntl(fds[1],F_GETFD)==0&&fcntl(copies[0],F_GETFD)==FD_CLOEXEC&&fcntl(copies[1],F_GETFD)==FD_CLOEXEC);
+ if(RT_PIPE_PACKET_AFTER(sequence,slot,parent,child,fds,copies,file))return 1;
  char row[320];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%d,%u,%u,8,24,8,16,17,32,4095,%d,%llu\n",sequence,slot,getpid(),parent,getpgrp(),getuid(),child,checks,errors,empty_error,(unsigned long long)value);return lazy_log("/output/pipe-packet.csv",row,n,sizeof(row))||errors?1:0;
 }
 #undef PACKET_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PIPE_PACKET_MAIN
+#define RT_PIPE_PACKET_MAIN __wrap_main
+#endif
+int RT_PIPE_PACKET_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_pipe_fault_main(argc,argv)||lazy_init_file("/output/pipe-packet.csv",0,"sequence,slot,pid,parent,pgrp,uid,child,checks,errors,packet_prefix,packet_next,stream_prefix,stream_tail,large_prefix,large_tail,discarded_bytes,empty_errno,value\n",0620);return retained_pipe_fault_main(argc,argv);}
