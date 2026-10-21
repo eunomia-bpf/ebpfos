@@ -72,3 +72,15 @@ Qualified CRC reuse evaluation,new_witnessed_names,0,,,results/wk-git-crc-reuse-
 Qualified CRC reuse evaluation,witnessed_priced,19,,,results/wk-git-crc-reuse-20261021-02
 Qualified CRC reuse evaluation,witnessed_denominator,279,,,results/wk-git-crc-reuse-20261021-02
 Qualified CRC reuse evaluation,priced_at16384_calls,12,,,results/wk-git-crc-reuse-20261021-02
+Resident CRC reuse evaluation,KVM_boots,4,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,checked_Git_jobs,35136,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,CRC_boundaries,480,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,decisions,2,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,reuse_keeps,2,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,history_keeps,0,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,horizon,8192,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,historical_charge_ns,17208963783978,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,new_witnessed_names,0,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,witnessed_priced,19,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,witnessed_denominator,279,,,results/wk-git-crc-resident-20261021-01
+Resident CRC reuse evaluation,priced_at16384_calls,12,,,results/wk-git-crc-resident-20261021-01
