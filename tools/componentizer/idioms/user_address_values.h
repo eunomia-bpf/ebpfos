@@ -79,7 +79,11 @@ inline bool userAddressStorage(llvm::Value *address,llvm::DIDerivedType *source)
   if(!argument || argument->hasByValAttr() || argument->hasInAllocaAttr() ||
       argument->hasPreallocatedAttr() || argument->hasStructRetAttr())return false;
   const auto &layout=argument->getParent()->getParent()->getDataLayout();
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument)));
+  // An output's checked non-NULL or inferred object role supplies no slot
+  // ownership. Recover its source layout just as for ordinary address copies;
+  // the exact user domain, mutable slot and every caller obligation remain.
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(
+      scalarArgumentSource(*argument,false,true,true)));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || pointer->getSizeInBits()!=64 ||
       pointer->getDWARFAddressSpace() || !pointer->getAnnotations().empty())return false;
   return writerPointerSlots(destination->offsets,address,8,layout,[&](uint64_t offset,uint64_t bytes) {

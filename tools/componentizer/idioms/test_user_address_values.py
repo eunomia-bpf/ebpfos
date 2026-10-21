@@ -14,6 +14,11 @@ union overlap { char USER *value; unsigned long bits; };
 char USER *escaped;
 __attribute__((noinline)) unsigned copy(struct slot *d,char USER *p) { d->value=p; d->size=7; return p!=0; }
 void volatile_copy(volatile struct slot *d,char USER *p) { d->value=p; }
+void required_copy(struct slot *d __attribute__((btf_decl_tag("arg:nonnull"))),char USER *p) { d->value=p; }
+void required_owned(struct owned *d __attribute__((btf_decl_tag("arg:nonnull"))),char USER *p) { d->value=p; }
+void explicit_object(struct slot *d __attribute__((btf_decl_tag("arg:trusted"))),char USER *p) { d->value=p; }
+void inferred_copy(struct slot *d __attribute__((btf_decl_tag("arg:trusted"),btf_decl_tag("arg:nullable"))),char USER *p) { d->value=p; }
+void inferred_owned(struct owned *d __attribute__((btf_decl_tag("arg:trusted"),btf_decl_tag("arg:nullable"))),char USER *p) { d->value=p; }
 void calls(struct slot *d,char USER *p) { copy(d,p); }
 void kernel_domain(struct plain *d,char USER *p) { d->value=p; }
 void rcu_domain(struct rcu *d,char USER *p) { d->value=p; }
@@ -45,7 +50,7 @@ def main():
  def body(text,name):
   start=next(line for line in text.splitlines() if line.startswith('define ') and '@'+name+'(' in line)
   return text.split(start,1)[1].split('\n}',1)[0]+start
- accepted=('copy','volatile_copy');excluded=('kernel_domain','rcu_domain','different_type','owned','frozen','mixed','partial','unbounded','annotated','follow','escape','atomic_copy')
+ accepted=('copy','volatile_copy','required_copy','inferred_copy');excluded=('kernel_domain','rcu_domain','different_type','owned','frozen','mixed','partial','unbounded','annotated','follow','escape','atomic_copy','required_owned','explicit_object','inferred_owned')
  for n in accepted:assert 'ebpfos.user.address.copy' in body(ir,n),n
  for n in excluded:assert 'ebpfos.user.address.copy' not in body(ir,n),n
  assert 'store volatile i64' in body(ir,'volatile_copy') and 'btf_type_tag' in ir

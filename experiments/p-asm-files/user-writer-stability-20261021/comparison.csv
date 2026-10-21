@@ -1,0 +1,920 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3036,3037,1,20965 original source functions; configured canonical compiler coverage,results/p-writer-contract-stability-20261021/measurement-summary.json
+whole_image,named,3217,3218,1,20965 original source functions; configured canonical compiler coverage,results/p-writer-contract-stability-20261021/measurement-summary.json
+matched_roots,roots,578,578,0,Retained C++ compiler except rebuilt type pass; real relink and KVM; exact unchanged ELF and field-authority receipts may be reused,results/p-writer-contract-stability-20261021/measurement-summary.json
+matched_roots,program_loads,185,186,1,Retained C++ compiler except rebuilt type pass; real relink and KVM; exact unchanged ELF and field-authority receipts may be reused,results/p-writer-contract-stability-20261021/measurement-summary.json
+matched_roots,closed_program_loads,154,155,1,Retained C++ compiler except rebuilt type pass; real relink and KVM; exact unchanged ELF and field-authority receipts may be reused,results/p-writer-contract-stability-20261021/measurement-summary.json
+whole_image,compiled_originals,15323,15323,0,No source function replaced; existing compiler units and closure obligations retained,results/p-writer-contract-stability-20261021
+stop_class,admitted,185,186,1,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,btf_prototype,44,44,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,component_link,4,4,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,loop_bound,3,3,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,no_diagnostic_store,3,3,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,offset_bounds,4,4,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,other,45,44,-1,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,pointer_provenance,280,280,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,unresolved_symbol,9,9,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+stop_class,verifier_limit,1,1,0,First stop and later barriers are distinct,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,FSE_buildDTable_internal,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,FSE_buildDTable_wksp,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress1X1_usingDTable_internal,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress1X2_usingDTable_internal,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress1X_usingDTable,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X1_usingDTable_internal,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X1_usingDTable_internal_bmi2,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X1_usingDTable_internal_fast,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X2_usingDTable_internal,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X2_usingDTable_internal_bmi2,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X2_usingDTable_internal_fast,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,HUF_decompress4X_usingDTable,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_DCtx_setFormat,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_DCtx_setMaxWindowSize,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_DCtx_setParameter,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_buildFSETable,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_buildFSETable_body_bmi2,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_checkContinuity,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_copyDCtx,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_copyDDictParameters,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_decompressBegin,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_decompressBegin_usingDDict,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_initDCtx_internal,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_initStaticDCtx,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_initStaticDStream,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_insertBlock,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ZSTD_resetDStream,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__bpf_dynptr_write,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__bpf_lru_list_rotate,-13,-13,0,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__bpf_lru_node_move,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__bpf_lru_node_move_to_free,-95,-95,0,before: arg#3 has unsupported set of tags; after: arg#3 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__bpf_strtoull,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__collect_linked_regs,-95,-95,0,before: arg#2 has unsupported set of tags; after: arg#2 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__dequeue_entity,-2,-2,0,before: libbpf: failed to find BTF for extern '__rb_erase_color' [56] section: -2; after: libbpf: failed to find BTF for extern '__rb_erase_color' [56] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__device_links_queue_sync_state,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__futex_queue,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__futex_unqueue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__futex_wake_mark,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__g_next,-22,-22,0,before: R2 type=scalar expected=fp; after: R2 type=scalar expected=fp,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__get_immptr,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__get_immv,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__get_immv32,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__hrtimer_get_next_event,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__hrtimer_setup,-22,-22,0,before: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF; after: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__init_ldsem,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__init_rwsem,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__init_swait_queue_head,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__init_waitqueue_head,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__initstub__kmod_common__505_435_cpu_finalize_pre_userspace7,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__insert_resource,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_dma_in_finish_r,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_in,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_in_r,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_out_peek_r,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_out_r,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kfifo_skip_r,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__kthread_init_worker,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__mark_reg_unknown,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__prepare_to_swait,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__put_unused_fd,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__rcu_free_sheaf_prepare,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__reg_deduce_bounds,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__remove_hrtimer,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__request_resource,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__resolve_freq,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__rhashtable_walk_find_next,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__rt_mutex_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__sg_page_iter_dma_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__sg_page_iter_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__sg_page_iter_start,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__update_reg32_bounds,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__update_reg_bounds,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__xas_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,__xas_prev,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,account_pipe_buffers,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_decode_space,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_dev_ioresource_flags,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_dev_resource_ext_address_space,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_dev_resource_io,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_dev_resource_memory,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_ev_get_gpe_device,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_fwnode_device_dma_supported,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_fwnode_device_get_dma_attr,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_fwnode_device_is_available,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_fwnode_get_parent,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_get_resource_memory,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_node_get_parent,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_ns_find_ini_methods,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_ns_get_internal_name_length,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_processor_init_invariance_cppc,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_processor_setup_cpuidle_dev,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_rs_get_resource_source,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,acpi_tb_init_table_descriptor,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,add_page_to_zone_llist,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,address_val,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,alarm_forward,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,alarmtimer_enqueue,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,alps_process_bitmap,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,amd_pstate_init_floor_perf,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,amd_pstate_update_min_max_limit,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,amd_put_event_constraints_f17h,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,anon_vma_ctor,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,anon_vma_interval_tree_insert,-2,-2,0,before: libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [22] section: -2; after: libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [22] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,anon_vma_interval_tree_remove,-2,-2,0,before: libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [22] section: -2; after: libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [22] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ap_init_aperfmperf,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,arch_remove_reservations,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,assign_scalar_id_before_mov,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,atkbd_set_force_release,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,attach_mnt,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,avg_vruntime,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bp_init_aperfmperf,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_bt_sync_linked_regs,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_clear_singular_ids,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_dynptr_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_dynptr_set_null,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_dynptr_set_rdonly,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_dynptr_write,-13,-13,0,"before: R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_image_ksym_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_insn_successors,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_iter_get_info,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_live_stack_query_init,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_mark_reg_not_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_mark_reg_unknown_imprecise,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_mark_subprog_exc_cb,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_opt_hard_wire_dead_code_branches,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_rbtree_remove,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_refcount_acquire,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_refcount_acquire_impl,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_remove_fastcall_spills_fills,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_selem_link_storage_nolock,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_stream_stage_commit,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_stream_stage_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bpf_vlog_init,-13,0,13,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: ",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,bprm_stack_limits,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,btf_field_iter_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,btf_field_iter_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,btf_get,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,btf_set_base_btf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,btf_type_is_struct_ptr,-22,-22,0,before: arg#0 reference type('FWD btf') size cannot be determined: -22; after: arg#0 reference type('FWD btf') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,calc_global_load_tick,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,calc_load_fold_active,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,canon_copy_from_read_buf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,card_remove,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cdev_set_parent,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cet_disable,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,clockevent_delta2ns,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,coerce_reg_to_size,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,coerce_reg_to_size_sx,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,coerce_subreg_to_size_sx,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,collect_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,collect_events,link_failure,link_failure,,before: component unit duplicate state needs binding: perf_is_hybrid; after: component unit duplicate state needs binding: perf_is_hybrid,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,collect_linked_regs,-13,-13,0,"before: R1 unbounded memory access, make sure to bounds check any such access; after: R1 unbounded memory access, make sure to bounds check any such access",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,complete_getname,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,copy_from_read_buf,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,copy_irq_alloc_info,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cortron_detect,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,count_mounts,-22,-22,0,before: infinite loop detected at insn 68; after: infinite loop detected at insn 68,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpu_cache_invalidate_memregion,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpu_topology_fixup_amd,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpudl_heapify,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpudl_heapify_up,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpufreq_driver_resolve_freq,-13,-13,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpufreq_frequency_table_cpuinfo,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpufreq_frequency_table_verify,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpufreq_generic_frequency_table_verify,-13,-13,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpufreq_generic_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,cpupri_set,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,crc32_validate,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,data_alloc,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,data_push_tail,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dec_vli,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,decode_branch_type,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,default_calc_sets,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,default_pointer,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dequeue_pushable_dl_task,-13,-13,0,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dequeue_pushable_task,-13,-13,0,"before: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dev_is_pnp,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,device_match_acpi_dev,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,device_match_acpi_handle,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,devpts_reconfigure,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,devres_node_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,devres_set_node_dbginfo,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,drain_zonestat,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dynevent_arg_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dynevent_arg_pair_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,dynevent_cmd_init,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ebpfos_component_gate_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ebpfos_effect_scope_set_nowait,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ebpfos_step_result_transfer,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,echo_char,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,emit_spectre_bhb_barrier,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,emulate_vsyscall_gp,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,enqueue_pushable_dl_task,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,enqueue_pushable_task,-13,-13,0,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,env_stack_push,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,erase_header,-13,-13,0,"before: R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,event_enable_count_func,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,event_file_get,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,event_trigger_count,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,event_trigger_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,fgraph_init_ops,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,file_close_fd_locked,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,find_ge_pid,-13,-13,0,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,find_good_pkt_pointers,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,find_mergeable_anon_vma,-13,-13,0,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,find_prev_entry,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,find_vma_prev,-13,-13,0,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,flags_string,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,fpstate_init_user,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,fpstate_reset,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,freader_init_from_file,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,freader_init_from_mem,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,free_area_init_core,link_failure,link_failure,,before: component unit duplicate state needs binding: contig_page_data; after: component unit duplicate state needs binding: contig_page_data,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,free_vmap_area_rb_augment_cb_propagate,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,freq_constraints_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ftrace_init_trace_array,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ftrace_ops_set_global_filter,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ftrace_rec_iter_next,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ftrace_reset_array_ops,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ftrace_traceoff,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ftrace_traceon,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,g_next,-22,-22,0,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,get_eff_addr_modrm,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,get_eff_addr_reg,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,get_eff_addr_sib,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,get_next_freq,-13,-13,0,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,get_push_task,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,gotoxy,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,gov_attr_set_init,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,handle_xfd_event,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,hidinput_setkeycode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,hpet_is_pc10_damaged,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,hrtimer_forward,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,hrtimer_update_next_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,hw_breakpoint_start,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,hw_breakpoint_stop,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ibt_restore,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ibt_save,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,idr_get_next,-13,-13,0,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,idr_get_next_ul,-13,-13,0,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,in_task_stack,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,inat_get_avx_attribute,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,inflate_fast,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_cfs_rq,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_currently_empty_zone,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_dl_rq,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_dl_rq_bw_ratio,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_entity_runnable_average,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_irq_alloc_info,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_once.15498,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,init_rt_rq,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,input_default_setkeycode,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,input_dev_poller_finalize,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,input_handle_abs_event,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,input_mt_assign_slots,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,input_mt_get_slot_by_key,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,input_set_timestamp,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insert_vmap_area,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_decode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_decode_mmio,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_displacement,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_immediate,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_length,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_modrm,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_opcode,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_prefixes,-13,-13,0,before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R8 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_get_sib,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_has_rep_prefix,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_is_nop,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,insn_rip_relative,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,install_unbound_pwq,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_commit_scheduling,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pebs_aliases_core2,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pebs_aliases_ivb,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pebs_aliases_skl,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pebs_aliases_snb,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pebs_constraints,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pmu_lbr_save_brstack,-22,-22,0,before: math between fp pointer and register with unbounded min value is not allowed; after: math between fp pointer and register with unbounded min value is not allowed,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pmu_set_acr_caused_constr,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pmu_setup_lbr_filter,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pstate_cpu_exit,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pstate_disable_hwp_interrupt,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,intel_pstate_update_perf_limits,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,invalidate_dynptr,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ioapic_set_alloc_attr,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ip_addr_string,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,irq_chip_redirect_set_affinity,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,irq_fixup_move_pending,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,irq_resend_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,is_acpi_data_node,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,is_acpi_device_node,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,klist_class_dev_get,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,klist_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,klist_iter_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,klist_iter_init_node,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ladder_enable_device,-22,-22,0,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ladder_reflect,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ladder_select_state,-22,-22,0,before: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF; after: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,list_lru_isolate,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,list_lru_isolate_move,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,llist_del_first,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,llist_del_first_this,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,lruvec_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,lzma_len,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,lzma_main,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,make_visible,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,map_set_for_each_callback_args,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_ptr_not_null_reg,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_ptr_or_null_reg,-13,-13,0,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_ptr_or_null_regs,-13,-13,0,"before: R3 unbounded memory access, make sure to bounds check any such access; after: R3 unbounded memory access, make sure to bounds check any such access",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_reg_graph_node,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_reg_invalid,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_reg_stack_read,-13,-13,0,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mark_reg_unknown,-13,-13,0,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_ascend,-13,-13,0,before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R9 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_empty_area,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_empty_area_rev,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_find,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_find_child,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_find_range,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_find_range_rev,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_find_rev,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_find_rev_setup,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_next,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_next_node,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_next_range,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_next_setup,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_next_slot,-13,-13,0,"before: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_pause,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_prev,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_prev_node,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_prev_range,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_prev_setup,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_prev_slot,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_skip_node,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_state_walk,-13,-13,0,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mas_walk,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,maybe_widen_reg,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mem16_serial_out,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mem32_serial_out,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mem_serial_out,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mm_free_global_asid,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mnt_add_to_ns,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mnt_idmap_get,-13,-13,0,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mnt_ns_from_dentry,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mnt_set_mountpoint,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,move_linked_works,-13,-13,0,"before: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,move_trip_to_sorted_list,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mtree_range_walk,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,mutex_init_generic,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,nbcon_write_context_set_buf,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,netdev_bits,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ns_tree_node_del,-13,-13,0,"before: R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ns_tree_node_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ns_tree_root_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,page_cache_next_miss,-13,-13,0,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,page_cache_prev_miss,-13,-13,0,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pagemap_scan_output,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pagemap_scan_pte_hole,-13,-13,0,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pagemap_scan_test_walk,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,path_check_mount,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_alloc_area,link_failure,link_failure,,before: compiled_argument_extensions pcpu_chunk_refresh_hint attributes=1; after: compiled_argument_extensions pcpu_chunk_refresh_hint attributes=1,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_block_refresh_hint,-2,-2,0,before: libbpf: failed to find BTF for extern '_find_next_zero_bit' [20] section: -2; after: libbpf: failed to find BTF for extern '_find_next_zero_bit' [20] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_block_update_hint_alloc,-2,-2,0,before: libbpf: failed to find BTF for extern '_find_next_zero_bit' [22] section: -2; after: libbpf: failed to find BTF for extern '_find_next_zero_bit' [22] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_chunk_depopulated,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_chunk_populated,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_chunk_refresh_hint,-22,-22,0,before: infinite loop detected at insn 42; after: infinite loop detected at insn 42,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_chunk_relocate,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_free_area,link_failure,link_failure,,before: compiled_argument_extensions pcpu_chunk_refresh_hint attributes=1; after: compiled_argument_extensions pcpu_chunk_refresh_hint attributes=1,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pcpu_init_md_blocks,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pe_prog_is_valid_access,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_aux_output_flag,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event__header_size,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event__id_header_size,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event__output_id_sample,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event_groups_insert,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event_itrace_started,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event_set_state,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_event_update_time,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_ibs_set_period,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_mmap_unaccount,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_output_copy,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_output_copy_aux,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_output_sample_regs,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_output_skip,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_swevent_del,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_swevent_start,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,perf_swevent_stop,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,place_entity,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,plist_add,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,plist_del,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,prandom_bytes_state,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,proc_set_size,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ps2_init,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,psmouse_set_int_attr,-13,-13,0,"before: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pt_event_addr_filters_sync,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pt_topa_entry_for_page,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,pty_remove,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,radix_tree_gang_lookup,-13,-13,0,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,radix_tree_gang_lookup_tag,-13,-13,0,"before: R9 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,radix_tree_gang_lookup_tag_slot,-13,-13,0,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,radix_tree_iter_resume,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,radix_tree_next_chunk,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,radix_tree_node_ctor,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,range_it_remove,-2,-2,0,before: libbpf: failed to find BTF for extern '__range_it_augment_rotate' [22] section: -2; after: libbpf: failed to find BTF for extern '__range_it_augment_rotate' [22] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,range_tree_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rate_limit_us_store,-13,-13,0,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,raw_tp_writable_prog_is_valid_access,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_advance_iter,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_check_links,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_erase,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_erase_cached,-22,-22,0,before: infinite loop detected at insn 17; after: infinite loop detected at insn 17,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_erase_linked,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_inc_iter,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_insert_color,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_iter_head_event,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_iter_reset,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_replace_node,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_replace_node_rcu,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_set_head_page,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rb_update_meta_page,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_cblist_dequeue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_cblist_enqueue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_cblist_flush_enqueue,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_cblist_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_gpnum_ovf,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_accelerate,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_add_len,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_advance,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_disable,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_enqueue,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_entrain,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_extract_done_cbs,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_extract_pend_cbs,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_inc_len,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_insert_count,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_insert_done_cbs,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_insert_pend_cbs,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_segcblist_merge,-13,-13,0,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_sync_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rcu_watching_snap_save,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,reg_bounds_sync,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,regs_refine_cond_op,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,release_lock_state,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,release_reference,-22,-22,0,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,release_reference_nomark,-13,-13,0,"before: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,release_reference_state,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,remove_hrtimer,-13,-13,0,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,resource_or_range,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rgb_background,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rgb_foreground,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rhashtable_walk_next,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rhashtable_walk_peek,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_record_disable,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_record_disable_cpu,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_record_enable,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_record_enable_cpu,-13,-13,0,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_record_off,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_record_on,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_set_clock,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,ring_buffer_set_time_stamp_abs,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rotate_ctx,-13,-13,0,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rq_offline_rt,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rq_online_rt,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rt_mutex_base_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rt_mutex_init_proxy_locked,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,rt_mutex_proxy_unlock,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,scalar32_min_max_add,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,scalar32_min_max_sub,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,scalar_min_max_add,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,scalar_min_max_sub,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sched_get_rd,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,scrub_special_slot,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,seq_buf_putc,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,seq_buf_putmem,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,seq_buf_putmem_hex,-13,-13,0,before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R9 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,seq_buf_puts,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,set_callee_state,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,set_cpus_allowed_common,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,set_named_trigger_data,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,set_worker_dying,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,setup_sysctl_set,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sg_miter_get_next_page,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sg_miter_start,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,shmem_init_inode,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sighand_ctor,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,simple_offset_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,splice_balance_callbacks,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,stack_trace_consume_entry,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sugov_iowait_apply,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sugov_iowait_boost,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,swiotlb_bounce,-95,-95,0,before: arg#3 has unsupported set of tags; after: arg#3 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,sync_linked_regs,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,task_storage_ptr,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tasklet_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tasklet_setup,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,thermal_thresholds_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,thermal_zone_set_trip_hyst,-13,-13,0,"before: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,time_and_date,-22,-22,0,before: arg#2 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,timerqueue_add,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,timerqueue_del,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,timerqueue_linked_add,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tlb_gather_mmu_fullmm,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,topology_set_dom,-13,-13,0,"before: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_ctx_hex,-22,-22,0,before: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568; after: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_ctxwake_bin,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_ctxwake_hex,-13,-13,0,"before: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_event_dyn_put_ref,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_fn_bin,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_fn_hex,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_print_bputs_msg_only,-13,-13,0,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_print_printk_msg_only,-13,-13,0,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_print_seq,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_seq_putc,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_seq_putmem,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_seq_putmem_hex,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_seq_puts,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,trace_wake_hex,-22,-22,0,before: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568; after: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,traceoff_count_func,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,traceoff_trigger,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,traceon_count_func,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,traceon_trigger,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,traceprobe_finish_parse,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tracer_tracing_disable,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tracer_tracing_enable,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tracer_tracing_off,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tracer_tracing_on,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,transfer_propagation,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,try_match_pkt_pointers,-13,-13,0,before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R9 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tsx_dev_mode_disable,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tty_buffer_set_limit,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tty_init_termios,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tty_port_install,-13,-13,0,before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tty_port_link_device,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tty_port_link_wq,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,tty_standard_install,-13,-13,0,before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R7 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,uart_install,-13,-13,0,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,uart_update_timeout,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,uevent_filter,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,umount_one,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,unlink_file_vma_batch_init,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,unmapped_area,-13,-13,0,"before: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,unmapped_area_topdown,-13,-13,0,"before: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,update_deadline,-13,-13,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,update_rq_avg_idle,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,vc_setGx,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,vgacon_save_screen,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,vma_interval_tree_insert,-2,-2,0,before: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2; after: libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,vmemmap_set_pmd,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,widen_imprecise_scalars,-13,-13,0,"before: R1 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x3fffffff8); after: R1 is ptr_bpf_verifier_state invalid variable offset: off=0, var_off=(0x0; 0x3fffffff8)",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,workingset_age_nonresident,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,wq_update_node_max_active,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,x86_get_event_constraints,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,x86_pmu_extra_regs,-13,-13,0,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,x86_virt_spec_ctrl,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_find,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_find_conflict,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_find_marked,-13,-13,0,before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R5 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_load,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_next_entry,-7,-7,0,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_pause,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xas_start,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xz_dec_bcj_reset,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xz_dec_bcj_run,-13,-13,0,before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xz_dec_lzma2_run,-13,-13,0,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,xz_dec_reset,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zext_32_to_64,0,0,0,before: ; after: ,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zlib_inflate,-13,-13,0,before: R5 cannot write into rdonly_untrusted_mem; after: R5 cannot write into rdonly_untrusted_mem,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zlib_inflateIncomp,-13,-13,0,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zlib_updatewindow,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zone_pcp_init,-13,-13,0,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zone_set_pageset_high_and_batch,-95,-95,0,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zstd_init_dctx,-22,-22,0,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+matched_root,zstd_init_dstream,-22,-22,0,before: arg#1 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/p-writer-contract-stability-20261021/after/verdicts.json
+closure_gain,bpf_vlog_init,False,True,1,Every original source-graph member now admitted; no missing source edges,results/p-writer-contract-stability-20261021/measurement-summary.json
+source_cohort,recompiled,304,304,0,Matching prepared source; initial 302-function nullable cohort plus two non-overlapping ABI providers,results/p-writer-contract-stability-20261021/cohort-compile.log
+recompiled_unit,collect_event,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,x86_pmu_extra_regs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,amd_put_event_constraints_f17h,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,x86_get_event_constraints,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,intel_pmu_set_acr_caused_constr,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,intel_commit_scheduling,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,intel_pebs_constraints,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,intel_pmu_setup_lbr_filter,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pt_event_addr_filters_sync,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,in_task_stack,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,topology_set_dom,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cpu_topology_fixup_amd,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tasklet_setup,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tasklet_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__request_resource,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__insert_resource,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,install_unbound_pwq,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,set_worker_dying,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,move_linked_works,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,wq_update_node_max_active,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,set_cpus_allowed_common,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,avg_vruntime,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__dequeue_entity,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,place_entity,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,get_push_task,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rq_online_rt,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rq_offline_rt,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,dequeue_pushable_task,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,enqueue_pushable_task,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cpudl_heapify,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cpudl_heapify_up,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,enqueue_pushable_dl_task,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,get_next_freq,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rate_limit_us_store,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__prepare_to_swait,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cpupri_set,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rt_mutex_init_proxy_locked,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,nbcon_write_context_set_buf,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,data_alloc,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,data_push_tail,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,irq_chip_redirect_set_affinity,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,irq_fixup_move_pending,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_watching_snap_save,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_cblist_enqueue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_cblist_flush_enqueue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_cblist_dequeue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_enqueue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_entrain,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_extract_done_cbs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_extract_pend_cbs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_insert_done_cbs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_insert_pend_cbs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_advance,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rcu_segcblist_accelerate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,swiotlb_bounce,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,stack_trace_consume_entry,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__remove_hrtimer,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,hrtimer_update_next_event,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__hrtimer_get_next_event,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__hrtimer_setup,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,alarmtimer_enqueue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__futex_unqueue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__futex_queue,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__futex_wake_mark,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ftrace_ops_set_global_filter,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ftrace_rec_iter_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ftrace_reset_array_ops,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__g_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_check_links,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_set_head_page,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_update_meta_page,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ring_buffer_record_enable_cpu,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ring_buffer_record_disable_cpu,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_iter_reset,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_inc_iter,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_iter_head_event,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_advance_iter,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ring_buffer_set_clock,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tracer_tracing_on,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tracer_tracing_off,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tracer_tracing_disable,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tracer_tracing_enable,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,trace_seq_puts,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,trace_seq_putmem_hex,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,trace_seq_putmem,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,trace_seq_putc,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,trace_print_seq,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ftrace_traceoff,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ftrace_traceon,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,fgraph_init_ops,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,event_enable_count_func,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,traceoff_trigger,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,traceoff_count_func,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,traceon_trigger,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,traceon_count_func,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,raw_tp_writable_prog_is_valid_access,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pe_prog_is_valid_access,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,dynevent_cmd_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_mark_subprog_exc_cb,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_bt_sync_linked_regs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,map_set_for_each_callback_args,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_clear_singular_ids,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mark_reg_unknown,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,assign_scalar_id_before_mov,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,regs_refine_cond_op,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,sync_linked_regs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mark_ptr_not_null_reg,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,try_match_pkt_pointers,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,find_good_pkt_pointers,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,release_reference_state,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__collect_linked_regs,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,maybe_widen_reg,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,invalidate_dynptr,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,release_lock_state,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mark_reg_graph_node,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,set_callee_state,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,scrub_special_slot,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mark_reg_stack_read,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__bpf_dynptr_write,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_vlog_init,True,False,-1,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_insn_successors,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_live_stack_query_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_iter_get_info,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__bpf_lru_list_rotate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__bpf_lru_node_move,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__bpf_lru_node_move_to_free,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_selem_link_storage_nolock,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_opt_hard_wire_dead_code_branches,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_remove_fastcall_spills_fills,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,btf_set_base_btf,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,env_stack_push,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,bpf_stream_stage_commit,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,range_it_remove,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,btf_field_iter_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,btf_field_iter_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_event_set_state,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_event_update_time,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_event_groups_insert,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_event__header_size,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rotate_ctx,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_mmap_unaccount,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_swevent_del,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_aux_output_flag,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_output_copy,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,perf_output_skip,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,drain_zonestat,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,init_currently_empty_zone,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_chunk_relocate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_chunk_populated,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_chunk_refresh_hint,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_chunk_depopulated,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_init_md_blocks,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_block_update_hint_alloc,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,vma_interval_tree_insert,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,anon_vma_interval_tree_insert,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,anon_vma_interval_tree_remove,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,list_lru_isolate_move,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,list_lru_isolate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tlb_gather_mmu_fullmm,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insert_vmap_area,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,free_vmap_area_rb_augment_cb_propagate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,add_page_to_zone_llist,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,zone_set_pageset_high_and_batch,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,zone_pcp_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__rcu_free_sheaf_prepare,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,path_check_mount,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__put_unused_fd,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,file_close_fd_locked,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mnt_add_to_ns,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mnt_set_mountpoint,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,make_visible,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,count_mounts,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,attach_mnt,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,transfer_propagation,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,umount_one,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mnt_idmap_get,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pagemap_scan_test_walk,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pagemap_scan_output,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,setup_sysctl_set,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,devpts_reconfigure,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,sg_miter_get_next_page,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__sg_page_iter_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__sg_page_iter_dma_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,llist_del_first_this,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,llist_del_first,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__kfifo_skip_r,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__kfifo_in_r,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__kfifo_in,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__kfifo_dma_in_finish_r,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rhashtable_walk_peek,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__rhashtable_walk_find_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rhashtable_walk_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,inflate_fast,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,zlib_updatewindow,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,zlib_inflateIncomp,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ZSTD_copyDDictParameters,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ZSTD_copyDCtx,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ZSTD_insertBlock,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ZSTD_decompressBegin_usingDDict,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ZSTD_checkContinuity,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,dec_vli,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,crc32_validate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xz_dec_lzma2_run,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,lzma_main,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,lzma_len,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xz_dec_bcj_run,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xz_dec_bcj_reset,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,vgacon_save_screen,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,acpi_ev_get_gpe_device,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,acpi_ns_find_ini_methods,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,acpi_ns_get_internal_name_length,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,acpi_rs_get_resource_source,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,acpi_tb_init_table_descriptor,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,acpi_processor_setup_cpuidle_dev,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tty_standard_install,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tty_init_termios,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,echo_char,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,canon_copy_from_read_buf,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,copy_from_read_buf,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tty_buffer_set_limit,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tty_port_link_device,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,tty_port_install,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pty_remove,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,vc_setGx,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mem32_serial_out,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mem16_serial_out,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mem_serial_out,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__device_links_queue_sync_state,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,klist_class_dev_get,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,devres_node_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ps2_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,input_handle_abs_event,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,input_default_setkeycode,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,input_mt_get_slot_by_key,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,input_mt_assign_slots,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,atkbd_set_force_release,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,psmouse_set_int_attr,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cortron_detect,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,alps_process_bitmap,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,move_trip_to_sorted_list,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__resolve_freq,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cpufreq_frequency_table_verify,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,cpufreq_frequency_table_cpuinfo,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,gov_attr_set_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,amd_pstate_update_min_max_limit,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ladder_enable_device,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ladder_select_state,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,ladder_reflect,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,hidinput_setkeycode,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,klist_iter_init_node,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,klist_init,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_ascend,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_find_child,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mtree_range_walk,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_empty_area_rev,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_empty_area,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_skip_node,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_prev_setup,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_prev_slot,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_prev_node,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_walk,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_next_setup,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_next_slot,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_next_node,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_find_rev_setup,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_find_range,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,mas_find,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,plist_add,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,plist_del,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,radix_tree_next_chunk,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_replace_node_rcu,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_replace_node,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_insert_color,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_erase_linked,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,rb_erase,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,seq_buf_puts,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,seq_buf_putc,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,seq_buf_putmem,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,seq_buf_putmem_hex,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,timerqueue_linked_add,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,timerqueue_del,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,timerqueue_add,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xas_load,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xas_start,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xas_pause,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xas_find_marked,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xas_find_conflict,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,xas_find,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__xas_prev,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__xas_next,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_is_nop,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_prefixes,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_opcode,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_modrm,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_sib,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_displacement,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_immediate,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__get_immptr,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__get_immv32,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,__get_immv,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_get_length,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,insn_decode,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,pcpu_block_refresh_hint,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+recompiled_unit,inat_get_avx_attribute,True,True,0,Comparison with retained final bitcode; only actual differences enter the changed bank,results/p-writer-contract-stability-20261021/source-comparison.json
+compiler_fix,checked_output_user_slot_layout,,preserved,,"Recover source layout through checked nonnull and inferred object profiles; preserve exact user domain, mutability, full-slot extent and ownership exclusions",tools/componentizer/idioms/user_address_values.h
+host_tests,user_address_profiles,,19,,"{""excluded"": 15, ""idempotent"": true, ""kvm_execution_claim"": false, ""logical_source_abi_retained"": true, ""lowered"": 4, ""stock_admission_claim"": false, ""volatile_retained"": true}",results/p-writer-contract-stability-20261021/user-tests-final
+host_tests,object_contract_controls,,43,,"{""controls"": 43, ""source_bodies_unchanged"": 19, ""typed_parameters"": 13, ""unused_inputs_untagged"": true, ""wide_packet_checked"": true}",results/p-writer-contract-stability-20261021/object-tests
+host_tests,baseline_user_regression,,fails at copy,,Same final fixture catches the old compiler failing user-address lowering after output-contract inference,results/p-writer-contract-stability-20261021/before-user-tests-final.log
+strict_global_before,bpf_vlog_init,,-13,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-writer-contract-stability-20261021/strict-before/verdicts.json
+strict_global_after,bpf_vlog_init,,0,,,results/p-writer-contract-stability-20261021/strict-after/verdicts.json
+differential_canonical_before,bpf_vlog_init,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""bpf_vlog_init"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 1064, ""rc"": 6}",results/p-writer-contract-stability-20261021/graph-summary.json
+differential_canonical_after,bpf_vlog_init,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""bpf_vlog_init"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 1064, ""rc"": 0}",results/p-writer-contract-stability-20261021/graph-summary.json
+differential_l1_before,bpf_vlog_init,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""bpf_vlog_init"", ""mode"": ""l1"", ""object_bytes"": 1064, ""rc"": 6}",results/p-writer-contract-stability-20261021/graph-summary.json
+differential_l1_after,bpf_vlog_init,,300,,"{""arm"": ""after"", ""cases"": 300, ""function"": ""bpf_vlog_init"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 1064, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-writer-contract-stability-20261021/graph-summary.json
+differential_scope,bpf_vlog_init,,300 finite inputs,,"Ten levels, five user-address bit patterns including NULL, six lengths; all 1064 private output bytes and return values compared without pointer normalization",results/p-writer-contract-stability-20261021/graphs/bpf_vlog_init/requests
+native_oracle,original_function_body,,unchanged,,Original canonical IR extracted by the C++ unit tool; llvm-diff confirms original function before native fixture construction,results/p-writer-contract-stability-20261021/graphs/bpf_vlog_init/original-unchanged.log
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,Separate native KVM oracle; canonical BPF load-only; strict L1 executes,results/p-writer-contract-stability-20261021/graph-native/serial.log
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,Separate native KVM oracle; canonical BPF load-only; strict L1 executes,results/p-writer-contract-stability-20261021/graph-canonical/serial.log
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,Separate native KVM oracle; canonical BPF load-only; strict L1 executes,results/p-writer-contract-stability-20261021/graph-l1/serial.log
+compiler,LLVM,,Ubuntu clang version 18.1.3 (1ubuntu1),,LLVM 18.1.3; retained custom bpf-codegen; rebuilt C++ type pass,results/p-writer-contract-stability-20261021/build-types-command.json
+largest_remaining_class,pointer_provenance,280,280,0,"This fix closes one previously exposed caller-pointer stop; the largest current class remains unresolved. No live kernel producer, trust, lifetime or P7/P8 context fact was invented",results/p-writer-contract-stability-20261021
+image_limitation,canonical_subprogram_budget,,2048 versus upstream 7.1.8 256,,Retained NULL/typed-byte-call gaps remain; no budget or verifier rule changed; headline does not establish upstream-stock whole-image admission,results/p-writer-contract-stability-20261021
+execution_limitation,canonical_test_run,,-524,,Retained canonical syscall test-run fails even for trivial programs. Strict L1 supplies the actual differential execution,results/p-self-record-contracts-20261021/initial-graph-canonical
