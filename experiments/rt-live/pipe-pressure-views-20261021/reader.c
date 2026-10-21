@@ -6,6 +6,9 @@ static int pipe_pressure(unsigned,unsigned,int,int,int*,int*,int);
 #include "../pipe-refusal-views-20261021/reader.c"
 #undef RT_PIPE_REFUSAL_MAIN
 #define PRESSURE_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"pipe pressure seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
+#ifndef RT_PIPE_PRESSURE_AFTER
+#define RT_PIPE_PRESSURE_AFTER(sequence,slot,parent,child,fds,copies,file) 0
+#endif
 static int pipe_pressure(unsigned sequence,unsigned slot,int parent,int child,int*fds,int*copies,int file)
 {
  unsigned checks=0,errors=0;int capacity=fcntl(copies[0],F_GETPIPE_SZ),source=-1,destination=-1;uint64_t value=wanted(sequence,slot)+530000,pattern[512],page[512],words[4]={0},zero[4]={0},guard[2]={0};
@@ -33,8 +36,12 @@ static int pipe_pressure(unsigned sequence,unsigned slot,int parent,int child,in
  PRESSURE_CHECK("leading and trailing guards survive",pread(file,guard,sizeof(guard),0)==sizeof(guard)&&guard[0]==value+101&&guard[1]==value+102&&pread(file,guard,sizeof(guard),128)==sizeof(guard)&&guard[0]==value+101&&guard[1]==value+102);
  PRESSURE_CHECK("restore untouched destination bytes",pwrite(file,zero,sizeof(zero),64)==sizeof(zero)&&pread(file,words,sizeof(words),64)==sizeof(words)&&!memcmp(words,zero,sizeof(words))&&lseek(file,0,SEEK_CUR)==256);
  PRESSURE_CHECK("final queues and descriptor flags match input",ioctl(copies[0],FIONREAD,&destination)==0&&destination==0&&ioctl(fds[0],FIONREAD,&source)==0&&source==32&&fcntl(fds[0],F_GETFD)==0&&fcntl(fds[1],F_GETFD)==0&&fcntl(copies[0],F_GETFD)==FD_CLOEXEC&&fcntl(copies[1],F_GETFD)==FD_CLOEXEC);
+ if(RT_PIPE_PRESSURE_AFTER(sequence,slot,parent,child,fds,copies,file))return 1;
  char row[384];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%d,%u,%u,%d,%d,%d,%d,32,32,%llu\n",sequence,slot,getpid(),parent,getpgrp(),getuid(),child,checks,errors,capacity,write_error,tee_error,splice_error,(unsigned long long)value);return lazy_log("/output/pipe-pressure.csv",row,n,sizeof(row))||errors?1:0;
 }
 #undef PRESSURE_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PIPE_PRESSURE_MAIN
+#define RT_PIPE_PRESSURE_MAIN __wrap_main
+#endif
+int RT_PIPE_PRESSURE_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_pipe_refusal_main(argc,argv)||lazy_init_file("/output/pipe-pressure.csv",0,"sequence,slot,pid,parent,pgrp,uid,child,checks,errors,capacity,write_errno,tee_errno,splice_errno,short_tee_bytes,short_splice_bytes,value\n",0620);return retained_pipe_refusal_main(argc,argv);}
