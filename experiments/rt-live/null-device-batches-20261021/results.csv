@@ -1,0 +1,41 @@
+check,value,unit,evidence
+null_lseek,native,image-link: 7,results/rt-null-device-batches-20261021-01/functions.json.gz
+write_null,native,emit: logical_argument_layout,results/rt-null-device-batches-20261021-01/functions.json.gz
+pipe_to_null,emitted,prepared_before_guest_admission,results/rt-null-device-batches-20261021-01/functions.json.gz
+read_null,native,emit: logical_argument_layout,results/rt-null-device-batches-20261021-01/functions.json.gz
+write_iter_null_dependency,iov_iter_advance,missing_compiled_body;not_published,results/rt-null-device-batches-20261021-01/functions.json.gz
+write_iter_null,native,emit: missing_compiled_dependency,results/rt-null-device-batches-20261021-01/functions.json.gz
+read_iter_null,emitted,prepared_before_guest_admission,results/rt-null-device-batches-20261021-01/functions.json.gz
+uring_cmd_null,emitted,prepared_before_guest_admission,results/rt-null-device-batches-20261021-01/functions.json.gz
+null_lseek_storage,40520,source_file_layout_does_not_match_L1;before_guest_loading,results/rt-null-device-batches-20261021-01/wave-final/18362/image-link.log.gz
+initial_scope,3,pre_guest_preparation_refusals,results/rt-null-device-batches-20261021-01/initial-functions.json.gz
+command_0_link,2,active_bindings,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+process_and_terminal_cases,192,native_cases_per_execution,results/rt-null-device-batches-20261021-01/guest-checked/native/maps.csv.gz
+null_device_cases,64,per_execution;vectored_EOF_and_writes;protected_unused_buffers_untouched;null_and_zero_splice_consumption;EAGAIN_and_EOF;device_seeks_return_zero,results/rt-null-device-batches-20261021-01/guest-checked/native/console.csv.gz
+maps_first,192,native_matching_cases,results/rt-null-device-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-null-device-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-null-device-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-null-device-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+pipe_to_null,384,actual_published_entry_calls;zero_is_admission_only,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+read_iter_null,256,actual_published_entry_calls;zero_is_admission_only,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+uring_cmd_null,0,actual_published_entry_calls;zero_is_admission_only,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_pipe_to_null,192,actual_console_parent_entries,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_read_iter_null,128,actual_console_parent_entries,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_uring_cmd_null,0,actual_console_parent_entries,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_pipe_to_null,192,actual_console_parent_entries,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_read_iter_null,128,actual_console_parent_entries,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_uring_cmd_null,0,actual_console_parent_entries,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,5,descriptors,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+pipe_to_null,12,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+read_iter_null,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+uring_cmd_null,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-null-device-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-null-device-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-null-device-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-null-device-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-null-device-batches-20261021-01/guest-checked/differential.json.gz
