@@ -42,7 +42,7 @@ def report(raw,destination):
     for v in values:
      logical=policies.get((v['pgrp'],int(v['sequence'])),0);wanted={0:0,1:3,2:4}[logical]
      actual=[c for c in counts if c['pid']==v['pid']]
-     uid_actual=[c for c in uid_counts if c['tgid']==v['pid']and c['uid']==v['uid']]
+     uid_actual=[c for c in uid_counts if c['pid']==c['tgid']and c['tgid']==v['pid']and c['uid']==v['uid']]
      if not wanted:assert not actual and not uid_actual;continue
      assert {int(c['version'])for c in actual}=={wanted}
      assert {slots[c['slot']]for c in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}

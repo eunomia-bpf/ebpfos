@@ -46,7 +46,7 @@ def report(raw,destination):
     slots={v['slot']:(v['function'],int(v['version']))for v in table('session-0/sample-attachments.csv')if v['rc']=='0'};uid_counts=table('uid-counts.csv')
     for v in groups['after'].values():
      logical=policies.get((v['pgrp'],int(v['sequence'])),0);wanted={0:0,1:3,2:4}[logical]
-     actual=[c for c in counts if c['pid']==v['pid']];uid_actual=[c for c in uid_counts if c['tgid']==v['pid']]
+     actual=[c for c in counts if c['pid']==v['pid']];uid_actual=[c for c in uid_counts if c['pid']==c['tgid']and c['tgid']==v['pid']]
      if not wanted:assert not actual and not uid_actual;continue
      assert {int(c['version'])for c in actual}=={wanted}and {c['function']for c in actual}=={'__x64_sys_mmap','__x64_sys_munmap'}
      for function in ['__x64_sys_mmap','__x64_sys_munmap']:assert sum(int(c['calls'])for c in actual if c['function']==function)==2

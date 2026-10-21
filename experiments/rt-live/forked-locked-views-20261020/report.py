@@ -49,7 +49,7 @@ def report(raw,destination):
      assert {int(c['version'])for c in actual}=={wanted}
      assert {c['function']for c in actual}=={'__x64_sys_mmap','__x64_sys_munmap'}
      for function in ['__x64_sys_mmap','__x64_sys_munmap']:assert sum(int(c['calls'])for c in actual if c['function']==function)==1
-     uid_actual=[c for c in uid_counts if c['tgid']==v['pid']]
+     uid_actual=[c for c in uid_counts if c['pid']==c['tgid']and c['tgid']==v['pid']]
      assert len(uid_actual)==2 and all(c['uid']==v['uid']and c['pid']==v['pid']and c['calls']=='1'for c in uid_actual)
      assert {slots[c['slot']]for c in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}
      selected+=1;entries+=sum(int(c['calls'])for c in actual)

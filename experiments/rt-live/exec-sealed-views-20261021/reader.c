@@ -8,6 +8,9 @@ static int sealed_exec(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,unsign
 #undef RT_SEALCHILD_AFTER
 #undef RT_SEALCHILD_MAIN
 #include "state.h"
+#ifndef RT_SEALEXEC_AFTER
+#define RT_SEALEXEC_AFTER(source,moved,oldshared,newshared,sequence,slot,inherited,controlled) 0
+#endif
 #define EXECSEAL_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"sealexec seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
 static int exec_sealed_child(char**argv)
 {
@@ -56,7 +59,7 @@ static int sealed_exec(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint6
  long after=locked_kb();EXECSEAL_CHECK("original parent accounting restored",after==before);
  atomic_fetch_or(&w->checked,1U<<slot);if(wait_bits(&w->checked,3))return 1;
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);
- if(lazy_log("/output/sealexec-parents.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:0; /* Controlled sealed aliases live until reader exit. */
+ if(lazy_log("/output/sealexec-parents.csv",row,n,sizeof(row))||munmap(all,4096))return 1;return errors?1:RT_SEALEXEC_AFTER(source,moved,oldshared,newshared,sequence,slot,inherited_aliases,address); /* Controlled sealed aliases live until reader exit. */
 }
 #undef EXECSEAL_CHECK
 static int sealexec_init(void)
@@ -68,5 +71,8 @@ static int audit_sealexec(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].done)!=expected;errors+=atomic_load(&all[i].checked)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,3,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_SEALEXEC_MAIN
+#define RT_SEALEXEC_MAIN __wrap_main
+#endif
+int RT_SEALEXEC_MAIN(int argc,char**argv)
 {if(argc==6&&!strcmp(argv[1],"--sealexec-child"))return exec_sealed_child(argv);if(argc==2&&!strcmp(argv[1],"--sealexec-init"))return sealexec_init();if(argc==2&&!strcmp(argv[1],"--sealexec-audit"))return audit_sealexec();return retained_sealchild_main(argc,argv);}

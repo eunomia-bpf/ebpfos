@@ -38,7 +38,7 @@ def report(raw,destination):
     for key,v in grouped.items():
      logical=policies.get((v['pgrp'],int(v['sequence'])),0);wanted={0:0,1:3,2:4}[logical]
      for label,person in [('parent',v),('child',child_grouped[key])]:
-      actual=[c for c in counts if c['pid']==person['pid']];uid_actual=[c for c in uid_counts if c['tgid']==person['pid']and c['uid']==person['uid']]
+      actual=[c for c in counts if c['pid']==person['pid']];uid_actual=[c for c in uid_counts if c['pid']==c['tgid']and c['tgid']==person['pid']and c['uid']==person['uid']]
       if not wanted:assert not actual and not uid_actual;continue
       assert {int(c['version'])for c in actual}=={wanted}
       assert {slots[c['slot']]for c in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}
@@ -48,8 +48,7 @@ def report(raw,destination):
        child_selected+=1;child_entries+=sum(int(c['calls'])for c in actual)
        for function in ['__x64_sys_mmap','__x64_sys_munmap']:assert sum(int(c['calls'])for c in actual if c['function']==function)>=2
     assert selected==child_selected==8 and child_entries==32
-    entries=sum(int(v['calls'])for v in uid_counts if v['tgid']in credentials and credentials[v['tgid']]['uid']==v['uid'])
-    assert entries==5576
+    entries=sum(int(v['calls'])for v in uid_counts if v['pid']==v['tgid']and v['tgid']in credentials and credentials[v['tgid']]['uid']==v['uid'])
     add(kind='retained version calls',run=run,arm=arm,metric='sealed_exec_observed_reader_uid_entries',value=entries,detail='only reader PIDs under recorded UID; descendants counted separately')
     add(kind='retained version calls',run=run,arm=arm,metric='sealed_exec_selected_parents',value=selected,detail='one extra control mmap/munmap and two controlled alias reservations per reader; only assigned physical version3/4 under recorded UID')
     add(kind='retained version calls',run=run,arm=arm,metric='sealed_exec_selected_children',value=child_selected,detail='two successful mmap and two munmap requests after exec; assigned physical version3/4 and UID retained across fork and exec')

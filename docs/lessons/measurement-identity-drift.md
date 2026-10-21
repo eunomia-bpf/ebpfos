@@ -615,6 +615,8 @@ embedded task record (`kernel/kernel/sched/cputime.c:636`). The corrected
 oracles remain under `results/v-embedded-inputs-20261014/`; the arithmetic
 update branch remains unexecuted. Match the oracle's actual state object.
 
+The [October21 threaded component views/CSV](../../experiments/rt-live/threaded-sealed-views-20261021/analysis.md) expose the same scope distinction in entry counters: 5,600 reader-leader calls and 48 worker calls share reader TGIDs, but workers have distinct TIDs. Selecting reader records by TGID alone would include worker calls in that aggregate. The corrected reader summaries require the reader TID too; the new report separately checks each worker TID against its recorded parent TGID, UID and selected version. All 28 predecessor default CSVs regenerate byte for byte. Raw: `results/rt-threaded-sealed-views-20261021-01/`. This changes report scope, not runtime selection or verifier behavior.
+
 ## Inventory shard readback, 2026-10-15
 
 The [WK module-cut setup/CSV](../history/wk-runs/wk-module-cut-20261015T044116Z/setup.md) initially reads `functions.tsv` after the reader actually emits `functions-0.tsv`. The first host readback stops without compiling or loading any BPF. Reading the actual shard yields identical previous/candidate manifests (21,625 rows) and preserves both compressed tables; the new reader's 91 dependency files match the frozen module compiler. Evidence: `results/wk-busybox-open-scope-20261015T035022Z/next-compiler-87fe3cef6/initial-manifest-readback.json.gz` and `reader-pin.json.gz`. Filename assumptions supply no missing-function or admission delta.

@@ -37,13 +37,13 @@ def report(raw,destination):
     counts=table('session-0/call-counts-pid.csv');slots={v['slot']:(v['function'],int(v['version']))for v in table('session-0/sample-attachments.csv')if v['rc']=='0'};uid_counts=table('uid-counts.csv');selected=0
     for key,v in grouped.items():
      logical=policies.get((v['pgrp'],int(v['sequence'])),0);wanted={0:0,1:3,2:4}[logical]
-     actual=[c for c in counts if c['pid']==v['pid']];uid_actual=[c for c in uid_counts if c['tgid']==v['pid']and c['uid']==v['uid']]
+     actual=[c for c in counts if c['pid']==v['pid']];uid_actual=[c for c in uid_counts if c['pid']==c['tgid']and c['tgid']==v['pid']and c['uid']==v['uid']]
      if not wanted:assert not actual and not uid_actual;continue
      assert {int(c['version'])for c in actual}=={wanted}
      assert {slots[c['slot']]for c in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}
      assert all(int(c['calls'])>0 and c['pid']==v['pid']for c in uid_actual);selected+=1
     assert selected==8
-    entries=sum(int(v['calls'])for v in uid_counts if v['tgid']in credentials and credentials[v['tgid']]['uid']==v['uid'])
+    entries=sum(int(v['calls'])for v in uid_counts if v['pid']==v['tgid']and v['tgid']in credentials and credentials[v['tgid']]['uid']==v['uid'])
     add(kind='retained version calls',run=run,arm=arm,metric='fixed_permission_observed_reader_uid_entries',value=entries,detail='only recorded reader PIDs under their assigned UID; excludes earlier root credentials and descendant PIDs')
     add(kind='retained version calls',run=run,arm=arm,metric='fixed_permission_selected_participants',value=selected,detail='nine extra mmap requests (including three refusals) and five munmap requests per participant; only assigned physical version3/4 and recorded UID')
   assert base.table(raw/run,'native','fixedperm-audit.csv')==base.table(raw/run,'compiled','fixedperm-audit.csv')

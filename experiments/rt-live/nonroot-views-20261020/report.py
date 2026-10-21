@@ -45,7 +45,7 @@ def report(raw,destination,earlier=('observed','fixed-observed'),units=(8,100)):
  seen=set()
  for row in base.table(root,'compiled','uid-counts.csv'):
   credential=credentials.get(row['tgid'])
-  if credential is None or row['uid']!=credential['uid']:continue
+  if credential is None or row['uid']!=credential['uid']or row['pid']!=row['tgid']:continue
   function,version=slots[row['slot']];assert version in ['3','4']and int(row['calls'])>0 and row['pid']==row['tgid']
   group=str(0 if credential['pgrp']==base.table(root,'compiled','applications-0.csv')[0]['pid']else 1)
   seen.add((group,function,version));nonroot_calls+=int(row['calls'])

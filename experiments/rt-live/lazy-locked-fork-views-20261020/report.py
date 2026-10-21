@@ -44,7 +44,7 @@ def report(raw,destination):
     for key,v in grouped.items():
      logical=policies.get((v['pgrp'],int(v['sequence'])),0);wanted={0:0,1:3,2:4}[logical]
      for label,person in [('parent',v),('child',child_grouped[key])]:
-      actual=[c for c in counts if c['pid']==person['pid']];uid_actual=[c for c in uid_counts if c['tgid']==person['pid']and c['uid']==person['uid']]
+      actual=[c for c in counts if c['pid']==person['pid']];uid_actual=[c for c in uid_counts if c['pid']==c['tgid']and c['tgid']==person['pid']and c['uid']==person['uid']]
       if not wanted:assert not actual and not uid_actual;continue
       assert {int(c['version'])for c in actual}=={wanted}
       assert {slots[c['slot']]for c in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}
