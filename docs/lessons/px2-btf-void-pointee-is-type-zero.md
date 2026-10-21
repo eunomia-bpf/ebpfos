@@ -97,3 +97,5 @@ removes three unknown stores, with pointer identities and call-field sets
 unchanged. Each affected writer still has another unknown store. Raw checks
 are compressed under `results/sc-storage-layout-20261015/`; admission and
 execution remain pending WK.
+
+The [RT descriptor-entry replay and CSV](../../experiments/rt-live/loop-buffer-batches-20261021/analysis.md) on 2026-10-21 reproduces `UNKNOWN` reference size and invalid argument tags for adjustment/cloning bodies. Their descriptor pointers are observed inputs; unused-argument scalar lowering does not apply. L1 admits the source-loop parser at 5,232 processed instructions, but atomic mixed publication keeps prior UID bindings when either descriptor contract fails. A later admitted batch executes 120 parser entries; the failed interfaces remain excluded. Private-object loop admission supplies no live reference contract.

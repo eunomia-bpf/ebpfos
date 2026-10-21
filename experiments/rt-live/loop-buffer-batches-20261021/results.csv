@@ -1,0 +1,40 @@
+check,value,unit,evidence
+find_prev_entry,emit: source_prototype_layout,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+pt_topa_entry_for_page,native-entry: replacement_result_not_scalar_or_void,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+__bpf_strtoull,emitted,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_adjust,emitted,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_clone,emitted,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_check_size,emitted,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+sha256_init,emitted,preparation_status;body_emission_is_not_live_entry_admission,results/rt-loop-buffer-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/commands.jsonl.gz
+command_6_rollback,5,active_bindings,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/commands.jsonl.gz
+parser_cases,60,per_execution;36_success;20_EINVAL;4_ERANGE;63_digit_boundary,results/rt-loop-buffer-batches-20261021-01/admitted-guest/native/maps.csv.gz
+descriptor_controls,80,per_execution;unpublished_clone_adjust_methods;metadata_independence_and_shared_buffer_writes,results/rt-loop-buffer-batches-20261021-01/admitted-guest/native/maps.csv.gz
+descriptor_writes_checked,60,per_execution;excluding_empty_and_null_descriptors,results/rt-loop-buffer-batches-20261021-01/admitted-guest/native/maps.csv.gz
+workload_first,140,native_matching_cases,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/maps-first.csv.gz
+workload_restored,140,native_matching_cases,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/maps-restored.csv.gz
+__bpf_strtoull,120,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts.csv.gz
+bpf_dynptr_check_size,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts.csv.gz
+sha256_init,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts.csv.gz
+command_3___bpf_strtoull,60,actual_workload_entry_calls,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts-pid.csv.gz
+command_3_bpf_dynptr_check_size,0,actual_workload_entry_calls,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts-pid.csv.gz
+command_3_sha256_init,0,actual_workload_entry_calls,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts-pid.csv.gz
+command_7___bpf_strtoull,60,actual_workload_entry_calls,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts-pid.csv.gz
+command_7_bpf_dynptr_check_size,0,actual_workload_entry_calls,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts-pid.csv.gz
+command_7_sha256_init,0,actual_workload_entry_calls,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,5,descriptors,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/link-journal.csv.gz
+__bpf_strtoull,5232,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/candidate5.verifier.gz
+bpf_dynptr_check_size,10,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/candidate7.verifier.gz
+sha256_init,14,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/session-0/candidate9.verifier.gz
+final_native_comparisons,5,separate_native_matching_files,results/rt-loop-buffer-batches-20261021-01/admitted-guest/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-loop-buffer-batches-20261021-01/admitted-guest/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-loop-buffer-batches-20261021-01/admitted-guest/compiled/version.gz
+mixed_batch_preserves_prior_bindings,1,both_descriptor_contracts_refused;parser_also_unpublished,results/rt-loop-buffer-batches-20261021-01/reference-refusal-guest/compiled/session-0/commands.jsonl.gz
+bpf_dynptr_adjust,-22,L1_generated_reference_contract_refusal;not_published,results/rt-loop-buffer-batches-20261021-01/reference-refusal-guest/compiled/session-0/candidate7.verifier.gz
+bpf_dynptr_clone,-22,L1_generated_reference_contract_refusal;not_published,results/rt-loop-buffer-batches-20261021-01/reference-refusal-guest/compiled/session-0/candidate8.verifier.gz
+kvm_boots,4,refused_mixed_pair_and_successful_final_native_compiled_pair,results/rt-loop-buffer-batches-20261021-01/admitted-guest/differential.json.gz
