@@ -5,7 +5,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('borrowed_report',Path(__file__).resolve().parents[1]/'borrowed-mm-exec-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
+def report(raw,destination,extra_child_calls=0):
  previous.report(raw,destination)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);transitions=checks_total=mixed_windows=rounds_total=0
@@ -45,11 +45,11 @@ def report(raw,destination):
      assert {int(v['version'])for v in actual}=={wanted}and all(v['tgid']==parent['child']for v in actual)
      assert {slots[v['slot']]for v in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}
      assert all(v['tgid']==parent['child']and v['uid']==parent['uid']for v in uid_actual)
-     for function,expected in [('__x64_sys_mmap',19),('__x64_sys_munmap',20)]:
+     for function,expected in [('__x64_sys_mmap',19+extra_child_calls),('__x64_sys_munmap',20+extra_child_calls)]:
       calls=sum(int(v['calls'])for v in actual if v['function']==function);assert calls==expected
       assert calls==sum(int(v['calls'])for v in uid_actual if slots[v['slot']]==(function,wanted));entries+=calls
      selected+=1
-    assert selected==8 and entries==312
+    assert selected==8 and entries==312+16*extra_child_calls
     add(kind='retained version calls',run=run,arm=arm,metric='concurrent_mm_selected_children',value=selected)
     add(kind='retained version calls',run=run,arm=arm,metric='concurrent_mm_child_entries',value=entries,detail='child leaves parent process group but retains assigned physical version 3/4, TGID and UID through exec; same-PID totals span shared-mm and new-mm phases')
   assert base.table(raw/run,'native','concurrent-audit.csv')==base.table(raw/run,'compiled','concurrent-audit.csv')
