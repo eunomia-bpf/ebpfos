@@ -56,11 +56,15 @@ def main():
  steps.append(('witnessed-compiler-refresh','witnessed-compiler-refresh-20261021'))
  steps.append(('openssl-compiler-refresh','openssl-compiler-refresh-20261021'))
  steps.append(('witnessed-window-refresh','witnessed-window-refresh-20261021'))
+ steps.append(('git-crc-resident-refresh','git-crc-resident-refresh-20261021'))
+ steps.append(('git-crc-source-balanced','git-crc-source-balanced-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-window-refresh':command+=['--source-run',str(a.out.resolve()/'witnessed-compiler-refresh')]
+  if label == 'git-crc-source-balanced':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--resident-run',str(a.out.resolve()/'git-crc-resident-refresh')]
+  elif label == 'git-crc-resident-refresh':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent')]
+  elif label == 'witnessed-window-refresh':command+=['--source-run',str(a.out.resolve()/'witnessed-compiler-refresh')]
   elif label == 'openssl-compiler-refresh':command+=['--compiler',str(compiler.resolve())]
   elif label == 'witnessed-compiler-refresh':command+=['--compiler',str(compiler.resolve()),'--jobs',str(a.jobs)]
   elif label == 'witnessed-linked-frontier':command+=['--compiler',str(compiler.resolve())]

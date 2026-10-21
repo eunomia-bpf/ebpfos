@@ -8,14 +8,14 @@ from run_minmax import command,retained_work_members
 IMAGE=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
 def packed(p,v):p.write_bytes(gzip.compress(json.dumps(v).encode()))
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-compiler-refresh-20261020-01/application');p.add_argument('--fixtures',type=Path,default=ROOT/'results/wk-git-crc-source-pack-20261020-01');p.add_argument('--resident-run',type=Path,default=ROOT/'results/wk-git-crc-resident-20261021-01');p.add_argument('--report-dir',type=Path);a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);source=a.source_run.resolve();fixtures=a.fixtures.resolve();resident=a.resident_run.resolve();started=time.monotonic();state=dict(complete=False,KVM_boots=0,phase='waiting-for-disk');
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-compiler-refresh-20261020-01/application');p.add_argument('--fixtures',type=Path,default=ROOT/'results/wk-git-crc-source-pack-20261020-01');p.add_argument('--resident-run',type=Path,default=ROOT/'results/wk-git-crc-resident-20261021-01');p.add_argument('--report-dir',type=Path);p.add_argument('--case',choices=['uniform','source'],default='uniform');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);source=a.source_run.resolve();fixtures=a.fixtures.resolve();resident=a.resident_run.resolve();started=time.monotonic();state=dict(complete=False,KVM_boots=0,phase='waiting-for-disk');
  resumed=(out/'plan.json.gz').exists()
  if resumed:
   previous=json.loads(gzip.decompress((out/'state.json.gz').read_bytes()))
   if previous['phase']!='waiting-for-disk'or previous['KVM_boots']or(out/'work').exists():raise RuntimeError('resume is limited to preparation before any KVM or work directory')
-  old_plan=json.loads(gzip.decompress((out/'plan.json.gz').read_bytes()));source=Path(old_plan['source_run']);fixtures=Path(old_plan['fixtures']);resident=Path(old_plan['resident_run'])
+  old_plan=json.loads(gzip.decompress((out/'plan.json.gz').read_bytes()));source=Path(old_plan['source_run']);fixtures=Path(old_plan['fixtures']);resident=Path(old_plan['resident_run']);a.case=old_plan.get('case','uniform')
  packed(out/'state.json.gz',state)
- if not resumed:packed(out/'plan.json.gz',dict(selected_before_run_ns=time.time_ns(),source_run=str(source),fixtures=str(fixtures),resident_run=str(resident),copies=2,blocks=48,replays=8,arms=['original','selected','native-source','native-zlib'],orders='all24 permutations twice per guest, cyclic rotation every replay; reverse object allocation and base orders in copy2',scope='fixed uniform2MiB pack and existing compiled CRC candidate; public zlib API fixture, unmodified Git; no new agent decision, compiler run or verifier change'))
+ if not resumed:packed(out/'plan.json.gz',dict(selected_before_run_ns=time.time_ns(),source_run=str(source),fixtures=str(fixtures),resident_run=str(resident),case=a.case,copies=2,blocks=48,replays=8,arms=['original','selected','native-source','native-zlib'],orders='all24 permutations twice per guest, cyclic rotation every replay; reverse object allocation and base orders in copy2',scope=f'fixed {a.case} pack from2MiB preselected input and existing compiled CRC candidate; public zlib API fixture, unmodified Git; no new agent decision, compiler run or verifier change'))
  for name in ['run.py','report.py','control.cpp']:(out/((('resumed-'if resumed else'')+name)+'.gz')).write_bytes(gzip.compress((HERE/name).read_bytes()))
  w=out/'work'
  try:
@@ -29,7 +29,7 @@ def main():
   for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:directory.mkdir(parents=True)
   for name in ['manager.h','bound.h','fixture.h']:(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
   for name in ['load.h','link.h']:(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
-  (out/'fixture.json.gz').write_bytes((fixtures/'fixture-uniform.json.gz').read_bytes());wanted={f'work/uniform/{name}'for name in ['input.pack','expected.idx','expected.hash']};found=set()
+  (out/'fixture.json.gz').write_bytes((fixtures/('fixture-'+a.case+'.json.gz')).read_bytes());wanted={f'work/{a.case}/{name}'for name in ['input.pack','expected.idx','expected.hash']};found=set()
   with tarfile.open(fixtures/'work.tar.gz','r|gz')as archive:
    for member in archive:
     if member.name in wanted:(w/Path(member.name).name).write_bytes(archive.extractfile(member).read());found.add(member.name)

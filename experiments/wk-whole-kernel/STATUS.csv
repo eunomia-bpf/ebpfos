@@ -32,3 +32,16 @@ Frozen paired OpenSSL compiler refresh,agent_decisions,0,,,results/wk-openssl-co
 Frozen paired OpenSSL compiler refresh,new_witnessed_names,0,,,results/wk-openssl-compiler-refresh-20261021-01
 Frozen paired OpenSSL compiler refresh,complete,True,,,results/wk-openssl-compiler-refresh-20261021-01
 Frozen paired OpenSSL compiler refresh,actual_KVM_attempts,2,,,results/wk-openssl-compiler-refresh-20261021-01
+Current resident CRC replay,KVM_boots,4,,,results/wk-git-crc-resident-refresh-20261021-01
+Current resident CRC replay,checked_Git_jobs,35136,,,results/wk-git-crc-resident-refresh-20261021-01
+Current resident CRC replay,CRC_boundaries,480,,,results/wk-git-crc-resident-refresh-20261021-01
+Current resident CRC replay,decisions,2,,,results/wk-git-crc-resident-refresh-20261021-01
+Current resident CRC replay,reuse_keeps,2,,,results/wk-git-crc-resident-refresh-20261021-01
+Current resident CRC replay,history_keeps,0,,,results/wk-git-crc-resident-refresh-20261021-01
+Current resident CRC replay,complete,True,,,results/wk-git-crc-resident-refresh-20261021-01
+Current balanced CRC source pack,attempted_KVM_boots,2,,,results/wk-git-crc-source-balanced-20261021-01
+Current balanced CRC source pack,completed_KVM_boots,2,,,results/wk-git-crc-source-balanced-20261021-01
+Current balanced CRC source pack,exact_Git_jobs,3080,,,results/wk-git-crc-source-balanced-20261021-01
+Current balanced CRC source pack,timed_Git_jobs,3072,,,results/wk-git-crc-source-balanced-20261021-01
+Current balanced CRC source pack,CRC_boundaries,240,,,results/wk-git-crc-source-balanced-20261021-01
+Current balanced CRC source pack,complete,True,,,results/wk-git-crc-source-balanced-20261021-01
