@@ -56,3 +56,14 @@ Required non-null object replay,coverage_denominator,279,,,results/wk-witnessed-
 Required non-null object replay,complete,False,,,results/wk-witnessed-required-object-refresh-20261021-01
 Required non-null object replay,packaging_attempts,7,,,results/wk-witnessed-required-object-refresh-20261021-01
 Required non-null object replay,all_packaging_KVM_attempts,4,,,results/wk-witnessed-required-object-refresh-20261021-01
+Source-pack resident agent,KVM_boots,4,,,results/wk-git-crc-source-resident-20261021-01
+Source-pack resident agent,checked_Git_jobs,35136,,,results/wk-git-crc-source-resident-20261021-01
+Source-pack resident agent,CRC_boundaries,480,,,results/wk-git-crc-source-resident-20261021-01
+Source-pack resident agent,decisions,2,,,results/wk-git-crc-source-resident-20261021-01
+Source-pack resident agent,reuse_keeps,0,,,results/wk-git-crc-source-resident-20261021-01
+Source-pack resident agent,history_keeps,0,,,results/wk-git-crc-source-resident-20261021-01
+Source-pack resident agent,complete,True,,,results/wk-git-crc-source-resident-20261021-01
+Latest host compilation checkpoint,compiled_originals,15321,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
+Latest host compilation checkpoint,compiled_auxiliary,410,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
+Latest host compilation checkpoint,compiled_total,15731,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
+Latest host compilation checkpoint,original_denominator,20965,,,results/wk-20261021T062848Z/compiler-checkpoint.json.gz
