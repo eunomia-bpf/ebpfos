@@ -1,0 +1,35 @@
+check,value,unit,evidence
+freq_constraints_init,emitted,preparation_status,results/rt-terminal-state-batches-20261021-01/prepare/functions.json.gz
+tty_port_link_wq,emitted,preparation_status,results/rt-terminal-state-batches-20261021-01/prepare/functions.json.gz
+rcu_segcblist_init,emitted,preparation_status,results/rt-terminal-state-batches-20261021-01/prepare/functions.json.gz
+ZSTD_decompressBegin,emitted,preparation_status,results/rt-terminal-state-batches-20261021-01/prepare/functions.json.gz
+thermal_thresholds_init,emitted,preparation_status,results/rt-terminal-state-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,7,active_bindings,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,7,active_bindings,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+simultaneously_open_terminal_pairs,64,per_execution;checked_8_bytes_in_each_direction;all_descriptors_closed,results/rt-terminal-state-batches-20261021-01/guest-checked/native/maps.csv.gz
+cpu_hotplug_cycles,16,per_execution;worker_pinned_to_cpu3;all_children_drained;cpu3_restored_online,results/rt-terminal-state-batches-20261021-01/guest-checked/native/hotplug.csv.gz
+unlinked_file_values,2048,per_execution;open_descriptors_keep_values_after_unlink,results/rt-terminal-state-batches-20261021-01/guest-checked/native/hotplug.csv.gz
+maps_first,64,native_matching_cases,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,64,native_matching_cases,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+hotplug_first,16,native_matching_cases,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/hotplug-first.csv.gz
+hotplug_restored,16,native_matching_cases,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/hotplug-restored.csv.gz
+ZSTD_decompressBegin,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+freq_constraints_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+rcu_segcblist_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+thermal_thresholds_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+tty_port_link_wq,0,actual_published_entry_calls;zero_is_admission_only,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,7,descriptors,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+freq_constraints_init,36,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+tty_port_link_wq,7,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+rcu_segcblist_init,18,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+ZSTD_decompressBegin,38,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/candidate11.verifier.gz
+thermal_thresholds_init,10,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/session-0/candidate13.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-terminal-state-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-terminal-state-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-terminal-state-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-terminal-state-batches-20261021-01/guest-checked/differential.json.gz
