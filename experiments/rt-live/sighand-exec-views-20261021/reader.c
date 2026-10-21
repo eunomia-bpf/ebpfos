@@ -33,6 +33,9 @@ static void exec_caught(int number,siginfo_t*info,void*context)
  long raw=syscall(SYS_mmap,0,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);volatile uint64_t*p=(volatile uint64_t*)raw;
  if(p==MAP_FAILED)exec_signal_errors++;else{p[0]=exec_signal_payload;p[511]=p[0]+29;if(p[0]!=(uint64_t)exec_signal_payload||p[511]!=p[0]+29)exec_signal_errors++;if(syscall(SYS_munmap,(void*)p,4096))exec_signal_errors++;}
 }
+#ifndef RT_SIGHAND_EXEC_AFTER
+#define RT_SIGHAND_EXEC_AFTER(sequence,slot,parent,pid,uid) 0
+#endif
 static int sighand_exec_after(unsigned sequence,unsigned slot,pid_t parent,pid_t pid,uid_t uid)
 {
  unsigned checks=0,errors=0;sigset_t mask,waiting;struct sigaction action;stack_t stack;
@@ -55,8 +58,11 @@ static int sighand_exec_after(unsigned sequence,unsigned slot,pid_t parent,pid_t
  action=(struct sigaction){.sa_handler=SIG_IGN};sigemptyset(&action.sa_mask);EXEC_SIGHAND_CHECK("change only new-image disposition",sigaction(SIGRTMIN,&action,0)==0);EXEC_SIGHAND_CHECK("new-image disposition change is visible locally",sigaction(SIGRTMIN,0,&action)==0&&action.sa_handler==SIG_IGN);
  action=(struct sigaction){.sa_handler=SIG_DFL};sigemptyset(&action.sa_mask);EXEC_SIGHAND_CHECK("restore only new-image default disposition",sigaction(SIGRTMIN,&action,0)==0);
  stack=(stack_t){.ss_flags=SS_DISABLE};EXEC_SIGHAND_CHECK("remove only new-image stack registration",sigaltstack(&stack,0)==0);
- return sighand_exec_log("after",sequence,slot,parent,checks,errors,exec_signal_calls);
+ int logged=sighand_exec_log("after",sequence,slot,parent,checks,errors,exec_signal_calls);return logged?1:RT_SIGHAND_EXEC_AFTER(sequence,slot,parent,pid,uid);
 }
 #undef EXEC_SIGHAND_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_SIGHAND_EXEC_MAIN
+#define RT_SIGHAND_EXEC_MAIN __wrap_main
+#endif
+int RT_SIGHAND_EXEC_MAIN(int argc,char**argv)
 {if(argc==7&&!strcmp(argv[1],"--sighand-exec-child"))return sighand_exec_after(strtoul(argv[2],0,10),strtoul(argv[3],0,10),strtoul(argv[4],0,10),strtoul(argv[5],0,10),strtoul(argv[6],0,10));if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_sighand_main(argc,argv)||lazy_init_file("/output/sighand-exec.csv",0,"phase,sequence,slot,pid,parent,pgrp,uid,checks,errors,handler_calls\n",0620);return retained_sighand_main(argc,argv);}
