@@ -1,122 +1,25 @@
 scope,metric,value,owner,examples,source
-current census,measured,20965,,,results/wk-20261020T225407Z
-current census,compiled,15323,,,results/wk-20261020T225407Z
-current census,admitted,3117,,,results/wk-20261020T225407Z
-current census,closure_complete,2903,,,results/wk-20261020T225407Z
-first cause,dependency not compiled,8577,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T225407Z
-first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T225407Z
-first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T225407Z
-first cause,component_link: component unit duplicate state needs binding: init_task,413,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T225407Z
-first cause,component_link: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,359,SC,___p4d_free_tlb; ___pmd_free_tlb; ___pte_free_tlb,results/wk-20261020T225407Z
-first cause,pointer_provenance: # invalid mem access '<symbol>',281,V,ZSTD_copyDDictParameters; ZSTD_decompressBegin; ZSTD_decompressBegin_usingDDict,results/wk-20261020T225407Z
-first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T225407Z
-first cause,pointer_provenance: # invalid mem access 'scalar',159,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T225407Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T225407Z
-first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T225407Z
-first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T225407Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,126,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T225407Z
-first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,118,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T225407Z
-first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,110,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T225407Z
-first cause,loop_bound: infinite loop detected at insn #,100,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T225407Z
-first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",82,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261020T225407Z
-first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T225407Z
-first cause,verifier_limit: The sequence of # jumps is too complex.,81,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261020T225407Z
-first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T225407Z
-first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",77,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T225407Z
-All priced fixtures interleaved,completed_KVM_boots,22,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,attempted_KVM_boots,22,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,timed_requests,270336,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,boundary_checks,11264,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,priced_names,19,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,denominator,279,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,priced_at16384,19,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,interleaved_at16384,19,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,cohort_functions,19,,,results/wk-witnessed-untimed-pure-20261021-01
-All priced fixtures interleaved,stock_JIT_source_calls,66,,,results/wk-witnessed-untimed-pure-20261021-01
-Resident CRC observed prefixes,copy1_positive_through8192_from_jobs,5944,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy1_full_reuse_fee_ns,42899382694,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy1_final_reuse_balance_ns,16469120686,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy1_final_balance_after_authoring_ns,-17192494663292,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy2_positive_through8192_from_jobs,5337,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy2_full_reuse_fee_ns,45728173355,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy2_final_reuse_balance_ns,25284600165,,,results/wk-git-crc-amortization-20261021-01
-Resident CRC observed prefixes,copy2_final_balance_after_authoring_ns,-17183679183813,,,results/wk-git-crc-amortization-20261021-01
-Balanced Git workload,attempted_KVM_boots,2,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,completed_KVM_boots,2,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,exact_Git_jobs,3080,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,timed_Git_jobs,3072,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,CRC_boundaries,240,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,copy1_ratio_native-source,1.0399153210728624,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,copy1_ratio_native-zlib,1.3900940401297512,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,copy2_ratio_native-source,1.040249476916536,,,results/wk-git-crc-balanced-20261021-01
-Balanced Git workload,copy2_ratio_native-zlib,1.3873977689561423,,,results/wk-git-crc-balanced-20261021-01
-Witnessed sparse-write fixture,attempted_KVM_boots,1,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,completed_KVM_boots,0,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,timed_requests,0,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,boundary_checks,0,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,stock_JIT_source_calls,0,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,new_priced_names,0,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,coverage_priced_names,19,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,coverage_denominator,279,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed sparse-write fixture,complete,False,,,results/wk-witnessed-sparse-writes-20261021-02
-Witnessed linked-body fixture,attempted_KVM_boots,1,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,completed_KVM_boots,0,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,timed_requests,0,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,boundary_checks,0,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,stock_JIT_source_calls,0,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,new_priced_names,0,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,coverage_priced_names,19,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,coverage_denominator,279,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,complete,False,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,packaging_attempts,4,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked-body fixture,all_packaging_KVM_attempts,2,,,results/wk-witnessed-linked-bodies-20261021-04
-Witnessed linked frontier,targets,2,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,compiled,1,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,fully_loaded_paired_functions,1,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,new_priced_names,1,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,coverage_priced_names,20,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,coverage_denominator,279,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,KVM_attempts,2,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,matching_timed_requests,24576,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,boundary_checks,1024,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed linked frontier,complete,True,,,results/wk-witnessed-linked-frontier-20261021-01
-Witnessed current linked cohort,targets,19,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,compiled,19,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,fully_loaded_paired_functions,19,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,currently_priced,19,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,historically_priced,19,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,coverage_denominator,279,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,KVM_attempts,38,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,matching_timed_requests,466944,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,boundary_checks,19456,,,results/wk-witnessed-linked-cohort-20261021-01
-Witnessed current linked cohort,complete,True,,,results/wk-witnessed-linked-cohort-20261021-01
-Frozen balanced CRC workload,attempted_KVM_boots,2,,,results/wk-git-crc-balanced-refresh-20261021-01
-Frozen balanced CRC workload,completed_KVM_boots,2,,,results/wk-git-crc-balanced-refresh-20261021-01
-Frozen balanced CRC workload,exact_Git_jobs,3080,,,results/wk-git-crc-balanced-refresh-20261021-01
-Frozen balanced CRC workload,timed_Git_jobs,3072,,,results/wk-git-crc-balanced-refresh-20261021-01
-Frozen balanced CRC workload,CRC_boundaries,240,,,results/wk-git-crc-balanced-refresh-20261021-01
-Frozen balanced CRC workload,complete,True,,,results/wk-git-crc-balanced-refresh-20261021-01
-Witnessed required/trusted contract replay,attempted_KVM_boots,1,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,completed_KVM_boots,0,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,timed_requests,0,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,boundary_checks,0,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,stock_JIT_source_calls,0,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,new_priced_names,0,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,coverage_priced_names,20,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,coverage_denominator,279,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,complete,False,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,packaging_attempts,6,,,results/wk-witnessed-contract-refresh-20261021-02
-Witnessed required/trusted contract replay,all_packaging_KVM_attempts,3,,,results/wk-witnessed-contract-refresh-20261021-02
-Frozen CRC agent replay,original_future_jobs,8192,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,proposal_future_jobs,0,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,native_source_future_jobs,8192,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,native_zlib_future_jobs,8192,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,KVM_boots,6,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,earlier_KVM_boots,20,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,complete,1,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,checked_Git_jobs,24906,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,checked_CRC_boundaries,360,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,decisions_completed,2,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,keeps,0,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,source_subprogram_cap,2048,,,results/wk-git-crc-frozen-refresh-20261021-01
-Frozen CRC agent replay,upstream_subprogram_cap,256,,,results/wk-git-crc-frozen-refresh-20261021-01
+current census,measured,20965,,,results/wk-20261021T030949Z
+current census,compiled,15283,,,results/wk-20261021T030949Z
+current census,admitted,3123,,,results/wk-20261021T030949Z
+current census,closure_complete,2904,,,results/wk-20261021T030949Z
+first cause,dependency not compiled,8549,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261021T030949Z
+first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2204,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261021T030949Z
+first cause,assembly: typed CPU/context storage binding required,2035,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261021T030949Z
+first cause,component_link: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,462,SC,___p4d_free_tlb; ___pmd_free_tlb; ___pte_free_tlb,results/wk-20261021T030949Z
+first cause,component_link: component unit duplicate state needs binding: init_task,359,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261021T030949Z
+first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,276,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261021T030949Z
+first cause,pointer_provenance: # invalid mem access '<symbol>',256,V,ZSTD_checkContinuity; ZSTD_copyDDictParameters; ZSTD_decompressBegin_usingDDict,results/wk-20261021T030949Z
+first cause,component_link: component unit duplicate state needs binding: sb_lock,219,SC,__acpi_dev_get_resources; __acpi_power_on; __hw_protection_trigger,results/wk-20261021T030949Z
+first cause,pointer_provenance: # invalid mem access 'scalar',155,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261021T030949Z
+first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,147,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261021T030949Z
+first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261021T030949Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,117,SC,acpi_allocate_root_table; acpi_clear_event; acpi_disable_event,results/wk-20261021T030949Z
+first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,110,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261021T030949Z
+first cause,loop_bound: infinite loop detected at insn #,105,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261021T030949Z
+first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,101,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261021T030949Z
+first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,80,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261021T030949Z
+first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",79,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261021T030949Z
+first cause,verifier_limit: The sequence of # jumps is too complex.,79,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261021T030949Z
+first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261021T030949Z
+first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",76,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261021T030949Z

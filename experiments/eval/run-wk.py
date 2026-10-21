@@ -53,11 +53,13 @@ def main():
  steps.append(('witnessed-linked-bodies','witnessed-linked-bodies-20261021'))
  steps.append(('witnessed-linked-cohort','witnessed-linked-cohort-20261021'))
  steps.append(('witnessed-linked-frontier','witnessed-linked-frontier-20261021'))
+ steps.append(('witnessed-compiler-refresh','witnessed-compiler-refresh-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'witnessed-linked-frontier':command+=['--compiler',str(compiler.resolve())]
+  if label == 'witnessed-compiler-refresh':command+=['--compiler',str(compiler.resolve()),'--jobs',str(a.jobs)]
+  elif label == 'witnessed-linked-frontier':command+=['--compiler',str(compiler.resolve())]
   elif label == 'witnessed-linked-cohort':command+=['--compiler',str(compiler.resolve()),'--jobs',str(a.jobs),'--pure-run',str(a.out.resolve()/'witnessed-untimed-pure'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale'),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh')]
   elif label == 'witnessed-linked-bodies':command+=['--compiler',str(compiler.resolve()),'--prior-run',str(a.out.resolve()/'witnessed-sparse-writes'),'--compose-ir']
   elif label == 'witnessed-request-windows':command+=['--pure-run',str(a.out.resolve()/'witnessed-untimed-pure'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale'),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh')]
