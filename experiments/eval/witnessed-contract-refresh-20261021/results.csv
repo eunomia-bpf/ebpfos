@@ -1,0 +1,77 @@
+kind,stage,returncode,seconds,command,function,source_run,own_admitted,closure_complete,instructions,metric,value,id,entry,status,reason,source_kind,raw,copy,verifier_excerpt,message,owner,class_name,arm,verifier_tail
+stage,snapshot,0,190.24141583498567,"['/usr/bin/python3', '/workspaces/repository/experiments/eval/snapshot-compiler.py', '--out', '/workspaces/repository/results/wk-witnessed-contract-refresh-20261021-02/compiler-snapshot', '--jobs', '8']",,,,,,,,,,,,,,,,,,,,
+stage,compile,0,48.15124576445669,"['/usr/bin/python3', '/workspaces/repository/experiments/eval/witnessed-pure-20261020/run.py', '--out', '/workspaces/repository/results/wk-witnessed-contract-refresh-20261021-02/untimed', '--compiler', '/workspaces/repository/results/wk-witnessed-contract-refresh-20261021-02/compiler-snapshot', '--functions', '/workspaces/repository/results/wk-witnessed-contract-refresh-20261021-02/functions.txt', '--owned-sparse-writes', '--compiled-unit-bodies', '--compose-ir', '--outer-clock', '--compile-only', '--scale-counts']",,,,,,,,,,,,,,,,,,,,
+stage,paired,1,15.31709140446037,"['/usr/bin/python3', '/workspaces/repository/experiments/eval/witnessed-tnum-paired-20261020/run.py', '--out', '/workspaces/repository/results/wk-witnessed-contract-refresh-20261021-02/paired', '--single-code', '/workspaces/repository/results/wk-witnessed-contract-refresh-20261021-02/untimed', '--function', 'bprm_stack_limits', '--scale-counts', '--outer-only', '--report-dir', '/workspaces/repository/.build/wk-whole-kernel/linked-bodies-child/wk-witnessed-contract-refresh-20261021-02']",,,,,,,,,,,,,,,,,,,,
+whole_image_context,,,,,bprm_stack_limits,/workspaces/repository/results/wk-20261020T225407Z,True,True,23,,,,,,,,,,,,,,,
+compiler,,,,,,,,,,source_key,51bf0f2af696e36fce69eeb456c7e7bf55a2980b2ef7327973e6f7b5d45a6f45,,,,,,,,,,,,,
+compiler_result,,,,,bprm_stack_limits,,,,,,,0,wk_cost_0,ready,,,,,,,,,,
+verifier_failure,,,,,,,,,,,,,,,,canonical,results/wk-witnessed-contract-refresh-20261021-02/paired/copy-1/latest-verifier.log.gz,copy-1,"arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#2 ('bprm_stack_limits.implementation')
+verification time 45585 usec
+stack depth 448+0+0
+processed 2305 insns (limit 1000000) max_states_per_insn 6 total_states 117 peak_states 180 mark_read 0",arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),V types,typed pointer argument,,
+verifier_failure,,,,,,,,,,,,,,,,canonical,results/wk-witnessed-contract-refresh-20261021-02/paired/copy-1/older-copy-verifier.log.gz,copy-1,"arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#2 ('bprm_stack_limits.implementation')
+verification time 44825 usec
+stack depth 448+0+0
+processed 2305 insns (limit 1000000) max_states_per_insn 6 total_states 117 peak_states 180 mark_read 0",arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),V types,typed pointer argument,,
+verifier_failure,,,,,,,,,,,,,,,,canonical,results/wk-witnessed-contract-refresh-20261021-02/paired/copy-1/older-verifier.log.gz,copy-1,"arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#2 ('bprm_stack_limits.implementation')
+verification time 105873 usec
+stack depth 448+0+0
+processed 2305 insns (limit 1000000) max_states_per_insn 6 total_states 117 peak_states 180 mark_read 0",arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),V types,typed pointer argument,,
+actual_failure,paired,,,,,,,,,,,,,,,,,,,paired failed,,,,
+actual_failure,paired,,,,,,,,,,,,,,,,,,,"Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/eval/witnessed-tnum-paired-20261020/run.py"", line 41, in main
+    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' stopped at actual failure')
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: copy-1 stopped at actual failure
+",,,,
+count,,,,,,,,,,attempted_KVM_boots,1,,,,,,,,,,,,,
+count,,,,,,,,,,completed_KVM_boots,0,,,,,,,,,,,,,
+count,,,,,,,,,,timed_requests,0,,,,,,,,,,,,,
+count,,,,,,,,,,boundary_checks,0,,,,,,,,,,,,,
+count,,,,,,,,,,stock_JIT_source_calls,0,,,,,,,,,,,,,
+count,,,,,,,,,,new_priced_names,0,,,,,,,,,,,,,
+count,,,,,,,,,,coverage_priced_names,20,,,,,,,,,,,,,
+count,,,,,,,,,,coverage_denominator,279,,,,,,,,,,,,,
+count,,,,,,,,,,complete,False,,,,,,,,,,,,,
+first_verifier_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-contract-refresh-20261021-02/paired/copy-1/older-verifier.log.gz,copy-1,,arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),V types,,older,"arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#2 ('bprm_stack_limits.implementation')
+verification time 105873 usec
+stack depth 448+0+0
+processed 2305 insns (limit 1000000) max_states_per_insn 6 total_states 117 peak_states 180 mark_read 0
+"
+first_verifier_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-contract-refresh-20261021-02/paired/copy-1/older-copy-verifier.log.gz,copy-1,,arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),V types,,older-copy,"arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#2 ('bprm_stack_limits.implementation')
+verification time 44825 usec
+stack depth 448+0+0
+processed 2305 insns (limit 1000000) max_states_per_insn 6 total_states 117 peak_states 180 mark_read 0
+"
+first_verifier_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-contract-refresh-20261021-02/paired/copy-1/latest-verifier.log.gz,copy-1,,arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),V types,,latest,"arg#0 fixed memory cannot erase typed write authority
+Caller passes invalid args into func#2 ('bprm_stack_limits.implementation')
+verification time 45585 usec
+stack depth 448+0+0
+processed 2305 insns (limit 1000000) max_states_per_insn 6 total_states 117 peak_states 180 mark_read 0
+"
+protocol,,,,,,,,,,compiled_unit_bodies,True,,,,,,,,,"same canonical bprm_stack_limits, complete408-byte typed stack, input recipe, written-byte hash and16384-call windows; existing compiled-unit leaf linking before caller binding; compose prepared IR with global noinline calls; neither a compiler-only delta nor new source optimization",,,,
+prior_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-contract-refresh-20261021-01,,,compiler changed during snapshot; no timing started,,,,
+prior_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-linked-bodies-20261021-04,,,arg#0 fixed memory cannot erase typed write authority | Caller passes invalid args into func#2 ('bprm_stack_limits.implementation'),,,,
+compiler,,,,,,,,,,prior_source_key,86a81522be0691ae9cae69aa7002d83b7837264989e31ded9780c083da1cdb77,,,,,,results/wk-witnessed-linked-bodies-20261021-04,,,,,,,
+prior_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-linked-bodies-20261021-03,,,compose-prepared-ir: error: linking module flags 'wchar_size': IDs have conflicting values in '/workspaces/repository/results/wk-witnessed-linked-bodies-20261021-03/untimed/work/fixture-license.bc' and 'llvm-link' ,,,,
+compiler,,,,,,,,,,prior_source_key,86a81522be0691ae9cae69aa7002d83b7837264989e31ded9780c083da1cdb77,,,,,,results/wk-witnessed-linked-bodies-20261021-03,,,,,,,
+prior_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-linked-bodies-20261021-02,,,cannot call kernel function from non-GPL compatible program,,,,
+compiler,,,,,,,,,,prior_source_key,86a81522be0691ae9cae69aa7002d83b7837264989e31ded9780c083da1cdb77,,,,,,results/wk-witnessed-linked-bodies-20261021-02,,,,,,,
+prior_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-linked-bodies-20261021-01,,,link-independent: libbpf: failed to find new ID mapping for original BTF type ID 18 ,,,,
+compiler,,,,,,,,,,prior_source_key,86a81522be0691ae9cae69aa7002d83b7837264989e31ded9780c083da1cdb77,,,,,,results/wk-witnessed-linked-bodies-20261021-01,,,,,,,
+prior_failure,,,,,,,,,,,,,,,,,results/wk-witnessed-sparse-writes-20261021-02,,,arg#0 type tag is not supported in static functions | only read is supported,,,,
+compiler,,,,,,,,,,prior_source_key,c98df650e4f4d02a14b3f8eda4e7fa55920c466af2539e28dad753af89263a83,,,,,,results/wk-witnessed-sparse-writes-20261021-02,,,,,,,
+count,,,,,,,,,,packaging_attempts,6,,,,,,,,,,,,,
+count,,,,,,,,,,all_packaging_KVM_attempts,3,,,,,,,,,,,,,
+selection,,,,,,,,,,expected_boundary_change,P eab1807338 composes required non-null/trusted object contracts; prior failure was fixed memory erasing typed write authority; no isolated causal-commit claim,,,,,,,,,,,,,
+snapshot,,,,,,,,,,source_key,51bf0f2af696e36fce69eeb456c7e7bf55a2980b2ef7327973e6f7b5d45a6f45,,,,,,results/wk-witnessed-contract-refresh-20261021-02,,,,,,,
+snapshot,,,,,,,,,,source_key_after,51bf0f2af696e36fce69eeb456c7e7bf55a2980b2ef7327973e6f7b5d45a6f45,,,,,,results/wk-witnessed-contract-refresh-20261021-02,,,,,,,
+snapshot,,,,,,,,,,source_key,cb480bfa74d5f80559bd663e0fb9b4ca94d8ae5124ea0a17bd3f859186690b05,,,,,,results/wk-witnessed-contract-refresh-20261021-01,,,,,,,
+snapshot,,,,,,,,,,source_key_after,51bf0f2af696e36fce69eeb456c7e7bf55a2980b2ef7327973e6f7b5d45a6f45,,,,,,results/wk-witnessed-contract-refresh-20261021-01,,,,,,,
+snapshot,,,,,,,,,,source_key,86a81522be0691ae9cae69aa7002d83b7837264989e31ded9780c083da1cdb77,,,,,,results/wk-witnessed-linked-bodies-20261021-01,,,,,,,
+snapshot,,,,,,,,,,source_key_after,86a81522be0691ae9cae69aa7002d83b7837264989e31ded9780c083da1cdb77,,,,,,results/wk-witnessed-linked-bodies-20261021-01,,,,,,,

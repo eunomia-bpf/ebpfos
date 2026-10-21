@@ -25,7 +25,7 @@ def report(raw,dest=None):
   old=read(cursor/'plan.json.gz')
   if not old.get('baseline_run'):break
   cursor=Path(old['baseline_run'])
- attempts=[raw]+[p for p in lineage if p.name.startswith('wk-witnessed-linked-bodies-')];attempted=0
+ attempts=[raw]+[p for p in lineage if read(p/'plan.json.gz').get('compiled_unit_bodies')];attempted=0
  for attempt in attempts:
   if(attempt/'paired/state.json.gz').exists():attempted+=read(attempt/'paired/state.json.gz')['KVM_boots']
  rows.extend([dict(kind='count',metric='packaging_attempts',value=len(attempts)),dict(kind='count',metric='all_packaging_KVM_attempts',value=attempted)])
