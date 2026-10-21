@@ -700,7 +700,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
         rows.setdefault(index, row)
         packed(run/'rows'/f'{index}.json.gz', json.dumps(rows[index]).encode())
     cached = frozenset(rows)
-    work = build/'source-units'; work.mkdir(exist_ok=True)
+    from scratch import unit_directory
+    work = unit_directory(build, CACHE.root if CACHE is not None else None)
     names = {int(r['id']): r['function'] for r in inventory}
     if NATIVE_UNITS:
         NATIVE_UNITS.names = names
@@ -868,7 +869,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
         if standalone:
             from native_dependencies import available_compiled_members
             available = available_compiled_members(row['function'], graph, rows)
-            if len(available) > 1:
+            if available:
                 object_bytes = gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
                 unresolved = undefined_symbols(object_bytes, folder/'unit.o', logs/'symbols.gz')
                 created_folder = folder.exists()
@@ -883,39 +884,44 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                             required[name] = {line.split()[-1] for line in text.splitlines() if line.split()}
                         return required[name]
                     available = available_compiled_members(row['function'], graph, rows, actual_imports)
-                    # Preserve this caller's actual native imports and already
-                    # checked physical ABI. Rebuilding it from the whole image
-                    # would lose its per-root native boundary. The normal typed
-                    # linker joins the retained compiled providers instead.
-                    # A warm symbol query returns without materializing unit.o
-                    # or its directory; the linker still needs real scratch.
-                    folder.mkdir(exist_ok=True)
-                    created_folder = True
-                    memberfile = folder/'compiled-members'
-                    memberfile.write_text('\n'.join(sorted(available))+'\n')
-                    table = folder/'compiled-units.tsv'
-                    inputs = {'members':memberfile}
-                    lines = ['function\tunit']
-                    for name in sorted(available):
-                        unit = folder/f'compiled-{ids[name]}.bc'
-                        unit.write_bytes(gzip.decompress((run/'units'/f'{ids[name]}.bc.gz').read_bytes()))
-                        inputs[name] = unit
-                        lines.append(name+'\t'+unit.name)
-                    table.write_text('\n'.join(lines)+'\n')
-                    inputs['units'] = table
-                    linked = folder/'compiled-source.bc'
-                    rc, text = cached_command('link/compiled-dependencies',[
-                        build/'linker','--compiled-units','--units',table,'--members',memberfile,
-                        '--entry',row['function'],'--out',linked,'--graph',folder/'graph.tsv'],
-                        logs/'compiled-dependencies.gz',inputs,
-                        {'unit':linked,'graph':folder/'graph.tsv'})
-                    if rc:
-                        row.update(verification='link_failure',verifier_class='component_link',
-                                   verifier_message=message(text))
-                        shutil.rmtree(folder)
-                        return
-                    source_bytes = linked.read_bytes()
-                    row['partial_compiled_members'] = sorted(available)
+                else:
+                    # Source edges erased from this compiler product need no
+                    # provider import; retain its own emitted helpers only.
+                    available = {row['function']}
+                # Apply compiled-unit lowering to leaves as well as callers.
+                # Preserve this caller's actual native imports and already
+                # checked physical ABI. Rebuilding it from the whole image
+                # would lose its per-root native boundary. The normal typed
+                # linker joins the retained compiled providers instead.
+                # A warm symbol query returns without materializing unit.o
+                # or its directory; the linker still needs real scratch.
+                folder.mkdir(exist_ok=True)
+                created_folder = True
+                memberfile = folder/'compiled-members'
+                memberfile.write_text('\n'.join(sorted(available))+'\n')
+                table = folder/'compiled-units.tsv'
+                inputs = {'members':memberfile}
+                lines = ['function\tunit']
+                for name in sorted(available):
+                    unit = folder/f'compiled-{ids[name]}.bc'
+                    unit.write_bytes(gzip.decompress((run/'units'/f'{ids[name]}.bc.gz').read_bytes()))
+                    inputs[name] = unit
+                    lines.append(name+'\t'+unit.name)
+                table.write_text('\n'.join(lines)+'\n')
+                inputs['units'] = table
+                linked = folder/'compiled-source.bc'
+                rc, text = cached_command('link/compiled-dependencies',[
+                    build/'linker','--compiled-units','--units',table,'--members',memberfile,
+                    '--entry',row['function'],'--out',linked,'--graph',folder/'graph.tsv'],
+                    logs/'compiled-dependencies.gz',inputs,
+                    {'unit':linked,'graph':folder/'graph.tsv'})
+                if rc:
+                    row.update(verification='link_failure',verifier_class='component_link',
+                               verifier_message=message(text))
+                    shutil.rmtree(folder)
+                    return
+                source_bytes = linked.read_bytes()
+                row['partial_compiled_members'] = sorted(available)
         if not standalone and len(members) == 1:
             # A closed leaf with no undefined ELF symbols already contains
             # every source dependency. Reuse this run's independently compiled

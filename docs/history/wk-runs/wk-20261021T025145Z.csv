@@ -2,3 +2,12 @@ scope,metric,value,unit,raw_source
 pending verification context,kernel_build,canonical image,path,identity.json.gz
 pending verification context,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,image,identity.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+disk recovery,failure,LLVM ERROR: IO failure on output stream: No space left on device,message,disk-retirement.json.gz
+disk recovery,pushed_extract_readbacks,2,files,disk-retirement.json.gz
+disk recovery,scratch_input_bytes_retired,149610460,bytes,disk-retirement.json.gz
+disk recovery,cache_replay_byte_equal,True,boolean,disk-retirement.json.gz
+disk recovery,canonical_assets_copied,0,count,disk-retirement.json.gz
+disk recovery,new_KVM_calls,0,count,disk-retirement.json.gz
+disk recovery,old_open_duplicate_field_files_shared,28,files,../wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz
+disk recovery,old_open_duplicate_field_file_path_bytes,271237120,bytes,../wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz
+disk recovery,old_open_shared_field_bytes_unchanged,True,boolean,../wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz

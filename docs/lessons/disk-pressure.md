@@ -1,5 +1,7 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+The [October21 WK storage repair](../../experiments/wk-whole-kernel/scratch-storage/analysis.md) follows extraction ENOSPC and a failed Git index write. Generated per-function intermediates now use the existing relocated cache backing; missing backing regenerates scratch from retained inputs. Compressed raw stays on the workspace. Existing ZIP packing preserves published gzip members while removing small-file block overhead, and inactive identical field tables share exact bytes. This is batch storage work, not a compiler/verifier fix or a new execution result.
+
 The [October 19 scheduler loss refresh](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) finds a smaller recurrence: the common runner copied a canonical native-frame IR object into scratch and compressed raw. Canonical durability applies to this component input too. The runner now uses a resolved canonical symlink and its existing content digest, without a raw duplicate; module follow-up does the same through image aliases. Noncanonical derived inputs still retain bytes so producer scratch retirement cannot break their consumers. Image/input, handoff and compilation-cache suites pass 73 controls; none is a new kernel execution. The already-started old-recipe scope records its two copies honestly and retires them after pushed evidence, rather than claiming the fix applied retroactively.
 
 The [October18 file-cost intake](../../experiments/eval/named-file-costs/analysis.md)

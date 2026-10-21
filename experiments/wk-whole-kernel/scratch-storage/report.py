@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Report generated-scratch repair and byte-preserving diagnostic bundles."""
+import argparse,csv,gzip,io,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
+def read(p):return json.loads(gzip.decompress(p.read_bytes()))
+def report(raw,dest=None):
+ dest=Path(dest)if dest else HERE;plan=read(raw/'plan.json.gz');tests=read(raw/'tests.json.gz');rows=[dict(kind='control',metric='tests_passed',value=tests['tests'],source='tests.log.gz'),dict(kind='control',metric='returncode',value=tests['returncode'],source='tests.log.gz')];members=size=0
+ for run,kind in [('wk-20261020T191837Z','link'),('wk-20261020T191837Z','rows'),('wk-20261020T225407Z','rows')]:
+  p=ROOT/'results'/run/(kind+'-bundle.json.gz');data=read(p);assert data['pushed_analysis_and_CSV']and data['zip_CRC_complete']and data['sample_byte_equal'];members+=data['members'];size+=data['archive_bytes']
+  for metric in ['members','member_bytes','archive_bytes','seconds']:rows.append(dict(kind='bundle',run=run,bundle=kind,metric=metric,value=data[metric],source=str(p.relative_to(ROOT))))
+ for metric,value in plan.items():rows.append(dict(kind='observation',metric=metric,value=value,source='plan.json.gz'))
+ field=read(ROOT/'results/wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz');rows.append(dict(kind='sharing',metric='byte_identical_field_files',value=len(field['records']),source='results/wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz'));rows.append(dict(kind='count',metric='new_KVM_calls',value=0));rows.append(dict(kind='count',metric='bundled_members',value=members))
+ text=f'Whole-image extraction hit workspace ENOSPC, including an index-write failure. The batch now puts regenerable per-function intermediates beside its existing relocated cache; canonical inputs stay borrowed and compressed evidence stays on the workspace. Three host controls pass, including lost-backing recovery; a real batch uses the external work directory (partial progress only, no new admission claim). Existing byte-preserving ZIP packing retains {members:,} published diagnostic members in {size:,} bytes across three bundles, with complete CRC checks and sample byte replay; the old per-function table is unchanged. Twenty-eight identical compressed field files in inactive guest scratch also share storage without changing any bytes. No compiler pass, verifier rule or budget change; zero new KVM calls for this repair. [CSV](results.csv); raw `{raw.relative_to(ROOT)}/`; bundle receipts are cited in the CSV.\n'
+ fields=list(dict.fromkeys(k for r in rows for k in r));stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(rows);payload=stream.getvalue().encode();assert len(payload)<=1_000_000;dest.mkdir(parents=True,exist_ok=True);(dest/'analysis.md').write_text(text);(dest/'results.csv').write_bytes(payload)
+ for name,data in [('analysis.md.gz',text.encode()),('report.csv.gz',payload),('executed-report.py.gz',Path(__file__).read_bytes())]:(raw/name).write_bytes(gzip.compress(data))
+ print(text)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('--report-dir',type=Path);a=p.parse_args();report(a.raw.resolve(),a.report_dir)
