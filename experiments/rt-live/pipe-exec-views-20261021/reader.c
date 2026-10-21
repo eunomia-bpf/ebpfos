@@ -36,13 +36,20 @@ static int pipe_exec_after(unsigned sequence,unsigned slot,pid_t parent,pid_t pi
  if(page!=MAP_FAILED){volatile uint64_t*p=page;p[0]=value;p[511]=value+37;PIPE_EXEC_CHECK("new-image private data is usable",p[0]==value&&p[511]==value+37);uint64_t words[4];for(unsigned i=0;i<4;i++)words[i]=p[0]+i;PIPE_EXEC_CHECK("retained writer sends new-image payload",write(wr_copy,words,sizeof(words))==sizeof(words));PIPE_EXEC_CHECK("remove new-image page",munmap(page,4096)==0);}
  PIPE_EXEC_CHECK("close retained writer after payload",close(wr_copy)==0);PIPE_EXEC_CHECK("retained writer is now closed",pipe_exec_closed(wr_copy));return pipe_exec_log("after",sequence,slot,parent,0,rd,wr,rd_copy,wr_copy,checks,errors,value);
 }
+#ifndef RT_PIPE_EXEC_TRANSFER
+#define RT_PIPE_EXEC_TRANSFER(sequence,slot,parent,child,fds) 0
+#endif
 static int pipe_exec_parent(unsigned sequence,unsigned slot,int parent,int child,int*fds,struct pipe_flags_context*c)
 {
  unsigned checks=0,errors=0;PIPE_EXEC_CHECK("child exec leaves parent descriptor flags unchanged",fcntl(fds[0],F_GETFD)==0&&fcntl(fds[1],F_GETFD)==0);PIPE_EXEC_CHECK("child exec leaves shared blocking status restored",(fcntl(fds[0],F_GETFL)&O_NONBLOCK)==0);
  struct pollfd ready={.fd=fds[0],.events=POLLIN};int available=poll(&ready,1,0);PIPE_EXEC_CHECK("new-image payload reaches parent pipe",available==1&&(ready.revents&POLLIN));if(available!=1)return 1;
+ if(RT_PIPE_EXEC_TRANSFER(sequence,slot,parent,child,fds))return 1;
  uint64_t words[4];PIPE_EXEC_CHECK("read complete new-image payload",read(fds[0],words,sizeof(words))==sizeof(words));for(unsigned i=0;i<4;i++)PIPE_EXEC_CHECK("new-image words preserve order and value",words[i]==wanted(sequence,slot)+530000+i);
  PIPE_EXEC_CHECK("exec does not change old shared mapped value",c->value==wanted(sequence,slot)+523000);return pipe_exec_log("parent",sequence,slot,parent,child,fds[0],fds[1],-1,-1,checks,errors,words[0]);
 }
 #undef PIPE_EXEC_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_PIPE_EXEC_MAIN
+#define RT_PIPE_EXEC_MAIN __wrap_main
+#endif
+int RT_PIPE_EXEC_MAIN(int argc,char**argv)
 {if(argc==11&&!strcmp(argv[1],"--pipe-exec-child"))return pipe_exec_after(strtoul(argv[2],0,10),strtoul(argv[3],0,10),strtoul(argv[4],0,10),strtoul(argv[5],0,10),strtoul(argv[6],0,10),strtol(argv[7],0,10),strtol(argv[8],0,10),strtol(argv[9],0,10),strtol(argv[10],0,10));if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_pipe_flags_main(argc,argv)||lazy_init_file("/output/pipe-exec.csv",0,"phase,sequence,slot,pid,parent,pgrp,uid,child,read_fd,write_fd,read_copy,write_copy,checks,errors,value\n",0620);return retained_pipe_flags_main(argc,argv);}
