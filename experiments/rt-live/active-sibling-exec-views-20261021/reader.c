@@ -32,12 +32,15 @@ static int active_child_setup(unsigned sequence,unsigned slot)
 {pthread_t actor;return pthread_create(&actor,0,active_sibling,active_all+sequence*2+slot);}
 static int active_exec_ready(unsigned sequence,unsigned slot)
 {struct active_record*r=active_all+sequence*2+slot;if(wait_bits(&r->ready,1)||atomic_load(&r->errors))return 1;atomic_store(&r->exec_started,1);return 0;}
+#ifndef RT_ACTIVE_AFTER
+#define RT_ACTIVE_AFTER(sequence,slot) 0
+#endif
 static int active_parent_done(unsigned sequence,unsigned slot,pid_t child)
 {
  struct active_record*r=active_all+sequence*2+slot;unsigned tid=atomic_load(&r->tid),rounds=atomic_load(&r->rounds),errors=atomic_load(&r->errors),phase=atomic_load(&r->phase),ready=atomic_load(&r->ready),started=atomic_load(&r->exec_started);
  errors+=!tid||tid==(unsigned)child||rounds<16||!started||ready!=1||phase<1||phase>3;
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%d,%u,%u,%u,%u,%u,%u\n",sequence,slot,getpid(),child,tid,getpgrp(),getuid(),rounds,errors,phase,started,ready);
- return lazy_log("/output/active-siblings.csv",row,n,sizeof(row))||munmap(active_all,8192)||errors?1:0;
+ int result=lazy_log("/output/active-siblings.csv",row,n,sizeof(row))||munmap(active_all,8192)||errors;return result?1:RT_ACTIVE_AFTER(sequence,slot);
 }
 static int active_init(void)
 {return lazy_init_file("/active-siblings",8192,0,0660)||lazy_init_file("/output/active-siblings.csv",0,"sequence,slot,parent,child,tid,pgrp,uid,rounds,errors,phase,exec_started,ready\n",0620);}
