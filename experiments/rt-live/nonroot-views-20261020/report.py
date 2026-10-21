@@ -36,7 +36,7 @@ def report(raw,destination,earlier=('observed','fixed-observed'),units=(8,100)):
   assert all(r.get('errno',0)==0 for r in replies)
   first_retire=next(i for i,r in enumerate(replies)if r['op']=='retire');retired=replies[first_retire]['retired'];assert len(retired)==8
   assert replies[first_retire+1]['op']=='offer_view'and replies[first_retire+2]['op']=='join'and replies[first_retire+2]['wait_status']==0
-  status=replies[-1];assert status['op']=='status'and len(status['programs'])==8
+  status=next(r for r in reversed(replies)if r['op']=='status');assert len(status['programs'])==8
   assert all(not p['resident']and p['lookup_errno']==-2 for p in status['programs'])
   add(kind='lifetime',run=run,arm='compiled',metric='producer_handles_retired_before_work',value=8,detail='all eight program IDs absent after receiver descendants drain')
  root=raw/observed

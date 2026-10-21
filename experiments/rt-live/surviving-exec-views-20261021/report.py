@@ -5,7 +5,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('lastthread_report',Path(__file__).resolve().parents[1]/'last-thread-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination,leader_state="Z"):
+def report(raw,destination,leader_state="Z",leader_mmap_entries=0):
  previous.report(raw,destination)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);transitions=checks_total=mixed_windows=0
@@ -38,7 +38,7 @@ def report(raw,destination,leader_state="Z"):
     counts=table('session-0/call-counts-pid.csv');uid_counts=table('uid-counts.csv');slots={v['slot']:(v['function'],int(v['version']))for v in table('session-0/sample-attachments.csv')if v['rc']=='0'};selected=pre_entries=post_entries=0
     for key,parent in grouped.items():
      logical=policies.get((parent['pgrp'],int(parent['sequence'])),0);wanted={0:0,1:3,2:4}[logical]
-     for phase,worker,expected in [('before',pre[key],{'__x64_sys_mmap':1,'__x64_sys_munmap':2}),('after',post[key],{'__x64_sys_mmap':3,'__x64_sys_munmap':3})]:
+     for phase,worker,expected in [('before',pre[key],{'__x64_sys_mmap':1,'__x64_sys_munmap':2}),('after',post[key],{'__x64_sys_mmap':3+leader_mmap_entries,'__x64_sys_munmap':3})]:
       actual=[c for c in counts if c['pid']==worker['tid']];uid_actual=[c for c in uid_counts if c['pid']==worker['tid']]
       if not wanted:assert not actual and not uid_actual;continue
       assert {int(c['version'])for c in actual}=={wanted}and all(c['tgid']==worker['tgid']for c in actual)
@@ -51,8 +51,8 @@ def report(raw,destination,leader_state="Z"):
       if phase=='before':pre_entries+=entries;selected+=1
       else:post_entries+=entries
     reader_entries=sum(int(v['calls'])for v in uid_counts if v['pid']==v['tgid']and v['tgid']in credentials and credentials[v['tgid']]['uid']==v['uid'])
-    assert selected==8 and pre_entries==24 and post_entries==48 and reader_entries>0
-    for metric,value in [('surviving_exec_selected_children',selected),('surviving_exec_reader_entries',reader_entries),('surviving_exec_before_entries',pre_entries),('surviving_exec_after_entries',post_entries)]:add(kind='retained version calls',run=run,arm=arm,metric=metric,value=value,detail='before exec uses worker TID; after exec uses former leader PID; both keep child TGID, parent group, UID and assigned physical version3/4')
+    assert selected==8 and pre_entries==24 and post_entries==48+8*leader_mmap_entries and reader_entries>0
+    for metric,value in [('surviving_exec_selected_children',selected),('surviving_exec_reader_entries',reader_entries),('surviving_exec_before_entries',pre_entries),('surviving_exec_former_leader_ID_entries'if leader_mmap_entries else'surviving_exec_after_entries',post_entries)]:add(kind='retained version calls',run=run,arm=arm,metric=metric,value=value,detail=('worker uses its TID; former leader ID also includes one pthread stack mmap before exec and new-image calls after exec; aggregate keeps TGID, group, UID and physical version3/4'if leader_mmap_entries else'before exec uses worker TID; after exec uses former leader PID; both keep child TGID, parent group, UID and assigned physical version3/4'))
   assert base.table(raw/run,'native','surviving-audit.csv')==base.table(raw/run,'compiled','surviving-audit.csv')
  for metric,value in [('surviving_exec_native_compiled_transitions',transitions),('surviving_exec_checks',checks_total),('surviving_exec_thread_ID_changes',transitions),('surviving_exec_windows_shared_by_different_compiled_versions',mixed_windows)]:add(kind='summary',metric=metric,value=value)
  failure=raw/'pre-epoch-race'

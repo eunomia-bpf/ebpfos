@@ -5,8 +5,8 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('surviving_report',Path(__file__).resolve().parents[1]/'surviving-exec-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
- previous.report(raw,destination,leader_state='S')
+def report(raw,destination,leader_mmap_entries=0):
+ previous.report(raw,destination,leader_state='S',leader_mmap_entries=leader_mmap_entries)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);leaders=0
  def add(**values):rows.append({key:values.get(key,'')for key in columns})
