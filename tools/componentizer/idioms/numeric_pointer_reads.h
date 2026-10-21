@@ -140,9 +140,10 @@ inline bool loadedPointerRepresentation(llvm::Value &root) {
 // A source pointer argument used solely for comparisons and full-slot address
 // observations supplies representation bits, not a consumed reference. Every
 // use, including siblings of this derived view, must be closed; source argument
-// annotations remain excluded, except compiler-inferred object roles used
-// solely to recover layout. The caller keeps its lifetime obligations and
-// the destination acquires neither ownership nor a dereference capability.
+// annotations remain excluded, except untrusted address observations and
+// compiler-inferred object roles used solely to recover layout. The caller
+// keeps its lifetime obligations; the destination acquires neither ownership
+// nor a dereference capability.
 static inline bool argumentPointerRepresentation(llvm::Value &root) {
   using namespace llvm;
   Value *value=&root;
@@ -151,7 +152,7 @@ static inline bool argumentPointerRepresentation(llvm::Value &root) {
     if(auto *argument=dyn_cast<Argument>(value)) {
       if(argument->hasByValAttr() || argument->hasInAllocaAttr() ||
           argument->hasPreallocatedAttr())return false;
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument,false,false,true)));
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument,true,false,true)));
       return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
           pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
           pointer->getSizeInBits()==64 && numericPointerRead(*argument);

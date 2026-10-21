@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scalar/NULL record writers preserve code and explicit pointer contracts."""
+"""Closed record writers preserve code and explicit pointer contracts."""
 import argparse,json,re,subprocess
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
@@ -106,6 +106,17 @@ N word literal_optional(struct node *p,word x) {if(p)p->next=(void *)1;return x;
 N word literal_conditional(struct node *p,word x) {if(x)p->next=(void *)1;return x;}
 N word literal_loaded(struct node *p,struct node *volatile *q) {p->next=*q;return 1;}
 N word literal_deref(struct node *p,word x) {p->next=(void *)1;return (*(struct node *volatile *)&p->next)->value+x;}
+N word untrusted_copy(struct node *p,struct node *q) {p->next=q;return 1;}
+N word untrusted_volatile(struct node *p,struct node *q) {*(struct node *volatile *)&p->next=q;return 1;}
+N word untrusted_derived(struct node *p,struct node *q) {p->next=q+1;return 1;}
+N word untrusted_compare(struct node *p,struct node *q) {p->next=q;return q!=0;}
+N word untrusted_deref(struct node *p,struct node *q) {p->next=q;return q->value;}
+N word untrusted_escape(struct node *p,struct node *q) {p->next=q;consume(q);return 1;}
+N word untrusted_partial(struct node *p,struct node *q) {*(struct node **)((char *)p+4)=q;return 1;}
+N word untrusted_atomic(struct node *p,struct node *q) {__atomic_store_n(&p->next,q,__ATOMIC_RELAXED);return 1;}
+N word untrusted_owned_slot(struct tagged_node *p,struct node *q) {p->next=q;return 1;}
+N word untrusted_const_slot(struct protected_node *p,struct node *q) {*(struct node **)&p->next=q;return 1;}
+N word untrusted_owned_arg(struct node *p,struct node *q) {p->next=q;return 1;}
 N word typed_numeric_caller(struct node *p,word x) {return loaded_clear(p,x);}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
@@ -117,6 +128,9 @@ self_selected={'self_link','self_scalar_target','self_pointer_target','self_vola
 names+=sorted(self_selected|{'self_indexed','self_external','self_one_past','self_partial','self_owned','self_const','self_atomic','self_dereference','self_escape','self_optional','self_conditional'})
 literal_selected={'sentinel','literal_choice','literal_read_choice','literal_phi','literal_integer','literal_nested','literal_volatile'}
 names+=sorted(literal_selected-{'sentinel'}|{'literal_qualified','literal_owned','literal_rcu','literal_partial','literal_atomic','literal_optional','literal_conditional','literal_loaded','literal_deref'})
+untrusted_selected={'untrusted_copy','untrusted_volatile','untrusted_derived','untrusted_compare'}
+untrusted_controls=untrusted_selected|{'untrusted_deref','untrusted_escape','untrusted_partial','untrusted_atomic','untrusted_owned_slot','untrusted_const_slot','untrusted_owned_arg'}
+names+=sorted(untrusted_controls)
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
@@ -128,6 +142,12 @@ for n,scope in scopes.items():
  tag='!900006'if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']else'!900004'if n=='unknown_tag'else'!900005'if n=='already_required'else'!900000'
  text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
 text+='\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n!900003 = !{!"btf_decl_tag",!"arg:readonly"}\n!900004 = !{!900001,!900002,!900003}\n!900005 = !{!900001}\n!900006 = !{!900001,!900007}\n!900007 = !{!"btf_decl_tag",!"arg:nonnull"}\n'
+# Untrusted addresses supply bits only. An additional ownership annotation,
+# use as a pointee, unknown escape or protected output slot stays excluded.
+for n in sorted(untrusted_controls):
+ tag='!900010'if n=='untrusted_owned_arg'else'!900008'
+ text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 2, scope: !'+scopes[n]+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
+text+='\n!900008 = !{!900009}\n!900009 = !{!"btf_decl_tag",!"arg:untrusted"}\n!900010 = !{!900009,!900011}\n!900011 = !{!"btf_decl_tag",!"owned"}\n'
 (a.out/'input.ll').write_text(text);run('assemble',['llvm-as-18',a.out/'input.ll','-o',a.out/'input.bc']);(a.out/'members').write_text('\n'.join(names)+'\n')
 for n in names:run('extract-'+n,['llvm-extract-18','--func='+n,a.out/'input.bc','-o',a.out/(n+'.bc')])
 (a.out/'units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/(n+'.bc')).resolve())+'\n'for n in names))
@@ -135,7 +155,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected if arm=='after'else selected|self_selected),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected if arm=='after'else selected|self_selected|literal_selected),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
@@ -154,5 +174,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected),before_profiles=len(selected|self_selected),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected),before_profiles=len(selected|self_selected|literal_selected),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
