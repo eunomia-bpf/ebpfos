@@ -14,7 +14,7 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "owned_memory.h"
 #include <fstream>
-static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false,tableInputs=false,mapInputs=false;
+static bool ownedMemory=false,ownedWrites=false,signalInputs=false,pureVoid=false,sparseInputs=false,tnumInputs=false,outerClock=false,tableInputs=false,mapInputs=false,sparseWrites=false;
 static unsigned maxCount=1024;
 #include <set>
 #include <string>
@@ -78,14 +78,15 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  b.SetInsertPoint(entry);auto *request=root->getArg(0);
  std::map<unsigned,OwnedInput> footprints;std::map<unsigned,Value *> buffers;
  if(ownedMemory){
-  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs,tableInputs,false,mapInputs).empty())return nullptr;
+  if(!ownedInputs(source,footprints,ownedWrites,nullptr,sparseInputs,tableInputs,false,mapInputs,sparseWrites).empty())return nullptr;
   if(sparseInputs){
    unsigned bytes=0,alignment=1;for(auto &item:footprints){bytes=std::max(bytes,item.second.bytes);alignment=std::max(alignment,item.second.alignment);}
    Value *buffer=nullptr;
    if(mapInputs){auto *type=ArrayType::get(b.getInt8Ty(),16384);auto *global=new GlobalVariable(module,type,false,GlobalValue::InternalLinkage,ConstantAggregateZero::get(type),"wk_owned_"+name);global->setAlignment(Align(alignment));buffer=global;}
-   else{auto *stack=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),bytes));stack->setAlignment(Align(alignment));buffer=stack;}
+   else{Type *allocation=ArrayType::get(b.getInt8Ty(),bytes);if(sparseWrites && source.getName()=="bprm_stack_limits")allocation=StructType::getTypeByName(c,"struct.linux_binprm");auto *stack=b.CreateAlloca(allocation);stack->setAlignment(Align(alignment));buffer=stack;}
    for(auto &item:footprints)buffers[item.first]=buffer;
   }else for(auto &item:footprints){auto *buffer=b.CreateAlloca(ArrayType::get(b.getInt8Ty(),item.second.bytes));buffer->setAlignment(Align(item.second.alignment));buffers[item.first]=buffer;}
+  if(sparseWrites)for(auto &item:footprints)b.CreateMemSet(buffers[item.first],b.getInt8(0),item.second.bytes,Align(item.second.alignment));
  }
  auto field=[&](unsigned i){return b.CreateStructGEP(record,request,i);};
  auto *count=b.CreateLoad(b.getInt32Ty(),field(0)),*seed=b.CreateLoad(b.getInt32Ty(),field(1));
@@ -106,6 +107,19 @@ static Function *driver(Module &module,Function &source,const std::string &name,
   auto *value=b.CreateSelect(b.CreateICmpEQ(b.CreateAnd(mixed,b.getInt32(3)),b.getInt32(0)),b.getInt32(0),mixed);
   if(mapInputs && source.getName()=="get_rr_interval_rt")value=b.CreateAnd(mixed,b.getInt32(3));
   for(unsigned byte:bytes)b.CreateStore(b.CreateTrunc(b.CreateLShr(value,b.getInt32((byte%4)*8)),b.getInt8Ty()),b.CreateGEP(b.getInt8Ty(),buffers.begin()->second,b.getInt32(byte)));
+  if(sparseWrites && source.getName()=="bprm_stack_limits") {
+   auto *type=StructType::getTypeByName(c,"struct.linux_binprm");
+   if(!type || type->isOpaque() || type->getNumElements()<=20)return nullptr;
+   auto *layout=module.getDataLayout().getStructLayout(type);auto *buffer=buffers.at(0);auto *choice=b.CreateAnd(mixed,b.getInt32(7));
+   auto store=[&](unsigned field,Value *value){b.CreateStore(value,b.CreateGEP(b.getInt8Ty(),buffer,b.getInt64(layout->getElementOffset(field))));};
+   auto *argc=b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(6)),b.getInt32(-1),b.CreateAnd(mixed,b.getInt32(2047)));
+   auto *envc=b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(7)),b.getInt32(-1),b.CreateAnd(b.CreateLShr(mixed,11),b.getInt32(2047)));
+   auto *top=b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(0)),b.getInt64(0),b.CreateAdd(b.getInt64(8388608),b.CreateZExt(b.CreateAnd(mixed,b.getInt32(4095)),b.getInt64Ty())));
+   const uint64_t limits[]={0,131072,524288,4194304,8388608,~uint64_t(0),33554432,1048576};Value *limit=b.getInt64(limits[0]);
+   for(unsigned i=1;i<8;++i)limit=b.CreateSelect(b.CreateICmpEQ(choice,b.getInt32(i)),b.getInt64(limits[i]),limit);
+   store(4,top);store(12,argc);store(13,envc);store(20,limit);
+   b.CreateStore(limit,b.CreateGEP(b.getInt8Ty(),buffer,b.getInt64(layout->getElementOffset(20)+8)));
+  }
  }
  std::vector<Value *> args;for(unsigned i=0;i<source.arg_size();++i) {
   if(tnumInputs){
@@ -150,6 +164,7 @@ static Function *driver(Module &module,Function &source,const std::string &name,
  auto *call=b.CreateCall(&source,args);call->setCallingConv(source.getCallingConv());
  Value *observed=source.getReturnType()->isVoidTy()?static_cast<Value *>(b.getInt64(0)):b.CreateZExtOrTrunc(call,b.getInt64Ty());
  if(ownedWrites)for(auto &item:footprints)for(unsigned byte=0;byte<item.second.bytes;++byte) {
+  if(sparseWrites && !item.second.writtenBytes.count(byte))continue;
   auto *value=b.CreateZExt(b.CreateLoad(b.getInt8Ty(),b.CreateGEP(b.getInt8Ty(),buffers[item.first],b.getInt32(byte))),b.getInt64Ty());
   observed=b.CreateXor(b.CreateMul(observed,b.getInt64(1099511628211ULL)),value);
  }
@@ -180,9 +195,10 @@ int main(int argc,char **argv) {
  pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  tnumInputs=argc==5 && std::string(argv[4])=="--tnum-inputs";
  tableInputs=argc==5 && std::string(argv[4])=="--owned-tables";
- ownedWrites=tableInputs || argc==5 && std::string(argv[4])=="--owned-writes";
+ sparseWrites=argc==5 && std::string(argv[4])=="--owned-sparse-writes";
+ ownedWrites=tableInputs || sparseWrites || argc==5 && std::string(argv[4])=="--owned-writes";
  mapInputs=argc==5 && std::string(argv[4])=="--owned-map";
- sparseInputs=mapInputs || (argc==5 && std::string(argv[4])=="--owned-sparse");
+ sparseInputs=mapInputs || sparseWrites || (argc==5 && std::string(argv[4])=="--owned-sparse");
  ownedMemory=ownedWrites || sparseInputs || (argc==5 && std::string(argv[4])=="--owned-memory");
  signalInputs=argc==5 && std::string(argv[4])=="--signal-inputs";
  if(argc!=4 && !ownedMemory && !signalInputs && !pureVoid && !tnumInputs)return 2;LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
@@ -194,7 +210,7 @@ int main(int argc,char **argv) {
   auto *source=module->getFunction(name);std::string error;
   if(!source || source->isDeclaration())error="no source body";
   else if(tnumInputs && name!="tnum_step")error="tnum recipe requires tnum_step";
-  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs,tableInputs,false,mapInputs);}
+  else if(ownedMemory){std::map<unsigned,OwnedInput> inputs;error=ownedInputs(*source,inputs,ownedWrites,nullptr,sparseInputs,tableInputs,false,mapInputs,sparseWrites);}
   else if(!pureFixtureBody(*source))error="needs owned memory or execution context; outside this pure-body protocol";
   if(pureVoid && source && error.empty() && !source->getReturnType()->isVoidTy())error="non-void body; measured by separate protocol";
   if(source && error.empty() && ((!(source->getReturnType()->isIntegerTy() && source->getReturnType()->getIntegerBitWidth()<=64) && !((ownedWrites || pureVoid) && source->getReturnType()->isVoidTy())) || source->isVarArg() || source->arg_size()>5))error="unsupported scalar signature";

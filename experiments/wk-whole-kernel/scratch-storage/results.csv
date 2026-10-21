@@ -23,3 +23,7 @@ observation,scope,derived compiler intermediates only; original linked IR/BTF/im
 sharing,byte_identical_field_files,28,results/wk-open-image-20261019T194106Z/guest-field-scratch-sharing.json.gz,,
 count,new_KVM_calls,0,,,
 count,bundled_members,334232,,,
+shared_driver_audit,test_leaf_symbols.py,7,test_leaf_symbols.py.log.gz,,
+shared_driver_audit,test_native_dependencies.py,7,test_native_dependencies.py.log.gz,,
+shared_driver_audit,test_compile_materialization.py,2,test_compile_materialization.py.log.gz,,
+shared_driver_audit,concurrent_leaf_routing_publication,802431277,shared-driver-audit.json.gz,,

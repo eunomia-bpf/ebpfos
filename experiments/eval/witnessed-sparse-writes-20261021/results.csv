@@ -1,0 +1,53 @@
+kind,stage,returncode,seconds,command,function,source_run,own_admitted,closure_complete,instructions,metric,value,id,entry,status,reason,source_kind,raw,copy,verifier_excerpt,message,owner,class_name,attempted_KVM_boots,scope
+stage,compile,0,41.37282879371196,"['/usr/bin/python3', '/workspaces/repository/experiments/eval/witnessed-pure-20261020/run.py', '--out', '/workspaces/repository/results/wk-witnessed-sparse-writes-20261021-02/untimed', '--compiler', '/workspaces/repository/results/wk-witnessed-leaf-refresh-20261021-01/compiler', '--functions', '/workspaces/repository/results/wk-witnessed-sparse-writes-20261021-02/functions.txt', '--owned-sparse-writes', '--outer-clock', '--compile-only', '--scale-counts']",,,,,,,,,,,,,,,,,,,,
+stage,paired,1,14.372655839659274,"['/usr/bin/python3', '/workspaces/repository/experiments/eval/witnessed-tnum-paired-20261020/run.py', '--out', '/workspaces/repository/results/wk-witnessed-sparse-writes-20261021-02/paired', '--single-code', '/workspaces/repository/results/wk-witnessed-sparse-writes-20261021-02/untimed', '--function', 'bprm_stack_limits', '--scale-counts', '--outer-only', '--report-dir', '/workspaces/repository/.build/wk-whole-kernel/sparse-writes-child/wk-witnessed-sparse-writes-20261021-02']",,,,,,,,,,,,,,,,,,,,
+whole_image_context,,,,,bprm_stack_limits,/workspaces/repository/results/wk-20261020T225407Z,True,True,23,,,,,,,,,,,,,,,
+compiler,,,,,,,,,,source_key,c98df650e4f4d02a14b3f8eda4e7fa55920c466af2539e28dad753af89263a83,,,,,,,,,,,,,
+compiler_result,,,,,bprm_stack_limits,,,,,,,0,wk_cost_0,ready,,,,,,,,,,
+verifier_failure,,,,,,,,,,,,,,,,canonical,results/wk-witnessed-sparse-writes-20261021-02/paired/copy-1/latest-verifier.log.gz,copy-1,"arg#0 type tag is not supported in static functions
+only read is supported
+verification time 42347 usec
+stack depth 448+0+0
+processed 2325 insns (limit 1000000) max_states_per_insn 6 total_states 120 peak_states 180 mark_read 0",arg#0 type tag is not supported in static functions | only read is supported,V types,static-function type tag / writable pointer,,
+verifier_failure,,,,,,,,,,,,,,,,canonical,results/wk-witnessed-sparse-writes-20261021-02/paired/copy-1/older-copy-verifier.log.gz,copy-1,"arg#0 type tag is not supported in static functions
+only read is supported
+verification time 46641 usec
+stack depth 448+0+0
+processed 2325 insns (limit 1000000) max_states_per_insn 6 total_states 120 peak_states 180 mark_read 0",arg#0 type tag is not supported in static functions | only read is supported,V types,static-function type tag / writable pointer,,
+verifier_failure,,,,,,,,,,,,,,,,canonical,results/wk-witnessed-sparse-writes-20261021-02/paired/copy-1/older-verifier.log.gz,copy-1,"arg#0 type tag is not supported in static functions
+only read is supported
+verification time 81339 usec
+stack depth 448+0+0
+processed 2325 insns (limit 1000000) max_states_per_insn 6 total_states 120 peak_states 180 mark_read 0",arg#0 type tag is not supported in static functions | only read is supported,V types,static-function type tag / writable pointer,,
+verifier_failure,,,,,,,,,,,,,,,,lowered-unit-diagnostic,results/wk-witnessed-sparse-writes-20261021-01/paired/copy-1/latest-verifier.log.gz,copy-1,"arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+Caller passes invalid args into func#1 ('bprm_stack_limits')
+verification time 6899 usec
+stack depth 448+0
+processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",arg#0 untrusted nonnull requires the matching BTF pointee at offset zero | Caller passes invalid args into func#1 ('bprm_stack_limits'),V types,typed pointer argument,,
+verifier_failure,,,,,,,,,,,,,,,,lowered-unit-diagnostic,results/wk-witnessed-sparse-writes-20261021-01/paired/copy-1/older-copy-verifier.log.gz,copy-1,"arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+Caller passes invalid args into func#1 ('bprm_stack_limits')
+verification time 10815 usec
+stack depth 448+0
+processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",arg#0 untrusted nonnull requires the matching BTF pointee at offset zero | Caller passes invalid args into func#1 ('bprm_stack_limits'),V types,typed pointer argument,,
+verifier_failure,,,,,,,,,,,,,,,,lowered-unit-diagnostic,results/wk-witnessed-sparse-writes-20261021-01/paired/copy-1/older-verifier.log.gz,copy-1,"arg#0 untrusted nonnull requires the matching BTF pointee at offset zero
+Caller passes invalid args into func#1 ('bprm_stack_limits')
+verification time 8940 usec
+stack depth 448+0
+processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",arg#0 untrusted nonnull requires the matching BTF pointee at offset zero | Caller passes invalid args into func#1 ('bprm_stack_limits'),V types,typed pointer argument,,
+diagnostic,,,,,,,,,,,,,,,,lowered-unit-diagnostic,results/wk-witnessed-sparse-writes-20261021-01,,,,,,1,previously lowered unit; excluded from native-source measurements
+actual_failure,paired,,,,,,,,,,,,,,,,,,,paired failed,,,,
+actual_failure,paired,,,,,,,,,,,,,,,,,,,"Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/eval/witnessed-tnum-paired-20261020/run.py"", line 41, in main
+    if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' stopped at actual failure')
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: copy-1 stopped at actual failure
+",,,,
+count,,,,,,,,,,attempted_KVM_boots,1,,,,,,,,,,,,,
+count,,,,,,,,,,completed_KVM_boots,0,,,,,,,,,,,,,
+count,,,,,,,,,,timed_requests,0,,,,,,,,,,,,,
+count,,,,,,,,,,boundary_checks,0,,,,,,,,,,,,,
+count,,,,,,,,,,stock_JIT_source_calls,0,,,,,,,,,,,,,
+count,,,,,,,,,,new_priced_names,0,,,,,,,,,,,,,
+count,,,,,,,,,,coverage_priced_names,19,,,,,,,,,,,,,
+count,,,,,,,,,,coverage_denominator,279,,,,,,,,,,,,,
+count,,,,,,,,,,complete,False,,,,,,,,,,,,,

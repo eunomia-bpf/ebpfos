@@ -50,3 +50,12 @@ Balanced Git workload,copy1_ratio_native-source,1.0399153210728624,,,results/wk-
 Balanced Git workload,copy1_ratio_native-zlib,1.3900940401297512,,,results/wk-git-crc-balanced-20261021-01
 Balanced Git workload,copy2_ratio_native-source,1.040249476916536,,,results/wk-git-crc-balanced-20261021-01
 Balanced Git workload,copy2_ratio_native-zlib,1.3873977689561423,,,results/wk-git-crc-balanced-20261021-01
+Witnessed sparse-write fixture,attempted_KVM_boots,1,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,completed_KVM_boots,0,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,timed_requests,0,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,boundary_checks,0,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,stock_JIT_source_calls,0,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,new_priced_names,0,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,coverage_priced_names,19,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,coverage_denominator,279,,,results/wk-witnessed-sparse-writes-20261021-02
+Witnessed sparse-write fixture,complete,False,,,results/wk-witnessed-sparse-writes-20261021-02

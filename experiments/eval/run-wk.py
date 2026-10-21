@@ -45,13 +45,17 @@ def main():
  steps.append(('witnessed-leaf-refresh','witnessed-leaf-refresh-20261021'))
  steps.append(('witnessed-untimed-scale','witnessed-untimed-scale-20261021'))
  steps.append(('witnessed-untimed-pure','witnessed-untimed-pure-20261021'))
+ steps.append(('witnessed-request-windows','witnessed-request-windows-20261021'))
  steps.append(('git-crc-amortization','git-crc-amortization-20261021'))
  steps.append(('git-crc-balanced','git-crc-balanced-20261021'))
+ steps.append(('witnessed-sparse-writes','witnessed-sparse-writes-20261021'))
  commands=[]
  if a.refresh_compiler:commands.append(('compiler',[sys.executable,str(HERE/'snapshot-compiler.py'),'--out',str(compiler),'--jobs',str(a.jobs)]))
  for label,folder in steps:
   command=[sys.executable,str(HERE/folder/'run.py'),'--out',str(a.out.resolve()/label)]
-  if label == 'git-crc-balanced':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack'),'--resident-run',str(a.out.resolve()/'git-crc-resident')]
+  if label == 'witnessed-request-windows':command+=['--pure-run',str(a.out.resolve()/'witnessed-untimed-pure'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale'),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh')]
+  elif label == 'witnessed-sparse-writes':command+=['--compiler',str(compiler.resolve())]
+  elif label == 'git-crc-balanced':command+=['--source-run',str(a.out.resolve()/'git-crc-latest-agent'),'--fixtures',str(a.out.resolve()/'git-crc-source-pack'),'--resident-run',str(a.out.resolve()/'git-crc-resident')]
   elif label == 'git-crc-amortization':command+=['--source-run',str(a.out.resolve()/'git-crc-resident')]
   elif label == 'witnessed-untimed-pure':command+=['--compiler',str(compiler.resolve()),'--leaf-run',str(a.out.resolve()/'witnessed-leaf-refresh'),'--scale-run',str(a.out.resolve()/'witnessed-untimed-scale')]
   elif label in ('witnessed-leaf-refresh','witnessed-untimed-scale'):command+=['--compiler',str(compiler.resolve())]

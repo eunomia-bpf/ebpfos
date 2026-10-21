@@ -25,7 +25,7 @@ static bool pureFixtureBody(llvm::Function &function) {
  }
  return true;
 }
-struct OwnedInput { unsigned bytes=0, alignment=1; bool writable=false; std::set<unsigned> readBytes; };
+struct OwnedInput { unsigned bytes=0, alignment=1; bool writable=false; std::set<unsigned> readBytes, writtenBytes; };
 static llvm::Function *ownedForwarder(llvm::Function &function) {
  using namespace llvm;if(function.size()!=1)return nullptr;CallInst *call=nullptr;ReturnInst *returned=nullptr;
  for(auto &instruction:function.front()) {
@@ -40,15 +40,19 @@ static llvm::Function *ownedForwarder(llvm::Function &function) {
  else if(returned->getReturnValue()!=call)return nullptr;
  return call->getCalledFunction();
 }
-static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedInput> &inputs,bool writes=false,std::set<llvm::Function *> *visited=nullptr,bool sparse=false,bool tables=false,bool volatileReads=false,bool mapInputs=false) {
+static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedInput> &inputs,bool writes=false,std::set<llvm::Function *> *visited=nullptr,bool sparse=false,bool tables=false,bool volatileReads=false,bool mapInputs=false,bool sparseWrites=false) {
  using namespace llvm;
  std::set<Function *> localVisited;if(!visited)visited=&localVisited;
  if(!visited->insert(&function).second)return "needs recursive-call input protocol";
  if(function.doesNotAccessMemory())return "pure body; measured by separate pure protocol";
  if(writes && ownedForwarder(function)) {
-  auto reason=ownedInputs(*ownedForwarder(function),inputs,true,visited,false,tables,volatileReads,mapInputs);if(!reason.empty())return reason;
+  auto reason=ownedInputs(*ownedForwarder(function),inputs,true,visited,sparseWrites?sparse:false,tables,volatileReads,mapInputs,sparseWrites);if(!reason.empty())return reason;
  }else for(auto &block:function)for(auto &instruction:block) {
   if(isa<DbgInfoIntrinsic>(instruction))continue;
+  if(sparseWrites)if(auto *intrinsic=dyn_cast<IntrinsicInst>(&instruction)) {
+   auto id=intrinsic->getIntrinsicID();
+   if(id==Intrinsic::umin || id==Intrinsic::umax || id==Intrinsic::smin || id==Intrinsic::smax)continue;
+  }
   if(writes && (isa<StoreInst>(instruction) || isa<MemSetInst>(instruction))) {
    Value *pointer=nullptr;uint64_t bytes=0;unsigned alignment=1;
    if(auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -62,6 +66,7 @@ static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedI
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,function.getParent()->getDataLayout());auto *argument=dyn_cast<Argument>(base);
    if(!argument || argument->getType()->getPointerAddressSpace()!=0 || offset<0 || offset%alignment || bytes>128 || uint64_t(offset)>128-bytes)return "needs dynamic or global or larger output protocol";
    auto &input=inputs[argument->getArgNo()];input.bytes=std::max(input.bytes,unsigned(offset+bytes));input.alignment=std::max(input.alignment,alignment);input.writable=true;
+   for(unsigned byte=offset;byte<unsigned(offset)+bytes;++byte)input.writtenBytes.insert(byte);
   }else if(auto *load=dyn_cast<LoadInst>(&instruction)) {
    if((load->isVolatile() && !volatileReads) || load->isAtomic() || load->getMetadata(LLVMContext::MD_range) || !load->getType()->isIntegerTy() || load->getType()->getIntegerBitWidth()>64)return "needs volatile or atomic or pointer-bearing input protocol";
    if(mapInputs)if(auto *global=dyn_cast<GlobalVariable>(getUnderlyingObject(load->getPointerOperand())))if(global->hasInitializer() && isa<ConstantInt>(global->getInitializer()) && global->getValueType()==load->getType() && load->getPointerOperand()->stripPointerCasts()==global)continue;
@@ -81,6 +86,11 @@ static std::string ownedInputs(llvm::Function &function,std::map<unsigned,OwnedI
  }
  if(inputs.empty())return "no bounded read-only input found";
  if(writes && std::none_of(inputs.begin(),inputs.end(),[](const auto &item){return item.second.writable;}))return "no bounded writable input found";
+ if(sparseWrites && function.getName()=="bprm_stack_limits") {
+  auto *type=StructType::getTypeByName(function.getContext(),"struct.linux_binprm");
+  if(!type || type->isOpaque())return "missing linux_binprm input layout";
+  inputs[0].bytes=std::max(inputs[0].bytes,unsigned(function.getParent()->getDataLayout().getTypeAllocSize(type).getFixedValue()));
+ }
  for(auto &argument:function.args())if(argument.getType()->isPointerTy()) {
   if(sparse && (argument.hasNoAliasAttr() || argument.hasAttribute(Attribute::ByVal) || argument.hasAttribute(Attribute::StructRet) || argument.hasAttribute(Attribute::InAlloca) || argument.hasAttribute(Attribute::ByRef) || argument.hasAttribute(Attribute::Preallocated)))return "shared read-only inputs require ordinary aliasable pointer arguments";
   auto required=argument.getDereferenceableBytes();

@@ -23,10 +23,11 @@ int main(int argc,char **argv) {
  bool pureVoid=argc==5 && std::string(argv[4])=="--pure-void";
  bool tnum=argc==5 && std::string(argv[4])=="--tnum-inputs";
  bool tables=argc==5 && std::string(argv[4])=="--owned-tables";
- bool writes=tables || argc==5 && std::string(argv[4])=="--owned-writes";
+ bool sparseWrites=argc==5 && std::string(argv[4])=="--owned-sparse-writes";
+ bool writes=tables || sparseWrites || argc==5 && std::string(argv[4])=="--owned-writes";
  bool volatileReads=argc==5 && std::string(argv[4])=="--owned-volatile";
  bool mapInputs=argc==5 && std::string(argv[4])=="--owned-map";
- bool sparse=mapInputs || volatileReads || (argc==5 && std::string(argv[4])=="--owned-sparse");
+ bool sparse=mapInputs || volatileReads || sparseWrites || (argc==5 && std::string(argv[4])=="--owned-sparse");
  bool owned=writes || sparse || (argc==5 && std::string(argv[4])=="--owned-memory");
  if(argc!=4 && !owned && !pureVoid && !tnum)return 2;
  std::ifstream inputs(argv[1]);std::ofstream report(std::string(argv[3])+"/eligibility.csv");
@@ -39,7 +40,7 @@ int main(int argc,char **argv) {
   auto *function=module?module->getFunction(name):nullptr;
   if(!function || function->isDeclaration())reason="no source body";
   else if(tnum && name!="tnum_step")reason="tnum recipe requires tnum_step";
-  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes,nullptr,sparse,tables,volatileReads,mapInputs);}
+  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes,nullptr,sparse,tables,volatileReads,mapInputs,sparseWrites);}
   else if(!pureFixtureBody(*function))reason="needs owned memory or execution context; outside pure-body protocol";
   if(pureVoid && function && reason.empty() && !function->getReturnType()->isVoidTy())reason="non-void body; measured by separate protocol";
   if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !((writes || pureVoid) && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
