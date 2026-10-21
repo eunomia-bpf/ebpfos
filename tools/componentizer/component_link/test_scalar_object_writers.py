@@ -91,6 +91,21 @@ N word self_dereference(struct node *p,word x) {p->next=p;return (*(struct node 
 N word self_escape(struct node *p,word x) {p->next=p;consume(p);return x;}
 N word self_optional(struct node *p,word x) {if(p)p->next=p;return x;}
 N word self_conditional(struct node *p,word x) {if(x)p->next=p;return x;}
+N word literal_choice(struct node *p,word x) {p->next=x&1?(void *)0x100:(void *)0x200;return x;}
+N word literal_read_choice(struct node *p,word x) {p->next=p->next?(void *)1:0;return x;}
+N word literal_phi(struct node *p,word x) {if(x){effect();p->next=(void *)1;}else{effect();p->next=(void *)2;}return x;}
+N word literal_integer(struct node *p,word x) {*(word *)&p->next=0xdead000000000100UL;return x;}
+N word literal_nested(struct bundle *p,word x) {p->nodes[1].next=(void *)-1L;return x;}
+N word literal_volatile(struct node *p,word x) {*(struct node *volatile *)&p->next=(void *)1;return x;}
+N word literal_qualified(const struct node *p,word x) {((struct node *)p)->next=(void *)1;return x;}
+N word literal_owned(struct tagged_node *p,word x) {p->next=(void *)1;return x;}
+N word literal_rcu(struct rcu_node *p,word x) {p->next=(void *)1;return x;}
+N word literal_partial(struct node *p,word x) {*(struct node **)((char *)p+4)=(void *)1;return x;}
+N word literal_atomic(struct node *p,word x) {__atomic_store_n(&p->next,(void *)1,__ATOMIC_RELAXED);return x;}
+N word literal_optional(struct node *p,word x) {if(p)p->next=(void *)1;return x;}
+N word literal_conditional(struct node *p,word x) {if(x)p->next=(void *)1;return x;}
+N word literal_loaded(struct node *p,struct node *volatile *q) {p->next=*q;return 1;}
+N word literal_deref(struct node *p,word x) {p->next=(void *)1;return (*(struct node *volatile *)&p->next)->value+x;}
 N word typed_numeric_caller(struct node *p,word x) {return loaded_clear(p,x);}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
@@ -98,9 +113,10 @@ N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 (a.out/'source.c').write_text(source)
 run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
 text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read','atomic_read_clear','dereference_clear','escaping_read_clear','rebuild_read_clear','optional_read_clear','owned_numeric_read','const_numeric_read','rcu_numeric_read','copy_loaded_pointer','typed_numeric_caller','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear','loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}
-self_existing={'self_pointer_target','self_volatile'}
 self_selected={'self_link','self_scalar_target','self_pointer_target','self_volatile','self_address_bits','self_nested'}
 names+=sorted(self_selected|{'self_indexed','self_external','self_one_past','self_partial','self_owned','self_const','self_atomic','self_dereference','self_escape','self_optional','self_conditional'})
+literal_selected={'sentinel','literal_choice','literal_read_choice','literal_phi','literal_integer','literal_nested','literal_volatile'}
+names+=sorted(literal_selected-{'sentinel'}|{'literal_qualified','literal_owned','literal_rcu','literal_partial','literal_atomic','literal_optional','literal_conditional','literal_loaded','literal_deref'})
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
@@ -119,7 +135,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected if arm=='after'else selected|self_existing),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected if arm=='after'else selected|self_selected),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
@@ -138,5 +154,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected),before_profiles=len(selected|self_existing),unchanged_profiles=len(names)-len(selected|self_selected),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected),before_profiles=len(selected|self_selected),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)

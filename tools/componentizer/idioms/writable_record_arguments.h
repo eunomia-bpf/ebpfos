@@ -373,7 +373,11 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
       // independently of erasing an address representation from this storage.
       bool literalSlot = store && !store->isAtomic() &&
           literalPointerStorage(*store->getValueOperand()) &&
-          writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
+          writerPointerSlots(range,value,bytes.getFixedValue(),layout,
+              [&](uint64_t at,uint64_t width) {
+                return pointerSpan(at,width) ||
+                    (numericRepresentationSpan && numericRepresentationSpan(at,width));
+              });
       // An opaque numeric slot can also hold literal sentinel bits after a
       // source cast to an internal pointer view. Require the complete pointer
       // representation inside declared mutable scalar storage. No argument,
