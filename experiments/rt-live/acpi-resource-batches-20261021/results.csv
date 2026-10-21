@@ -1,0 +1,41 @@
+check,value,unit,evidence
+independent_preparation,2,emitted_leaves;four_callers_require_compiled_dependencies,results/rt-acpi-resource-batches-20261021-01/wave-0/functions.json.gz
+acpi_get_resource_memory,native,native-entry: emitted_native_contract_argument_1,results/rt-acpi-resource-batches-20261021-01/functions.json.gz
+acpi_dev_resource_memory,emitted,prepared_not_yet_admitted,results/rt-acpi-resource-batches-20261021-01/functions.json.gz
+acpi_dev_resource_io,emitted,prepared_not_yet_admitted,results/rt-acpi-resource-batches-20261021-01/functions.json.gz
+acpi_dev_resource_ext_address_space,emitted,prepared_not_yet_admitted,results/rt-acpi-resource-batches-20261021-01/functions.json.gz
+acpi_dev_ioresource_flags,emitted,prepared_not_yet_admitted,results/rt-acpi-resource-batches-20261021-01/functions.json.gz
+acpi_decode_space,emitted,prepared_not_yet_admitted,results/rt-acpi-resource-batches-20261021-01/functions.json.gz
+compiled_import_16200,1,checked_compiled_flag_callee_with_field_metadata,results/rt-acpi-resource-batches-20261021-01/wave-1/16200/component/providers-0.json.gz
+compiled_import_16205,1,checked_compiled_flag_callee_with_field_metadata,results/rt-acpi-resource-batches-20261021-01/wave-1/16205/component/providers-0.json.gz
+compiled_import_16204,1,prepared_decoder_callee;root_later_refused_at_load,results/rt-acpi-resource-batches-20261021-01/wave-2/16204/component/providers-0.json.gz
+command_0_link,2,active_bindings,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+command_3_link,6,active_bindings,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+command_7_unlink,0,active_bindings,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+command_8_rollback,6,active_bindings,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+command_12_unlink,0,active_bindings,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+resident_callee_reused,1,already_linked_not_republished,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/commands.jsonl.gz
+maps,192,native_cases_per_execution,results/rt-acpi-resource-batches-20261021-01/admitted-final/native/maps.csv.gz
+maps_first,192,native_matching_cases,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/maps-restored.csv.gz
+hotplug,16,native_cases_per_execution,results/rt-acpi-resource-batches-20261021-01/admitted-final/native/hotplug.csv.gz
+hotplug_first,16,native_matching_cases,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/hotplug-first.csv.gz
+hotplug_restored,16,native_matching_cases,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/hotplug-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/call-counts.csv.gz
+acpi_decode_space,0,actual_published_entry_calls;zero_is_admission_only,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/call-counts.csv.gz
+acpi_dev_ioresource_flags,0,actual_published_entry_calls;zero_is_admission_only,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/call-counts.csv.gz
+acpi_dev_resource_io,0,actual_published_entry_calls;zero_is_admission_only,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/call-counts.csv.gz
+acpi_dev_resource_memory,0,actual_published_entry_calls;zero_is_admission_only,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,6,descriptors,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/link-journal.csv.gz
+acpi_dev_resource_memory,210,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/candidate5.verifier.gz
+acpi_dev_ioresource_flags,232,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/candidate7.verifier.gz
+acpi_dev_resource_io,333,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/candidate9.verifier.gz
+acpi_decode_space,656,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/session-0/candidate11.verifier.gz
+native_comparisons,7,final_pair_separate_native_matching_files,results/rt-acpi-resource-batches-20261021-01/admitted-final/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-acpi-resource-batches-20261021-01/admitted-final/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-acpi-resource-batches-20261021-01/admitted-final/compiled/version.gz
+mixed_caller_batch_refusal,-125,earlier_bindings_unchanged;no_partial_publication,results/rt-acpi-resource-batches-20261021-01/nested-authority-refusal/guest-checked/compiled/session-0/commands.jsonl.gz
+acpi_dev_resource_ext_address_space,-13,program_load_refusal;nested_resource_win_write_authority_missing;not_published,results/rt-acpi-resource-batches-20261021-01/nested-authority-refusal/guest-checked/compiled/session-0/candidate11.verifier.gz
+kvm_boots,4,two_native_two_compiled;includes_refused_attempt,results/rt-acpi-resource-batches-20261021-01/nested-authority-refusal/guest-checked/compiled/session-0/candidate11.verifier.gz
