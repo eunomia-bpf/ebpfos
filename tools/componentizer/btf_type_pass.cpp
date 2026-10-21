@@ -1575,13 +1575,12 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       if(nonnullProfile && !publication && !writer)
         annotations.push_back(variable->getAnnotations()->getOperand(0));
       tag(publication || writer ? "arg:trusted" : "arg:untrusted");
-      // A mandatory source access demands an object, but does not prove all
-      // callers non-NULL. Keep unknown entry nullability explicit so the
-      // checked-use pass guards its first use. Existing checked source facts
-      // retain the stronger interface without a runtime NULL check.
-      bool provenNonnull=ebpfos::provenNonnullObjectInput(*argument);
+      // A mandatory source access requires a non-NULL object at this
+      // compiled interface. This is a checked caller obligation, not a
+      // non-NULL fact about any caller or an LLVM optimization promise.
+      // Optional source accesses retain their nullable object contract.
       bool required=writer && ebpfos::requiresIncomingMemoryObject(*argument,record->size);
-      if(!nonnullProfile && (publication || (writer && (!required || !provenNonnull))))tag("arg:nullable");
+      if(!nonnullProfile && (publication || (writer && !required)))tag("arg:nullable");
       auto *next=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
           variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
           MDTuple::get(context,annotations));
@@ -2184,7 +2183,15 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     trustedDebug.finalize();
     representationReaders+=objectModel ? component_link::lowerRecordRepresentationReaders(module) : 0;
     scalarObjectWriters+=objectModel ? component_link::lowerScalarObjectWriters(module) : 0;
-    unsigned objectParameters=objectModel ? typedObjectParameters(module,types) : 0;
+    unsigned objectParameters=0;
+    if(objectModel) {
+      unsigned roles,readers,writers;
+      do {
+        roles=typedObjectParameters(module,types);objectParameters+=roles;
+        readers=component_link::lowerRecordRepresentationReaders(module);representationReaders+=readers;
+        writers=component_link::lowerScalarObjectWriters(module);scalarObjectWriters+=writers;
+      } while(roles || readers || writers);
+    }
     changed |= objectParameters!=0 || scalarObjectWriters!=0 || representationReaders!=0;
     changed |= trustedArguments!=0;
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);

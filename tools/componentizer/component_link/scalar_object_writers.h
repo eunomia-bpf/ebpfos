@@ -22,6 +22,8 @@ inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
     if(signature.size()!=function.arg_size()+1)continue;
     DenseMap<DILocalVariable *,DILocalVariable *> replacements;
     SmallVector<Metadata *,8> retained;
+    // An inferred required object has the same scalar-storage proof as an
+    // inferred optional object. Explicit source roles remain untouched.
     for(DINode *node:scope->getRetainedNodes()) {
       auto *variable=dyn_cast<DILocalVariable>(node);
       unsigned index=variable ? variable->getArg():0;
@@ -29,7 +31,7 @@ inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
           variable->getType()!=signature[index]) {retained.push_back(node);continue;}
       bool plain=variable->getAnnotations().empty();
       bool inferred=function.getAttributes().hasParamAttr(index-1,"ebpfos.typed.object") &&
-          variable->getAnnotations().size()==2;
+          (variable->getAnnotations().size()==1 || variable->getAnnotations().size()==2);
       if(!plain && !inferred) {retained.push_back(node);continue;}
       Metadata *trusted=nullptr;bool nullable=false,ordinary=true;
       if(!plain)for(Metadata *annotation:variable->getAnnotations()->operands()) {
@@ -46,7 +48,7 @@ inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
       // remain excluded by that shared resolver and the subsequent use walk.
       auto *record=ebpfos::writableSourceRecordType(*function.getArg(index-1),
           dyn_cast_or_null<DIType>(signature[index]));
-      if(!ordinary || (!plain && (!trusted || !nullable)) || !record || record->isForwardDecl() ||
+      if(!ordinary || (!plain && (!trusted || (variable->getAnnotations().size()==2 && !nullable))) || !record || record->isForwardDecl() ||
           record->getTag()!=dwarf::DW_TAG_structure_type || !record->getSizeInBits() ||
           record->getSizeInBits()%8 ||
           !ebpfos::writableSourceRecordArgument(*function.getArg(index-1),dyn_cast<DIType>(signature[index]),true,{},true,true)) {

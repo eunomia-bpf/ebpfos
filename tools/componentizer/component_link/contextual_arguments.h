@@ -101,9 +101,9 @@ inline void inlineStackPointerResults(
     passes.run(module);
   }
 }
-// An inferred nullable object interface cannot check a compulsory access
-// independently. Check private helpers in their actual caller states instead;
-// no input fact or interface obligation is inferred from the access itself.
+// A retained object writer can require the actual caller state even when
+// its inferred nominal contract is non-NULL. Private helpers keep that state;
+// public entries and component exports retain their checked interfaces.
 inline bool hasRequiredObjectArguments(llvm::Function &function) {
   using namespace llvm;
   auto *scope=function.getSubprogram();
@@ -114,7 +114,7 @@ inline bool hasRequiredObjectArguments(llvm::Function &function) {
     auto extent=function.getAttributes().getParamAttr(index,"ebpfos.record.writer.extent");
     uint64_t bytes=0;
     if(!extent.isStringAttribute() || extent.getValueAsString().getAsInteger(10,bytes) || !bytes)continue;
-    bool nullable=false;
+    bool nullable=false,requiredProfile=false;
     for(DINode *node:scope->getRetainedNodes()) {
       auto *variable=dyn_cast<DILocalVariable>(node);
       if(!variable || variable->getScope()!=scope || variable->getArg()!=index+1)continue;
@@ -125,9 +125,11 @@ inline bool hasRequiredObjectArguments(llvm::Function &function) {
         auto *kind=dyn_cast<MDString>(pair->getOperand(0));
         auto *value=dyn_cast<MDString>(pair->getOperand(1));
         nullable |= kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:nullable";
+        requiredProfile |= variable->getAnnotations().size()==1 && kind && value &&
+            kind->getString()=="btf_decl_tag" && value->getString()=="arg:trusted";
       }
     }
-    if(nullable && ebpfos::requiresIncomingMemoryObject(argument,bytes))return true;
+    if((nullable || requiredProfile) && ebpfos::requiresIncomingMemoryObject(argument,bytes))return true;
   }
   return false;
 }

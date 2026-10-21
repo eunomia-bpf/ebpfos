@@ -1,0 +1,668 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3041,3041,0,20965 original functions; matched source and retained evidence; configured-image coverage,results/p-required-entry-spans-20261021
+retained_headline,closure_complete,3038,3041,3,,results/p-required-entry-spans-20261021
+whole_image,named,3223,3223,0,20965 original functions; matched source and retained evidence; configured-image coverage,results/p-required-entry-spans-20261021
+retained_headline,named,3219,3223,4,,results/p-required-entry-spans-20261021
+matched_relink,roots,326,326,0,,results/p-required-entry-spans-20261021
+matched_relink,candidates,321,321,0,,results/p-required-entry-spans-20261021
+matched_relink,program_loads,5,5,0,,results/p-required-entry-spans-20261021
+matched_relink,closed_program_loads,4,4,0,,results/p-required-entry-spans-20261021
+whole_image,compiled_before,,15323,,,results/p-required-entry-spans-20261021
+whole_image,compiled_after,,15323,,,results/p-required-entry-spans-20261021
+raw_whole_image_class,btf_prototype,72,72,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,call_structure,24,24,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,component_link,97,97,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,global_linkage,3,3,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,linked_codegen,1,1,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,loop_bound,107,107,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,memory_alignment,12,12,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,memory_bounds,61,61,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,native_catalog,1,1,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,no_diagnostic,2,2,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,no_diagnostic_store,38,45,7,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,no_named_root_verdict,15905,15905,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,not_compiled,171,171,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,offset_bounds,125,126,1,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,other,118,306,188,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,ownership,2,2,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,pointer_provenance,550,354,-196,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,return_abi,56,56,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,stack,5,5,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,unresolved_symbol,297,297,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+raw_whole_image_class,verifier_limit,95,95,0,Raw classification retained; caller type mismatches can classify as other,results/p-required-entry-spans-20261021
+root_transition,LZ4_decompress_fast_continue,nullable_memory_pointer,nullable_memory_pointer,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-required-entry-spans-20261021
+root_transition,ZSTD_checkContinuity,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,ZSTD_copyDDictParameters,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,ZSTD_decompressBegin_usingDDict,admitted,admitted,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,ZSTD_insertBlock,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__bpf_list_del,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,__bpf_lru_list_rotate,nullable_typed_pointer,caller_pointer_type,,"before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__bpf_lru_node_move,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__ebpfos_callback_60,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,__ebpfos_callback_61,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,__ebpfos_callback_62,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,__futex_queue,nullable_typed_pointer,caller_pointer_type,,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__futex_unqueue,nullable_typed_pointer,nullable_typed_pointer,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,__futex_wake_mark,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__get_immptr,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__get_immv,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__get_immv32,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__insert_resource,nullable_typed_pointer,nullable_typed_pointer,,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,__kfifo_dma_in_finish_r,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__kfifo_in,nullable_typed_pointer,caller_pointer_type,,"before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__kfifo_in_r,nullable_typed_pointer,caller_pointer_type,,"before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__kfifo_skip_r,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__prepare_to_swait,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__put_unused_fd,nullable_typed_pointer,other,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R3 cannot write into rdonly_untrusted_mem,results/p-required-entry-spans-20261021
+root_transition,__rcu_free_sheaf_prepare,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__remove_hrtimer,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__request_resource,nullable_typed_pointer,nullable_typed_pointer,,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,__resolve_freq,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__rhashtable_walk_find_next,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__seq_puts,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,__sg_page_iter_dma_next,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__sg_page_iter_next,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__show_smap,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,__tlb_gather_mmu,nullable_memory_pointer,nullable_memory_pointer,,"before: R6 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-required-entry-spans-20261021
+root_transition,__xas_next,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,__xas_prev,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,acpi_ev_get_gpe_device,nullable_typed_pointer,nullable_typed_pointer,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,acpi_ex_unlink_mutex,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,acpi_ns_get_internal_name_length,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,acpi_rs_get_resource_source,nullable_typed_pointer,caller_pointer_type,,"before: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,acpi_tb_init_table_descriptor,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,acpi_thermal_get_temperature,component_link,component_link,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,add_page_to_zone_llist,nullable_typed_pointer,no_diagnostic_store,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+root_transition,alarmtimer_enqueue,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,amd_pstate_init_boost_support,admitted,admitted,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,amd_pstate_init_freq,component_link,component_link,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,amd_pstate_update_min_max_limit,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,attach_mnt,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,avg_vruntime,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_array_map_seq_next,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,bpf_clear_singular_ids,nullable_typed_pointer,caller_pointer_type,,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_insn_successors,nullable_typed_pointer,caller_pointer_type,,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_iter_get_info,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_iter_kmem_cache_show_fdinfo,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,bpf_live_stack_query_init,nullable_typed_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_mprog_delete,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,bpf_mprog_insert,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,bpf_opt_hard_wire_dead_code_branches,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_prog_fill_jited_linfo,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,bpf_prog_stream_init,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,bpf_rbtree_remove,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_remove_fastcall_spills_fills,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,bpf_selem_link_storage_nolock,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,btf_field_iter_init,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,btf_field_iter_next,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,btf_set_base_btf,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,can_migrate_task,caller_pointer_type,caller_pointer_type,,"before: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,cmdline_proc_show,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,collect_event,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,collect_events,component_link,component_link,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,cpu_topology_fixup_amd,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,cpudl_heapify,btf_prototype,btf_prototype,,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-required-entry-spans-20261021
+root_transition,cpudl_heapify_up,nullable_typed_pointer,offset_bounds,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,results/p-required-entry-spans-20261021
+root_transition,cpufreq_driver_resolve_freq,no_diagnostic_store,no_diagnostic_store,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,cpufreq_frequency_table_cpuinfo,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,cpufreq_frequency_table_verify,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,cpufreq_generic_frequency_table_verify,no_diagnostic_store,no_diagnostic_store,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,cpupri_set,nullable_typed_pointer,other,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",results/p-required-entry-spans-20261021
+root_transition,crc32_validate,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,decode_branch_type,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,dequeue_pushable_dl_task,nullable_memory_pointer,nullable_memory_pointer,,"before: R7 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-required-entry-spans-20261021
+root_transition,dequeue_pushable_task,nullable_typed_pointer,caller_pointer_type,,"before: R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,devpts_reconfigure,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,dma_set_mask,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,domain_dirty_limits,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__do_trace_global_dirty_state' [12] section: -2; after: libbpf: failed to find BTF for extern '__do_trace_global_dirty_state' [12] section: -2,results/p-required-entry-spans-20261021
+root_transition,dynevent_cmd_init,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,enqueue_pushable_dl_task,nullable_typed_pointer,caller_pointer_type,,"before: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,enqueue_pushable_task,nullable_typed_pointer,caller_pointer_type,,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,env_stack_push,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,erase_header,caller_pointer_type,caller_pointer_type,,"before: R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,event_enable_count_func,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,exchange_tids,pointer_provenance,pointer_provenance,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,execdomains_proc_show,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,fgraph_init_ops,nullable_typed_pointer,no_diagnostic_store,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+root_transition,file_close_fd_locked,nullable_typed_pointer,other,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R3 cannot write into rdonly_untrusted_mem,results/p-required-entry-spans-20261021
+root_transition,file_init_path,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,find_mergeable_anon_vma,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,find_vma_prev,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,flush_signal_handlers,pointer_provenance,pointer_provenance,,before: R5 invalid mem access 'scalar'; after: R5 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,free_hash_entry,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kfree' [21] section: -2; after: libbpf: failed to find BTF for extern 'kfree' [21] section: -2,results/p-required-entry-spans-20261021
+root_transition,ftrace_ops_set_global_filter,nullable_typed_pointer,no_diagnostic_store,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+root_transition,ftrace_rec_iter_next,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,ftrace_reset_array_ops,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,ftrace_traceoff,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,ftrace_traceon,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,get_eff_addr_modrm,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,get_eff_addr_reg,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,get_eff_addr_sib,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,get_next_freq,nullable_typed_pointer,caller_pointer_type,,"before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,get_push_task,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,gov_attr_set_init,nullable_typed_pointer,caller_pointer_type,,"before: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,hrtimer_update_next_event,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,inflate_fast,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,init_func_state,admitted,admitted,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,inode_nohighmem,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,input_default_setkeycode,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,input_handlers_seq_next,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,input_mt_assign_slots,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,input_mt_get_slot_by_key,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insert_vmap_area,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_decode,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_decode_mmio,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_displacement,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_immediate,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_length,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_modrm,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_opcode,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_prefixes,nullable_typed_pointer,caller_pointer_type,,"before: R8 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_get_sib,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_has_rep_prefix,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_is_nop,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,insn_rip_relative,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,intel_commit_scheduling,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,intel_pebs_constraints,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,invalidate_dynptr,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,io_apic_modify_irq,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,iov_iter_bvec_advance,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,iov_iter_folioq_advance,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,irq_chip_redirect_set_affinity,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,irq_fixup_move_pending,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,kill_device,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,klist_iter_init_node,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,list_lru_isolate,nullable_typed_pointer,no_diagnostic_store,,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+root_transition,list_lru_isolate_move,nullable_typed_pointer,no_diagnostic_store,,before: R2 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+root_transition,lzma_len,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,lzma_main,nullable_typed_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,make_visible,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,map_set_for_each_callback_args,nullable_typed_pointer,caller_pointer_type,,"before: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mark_ptr_not_null_reg,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mark_ptr_or_null_reg,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,mark_ptr_or_null_regs,offset_bounds,offset_bounds,,"before: R3 unbounded memory access, make sure to bounds check any such access; after: R3 unbounded memory access, make sure to bounds check any such access",results/p-required-entry-spans-20261021
+root_transition,mas_ascend,nullable_typed_pointer,caller_pointer_type,,"before: R9 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_empty_area,nullable_typed_pointer,nullable_typed_pointer,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,mas_empty_area_rev,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_find,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_find_child,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_find_range,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_find_range_rev,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_find_rev,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_find_rev_setup,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_next,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_next_node,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_next_range,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_next_setup,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_next_slot,nullable_typed_pointer,caller_pointer_type,,"before: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_prev,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_prev_node,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_prev_range,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_prev_setup,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_prev_slot,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_skip_node,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mas_state_walk,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,mas_walk,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mnt_add_to_ns,nullable_typed_pointer,caller_pointer_type,,"before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mnt_set_mountpoint,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,move_trip_to_sorted_list,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,mtree_range_walk,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,nbcon_write_context_set_buf,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,ns_tree_node_del,caller_pointer_type,caller_pointer_type,,"before: R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,page_cache_next_miss,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,page_cache_prev_miss,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,pagemap_scan_output,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,pagemap_scan_pte_hole,pointer_provenance,pointer_provenance,,before: R2 invalid mem access 'scalar'; after: R2 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,pagemap_scan_test_walk,nullable_typed_pointer,caller_pointer_type,,"before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,parse_legacy,unresolved_symbol,unresolved_symbol,,before: libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs; after: libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs,results/p-required-entry-spans-20261021
+root_transition,pcpu_alloc_area,component_link,component_link,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,pcpu_chunk_depopulated,nullable_typed_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,pcpu_chunk_populated,nullable_typed_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,pcpu_chunk_relocate,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,pcpu_free_area,component_link,component_link,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,pcpu_init_md_blocks,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_event__header_size,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_event__output_id_sample,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_event_groups_insert,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_event_set_state,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_event_update_time,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_output_copy,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_output_copy_aux,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_output_sample_regs,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_output_skip,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,perf_swevent_del,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,place_entity,nullable_typed_pointer,nullable_typed_pointer,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,plist_add,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,plist_del,nullable_typed_pointer,other,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R3 is ptr_list_head invalid negative access: off=-16",results/p-required-entry-spans-20261021
+root_transition,prb_init,nullable_memory_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,propagate_has_child_subreaper,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,ps2_init,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,pt_event_addr_filters_sync,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,pty_remove,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,range_it_insert,caller_pointer_type,caller_pointer_type,,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,range_it_remove,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__range_it_augment_rotate' [22] section: -2; after: libbpf: failed to find BTF for extern '__range_it_augment_rotate' [22] section: -2,results/p-required-entry-spans-20261021
+root_transition,rb_add_timestamp,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vprintk_emit' [112] section: -2; after: libbpf: failed to find BTF for extern 'vprintk_emit' [112] section: -2,results/p-required-entry-spans-20261021
+root_transition,rb_advance_iter,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rb_erase,nullable_typed_pointer,pointer_provenance,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R4 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,rb_erase_cached,loop_bound,loop_bound,,before: infinite loop detected at insn 17; after: infinite loop detected at insn 17,results/p-required-entry-spans-20261021
+root_transition,rb_erase_linked,nullable_typed_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rb_inc_iter,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rb_insert_color,nullable_typed_pointer,pointer_provenance,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R3 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,rb_iter_head_event,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rb_iter_reset,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rb_replace_node,nullable_typed_pointer,nullable_typed_pointer,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,rb_replace_node_rcu,nullable_typed_pointer,nullable_typed_pointer,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R2 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,rb_set_head_page,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rb_update_meta_page,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_cblist_dequeue,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_cblist_enqueue,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_cblist_flush_enqueue,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_accelerate,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_advance,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_enqueue,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_entrain,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_extract_done_cbs,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_extract_pend_cbs,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_insert_done_cbs,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_segcblist_merge,caller_pointer_type,caller_pointer_type,,"before: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rcu_watching_snap_save,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,release_lock_state,btf_prototype,btf_prototype,,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-required-entry-spans-20261021
+root_transition,release_reference,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-required-entry-spans-20261021
+root_transition,release_reference_nomark,caller_pointer_type,caller_pointer_type,,"before: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,release_reference_state,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,remove_hrtimer,nullable_memory_pointer,nullable_memory_pointer,,before: R6 invalid mem access 'mem_or_null'; after: R6 invalid mem access 'mem_or_null',results/p-required-entry-spans-20261021
+root_transition,render_sigset_t,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,rhashtable_walk_next,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rhashtable_walk_peek,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rotate_ctx,nullable_typed_pointer,nullable_typed_pointer,,"before: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",results/p-required-entry-spans-20261021
+root_transition,rq_offline_rt,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,rq_online_rt,nullable_typed_pointer,nullable_typed_pointer,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,scrub_special_slot,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,seq_buf_print_seq,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,seq_buf_putc,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,seq_buf_putmem,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,seq_buf_puts,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,seq_pad,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,seq_put_decimal_ll,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,seq_put_decimal_ull_width,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,seq_put_hex_ll,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,seq_putc,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,seq_write,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,set_cpus_allowed_common,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,set_find_vma_callback_state,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'btf_tracing_ids' [166] section: -2; after: libbpf: failed to find BTF for extern 'btf_tracing_ids' [165] section: -2,results/p-required-entry-spans-20261021
+root_transition,set_loop_callback_state,admitted,admitted,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,set_primary_fwnode,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,set_secondary_fwnode,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,set_task_stack_end_magic,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,set_task_work_schedule_callback_state,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,set_timer_callback_state,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,set_user_ringbuf_callback_state,admitted,admitted,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,set_worker_dying,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,setup_sysctl_set,nullable_typed_pointer,no_diagnostic_store,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+root_transition,sg_miter_get_next_page,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,srcu_get_delay,pointer_provenance,pointer_provenance,,before: R8 invalid mem access 'scalar'; after: R8 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,t_mod_start,pointer_provenance,pointer_provenance,,before: R9 invalid mem access 'scalar'; after: R9 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,t_next,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,t_probe_next,pointer_provenance,pointer_provenance,,before: R3 invalid mem access 'scalar'; after: R3 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,thermal_zone_set_trip_hyst,caller_pointer_type,caller_pointer_type,,"before: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,timerqueue_add,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,timerqueue_del,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,timerqueue_linked_add,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tlb_gather_mmu_fullmm,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_ctx_hex,other,other,,before: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568; after: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,results/p-required-entry-spans-20261021
+root_transition,trace_ctxwake_bin,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_ctxwake_hex,caller_pointer_type,caller_pointer_type,,"before: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_fn_bin,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_fn_hex,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_print_bputs_msg_only,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,trace_print_printk_msg_only,caller_pointer_type,caller_pointer_type,,"before: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_print_seq,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_seq_putc,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_seq_putmem,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_seq_putmem_hex,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_seq_puts,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,trace_wake_hex,other,other,,before: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568; after: cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,results/p-required-entry-spans-20261021
+root_transition,traceoff_count_func,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,traceoff_trigger,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,traceon_count_func,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,traceon_trigger,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tracer_tracing_off,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tracer_tracing_on,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,transfer_propagation,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tty_init_termios,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tty_port_install,nullable_typed_pointer,caller_pointer_type,,"before: R3 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tty_port_link_device,nullable_typed_pointer,caller_pointer_type,,"before: R2 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,tty_standard_install,nullable_typed_pointer,caller_pointer_type,,"before: R7 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,uart_install,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,umount_one,nullable_typed_pointer,nullable_typed_pointer,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,unmapped_area,caller_pointer_type,caller_pointer_type,,"before: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,unmapped_area_topdown,caller_pointer_type,caller_pointer_type,,"before: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,update_deadline,no_diagnostic_store,no_diagnostic_store,,before: ; after: ,results/p-required-entry-spans-20261021
+root_transition,update_saved_topdown_regs,unresolved_symbol,unresolved_symbol,,before: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF; after: libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,results/p-required-entry-spans-20261021
+root_transition,vmstat_show,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,vrm_uncharge,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'percpu_counter_add_batch' [42] section: -2; after: libbpf: failed to find BTF for extern 'percpu_counter_add_batch' [42] section: -2,results/p-required-entry-spans-20261021
+root_transition,wq_update_node_max_active,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xas_find,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xas_find_conflict,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xas_find_marked,nullable_typed_pointer,caller_pointer_type,,"before: R5 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xas_load,nullable_typed_pointer,nullable_typed_pointer,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-required-entry-spans-20261021
+root_transition,xas_next_entry,verifier_limit,verifier_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-required-entry-spans-20261021
+root_transition,xas_pause,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xas_start,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xol_fault,pointer_provenance,pointer_provenance,,before: R0 invalid mem access 'scalar'; after: R0 invalid mem access 'scalar',results/p-required-entry-spans-20261021
+root_transition,xz_dec_bcj_run,nullable_typed_pointer,caller_pointer_type,,"before: R4 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,xz_dec_lzma2_run,nullable_typed_pointer,caller_pointer_type,,"before: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,zlib_inflate,other,other,,before: R5 cannot write into rdonly_untrusted_mem; after: R5 cannot write into rdonly_untrusted_mem,results/p-required-entry-spans-20261021
+root_transition,zlib_inflateIncomp,nullable_typed_pointer,caller_pointer_type,,"before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,zlib_updatewindow,nullable_typed_pointer,caller_pointer_type,,"before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-required-entry-spans-20261021
+root_transition,zone_pcp_init,nullable_typed_pointer,no_diagnostic_store,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: ,results/p-required-entry-spans-20261021
+transition_count,admitted -> admitted,,5,,,results/p-required-entry-spans-20261021
+transition_count,btf_prototype -> btf_prototype,,2,,,results/p-required-entry-spans-20261021
+transition_count,caller_pointer_type -> caller_pointer_type,,31,,,results/p-required-entry-spans-20261021
+transition_count,component_link -> component_link,,5,,,results/p-required-entry-spans-20261021
+transition_count,loop_bound -> loop_bound,,1,,,results/p-required-entry-spans-20261021
+transition_count,no_diagnostic_store -> no_diagnostic_store,,3,,,results/p-required-entry-spans-20261021
+transition_count,nullable_memory_pointer -> caller_pointer_type,,1,,,results/p-required-entry-spans-20261021
+transition_count,nullable_memory_pointer -> nullable_memory_pointer,,4,,,results/p-required-entry-spans-20261021
+transition_count,nullable_typed_pointer -> caller_pointer_type,,183,,,results/p-required-entry-spans-20261021
+transition_count,nullable_typed_pointer -> no_diagnostic_store,,7,,,results/p-required-entry-spans-20261021
+transition_count,nullable_typed_pointer -> nullable_typed_pointer,,12,,,results/p-required-entry-spans-20261021
+transition_count,nullable_typed_pointer -> offset_bounds,,1,,,results/p-required-entry-spans-20261021
+transition_count,nullable_typed_pointer -> other,,4,,,results/p-required-entry-spans-20261021
+transition_count,nullable_typed_pointer -> pointer_provenance,,2,,,results/p-required-entry-spans-20261021
+transition_count,offset_bounds -> offset_bounds,,1,,,results/p-required-entry-spans-20261021
+transition_count,other -> other,,4,,,results/p-required-entry-spans-20261021
+transition_count,pointer_provenance -> pointer_provenance,,51,,,results/p-required-entry-spans-20261021
+transition_count,unresolved_symbol -> unresolved_symbol,,8,,,results/p-required-entry-spans-20261021
+transition_count,verifier_limit -> verifier_limit,,1,,,results/p-required-entry-spans-20261021
+source_replay_closure_change,gained,,3,,init_func_state; set_loop_callback_state; set_user_ringbuf_callback_state,results/p-required-entry-spans-20261021
+source_replay_closure_change,lost,,0,,,results/p-required-entry-spans-20261021
+complete_closure_change,gains,,0,,,results/p-required-entry-spans-20261021
+complete_closure_change,losses,,0,,,results/p-required-entry-spans-20261021
+census,pointer_stop_roots,,548,,Read-only C++ source access and effect census,results/p-required-entry-spans-20261021
+census,applicable_source_roots,,244,,,results/p-required-entry-spans-20261021
+source,paired_compilations,,260,,,results/p-required-entry-spans-20261021
+source,changed_units,,202,,,results/p-required-entry-spans-20261021
+source,affected_existing_profiles,,16,,,results/p-required-entry-spans-20261021
+census,compiled_bank_units,,15732,,C++ typed-profile and closed-use scan,results/p-required-entry-spans-20261021/all-inferred-profiles.tsv
+census,existing_required_object_profiles,,157,,150 units; 16 affected roots after closed-use and private-caller analysis,results/p-required-entry-spans-20261021/context-census.tsv
+source,fresh_before_differs_from_retained,,83,,Both matched banks replace these units; retire affected old call receipts in both arms,results/p-required-entry-spans-20261021
+source_graph,closed_related_roots,,274,,All original M2 closure edges retained,results/p-required-entry-spans-20261021
+receipt_retirement,unchanged_call_free_units,,2,,__setscheduler_class; intel_ht_bug,results/p-required-entry-spans-20261021/caller-calls.tsv
+paired_source,collect_event,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,update_saved_topdown_regs,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,intel_commit_scheduling,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,intel_pebs_constraints,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,pt_event_addr_filters_sync,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,parse_legacy,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,cpu_topology_fixup_amd,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,io_apic_modify_irq,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,set_task_stack_end_magic,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,execdomains_proc_show,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,__request_resource,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,flush_signal_handlers,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,propagate_has_child_subreaper,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,set_worker_dying,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,wq_update_node_max_active,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,exchange_tids,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,set_cpus_allowed_common,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,avg_vruntime,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,can_migrate_task,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,get_push_task,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rq_offline_rt,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,dequeue_pushable_task,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,enqueue_pushable_task,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,cpudl_heapify_up,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,enqueue_pushable_dl_task,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,get_next_freq,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__prepare_to_swait,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,cpupri_set,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,nbcon_write_context_set_buf,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,prb_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,irq_chip_redirect_set_affinity,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,irq_fixup_move_pending,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,srcu_get_delay,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,rcu_watching_snap_save,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_cblist_enqueue,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_cblist_flush_enqueue,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_cblist_dequeue,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_enqueue,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_entrain,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_extract_done_cbs,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_extract_pend_cbs,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_insert_done_cbs,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_advance,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rcu_segcblist_accelerate,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,dma_set_mask,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,__remove_hrtimer,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,hrtimer_update_next_event,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,alarmtimer_enqueue,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__futex_queue,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__futex_wake_mark,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,free_hash_entry,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,ftrace_ops_set_global_filter,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,ftrace_rec_iter_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,t_next,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,t_mod_start,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,ftrace_reset_array_ops,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_add_timestamp,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,rb_set_head_page,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_update_meta_page,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_iter_reset,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_inc_iter,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_iter_head_event,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_advance_iter,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,tracer_tracing_on,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,tracer_tracing_off,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,trace_seq_puts,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,trace_seq_putmem_hex,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,trace_seq_putmem,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,trace_seq_putc,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,trace_print_seq,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,ftrace_traceoff,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,ftrace_traceon,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,fgraph_init_ops,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,event_enable_count_func,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,traceoff_trigger,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,traceoff_count_func,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,traceon_trigger,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,traceon_count_func,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,dynevent_cmd_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_prog_fill_jited_linfo,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,map_set_for_each_callback_args,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_clear_singular_ids,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,init_func_state,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,mark_ptr_not_null_reg,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mark_ptr_or_null_reg,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,release_reference_state,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,set_timer_callback_state,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,set_find_vma_callback_state,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,set_loop_callback_state,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,set_user_ringbuf_callback_state,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,invalidate_dynptr,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,set_task_work_schedule_callback_state,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,scrub_special_slot,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__bpf_list_del,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,bpf_insn_successors,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_live_stack_query_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_iter_get_info,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_array_map_seq_next,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,__bpf_lru_list_rotate,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__bpf_lru_node_move,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_selem_link_storage_nolock,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_opt_hard_wire_dead_code_branches,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_remove_fastcall_spills_fills,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_mprog_insert,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,bpf_mprog_delete,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,btf_set_base_btf,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,env_stack_push,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_prog_stream_init,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,btf_field_iter_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,btf_field_iter_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,bpf_iter_kmem_cache_show_fdinfo,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,perf_event_set_state,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,perf_event_update_time,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,perf_event_groups_insert,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,perf_event__header_size,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,perf_swevent_del,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,perf_output_copy,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,perf_output_skip,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xol_fault,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,domain_dirty_limits,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,vmstat_show,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,pcpu_chunk_relocate,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,pcpu_chunk_populated,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,pcpu_chunk_depopulated,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,pcpu_init_md_blocks,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,list_lru_isolate_move,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,list_lru_isolate,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__tlb_gather_mmu,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,tlb_gather_mmu_fullmm,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,vrm_uncharge,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,insert_vmap_area,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,add_page_to_zone_llist,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,zone_pcp_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__rcu_free_sheaf_prepare,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,file_init_path,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,inode_nohighmem,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,__put_unused_fd,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,file_close_fd_locked,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mnt_add_to_ns,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mnt_set_mountpoint,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,make_visible,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,attach_mnt,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,seq_write,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,seq_putc,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,seq_put_decimal_ull_width,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,seq_put_decimal_ll,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,seq_pad,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,__seq_puts,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,seq_put_hex_ll,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,transfer_propagation,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__show_smap,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,pagemap_scan_test_walk,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,pagemap_scan_output,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,render_sigset_t,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,cmdline_proc_show,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,setup_sysctl_set,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,devpts_reconfigure,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,sg_miter_get_next_page,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__sg_page_iter_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__sg_page_iter_dma_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,iov_iter_bvec_advance,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,iov_iter_folioq_advance,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,__kfifo_skip_r,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__kfifo_in_r,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__kfifo_in,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__kfifo_dma_in_finish_r,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rhashtable_walk_peek,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__rhashtable_walk_find_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rhashtable_walk_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,inflate_fast,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,zlib_updatewindow,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,zlib_inflateIncomp,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,LZ4_decompress_fast_continue,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,ZSTD_copyDDictParameters,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,ZSTD_insertBlock,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,ZSTD_checkContinuity,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,crc32_validate,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xz_dec_lzma2_run,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,lzma_main,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,lzma_len,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xz_dec_bcj_run,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,acpi_ev_get_gpe_device,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,acpi_ex_unlink_mutex,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,acpi_ns_get_internal_name_length,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,acpi_rs_get_resource_source,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,acpi_tb_init_table_descriptor,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,acpi_thermal_get_temperature,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,tty_standard_install,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,tty_init_termios,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,tty_port_link_device,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,tty_port_install,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,pty_remove,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,uart_install,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,set_secondary_fwnode,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,set_primary_fwnode,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,kill_device,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,ps2_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,input_default_setkeycode,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,input_handlers_seq_next,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,input_mt_get_slot_by_key,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,input_mt_assign_slots,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,move_trip_to_sorted_list,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__resolve_freq,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,cpufreq_frequency_table_verify,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,cpufreq_frequency_table_cpuinfo,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,gov_attr_set_init,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,amd_pstate_update_min_max_limit,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,amd_pstate_init_freq,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,amd_pstate_init_boost_support,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,klist_iter_init_node,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_ascend,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_find_child,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mtree_range_walk,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_empty_area_rev,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_skip_node,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_prev_setup,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_prev_slot,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_state_walk,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,mas_prev_node,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_walk,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_next_setup,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_next_slot,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_next_node,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_find_rev_setup,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_find_range,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,mas_find,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,plist_add,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,plist_del,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_replace_node_rcu,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_replace_node,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_insert_color,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_erase_linked,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,rb_erase,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,seq_buf_puts,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,seq_buf_putc,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,seq_buf_print_seq,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+paired_source,seq_buf_putmem,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,timerqueue_linked_add,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,timerqueue_del,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,timerqueue_add,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xas_start,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xas_pause,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xas_find_marked,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xas_find_conflict,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,xas_find,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__xas_prev,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__xas_next,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_is_nop,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_prefixes,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_opcode,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_modrm,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_sib,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_displacement,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_immediate,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__get_immptr,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__get_immv32,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,__get_immv,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_get_length,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,insn_decode,compiled,compiled,,Final bitcode identical: False,results/p-required-entry-spans-20261021
+paired_source,t_probe_next,compiled,compiled,,Final bitcode identical: True,results/p-required-entry-spans-20261021
+host_controls,required_inputs,,7,,"{""admission_claim"": false, ""excluded"": 5, ""execution_claim"": false, ""idempotent"": true, ""identical_instructions"": true, ""no_llvm_nonnull_promises_added"": true, ""profiles"": {""after"": [[""alternatives"", ""arg:trusted"", 0], [""conditional"", ""arg:nullable"", 0], [""conditional"", ""arg:trusted"", 0], [""explicit_nullable"", ""arg:nullable"", 0], [""explicit_nullable"", ""arg:trusted"", 0], [""explicit_untrusted"", ""arg:untrusted"", 0], [""indexed"", ""arg:nullable"", 0], [""indexed"", ""arg:trusted"", 0], [""optional"", ""arg:nullable"", 0], [""optional"", ""arg:trusted"", 0], [""required"", ""arg:trusted"", 0]], ""before"": [[""alternatives"", ""arg:nullable"", 0], [""alternatives"", ""arg:trusted"", 0], [""conditional"", ""arg:nullable"", 0], [""conditional"", ""arg:trusted"", 0], [""explicit_nullable"", ""arg:nullable"", 0], [""explicit_nullable"", ""arg:trusted"", 0], [""explicit_untrusted"", ""arg:untrusted"", 0], [""indexed"", ""arg:nullable"", 0], [""indexed"", ""arg:trusted"", 0], [""optional"", ""arg:nullable"", 0], [""optional"", ""arg:trusted"", 0], [""required"", ""arg:nullable"", 0], [""required"", ""arg:trusted"", 0]]}, ""required"": 2}",results/p-required-entry-spans-20261021/required-tests
+host_controls,existing_object_contracts,,43,,"{""controls"": 43, ""source_bodies_unchanged"": 19, ""typed_parameters"": 13, ""unused_inputs_untagged"": true, ""wide_packet_checked"": true}",results/p-required-entry-spans-20261021
+host_controls,writer_refinement,,130,,"{""before_profiles"": 45, ""bounded_writer_profiles"": 47, ""controls"": 130, ""explicit_required_preserved"": 1, ""idempotent"": 1, ""llvm_pointer_facts_added"": 0, ""required_inferred_refined"": 2, ""source_bodies_unchanged"": 127, ""typed_caller_store_exposed"": 3, ""unchanged_profiles"": 83}",results/p-required-entry-spans-20261021
+fresh_kvm,before,,16,,Canonical KVM BPF_PROG_LOAD; exact ELF and field-table receipts reused,results/p-required-entry-spans-20261021
+fresh_kvm,after,,39,,Canonical KVM BPF_PROG_LOAD; exact ELF and field-table receipts reused,results/p-required-entry-spans-20261021
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-required-entry-spans-20261021
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-required-entry-spans-20261021
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-required-entry-spans-20261021
+compiler,LLVM,,18.1.3,,C++ LLVM passes and MC; libbpf C API; frozen predecessor plus typed-entry requirement change,results/p-required-entry-spans-20261021
+kernel_limitation,canonical,,configured image; not upstream-stock admission,,BPF_MAX_SUBPROGS=2048 versus upstream 7.1.8=256; retained NULL/typed-byte-call gaps; canonical TEST_RUN=-524,results/p-required-entry-spans-20261021
+differential,canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""ZSTD_copyDDictParameters"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 123441, ""rc"": 0}",results/p-required-entry-spans-20261021
+differential,canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ZSTD_copyDDictParameters"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 123441, ""rc"": 0}",results/p-required-entry-spans-20261021
+differential,l1_before,,30,,"{""arm"": ""before"", ""cases"": 30, ""function"": ""ZSTD_copyDDictParameters"", ""internal_pointer_slots_normalized"": true, ""mode"": ""l1"", ""object_bytes"": 123441, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-required-entry-spans-20261021
+differential,l1_after,,30,,"{""arm"": ""after"", ""cases"": 30, ""function"": ""ZSTD_copyDDictParameters"", ""internal_pointer_slots_normalized"": true, ""mode"": ""l1"", ""object_bytes"": 123441, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-required-entry-spans-20261021
+differential,exact_final_unit,,True,,Unmodified canonical source; separate native oracle; 123441 object bytes; declared pointer slots normalized,results/p-required-entry-spans-20261021
+regression_recovery,ZSTD_caller_program,0,1,1,"First attempt lost the existing private-caller treatment; final contracts, layout recovery and linkage are composed",results/p-required-entry-spans-20261021/first-after
+fixture_diagnostic,dictionary_end_pointer,,129-byte backing allocation for lengths through 128,,Earlier 128-byte allocation left a one-past value outside the fixture normalizer; preserve raw mismatches,results/p-required-entry-spans-20261021/one-past-graph-l1

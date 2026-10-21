@@ -68,7 +68,8 @@ static inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
     // Recover that layout only; callers still prove bounds and authority.
     // Explicit/partial/extended profiles remain excluded.
     if(inferredObject && argument.getParent()->getAttributes().hasParamAttr(
-        argument.getArgNo(),"ebpfos.typed.object") && annotations && annotations->getNumOperands()==2) {
+        argument.getArgNo(),"ebpfos.typed.object") && annotations &&
+        (annotations->getNumOperands()==1 || annotations->getNumOperands()==2)) {
       bool trusted=false,nullable=false,ordinary=true;
       for(const MDOperand &entry:annotations->operands()) {
         auto *tag=dyn_cast_or_null<MDNode>(entry.get());
@@ -79,7 +80,7 @@ static inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
         else if(value->getString()=="arg:nullable")nullable=true;
         else ordinary=false;
       }
-      if(ordinary && trusted && nullable)return;
+      if(ordinary && trusted && (annotations->getNumOperands()==1 || nullable))return;
     }
     if (annotations) for (const llvm::MDOperand &entry : annotations->operands()) {
       auto *tag=llvm::dyn_cast_or_null<llvm::MDNode>(entry.get());
