@@ -24,6 +24,7 @@ def main():
     p.add_argument('--percpu-bounds-pass',type=Path,help='select checked fixed-array per-CPU instruction offsets')
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--register-entry',type=Path,help='restore packet roots to checked native registers before C export')
+    p.add_argument('--component-linker',type=Path,help='join complete compiler units with the standard source argument and memory checks')
     p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
     p.add_argument('--provider-manifest',type=Path,help='resolve needed compiled definitions from existing emitted artifacts')
     p.add_argument('--compiled-imports',type=Path,help='check and resolve source C imports before joining provider definitions')
@@ -98,12 +99,20 @@ def main():
     while True:
         suffix='-'+str(attempt) if a.largest_closed else ''
         linked=w/('component'+suffix+'.bc')
-        command('link'+suffix,['llvm-link-18',*[by_name[row['function']]for row in rows],'-o',linked])
+        if a.component_linker:
+            table=w/('component-units'+suffix+'.tsv');members=w/('component-members'+suffix)
+            table.write_text('function\tunit\n'+''.join(row['function']+'\t'+str(by_name[row['function']])+'\n'for row in rows))
+            members.write_text(''.join(row['function']+'\n'for row in rows))
+            command('link'+suffix,[a.component_linker.resolve(),'--compiled-units','--units',table,'--members',members,
+                '--image-btf',a.btf.resolve(),'--out',linked,'--graph',w/('component-graph'+suffix+'.tsv'),
+                *[value for row in rows for value in ['--entry',row['function']]]])
+        else:
+            command('link'+suffix,['llvm-link-18',*[by_name[row['function']]for row in rows],'-o',linked])
         library=linked
         if a.register_entry and not a.body_only:
             members=w/('register-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
-            library=w/('register-library'+suffix+'.bc')
-            command('register-entries'+suffix,[a.register_entry.resolve(),linked,a.btf.resolve(),members,library,w/('register-report'+suffix+'.json')])
+            source=library;library=w/('register-library'+suffix+'.bc')
+            command('register-entries'+suffix,[a.register_entry.resolve(),source,a.btf.resolve(),members,library,w/('register-report'+suffix+'.json')])
         if a.c_export:
             members=w/('members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
             source=library;exported=w/('c-exports'+suffix+'.bc');library=w/('c-library'+suffix+'.bc')

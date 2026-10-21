@@ -1,0 +1,51 @@
+check,value,unit,evidence
+bpf_image_ksym_init,emitted,preparation_status;refused_functions_not_published,results/rt-retained-packet-batches-20261021-01/prepare/functions.json.gz
+bpf_dynptr_init,emitted,preparation_status;refused_functions_not_published,results/rt-retained-packet-batches-20261021-01/prepare/functions.json.gz
+freader_init_from_file,image-link: 7,preparation_status;refused_functions_not_published,results/rt-retained-packet-batches-20261021-01/prepare/functions.json.gz
+__kfifo_init,native-entry: no_entry_trace_site,preparation_status;refused_functions_not_published,results/rt-retained-packet-batches-20261021-01/prepare/functions.json.gz
+insn_init,emitted,preparation_status;refused_functions_not_published,results/rt-retained-packet-batches-20261021-01/prepare/functions.json.gz
+command_0_link,2,active_bindings,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_3_link,9,active_bindings,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_unlink,0,active_bindings,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_8_rollback,9,active_bindings,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_12_unlink,0,active_bindings,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+map_accounting_cases,64,per_execution;hash_queue_stack_ring;original_descriptor_closed,results/rt-retained-packet-batches-20261021-01/guest-checked/native/maps.csv.gz
+pipe_child_exchanges,64,per_execution;empty_poll_readiness_reply_and_drained_child,results/rt-retained-packet-batches-20261021-01/guest-checked/native/maps.csv.gz
+pipe_words_checked,2048,per_execution;ordered_256_byte_messages,results/rt-retained-packet-batches-20261021-01/guest-checked/native/maps.csv.gz
+dynamic_pointer_cases,50,per_execution;40_valid_local_buffers;10_EINVAL_null_descriptors;zero_one_16_32_byte_extents,results/rt-retained-packet-batches-20261021-01/guest-checked/native/queries.csv.gz
+maps_first,128,native_matching_cases,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+queries_first,50,native_matching_cases,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/queries-first.csv.gz
+maps_restored,128,native_matching_cases,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+queries_restored,50,native_matching_cases,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/queries-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+bpf_dynptr_init,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+bpf_image_ksym_init,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+init_cfs_rq,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+init_dl_rq_bw_ratio,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+init_entity_runnable_average,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+insn_init,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+update_rq_avg_idle,0,actual_published_entry_calls;zero_is_admission_credit_only,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+second_batch_keeps_resident_initializer,1,already_linked;four_scheduler_additions_applied,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+closed_component_descriptors,9,descriptors,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+bpf_image_ksym_init,18,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+bpf_dynptr_init,13,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+insn_init,48,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+init_cfs_rq,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate11.verifier.gz
+init_entity_runnable_average,35,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate13.verifier.gz
+init_dl_rq_bw_ratio,39,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate15.verifier.gz
+update_rq_avg_idle,29,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/session-0/candidate17.verifier.gz
+final_native_comparisons,7,separate_native_matching_files,results/rt-retained-packet-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-retained-packet-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-retained-packet-batches-20261021-01/guest-checked/compiled/version.gz
+unsized-entry-refusal,3,unpublished_additions;existing_UID_bindings_preserved,results/rt-retained-packet-batches-20261021-01/unsized-entry-refusal/compiled/session-0/commands.jsonl.gz
+unsized-entry-refusal_candidate5,-22,actual_L1_refusal_before_complete_unit_linker;unchanged_semantics,results/rt-retained-packet-batches-20261021-01/unsized-entry-refusal/compiled/session-0/candidate5.verifier.gz
+unsized-entry-refusal_candidate6,-22,actual_L1_refusal_before_complete_unit_linker;unchanged_semantics,results/rt-retained-packet-batches-20261021-01/unsized-entry-refusal/compiled/session-0/candidate6.verifier.gz
+unsized-entry-refusal_candidate7,-22,actual_L1_refusal_before_complete_unit_linker;unchanged_semantics,results/rt-retained-packet-batches-20261021-01/unsized-entry-refusal/compiled/session-0/candidate7.verifier.gz
+packet-only-refusal,3,unpublished_additions;existing_UID_bindings_preserved,results/rt-retained-packet-batches-20261021-01/packet-only-refusal/compiled/session-0/commands.jsonl.gz
+packet-only-refusal_candidate5,-13,actual_L1_refusal_before_complete_unit_linker;unchanged_semantics,results/rt-retained-packet-batches-20261021-01/packet-only-refusal/compiled/session-0/candidate5.verifier.gz
+packet-only-refusal_candidate6,-22,actual_L1_refusal_before_complete_unit_linker;unchanged_semantics,results/rt-retained-packet-batches-20261021-01/packet-only-refusal/compiled/session-0/candidate6.verifier.gz
+packet-only-refusal_candidate7,-13,actual_L1_refusal_before_complete_unit_linker;unchanged_semantics,results/rt-retained-packet-batches-20261021-01/packet-only-refusal/compiled/session-0/candidate7.verifier.gz
+obsolete_host_refusal_expectation_corrected,1,saved_guest_operations_all_succeeded;original_requests_preserved;no_guest_rerun,results/rt-retained-packet-batches-20261021-01/validation.json.gz
+kvm_boots,6,one_successful_pair_plus_retained_refused_pairs,results/rt-retained-packet-batches-20261021-01/guest-checked/differential.json.gz
