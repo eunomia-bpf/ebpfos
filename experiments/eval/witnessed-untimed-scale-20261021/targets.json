@@ -1,0 +1,44 @@
+[
+  {
+    "label": "minimum",
+    "function": "__x64_sys_sched_get_priority_min",
+    "fixture": "memory",
+    "source_run": "results/wk-witnessed-scale-20261020-01/memory-small",
+    "maximum_calls": 16384
+  },
+  {
+    "label": "gid",
+    "function": "gid_cmp",
+    "fixture": "memory",
+    "source_run": "results/wk-witnessed-scale-20261020-01/memory-small",
+    "maximum_calls": 16384
+  },
+  {
+    "label": "signal",
+    "function": "siginfo_layout",
+    "fixture": "signal",
+    "source_run": "results/wk-witnessed-scale-20261020-01/signal-small",
+    "maximum_calls": 16384
+  },
+  {
+    "label": "writes",
+    "function": "is_valid_gup_args",
+    "fixture": "writes",
+    "source_run": "results/wk-witnessed-scale-20261020-01/writes-small",
+    "maximum_calls": 16384
+  },
+  {
+    "label": "sparse",
+    "function": "get_rr_interval_fair",
+    "fixture": "sparse",
+    "source_run": "results/wk-witnessed-sparse-20261020-01/timing-small",
+    "maximum_calls": 16384
+  },
+  {
+    "label": "tnum",
+    "function": "tnum_step",
+    "fixture": "tnum",
+    "source_run": "results/wk-witnessed-tnum-20261020-03/timing-short",
+    "maximum_calls": 16384
+  }
+]

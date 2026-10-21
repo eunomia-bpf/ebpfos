@@ -1,94 +1,25 @@
 scope,metric,value,owner,examples,source
-current census,measured,20965,,,results/wk-20261020T191837Z
-current census,compiled,15323,,,results/wk-20261020T191837Z
-current census,admitted,2997,,,results/wk-20261020T191837Z
-current census,closure_complete,2786,,,results/wk-20261020T191837Z
-first cause,dependency not compiled,8577,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T191837Z
-first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T191837Z
-first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T191837Z
-first cause,component_link: component unit duplicate state needs binding: init_task,413,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T191837Z
-first cause,pointer_provenance: # invalid mem access '<symbol>',395,V,ZSTD_DCtx_setFormat; ZSTD_DCtx_setMaxWindowSize; ZSTD_DCtx_setParameter,results/wk-20261020T191837Z
-first cause,component_link: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,359,SC,___p4d_free_tlb; ___pmd_free_tlb; ___pte_free_tlb,results/wk-20261020T191837Z
-first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T191837Z
-first cause,pointer_provenance: # invalid mem access 'scalar',159,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T191837Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T191837Z
-first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T191837Z
-first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T191837Z
-first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,126,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T191837Z
-first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,119,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T191837Z
-first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,110,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T191837Z
-first cause,loop_bound: infinite loop detected at insn #,96,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T191837Z
-first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",84,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T191837Z
-first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",82,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261020T191837Z
-first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T191837Z
-first cause,verifier_limit: The sequence of # jumps is too complex.,80,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261020T191837Z
-first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T191837Z
-Owned map input evaluation,new_KVM_boots,0,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,new_priced_functions,0,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,witnessed_priced,19,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,witnessed_denominator,279,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,priced_at16384_calls,12,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,volatile_new_eligible,0,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,compiler_snapshots,2,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,late_binding_host_attempts,1,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,owned_input_bytes,16384,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,source_global_initializer,25,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,own_admissions_gained,47,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,own_admissions_lost,45,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,closures_gained,30,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,closures_lost,48,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,losses_U,21,,,results/wk-witnessed-map-20261020-01
-Owned map input evaluation,losses_V,24,,,results/wk-witnessed-map-20261020-01
-Fresh SHA compiler evaluation,KVM_boots,8,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,checked_digests,5464,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,provider_receipts,4696,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,compiler_artifacts_changed,16,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,new_commit_artifacts_changed,0,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,named_functions_byte_equal,1,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,agent_decisions,0,,,results/wk-sha-compiler-refresh-20261020-03
-Fresh SHA compiler evaluation,new_witnessed_names,0,,,results/wk-sha-compiler-refresh-20261020-03
-Interleaved application and call evaluation,KVM_boots,6,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,checked_digests,3068,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,provider_receipts,2636,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,adjacent_application_pairs,1296,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,timed_function_requests,417792,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,function_boundaries,2048,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,stock_JIT_source_calls,12,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,witnessed_priced,19,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,witnessed_denominator,279,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,priced_at16384_calls,12,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,new_names,0,,,results/wk-openssl-paired-20261020-01
-Interleaved application and call evaluation,agent_decisions,0,,,results/wk-openssl-paired-20261020-01
-Qualified CRC reuse evaluation,KVM_boots,8,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,checked_Git_jobs,35456,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,CRC_boundaries,800,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,decisions,4,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,reuse_keeps,0,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,history_keeps,0,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,historical_charge_ns,17208963783978,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,host_policy_replay_controls,4,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,prior_setup_KVM_boots,0,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,new_witnessed_names,0,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,witnessed_priced,19,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,witnessed_denominator,279,,,results/wk-git-crc-reuse-20261021-02
-Qualified CRC reuse evaluation,priced_at16384_calls,12,,,results/wk-git-crc-reuse-20261021-02
-Resident CRC reuse evaluation,KVM_boots,4,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,checked_Git_jobs,35136,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,CRC_boundaries,480,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,decisions,2,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,reuse_keeps,2,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,history_keeps,0,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,horizon,8192,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,historical_charge_ns,17208963783978,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,new_witnessed_names,0,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,witnessed_priced,19,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,witnessed_denominator,279,,,results/wk-git-crc-resident-20261021-01
-Resident CRC reuse evaluation,priced_at16384_calls,12,,,results/wk-git-crc-resident-20261021-01
-Current large-window overhead,completed_KVM_boots,4,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,attempted_KVM_boots,4,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,timed_requests,49152,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,boundary_checks,2048,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,priced_names,19,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,denominator,279,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,priced_at16384,13,,,results/wk-witnessed-leaf-refresh-20261021-01
-Current large-window overhead,stock_JIT_source_calls,12,,,results/wk-witnessed-leaf-refresh-20261021-01
+current census,measured,20965,,,results/wk-20261020T225407Z
+current census,compiled,15323,,,results/wk-20261020T225407Z
+current census,admitted,3117,,,results/wk-20261020T225407Z
+current census,closure_complete,2903,,,results/wk-20261020T225407Z
+first cause,dependency not compiled,8577,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261020T225407Z
+first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261020T225407Z
+first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261020T225407Z
+first cause,component_link: component unit duplicate state needs binding: init_task,413,SC,__acpi_bus_register_driver; __acpi_device_modalias; __acpi_device_uevent_modalias,results/wk-20261020T225407Z
+first cause,component_link: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,359,SC,___p4d_free_tlb; ___pmd_free_tlb; ___pte_free_tlb,results/wk-20261020T225407Z
+first cause,pointer_provenance: # invalid mem access '<symbol>',281,V,ZSTD_copyDDictParameters; ZSTD_decompressBegin; ZSTD_decompressBegin_usingDDict,results/wk-20261020T225407Z
+first cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,P,BUG_func; __apply_relocation; __bpf_map_area_alloc,results/wk-20261020T225407Z
+first cause,pointer_provenance: # invalid mem access 'scalar',159,V,FSE_initDState; ZSTD_initFseState; __bpf_list_del,results/wk-20261020T225407Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_nesting_level,156,SC,__acpi_dev_get_resources; __initstub__kmod_acpi__363_2705_acpi_reserve_motherboard_resources5; acpi_allocate_root_table,results/wk-20261020T225407Z
+first cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,P,__import_iovec; __x64_sys_adjtimex; __x64_sys_copy_file_range,results/wk-20261020T225407Z
+first cause,codegen: unimplemented opcode,127,U,__devres_alloc_node; __get_wchan; __kmalloc_cache_node_noprof,results/wk-20261020T225407Z
+first cause,component_link: component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,126,SC,__acpi_power_on; __initstub__kmod_ac__192_315_acpi_ac_init6; __initstub__kmod_acpi__189_195_ged_driver_init6,results/wk-20261020T225407Z
+first cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,118,V,BIT_initDStream; BIT_initDStream.16695; FSE_buildDTable_internal,results/wk-20261020T225407Z
+first cause,component_link: component unit duplicate state needs binding: acpi_dbg_level,110,SC,acpi_button_event; acpi_ds_build_internal_object; acpi_ds_clear_implicit_return,results/wk-20261020T225407Z
+first cause,loop_bound: infinite loop detected at insn #,100,U,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize,results/wk-20261020T225407Z
+first cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",82,V,HUF_fillDTableX2ForWeight; LZ4_decompress_fast; LZ4_decompress_fast_continue,results/wk-20261020T225407Z
+first cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,P,__show_regs; __switch_to_xtra; acpi_processor_get_performance_info,results/wk-20261020T225407Z
+first cause,verifier_limit: The sequence of # jumps is too complex.,81,U,ZSTD_findFrameSizeInfo; __absent_pages_in_range; __bitmap_and,results/wk-20261020T225407Z
+first cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,U,__create_xol_area; __fw_devlink_pickup_dangling_consumers; __oom_reap_task_mm,results/wk-20261020T225407Z
+first cause,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",77,V,__add_hash_entry; __anon_vma_interval_tree_augment_rotate; __futex_queue,results/wk-20261020T225407Z
