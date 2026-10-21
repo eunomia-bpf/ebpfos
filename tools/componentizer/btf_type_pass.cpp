@@ -1568,7 +1568,12 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       SmallVector<Metadata *,1> annotations;
       auto tag=[&](StringRef name) {annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,name)}));};
-      if(nonnullProfile)annotations.push_back(variable->getAnnotations()->getOperand(0));
+      // A trusted object contract already requires a non-NULL pointer unless
+      // arg:nullable is present. arg:nonnull selects the bounded-memory ABI
+      // and cannot be combined with that nominal contract. Keep it only for
+      // an untrusted read profile, where the two requirements are independent.
+      if(nonnullProfile && !publication && !writer)
+        annotations.push_back(variable->getAnnotations()->getOperand(0));
       tag(publication || writer ? "arg:trusted" : "arg:untrusted");
       // A mandatory source access demands an object, but does not prove all
       // callers non-NULL. Keep unknown entry nullability explicit so the
@@ -1576,7 +1581,7 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // retain the stronger interface without a runtime NULL check.
       bool provenNonnull=ebpfos::provenNonnullObjectInput(*argument);
       bool required=writer && ebpfos::requiresIncomingMemoryObject(*argument,record->size);
-      if(publication || (writer && (!required || !provenNonnull)))tag("arg:nullable");
+      if(!nonnullProfile && (publication || (writer && (!required || !provenNonnull))))tag("arg:nullable");
       auto *next=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
           variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
           MDTuple::get(context,annotations));

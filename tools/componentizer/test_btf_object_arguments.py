@@ -36,6 +36,10 @@ word read_output(const struct branch *p,word *output) {
 __attribute__((noinline)) word chain(const struct node *p) { return p->next->value; }
 word checked(const struct node *p) { return p && p->next ? p->next->value : 9; }
 void write(struct node *p,word v) { if(p)p->value=v; }
+#define REQUIRED __attribute__((btf_decl_tag("arg:nonnull")))
+void required_object(struct node *p REQUIRED,struct node *q __attribute__((btf_decl_tag("arg:trusted")))) { p->next=q; }
+void required_optional_access(struct node *p REQUIRED,word v) { if(v)p->value=v; }
+void required_publication(struct node *p REQUIRED,struct node *target) { target->next=p; }
 __attribute__((nonnull(1))) void required(struct node *p,word v) { p->value=v; }
 word caller(const struct node *p) { return chain(p); }
 const struct node *follow(const struct node *p) { return p->next; }
@@ -122,6 +126,11 @@ def main():
     assert ('write','arg:trusted',0) in found
     assert ('write','arg:nullable',0) in found
     assert ('required','arg:nonnull',0) in found
+    for n in ('required_object','required_optional_access','required_publication'):
+        assert (n,'arg:trusted',0) in found,n
+        assert (n,'arg:nonnull',0) not in found,n
+        assert (n,'arg:nullable',0) not in found,n
+        assert parameter_record(a.out/'positive.o',n)['name']=='node',n
     for n in ('unused','user','union_read','explicit','stack_reload','scalar_record_write','produced_dynamic','produced_bits'):
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
@@ -134,6 +143,8 @@ def main():
               'context_unknown_write','context_parameter_write'):
         assert body(before,n)==body(after,n),n
     for n in ('chain','checked','write','required','caller','nested','leaf_read','read_output','follow','produced'):assert body(before,n)==body(after,n),n
+    for n in ('required_object','required_optional_access','required_publication'):
+        assert body(before,n)==body(after,n),n
     assert 'call i64 @__ebpfos_read_' not in '\n'.join(body(after,'chain'))
     # The early stage must retain these same checked nominal interfaces before
     # read outlining hides the original field loads. Native record writers
@@ -211,7 +222,7 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
     wrong,_,_,_=lower('layout-mismatch',bad,a.out/'native.o');assert wrong['typed_object_parameters']==0,wrong
     nested=positive.replace('struct leaf { word value; };','struct leaf { unsigned value; unsigned padding; };')
     wrong_nested,_,_,_=lower('nested-layout-mismatch',nested,a.out/'native.o')
-    assert wrong_nested['typed_object_parameters']==6,wrong_nested
+    assert wrong_nested['typed_object_parameters']==10,wrong_nested
     (a.out/'flavour.c').write_text(SOURCE)
     run('flavour-native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'flavour.c','-o',a.out/'flavour-native.o'])
     ambiguous,_,_,_=lower('ambiguous',positive,a.out/'flavour-native.o');assert ambiguous['typed_object_parameters']==3,ambiguous
@@ -288,7 +299,7 @@ void caller(struct node *p) {if(p)proven(p);}
         checks={row['function']:row['inserted_checks']for row in check['functions']}
         assert checks['proven']==0 and checks['guarded']==0 and checks['unknown']==0,checks
         proof_controls=3
-    print(json.dumps(dict(controls=40+proof_controls,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=16,
+    print(json.dumps(dict(controls=43+proof_controls,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=19,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()
