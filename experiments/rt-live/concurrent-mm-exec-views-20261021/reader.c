@@ -26,6 +26,9 @@ struct concurrent_context {struct concurrent_window*w;volatile uint64_t*private,
 #ifndef RT_CONCURRENT_PARENT_LIVE
 #define RT_CONCURRENT_PARENT_LIVE(context) 0
 #endif
+#ifndef RT_CONCURRENT_CHILD_LIVE
+#define RT_CONCURRENT_CHILD_LIVE(sequence,slot) 0
+#endif
 #define CONCURRENT_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"concurrent-mm seq %u slot %u pid %d %s errno %d\n",sequence,slot,getpid(),label,errno);}}while(0)
 static struct concurrent_window*concurrent_map(void)
 {int fd=open("/concurrent-stages",O_RDWR|O_CLOEXEC);if(fd<0)return MAP_FAILED;void*p=mmap(0,16384,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);if(close(fd))return MAP_FAILED;return p;}
@@ -77,6 +80,7 @@ static int concurrent_after_exec(char**argv)
  }
  atomic_fetch_or(&w->opened,1U<<slot);if(wait_bits(&w->opened,3))return 1;w->values[slot]=wanted(sequence,slot)+431000;atomic_fetch_or(&w->after,1U<<slot);if(wait_bits(&w->after,3))return 1;for(unsigned j=0;j<2;j++)CONCURRENT_CHECK("both new images publish shared writes",w->values[j]==wanted(sequence,j)+431000);
  atomic_fetch_or(&w->read,1U<<slot);if(wait_bits(&w->parent_live,3)||wait_bits(&w->parent_checked,3))return 1;
+ if(RT_CONCURRENT_CHILD_LIVE(sequence,slot))return 1;
  for(unsigned i=0;i<2;i++){
   CONCURRENT_CHECK("parent metadata operations leave child page intact",pages[i][0]==wanted(sequence,slot)+432000+i&&pages[i][511]==wanted(sequence,slot)+433000+i);CONCURRENT_CHECK("child page has no parent seal",mprotect((void*)pages[i],4096,PROT_READ)==0);CONCURRENT_CHECK("child page can restore writes",mprotect((void*)pages[i],4096,PROT_READ|PROT_WRITE)==0);CONCURRENT_CHECK("child removes fresh page",munmap((void*)pages[i],4096)==0);
  }
