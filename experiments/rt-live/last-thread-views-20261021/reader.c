@@ -8,6 +8,9 @@ static int last_threads(uint64_t**,uint64_t**,uint64_t*,uint64_t*,unsigned,unsig
 #undef RT_THREADSEAL_AFTER
 #undef RT_THREADSEAL_MAIN
 #include "state.h"
+#ifndef RT_LASTTHREAD_AFTER
+#define RT_LASTTHREAD_AFTER(source,moved,oldshared,newshared,sequence,slot,inherited,controlled) 0
+#endif
 struct lastthread_context {uint64_t*source[4],*moved[4],*oldshared,*newshared,*inherited[2],*controlled[2];unsigned sequence,slot;pid_t parent;pthread_t leader;struct lastthread_window*window;};
 #define LAST_CHECK(label,expression) do{checks++;if(!(expression)){errors++;fprintf(stderr,"lastthread seq %u slot %u tid %ld %s errno %d\n",sequence,slot,syscall(SYS_gettid),label,errno);}}while(0)
 static long active_locked_kb(void)
@@ -74,7 +77,7 @@ static int last_threads(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint
  errno=0;result=msync(source[0],4096,MS_SYNC|MS_INVALIDATE);saved=errno;LAST_CHECK("parent lock survives child group exit",result==-1&&saved==EBUSY);long after=locked_kb();LAST_CHECK("parent accounting preserved",after==before);
  atomic_fetch_or(&w->done,1U<<slot);if(wait_bits(&w->done,3))return 1;
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%d,%u,%u,%u,%ld,%ld\n",sequence,slot,getpid(),child,getpgrp(),getuid(),checks,errors,before,after);
- return lazy_log("/output/lastthread-parents.csv",row,n,sizeof(row))||munmap(all,4096)||errors?1:0;
+ return lazy_log("/output/lastthread-parents.csv",row,n,sizeof(row))||munmap(all,4096)||errors?1:RT_LASTTHREAD_AFTER(source,moved,oldshared,newshared,sequence,slot,inherited,controlled);
 }
 #undef LAST_CHECK
 static int lastthread_init(void)
@@ -86,5 +89,8 @@ static int audit_lastthread(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].written)!=expected;errors+=atomic_load(&all[i].parents)!=expected;errors+=atomic_load(&all[i].checked)!=expected;errors+=atomic_load(&all[i].restored)!=expected;errors+=atomic_load(&all[i].done)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,6,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LASTTHREAD_MAIN
+#define RT_LASTTHREAD_MAIN __wrap_main
+#endif
+int RT_LASTTHREAD_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--lastthread-init"))return lastthread_init();if(argc==2&&!strcmp(argv[1],"--lastthread-audit"))return audit_lastthread();return retained_threadseal_main(argc,argv);}
