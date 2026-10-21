@@ -21,6 +21,9 @@ static void shared_caught(int number,siginfo_t*info,void*context)
 }
 static int sighand_log(const char*phase,struct shared_sighand_context*c,unsigned checks,unsigned errors)
 {char row[320];int n=snprintf(row,sizeof(row),"%s,%u,%u,%d,%d,%d,%u,%d,%u,%u,%d\n",phase,c->sequence,c->slot,getpid(),c->parent,getpgrp(),getuid(),c->child,checks,errors,c->calls);return lazy_log("/output/shared-sighand.csv",row,n,sizeof(row))||errors?1:0;}
+#ifndef RT_SIGHAND_CHILD_AFTER
+#define RT_SIGHAND_CHILD_AFTER(context) 0
+#endif
 static int shared_sighand_child(void*argument)
 {
  struct shared_sighand_context*c=argument;unsigned sequence=c->sequence,slot=c->slot,checks=0,errors=0;c->child=getpid();sigset_t mask,waiting;struct sigaction action;stack_t stack;
@@ -42,7 +45,7 @@ static int shared_sighand_child(void*argument)
  SIGHAND_CHECK("child mask stays unblocked",sigprocmask(SIG_SETMASK,0,&mask)==0&&sigismember(&mask,SIGRTMIN)==0);
  SIGHAND_CHECK("child retains its own stack registration",sigaltstack(0,&stack)==0&&stack.ss_sp==c->alternate&&stack.ss_size==65536&&stack.ss_flags==0);
  stack=(stack_t){.ss_flags=SS_DISABLE};SIGHAND_CHECK("disable only child alternate stack",sigaltstack(&stack,0)==0);}
- atomic_fetch_or_explicit(&c->stage,4,memory_order_release);return sighand_log("child",c,checks,errors);
+ atomic_fetch_or_explicit(&c->stage,4,memory_order_release);int logged=sighand_log("child",c,checks,errors);return logged?1:RT_SIGHAND_CHILD_AFTER(c);
 }
 static int shared_sighand(struct concurrent_context*original)
 {
@@ -65,5 +68,8 @@ static int shared_sighand(struct concurrent_context*original)
  SIGHAND_CHECK("remove child stack allocation after drain",munmap(c.area,131072)==0);shared_signal_context=0;return sighand_log("parent",&c,checks,errors);
 }
 #undef SIGHAND_CHECK
-int __wrap_main(int argc,char**argv)
+#ifndef RT_SIGHAND_MAIN
+#define RT_SIGHAND_MAIN __wrap_main
+#endif
+int RT_SIGHAND_MAIN(int argc,char**argv)
 {if(argc==2&&!strcmp(argv[1],"--surviving-init"))return retained_fork_pending_main(argc,argv)||lazy_init_file("/output/shared-sighand.csv",0,"phase,sequence,slot,pid,parent,pgrp,uid,child,checks,errors,handler_calls\n",0620);return retained_fork_pending_main(argc,argv);}

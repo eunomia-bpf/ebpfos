@@ -5,7 +5,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('fork_pending_report',Path(__file__).resolve().parents[1]/'fork-pending-signal-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
+def report(raw,destination,grandchild_extra_calls=(0,0)):
  previous.report(raw,destination,extra_child_calls=1)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);children_total=checks_total=deliveries=0
@@ -33,12 +33,12 @@ def report(raw,destination):
      if not wanted:assert not actual and not uid_actual;continue
      assert {int(v['version'])for v in actual}=={wanted}and all(v['tgid']==child['pid']for v in actual)
      assert {slots[v['slot']]for v in uid_actual}=={('__x64_sys_mmap',wanted),('__x64_sys_munmap',wanted)}and all(v['tgid']==child['pid']and v['uid']==child['uid']for v in uid_actual)
-     for function in ['__x64_sys_mmap','__x64_sys_munmap']:
-      calls=sum(int(v['calls'])for v in actual if v['function']==function);assert calls==1 and calls==sum(int(v['calls'])for v in uid_actual if slots[v['slot']]==(function,wanted));entries+=calls
+     for function,extra in zip(['__x64_sys_mmap','__x64_sys_munmap'],grandchild_extra_calls):
+      calls=sum(int(v['calls'])for v in actual if v['function']==function);assert calls==1+extra and calls==sum(int(v['calls'])for v in uid_actual if slots[v['slot']]==(function,wanted));entries+=calls
      selected+=1
-    assert selected==8 and entries==16
+    assert selected==8 and entries==16+8*sum(grandchild_extra_calls)
     add(kind='retained version calls',run=run,arm=arm,metric='sighand_selected_grandchildren',value=selected)
-    add(kind='retained version calls',run=run,arm=arm,metric='sighand_grandchild_entries',value=entries,detail='new process groups retain versions 3/4 and original UIDs; exactly one mmap and one munmap in each shared-handler child')
+    add(kind='retained version calls',run=run,arm=arm,metric='sighand_grandchild_entries',value=entries,detail='new process groups retain versions 3/4 and original UIDs; exactly one mmap and one munmap in each shared-handler child'if grandchild_extra_calls==(0,0)else'child retains version and original UID through shared-handler work and optional exec; counts include both address spaces')
   def normalized(arm):return sorted(tuple(v[k]for k in ['phase','sequence','slot','checks','errors','handler_calls'])for v in base.table(raw/run,arm,'shared-sighand.csv'))
   assert normalized('native')==normalized('compiled');add(kind='shared signal-handler table',run=run,metric='native_matching_phase_records',value=4*count)
  for metric,number in [('sighand_native_compiled_children',children_total),('sighand_checks',checks_total),('sighand_payload_deliveries',deliveries)]:add(kind='summary',metric=metric,value=number)
