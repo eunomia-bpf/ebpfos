@@ -1,0 +1,32 @@
+check,value,unit,evidence
+rt_mutex_init_proxy_locked,native,emit: source_prototype_layout,results/rt-rtmutex-atomic-batches-20261021-01/functions.json.gz
+rt_mutex_proxy_unlock,native,image-link: 7,results/rt-rtmutex-atomic-batches-20261021-01/functions.json.gz
+rt_mutex_base_init,emitted,prepared_not_yet_admitted,results/rt-rtmutex-atomic-batches-20261021-01/functions.json.gz
+rt_mutex_init_proxy_locked,native,emit: source_prototype_layout,results/rt-rtmutex-atomic-batches-20261021-01/final/functions.json.gz
+rt_mutex_proxy_unlock,native,image-link: 7,results/rt-rtmutex-atomic-batches-20261021-01/final/functions.json.gz
+rt_mutex_base_init,emitted,prepared_not_yet_admitted,results/rt-rtmutex-atomic-batches-20261021-01/final/functions.json.gz
+__rt_mutex_init,emitted,prepared_not_yet_admitted,results/rt-rtmutex-atomic-batches-20261021-01/final/functions.json.gz
+rt_mutex_init_proxy_locked,source_prototype_layout,source_and_emitted_entry_prototypes_do_not_match;no_BPF_admission_credit,results/rt-rtmutex-atomic-batches-20261021-01/final/functions.json.gz
+rt_mutex_proxy_unlock,7,unnamed_source_storage_mismatch;no_BPF_admission_credit,results/rt-rtmutex-atomic-batches-20261021-01/final/wave-0/5091/image-link.log.gz
+command_0_link,2,active_bindings,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+process_and_terminal_cases,192,native_cases_per_execution,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/native/maps.csv.gz
+contended_PI_futex_cases,64,per_execution;kernel_waiter_bit_observed_before_owner_release;handoff_value_checked;worker_joined;lock_released,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/native/futex.csv.gz
+maps_first,192,native_matching_cases,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+futex_first,64,native_matching_cases,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/futex-first.csv.gz
+futex_restored,64,native_matching_cases,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/futex-restored.csv.gz
+__rt_mutex_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+rt_mutex_base_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+rt_mutex_base_init,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+__rt_mutex_init,13,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-rtmutex-atomic-batches-20261021-01/guest-checked/differential.json.gz
