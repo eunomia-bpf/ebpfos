@@ -81,7 +81,11 @@ static int grow_locked(uint64_t**source,uint64_t**moved,uint64_t*oldshared,uint6
  GROW_CHECK("release original shared reservation",munmap(original,12288)==0);GROW_CHECK("release original private reservation",munmap(private_original,12288)==0);
  atomic_fetch_or(&w->restored,1U<<slot);if(wait_bits(&w->restored,3))return 1;GROW_CHECK("close temporary descriptor",close(fd)==0);
  char row[256];int n=snprintf(row,sizeof(row),"%u,%u,%d,%d,%u,%u,%u,%ld,%ld,%llu,%llu\n",sequence,slot,getpid(),getpgrp(),getuid(),checks,errors,before,after,(unsigned long long)limit.rlim_cur,(unsigned long long)inherited);
- int log=open("/output/lockgrow-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log)||munmap(all,4096))return 1;return errors?1:0;
+ int log=open("/output/lockgrow-participants.csv",O_WRONLY|O_APPEND|O_CLOEXEC);if(log<0||n<0||(size_t)n>=sizeof(row)||write(log,row,n)!=n||close(log))return 1;
+#ifdef RT_LOCKGROW_AFTER
+ if(!errors){int lazy=RT_LOCKGROW_AFTER(source,moved,oldshared,newshared,sequence,slot);if(lazy)return lazy;}
+#endif
+ if(munmap(all,4096))return 1;return errors?1:0;
 }
 #undef GROW_CHECK
 static int audit_lockgrow(void)
@@ -92,5 +96,8 @@ static int audit_lockgrow(void)
  for(unsigned i=0;i<170;i++){unsigned expected=i<count?3:0;errors+=atomic_load(&all[i].ready)!=expected;errors+=atomic_load(&all[i].copied)!=expected;errors+=atomic_load(&all[i].grown)!=expected;errors+=atomic_load(&all[i].checked)!=expected;errors+=atomic_load(&all[i].restored)!=expected;}
  printf("windows,participants,stages,errors\n%u,2,5,%d\n",count,errors);if(munmap(all,4096))return 1;return errors?1:0;
 }
-int __wrap_main(int argc,char**argv)
+#ifndef RT_LOCKGROW_MAIN
+#define RT_LOCKGROW_MAIN __wrap_main
+#endif
+int RT_LOCKGROW_MAIN(int argc,char**argv)
 {return argc==2&&!strcmp(argv[1],"--lockgrow-audit")?audit_lockgrow():retained_locksplit_main(argc,argv);}
