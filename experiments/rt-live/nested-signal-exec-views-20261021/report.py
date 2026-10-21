@@ -5,8 +5,8 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('range_report',Path(__file__).resolve().parents[1]/'close-range-exec-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
- previous.report(raw,destination,extra_child_calls=12)
+def report(raw,destination,extra_child_calls=0):
+ previous.report(raw,destination,extra_child_calls=12+extra_child_calls)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);transitions=checks_total=handlers=0
  def add(**values):rows.append({key:values.get(key,'')for key in columns})
