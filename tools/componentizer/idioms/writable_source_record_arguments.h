@@ -116,9 +116,22 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
       if(!member->getAnnotations().empty() || !scalarSourceStorage(base))return false;
       continue;
     }
-    if(!base || !size || base->getSizeInBits()!=size ||
+    // An unrelated qualified member still fixes its declared extent. Resolve
+    // that layout without granting mutable access; intersecting bytes must
+    // satisfy the original qualifier and annotation checks below.
+    auto *extent=member->getBaseType();
+    SmallPtrSet<DIType *,8> extentSeen;
+    while(auto *derived=dyn_cast_or_null<DIDerivedType>(extent)) {
+      if(!extentSeen.insert(extent).second)return false;
+      unsigned tag=derived->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      extent=derived->getBaseType();
+    }
+    if(!extent || !size || extent->getSizeInBits()!=size ||
         start>bits || size>bits-start)return false;
     if(start>=end || begin>=start+size)continue;
+    if(!base)return false;
     if(!member->getAnnotations().empty() || start%8 || size%8)return false;
     uint64_t first=std::max(begin,start),last=std::min(end,start+size);
     if(!scalarSourceSpan(member->getBaseType(),(first-start)/8,(last-first)/8))return false;

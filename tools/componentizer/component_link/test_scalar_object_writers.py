@@ -117,6 +117,25 @@ N word untrusted_atomic(struct node *p,struct node *q) {__atomic_store_n(&p->nex
 N word untrusted_owned_slot(struct tagged_node *p,struct node *q) {p->next=q;return 1;}
 N word untrusted_const_slot(struct protected_node *p,struct node *q) {*(struct node **)&p->next=q;return 1;}
 N word untrusted_owned_arg(struct node *p,struct node *q) {p->next=q;return 1;}
+struct padded_rcu {unsigned char tag;struct node __attribute__((btf_type_tag("rcu"))) *next;word value;};
+struct padded_const {unsigned char tag;struct node *const next;word value;};
+struct padded_owned_type {unsigned char tag;struct node __attribute__((btf_type_tag("owned"))) *next;word value;};
+N word padding_rcu(struct padded_rcu *p,word x) {__builtin_memset((char *)p+1,0,7);return x;}
+N word clear_padded_rcu(struct padded_rcu *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+N word padding_const(struct padded_const *p,word x) {__builtin_memset((char *)p+1,0,7);return x;}
+N word padding_owned_type(struct padded_owned_type *p,word x) {__builtin_memset((char *)p+1,0,7);return x;}
+N word padding_rcu_nonzero_gap(struct padded_rcu *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+N word padding_const_nonzero_gap(struct padded_const *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+N word padding_owned_type_nonzero_gap(struct padded_owned_type *p,word x) {__builtin_memset((char *)p+1,0x5a,7);return x;}
+N word clear_padded_owned_type(struct padded_owned_type *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+N word clear_padded_const(struct padded_const *p,word x) {__builtin_memset(p,0,sizeof(*p));return x;}
+N word padding_cross(struct padded_rcu *p,word x) {__builtin_memset((char *)p+1,0,8);return x;}
+N word padding_rcu_partial(struct padded_rcu *p,word x) {__builtin_memset(&p->next,0,4);return x;}
+N word padding_rcu_nonzero(struct padded_rcu *p,word x) {__builtin_memset(p,1,sizeof(*p));return x;}
+N word padding_deref(struct padded_rcu *p,word x) {p->tag=x;return p->next->value;}
+N word padding_negative(struct padded_rcu *p,word x) {__builtin_memset((char *)p-1,0,1);return x;}
+struct __attribute__((packed)) packed_rcu {unsigned char tag;struct node __attribute__((btf_type_tag("rcu"))) *next;};
+N word padding_packed(struct packed_rcu *p,word x) {__builtin_memset((char *)p+1,0,7);return x;}
 N word typed_numeric_caller(struct node *p,word x) {return loaded_clear(p,x);}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
@@ -131,6 +150,10 @@ names+=sorted(literal_selected-{'sentinel'}|{'literal_qualified','literal_owned'
 untrusted_selected={'untrusted_copy','untrusted_volatile','untrusted_derived','untrusted_compare'}
 untrusted_controls=untrusted_selected|{'untrusted_deref','untrusted_escape','untrusted_partial','untrusted_atomic','untrusted_owned_slot','untrusted_const_slot','untrusted_owned_arg'}
 names+=sorted(untrusted_controls)
+padding_selected={'clear_padded_rcu','padding_rcu_nonzero_gap','padding_const_nonzero_gap','padding_owned_type_nonzero_gap'}
+padding_preserved={'padding_rcu','padding_const','padding_owned_type'}
+padding_controls=padding_selected|padding_preserved|{'clear_padded_owned_type','clear_padded_const','padding_cross','padding_rcu_partial','padding_rcu_nonzero','padding_deref','padding_negative','padding_packed'}
+names+=sorted(padding_controls)
 # These are retained compiler profiles, not input pointer facts. The explicit
 # case has the same tags but no inferred-role marker; it must stay untouched.
 scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
@@ -155,7 +178,7 @@ texts={};reports={}
 for arm,linker in [('before',a.before),('after',a.after)]:
  cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
  for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected if arm=='after'else selected|self_selected|literal_selected),(arm,reports[arm])
+ log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M));assert reports[arm]==(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved if arm=='after'else selected|self_selected|literal_selected|untrusted_selected|padding_preserved),(arm,reports[arm])
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
  # changed debug preconditions do not stand for an executable transformation.
@@ -174,5 +197,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected),before_profiles=len(selected|self_selected|literal_selected),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),bounded_writer_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved),before_profiles=len(selected|self_selected|literal_selected|untrusted_selected|padding_preserved),unchanged_profiles=len(names)-len(selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
