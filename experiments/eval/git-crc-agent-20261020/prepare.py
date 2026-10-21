@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
 sys.path.insert(0,str(HERE.parent));from compiler_inputs import freeze_compiler
 IMAGE=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
-def prepare(out,compiler,source_run=None,object_bytes=2048):
+def prepare(out,compiler,source_run=None,object_bytes=2048,*,candidate=None,baseline=None):
  started=time.monotonic();w=out/'work';w.mkdir();source=ROOT/'results/wk-openssl-batch-20261020-03'
  tools=retained_work_members(source,{'manager.o','prepare.so','elf-link','contract','context_object','compiled_imports','export_abi'})
  for name,data in tools.items():(w/name).write_bytes(data);(w/name).chmod(0o755)
@@ -45,10 +45,12 @@ def prepare(out,compiler,source_run=None,object_bytes=2048):
   normalized=w/(name+'-sections.bc');command(out,[w/'context_object',current,normalized,*exports],name+'-sections')
   target=w/(name+'-prepared.bc');command(out,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(w/'prepare.so'),'-passes=ebpfos-component-elf,verify',normalized,'-o',target],name+'-prepare')
   command(out,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',target,'-o',w/(name+'.o')],name+'-emit');packed(out/(name+'.o.gz'),(w/(name+'.o')).read_bytes())
- command(out,[*common,'-emit-llvm','-c',HERE/'candidate.cpp','-o',w/'candidate-source.bc'],'candidate-source')
+ candidate=Path(candidate)if candidate else HERE/'candidate.cpp'
+ command(out,[*common,'-emit-llvm','-c',candidate,'-o',w/'candidate-source.bc'],'candidate-source')
+ if baseline:command(out,[*common,'-emit-llvm','-c',baseline,'-o',w/'baseline-source.bc'],'baseline-source')
  for name,variant,extension in [('base',1,False),('unchanged',2,True),('proposal',3,True)]:
   command(out,[*common,'-DWK_VARIANT='+str(variant),*(['-DWK_EXTENSION']if extension else []),'-emit-llvm','-c',HERE/'component.cpp','-o',w/(name+'-wrapper.bc')],name+'-source')
-  source_ir=w/('candidate-source.bc'if name=='proposal'else'source.bc')
+  source_ir=w/('candidate-source.bc'if name=='proposal'else'baseline-source.bc'if baseline else'source.bc')
   command(out,[w/'compiled_imports',w/(name+'-wrapper.bc'),w/(name+'-bound.bc'),source_ir],name+'-imports')
   command(out,['llvm-link-18',w/(name+'-bound.bc'),source_ir,'-o',w/(name+'.bc')],name+'-compose')
   lower(name,w/(name+'.bc'),['rt_crc_apply','crc32_le','wk_crc_owned','wk_crc_license'])
@@ -60,7 +62,7 @@ def prepare(out,compiler,source_run=None,object_bytes=2048):
  if (w/'required.bin').read_bytes()!=(w/'candidate.bin').read_bytes():raise RuntimeError('proposal changes the typed export or owned storage layout')
  command(out,[w/'native-clean',w/'source.bc',w/'native-clean.bc','native-no-fentry'],'native-no-fentry')
  command(out,['clang-18','-O2','-fPIC','-c',w/'native-clean.bc','-o',w/'native-source.o'],'native-source')
- command(out,['clang++-18','-O2','-c','-Dcrc32_le=wk_crc_candidate','-I',HERE,HERE/'candidate.cpp','-o',w/'candidate-native.o'],'candidate-native')
+ command(out,['clang++-18','-O2','-c','-Dcrc32_le=wk_crc_candidate','-I',HERE,candidate,'-o',w/'candidate-native.o'],'candidate-native')
  command(out,['clang++-18','-O2','-I',HERE,HERE/'test_native.cpp',w/'native-source.o',w/'candidate-native.o','-lz','-o',w/'test-native'],'build-native-test');command(out,[w/'test-native'],'native-differential')
  relocations=command(out,['llvm-readelf-18','--relocs',w/'native-source.o'],'native-relocations')
  if b'__fentry__'in relocations:raise RuntimeError('native source retains inherited profiling calls')

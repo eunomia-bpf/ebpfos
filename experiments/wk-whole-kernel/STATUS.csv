@@ -75,3 +75,14 @@ Concurrent Git batches,CRC_boundaries,1920,,,results/wk-git-crc-concurrent-20261
 Concurrent Git batches,compiled_provider_requests,2436304,,,results/wk-git-crc-concurrent-20261021-02
 Concurrent Git batches,complete,True,,,results/wk-git-crc-concurrent-20261021-02
 Concurrent Git batches,all_protocol_KVM_boots,8,,,results/wk-git-crc-concurrent-20261021-02
+Eight-byte CRC proposal,KVM_boots,4,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,checked_Git_jobs,35136,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,CRC_boundaries,480,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,decisions,2,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,reuse_keeps,0,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,history_keeps,0,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,complete,True,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,host_compiled_all_arms,True,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,actual_KVM_attempts,4,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,proposal_Git_calibration_jobs,64,,,results/wk-git-crc-eight-20261021-01
+Eight-byte CRC proposal,proposal_future_jobs,0,,,results/wk-git-crc-eight-20261021-01
