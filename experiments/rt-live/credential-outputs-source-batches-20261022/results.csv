@@ -1,0 +1,47 @@
+check,value,unit,evidence
+__x64_sys_getresuid_source_refusal,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_getresuid
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getresuid
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getresuid at line 2159108774",results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_getresgid_source_refusal,assembly-requirements,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_getresgid
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getresgid
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getresgid at line 2159141468",results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_getgroups_source_refusal,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getgroups.bounded.callback at line 2157707124,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_getpgid_source_refusal,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_getpgid at line 2151082613,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_getsid_source_refusal,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_getsid at line 2151082613,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_getpid_source_refusal,admission,libbpf: failed to find BTF for extern '__task_pid_nr_ns' [361] section: -2,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_getppid_source_refusal,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_getppid at line 2151082613,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+__x64_sys_gettid_source_refusal,admission,libbpf: failed to find BTF for extern '__task_pid_nr_ns' [361] section: -2,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+command_5_unlink,0,active_bindings,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+command_6_rollback,4,active_bindings,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+command_9_unlink,0,active_bindings,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+command_12_status,0,active_bindings,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+credential_cases,64,per_execution;15_parent_16_child_checks;real_effective_saved_UID_GID_changes;parent_COW_isolation;local_child_reap,results/rt-credential-outputs-source-batches-20261022-01/task-callers/native/credential-probe.csv.gz
+native_comparison_uid,64,matching_cases;31_checks_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/credential-uid.csv.gz
+observed_parent_entries_uid,256,assigned_task_view_only;128_per_selected_getter,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts-pid.csv.gz
+native_comparison_all,64,matching_cases;31_checks_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/credential-all.csv.gz
+observed_parent_entries_all,512,assigned_task_view_only;128_per_selected_getter,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts-pid.csv.gz
+native_comparison_restored,64,matching_cases;31_checks_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/credential-restored.csv.gz
+observed_parent_entries_restored,512,assigned_task_view_only;128_per_selected_getter,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts-pid.csv.gz
+__x64_sys_getegid_actual_entries,512,UID_two_getters_768_each;GID_two_getters_512_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid_actual_entries,768,UID_two_getters_768_each;GID_two_getters_512_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_getgid_actual_entries,512,UID_two_getters_768_each;GID_two_getters_512_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_entries,768,UID_two_getters_768_each;GID_two_getters_512_each,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts.csv.gz
+observed_child_processes,192,two_changed_credential_paths_per_child;inherited_view;all_getters_version1,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/call-counts-pid.csv.gz
+programs_retired,4,all_four_IDs_no_longer_resident_after_commit_unlink_retire,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/commands.jsonl.gz
+__x64_sys_getegid_current_image_verifier,23,processed_instructions;unchanged_1000000_limit,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/candidate7.verifier.gz
+__x64_sys_geteuid_current_image_verifier,23,processed_instructions;unchanged_1000000_limit,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/candidate3.verifier.gz
+__x64_sys_getgid_current_image_verifier,23,processed_instructions;unchanged_1000000_limit,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/candidate6.verifier.gz
+__x64_sys_getuid_current_image_verifier,23,processed_instructions;unchanged_1000000_limit,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/session-0/candidate2.verifier.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-credential-outputs-source-batches-20261022-01/task-callers/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-credential-outputs-source-batches-20261022-01/task-callers/compiled/version.gz
+incomplete_combined_initial,2,native_boot_completed;compiled_diagnostic_terminated_after_retaining_serial;no_completion_or_benefit_credit,results/rt-credential-outputs-source-batches-20261022-01/receipt-observed/compiled-serial.log.gz
+incomplete_combined_diagnostic,2,native_boot_completed;compiled_diagnostic_terminated_after_retaining_serial;no_completion_or_benefit_credit,results/rt-credential-outputs-source-batches-20261022-01/diagnostic/receipt-observed/compiled-serial.log.gz
+combined_refusal_diagnostic-complete,2,missing_native_BTF_entries,results/rt-credential-outputs-source-batches-20261022-01/diagnostic-complete/receipt-observed/compiled/session-0/commands.jsonl.gz
+combined_refusal_compatible,2,other_image_memory_objects_refuse_registered_KOperation_identity;no_joint_benefit_credit,results/rt-credential-outputs-source-batches-20261022-01/compatible/receipt-observed/compiled/session-0/commands.jsonl.gz
+all_recorded_kvm_boots,11,one_source_guest;4_refused_or_incomplete_pairs;one_successful_native_task_pair,results/rt-credential-outputs-source-batches-20261022-01/task-callers/plan.json.gz
+successful_native_comparisons,3,matching_image_only;two_batches_and_exact_rollback,results/rt-credential-outputs-source-batches-20261022-01/task-callers/differential.json.gz
+new_function_names,0,four_existing_credential_entries_freshly_verified;all_eight_new_source_attempts_refused,results/rt-credential-outputs-source-batches-20261022-01/functions.json.gz
+new_per_process_benefit_measurements,0,combined_memory_credential_matrix_not_established;prior_priced_results_remain_separate,results/rt-credential-outputs-source-batches-20261022-01/task-callers/plan.json.gz
+diagnostic_wrapper_host_parse_error,1,corrected_before_starting_any_guest_for_that_attempt,results/rt-credential-outputs-source-batches-20261022-01/watch-script-host-error.txt.gz
