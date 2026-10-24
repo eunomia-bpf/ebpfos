@@ -552,3 +552,15 @@ Coordinator review, 2026-10-24:
 - Duplication: in three days RT added 268 experiment directories and 1,153 code files, WK 147 and 538. The repository has 8,420 experiment directories and 943 per-experiment report scripts. At least four separate analyses of field writes exist (P, U, RT and the old process-version experiments). Over three days RT also produced many lifecycle variants of the same credential-query syscalls.
 - Decisions: experiment directories hold only config, CSV and analysis.md. Guests run through tools/kvm_guest.py and runtime/pipeline.py. U owns one shared source-effects analysis in tools/componentizer/effects, used for hints (U), the version compatibility check (RT) and entry audits (P). RT moves per-process versions to a real component with measured benefit. WK rewrites docs/acceptance-pocs.md as the list of paper claims with acceptance tests.
 - PoCs: none of the eight acceptance PoCs is accepted, and the linking claims are not in the list yet.
+
+> 是不是我们应该重新思考一下怎么设计验证 / 编译路径? 我们到底保证什么?
+
+Coordinator decision, 2026-10-24: guarantee the change, not the whole kernel.
+- What verification gives today: the eBPF body is memory safe, terminates, and calls native functions with prototype-correct arguments. It does not give functional correctness or preservation of shared-state invariants (field values, lock, RCU and refcount protocol), which is the real risk of replacing kernel code. Verifying unmodified source adds no guarantee over the already trusted native code.
+- New guarantee: unchanged functions stay native. A changed function is admitted at link time only if:
+  - it is memory safe and terminates, proved directly or after compiler-inserted checks in that function only, with hints first;
+  - its source-derived effects on shared state stay within the original version's, unless an extension is declared;
+  - it is bound only for selected processes and rolls back on a fault.
+- Verification work then scales with the size of the change, not with the kernel. Compile coverage (73%) becomes the editable surface; direct-verification coverage (about 22%) becomes the no-check surface.
+- First measurement: WK's study of about 100 real stable commits (functions changed, compile, verify, verify with checks, effects check). P adds a checked compile mode. U's effects tool also checks contracts at link time.
+- Related work to cover: KFlex (verifier plus inserted run-time checks, for hook extensions), and differential or regression verification (SymDiff, differential assertion checking).
