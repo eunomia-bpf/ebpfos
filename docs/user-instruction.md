@@ -574,13 +574,6 @@ Coordinator decision, 2026-10-24: guarantee the change, not the whole kernel.
 
 > Scratch rule (2026-10-24): caches and scratch go in /var/tmp on the node disk (regenerable, lost on pod restart), never on /workspaces, which has little room. Cap each lane at 40 GB there, remove oldest first, and delete step scratch when the step ends. A 430 GB scratch cache once filled node will and evicted this workspace.
 
-
-2026-10-24, V commit subjects and current scratch placement:
-
-> Start every commit subject with "V: ".
-
-> Scratch rule (2026-10-24): caches and scratch go in /var/tmp on the node disk (regenerable, lost on pod restart), never on /workspaces, which has little room. Cap each lane at 40 GB there, remove oldest first, and delete step scratch when the step ends. A 430 GB scratch cache once filled node will and evicted this workspace.
-
 2026-10-24 10:30 UTC, coordinator recovery request:
 
 > Coordinator 2026-10-24 10:30 UTC: /workspaces filled to 100% at about 10:10 and your last run failed. The volume is now 192 GiB. Re-check git status, re-run the interrupted step, and keep caches and scratch in /var/tmp (cap 40 GB).

@@ -55,6 +55,7 @@ publication-mode KVM is not claimed. The before/measured/committed source
 hashes and complete comparison remain raw. Stage compiler changes from HEAD
 plus the owned frozen hunk,as for shared documents;an earlier clean diff does
 not close the interval before the index reads the worktree.
+The [October24 U recovery](../../experiments/u-imports/guarded-effects-20261024/analysis.md) repeats this with a pending V instruction paragraph. Readback restores that paragraph to its unstaged state without changing its live bytes; a whole-file hash checked stability, not ownership.
 
 
 The [clocksource-flag prototype publication](../../experiments/proto/archive/loops/timekeeping-hres-verified-steps/analysis.md)
