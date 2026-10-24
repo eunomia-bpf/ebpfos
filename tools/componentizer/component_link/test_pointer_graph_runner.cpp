@@ -51,10 +51,13 @@ int main(int argc,char **argv) {
 #ifndef NATIVE_ORACLE
   std::vector<char> log(16*1024*1024);libbpf_set_print(diagnostic);
   bpf_object_open_opts options{};options.sz=sizeof(options);
-  options.kernel_log_buf=log.data();options.kernel_log_size=log.size();options.kernel_log_level=2;
+  // Execution receipts need summary diagnostics; whole-image admission records
+  // retain detailed per-function logs in the batch loader. A full diagnostic
+  // buffer can otherwise refuse a program after successful verification.
+  options.kernel_log_buf=log.data();options.kernel_log_size=log.size();options.kernel_log_level=1;
   bpf_object *object=bpf_object__open_file(argv[1],&options);if(libbpf_get_error(object))return 4;
   auto *program=bpf_object__find_program_by_name(object,"packet");if(!program)return 5;
-  bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,2);
+  bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
   bool aligned=false;for(unsigned long alignment:alignments)aligned|=alignment>8;
   if(aligned) {
     // Mappable array values are page-aligned; ordinary array values only

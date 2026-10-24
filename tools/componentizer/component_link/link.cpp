@@ -31,6 +31,7 @@
 #include "contextual_arguments.h"
 #include "scalar_object_writers.h"
 #include "scalar_object_readers.h"
+#include "scalar_entry_proofs.h"
 #include "../idioms/writer_argument_contracts.h"
 #include "../idioms/scalar_arg_packet_lowering.h"
 #include "../idioms/finite_symbol_results.h"
@@ -944,6 +945,7 @@ int main(int argc, char **argv) {
   component_link::inlineStackPointerResults(*module, privatePointerResults);
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
     component_link::lowerComposedSourceLoops(*module);
+  if (CompiledUnits) component_link::omitInferredScalarEntryBounds(*module);
   component_link::finalizeSubprograms(*module);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code ec;

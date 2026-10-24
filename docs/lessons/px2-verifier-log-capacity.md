@@ -2,6 +2,8 @@
 
 The recorded failure or scope limit shows why verbose verifier logs can fail a valid timing load.
 
+The [October 22 scalar-entry proof/CSV](../../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) retains seven failed 16-MiB verbose fixture loads with ENOSPC, alongside five real pre-change refusals. Level-one execution diagnostics load the identical after-change objects and permit 81,920 comparisons against separate native Linux. Failed attempts receive no execution credit. Whole-image measurement retains detailed named-function logs; execution summaries do not supply missing global-body proofs. No verifier budget or program changes for the logging retry.
+
 ## What happened
 
 The [October 20 OpenSSL application/CSV](../../experiments/eval/openssl-sha-20261020/analysis.md)

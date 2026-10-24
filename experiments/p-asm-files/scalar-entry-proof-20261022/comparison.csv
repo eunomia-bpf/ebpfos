@@ -1,0 +1,327 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3227,3230,,measurement-summary.json
+baseline_refresh,closure_complete,3227,3227,,
+whole_image,named,3389,3396,,measurement-summary.json
+baseline_refresh,named,3389,3389,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions",
+contract,inferred_scalar_max,,,"Remove only exact inferred scalar BTF arg:max annotations; retain source facts, instructions, pointer tags and types. Ordinary verifier starts from full scalar state.",
+paired_root,HUF_decompress1X2_DCtx_wksp,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,after/verdicts.json
+paired_root,HUF_decompress1X_DCtx_wksp,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,after/verdicts.json
+paired_root,HUF_decompress4X_hufOnly_wksp,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,after/verdicts.json
+paired_root,HUF_fillDTableX2ForWeight,arg#2 has unsupported set of tags,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",,after/verdicts.json
+paired_root,HUF_readDTableX2_wksp,R7 invalid mem access 'mem_or_null',R7 invalid mem access 'mem_or_null',,after/verdicts.json
+paired_root,ZSTD_DCtx_loadDictionary,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_DCtx_loadDictionary_advanced,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_DCtx_loadDictionary_byReference,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_DCtx_refPrefix,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_DCtx_refPrefix_advanced,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_createDDict,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_createDDict_advanced,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_createDDict_byReference,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_decodeLiteralsBlock,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,,after/verdicts.json
+paired_root,ZSTD_decodeLiteralsBlock_wrapper,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,after/verdicts.json
+paired_root,ZSTD_decompressBegin_usingDict,R8 invalid mem access 'trusted_ptr_or_null_',R8 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,ZSTD_execSequenceEnd,"R5 pointer arithmetic on mem_or_null prohibited, null-check it first","R5 pointer arithmetic on mem_or_null prohibited, null-check it first",,after/verdicts.json
+paired_root,ZSTD_execSequenceEndSplitLitBuffer,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first","R9 pointer arithmetic on mem_or_null prohibited, null-check it first",,after/verdicts.json
+paired_root,ZSTD_initDDict_internal,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_initDStream_usingDict,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_initStaticDDict,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_root,ZSTD_loadDEntropy,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,after/verdicts.json
+paired_root,ZSTD_safecopy,arg#4 has unsupported set of tags,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",,after/verdicts.json
+paired_root,__bpf_lru_node_move_to_free,arg#3 has unsupported set of tags,R2 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,__collect_linked_regs,arg#2 has unsupported set of tags,value -6442450944 makes mem pointer be out of bounds,,after/verdicts.json
+paired_root,__hrtimer_get_next_event,arg#1 has unsupported set of tags,R6 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,__init_page_from_nid,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',,after/verdicts.json
+paired_root,__remove_hrtimer,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,__set_pfnblock_flags_mask,arg#1 has unsupported set of tags,R4 invalid mem access 'scalar',,after/verdicts.json
+paired_root,acpi_map_vaddr_lookup,arg#1 has unsupported set of tags,infinite loop detected at insn 42,,after/verdicts.json
+paired_root,acpi_ut_safe_strncat,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,,after/verdicts.json
+paired_root,adjust_dual,arg#1 has unsupported set of tags,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",,after/verdicts.json
+paired_root,bin2hex,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,,after/verdicts.json
+paired_root,clear_stack_for_all_offs,arg#1 has unsupported set of tags,load succeeded without independent global-root prototype verification,,after/verdicts.json
+paired_root,collect_linked_regs,"R1 unbounded memory access, make sure to bounds check any such access","R1 unbounded memory access, make sure to bounds check any such access",,after/verdicts.json
+paired_root,cp_in_range16,arg#2 has unsupported set of tags,admitted,,after/verdicts.json
+paired_root,cp_in_range32,arg#2 has unsupported set of tags,admitted,,after/verdicts.json
+paired_root,cpu_util,arg#1 has unsupported set of tags,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,after/verdicts.json
+paired_root,cpu_util_cfs,arg#1 has unsupported set of tags,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,after/verdicts.json
+paired_root,cpu_util_cfs_boost,arg#1 has unsupported set of tags,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,after/verdicts.json
+paired_root,cpudl_heapify,arg#1 has unsupported set of tags,R1 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,emit_indirect_jump,arg#1 has unsupported set of tags,R3 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_insn_suffix_SIB,arg#1 has unsupported set of tags,R5 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_ldx,arg#1 has unsupported set of tags,R0 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_ldx_index,arg#1 has unsupported set of tags,R1 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_mov_imm32,arg#2 has unsupported set of tags,R5 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_mov_imm64,arg#1 has unsupported set of tags,R1 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_mov_reg,arg#2 has unsupported set of tags,R5 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_store_stack_imm64,arg#1 has unsupported set of tags,R2 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_stx,arg#1 has unsupported set of tags,R0 invalid mem access 'scalar',,after/verdicts.json
+paired_root,emit_stx_index,arg#1 has unsupported set of tags,R1 invalid mem access 'scalar',,after/verdicts.json
+paired_root,get_xsave_addr_user,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,,after/verdicts.json
+paired_root,hrtimer_update_next_event,arg#1 has unsupported set of tags,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,idt_setup_from_table,arg#1 has unsupported set of tags,"invalid access to memory, mem_size=24 off=24 size=4",,after/verdicts.json
+paired_root,init_pageblock_migratetype,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",,after/verdicts.json
+paired_root,input_handle_abs_event,arg#1 has unsupported set of tags,R6 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,input_mt_assign_slots,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,install_unbound_pwq,arg#1 has unsupported set of tags,R3 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,mark_reg_graph_node,arg#1 has unsupported set of tags,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,after/verdicts.json
+paired_root,memmap_init_range,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar',,after/verdicts.json
+paired_root,release_lock_state,arg#1 has unsupported set of tags,R6 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,remove_hrtimer,libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,,after/verdicts.json
+paired_root,requeue_task_rt,arg#1 has unsupported set of tags,R5 invalid mem access 'scalar',,after/verdicts.json
+paired_root,restore_regs,arg#1 has unsupported set of tags,R0 invalid mem access 'scalar',,after/verdicts.json
+paired_root,save_args,R7 invalid mem access 'scalar',R7 invalid mem access 'scalar',,after/verdicts.json
+paired_root,save_register_state,arg#2 has unsupported set of tags,R1 invalid mem access 'scalar',,after/verdicts.json
+paired_root,sched_cpu_util,arg#1 has unsupported set of tags,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,after/verdicts.json
+paired_root,strncat,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,,after/verdicts.json
+paired_root,strncpy,arg#0 has unsupported set of tags,arg#0 has unsupported set of tags,,after/verdicts.json
+paired_root,sugov_get_util,arg#1 has unsupported set of tags,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,after/verdicts.json
+paired_root,swiotlb_bounce,arg#3 has unsupported set of tags,R9 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,ucs_is_zero_width,arg#2 has unsupported set of tags,admitted,,after/verdicts.json
+paired_root,vc_setGx,arg#1 has unsupported set of tags,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,after/verdicts.json
+paired_root,yield_task_rt,arg#1 has unsupported set of tags,R1 type=scalar expected=fp,,after/verdicts.json
+paired_root,zone_set_pageset_high_and_batch,arg#1 has unsupported set of tags,R6 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,zstd_create_ddict_byreference,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,after/verdicts.json
+paired_relinks,,,76,,
+fresh_kvm_loads,before,,38,38 exact ELF/authority pairs reused,verify.log
+paired_first_stop,btf_prototype,,52,before,
+paired_first_stop,pointer_provenance,,8,before,
+paired_first_stop,other,,2,before,
+paired_first_stop,unresolved_symbol,,13,before,
+paired_first_stop,offset_bounds,,1,before,
+fresh_kvm_loads,after,,71,5 exact ELF/authority pairs reused,verify.log
+paired_first_stop,memory_bounds,,1,after,
+paired_first_stop,btf_prototype,,11,after,
+paired_first_stop,pointer_provenance,,35,after,
+paired_first_stop,offset_bounds,,7,after,
+paired_first_stop,other,,4,after,
+paired_first_stop,unresolved_symbol,,13,after,
+paired_first_stop,global_linkage,,1,after,
+paired_first_stop,loop_bound,,1,after,
+paired_first_stop,admitted,,3,after,
+evidence_delta_count,baseline_body_gains,,0,,
+evidence_delta_count,baseline_body_losses,,0,,
+evidence_delta_count,baseline_closure_gains,,0,,
+evidence_delta_count,baseline_closure_losses,,0,,
+evidence_delta_count,body_gains,,7,,
+body_gains,cp_in_range16,,,,evidence-delta.json
+body_gains,cp_in_range32,,,,evidence-delta.json
+body_gains,cpu_util_cfs,,,,evidence-delta.json
+body_gains,cpu_util_cfs_boost,,,,evidence-delta.json
+body_gains,sched_cpu_util,,,,evidence-delta.json
+body_gains,sugov_get_util,,,,evidence-delta.json
+body_gains,ucs_is_zero_width,,,,evidence-delta.json
+evidence_delta_count,body_losses,,0,,
+evidence_delta_count,closure_gains,,3,,
+closure_gains,cp_in_range16,,,,evidence-delta.json
+closure_gains,cp_in_range32,,,,evidence-delta.json
+closure_gains,ucs_is_zero_width,,,,evidence-delta.json
+evidence_delta_count,closure_losses,,0,,
+source_text_identity,814,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,1406,,True,changed executable sections=,code-identity.json
+source_text_identity,2651,,True,changed executable sections=,code-identity.json
+source_text_identity,2652,,True,changed executable sections=,code-identity.json
+source_text_identity,2653,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2656,,True,changed executable sections=,code-identity.json
+source_text_identity,2658,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2659,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2660,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2667,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2671,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2672,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2673,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,2674,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,3383,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,4503,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,4522,,True,changed executable sections=,code-identity.json
+source_text_identity,4523,,True,changed executable sections=,code-identity.json
+source_text_identity,4525,,True,changed executable sections=,code-identity.json
+source_text_identity,4590,,True,changed executable sections=,code-identity.json
+source_text_identity,4613,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,4622,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,4851,,True,changed executable sections=,code-identity.json
+source_text_identity,6125,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,6341,,True,changed executable sections=,code-identity.json
+source_text_identity,6343,,True,changed executable sections=,code-identity.json
+source_text_identity,6344,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,6350,,True,changed executable sections=,code-identity.json
+source_text_identity,8677,,True,changed executable sections=,code-identity.json
+source_text_identity,8693,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,8745,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,8780,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,8795,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,9087,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,9340,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,11601,,True,changed executable sections=,code-identity.json
+source_text_identity,11603,,True,changed executable sections=,code-identity.json
+source_text_identity,12433,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,12476,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,12485,,True,changed executable sections=,code-identity.json
+source_text_identity,15388,,True,changed executable sections=,code-identity.json
+source_text_identity,15569,,True,changed executable sections=,code-identity.json
+source_text_identity,15572,,True,changed executable sections=,code-identity.json
+source_text_identity,15573,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,15574,,True,changed executable sections=,code-identity.json
+source_text_identity,15578,,True,changed executable sections=,code-identity.json
+source_text_identity,15592,,True,changed executable sections=,code-identity.json
+source_text_identity,15596,,True,changed executable sections=,code-identity.json
+source_text_identity,15597,,True,changed executable sections=,code-identity.json
+source_text_identity,15599,,True,changed executable sections=,code-identity.json
+source_text_identity,15600,,True,changed executable sections=,code-identity.json
+source_text_identity,15601,,True,changed executable sections=,code-identity.json
+source_text_identity,15631,,True,changed executable sections=,code-identity.json
+source_text_identity,15634,,True,changed executable sections=,code-identity.json
+source_text_identity,15651,,True,changed executable sections=,code-identity.json
+source_text_identity,15652,,True,changed executable sections=,code-identity.json
+source_text_identity,15653,,True,changed executable sections=,code-identity.json
+source_text_identity,15654,,True,changed executable sections=,code-identity.json
+source_text_identity,15655,,True,changed executable sections=,code-identity.json
+source_text_identity,15656,,True,changed executable sections=,code-identity.json
+source_text_identity,15676,,True,changed executable sections=,code-identity.json
+source_text_identity,15677,,True,changed executable sections=,code-identity.json
+source_text_identity,15687,,True,changed executable sections=,code-identity.json
+source_text_identity,15688,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,15690,,True,changed executable sections=,code-identity.json
+source_text_identity,15935,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,17107,,True,changed executable sections=,code-identity.json
+source_text_identity,18057,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,18101,,True,changed executable sections=,code-identity.json
+source_text_identity,18102,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,18103,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,19261,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,19355,,True,changed executable sections=,code-identity.json
+source_text_identity,19356,,True,changed executable sections=syscall,code-identity.json
+source_text_identity,20730,,True,changed executable sections=,code-identity.json
+source_text_identity,20733,,True,changed executable sections=,code-identity.json
+entry_harness,,,,Synthetic syscall entry guards change where scalar max preconditions cease to be required; entire ELF identity is not claimed.,
+scalar_tag_census,units_read,,15341,,
+inferred_scalar_tag,emit_stx,,24,unit=2660 argument=1,census-events.json
+inferred_scalar_tag,emit_stx,,15,unit=2660 argument=2,census-events.json
+inferred_scalar_tag,emit_mov_reg,,15,unit=2671 argument=2,census-events.json
+inferred_scalar_tag,emit_mov_reg,,15,unit=2671 argument=3,census-events.json
+inferred_scalar_tag,cpu_util,,1,unit=4503 argument=1,census-events.json
+inferred_scalar_tag,cpudl_heapify,,4294967294,unit=4622 argument=1,census-events.json
+inferred_scalar_tag,save_register_state,,8,unit=8795 argument=2,census-events.json
+inferred_scalar_tag,__reserve_bp_slot,,4294967295,unit=10722 argument=1,census-events.json
+inferred_scalar_tag,cp_in_range32,,137,unit=18103 argument=2,census-events.json
+inferred_scalar_tag,emit_mov_imm64,,15,unit=2653 argument=1,census-events.json
+inferred_scalar_tag,emit_insn_suffix_SIB,,15,unit=2672 argument=1,census-events.json
+inferred_scalar_tag,emit_insn_suffix_SIB,,15,unit=2672 argument=2,census-events.json
+inferred_scalar_tag,sched_balance_find_dst_cpu,,15,unit=4500 argument=4,census-events.json
+inferred_scalar_tag,swiotlb_bounce,,2,unit=6125 argument=3,census-events.json
+inferred_scalar_tag,release_lock_state,,32,unit=8745 argument=1,census-events.json
+inferred_scalar_tag,__set_pfnblock_flags_mask,,4294967295,unit=12433 argument=1,census-events.json
+inferred_scalar_tag,acpi_map_vaddr_lookup,,536870911,unit=15935 argument=1,census-events.json
+inferred_scalar_tag,vc_setGx,,1,unit=18057 argument=1,census-events.json
+inferred_scalar_tag,idt_setup_from_table,,18,unit=814 argument=1,census-events.json
+inferred_scalar_tag,emit_ldx,,24,unit=2658 argument=1,census-events.json
+inferred_scalar_tag,emit_ldx,,15,unit=2658 argument=3,census-events.json
+inferred_scalar_tag,emit_indirect_jump,,15,unit=2667 argument=1,census-events.json
+inferred_scalar_tag,emit_ldx_index,,24,unit=2673 argument=1,census-events.json
+inferred_scalar_tag,emit_ldx_index,,15,unit=2673 argument=2,census-events.json
+inferred_scalar_tag,emit_ldx_index,,15,unit=2673 argument=3,census-events.json
+inferred_scalar_tag,install_unbound_pwq,,7,unit=3383 argument=1,census-events.json
+inferred_scalar_tag,requeue_task_rt,,1,unit=4613 argument=1,census-events.json
+inferred_scalar_tag,__hrtimer_get_next_event,,240,unit=6344 argument=1,census-events.json
+inferred_scalar_tag,__collect_linked_regs,,1073741823,unit=8693 argument=2,census-events.json
+inferred_scalar_tag,mark_reg_graph_node,,0,unit=8780 argument=1,census-events.json
+inferred_scalar_tag,clear_stack_for_all_offs,,15,unit=9087 argument=1,census-events.json
+inferred_scalar_tag,clear_stack_for_all_offs,,8,unit=9087 argument=3,census-events.json
+inferred_scalar_tag,__bpf_lru_node_move_to_free,,3,unit=9340 argument=3,census-events.json
+inferred_scalar_tag,zone_set_pageset_high_and_batch,,1,unit=12476 argument=1,census-events.json
+inferred_scalar_tag,HUF_fillDTableX2ForWeight,,12,unit=15573 argument=2,census-events.json
+inferred_scalar_tag,ZSTD_safecopy,,1,unit=15688 argument=4,census-events.json
+inferred_scalar_tag,adjust_dual,,2147483647,unit=19356 argument=1,census-events.json
+inferred_scalar_tag,adjust_dual,,1,unit=19356 argument=2,census-events.json
+inferred_scalar_tag,_set_pages_array,,2,unit=2571 argument=2,census-events.json
+inferred_scalar_tag,emit_mov_imm32,,15,unit=2659 argument=2,census-events.json
+inferred_scalar_tag,emit_stx_index,,24,unit=2674 argument=1,census-events.json
+inferred_scalar_tag,emit_stx_index,,15,unit=2674 argument=2,census-events.json
+inferred_scalar_tag,emit_stx_index,,15,unit=2674 argument=3,census-events.json
+inferred_scalar_tag,cpuhp_rollback_install,,7,unit=2883 argument=0,census-events.json
+inferred_scalar_tag,record_imprecise,,65535,unit=9092 argument=1,census-events.json
+inferred_scalar_tag,perf_event_stop,,1,unit=10432 argument=0,census-events.json
+inferred_scalar_tag,cp_in_range16,,202,unit=18102 argument=2,census-events.json
+inferred_scalar_tag,swnode_register,,1,unit=19075 argument=2,census-events.json
+inferred_scalar_tag,input_handle_abs_event,,63,unit=19261 argument=1,census-events.json
+compiler_control,inferred32,,pass,,controls.log
+compiler_control,inferred64,,pass,,controls.log
+compiler_control,no_fact,,pass,,controls.log
+compiler_control,wrong_width,,pass,,controls.log
+compiler_control,wrong_max,,pass,,controls.log
+compiler_control,bad_fact,,pass,,controls.log
+compiler_control,host,,pass,,controls.log
+compiler_control,native_definition,,pass,,controls.log
+compiler_control,declaration,,pass,,controls.log
+compiler_control,pointer_fact,,pass,,controls.log
+compiler_control,two_tags,,pass,,controls.log
+compiler_controls,,,11,"Instruction/type/source-fact/pointer-tag preservation, unchanged excluded cases and idempotence",
+fixture_load,ucs_is_zero_width,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""ucs_is_zero_width"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 0, ""rc"": 6}",graph-ioperm-canonical/ucs_is_zero_width-before.execution
+fixture_load,ucs_is_zero_width,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ucs_is_zero_width"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 0, ""rc"": 0}",graph-ioperm-canonical/ucs_is_zero_width-after.execution
+native_bpf_comparison,ucs_is_zero_width,,73728,"{""arm"": ""before"", ""cases"": 73728, ""function"": ""ucs_is_zero_width"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 0, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-ioperm-l1/ucs_is_zero_width-before.execution
+native_bpf_comparison,ucs_is_zero_width,,73728,"{""arm"": ""after"", ""cases"": 73728, ""function"": ""ucs_is_zero_width"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 0, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-ioperm-l1/ucs_is_zero_width-after.execution
+fixture_load,cp_in_range16,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""cp_in_range16"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 808, ""rc"": 6}",graph-ioperm-canonical/cp_in_range16-before.execution
+fixture_load,cp_in_range16,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""cp_in_range16"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 808, ""rc"": 0}",graph-ioperm-canonical/cp_in_range16-after.execution
+fixture_load,cp_in_range16,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""cp_in_range16"", ""mode"": ""l1"", ""object_bytes"": 808, ""rc"": 6}",graph-ioperm-l1/cp_in_range16-before.execution
+native_bpf_comparison,cp_in_range16,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""cp_in_range16"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 808, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-ioperm-l1/cp_in_range16-after.execution
+fixture_load,cp_in_range32,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""cp_in_range32"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 1096, ""rc"": 6}",graph-ioperm-canonical/cp_in_range32-before.execution
+fixture_load,cp_in_range32,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""cp_in_range32"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 1096, ""rc"": 0}",graph-ioperm-canonical/cp_in_range32-after.execution
+fixture_load,cp_in_range32,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""cp_in_range32"", ""mode"": ""l1"", ""object_bytes"": 1096, ""rc"": 6}",graph-ioperm-l1/cp_in_range32-before.execution
+native_bpf_comparison,cp_in_range32,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""cp_in_range32"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 1096, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-ioperm-l1/cp_in_range32-after.execution
+after_native_bpf_cases,,,81920,Three actual Linux functions; native runs separately; returns and all object bytes equal,
+before_native_bpf_cases,,,73728,ucs_is_zero_width already loads on execution image #6; no canonical before fixture loads,
+installed_compiler,ucs_is_zero_width,,True,,installed-integration.json
+installed_compiler,cp_in_range16,,True,,installed-integration.json
+installed_compiler,cp_in_range32,,True,,installed-integration.json
+original_c_abi_fixture_refusal,cp_in_range16,,open,Direct source ABI fixture refuses existing pointer/scalar packet mismatch; final BPF fixture uses actual compiled provider prototype; native oracle uses original source ABI,original-abi-refusals/cp_in_range16/
+original_c_abi_fixture_refusal,cp_in_range32,,open,Direct source ABI fixture refuses existing pointer/scalar packet mismatch; final BPF fixture uses actual compiled provider prototype; native oracle uses original source ABI,original-abi-refusals/cp_in_range32/
+differential_scope,,,,"Full BMP plus sampled supplementary/out-of-range scalar values; sorted disjoint interval tables and varied offsets/counts within retained source domain. Finite tests, no unbounded proof; execution image differs from source build.",
+excluded_initial_fixture_load,cp_in_range16-after,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-canonical/cp_in_range16-after.execution
+excluded_initial_fixture_load,cp_in_range16-before,,-95,Real pre-change refusal retained,verbose-log-refusal-graph-canonical/cp_in_range16-before.execution
+excluded_initial_fixture_load,cp_in_range32-after,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-canonical/cp_in_range32-after.execution
+excluded_initial_fixture_load,cp_in_range32-before,,-95,Real pre-change refusal retained,verbose-log-refusal-graph-canonical/cp_in_range32-before.execution
+excluded_initial_fixture_load,ucs_is_zero_width-after,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-canonical/ucs_is_zero_width-after.execution
+excluded_initial_fixture_load,ucs_is_zero_width-before,,-95,Real pre-change refusal retained,verbose-log-refusal-graph-canonical/ucs_is_zero_width-before.execution
+excluded_initial_fixture_load,cp_in_range16-after,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-l1/cp_in_range16-after.execution
+excluded_initial_fixture_load,cp_in_range16-before,,-13,Real pre-change refusal retained,verbose-log-refusal-graph-l1/cp_in_range16-before.execution
+excluded_initial_fixture_load,cp_in_range32-after,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-l1/cp_in_range32-after.execution
+excluded_initial_fixture_load,cp_in_range32-before,,-13,Real pre-change refusal retained,verbose-log-refusal-graph-l1/cp_in_range32-before.execution
+excluded_initial_fixture_load,ucs_is_zero_width-after,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-l1/ucs_is_zero_width-after.execution
+excluded_initial_fixture_load,ucs_is_zero_width-before,,-28,ENOSPC diagnostic saturation,verbose-log-refusal-graph-l1/ucs_is_zero_width-before.execution
+excluded_host_failure,typed_annotation_iterator,,1,Assertion fixed with raw MDOperand traversal; no KVM evidence,controls-old.log
+excluded_native_link,unpruned_kernel_constants,,failed,Normal internalize/globaldce prunes unused constants; actual three Linux function bodies unchanged,unpruned-execution/
+btf_tag_audit,2653,,,12	__wk_btf_656d69745f6d6f765f696d6d3634	0	arg:nonnull,results/p-entry-tag-census-20261022/2653.tsv
+btf_tag_audit,2653,,,13	__wk_btf_656d69745f6d6f765f696d6d3634	1	arg:max:15,results/p-entry-tag-census-20261022/2653.tsv
+btf_tag_audit,2653,,,18	__wk_btf_656d69745f6d6f765f696d6d3332	0	arg:nonnull,results/p-entry-tag-census-20261022/2653.tsv
+btf_tag_audit,2653,,,19	__wk_btf_656d69745f6d6f765f696d6d3332	2	arg:max:15,results/p-entry-tag-census-20261022/2653.tsv
+btf_tag_audit,15103,,,12	__wk_btf_7072616e646f6d5f62797465735f7374617465	0	arg:untrusted,results/p-entry-tag-census-20261022/15103.tsv
+btf_tag_audit,15103,,,20	__wk_btf_7072616e646f6d5f62797465735f73746174652e626f756e6465642e73746570	0	arg:untrusted,results/p-entry-tag-census-20261022/15103.tsv
+btf_tag_audit,15103,,,32	__wk_btf_7072616e646f6d5f7533325f7374617465	0	arg:nonnull,results/p-entry-tag-census-20261022/15103.tsv
+null_arithmetic_audit,roots_read,,76,,results/p-guarded-addresses-20261022/targets.json
+null_arithmetic_audit,sink_candidates,,120,Read-only C++ audit; no product sinking change,results/p-guarded-addresses-20261022/census.tsv
+source_nonnull_sink_candidate,,,,15131	__bitmap_set.bounded.step		1	1,results/p-guarded-addresses-20261022/census.tsv
+source_nonnull_sink_candidate,,,,15138	__bitmap_clear.bounded.step		1	1,results/p-guarded-addresses-20261022/census.tsv
+closed_source_frontier,R invalid mem access 'scalar',,167,,
+closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,,
+closed_source_frontier,no recorded diagnostic (unknown),,136,,
+closed_source_frontier,infinite loop detected at insn N,,110,,
+closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,72,,
+closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,
+closed_source_frontier,The sequence of N jumps is too complex.,,65,,
+closed_source_frontier,R invalid mem access 'mem_or_null',,55,,
+closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,,
+closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,
+closed_source_frontier,R type=scalar expected=fp,,30,,
+closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,
+closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,
+closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,
+closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,
+closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,10,,
+open_problem,entry_context,,,"Scalar/map_value dereferences need real typed context/object semantics; no guessed object, mask, range cap or replacement",
+open_problem,clear_stack_for_all_offs,,global_linkage,"Whole program loads, independent global root proof absent; no complete-closure credit",
+coverage_kernel,Linux 7.1.8 #10,,,Canonical image has legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock admission open,graph-ioperm-canonical/serial.log
+execution_kernel,Linux 7.1.8 #6,,,Actual BPF execution; native Linux #10 runs separately; no matching source-build claim,graph-ioperm-l1/serial.log
+git_publication,,,blocked,Existing empty .git/index.lock; never removed; separate commit/push queued,

@@ -2,6 +2,8 @@
 
 LLVM debug annotations must be traversed using their actual metadata representation. A typed iterator that assumes another node kind can assert before type recovery reaches BPF codegen.
 
+The [October22 scalar-entry proof/CSV](../../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) repeats the typed-array assertion while removing compiler-inferred scalar tags. The corrected reader traverses raw `MDOperand` tuples and updates both retained variables and instruction debug records. Eleven controls preserve executable instructions, types, source facts and pointer annotations, and check idempotence. The original host assertion remains in `results/p-scalar-entry-proof-20261022/controls-old.log`; it supplies no KVM evidence.
+
 ## What happened
 
 The 2026-10-05 a7184ead import-recovery report retains an initial annotation iterator hitting LLVM's typed-array assertion. Traversing raw metadata operands repaired the failure; the corrected tagged repeated-pass regression exercised it. Every final candidate object replayed identically, and the 100-object stock KVM comparison remained zero admissions. Raw failed compiler diagnostics, tests and source: results/v-btf-imports-20261005.tar.gz. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
