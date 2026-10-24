@@ -1,0 +1,22 @@
+run,metric,value,scope
+design,status,retired,Replaced by syscall and object bindings on 2026-10-24
+canonical-frame-run,client_exit,5,Failed: two of five view allocations not released within three seconds
+canonical-frame-run,rows,1534,Raw diagnostic serial tee; excluded from performance claims
+canonical-frame-run,call_checksum_failures,0,Dedicated added native export; not a replaced Linux function
+canonical-frame-run,explicit_calls,48007000,Includes fork/exec/shared-mm checks
+canonical-frame-run,shared_counter_calls,48007008,Includes eight context calls
+canonical-frame-run,process_groups,2,Eight million calls per group; shared data frame
+canonical-frame-run,live_views_after_drain,2,Retirement fails; no lifetime correctness claim
+canonical-frame-run,released_views_after_drain,3,Expected five
+canonical-frame-run,worker_context_samples,2,Finite samples only; lazy borrowed-mm selection race not tested
+canonical-frame-run,hard_interrupt_results,7;9,Interrupt follows interrupted process view: rejected design
+canonical-frame-run,worker_global_results,7;7,Both worker samples use init_mm
+canonical-frame-run,worker_attached_results,7;9,Explicit mm attachment changes text version
+canonical-frame-run,worker_detached_results,7;7,Both return to baseline
+wrap-guard-run,client_exit,4,Fork copied selected virtual text; canonical physical frame fixes that observed mismatch
+first-run,failure,ENOEXEC,CONFIG_BINFMT_SCRIPT absent
+script-init-run,failure,clock_and_archive,Clock refused; missing tmp directory blocked archive
+clock-readback-run,failure,refined-jiffies,One CPU and unavailable reliable timer; no execution credit
+first-text-run;monitor-run,failure,last_PGD_wrap,Two registration stalls; separately published generic kernel fix acdac1621
+acceptance,live_compatibility_enforced,0,Independent source preflight not wired into publication
+acceptance,performance_or_livepatch_claim,0,Diagnostic observer; no valid comparison or memory-saving claim

@@ -725,6 +725,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Copy canonical text through its physical frame](lessons/kernel-text-copy-canonical-frame.md) — A selected virtual text mapping is not the global baseline.
+
 - [Kernel mapping synchronization can wrap after the final PGD](lessons/kernel-last-pgd-wrap.md) — The four-level loop needs the same below-start break as its five-level counterpart.
 - [A migration schema used a different character encoding](lessons/migration-schema-character-encoding.md) — Matching offsets hid signed/unsigned-char producer drift; planned and published BTF versions must agree before contract packaging.
 - [Local rollback cannot retract consumed pipe output](lessons/px1-rollback-consumed-pipe.md) — Restored request fields and successful retries still repeated bytes already observed by another process.

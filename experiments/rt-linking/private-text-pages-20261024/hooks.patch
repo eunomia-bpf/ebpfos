@@ -1,0 +1,196 @@
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -19,6 +19,14 @@
+ 	select MODULES_USE_ELF_REL
+ 	select OLD_SIGACTION
+ 	select ARCH_SPLIT_ARG64
++
++config X86_TEXT_PAGE_TEST
++	bool "Isolated native kernel text page experiment"
++	depends on X86_64 && !X86_5LEVEL && !PARAVIRT
++	depends on !MITIGATION_PAGE_TABLE_ISOLATION && !KASAN && !X86_KERNEL_IBT
++	default n
++	help
++	  Isolated built-in text-page experiment, not a general linking API.
+ 
+ config X86_64
+ 	def_bool y
+--- a/arch/x86/mm/Makefile
++++ b/arch/x86/mm/Makefile
+@@ -27,6 +27,7 @@
+ 				    pgtable.o physaddr.o tlb.o cpu_entry_area.o maccess.o pgprot.o
+ 
+ obj-y				+= pat/
++obj-$(CONFIG_X86_TEXT_PAGE_TEST) += text_page_test.o text_page_native.o
+ 
+ # Make sure __phys_addr has no stackprotector
+ CFLAGS_physaddr.o		:= -fno-stack-protector
+--- a/arch/x86/include/asm/mmu.h
++++ b/arch/x86/include/asm/mmu.h
+@@ -28,6 +28,10 @@
+ 	 * be reused, and zero is not a valid ctx_id.
+ 	 */
+ 	u64 ctx_id;
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	void *text_page_view;
++	unsigned int text_page_selected;
++#endif
+ 
+ 	/*
+ 	 * Any code that needs to do any sort of TLB flushing for this
+--- a/arch/x86/include/asm/tlbflush.h
++++ b/arch/x86/include/asm/tlbflush.h
+@@ -192,6 +192,11 @@
+ 		return;
+ 
+ 	this_cpu_write(cpu_tlbstate_shared.is_lazy, true);
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	/* A kernel worker must not inherit borrowed versioned text. */
++	if (mm->context.text_page_selected)
++		leave_mm();
++#endif
+ }
+ 
+ bool nmi_uaccess_okay(void);
+--- a/arch/x86/include/asm/pgtable_64_types.h
++++ b/arch/x86/include/asm/pgtable_64_types.h
+@@ -36,8 +36,13 @@
+ #define pgtable_l5_enabled() cpu_feature_enabled(X86_FEATURE_LA57)
+ #endif /* USE_EARLY_PGTABLE_L5 */
+ 
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++#define ARCH_PAGE_TABLE_SYNC_MASK (PGTBL_PGD_MODIFIED | PGTBL_P4D_MODIFIED | \
++	PGTBL_PUD_MODIFIED | PGTBL_PMD_MODIFIED | PGTBL_PTE_MODIFIED)
++#else
+ #define ARCH_PAGE_TABLE_SYNC_MASK \
+ 	(pgtable_l5_enabled() ? PGTBL_PGD_MODIFIED : PGTBL_P4D_MODIFIED)
++#endif
+ 
+ extern unsigned int pgdir_shift;
+ extern unsigned int ptrs_per_p4d;
+--- a/arch/x86/mm/pgtable.c
++++ b/arch/x86/mm/pgtable.c
+@@ -6,6 +6,9 @@
+ #include <asm/tlb.h>
+ #include <asm/fixmap.h>
+ #include <asm/mtrr.h>
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++#include <asm/text_page_test.h>
++#endif
+ 
+ #ifdef CONFIG_DYNAMIC_PHYSICAL_MASK
+ phys_addr_t physical_mask __ro_after_init = (1ULL << __PHYSICAL_MASK_SHIFT) - 1;
+@@ -325,6 +328,11 @@
+ 	pmd_t *u_pmds[MAX_PREALLOCATED_USER_PMDS];
+ 	pmd_t *pmds[PREALLOCATED_PMDS];
+ 
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	/* Clear copied context before adding the new pgd to the shared list. */
++	mm->context.text_page_view = NULL;
++	mm->context.text_page_selected = 0;
++#endif
+ 	pgd = _pgd_alloc(mm);
+ 
+ 	if (pgd == NULL)
+@@ -375,6 +383,9 @@
+ 
+ void pgd_free(struct mm_struct *mm, pgd_t *pgd)
+ {
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	text_page_test_release(mm);
++#endif
+ 	pgd_mop_up_pmds(mm, pgd);
+ 	pgd_dtor(pgd);
+ 	paravirt_pgd_free(mm, pgd);
+--- a/arch/x86/mm/init_64.c
++++ b/arch/x86/mm/init_64.c
+@@ -10,6 +10,9 @@
+ #include <linux/signal.h>
+ #include <linux/sched.h>
+ #include <linux/kernel.h>
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++#include <asm/text_page_test.h>
++#endif
+ #include <linux/errno.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+@@ -176,6 +179,10 @@
+ 		const p4d_t *p4d_ref;
+ 		struct page *page;
+ 
++		/* The final PGD rounds up to zero. */
++		if (addr < start)
++			break;
++
+ 		/*
+ 		 * With folded p4d, pgd_none() is always false, we need to
+ 		 * handle synchronization on p4d level.
+@@ -198,6 +205,12 @@
+ 			pgt_lock = &pgd_page_get_mm(page)->page_table_lock;
+ 			spin_lock(pgt_lock);
+ 
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++			if (text_page_test_sync_path(pgd_page_get_mm(page), addr)) {
++				spin_unlock(pgt_lock);
++				continue;
++			}
++#endif
+ 			if (!p4d_none(*p4d_ref) && !p4d_none(*p4d))
+ 				BUG_ON(p4d_pgtable(*p4d)
+ 				       != p4d_pgtable(*p4d_ref));
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -5,6 +5,9 @@
+  */
+ #include <linux/highmem.h>
+ #include <linux/memblock.h>
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++#include <asm/text_page_test.h>
++#endif
+ #include <linux/sched.h>
+ #include <linux/mm.h>
+ #include <linux/interrupt.h>
+@@ -394,6 +397,9 @@
+ 
+ static void cpa_flush_all(unsigned long cache)
+ {
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	text_page_test_sync_cpa();
++#endif
+ 	BUG_ON(irqs_disabled() && !early_boot_irqs_disabled);
+ 
+ 	on_each_cpu(__cpa_flush_all, (void *) cache, 1);
+@@ -445,6 +451,9 @@
+ static void cpa_flush(struct cpa_data *cpa, int cache)
+ {
+ 	unsigned int i;
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	text_page_test_sync_cpa();
++#endif
+ 
+ 	BUG_ON(irqs_disabled() && !early_boot_irqs_disabled);
+ 
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -44,6 +44,9 @@
+ #include <linux/mmu_notifier.h>
+ #include <linux/fs.h>
+ #include <linux/mm.h>
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++#include <asm/text_page_test.h>
++#endif
+ #include <linux/mm_inline.h>
+ #include <linux/memblock.h>
+ #include <linux/nsproxy.h>
+@@ -1542,6 +1545,11 @@
+ 	err = dup_mmap(mm, oldmm);
+ 	if (err)
+ 		goto free_pt;
++#ifdef CONFIG_X86_TEXT_PAGE_TEST
++	err = text_page_test_fork(mm, oldmm);
++	if (err)
++		goto free_pt;
++#endif
+ 	uprobe_end_dup_mmap();
+ 
+ 	mm->hiwater_rss = get_mm_rss(mm);
