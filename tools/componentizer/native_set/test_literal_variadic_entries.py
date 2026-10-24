@@ -131,8 +131,9 @@ def main():
             assert 'invalid-format' not in body[1], row
     linked = w / 'linked.bc'
     run('aggregate', ['llvm-extract-18', '--recursive', r'--rglob=\.str.*', '--func=entry',
-                      '--func=entry_prefix', '--func=entry_wide', legacy / 'fixed.bc', '-o', w / 'aggregate.bc'])
-    assert run('rewrite-aggregate', [a.tool, 'rewrite', w / 'aggregate.bc', w / 'native.def', w / 'aggregate-bound.bc']).strip() == '9'
+                      '--func=entry_prefix', '--func=entry_wide', '--func=entry_pointer',
+                      legacy / 'fixed.bc', '-o', w / 'aggregate.bc'])
+    assert run('rewrite-aggregate', [a.tool, 'rewrite', w / 'aggregate.bc', w / 'native.def', w / 'aggregate-bound.bc']).strip() == '10'
     run('link', ['llvm-link-18', w / 'aggregate-bound.bc', source, '-o', linked])
     # Whole-return and shared-store comparisons against the unchanged native C.
     run('oracle', ['clang-18', '-O1', '-c', legacy / 'family.c', '-o', w / 'oracle.o'])
@@ -144,17 +145,21 @@ def main():
 typedef unsigned long long word;
 extern word before_entry(word),before_entry_prefix(word),before_entry_wide(word),before_read_sink(void);
 extern word entry(word),entry_prefix(word),entry_wide(word),read_sink(void);
+extern word before_entry_pointer(const char *),entry_pointer(const char *);
 extern void before_reset_sink(void),reset_sink(void);
 int main(void){before_reset_sink();reset_sink();
  for(unsigned i=0;i<4096;i++){word x=(word)i*0x9e3779b97f4a7c15ULL;
   if(before_entry(x)!=entry(x)||before_read_sink()!=read_sink())return 1;
   if(before_entry_prefix(x)!=entry_prefix(x)||before_read_sink()!=read_sink())return 2;
   if(before_entry_wide(x)!=entry_wide(x)||before_read_sink()!=read_sink())return 3;
- }puts("result_store_pairs,12288\ndifferences,0");return 0;}
+  char text[64];for(unsigned j=0;j<63;j++)text[j]=(char)(33+(i+j)%90);
+  text[63]=0;text[i%64]=0;
+  if(before_entry_pointer(text)!=entry_pointer(text)||before_read_sink()!=read_sink())return 4;
+ }puts("result_store_pairs,16384\ndifferences,0");return 0;}
 ''')
     run('family', ['clang-18', '-O2', '-static', linked, w / 'oracle.o', w / 'driver.c', '-o', w / 'family'])
-    output = run('host', [w / 'family']); assert output == 'result_store_pairs,12288\ndifferences,0\n', output
-    result = dict(entries=9, projected_calls=9, host_result_store_pairs=12288, differences=0,
+    output = run('host', [w / 'family']); assert output == 'result_store_pairs,16384\ndifferences,0\n', output
+    result = dict(entries=9, projected_calls=10, host_result_store_pairs=16384, differences=0,
                   controls=16, repeat_changes=0, bulk_entries=9, KVM=False)
     (w / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result))
 

@@ -122,6 +122,8 @@ def main():
     export.add_argument('--register-prototypes', type=Path,
         help='existing BTF registrar; fill missing original catalog metadata only')
     export.add_argument('--image', type=Path, help='native ELF/BTF for prototype metadata')
+    export.add_argument('--replace', action='append', default=[],
+        help='retain an earlier native member replacement: ORIGINAL=EXPORTED')
     args = parser.parse_args()
     for name, value in vars(args).items():
         if isinstance(value, Path):setattr(args, name, value.resolve())
@@ -141,7 +143,7 @@ def main():
     else:
         registry, replacements = export_interfaces(profiles=args.profiles,
             registry=args.registry, catalog=args.catalog, base=args.base, source=args.source,
-            work=args.work, out=args.out, helper=helper, replacements=[], run=run,
+            work=args.work, out=args.out, helper=helper, replacements=args.replace, run=run,
             register_prototypes=args.register_prototypes, image=args.image)
         result = dict(native_set=str(registry), replacements=replacements)
         (args.out/'selection.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))

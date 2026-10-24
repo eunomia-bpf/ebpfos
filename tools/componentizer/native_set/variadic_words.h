@@ -20,6 +20,7 @@ struct VariadicWords {
   llvm::CallInst *call = nullptr;
   llvm::SmallVector<llvm::Value *> arguments;
   unsigned fixed = 0;
+  unsigned dynamicStrings = 0;
   std::string profile, reason;
   std::string format;
 };
@@ -68,8 +69,12 @@ inline VariadicWords describeVariadicWords(VariadicWords result,
       auto *global = dyn_cast<GlobalVariable>(getUnderlyingObject(value));
       StringRef text;
       auto *data = global && global->hasInitializer() ? dyn_cast<ConstantDataArray>(global->getInitializer()) : nullptr;
+      // A literal %s conversion determines the pointer's call ABI. The
+      // exported textN__str formal still requires the stock verifier's
+      // constant, NUL-terminated string proof at every outgoing call. Do not
+      // decide that proof here or encode a dynamic pointer as an integer.
       if (!global || !global->isConstant() || !data || !data->isCString() || !getConstantStringInfo(value, text))
-        return refuse("variadic pointer is not a constant C string");
+        ++result.dynamicStrings;
       result.profile += "s";
     } else return refuse("non-word variadic argument");
   }

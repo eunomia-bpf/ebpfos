@@ -180,7 +180,11 @@ __attribute__((noinline)) word entry_prefix(word value) {
                                 '--func=' + function, fixed, '-o', unsupported / (function + '.bc')])
     refusal_rows = args.out / 'unsupported.json'
     run('unsupported-inventory', [args.tool, 'inventory', unsupported, refusal_rows])
-    assert all(row['reason'] for row in json.loads(refusal_rows.read_text()))
+    unsupported_rows = json.loads(refusal_rows.read_text())
+    assert all(row['reason'] for row in unsupported_rows if row['caller'] == 'entry_wide')
+    pointer_rows = [row for row in unsupported_rows if row['caller'] == 'entry_pointer']
+    assert len(pointer_rows) == 1 and not pointer_rows[0]['reason']
+    assert pointer_rows[0]['profile'] == 's' and pointer_rows[0]['dynamic_strings'] == 1
     controls += 2
     empty = args.out / 'empty.def' ; empty.write_text('')
     unchanged = args.out / 'unchanged.bc'
@@ -274,10 +278,19 @@ int main(void) {
     assert direct_outputs[0] == direct_outputs[1]
     refused = args.out / 'direct-refused.bc'
     run('direct-negative-unit', ['llvm-extract-18', r'--rglob=\.str.*',
-         '--func=dynamic_format', '--func=dynamic_text', '--func=pointer_format', '--func=floating',
+         '--func=collect', '--func=dynamic_format', '--func=dynamic_text', '--func=pointer_format', '--func=floating',
          direct_original, '-o', refused])
     assert run('direct-negative-rewrite', [args.tool, 'rewrite', refused, direct_def,
-                                         args.out / 'direct-negative-after.bc']).strip() == '0'
+                                         args.out / 'direct-negative-after.bc']).strip() == '1'
+    # Dynamic text now reaches its registered textN__str boundary. Dynamic
+    # formats, %p and FP still have no supported outgoing interface.
+    after = run('direct-negative-ir', ['llvm-dis-18', args.out / 'direct-negative-after.bc', '-o', '-'])
+    assert 'define ' in after and 'ptrtoint' not in after
+    for name in ['dynamic_format', 'dynamic_text', 'pointer_format', 'floating']:
+        function_body = after.split('@'+name+'(', 1)[1].split('\n}', 1)[0]
+        assert ('@__ebpfos_native_words_' in function_body) == (name == 'dynamic_text'), name
+    native_ir = run('direct-export-ir', ['llvm-dis-18', direct_prefix, '-o', '-'])
+    assert 'text1__str' in native_ir
     controls += 6
     # The batch exporter handles the whole profile set in one native module,
     # preserving each original's flags and fixed-formal contracts.

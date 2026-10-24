@@ -212,6 +212,7 @@ int main(int argc, char **argv) {
           auto words = recoverVariadicWords(*call, StringRef(argv[1]) == "inventory" ? 5 : 6);
           rows.push_back(json::Object{{"unit", path.filename().string()}, {"caller", function.getName().str()}, {"callee", callee->getName().str()},
               {"profile", words.profile}, {"fixed", words.fixed},
+              {"dynamic_strings", words.dynamicStrings},
               {"arguments", unsigned(words.arguments.size())}, {"format", words.format}, {"reason", words.reason},
               {"source", words.reason.empty() ? variadicWordSource(words) : ""}});
         }
