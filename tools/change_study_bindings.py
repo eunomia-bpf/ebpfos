@@ -30,7 +30,7 @@ def packed(path,value):
 
 
 def missing(row):
-    verdict=row.get('verdict',{})
+    verdict=row.get('direct_verdict',row.get('verdict',{}))
     if verdict.get('verifier_class')!='unresolved_symbol':return None
     match=re.search(r"extern '([^']+)'",verdict.get('verifier_message',''))
     return match[1]if match else None
@@ -50,7 +50,8 @@ def classify(rows,prototypes,catalog,native_symbols):
         elif name in native_symbols:reason='native_data_import'
         else:reason='native_symbol_absent'
         result.append(dict(id=row['id'],commit=row.get('version',''),function=row['function'],
-            missing_symbol=name,classification=reason,diagnostic=row['verdict']['verifier_message']))
+            missing_symbol=name,classification=reason,
+            diagnostic=row.get('direct_verdict',row.get('verdict',{}))['verifier_message']))
     return result
 
 
@@ -72,16 +73,18 @@ def retained_manifest(prior):
     return manifest
 
 
-def retained_objects(prior,work):
+def retained_objects(prior,work,replay=None):
     """Read the retained load ELF, without depending on retired build caches."""
     directory=work/'objects';directory.mkdir(parents=True,exist_ok=True)
     result=[]
-    for row in read(prior/'direct/verified.json.gz'):
+    replay=Path(replay)if replay is not None else prior/'direct'
+    for row in read(replay/'verified.json.gz'):
         if not row.get('ready'):continue
-        target=directory/(str(row['load_index'])+'.o')
-        if not target.exists():
-            raw=prior/'direct/verify/load-objects'/(str(row['load_index'])+'.o.gz')
-            target.write_bytes(gzip.decompress(raw.read_bytes()))
+        label='checked-'if row.get('checked_retry')else'direct-'
+        target=directory/(label+str(row['load_index'])+'.o')
+        phase=replay/'checked-retry'if row.get('checked_retry')else replay
+        raw=phase/'verify/load-objects'/(str(row['load_index'])+'.o.gz')
+        target.write_bytes(gzip.decompress(raw.read_bytes()))
         result.append(dict(row,object=str(target.resolve())))
     return result
 
@@ -164,8 +167,12 @@ def main():
     p.add_argument('--image-build',type=Path)
     p.add_argument('--native-set',type=Path)
     p.add_argument('--base',type=Path,help='select checked imports from retained ELF using this image registry')
+    p.add_argument('--binding-replay',type=Path,help='classify/select from a later retained source replay; source cuts still come from prior')
+    p.add_argument('--source-manifest',type=Path,help='explicit retained-IR source cuts from a later benchmark discovery')
+    p.add_argument('--register-prototypes',type=Path,help='shared register-boundary tool for missing ordinary live image prototypes')
     p.add_argument('--compiler-tools',type=Path)
     p.add_argument('--runtime-tools',type=Path)
+    p.add_argument('--native-inline-ir',type=Path,help='same retained native inline input for paired image replays')
     p.add_argument('--jobs',type=int,default=4)
     p.add_argument('--benchmark',type=Path,default=ROOT/'experiments/wk-change-study/results.csv')
     p.add_argument('--verify',action='store_true')
@@ -174,7 +181,8 @@ def main():
     for k,v in vars(a).items():
         if isinstance(v,Path):setattr(a,k,v.resolve())
     a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
-    rows=read(a.prior/'direct/verified.json.gz');names=sorted({missing(r)for r in rows if missing(r)})
+    binding_replay=a.binding_replay or a.prior/'direct'
+    rows=read(binding_replay/'verified.json.gz');names=sorted({missing(r)for r in rows if missing(r)})
     argv=[str(a.function_probe),str(a.source_btf),*names]
     text=subprocess.check_output(argv,text=True)
     packed(a.out/'prototype-probe.json.gz',dict(argv=argv,stdout=text))
@@ -189,18 +197,24 @@ def main():
     packed(a.out/'baseline.json.gz',summarize(rows,commits))
     if a.base:
         objects=a.work/'object-receipts.json.gz'
-        packed(objects,retained_objects(a.prior,a.work))
-        prepare_imports(a.base,a.catalog,[a.prior/'direct/verified.json.gz'],
-            a.source_btf,a.out/'imports',[objects],function_probe=a.function_probe)
+        packed(objects,retained_objects(a.prior,a.work,binding_replay))
+        prepare_imports(a.base,a.catalog,[binding_replay/'verified.json.gz'],
+            a.source_btf,a.out/'imports',[objects],function_probe=a.function_probe,
+            register_prototypes=a.register_prototypes)
     if not a.verify:return
     if not all([a.image_build,a.native_set,a.compiler_tools,a.runtime_tools]):p.error('verification needs image-build,native-set,compiler-tools,runtime-tools')
-    manifest=a.work/'manifest.json.gz';packed(manifest,retained_manifest(a.prior))
+    if a.source_manifest:
+        from runtime.source_names import resolve_source_manifest
+        sources=resolve_source_manifest(read(a.source_manifest),a.source_manifest.parent)
+    else:sources=retained_manifest(a.prior)
+    manifest=a.work/'manifest.json.gz';packed(manifest,sources)
     argv=[sys.executable,ROOT/'tools/rt.py','source','--manifest',manifest,'--extract-source-ir',
         '--compiler-tools',a.compiler_tools,'--runtime-tools',a.runtime_tools,
         '--source-btf',a.source_btf,'--btf',a.image_build/'vmlinux',
         '--image',a.image_build/'arch/x86/boot/bzImage','--native-set',a.native_set,
         '--native-registry',a.native_set,'--compile-mode','auto','--jobs',str(a.jobs),
         '--work',a.work/'replay','--out',a.out/'replay','--through','verify']
+    if a.native_inline_ir:argv+=['--native-inline-ir',a.native_inline_ir]
     packed(a.out/'replay-command.json.gz',list(map(str,argv)))
     with(a.out/'replay.log').open('wb')as log:
         result=subprocess.run(list(map(str,argv)),cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)

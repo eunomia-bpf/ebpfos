@@ -195,3 +195,5 @@ repair, with no Linux or verifier change.
 
 
 The [fresh-writer merge record](../history/data/px1-pipe-fresh-writer-merge-20261010a.md) retains another successful guest followed by host extraction refusal: `fresh_bytes` first names the requested write length, then the fresh snapshot byte total. The corrected reader renames only the first source-defined occurrence to `fresh_request_bytes`, preserving the later snapshot and both raw values. Its cases CSV separates the failed host reader from completed Linux execution; the later run uses distinct producer labels. A unique dictionary header would otherwise conceal the lost input.
+
+The [stable-fix prototype replay/CSV](../../experiments/p-asm-files/change-prototypes-20261024/analysis.md) restores direct and checked ELF receipts from separate load-object directories. Their numeric load indices overlap: qualify materialized filenames by phase, or a checked object can silently replace a different direct object in dependency discovery. Refresh those bytes from the requested replay when a work directory survives. The collision control retains both byte sequences; the actual replay keeps all five prior admissions.

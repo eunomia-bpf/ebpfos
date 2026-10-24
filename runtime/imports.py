@@ -115,7 +115,37 @@ def ordinary_call_abi(row):
  args=match[2].split(', ')if match[2]else[]
  return len(args)<=5 and all(v in {'ptr','i1','i8','i16','i32','i64'}for v in args)
 
-def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(),function_probe=None):
+def probe_call_abis(probe,image,names,receipt):
+ command=[str(probe),str(image),*sorted(names)]
+ result=subprocess.run(command,capture_output=True,text=True)
+ receipt.write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=result.returncode,
+     stdout=result.stdout,stderr=result.stderr)).encode()))
+ result.check_returncode()
+ return {r['symbol']:r for r in csv.DictReader(io.StringIO(result.stdout),delimiter='\t')}
+
+def extend_image_catalog(catalog,image,report,pending,probe,registrar,out):
+ """Ask the existing registrar for missing, ordinary live FUNC prototypes.
+
+ Never derive a callable contract from an ELF symbol alone. The registrar
+ retains existing flags/tags and rejects absent, ambiguous, expired or
+ originally registered kfuncs. Other ABIs keep requiring their adapters.
+ """
+ if not probe:raise ValueError('image prototype registration needs a BTF function probe')
+ names={r['function']for r in report if r['status']=='missing_checked_declaration'}-pending
+ if not names:return catalog.read_text()
+ abis=probe_call_abis(probe,image,names,out/'prototype-abis.json.gz')
+ names={n for n in names if ordinary_call_abi(abis.get(n,{}))}
+ if not names:return catalog.read_text()
+ requested=out/'prototype-requests.txt';requested.write_text(''.join(n+'\n'for n in sorted(names)))
+ extended=out/'prototype-catalog.def'
+ command=list(map(str,[registrar,requested,catalog,image,image,extended]))
+ result=subprocess.run(command,capture_output=True,text=True)
+ (out/'prototype-registration.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+     argv=command,rc=result.returncode,stdout=result.stdout,stderr=result.stderr)).encode()))
+ result.check_returncode()
+ return extended.read_text()
+
+def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(),function_probe=None,register_prototypes=None):
  base,catalog,image,out=map(Path,[base,catalog,image,out]);out.mkdir(parents=True,exist_ok=True)
  failures=[]
  for path in receipts:
@@ -133,15 +163,13 @@ def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(
   for row in context['pending_native_contracts']:
    if row['registration_permitted'] is False:pending.add(row['function'])
  text,report=select_imports(base_text,catalog_text,failures,defined,imports,members,pending)
+ if register_prototypes:
+  catalog_text=extend_image_catalog(catalog,image,report,pending,function_probe,register_prototypes,out)
+  text,report=select_imports(base_text,catalog_text,failures,defined,imports,members,pending)
  if function_probe:
   selected={r['entry']for r in report if r['status']=='selected'}
   if selected:
-   command=[str(function_probe),str(image),*sorted(selected)]
-   result=subprocess.run(command,capture_output=True,text=True)
-   (out/'call-abis.json.gz').write_bytes(gzip.compress(json.dumps(dict(argv=command,
-       rc=result.returncode,stdout=result.stdout,stderr=result.stderr)).encode()))
-   result.check_returncode()
-   abis={r['symbol']:r for r in csv.DictReader(io.StringIO(result.stdout),delimiter='\t')}
+   abis=probe_call_abis(function_probe,image,selected,out/'call-abis.json.gz')
    unsupported={n for n in selected if not ordinary_call_abi(abis.get(n,{}))}
    # Reuse the original selector to carry only the retained flags, aliases
    # and complete argument contracts of the supported declarations.
@@ -155,7 +183,7 @@ def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(
  with(out/'refusals.csv').open('w')as stream:
   fields=['function','roots','affected','status','entry','flags'];writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(report)
  # Preserve the selected input text and the actual source of every request.
- (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),objects=list(map(str,objects)),context_reports=list(map(str,context_reports)),selected=sum(r['status']=='selected'for r in report))).encode()))
+ (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),objects=list(map(str,objects)),context_reports=list(map(str,context_reports)),register_prototypes=str(register_prototypes)if register_prototypes else None,selected=sum(r['status']=='selected'for r in report))).encode()))
  return target
 
 def main(arguments=None):
@@ -164,9 +192,10 @@ def main(arguments=None):
  for name in ['base','catalog','image','out']:parser.add_argument('--'+name,type=Path,required=True)
  for name in ['refusals','objects','context-report']:parser.add_argument('--'+name,type=Path,action='append',default=[])
  parser.add_argument('--function-probe',type=Path,help='shared BTF function probe; select ordinary scalar/pointer calls only')
+ parser.add_argument('--register-prototypes',type=Path,help='shared register-boundary tool; request missing ordinary live image prototypes')
  args=parser.parse_args(arguments)
  target=prepare_imports(args.base,args.catalog,args.refusals,args.image,args.out,
-     args.objects,args.context_report,args.function_probe)
+     args.objects,args.context_report,args.function_probe,args.register_prototypes)
  print(target)
 
 if __name__=='__main__':main()

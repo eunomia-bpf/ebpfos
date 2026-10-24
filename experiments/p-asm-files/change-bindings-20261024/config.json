@@ -3,7 +3,7 @@
   "benchmark": "experiments/wk-change-study/results.csv",
   "retained_run": "results/wk-change-study-20261024",
   "source_btf": ".build/wk-link-image/image/vmlinux",
-  "source_compiler": "retained LLVM18.1.3/BPFv3 ELF;compiler-tools.tar.gz",
+  "source_compiler": "retained LLVM18.1.3 ELF; -mcpu=v4 in recorded commands; compiler-tools.tar.gz",
   "native_registry": "results/p-change-bindings-20261024/ordinary-imports/native-set.def",
   "image_sha256": "58c2b7b12c82666d496a197ec398647c616bdb782e5b7addf540b7248750e67c",
   "scratch": "/var/tmp/ebpfos-p/change-bindings-20261024",

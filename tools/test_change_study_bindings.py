@@ -3,10 +3,26 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from tools.change_study_bindings import classify,retained_manifest,summarize,join_benchmark
+from tools.change_study_bindings import classify,retained_manifest,retained_objects,summarize,join_benchmark
 
 
 class StableBindings(unittest.TestCase):
+    def test_checked_and_direct_load_indices_name_different_ELFs(self):
+        with tempfile.TemporaryDirectory()as temp:
+            root=Path(temp);replay=root/'replay'
+            rows=[dict(function='first',ready=True,load_index=1),
+                  dict(function='second',ready=True,load_index=1,checked_retry=True)]
+            replay.mkdir();(replay/'verified.json.gz').write_bytes(gzip.compress(json.dumps(rows).encode()))
+            for phase,value in [(replay,b'direct'),(replay/'checked-retry',b'checked')]:
+                out=phase/'verify/load-objects';out.mkdir(parents=True)
+                (out/'1.o.gz').write_bytes(gzip.compress(value))
+            restored=retained_objects(root,root/'work',replay)
+            self.assertEqual([Path(r['object']).read_bytes()for r in restored],[b'direct',b'checked'])
+            # A later replay may reuse an index for another ELF. Materialize
+            # its actual retained bytes even when the work directory survives.
+            (replay/'verify/load-objects/1.o.gz').write_bytes(gzip.compress(b'new direct'))
+            restored=retained_objects(root,root/'work',replay)
+            self.assertEqual([Path(r['object']).read_bytes()for r in restored],[b'new direct',b'checked'])
     def test_benchmark_join_keeps_effects_and_counts_actual_checked_retry(self):
         previous=[dict(commit='fix',functions='changed',effects_allowed='0',native_compiled='1',
             direct_admitted='0',checks_admitted='0',direct_extern_binding_failures='1')]

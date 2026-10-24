@@ -1,8 +1,32 @@
 """Observed missing imports may select checked declarations, never invent them."""
 import gzip,json,subprocess,tempfile,unittest
 from pathlib import Path
-from runtime.imports import compiled_imports,prepare_imports,select_imports,ordinary_call_abi
+from unittest.mock import patch
+from runtime.imports import compiled_imports,prepare_imports,select_imports,ordinary_call_abi,extend_image_catalog
 class Imports(unittest.TestCase):
+ def test_prototype_registration_excludes_nonordinary_and_pending_contracts(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);catalog=root/'catalog.def'
+   original='NATIVE_FUNCTION(existing, existing, KF_SLEEPABLE)\nNATIVE_ARG(existing, 0, "arg:nonnull")\n'
+   catalog.write_text(original)
+   report=[dict(function=n,status='missing_checked_declaration')for n in ['ordinary','wide','missing','pending']]
+   report.append(dict(function='component',status='component_body_required'))
+   def probe(tool,image,names,receipt):
+    self.assertEqual(names,{'ordinary','wide','missing'})
+    return {n:dict(status='abi_shape',abi_signature=s)for n,s in [
+        ('ordinary','i32 (ptr)'),('wide','void (ptr, ptr, ptr, ptr, ptr, ptr)')]}
+   def register(command,**kwargs):
+    self.assertEqual(Path(command[1]).read_text(),'ordinary\n')
+    self.assertEqual(Path(command[2]).read_text(),original)
+    Path(command[-1]).write_text(original+'NATIVE_FUNCTION(ordinary, ordinary, KF_DESTRUCTIVE)\n')
+    return subprocess.CompletedProcess(command,0,stdout='{}',stderr='')
+   with patch('runtime.imports.probe_call_abis',side_effect=probe),patch('runtime.imports.subprocess.run',side_effect=register):
+    result=extend_image_catalog(catalog,root/'image',report,{'pending'},'probe','registrar',root)
+   self.assertTrue(result.startswith(original));self.assertIn('ordinary, ordinary',result)
+   self.assertEqual(catalog.read_text(),original)
+ def test_image_symbol_alone_cannot_request_a_new_prototype(self):
+  with self.assertRaisesRegex(ValueError,'BTF function probe'):
+   extend_image_catalog(None,None,[],set(),None,'registrar',None)
  def test_ordinary_call_transport_does_not_promote_other_native_abis(self):
   for signature in ['void ()','ptr (ptr, i32)','i64 (i1, i8, i16, i32, i64)']:
    self.assertTrue(ordinary_call_abi(dict(status='abi_shape',abi_signature=signature)))
