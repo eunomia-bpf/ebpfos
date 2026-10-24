@@ -1,0 +1,33 @@
+kind,item,before,after,unit,detail
+whole_image,denominator,20965,20965,functions,Historical whole-image denominator; no duplicate full census
+whole_image_gain,linked,0,0,functions,No active bindings in scoped runtime replay
+compiler,saved_segmented_entry_subset,21,21,functions,Subset of all709 historical entry_check names; unselected names not rerun
+compiler,saved_subset_new_helper_matches,0,0,functions,Exact source/native storage and layout proof has no match in these21 saved units; native-inline context diagnostic retained separately
+source,configured_originals,9,9,functions,Fresh retained configured C; identical inputs across compiler arms
+source,BPF_emissions,9,9,functions,Final strict compiler emits byte-identical objects and authorities to the executed candidate for all9
+source,direct_admissions,3,3,functions,in_group_p;in_egroup_p;kthread_probe_data
+source,checked_retries,0,0,functions,Six ELF extern failures do not trigger checks; three direct successes need none
+source,libbpf_extern_failures,6,6,functions,"Unregistered/cut native dependencies, before verifier execution"
+cold_entry,prepared,2,2,functions,in_group_p;in_egroup_p
+cold_entry,pointer_result_refusals,1,1,functions,kthread_probe_data remains replacement_result_not_scalar_or_void; P ABI gap
+runtime,active_bindings,0,0,functions,Four commands finish with empty active sets
+runtime,execution_context_refusals,0,2,functions,Both prepared names refuse cold_link errno-95; V owns runtime stops
+runtime,native_equal_workload_windows,0,5,windows,Separate native and compiled-service guests; no activated replacement body
+controls,pointer_read_host,0,25,checks,"Exact MC semantics/symbol/source layout; reject other slot, FS, offsets, effects, definitions, data/assignment directives and missing type/body; accept BPF source"
+controls,scalar_read_regression,0,11,checks,Existing stock CPU-read controls pass
+controls,source_pipeline_regression,0,14,tests,"Source environment, handoff and checked-mode controls pass"
+KVM_fixture,compiled_PID_matches,0,256,observations,Current-task helper and task pid field match native getpid on four pinned CPUs
+KVM_fixture,separate_native_PID_observations,0,256,observations,Separate native Linux guest; no component load
+measurement,stable_fix_inserted_check_cost,,unmeasured,ns/call,This read lowering inserts no checks; no newly checked stable body admits
+diagnostic,borrowed_toolkit_deleted,partial intake,repaired,status,Another lane retired study frontends during intake; rebuilt private frontends and used shared entry_tools; failing receipts retained
+diagnostic,initial_fixture_codegen,native FENTRY_CALL,repaired,status,Use the existing x86 lowering pass to remove native entry attributes before BPF codegen
+diagnostic,native_extern_debug,absent,handled,status,Reference helper extern lacks DWARF; stock helper contract supplies task type; source still needs complete matching native layout
+source_function,__check_sticky,libbpf_failure,libbpf_failure,verdict,libbpf: failed to find BTF for extern 'make_vfsuid' [212] section: -2
+source_function,__set_task_blocked,libbpf_failure,libbpf_failure,verdict,libbpf: failed to find BTF for extern 'retarget_shared_pending' [630] section: -2
+source_function,generic_permission,libbpf_failure,libbpf_failure,verdict,libbpf: failed to find BTF for extern 'make_vfsuid' [211] section: -2
+source_function,in_egroup_p,admitted,admitted,verdict,
+source_function,in_group_p,admitted,admitted,verdict,
+source_function,kthread_probe_data,admitted,admitted,verdict,
+source_function,may_create_dentry,libbpf_failure,libbpf_failure,verdict,libbpf: failed to find BTF for extern 'from_vfsuid' [241] section: -2
+source_function,perf_trace_buf_update,libbpf_failure,libbpf_failure,verdict,libbpf: failed to find BTF for extern 'tracing_gen_ctx_irq_test' [17] section: -2
+source_function,rcutree_report_cpu_dead,libbpf_failure,libbpf_failure,verdict,libbpf: failed to find BTF for extern 'rcu_preempt_deferred_qs' [310] section: -2

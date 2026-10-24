@@ -74,6 +74,7 @@
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
+#include "native_set/stock_current_task_reads.h"
 #include "native_set/cpu_pointer_reads.h"
 #include "native_set/read_globals.h"
 #include "native_set/global_declarations.h"
@@ -780,6 +781,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned registerResults=ebpfos::native_set::bindUserReadResults(module,list);
     unsigned userWrites=ebpfos::native_set::bindUserWriteResults(module,list);
     unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
+    stockReads+=ebpfos::native_set::importStockCurrentTaskReads(module,imagePath,types);
     unsigned inlineRefusals=0;
     // Reconciliation and retained BPF units run after source-x86 lowering.
     // Their debug frames describe already compiled instructions, not source
