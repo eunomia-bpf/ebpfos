@@ -44,6 +44,8 @@ def compare(old, new):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--shared-state', action='store_true',
+                        help='compare storage effects and helper returns while allowing integer entry return changes')
     parser.add_argument('--old', type=Path, action='append', required=True,
                         help='source IR of a co-running version; repeat for every version')
     for name in ['new', 'reader', 'out']:
@@ -62,6 +64,7 @@ def main():
             destination = out/f'{index}-{label}.json'
             command = [str(args.reader.resolve()), '--input', str(source.resolve()),
                        '--function', name, '--output', str(destination)]
+            if args.shared_state:command.append('--shared-state')
             result = subprocess.run(command, capture_output=True, text=True)
             commands.append(dict(argv=command, rc=result.returncode,
                                  stdout=result.stdout, stderr=result.stderr))

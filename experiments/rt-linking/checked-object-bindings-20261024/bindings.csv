@@ -1,0 +1,17 @@
+run,name,errno,reason,compared_versions,kernel_publications,resident_views
+automatic-1,seven,0,shared_state_effects_equal,2,1,1
+automatic-1,nine,0,shared_state_effects_equal,4,1,2
+automatic-1,different-value,-91,shared_state_effects_differ,1,0,2
+automatic-1,different-field,-91,shared_state_effects_differ,1,0,2
+automatic-1,linux-refcount-added,-95,unresolved_source_effects,0,0,2
+automatic-1,linux-lock-added,-95,unresolved_source_effects,0,0,2
+automatic-1,linux-rcu-added,-95,unresolved_source_effects,0,0,2
+automatic-1,bad-last-member,-91,shared_state_effects_differ,4,0,2
+automatic-2,seven,0,shared_state_effects_equal,2,1,1
+automatic-2,nine,0,shared_state_effects_equal,4,1,2
+automatic-2,different-value,-91,shared_state_effects_differ,1,0,2
+automatic-2,different-field,-91,shared_state_effects_differ,1,0,2
+automatic-2,linux-refcount-added,-95,unresolved_source_effects,0,0,2
+automatic-2,linux-lock-added,-95,unresolved_source_effects,0,0,2
+automatic-2,linux-rcu-added,-95,unresolved_source_effects,0,0,2
+automatic-2,bad-last-member,-91,shared_state_effects_differ,4,0,2

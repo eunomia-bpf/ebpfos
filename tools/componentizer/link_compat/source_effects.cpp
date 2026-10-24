@@ -24,6 +24,7 @@ using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Root("function", cl::Required);
 static cl::opt<std::string> Output("output", cl::Required);
+static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 
 static std::string irType(Type *type) {
   std::string text;
@@ -67,6 +68,83 @@ static std::string sourceType(DIType *type, SmallPtrSetImpl<DIType *> &active) {
   return key;
 }
 
+
+// Pointer fields describe an address, not the storage of every object reachable
+// from it. Shared mode refuses dereferences through loaded pointers below.
+static std::string sharedType(DIType *type, SmallPtrSetImpl<DIType *> &active,
+                              bool followPointer = true) {
+  if (!type) return "void";
+  std::string key = std::to_string(type->getTag()) + ":" + type->getName().str() +
+      ":" + std::to_string(type->getSizeInBits()) + ":" +
+      std::to_string(type->getAlignInBits()) + ":" + std::to_string(type->getOffsetInBits());
+  if (type->isForwardDecl()) return "unresolved-forward-storage:" + key;
+  if (!active.insert(type).second) return "recursive(" + key + ")";
+  if (auto *basic = dyn_cast<DIBasicType>(type))
+    key += ":encoding=" + std::to_string(basic->getEncoding());
+  if (auto *derived = dyn_cast<DIDerivedType>(type)) {
+    auto *base = derived->getBaseType();
+    if (derived->getTag() == dwarf::DW_TAG_pointer_type && !followPointer) {
+      // Preserve qualifiers and nominal pointee identity, including forward
+      // declarations. No memory access may follow this opaque pointer field.
+      key += "(pointee";
+      while (base) {
+        key += ":" + std::to_string(base->getTag()) + ":" + base->getName().str();
+        auto *modifier = dyn_cast<DIDerivedType>(base);
+        if (!modifier || modifier->getTag() == dwarf::DW_TAG_member) break;
+        base = modifier->getBaseType();
+      }
+      key += ")";
+    } else key += "(" + sharedType(base, active, false) + ")";
+  }
+  if (auto *signature = dyn_cast<DISubroutineType>(type))
+    for (DIType *argument : signature->getTypeArray()) key += "(" + sharedType(argument, active) + ")";
+  if (auto *composite = dyn_cast<DICompositeType>(type)) {
+    key += "(" + sharedType(composite->getBaseType(), active, false);
+    for (DINode *element : composite->getElements()) {
+      if (auto *field = dyn_cast<DIType>(element)) key += ";" + sharedType(field, active, false);
+      else if (auto *range = dyn_cast<DISubrange>(element)) {
+        auto count = range->getCount().dyn_cast<ConstantInt *>();
+        key += count ? ";count=" + std::to_string(count->getSExtValue()) : ";unresolved-array-bound";
+      } else key += ";unresolved-layout-element";
+    }
+    key += ")";
+  }
+  active.erase(type);
+  return key;
+}
+
+static DIType *storageType(DIType *type) {
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+    if (derived->getTag() == dwarf::DW_TAG_pointer_type) break;
+    type = derived->getBaseType();
+  }
+  return type;
+}
+
+static bool touchesUnion(DIType *type, int64_t offset, uint64_t bits,
+                         SmallPtrSetImpl<DIType *> &active) {
+  type = storageType(type);
+  if (!type || !active.insert(type).second) return false;
+  bool result = false;
+  if (type->getSizeInBits() && (offset >= int64_t(type->getSizeInBits()) || offset + int64_t(bits) <= 0)) {
+    active.erase(type);return false;
+  }
+  if (type->getTag() == dwarf::DW_TAG_union_type)
+    result = offset < int64_t(type->getSizeInBits()) && offset + int64_t(bits) > 0;
+  else if (auto *record = dyn_cast<DICompositeType>(type)) {
+    if (record->getTag() == dwarf::DW_TAG_array_type) {
+      // A shared access to an array containing a union remains unresolved.
+      result = touchesUnion(record->getBaseType(), 0, UINT64_MAX / 4, active);
+    } else for (DINode *element : record->getElements()) {
+      auto *member = dyn_cast<DIDerivedType>(element);
+      if (member && member->getTag() == dwarf::DW_TAG_member)
+        result |= touchesUnion(member->getBaseType(), offset - member->getOffsetInBits(), bits, active);
+    }
+  }
+  active.erase(type);
+  return result;
+}
+
 struct Reader {
   Module &module;
   std::set<std::string> errors;
@@ -77,6 +155,35 @@ struct Reader {
   SmallPtrSet<const Value *, 32> resolving;
 
   explicit Reader(Module &m) : module(m) {}
+
+  std::string layout(DIType *type, SmallPtrSetImpl<DIType *> &active) {
+    return SharedState ? sharedType(type, active) : sourceType(type, active);
+  }
+
+  void memory(const Value *pointer, Type *access) {
+    if (!SharedState) return;
+    int64_t offset = 0;
+    const Value *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
+    DIType *type = nullptr;
+    if (auto *argument = dyn_cast<Argument>(base)) {
+      auto *debug = argument->getParent()->getSubprogram();
+      if (debug && debug->getType() && debug->getType()->getTypeArray().size() > argument->getArgNo() + 1) {
+        type = storageType(debug->getType()->getTypeArray()[argument->getArgNo() + 1]);
+        auto *ptr = dyn_cast_or_null<DIDerivedType>(type);
+        type = ptr && ptr->getTag() == dwarf::DW_TAG_pointer_type ? ptr->getBaseType() : nullptr;
+      }
+    } else if (auto *global = dyn_cast<GlobalVariable>(base)) {
+      SmallVector<DIGlobalVariableExpression *> debug;
+      global->getDebugInfo(debug);
+      if (debug.size() == 1) type = debug[0]->getVariable()->getType();
+    } else {
+      unknown("unresolved_shared_memory_base");return;
+    }
+    if (!type) { unknown("memory_without_source_storage");return; }
+    SmallPtrSet<DIType *, 16> active;
+    if (offset < 0 || uint64_t(offset) > uint64_t(INT64_MAX / 8) || touchesUnion(type, offset * 8, module.getDataLayout().getTypeStoreSize(access).getFixedValue() * 8, active))
+      unknown("union_or_negative_storage_access");
+  }
 
   std::string unknown(const Twine &reason) {
     errors.insert(reason.str());
@@ -130,7 +237,7 @@ struct Reader {
       g->getDebugInfo(debug);
       if (debug.size() != 1) return unknown("global_without_unique_source_type");
       SmallPtrSet<DIType *, 16> active;
-      auto type = sourceType(debug[0]->getVariable()->getType(), active);
+      auto type = layout(debug[0]->getVariable()->getType(), active);
       if (StringRef(type).contains("unresolved")) unknown("incomplete_global_source_layout");
       return "global(" + g->getName().str() + ":" +
           type + ")";
@@ -213,32 +320,36 @@ struct Reader {
     if (!debug || !debug->getType()) unknown("function_without_source_type:" + function.getName());
     else for (DIType *type : debug->getType()->getTypeArray()) {
       SmallPtrSet<DIType *, 16> active;
-      auto layout = sourceType(type, active);
-      if (StringRef(layout).contains("unresolved")) unknown("incomplete_source_layout");
-      signature.push_back(layout);
+      auto description = layout(type, active);
+      if (StringRef(description).contains("unresolved")) unknown("incomplete_source_layout");
+      signature.push_back(description);
     }
     for (auto &block : function) {
       json::Array events, successors;
       for (auto &instruction : block) {
         json::Object event;
         if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+          memory(load->getPointerOperand(), load->getType());
           event = json::Object{ {"kind", "read"}, {"address", value(load->getPointerOperand())},
               {"type", irType(load->getType())}, {"volatile", load->isVolatile()},
               {"alignment", load->getAlign().value()},
               {"order", ordering(load->getOrdering(), load->getSyncScopeID())} };
         } else if (auto *store = dyn_cast<StoreInst>(&instruction)) {
+          memory(store->getPointerOperand(), store->getValueOperand()->getType());
           event = json::Object{ {"kind", "write"}, {"address", value(store->getPointerOperand())},
               {"value", value(store->getValueOperand())}, {"type", irType(store->getValueOperand()->getType())},
               {"volatile", store->isVolatile()},
               {"alignment", store->getAlign().value()},
               {"order", ordering(store->getOrdering(), store->getSyncScopeID())} };
         } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
+          memory(atomic->getPointerOperand(), atomic->getValOperand()->getType());
           event = json::Object{ {"kind", "atomic"}, {"operation", AtomicRMWInst::getOperationName(atomic->getOperation())},
               {"address", value(atomic->getPointerOperand())}, {"value", value(atomic->getValOperand())},
               {"volatile", atomic->isVolatile()},
               {"alignment", atomic->getAlign().value()},
               {"order", ordering(atomic->getOrdering(), atomic->getSyncScopeID())} };
         } else if (auto *atomic = dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+          memory(atomic->getPointerOperand(), atomic->getNewValOperand()->getType());
           event = json::Object{ {"kind", "cmpxchg"}, {"address", value(atomic->getPointerOperand())},
               {"compare", value(atomic->getCompareOperand())}, {"value", value(atomic->getNewValOperand())},
               {"weak", atomic->isWeak()}, {"volatile", atomic->isVolatile()},
@@ -252,6 +363,7 @@ struct Reader {
           if (isa<DbgInfoIntrinsic>(call) || (target && target->isIntrinsic() &&
               (target->getIntrinsicID() == Intrinsic::lifetime_start ||
                target->getIntrinsicID() == Intrinsic::lifetime_end))) continue;
+          if (SharedState && isa<MemIntrinsic>(call)) unknown("unresolved_shared_memory_intrinsic");
           if (call->hasOperandBundles()) unknown("unmodeled_call_operand_bundle");
           if (!target) {
             unknown(call->isInlineAsm() ? "opaque_inline_assembly" : "indirect_call");
@@ -285,7 +397,10 @@ struct Reader {
         for (auto &item : branch->cases()) cases.push_back(value(item.getCaseValue()));
         node["cases"] = std::move(cases);
       } else if (auto *returned = dyn_cast<ReturnInst>(terminator)) {
-        if (returned->getReturnValue()) node["return"] = value(returned->getReturnValue());
+        if (const Value *result = returned->getReturnValue()) {
+          if (!SharedState || function.getName() != Root || !result->getType()->isIntegerTy() ||
+              isa<UndefValue>(result) || isa<PoisonValue>(result)) node["return"] = value(result);
+        }
       } else if (!isa<UnreachableInst>(terminator))
         unknown("unsupported_control_flow");
       graph.push_back(std::move(node));
@@ -308,10 +423,12 @@ struct Reader {
   json::Object report(Function &function) {
     scan(function);
     json::Object bodies;
-    for (auto &entry : definitions) bodies[entry.first] = std::move(entry.second);
+    for (auto &entry : definitions)
+      bodies[SharedState && entry.first == function.getName() ? "$entry" : entry.first] = std::move(entry.second);
     json::Array unresolved;
     for (const auto &error : errors) unresolved.push_back(error);
-    return json::Object{{"format", 1}, {"function", function.getName()},
+    return json::Object{{"format", 1}, {"function", SharedState ? StringRef("$entry") : function.getName()},
+        {"comparison", SharedState ? "shared-state" : "complete-source"},
         {"target", module.getTargetTriple()}, {"data_layout", module.getDataLayoutStr()},
         {"complete", errors.empty()}, {"unresolved", std::move(unresolved)},
         {"definitions", std::move(bodies)}};

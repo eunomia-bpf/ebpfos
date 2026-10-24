@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Cold preparation and selection; ordinary file calls never enter here. */
+#include <linux/bpf.h>
+#include <bpf/bpf_helpers.h>
+#include "../include/object_views.h"
+extern int bpf_ebpfos_function_view_open_native(const struct rt_object_source *, __u32 sources__sz, __u64 generation) __ksym;
+extern int bpf_ebpfos_object_view_select(int descriptor) __ksym;
+struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
+ __type(key,__u32); __type(value,struct rt_object_request); } object_requests SEC(".maps");
+SEC("syscall") int manage_objects(void *context)
+{
+ __u32 key=0;struct rt_object_request *r=bpf_map_lookup_elem(&object_requests,&key);
+ int result=-22;
+ if(!r)return 0;
+ if(r->operation==0 && r->count && r->count<=RT_OBJECT_CAPACITY){
+  result=bpf_ebpfos_function_view_open_native(r->sources,r->count*sizeof(r->sources[0]),r->generation);
+  if(result>=0){r->descriptor=result;result=0;}
+ }else if(r->operation==1)result=bpf_ebpfos_object_view_select(r->descriptor);
+ r->result=result;return 0;
+}
+char LICENSE[] SEC("license")="GPL";

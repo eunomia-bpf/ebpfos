@@ -1,0 +1,30 @@
+run,metric,value,scope
+automatic-1,controller_exit,0,"KVM; native bodies trusted, BPF manager only verified"
+automatic-1,compatible_two_export_batches,2,Four native members prepared; noop member retained but not called by /dev/zero
+automatic-1,incompatible_proposals_refused,6,Changed value;changed field;unknown Linux reference/lock/RCU;bad final batch member
+automatic-1,kernel_publications_for_refusals,0,No partial file view publication
+automatic-1,checked_private_calls,131080,Includes inherited file and worker; both process groups
+automatic-1,co_running_overlap_ns,3945318,Observed streaming spans overlap
+automatic-1,shared_file_position,0,Worker private version and hard-interrupt global entry use the same file state
+automatic-1,worker_private_results,7;9,Existing object operations survive clearing task selection
+automatic-1,worker_new_file_and_irq_global_results,0;0,Worker new file global; IRQ calls global entry while task selection is private
+automatic-2,controller_exit,0,"KVM; native bodies trusted, BPF manager only verified"
+automatic-2,compatible_two_export_batches,2,Four native members prepared; noop member retained but not called by /dev/zero
+automatic-2,incompatible_proposals_refused,6,Changed value;changed field;unknown Linux reference/lock/RCU;bad final batch member
+automatic-2,kernel_publications_for_refusals,0,No partial file view publication
+automatic-2,checked_private_calls,131080,Includes inherited file and worker; both process groups
+automatic-2,co_running_overlap_ns,3694063,Observed streaming spans overlap
+automatic-2,shared_file_position,0,Worker private version and hard-interrupt global entry use the same file state
+automatic-2,worker_private_results,7;9,Existing object operations survive clearing task selection
+automatic-2,worker_new_file_and_irq_global_results,0;0,Worker new file global; IRQ calls global entry while task selection is private
+source-checked,host_controls,11,Source analysis; no additional KVM credit
+shared-final,host_controls,17,Source analysis; no additional KVM credit
+strict-regression,host_controls,23,Source analysis; no additional KVM credit
+second-run,controller_exit,1,Workloads match but shared subreaper steals peer leaders; retained failed boot
+first-run,failure,controller_include,Host controller missing JSON include; no KVM credit
+source,failure,nonexistent_field,Initial f_version control failed compilation; corrected to actual f_flags
+build,failure,workload_indentation,Host warning refused before execution; retained
+scope,registry,session_only,Global baseline and all session versions retained until all owned processes drain; unrelated publishers are not discovered
+scope,native_source_trust,trusted_inputs,Framework derives reports from source IR supplied for the image-resident native bodies; not a body/source identity proof
+scope,Linux_lock_RCU_refcount_support,unresolved,Real additions refuse on unknown assembly or external callees; no general protocol inference claimed
+scope,net_RAM_and_per_call_cost,unmeasured,Previous global-fix and 3730-byte callee-copy accounting remain separate

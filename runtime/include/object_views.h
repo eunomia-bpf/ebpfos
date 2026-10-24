@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_OBJECT_VIEWS_H
+#define RT_OBJECT_VIEWS_H
+#include <linux/types.h>
+#ifndef RT_OBJECT_CAPACITY
+#define RT_OBJECT_CAPACITY 32
+#endif
+struct rt_object_source { __u32 native_function, replacement; };
+struct rt_object_request {
+ __u32 operation, count;
+ __u64 generation;
+ __s32 descriptor, result;
+ struct rt_object_source sources[RT_OBJECT_CAPACITY];
+};
+#endif
