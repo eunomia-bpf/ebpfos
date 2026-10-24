@@ -44,6 +44,21 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
         self.assertEqual(helper['symbols'], ['first', 'second'])
         self.assertEqual(transaction(self.prepared, ['helper'])['symbols'], ['first', 'second'])
 
+    def test_optimized_away_definition_is_selected_from_native_inline_ranges(self):
+        optimized = self.root/'optimized-source.bc'
+        subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c',
+                        self.root/'source.c', '-o', optimized], check=True)
+        inventory = json.loads(subprocess.check_output([
+            self.reader, optimized, self.root/'image']))
+        prepared = units(inventory)
+        helper, = [row for row in prepared if row['source_name'] == 'helper']
+        self.assertEqual(helper['origin'], 'dwarf_inline')
+        self.assertEqual(helper['native_definitions'], [])
+        self.assertEqual(helper['symbols'], ['first', 'second'])
+        self.assertEqual(transaction(prepared, ['helper'])['symbols'], ['first', 'second'])
+        self.assertEqual(transaction(prepared, [helper['function']])['symbols'], ['first', 'second'])
+        self.assertGreater(len(prepared), inventory['llvm_definitions'])
+
     def test_nested_inline_copy_is_a_unit(self):
         self.assertEqual(self.by_name['middle']['symbols'], ['first'])
 
@@ -188,6 +203,21 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
         same = [r for r in rows if r['source_name'] == 'same']
         self.assertEqual(len(same), 2)
         self.assertEqual({tuple(r['native_copies']) for r in same}, {('container1',), ('container2',)})
+        # Real optimized source no longer has either static definition. A
+        # bare C name is now ambiguous; each declaration remains selectable.
+        optimized = self.root/'locals-optimized.bc'
+        subprocess.run(['opt-18', '-passes=default<O2>', merged, '-o', optimized], check=True)
+        prepared = units(json.loads(subprocess.check_output([self.reader, optimized, image])))
+        same = [r for r in prepared if r['source_name'] == 'same']
+        self.assertEqual(len(same), 2)
+        self.assertTrue(all(r['origin'] == 'dwarf_inline' for r in same))
+        plan = transaction(prepared, ['same'])
+        self.assertEqual(plan['symbols'], [])
+        self.assertEqual(plan['refusals'][0]['reason'], 'ambiguous_source_function')
+        self.assertEqual(len(plan['refusals'][0]['candidates']), 2)
+        for row in same:
+            plan = transaction(prepared, [row['function']], reserve_entries=True)
+            self.assertEqual(plan['symbols'], row['native_copies'])
 
 
 if __name__ == '__main__':

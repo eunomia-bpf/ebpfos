@@ -172,12 +172,28 @@ int main(int argc,char **argv) {
    {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}});
  }
  json::Array functions;
+ std::set<Source> represented;
  for(auto &[name,key]:roots){
+  represented.insert(key);
   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
+   {"origin","llvm_definition"},
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])}});
  }
- outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},
+ // Optimized IR has already erased many always-inline/static definitions.
+ // Their final DWARF ranges still identify every surviving containing body.
+ // Keep source-qualified selectors so equal names in different declarations
+ // cannot silently select one another. The fixed LLVM census stays separate.
+ for(auto &[key,owners]:copies)if(known(key)&&!owners.empty()&&!represented.count(key)){
+  std::string selector="source:"+std::get<0>(key)+":"+
+   std::to_string(std::get<1>(key))+":"+std::get<2>(key);
+  functions.push_back(json::Object{{"function",selector},{"file",std::get<0>(key)},
+   {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
+   {"origin",definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
+   {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)}});
+ }
+ outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",2},
+  {"llvm_definitions",int64_t(roots.size())},
   {"functions",std::move(functions)},{"entries",std::move(entries)},
   {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
   {"ir_instructions_without_location",int64_t(missingLocations)},

@@ -1,0 +1,59 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a two-entry cut
+native_originals_relinked,2,functions,"cmdline_find_option, cmdline_find_option_bool; actual Linux source, not fixture entries"
+inline_only_functions_relinked,1,functions,myisspace has no LLVM definition or native body; both containing parsers switch together
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,myisspace source expression; every containing entry rebuilt automatically
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,240,entries,direct JMP targets and exact original restorations
+behavior_cases,253,cases,independent token oracle covers both original entries and all generations
+benchmark_calls,48234496,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,526902.5,ns,two original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,1713987.0,ns,same two Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,11861315.5,ns,same two Linux entries; alternating control order
+cmdline_find_option_call_p50_generation_0,69.2890396118164,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_call_p50_generation_1,93.65357208251953,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_call_p50_generation_2,88.55059814453125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_call_p50_generation_3,87.23945617675781,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_call_p50_generation_4,90.4795913696289,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_call_p50_generation_5,88.01530456542969,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_bool_call_p50_generation_0,69.2177734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_bool_call_p50_generation_1,29.783294677734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_bool_call_p50_generation_2,69.74765014648438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_bool_call_p50_generation_3,69.3982162475586,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_bool_call_p50_generation_4,69.3287124633789,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_bool_call_p50_generation_5,68.88130950927734,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+cmdline_find_option_unmodified_native_reference,69.95967102050781,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cmdline_find_option_bool_unmodified_native_reference,51.846923828125,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_large_fixture_transaction_functions,1024,functions,separate earlier 1024-entry fixture: native fixture; complete computed entry union
+prior_large_fixture_journal_switches,48,transactions,separate earlier 1024-entry fixture: all atomic; final original bytes restored
+prior_large_fixture_switch_p50,1290918.0,ns,"separate earlier 1024-entry fixture: kernel elapsed; stock batched text update, no extra stop_machine"
+prior_large_fixture_switch_max,1588518,ns,separate earlier 1024-entry fixture: observed sample maximum
+prior_large_fixture_call_p50_generation_0,11.995124816894531,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_1,13.418376922607422,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_2,13.467493057250977,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+inventory_image_functions,20965,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_source_functions,34065,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_source_units_blocked,10016,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_source_units_prepared,24049,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_llvm_definition_units,20965,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_llvm_definition_units_prepared,14918,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_dwarf_inline_units,13097,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_dwarf_inline_units_prepared,9131,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_dwarf_definition_units,3,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_dwarf_definition_units_prepared,0,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_inline_only_source_units,13097,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_units_with_inline_copies,15880,functions,canonical source/ELF preparation only; not an executed relinkability count
+inventory_maximum_unit_symbols,2203,count,canonical source/ELF preparation only; not an executed relinkability count
+inventory_blocked_members_discarded_text,6424,count,canonical source/ELF preparation only; not an executed relinkability count
+inventory_blocked_members_missing_entry,27415,count,canonical source/ELF preparation only; not an executed relinkability count
+inventory_inline_ranges,154893,count,canonical source/ELF preparation only; not an executed relinkability count
+inventory_unresolved_native_ranges,0,count,canonical source/ELF preparation only; not an executed relinkability count
+inventory_ir_instructions_without_location,57392,count,canonical source/ELF preparation only; not an executed relinkability count
+cumulative_originals_exercised,4,functions,union of lcm/lcm_not_zero and cmdline_find_option/cmdline_find_option_bool; out of 20965
+host_controls,33,controls,real LLVM/DWARF and native source extraction; host-regression.log
+prior_original_units_exact,20965,functions,"all original symbol sets, statuses and refusals equal prior canonical inventory"
+protected_source_effect_admission,0,guarantees,trusted native comparison; shared U source-effect containment and stock BPF admission not measured here
+initial_unit_refusals,1,attempts,refused before publication because old IR and rebuilt image supplied two source paths; rerun uses matching fresh object

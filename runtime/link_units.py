@@ -53,11 +53,23 @@ def units(inventory):
 def transaction(prepared, names, *, reserve_entries=False):
     """Union complete source units before any binding is opened or modified."""
     by_name = {row['function']: row for row in prepared}
+    by_source_name = defaultdict(list)
+    for row in prepared:
+        by_source_name[row['source_name']].append(row)
     requested = sorted(set(names))
     symbols = set()
     refused = []
     for name in requested:
         row = by_name.get(name)
+        if row is None:
+            candidates = by_source_name.get(name, [])
+            declarations = {(r['file'], r['line'], r['source_name']) for r in candidates}
+            if len(declarations) == 1:
+                row = candidates[0]
+            elif declarations:
+                refused.append(dict(function=name, reason='ambiguous_source_function',
+                                    candidates=sorted(r['function'] for r in candidates)))
+                continue
         if row is None:
             refused.append(dict(function=name, reason='unknown_source_function'))
         else:
@@ -129,9 +141,15 @@ def main(arguments=None):
     with (args.out/'coverage.csv').open('w') as output:
         writer = csv.writer(output, lineterminator='\n')
         writer.writerow(['metric', 'count'])
-        writer.writerow(['image_functions', len(prepared)])
+        writer.writerow(['image_functions', inventory.get('llvm_definitions', len(prepared))])
+        writer.writerow(['source_functions', len(prepared)])
         for name, count in sorted(counts.items()):
             writer.writerow(['source_units_' + name, count])
+        for origin in ['llvm_definition', 'dwarf_inline', 'dwarf_definition']:
+            rows = [row for row in prepared if row.get('origin', 'llvm_definition') == origin]
+            writer.writerow([origin + '_units', len(rows)])
+            writer.writerow([origin + '_units_prepared', sum(row['status'] == 'prepared' for row in rows)])
+        writer.writerow(['inline_only_source_units', sum(not row['native_definitions'] for row in prepared)])
         writer.writerow(['units_with_inline_copies', sum(set(row['symbols']) - set(row['native_definitions']) != set() for row in prepared)])
         writer.writerow(['maximum_unit_symbols', max((len(row['symbols']) for row in prepared), default=0)])
         for name, count in sorted(failures.items()):

@@ -43,17 +43,22 @@ def main(arguments=None):
     # to observe both original entries and to price real, unhoisted calls.
     fixtures = ROOT/'tests/native-source'
     probe = w/'probe'; probe.mkdir(exist_ok=True)
-    (probe/'probe.c').write_bytes((fixtures/'unit_probe.c').read_bytes())
+    (probe/'probe.c').write_bytes((fixtures/config.get('probe_source', 'unit_probe.c')).read_bytes())
     (probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\n')
     run('probe-module', ['make', '-s', '-C', source, 'O='+str(build), 'LLVM=-18',
         'PAHOLE='+str(a.pahole.resolve()), 'M='+str(probe), 'modules'])
-    run('workload', ['cc', '-static', '-O2', fixtures/'unit_workload.c', '-o', w/'unit-workload'])
+    run('workload', ['cc', '-static', '-O2', fixtures/config.get('workload_source', 'unit_workload.c'), '-o', w/'unit-workload'])
     from runtime.pipeline import guest
-    native_launch = ('/bin/busybox insmod /rt_unit_probe.ko || exit 1\n'
-        'RT_NATIVE_GENERATION=0 /bin/busybox taskset -c 0 /unit-workload > /output/native-source.csv\n'
+    baseline_files = {'rt_unit_probe.ko': probe/'rt_unit_probe.ko',
+                      'unit-workload': w/'unit-workload', 'unit-launch.sh': fixtures/'unit_workload.sh'}
+    if config.get('probe_symbols'):
+        (w/'probe-symbols').write_text(''.join(parameter+' '+symbol+'\n'
+            for parameter, symbol in config['probe_symbols'].items()))
+        baseline_files['probe-symbols'] = w/'probe-symbols'
+    native_launch = ('RT_NATIVE_GENERATION=0 /bin/busybox taskset -c 0 /bin/busybox sh /unit-launch.sh > /output/native-source.csv\n'
         'echo $? > /output/controller.rc\n')
     guest(w/'native', out/'native', build/'arch/x86/boot/bzImage',
-        {'rt_unit_probe.ko': probe/'rt_unit_probe.ko', 'unit-workload': w/'unit-workload'},
+        baseline_files,
         native_launch, 'native-source', memory_mib=2048,
         timeout_seconds=config.get('timeout_seconds',180))
     original = (source/config['translation_unit']).read_text()
@@ -84,6 +89,8 @@ def main(arguments=None):
     initial = compile_versions('rt_linux_unit', versions[:2])
     files = ['--file', 'unit-workload='+str(w/'unit-workload'),
              '--file', 'rt_unit_probe.ko='+str(probe/'rt_unit_probe.ko')]
+    if config.get('probe_symbols'):
+        files += ['--file', 'probe-symbols='+str(w/'probe-symbols')]
     generations = []
     for index, version in enumerate(versions[2:], 3):
         name = 'rt_linux_unit_'+str(index)
@@ -103,7 +110,7 @@ def main(arguments=None):
         str(config.get('timeout_seconds',180)), *files])
     if a.csv:
         from runtime.native_report import linux_units_report
-        linux_units_report(out/'run', a.csv)
+        linux_units_report(out/'run', a.csv, oracle=config.get('oracle', 'lcm'))
 
 
 if __name__ == '__main__':

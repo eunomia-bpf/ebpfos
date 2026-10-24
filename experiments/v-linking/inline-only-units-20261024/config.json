@@ -1,0 +1,31 @@
+{
+  "functions": [
+    "myisspace"
+  ],
+  "translation_unit": "arch/x86/lib/cmdline.c",
+  "before": "return c <= ' ';",
+  "after": "return c <= ' ' || c == {value};",
+  "values": [
+    124,
+    58,
+    59,
+    64,
+    35
+  ],
+  "rounds": 4,
+  "oracle": "cmdline",
+  "probe_source": "cmdline_probe.c",
+  "workload_source": "cmdline_workload.c",
+  "probe_symbols": {
+    "bool_address": "cmdline_find_option_bool",
+    "option_address": "cmdline_find_option"
+  },
+  "raw": "results/v-inline-coverage-20261024",
+  "driver": "python3 tools/rt.py check-native-unit",
+  "scope": "global trusted-native comparison; changed delimiter predicate; no protected source-effect admission claim",
+  "final_run": "check02",
+  "unit_ir": "image-build/objects/arch/x86/lib/cmdline.o",
+  "canonical_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "canonical_image": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux",
+  "scratch_cap_bytes": 40000000000
+}

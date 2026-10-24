@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the Linux-source native journal KVM controls and amortized costs."""
-import argparse,csv,gzip,io,json,math,statistics,sys
+import argparse,csv,gzip,io,json,math,re,statistics,sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -11,7 +11,8 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  args=parser.parse_args(arguments[1:]);return linux_units_report(args.raw,args.csv,args.large_csv,args.task_csv)
+  parser.add_argument('--oracle',choices=['lcm','cmdline'],default='lcm')
+  args=parser.parse_args(arguments[1:]);return linux_units_report(args.raw,args.csv,args.large_csv,args.task_csv,oracle=args.oracle)
  if arguments[:1]==['units']:
   parser=argparse.ArgumentParser(description='Check complete native source-unit transactions in KVM')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
@@ -94,7 +95,22 @@ def main(arguments=None):
   writer=csv.writer(stream,lineterminator='\n');writer.writerow(['metric','value','unit','scope']);writer.writerows(result)
  print(json.dumps(dict(calls=calls_total,cost_p50={g:statistics.median(v) for g,v in costs.items()},switch_p50_ns=statistics.median(times),retirement_attempts=len(retired))))
 
-def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None):
+CMDLINE_INPUTS = ['quiet colour=blue', 'other quiet colour=blue tail',
+ 'other|quiet|colour=blue|tail', 'other:quiet:colour=blue:tail',
+ 'other;quiet;colour=blue;tail', 'other@quiet@colour=blue@tail',
+ 'other#quiet#colour=blue#tail', 'quietly colour=',
+ 'x colour=first colour=last', 'x colour=longvalue tail', '']
+
+def cmdline_expected(index,generation):
+ delimiters='\x01-\x20'+(re.escape('|:;@#'[generation-1]) if generation else '')
+ boolean,length,buffer=0,-1,''
+ for match in re.finditer('[^'+delimiters+']+',CMDLINE_INPUTS[index]):
+  word=match.group()
+  if word=='quiet' and not boolean:boolean=match.start()+1
+  if word.startswith('colour='):length,buffer=len(word)-7,word[7:14]
+ return boolean,length,buffer
+
+def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,oracle='lcm'):
  root=Path(raw_directory)
  def raw(name):return gzip.decompress((root/'native-link'/(name+'.gz')).read_bytes()).decode()
  assert raw('controller.rc').strip()=='0'
@@ -102,7 +118,15 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None):
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert plan['functions']==['lcm'] and plan['symbols']==['lcm','lcm_not_zero']
+ assert oracle in ['lcm','cmdline']
+ cmdline=oracle=='cmdline'
+ source_names=['myisspace'] if cmdline else ['lcm']
+ symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['lcm','lcm_not_zero']
+ assert plan['functions']==source_names and plan['symbols']==symbols
+ if cmdline:
+  units=json.loads(gzip.decompress((root.parent/'units/units.json.gz').read_bytes()))
+  unit,=[row for row in units if row['source_name']=='myisspace']
+  assert unit['origin']=='dwarf_inline' and not unit['native_definitions'] and unit['symbols']==symbols
  baseline={r['function']:r['actual'] for r in checks if int(r['round'])==-1}
  assert set(baseline)==set(plan['symbols'])
  for row in checks:
@@ -130,12 +154,17 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None):
   observed=0
   for fields in csv.reader(io.StringIO(raw('workload'+str(window)+'.stdout'))):
    if fields[0]=='case':
-    a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
-    assert actual==expected and nonzero==(expected or b or a)
+    if cmdline:
+     index,boolean,length=map(int,fields[1:4]);assert (boolean,length,fields[4])==cmdline_expected(index,generation)
+    else:
+     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
+     assert actual==expected and nonzero==(expected or b or a)
     cases+=1
    else:
-    assert fields[0]=='cost' and fields[1] in ['lcm','lcm_not_zero']
-    sample,count,ns,total=map(int,fields[2:]);assert count==65536 and total==(24+generation)*count and ns>0
+    assert fields[0]=='cost' and fields[1] in symbols
+    sample,count,ns,total=map(int,fields[2:])
+    expected=cmdline_expected(2,generation)[fields[1]=='cmdline_find_option'] if cmdline else 24+generation
+    assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
     costs[(fields[1],generation)].append(ns/count);observed+=1;calls+=count
   assert observed==32
  assert set(generations)=={0,1,2,3,4,5}
@@ -146,24 +175,31 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None):
  references=defaultdict(list);native_cases=0
  for fields in csv.reader(io.StringIO(native_raw('native-source.csv'))):
   if fields[0]=='case':
-   a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
-   assert actual==expected and nonzero==(expected or b or a);native_cases+=1
+   if cmdline:
+    index,boolean,length=map(int,fields[1:4]);assert (boolean,length,fields[4])==cmdline_expected(index,0)
+   else:
+    a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
+    assert actual==expected and nonzero==(expected or b or a)
+   native_cases+=1
   else:
-   assert fields[0]=='cost' and fields[1] in ['lcm','lcm_not_zero']
-   sample,count,ns,total=map(int,fields[2:]);assert count==65536 and total==24*count and ns>0
+   assert fields[0]=='cost' and fields[1] in symbols
+   sample,count,ns,total=map(int,fields[2:])
+   expected=cmdline_expected(2,0)[fields[1]=='cmdline_find_option'] if cmdline else 24
+   assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
    references[fields[1]].append(ns/count)
- assert native_cases==8 and all(len(references[name])==16 for name in ['lcm','lcm_not_zero'])
+ assert native_cases==(11 if cmdline else 8) and all(len(references[name])==16 for name in symbols)
  rows=[]
  def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])
  add('canonical_image_functions',20965,'functions','fixed denominator; current test is a two-entry cut')
- add('native_originals_relinked',len(baseline),'functions','lcm and lcm_not_zero; actual Linux source, not fixture entries')
+ add('native_originals_relinked',len(baseline),'functions',', '.join(symbols)+'; actual Linux source, not fixture entries')
+ if cmdline:add('inline_only_functions_relinked',1,'functions','myisspace has no LLVM definition or native body; both containing parsers switch together')
  add('whole_image_relinkable','','functions','unmeasured outside this executed source unit')
- add('changed_source_functions',1,'functions','lcm source expression; caller containing its inline copy rebuilt automatically')
+ add('changed_source_functions',1,'functions',source_names[0]+' source expression; every containing entry rebuilt automatically')
  add('native_source_generations',5,'generations','source changes compiled by saved Kbuild recipe; trusted ordinary modules')
  add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
  add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
  add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
- add('behavior_cases',cases,'cases','independent arithmetic oracle covers both original entries and all generations')
+ add('behavior_cases',cases,'cases','independent '+('token' if cmdline else 'arithmetic')+' oracle covers both original entries and all generations')
  add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
  initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
  add('unit_switch_p50',statistics.median(initial),'ns','two original Linux entries; atomic source-unit publication and restoration')
