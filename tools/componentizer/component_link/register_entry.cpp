@@ -113,7 +113,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    if(!native || !btf_is_ptr(native) || plan.widths[slot]!=64 || !plan.flags[slot].empty())return "packet_address_descriptor";
    addressWords[n]=true;
   }
- SmallVector<bool,5> opaque(count,false),fieldWords(count,false);
+ SmallVector<bool,5> opaque(count,false),fieldWords(count,false),transportPrefix(count,false);
  for(unsigned i=0;i<=count;++i)
   if(!ebpfos::objectParameterLayout(types,i?btf_params(prototype)[i-1].type:prototype->type,
       dyn_cast_or_null<DIType>(logical->getTypeArray()[i]))) {
@@ -129,6 +129,15 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    // same nominal address rule as entry-abi; the register-type and argument
    // contract checks below still reject used words and additional tags.
    if(unusedAddress)continue;
+   // A retained register can forward an incomplete nominal pointer while
+   // other arguments use a private packet. Apply the same closed address
+   // transport audit as an ordinary entry, then recheck after inlining.
+   if(position!=plan.registers.end() &&
+       ebpfos::component_link::nativePointerTransportLayout(types,
+         btf_params(prototype)[i-1].type,dyn_cast_or_null<DIType>(logical->getTypeArray()[i]),
+         *source.getArg(position-plan.registers.begin()))) {
+    transportPrefix[i-1]=true;continue;
+   }
    // A packed native pointer may retain only scalar field reads. Rebuild it
    // as address bits, then audit every use after packet inlining below. The
    // ordinary verifier still sees an integer, never a new object capability.
@@ -308,6 +317,14 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   ++fieldCount;
  }
  row["address_field_layout_formals"]=int(fieldCount);
+ unsigned transports=0;
+ for(unsigned i=0;i<count;++i)if(transportPrefix[i]) {
+  if(!ebpfos::component_link::nativePointerTransportLayout(types,btf_params(prototype)[i].type,
+      dyn_cast_or_null<DIType>(logical->getTypeArray()[i+1]),*entry->getArg(i)))
+   return "pointer_transport_access";
+  ++transports;
+ }
+ if(transports)row["pointer_transport_formals"]=int(transports);
  unsigned slots=0;
  for(auto &instruction:instructions(entry))if(isa<AllocaInst>(instruction)&&instruction.getName().starts_with(frameName))++slots;
  // Synchronous callbacks or opaque readonly consumers can keep the private
@@ -381,6 +398,9 @@ struct NativeRegisterArguments : PassInfoMixin<NativeRegisterArguments> {
    if(status=="registers_restored") {
     status=restore(*module.getFunction(name),types,row);
     if(status!="registers_restored")report_fatal_error("native register restoration diverged from its checked draft");
+    auto *entry=module.getFunction(name);
+    row["native_pointees_restored"]=int(component_link::restoreNativePointees(*entry,types));
+    row["native_probe_address_words"]=int(component_link::lowerNativeProbeAddresses(*entry,types));
     ++restored;
    }
    row["status"]=status;report.push_back(std::move(row));
