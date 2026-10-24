@@ -284,6 +284,23 @@ class Results(unittest.TestCase):
             self.assertFalse(run.recover_preparation(folder,row))
             self.assertFalse(damaged.exists())
             self.assertEqual(row['verification'],'pending')
+            # Completed preparation logs may be packed to reclaim small-file
+            # allocation before the final table is serialized.
+            (logs/'driver.gz').write_bytes(b'')
+            dependency=folder/'link/4'; dependency.mkdir()
+            refusal=gzip.compress(b'{"rc":1}\nmissing compiled callee body\n')
+            (dependency/'compiled-dependencies.gz').write_bytes(refusal)
+            from retention import bundle_raw, RawDirectory
+            bundle_raw(folder/'link')
+            with RawDirectory(folder/'link') as saved:
+                self.assertEqual(saved.read('2/driver.gz'),b'')
+                self.assertEqual(saved.read('4/compiled-dependencies.gz'),refusal)
+            recovered=[dict(id=i,compiled=True,verification='pending') for i in [2,3,4]]
+            self.assertEqual(run.recover_preparations(folder,recovered),2)
+            self.assertEqual([r['verification'] for r in recovered],['link_failure','pending','link_failure'])
+            self.assertEqual(recovered[0]['verifier_class'],'linked_types')
+            self.assertEqual(recovered[2]['verifier_class'],'component_link')
+            self.assertIn('missing compiled callee',recovered[2]['verifier_message'])
 
     def test_preparation_retry_preserves_killed_logs_and_keeps_compiler_failures(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,156 @@
+kind,copy,pack,jobs,reference_ns,selected_ns,realized_savings_ns,gain_percent,scope,native,paired_jobs,ratio_means,paired_ratio_median,paired_ratio_p95,audit_job_ns,balance_after_observed_audits_ns,balance_after_audits_and_history_ns,observed_jobs,charged_ns,first_observed_prefix_with_all_later_balances_nonnegative,final_balance_ns,performance,reuse_keep,history_keep,original_wins,unchanged_wins,unchanged_gain_percent,original_median_ns,unchanged_median_ns,proposal_median_ns,projected_credit_ns,decision_reuse_fee_ns,decision_history_fee_ns,qualification_actual_ns,future_selected_jobs,future_overhead_ns,accounted_reuse_net_ns,future_ratio_native,future_ratio_zlib,arm,ratio,method,blocks,stage,role,phase,mean_ns,median_ns,compiled_requests,metric,value
+observed_pack_benefit,1,uniform,4096,133201995150,103350164520,29851830630,22.41094857204171,matched executed future jobs;forced component difference before episode costs,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_pack_benefit,1,source,2048,48787343120,44826717940,3960625180,8.118140744533331,matched executed future jobs;forced component difference before episode costs,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_pack_benefit,1,delta,2048,27727720980,25834349230,1893371750,6.828443460483779,matched executed future jobs;forced component difference before episode costs,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,all,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,512,1.021134286237386,1.0221100695105063,1.0652057491972844,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,uniform,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,256,1.0307437412369826,1.0325364500342917,1.07676719142933,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,source,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,128,1.0130231569936807,1.013440595375695,1.0394337864353984,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,delta,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,128,0.9975249823687332,1.0046844000790478,1.0385978683370167,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,all,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,512,1.2802489312079648,1.2810849366807615,1.4310810741282984,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,uniform,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,256,1.3980456390248015,1.3951397031180361,1.4498887111616814,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,source,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,128,1.1373413967707482,1.138112861639142,1.1731792276908248,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,1,delta,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,128,1.1421751858532907,1.1435320179249422,1.2051835365292163,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_audit_ledger,1,,,,,,,,,,,,,228876422260,-239094382470,-40230748419573,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_reuse_recovery,1,,,,,,,observed prefixes; all qualification/rollout overhead charged upfront; no horizon forecast,,,,,,,,,8192,45923787770,none_observed,-10217960210,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qualification_decision,1,,,,,35705827560,18.399054555915896,,,,,,,,,,,,,,1,1,0,28,29,21.502977828402358,30588800,31798340,24960750,46104985600,21511229172,40013165266275,21516945525,8192,24406842245,-10217960210,1.0221100695105063,1.2810849366807615,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,native-source,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,1.2249142327786853,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,native-zlib,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,1.56241044200707,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,native-source,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,1.231992459167711,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,native-zlib,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,1.7489924157538526,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,native-source,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,1.0201012648538814,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,native-zlib,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,1.3627895632830276,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+qualification_pack,1,uniform,,,,,,,,,,,,,,,,,,,,,,16,16,,,,,,,,,,,,,,,,,16,,,,,,,,
+qualification_pack,1,source,,,,,,,,,,,,,,,,,,,,,,7,7,,,,,,,,,,,,,,,,,8,,,,,,,,
+qualification_pack,1,delta,,,,,,,,,,,,,,,,,,,,,,5,6,,,,,,,,,,,,,,,,,8,,,,,,,,
+workload_price,1,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,base,31096330.625,31085905.0,10272,,
+workload_price,1,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,base,23638180.0,23240015.0,2072,,
+workload_price,1,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,base,18978378.75,13559175.0,2000,,
+workload_price,1,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,proposal,25268099.375,25210575.0,10272,,
+workload_price,1,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,proposal,25346897.5,21794265.0,2072,,
+workload_price,1,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,proposal,12696708.75,12595060.0,2000,,
+workload_price,1,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,unchanged,32500243.75,32468820.0,10272,,
+workload_price,1,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,unchanged,23716251.25,23712255.0,2072,,
+workload_price,1,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,unchanged,14928971.25,13408480.0,2000,,
+workload_price,1,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,base,24848607.5,24333985.0,0,,
+workload_price,1,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,base,21729098.75,21725670.0,0,,
+workload_price,1,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,base,13205057.5,12774280.0,0,,
+workload_price,1,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,builtin,18129967.5,18147640.0,0,,
+workload_price,1,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,builtin,19400565.0,19413770.0,0,,
+workload_price,1,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,builtin,14554752.5,10833575.0,0,,
+workload_price,1,uniform,256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,base,24551532.96875,24285095.0,0,,
+workload_price,1,source,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,base,21599289.453125,21517040.0,0,,
+workload_price,1,delta,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,base,12565346.09375,12393215.0,0,,
+workload_price,1,uniform,256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,builtin,18101225.1953125,17960585.0,0,,
+workload_price,1,source,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,builtin,19238357.5,19103565.0,0,,
+workload_price,1,delta,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,builtin,10974014.140625,10823215.0,0,,
+workload_price,1,uniform,4096,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,reference,base,32520018.34716797,32199265.0,2629632,,
+workload_price,1,source,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,reference,base,23821944.8828125,23622815.0,530432,,
+workload_price,1,delta,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,reference,base,13538926.259765625,13385585.0,512000,,
+workload_price,1,uniform,4096,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,selected,proposal,25231973.759765625,24984725.0,2629632,,
+workload_price,1,source,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,selected,proposal,21888045.869140625,21750385.0,530432,,
+workload_price,1,delta,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,selected,proposal,12614428.334960938,12492445.0,512000,,
+observed_pack_benefit,2,uniform,4096,128569204610,100500741620,28068462990,21.831404398232436,matched executed future jobs;forced component difference before episode costs,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_pack_benefit,2,source,2048,47722256680,44097389230,3624867450,7.595758671486196,matched executed future jobs;forced component difference before episode costs,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_pack_benefit,2,delta,2048,27209321280,25446211130,1763110150,6.479802020258263,matched executed future jobs;forced component difference before episode costs,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,all,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,512,1.0080069332782688,1.009412228754826,1.0372710636281601,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,uniform,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,256,1.015588285325816,1.014881237432557,1.0420516375267772,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,source,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,128,1.0011823389421306,1.004978132996842,1.021660362030972,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,delta,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-source,128,0.9904484588567203,0.9932470549142972,1.0407198679267324,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,all,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,512,1.2676565748645676,1.2423781976521966,1.3972832191924989,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,uniform,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,256,1.3705946398812272,1.3691796779180616,1.4085152577006887,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,source,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,128,1.1303787357026411,1.1315264385983403,1.1609321200196754,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+future_native_comparison,2,delta,,,,,,paired audit blocks;pack populations kept separate;not individual-request bounds,native-zlib,128,1.1667393351152435,1.1683859742464113,1.2133068407503096,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_audit_ledger,2,,,,,,,,,,,,,222385923170,-231738572042,-40223392609145,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+observed_reuse_recovery,2,,,,,,,observed prefixes; all qualification/rollout overhead charged upfront; no horizon forecast,,,,,,,,,8192,42809089462,none_observed,-9352648872,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qualification_decision,2,,,,,33456440590,21.392943924892126,,,,,,,,,,,,,,1,1,0,30,25,18.12027556696506,31470470,30212620,24738010,44848005120,21458744252,40013112781355,21461794058,8192,21347295404,-9352648872,1.009412228754826,1.2423781976521966,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,native-source,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,1.2141957143627882,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,native-zlib,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,1.52078127306055,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,native-source,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,1.1785880344327704,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,native-zlib,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,1.4860131231360314,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,native-source,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,1.0364588946056168,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,native-zlib,32,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,1.30448551020175,median of 32 paired calibration job ratios; premeasured mixed packs,,,,,,,,,
+qualification_pack,2,uniform,,,,,,,,,,,,,,,,,,,,,,15,15,,,,,,,,,,,,,,,,,16,,,,,,,,
+qualification_pack,2,source,,,,,,,,,,,,,,,,,,,,,,8,6,,,,,,,,,,,,,,,,,8,,,,,,,,
+qualification_pack,2,delta,,,,,,,,,,,,,,,,,,,,,,7,4,,,,,,,,,,,,,,,,,8,,,,,,,,
+workload_price,2,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,base,32059980.625,32029155.0,10272,,
+workload_price,2,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,base,23479430.0,23434030.0,2072,,
+workload_price,2,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,base,13459365.0,13414325.0,2000,,
+workload_price,2,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,proposal,26189302.5,25262285.0,10272,,
+workload_price,2,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,proposal,21706677.5,21731780.0,2072,,
+workload_price,2,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,proposal,12567082.5,12475440.0,2000,,
+workload_price,2,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,unchanged,30684625.0,30693385.0,10272,,
+workload_price,2,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,unchanged,23096425.0,23025075.0,2072,,
+workload_price,2,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,calibration,unchanged,13347546.25,13341470.0,2000,,
+workload_price,2,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,base,24142293.75,24132550.0,0,,
+workload_price,2,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,base,21456000.0,21394335.0,0,,
+workload_price,2,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,base,13909130.0,12420675.0,0,,
+workload_price,2,uniform,16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,builtin,17875952.5,17859875.0,0,,
+workload_price,2,source,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,builtin,19719111.25,19018650.0,0,,
+workload_price,2,delta,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,oracle,builtin,10708375.0,10577100.0,0,,
+workload_price,2,uniform,256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,base,24118900.625,24027435.0,0,,
+workload_price,2,source,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,base,21463877.421875,21448015.0,0,,
+workload_price,2,delta,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,base,12485452.421875,12411550.0,0,,
+workload_price,2,uniform,256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,builtin,17871712.1875,17829410.0,0,,
+workload_price,2,source,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,builtin,19010668.125,18942650.0,0,,
+workload_price,2,delta,128,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,oracle,builtin,10598937.34375,10532500.0,0,,
+workload_price,2,uniform,4096,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,reference,base,31388965.96923828,31258925.0,2629632,,
+workload_price,2,source,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,reference,base,23301883.14453125,23272460.0,530432,,
+workload_price,2,delta,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,reference,base,13285801.40625,13203475.0,512000,,
+workload_price,2,uniform,4096,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,selected,proposal,24536313.872070312,24459915.0,2629632,,
+workload_price,2,source,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,selected,proposal,21531928.334960938,21489490.0,530432,,
+workload_price,2,delta,2048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,selected,proposal,12424907.778320312,12341625.0,512000,,
+retained_pack,,uniform,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,requested_objects,32
+retained_pack,,uniform,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,distinct_objects,32
+retained_pack,,uniform,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,source_bytes,2097152
+retained_pack,,uniform,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pack_bytes,2098112
+retained_pack,,uniform,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,index_bytes,1968
+retained_pack,,uniform,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,expected_hash,dac61eca06848f9d37dfa9de2c8a184089bb1091
+retained_pack,,source,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,requested_objects,32
+retained_pack,,source,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,distinct_objects,32
+retained_pack,,source,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,source_bytes,2097152
+retained_pack,,source,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pack_bytes,531772
+retained_pack,,source,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,index_bytes,1968
+retained_pack,,source,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,expected_hash,ad914cf39f93dd000fbe98a6034d855fda707fc2
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,seed,6290196368977051955
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,requested_objects,32
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,distinct_objects,32
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base_bytes,262144
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,source_bytes,2099328
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pack_bytes,263371
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,index_bytes,1968
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,expected_hash,069e2aff242080fb5384c8e462520e0f0d61f926
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration_expected_hash,dac61eca06848f9d37dfa9de2c8a184089bb1091
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,delta_objects,28
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,full_objects,4
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,max_delta_depth,1
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pack_window,10
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pack_depth_limit,50
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,transport_slot,uniform
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future_distribution,four random bases with eight append-only revisions each
+retained_pack,,delta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,stored_delta_and_full_bytes,262864
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,actual_KVM_attempts,4
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,checked_Git_jobs,35136
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CRC_boundaries,480
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,compiled_requests,14774320
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,compiled_CRC_API_calls,15829040
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_calibration_jobs,64
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_future_jobs,16384
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,prior_runs,['/workspaces/repository/results/wk-git-crc-mixed-reuse-20261021-01']
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,selected_before_run_ns,1792622177683235094
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,source_run,/workspaces/repository/results/wk-git-crc-frozen-refresh-20261021-01
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,fixtures,/workspaces/repository/results/wk-git-crc-mixed-concurrent-20261021-01
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cases,['mixed']
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,copies,2
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,blocks,32
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future_jobs,8192
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,minimum_gain_percent,5
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,minimum_wins,24
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,historical_charge_ns,39991654037103
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,history_scope,maximum prior recorded charged authoring prefix; retained unchanged and added to current reuse fee; inherited omissions remain
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,reuse_scope,"shared host preparation plus this episode calibration/selection and future wall outside all timed jobs; includes guest setup, loading, publication, output checking and teardown; future reference/native audit job time is reported separately, not charged as production work"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,exclusions,"earlier research trials are separate; candidate creation is pre-existing and retained in history ledger; research harness construction, report writing and money/token billing remain unpriced; accounted reuse net is not full agent net"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,scope,"retained three premeasured packs; new50percent uniform/25percent source/25percent delta qualification episode; unchanged candidate,5percent/24of32 and8192-job cost rule; new harness/reporting/billing unpriced; historical authoring unpaid"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,orders,resident calibration with six variant permutations and reversed copy2 allocation/order; future pairs alternate; every16th native audit; pack schedule rotates each16 jobs
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,mix_slots,"['uniform', 'uniform', 'source', 'delta']"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,routing,slots[(block+block/16)%4]; same pack per block across all arms; every16th native audit balances50/25/25
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,current_prefix_ns,0

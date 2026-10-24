@@ -1,0 +1,30 @@
+kind,copy,mode,metric,value_ns,value,credited_future_jobs,diagnostic_production_jobs,method
+guest_interval,1,control,,495317403230,,0,4096,"actual full host interval, including boot/checks/transport/teardown"
+guest_interval,1,agent,,415714308375,,4096,0,"actual full host interval, including boot/checks/transport/teardown"
+guest_interval,1,native,,185636803423,,0,4096,"actual full host interval, including boot/checks/transport/teardown"
+guest_interval,2,control,,486357480238,,0,4096,"actual full host interval, including boot/checks/transport/teardown"
+guest_interval,2,agent,,417298608621,,4096,0,"actual full host interval, including boot/checks/transport/teardown"
+guest_interval,2,native,,173244639019,,0,4096,"actual full host interval, including boot/checks/transport/teardown"
+accounting,,,shared_preparation_ns,2651004158,,,,
+accounting,,,agent_extra_preparation_ns,1156412427,,,,
+accounting,,,complete_guest_intervals_ns,2173569242906,,,,
+accounting,,,observer_remainder_ns,3044826940,,,,
+accounting,,,complete_evaluation_ns,2180421486431,,,,
+accounting,,,two_unchanged_futures_reference_ns,984325887626,,,,
+accounting,,,agent_interval_subtotal_ns,839865160521,,,,
+accounting,,,diagnostic_guest_intervals_ns,1340556325910,,,,
+accounting,,,reference_minus_agent_subtotal_ns,144460727105,,,,
+accounting,,,reference_minus_complete_evaluation_ns,-1196095598805,,,,
+accounting,,,recorded_prior_prefix_ns,2191435724034,,,,
+accounting,,,reference_minus_evaluation_and_prefix_ns,-3387531322839,,,,
+standalone_comparison,1,,,75401855488,,,,unchanged source result; one shared preparation and full observer remainder per standalone comparison
+standalone_comparison,2,,,64857632250,,,,unchanged source result; one shared preparation and full observer remainder per standalone comparison
+count,,,source_KVM_guests,,6,,,
+count,,,source_retained_proposals,,2,,,
+count,,,source_checked_digests,,27392,,,
+count,,,credited_future_jobs,,8192,,,
+count,,,diagnostic_production_jobs,,16384,,,
+count,,,new_KVM_boots,,0,,,
+count,,,new_agent_decisions,,0,,,
+count,,,new_savings_credit_ns,,0,,,
+count,,,raw_snapshot_files,,22,,,

@@ -1,9 +1,11 @@
 """Resume the actual saved compiler recipe, rather than today's pass wiring."""
 import gzip
+import io
 import json
 from pathlib import Path
 import shutil
 from datetime import datetime, timezone
+from zipfile import ZipFile, ZIP_STORED
 
 
 def codegen_flags(cpu="v4"):
@@ -72,19 +74,39 @@ def discard_changed_preparations(run, stages):
     """Keep raw evidence and retry loads prepared with a different pass list."""
     expected = {stage:(plugins,passes) for stage,plugins,passes in stages}
     affected = set()
-    for stage, recipe in expected.items():
-        for path in (run/'link').glob('*/'+stage+'.gz'):
+    from retention import RawDirectory
+    with RawDirectory(run/'link') as raw:
+        names = {str(path.relative_to(run/'link')) for stage in expected
+                 for path in (run/'link').glob('*/'+stage+'.gz')}
+        if raw.archive is not None: names.update(raw.archive.namelist())
+        for name in names:
+            index, separator, leaf = name.partition('/')
+            stage = leaf.removesuffix('.gz')
+            if not separator or stage not in expected: continue
             try:
-                with gzip.open(path,'rt') as stream: command = json.loads(stream.readline())
+                with gzip.open(io.BytesIO(raw.read(name)),'rt') as stream: command = json.loads(stream.readline())
             except (OSError,EOFError,ValueError): continue
-            if command_recipe(command['argv']) != recipe:
-                affected.add(path.parent.name)
+            if command_recipe(command['argv']) != expected[stage]: affected.add(index)
     if not affected: return []
     partial = run/('interrupted-load-preparation-'+datetime.now(timezone.utc).strftime('%H%M%S%f'))
     (partial/'link').mkdir(parents=True)
     (partial/'load-objects').mkdir()
+    packed = run/'link.zip'
+    if packed.exists():
+        temporary = run/'link.zip.tmp'
+        try:
+            with ZipFile(packed) as source, ZipFile(temporary,'w',compression=ZIP_STORED) as kept:
+                for member in source.infolist():
+                    if member.filename.partition('/')[0] not in affected:
+                        kept.writestr(member,source.read(member))
+            with ZipFile(temporary) as kept:
+                if kept.testzip() is not None: raise RuntimeError('preparation log bundle CRC failure')
+            packed.rename(partial/'link.zip'); temporary.rename(packed)
+        finally:
+            temporary.unlink(missing_ok=True)
     for index in sorted(affected):
-        shutil.move(str(run/'link'/index),str(partial/'link'/index))
+        if (run/'link'/index).exists():
+            shutil.move(str(run/'link'/index),str(partial/'link'/index))
         obj = run/'load-objects'/(index+'.o.gz')
         if obj.exists(): shutil.move(str(obj),str(partial/'load-objects'/obj.name))
     with gzip.open(partial/'recipe-recovery.json.gz','wt') as stream:

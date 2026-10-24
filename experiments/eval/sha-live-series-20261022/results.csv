@@ -1,0 +1,35 @@
+kind,case,copy,input_bytes,future_jobs,keep,performance,original_wins,unchanged_wins,projected_credit_ns,local_fee_ns,control_ns,agent_ns,native_ns,unchanged_minus_agent_ns,agent_over_native,production_CPU_ratio,production_wall_ratio,published_owners,proposal_production_jobs,scope,completed_ns,unchanged_reference_ns,reference_minus_evaluation_ns,prior_execution_ns,elapsed_ns,KVM_attempts,checked_digests,diagnostic_production_jobs,metric,value
+decision,large,1,67108864,4096,1,1,31,31,168356843520,96329313068,497968407388,422566551900,188287807581,75401855488,2.244258708669785,1.9446155353127956,1.8422345589201303,8,4096,"standalone mode cost includes full source observer remainder; shared preparation once per comparison; distinct cases/copies, not additive series profit",,,,,,,,,,
+decision,large,2,67108864,4096,1,1,30,30,160886947840,96925552175,489008484396,424150852146,175895643177,64857632250,2.4113778174663834,2.0089185936309377,1.9988914727583504,8,4096,"standalone mode cost includes full source observer remainder; shared preparation once per comparison; distinct cases/copies, not additive series profit",,,,,,,,,,
+trial,large,,,,,,,,,,,,,,,,,,,two observed unchanged futures plus shared preparation once; all six source guests charged; prior history overlaps other rows,2180421486431,984325887626,-1196095598805,2191435724034,,,,,,
+decision,small,1,1048576,4096,0,1,28,27,2044383232,20905151704,36713571289,48433897039,27685880684,-11720325750,1.7494078513092244,1.9818697034239714,1.6012489699246635,0,0,"standalone mode cost includes full source observer remainder; shared preparation once per comparison; distinct cases/copies, not additive series profit",,,,,,,,,,
+decision,small,2,1048576,4096,0,1,32,31,2045263872,19646877365,35666739341,45906527863,26180588150,-10239788522,1.7534567061664732,2.077415619660426,1.8626345275340142,0,0,"standalone mode cost includes full source observer remainder; shared preparation once per comparison; distinct cases/copies, not additive series profit",,,,,,,,,,
+trial,small,,,,,,,,,,,,,,,,,,,two observed unchanged futures plus shared preparation once; all six source guests charged; prior history overlaps other rows,205035255898,69904077278,-135131178620,4446876232395,,,,,,
+setup_attempt,small,,,,,,,,,,,,,,,,,,,"failed trial, retained completed guest work is diagnostic; no new decision or future credit",,,,,75019021930,2,5376,4096,,
+decision,reuse,1,1048576,65536,0,0,24,22,22537699328,20471535115,257290507599,286268724317,179326100691,-28978216718,1.5963583840495965,1.9703120232854798,1.6359061177269418,0,0,"standalone mode cost includes full source observer remainder; shared preparation once per comparison; distinct cases/copies, not additive series profit",,,,,,,,,,
+decision,reuse,2,1048576,65536,1,1,28,26,36793942016,20288558272,332347932052,294851441879,165364692354,37496490173,1.7830374651428296,1.8502515660614611,1.8180002963528565,8,65536,"standalone mode cost includes full source observer remainder; shared preparation once per comparison; distinct cases/copies, not additive series profit",,,,,,,,,,
+trial,reuse,,,,,,,,,,,,,,,,,,,two observed unchanged futures plus shared preparation once; all six source guests charged; prior history overlaps other rows,1490426727474,587087947562,-903338779912,4671916171474,,,,,,
+setup_attempt,reuse,,,,,,,,,,,,,,,,,,,"failed trial, retained completed guest work is diagnostic; no new decision or future credit",,,,,20004683181,1,0,0,,
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,source_decisions,6
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,retained_proposals,3
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,positive_standalone_comparisons,3
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,published_exercised_owners,24
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_production_jobs,73728
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,selected_future_jobs,147456
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed_trial_production_jobs,442368
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,diagnostic_production_jobs,299008
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed_trial_checked_digests,450816
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,setup_checked_digests,5376
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,actual_source_KVM_attempts,21
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed_trial_guests,18
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,setup_attempt_guests,3
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new_KVM_boots,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new_agent_decisions,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new_savings_credit_ns,0
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,completed_trials_ns,3875883469803
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,setup_attempts_ns,95023705111
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,series_evaluation_ns,3970907174914
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,unchanged_futures_reference_ns,1641317912466
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,reference_minus_series_ns,-2329589262448
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,recorded_pre_series_ns,2191435724034
+accounting,,,,,,,,,,,,,,,,,,,,host observer intervals counted once; nested prior-history fields are not summed; later reporting/authoring and gaps unpriced,,,,,,,,,reference_minus_series_and_prior_ns,-4521024986482

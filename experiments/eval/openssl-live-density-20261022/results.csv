@@ -1,0 +1,107 @@
+kind,copy,keep_local,keep_history,performance,original_wins,unchanged_wins,original_ns,unchanged_ns,proposal_ns,local_fee_ns,history_fee_ns,credit_ns,future_jobs,selection_ns,qualification_fee_ns,rollout_allowance_ns,prefix_ns,qualification_ns,selector_wall_ns,boot_before_main_excluded,worker,keep,map_before,map_after,calls_before,calls_after,state_equal,mode,jobs,batches,wall_ns,task_clock_ns,wall_ns_per_job,CPU_ns_per_job,requests,version,method,control_ns,agent_ns,native_ns,unchanged_minus_agent_ns,agent_over_native,partial_history_ns,balance_after_partial_history_ns,remainder_charged_ns,guest_ns,task_clock_ratio,wall_ratio,metric,value
+decision,1,0,0,1,29,31,2920871,2941519,2504038,30221995593,7867841825801,20488175616,49152,1087510,27043247613,3178747980,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+decision_cost,1,,,,,,,,,,,,,,,,3761742014,23280418089,7477490,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,0,0,3,3,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,1,0,16,16,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,2,0,28,28,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,3,0,40,40,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,4,0,52,52,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,5,0,64,64,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,6,0,76,76,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,7,0,88,88,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,8,0,100,100,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,9,0,112,112,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,10,0,124,124,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,11,0,136,136,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,12,0,148,148,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,13,0,160,160,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,14,0,172,172,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,15,0,184,184,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+production,1,,,,,,,,,,,,,,,,,,,,,,,,,,,control,49152,3072,138118187120,889393785215,2810021.710611979,18094762.882792156,50479104,2,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,1,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,49152,3072,141690703660,908795298318,2882704.745686849,18489487.677368164,50479104,1,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,1,,,,,,,,,,,,,,,,,,,,,,,,,,,native,49152,3072,77577215760,444090613269,1578312.4951171875,9035046.656677246,6438912,3,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+mode_cost,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,183631527573,214965136535,117321160239,-31333608962,1.8322793270803428,7837619830208,-7868953439170,8992701542,,,,,
+execution,1,,,,,,,,,,,,,,,,,,,,,,,,,,,control,,,,,,,,,,,,,,,,,,181095972704,,,,
+execution,1,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,,,,,,,,,,,,,,,,,,202210692979,,,,
+execution,1,,,,,,,,,,,,,,,,,,,,,,,,,,,native,,,,,,,,,,,,,,,,,,114785605370,,,,
+native_comparison,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,same49152 jobs;different sequential guests;complete process/provider/API cost,,,,,,,,,,2.0464186163005285,1.8264473953067273,,
+decision,2,0,0,1,29,30,3074091,3186073,2591309,31270035835,7868889866043,23729700864,49152,913130,28091287855,3178747980,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+decision_cost,2,,,,,,,,,,,,,,,,3761742014,24328632711,11241720,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,0,0,192,192,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,1,0,180,180,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,2,0,168,168,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,3,0,156,156,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,4,0,144,144,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,5,0,132,132,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,6,0,120,120,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,7,0,108,108,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,8,0,96,96,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,9,0,84,84,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,10,0,72,72,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,11,0,60,60,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,12,0,48,48,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,13,0,36,36,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,14,0,24,24,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,15,0,12,12,32924,32924,1,,,,,,,,,,,,,,,,,,,,,,,
+production,2,,,,,,,,,,,,,,,,,,,,,,,,,,,control,49152,3072,141655564770,915381018902,2881989.8431396484,18623474.505655926,50479104,2,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,2,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,49152,3072,140551523730,909036303911,2859528.070678711,18494390.948710125,50479104,1,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,2,,,,,,,,,,,,,,,,,,,,,,,,,,,native,49152,3072,68258171880,438032296206,1388716.0620117188,8911789.880493164,6438912,3,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+mode_cost,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,187627179819,213423217067,106101214428,-25796037248,2.011505883486644,7837619830208,-7863415867456,8992701542,,,,,
+execution,2,,,,,,,,,,,,,,,,,,,,,,,,,,,control,,,,,,,,,,,,,,,,,,185091624950,,,,
+execution,2,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,,,,,,,,,,,,,,,,,,200668773511,,,,
+execution,2,,,,,,,,,,,,,,,,,,,,,,,,,,,native,,,,,,,,,,,,,,,,,,103565659559,,,,
+native_comparison,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,same49152 jobs;different sequential guests;complete process/provider/API cost,,,,,,,,,,2.0752723298820275,2.0591164377665137,,
+native_copy_comparison,,,,,,,,,,,,,,,,,,,,,,,,,,,,,49152,,,,,,,,"native copy2/copy1 production aggregate;two sequential shared-host observations,not a causal order estimate or pooled call price",,,,,,,,,,0.9863579258782255,0.879873957982325,,
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,postprocessing_charged,1
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,actual_KVM_boots,6
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,checked_digests,300544
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,provider_receipts,300544
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,private_owners,128
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,retained_proposals,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,agent_decisions,2
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,published_exercised_owners,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_production_jobs,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,production_jobs,294912
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,compiled_provider_requests,204161440
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,zero_child_task_clocks,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,child_counter_sum_groups,18784
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,global_remainder_ns,8992701542
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,inferred_avoided_loss_credit_ns,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new_candidates,0
+preparation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,shared_ns,2535554869
+preparation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,agent_extra_ns,1226187145
+trial_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed host observer interval;two observed unchanged futures plus shared preparation once;all native/control diagnostics charged;not deployment cost,,,,,,,,,,,,completed_evaluation_ns,1000172772629
+trial_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed host observer interval;two observed unchanged futures plus shared preparation once;all native/control diagnostics charged;not deployment cost,,,,,,,,,,,,two_unchanged_futures_reference_ns,368723152523
+trial_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed host observer interval;two observed unchanged futures plus shared preparation once;all native/control diagnostics charged;not deployment cost,,,,,,,,,,,,reference_minus_evaluation_ns,-631449620106
+trial_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed host observer interval;two observed unchanged futures plus shared preparation once;all native/control diagnostics charged;not deployment cost,,,,,,,,,,,,recorded_prior_execution_ns,7837619830208
+trial_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,completed host observer interval;two observed unchanged futures plus shared preparation once;all native/control diagnostics charged;not deployment cost,,,,,,,,,,,,reference_minus_evaluation_and_prior_ns,-8469069450314
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,selected_future_jobs,98304
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,diagnostic_production_jobs,196608
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,source_decisions,12
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,retained_proposals,5
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,source_speed_passes,11
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,source_cost_passes,6
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,positive_standalone_comparisons,5
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,actual_source_KVM_attempts,39
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,completed_trial_guests,36
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,setup_attempt_guests,3
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,setup_checked_digests,5376
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,diagnostic_setup_production_jobs,4096
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,completed_trial_checked_digests,1248512
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,completed_trial_production_jobs,1228800
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,completed_trial_CPU_sum_groups,137280
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,completed_trial_compiled_provider_requests,1359766960
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,selected_future_jobs,409600
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,diagnostic_production_jobs,823296
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,proposal_production_jobs,172032
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,published_exercised_owners,40
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,series_evaluation_ns,6646356878803
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,reference_ns,2637308646179
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,series_balance_ns,-4009048232624
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,pre_series_execution_ns,2191435724034
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,balance_after_recorded_prefix_ns,-6200483956658
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,nested_history_charged_once,1
+series_accounting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"previous five cases plus this sixteen-caller trial;one shared preparation across observed unchanged references;recorded prefix once;diagnostics charged,not a deployment cost",,,,,,,,,,,,standalone_balances_not_summed,1
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,application_files_equal,12
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,selector_only_population_guard_changed,1
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,controller_only_population_and_batch_count_changed,1

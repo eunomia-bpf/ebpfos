@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Describe the observed counter state without correcting or repricing old data."""
+import argparse,csv,gzip,io,json
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def record(p):return json.loads(gzip.decompress(p.read_bytes()))
+def report(raw,dest=None):
+ dest=dest or HERE;dest.mkdir(parents=True,exist_ok=True);state=record(raw/'state.json.gz');rows=[]
+ if state['complete']and(raw/'independent-controls.json.gz').exists():
+  proof=record(raw/'independent-controls.json.gz');rows=[dict(kind='count',metric=k,value=v)for k,v in proof.items()];rows.extend(csv.DictReader(gzip.open(raw/'audited-counters.csv.gz','rt')));zero=proof['zero_native_value_deltas']+proof['zero_compiled_value_deltas'];text=f'With task-clock readout extended to include time enabled/running, {zero} of {proof["worker_counter_intervals"]:,} worker intervals have zero value deltas ({proof["zero_native_value_deltas"]} native/{proof["zero_compiled_value_deltas"]} compiled); {proof["zero_value_all_clocks_zero"]} have all three fields unchanged and {proof["zero_value_running_positive"]} have positive running-time deltas. There are {proof["intervals_with_negative_delta"]} intervals with a negative value, enabled or running delta; every raw before/after value is retained, with up to three examples per function/arm-group/class in CSV. Two KVM guests admit2,688 instances and check66,060,288 requests/229,376 boundaries over the same28 functions and byte-identical112 inputs. Eight/sixteen callers share eight guest CPUs; the0/16/64/256-call recipes and64-request bursts are unchanged. Only the counter read format and controller records change; this observation does not identify a cause or validate timer accuracy. Earlier short-call prices and all original zero readings remain unchanged; no corrected price, new coverage, agent decision or credit. Generic verifier extensions/cap2,048 versus upstream256; whole compiled-kernel overhead unmeasured. [CSV](results.csv); raw `results/{raw.name}/`.\n'
+ else:
+  rows=[dict(kind='state',metric=k,value=v)for k,v in state.items()];partial=record(raw/'first-copy-readback.json.gz')if(raw/'first-copy-readback.json.gz').exists()else{};rows.extend(dict(kind='partial_count',metric=k,value=v)for k,v in partial.items());text=f'Counter-state diagnostics are incomplete: phase {state["phase"]}, {state["KVM_boots"]} KVM attempts. Readback covers {partial.get("completed_KVM_guests",0)} completed guest, {partial.get("worker_counter_intervals",0):,} worker intervals and {partial.get("zero_value_all_fields_unchanged",0)} zero-value intervals with all three fields unchanged. Enabled/running timestamps accompany the unchanged28 fixtures; no new price, coverage or clock explanation is promoted. [CSV](results.csv); raw `results/{raw.name}/`.\n'
+ fields=list(dict.fromkeys(k for r in rows for k in r));s=io.StringIO(newline='');w=csv.DictWriter(s,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows);data=s.getvalue().encode();assert len(data)<1_000_000;(dest/'analysis.md').write_text(text);(dest/'results.csv').write_bytes(data)
+ for name,value in [('analysis.md.gz',text.encode()),('report.csv.gz',data),('executed-report.py.gz',Path(__file__).read_bytes())]:(raw/name).write_bytes(gzip.compress(value))
+ print(text,end='')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('--report-dir',type=Path);a=p.parse_args();report(a.raw.absolute(),a.report_dir)

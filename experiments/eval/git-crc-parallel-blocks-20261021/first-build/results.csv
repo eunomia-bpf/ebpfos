@@ -1,0 +1,8 @@
+metric,value
+expected_before,24744
+actual,25768
+expected_after,25768
+CRC_errors,0
+exit_before,8
+reason,case-count assertion miscounted seven added random lengths as five; CRC comparisons passed; no guest ran
+KVM_boots,0

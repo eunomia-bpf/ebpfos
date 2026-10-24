@@ -1,0 +1,265 @@
+kind,copy,stage,size,workers,arm,native,clock,metric,value,mean_batch_ns,ns_per_job,jobs_per_second,ratio,paired_median,paired_p95,percent,method,worker,map_id,cpu
+count,,,,,,,,attempted_KVM_guests,2,,,,,,,,,,,
+count,,,,,,,,completed_KVM_guests,2,,,,,,,,,,,
+count,,,,,,,,checked_digests,23104,,,,,,,,,,,
+count,,,,,,,,provider_receipts,18688,,,,,,,,,,,
+count,,,,,,,,private_owners,128,,,,,,,,,,,
+count,,,,,,,,child_counter_sum_groups,922,,,,,,,,,,,
+count,,,,,,,,partial_batch_readouts,0,,,,,,,,,,,
+count,,,,,,,,zero_child_task_clocks,0,,,,,,,,,,,
+count,,,,,,,,compiled_provider_requests,287865024,,,,,,,,,,,
+count,,,,,,,,new_agent_credit_ns,0,,,,,,,,,,,
+count,,,,,,,,complete,True,,,,,,,,,,,
+count,,,,,,,,maximum_concurrent_guests,1,,,,,,,,,,,
+guest_outcome,1,,,,,,,,0,,,,,,,,controller return code,,,
+owner,1,,,,original,,,,,,,,,,,,,0,3,0
+owner,1,,,,proposal,,,,,,,,,,,,,0,6,0
+owner,1,,,,original,,,,,,,,,,,,,1,10,1
+owner,1,,,,proposal,,,,,,,,,,,,,1,12,1
+owner,1,,,,original,,,,,,,,,,,,,2,16,2
+owner,1,,,,proposal,,,,,,,,,,,,,2,18,2
+owner,1,,,,original,,,,,,,,,,,,,3,22,3
+owner,1,,,,proposal,,,,,,,,,,,,,3,24,3
+owner,1,,,,original,,,,,,,,,,,,,4,28,4
+owner,1,,,,proposal,,,,,,,,,,,,,4,30,4
+owner,1,,,,original,,,,,,,,,,,,,5,34,5
+owner,1,,,,proposal,,,,,,,,,,,,,5,36,5
+owner,1,,,,original,,,,,,,,,,,,,6,40,6
+owner,1,,,,proposal,,,,,,,,,,,,,6,42,6
+owner,1,,,,original,,,,,,,,,,,,,7,46,7
+owner,1,,,,proposal,,,,,,,,,,,,,7,48,7
+owner,1,,,,original,,,,,,,,,,,,,8,52,0
+owner,1,,,,proposal,,,,,,,,,,,,,8,54,0
+owner,1,,,,original,,,,,,,,,,,,,9,58,1
+owner,1,,,,proposal,,,,,,,,,,,,,9,60,1
+owner,1,,,,original,,,,,,,,,,,,,10,64,2
+owner,1,,,,proposal,,,,,,,,,,,,,10,66,2
+owner,1,,,,original,,,,,,,,,,,,,11,70,3
+owner,1,,,,proposal,,,,,,,,,,,,,11,72,3
+owner,1,,,,original,,,,,,,,,,,,,12,76,4
+owner,1,,,,proposal,,,,,,,,,,,,,12,78,4
+owner,1,,,,original,,,,,,,,,,,,,13,82,5
+owner,1,,,,proposal,,,,,,,,,,,,,13,84,5
+owner,1,,,,original,,,,,,,,,,,,,14,88,6
+owner,1,,,,proposal,,,,,,,,,,,,,14,90,6
+owner,1,,,,original,,,,,,,,,,,,,15,94,7
+owner,1,,,,proposal,,,,,,,,,,,,,15,96,7
+owner,1,,,,original,,,,,,,,,,,,,16,100,0
+owner,1,,,,proposal,,,,,,,,,,,,,16,102,0
+owner,1,,,,original,,,,,,,,,,,,,17,106,1
+owner,1,,,,proposal,,,,,,,,,,,,,17,108,1
+owner,1,,,,original,,,,,,,,,,,,,18,112,2
+owner,1,,,,proposal,,,,,,,,,,,,,18,114,2
+owner,1,,,,original,,,,,,,,,,,,,19,118,3
+owner,1,,,,proposal,,,,,,,,,,,,,19,120,3
+owner,1,,,,original,,,,,,,,,,,,,20,124,4
+owner,1,,,,proposal,,,,,,,,,,,,,20,126,4
+owner,1,,,,original,,,,,,,,,,,,,21,130,5
+owner,1,,,,proposal,,,,,,,,,,,,,21,132,5
+owner,1,,,,original,,,,,,,,,,,,,22,136,6
+owner,1,,,,proposal,,,,,,,,,,,,,22,138,6
+owner,1,,,,original,,,,,,,,,,,,,23,142,7
+owner,1,,,,proposal,,,,,,,,,,,,,23,144,7
+owner,1,,,,original,,,,,,,,,,,,,24,148,0
+owner,1,,,,proposal,,,,,,,,,,,,,24,150,0
+owner,1,,,,original,,,,,,,,,,,,,25,154,1
+owner,1,,,,proposal,,,,,,,,,,,,,25,156,1
+owner,1,,,,original,,,,,,,,,,,,,26,160,2
+owner,1,,,,proposal,,,,,,,,,,,,,26,162,2
+owner,1,,,,original,,,,,,,,,,,,,27,166,3
+owner,1,,,,proposal,,,,,,,,,,,,,27,168,3
+owner,1,,,,original,,,,,,,,,,,,,28,172,4
+owner,1,,,,proposal,,,,,,,,,,,,,28,174,4
+owner,1,,,,original,,,,,,,,,,,,,29,178,5
+owner,1,,,,proposal,,,,,,,,,,,,,29,180,5
+owner,1,,,,original,,,,,,,,,,,,,30,184,6
+owner,1,,,,proposal,,,,,,,,,,,,,30,186,6
+owner,1,,,,original,,,,,,,,,,,,,31,190,7
+owner,1,,,,proposal,,,,,,,,,,,,,31,192,7
+price,1,,67108864,16,original,,wall,,,1851394721.75,115712170.109375,8.642133312812012,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,proposal,,wall,,,1199625802.0,74976612.625,13.337492385813155,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,native-16,,wall,,,593914698.25,37119668.640625,26.939895656977033,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,native-128,,wall,,,593875286.25,37117205.390625,26.941683498957016,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,openssl-default,,wall,,,151944322.25,9496520.140625,105.30173002236022,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,1,,67108864,16,original,native-16,wall,,,,,,3.117273788988939,3.121059021765616,3.304577915407904,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,original,native-128,wall,,,,,,3.1174806640642556,3.1342322457144274,3.276234639804557,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,original,openssl-default,wall,,,,,,12.184691697158826,12.234711195435887,12.93853486859174,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,proposal,native-16,wall,,,,,,2.0198621208310867,2.0193443657507943,2.0890599515104817,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,proposal,native-128,wall,,,,,,2.0199961671666546,2.0204882421705683,2.0745609777549374,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,proposal,openssl-default,wall,,,,,,7.8951670206288345,7.930497862835482,8.163808588880416,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,1,,67108864,16,,,wall,,,,,,,,,35.204211835168586,retained proposal forced;no new decision or agent credit,,,
+price,1,,67108864,16,original,,task-clock,,,14649704247.575,915606515.4734375,1.0921722192888992,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,proposal,,task-clock,,,9441049145.525,590065571.5953125,1.6947269051749299,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,native-16,,task-clock,,,4635385841.675,289711615.1046875,3.451708346724895,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,native-128,,task-clock,,,4630835467.4,289427216.7125,3.455100081321451,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,16,openssl-default,,task-clock,,,1106673980.85,69167123.803125,14.457735771207817,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,1,,67108864,16,original,native-16,task-clock,,,,,,3.160406651775361,3.1698877634361704,3.334106882812201,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,original,native-128,task-clock,,,,,,3.1635121460707243,3.171573229823734,3.3251169805833087,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,original,openssl-default,task-clock,,,,,,13.237597071111262,13.25931815466583,13.98481714626668,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,proposal,native-16,task-clock,,,,,,2.036734258590536,2.034091347051553,2.1073253727612147,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,proposal,native-128,task-clock,,,,,,2.0387356044039526,2.036936362707223,2.0820360889345952,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,16,proposal,openssl-default,task-clock,,,,,,8.531012121811736,8.541527615426713,8.894085242501992,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,1,,67108864,16,,,task-clock,,,,,,,,,35.554677514477476,retained proposal forced;no new decision or agent credit,,,
+scaling,1,,67108864,16,original,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,16,proposal,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,16,native-16,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,16,native-128,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,16,openssl-default,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+price,1,,67108864,32,original,,wall,,,3702857949.5,115714310.921875,8.64197342604541,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,proposal,,wall,,,2395346035.0,74854563.59375,13.3592389293349,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,native-16,,wall,,,1188839162.25,37151223.8203125,26.917013685380887,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,native-128,,wall,,,1179021471.0,36844420.96875,27.141151189434108,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,openssl-default,,wall,,,303868869.5,9495902.171875,105.30858278656281,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,1,,67108864,32,original,native-16,wall,,,,,,3.1146836906785285,3.142071117324265,3.2281528019772776,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,original,native-128,wall,,,,,,3.1406196075117956,3.150839991362326,3.2549439096997257,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,original,openssl-default,wall,,,,,,12.185710091306342,12.274064513886794,12.644066867253477,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,proposal,native-16,wall,,,,,,2.014861312666183,2.0205998687039104,2.062872271955467,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,proposal,native-128,wall,,,,,,2.0316390277170786,2.028890269451945,2.071073329465648,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,proposal,openssl-default,wall,,,,,,7.882828007164452,7.873400941507709,8.136128555459027,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,1,,67108864,32,,,wall,,,,,,,,,35.31088506045862,retained proposal forced;no new decision or agent credit,,,
+price,1,,67108864,32,original,,task-clock,,,29243396003.225,913856125.1007812,1.0942641544255325,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,proposal,,task-clock,,,18788386292.275,587137071.6335938,1.703179799595512,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,native-16,,task-clock,,,9269060439.875,289658138.74609375,3.452345597223395,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,native-128,,task-clock,,,9205203914.55,287662622.3296875,3.4762945282960995,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,1,,67108864,32,openssl-default,,task-clock,,,2244880530.675,70152516.58359376,14.254656122113593,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,1,,67108864,32,original,native-16,task-clock,,,,,,3.154947169987314,3.173735450515341,3.274878690495662,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,original,native-128,task-clock,,,,,,3.1768330473377215,3.1838641240973384,3.2890683434891406,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,original,openssl-default,task-clock,,,,,,13.026704808398858,13.091418799178882,13.506960964000008,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,proposal,native-16,task-clock,,,,,,2.0270000842208744,2.0307029319369567,2.045186563628607,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,proposal,native-128,task-clock,,,,,,2.041061389479657,2.039511111758288,2.056629993991028,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,1,,67108864,32,proposal,openssl-default,task-clock,,,,,,8.369437052681654,8.36184829082054,8.639650920165842,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,1,,67108864,32,,,task-clock,,,,,,,,,35.75169487769823,retained proposal forced;no new decision or agent credit,,,
+scaling,1,,67108864,32,original,,wall,,,,,,0.9999814991552649,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,32,proposal,,wall,,,,,,1.0016304821695625,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,32,native-16,,wall,,,,,,0.999150628796507,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,32,native-128,,wall,,,,,,1.0074036832362319,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,1,,67108864,32,openssl-default,,wall,,,,,,1.0000650774132689,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+clock,1,,,,,,,,"[{'start': 'hpet', 'end': 'hpet'}]",,,,,,,,HPET;two sequential eight-vCPU guests on shared16-core host,,,
+guest_outcome,2,,,,,,,,0,,,,,,,,controller return code,,,
+owner,2,,,,original,,,,,,,,,,,,,31,8,7
+owner,2,,,,proposal,,,,,,,,,,,,,31,3,7
+owner,2,,,,original,,,,,,,,,,,,,30,14,6
+owner,2,,,,proposal,,,,,,,,,,,,,30,10,6
+owner,2,,,,original,,,,,,,,,,,,,29,20,5
+owner,2,,,,proposal,,,,,,,,,,,,,29,16,5
+owner,2,,,,original,,,,,,,,,,,,,28,26,4
+owner,2,,,,proposal,,,,,,,,,,,,,28,22,4
+owner,2,,,,original,,,,,,,,,,,,,27,32,3
+owner,2,,,,proposal,,,,,,,,,,,,,27,28,3
+owner,2,,,,original,,,,,,,,,,,,,26,38,2
+owner,2,,,,proposal,,,,,,,,,,,,,26,34,2
+owner,2,,,,original,,,,,,,,,,,,,25,44,1
+owner,2,,,,proposal,,,,,,,,,,,,,25,40,1
+owner,2,,,,original,,,,,,,,,,,,,24,50,0
+owner,2,,,,proposal,,,,,,,,,,,,,24,46,0
+owner,2,,,,original,,,,,,,,,,,,,23,56,7
+owner,2,,,,proposal,,,,,,,,,,,,,23,52,7
+owner,2,,,,original,,,,,,,,,,,,,22,62,6
+owner,2,,,,proposal,,,,,,,,,,,,,22,58,6
+owner,2,,,,original,,,,,,,,,,,,,21,68,5
+owner,2,,,,proposal,,,,,,,,,,,,,21,64,5
+owner,2,,,,original,,,,,,,,,,,,,20,74,4
+owner,2,,,,proposal,,,,,,,,,,,,,20,70,4
+owner,2,,,,original,,,,,,,,,,,,,19,80,3
+owner,2,,,,proposal,,,,,,,,,,,,,19,76,3
+owner,2,,,,original,,,,,,,,,,,,,18,86,2
+owner,2,,,,proposal,,,,,,,,,,,,,18,82,2
+owner,2,,,,original,,,,,,,,,,,,,17,92,1
+owner,2,,,,proposal,,,,,,,,,,,,,17,88,1
+owner,2,,,,original,,,,,,,,,,,,,16,98,0
+owner,2,,,,proposal,,,,,,,,,,,,,16,94,0
+owner,2,,,,original,,,,,,,,,,,,,15,104,7
+owner,2,,,,proposal,,,,,,,,,,,,,15,100,7
+owner,2,,,,original,,,,,,,,,,,,,14,110,6
+owner,2,,,,proposal,,,,,,,,,,,,,14,106,6
+owner,2,,,,original,,,,,,,,,,,,,13,116,5
+owner,2,,,,proposal,,,,,,,,,,,,,13,112,5
+owner,2,,,,original,,,,,,,,,,,,,12,122,4
+owner,2,,,,proposal,,,,,,,,,,,,,12,118,4
+owner,2,,,,original,,,,,,,,,,,,,11,128,3
+owner,2,,,,proposal,,,,,,,,,,,,,11,124,3
+owner,2,,,,original,,,,,,,,,,,,,10,134,2
+owner,2,,,,proposal,,,,,,,,,,,,,10,130,2
+owner,2,,,,original,,,,,,,,,,,,,9,140,1
+owner,2,,,,proposal,,,,,,,,,,,,,9,136,1
+owner,2,,,,original,,,,,,,,,,,,,8,146,0
+owner,2,,,,proposal,,,,,,,,,,,,,8,142,0
+owner,2,,,,original,,,,,,,,,,,,,7,152,7
+owner,2,,,,proposal,,,,,,,,,,,,,7,148,7
+owner,2,,,,original,,,,,,,,,,,,,6,158,6
+owner,2,,,,proposal,,,,,,,,,,,,,6,154,6
+owner,2,,,,original,,,,,,,,,,,,,5,164,5
+owner,2,,,,proposal,,,,,,,,,,,,,5,160,5
+owner,2,,,,original,,,,,,,,,,,,,4,170,4
+owner,2,,,,proposal,,,,,,,,,,,,,4,166,4
+owner,2,,,,original,,,,,,,,,,,,,3,176,3
+owner,2,,,,proposal,,,,,,,,,,,,,3,172,3
+owner,2,,,,original,,,,,,,,,,,,,2,182,2
+owner,2,,,,proposal,,,,,,,,,,,,,2,178,2
+owner,2,,,,original,,,,,,,,,,,,,1,188,1
+owner,2,,,,proposal,,,,,,,,,,,,,1,184,1
+owner,2,,,,original,,,,,,,,,,,,,0,194,0
+owner,2,,,,proposal,,,,,,,,,,,,,0,190,0
+price,2,,67108864,16,original,,wall,,,1826161428.75,114135089.296875,8.761547444878373,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,proposal,,wall,,,1217124158.75,76070259.921875,13.14574185794831,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,native-16,,wall,,,599115586.75,37444724.171875,26.70603194751551,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,native-128,,wall,,,598635986.75,37414749.171875,26.727427608995143,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,openssl-default,,wall,,,152685174.75,9542823.421875,104.79078945416735,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,2,,67108864,16,original,native-16,wall,,,,,,3.0480953410948795,3.071743936575735,3.2084195169553644,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,original,native-128,wall,,,,,,3.0505373368284228,3.052354133085793,3.2221809913275163,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,original,openssl-default,wall,,,,,,11.960306111841419,12.055547619899745,12.689466558316346,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,proposal,native-16,wall,,,,,,2.0315347917294027,2.026758380685032,2.076890487098173,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,proposal,native-128,wall,,,,,,2.0331623652593587,2.031976581968642,2.083099124046815,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,proposal,openssl-default,wall,,,,,,7.971462591196988,7.9586754354222595,8.303582900474254,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,2,,67108864,16,,,wall,,,,,,,,,33.35068085502625,retained proposal forced;no new decision or agent credit,,,
+price,2,,67108864,16,original,,task-clock,,,14383199741.55,898949983.846875,1.1124089415082938,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,proposal,,task-clock,,,9454508405.95,590906775.371875,1.6923143238130425,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,native-16,,task-clock,,,4644699104.8,290293694.05,3.444787194818502,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,native-128,,task-clock,,,4626960007.525,289185000.4703125,3.457994012046483,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,16,openssl-default,,task-clock,,,1106442644.475,69152665.2796875,14.46075861220253,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,2,,67108864,16,original,native-16,task-clock,,,,,,3.0966913931380144,3.114660506963226,3.255720846870262,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,original,native-128,task-clock,,,,,,3.108563661271776,3.120549602332527,3.2788464663201182,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,original,openssl-default,task-clock,,,,,,12.999498720853024,13.089380345655536,13.853598895409407,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,proposal,native-16,task-clock,,,,,,2.035548093132528,2.032557083595413,2.059122459254012,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,proposal,native-128,task-clock,,,,,,2.04335209091364,2.0385189339716363,2.061516363770569,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,16,proposal,openssl-default,task-clock,,,,,,8.544960240967669,8.550950434948366,8.779222138986247,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,2,,67108864,16,,,task-clock,,,,,,,,,34.26700194784934,retained proposal forced;no new decision or agent credit,,,
+scaling,2,,67108864,16,original,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,16,proposal,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,16,native-16,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,16,native-128,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,16,openssl-default,,wall,,,,,,1.0,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+price,2,,67108864,32,original,,wall,,,3685035441.25,115157357.5390625,8.6837699420186,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,proposal,,wall,,,2380019387.5,74375605.859375,13.445268625989291,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,native-16,,wall,,,1193694135.75,37302941.7421875,26.807537242272158,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,native-128,,wall,,,1187207868.0,37100245.875,26.95399926375825,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,openssl-default,,wall,,,305941159.75,9560661.2421875,104.59527585679815,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,2,,67108864,32,original,native-16,wall,,,,,,3.087085150950068,3.1319848000492954,3.2395633279542375,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,original,native-128,wall,,,,,,3.103951330324236,3.1476445404964197,3.232555355435972,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,original,openssl-default,wall,,,,,,12.044915578738175,12.22089965155301,12.815168160690835,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,proposal,native-16,wall,,,,,,1.9938268239917505,2.016218900189104,2.0554482721690173,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,proposal,native-128,wall,,,,,,2.0047200255751676,2.0198519375122164,2.063445921525815,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,proposal,openssl-default,wall,,,,,,7.7793370118778205,7.834862013442463,8.342951347874948,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,2,,67108864,32,,,wall,,,,,,,,,35.413934941893686,retained proposal forced;no new decision or agent credit,,,
+price,2,,67108864,32,original,,task-clock,,,29193471937.6,912295998.05,1.0961354671482328,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,proposal,,task-clock,,,18732407158.375,585387723.6992188,1.7082695101303755,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,native-16,,task-clock,,,9313567576.45,291048986.7640625,3.435847728309205,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,native-128,,task-clock,,,9232438822.65,288513713.2078125,3.466039755551285,,,,,40 batches;aggregate cost/jobs is not latency,,,
+price,2,,67108864,32,openssl-default,,task-clock,,,2251955243.125,70373601.34765625,14.209873885235012,,,,,40 batches;aggregate cost/jobs is not latency,,,
+native_comparison,2,,67108864,32,original,native-16,task-clock,,,,,,3.1345101324456714,3.1860139346423844,3.2752850843855046,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,original,native-128,task-clock,,,,,,3.1620541980716377,3.19542002869294,3.2811785524654606,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,original,openssl-default,task-clock,,,,,,12.963611078295106,13.041023031204839,13.919809936144151,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,proposal,native-16,task-clock,,,,,,2.0113030806520573,2.0295886255431372,2.0565836828104316,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,proposal,native-128,task-clock,,,,,,2.0289771227531634,2.0346979376005088,2.060762249199883,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+native_comparison,2,,67108864,32,proposal,openssl-default,task-clock,,,,,,8.318285727730697,8.360649446065647,8.83569099731234,,ratio of sums;40 paired batches;linear empirical quantiles;native batching explicit,,,
+forced_gain,2,,67108864,32,,,task-clock,,,,,,,,,35.83357540201162,retained proposal forced;no new decision or agent credit,,,
+scaling,2,,67108864,32,original,,wall,,,,,,0.991122857765812,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,32,proposal,,wall,,,,,,1.0227850790984365,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,32,native-16,,wall,,,,,,1.0038008377641474,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,32,native-128,,wall,,,,,,1.0084771216324182,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+scaling,2,,67108864,32,openssl-default,,wall,,,,,,0.9981342482637301,,,,aggregate jobs/second versus16 callers;16/32 callers share8 guest CPUs,,,
+clock,2,,,,,,,,"[{'start': 'hpet', 'end': 'hpet'}]",,,,,,,,HPET;two sequential eight-vCPU guests on shared16-core host,,,
+protocol,,,,,,,,CPU_scope,child enable before release through exit;includes descendants;excludes controller CPU;guest scheduled time can include host descheduling,,,,,,,,,,,
+protocol,,,,,,,,wall_scope,"fork,release,exec,wait,counter setup;counter readout and digest/receipt checking afterward",,,,,,,,,,,
+protocol,,,,,,,,orders,"five cyclic positions,forward/reverse order groups;each arm occurs eight times per position/fanout/size/copy;copy2 reverses allocation,fanouts,sizes and base order",,,,,,,,,,,
+protocol,,,,,,,,placement,caller CPU=caller%8;cyclic window starts (2*block+replay+16*(copy-1))%32;each timed arm has40 batches per fanout/copy;16/32 callers share8 guest CPUs,,,,,,,,,,,

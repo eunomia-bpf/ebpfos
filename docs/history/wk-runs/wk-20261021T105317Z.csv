@@ -1,0 +1,7 @@
+metric,value,source
+disposition,stopped before compiler checkpoint to recover previous saved KVM cohort,results/wk-20261021T105317Z/abandoned.json.gz
+stopped_controller,2252422,results/wk-20261021T105317Z/abandoned.json.gz
+function_result_records,0,results/wk-20261021T105317Z/abandoned.json.gz
+kvm_archives,0,results/wk-20261021T105317Z/abandoned.json.gz
+corrected_in,test_failed_verdict_recovery_keeps_saved_cohort_after_source_change,results/wk-20261021T105317Z/abandoned.json.gz
+observed,1792581745.1437316,results/wk-20261021T105317Z/abandoned.json.gz

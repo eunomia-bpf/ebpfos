@@ -1,0 +1,56 @@
+kind,pack,metric,value
+retained_pack,uniform,requested_objects,32
+retained_pack,uniform,distinct_objects,32
+retained_pack,uniform,source_bytes,2097152
+retained_pack,uniform,pack_bytes,2098112
+retained_pack,uniform,index_bytes,1968
+retained_pack,uniform,expected_hash,dac61eca06848f9d37dfa9de2c8a184089bb1091
+retained_pack,source,requested_objects,32
+retained_pack,source,distinct_objects,32
+retained_pack,source,source_bytes,2097152
+retained_pack,source,pack_bytes,531772
+retained_pack,source,index_bytes,1968
+retained_pack,source,expected_hash,ad914cf39f93dd000fbe98a6034d855fda707fc2
+retained_pack,delta,seed,6290196368977051955
+retained_pack,delta,requested_objects,32
+retained_pack,delta,distinct_objects,32
+retained_pack,delta,base_bytes,262144
+retained_pack,delta,source_bytes,2099328
+retained_pack,delta,pack_bytes,263371
+retained_pack,delta,index_bytes,1968
+retained_pack,delta,expected_hash,069e2aff242080fb5384c8e462520e0f0d61f926
+retained_pack,delta,calibration_expected_hash,dac61eca06848f9d37dfa9de2c8a184089bb1091
+retained_pack,delta,delta_objects,28
+retained_pack,delta,full_objects,4
+retained_pack,delta,max_delta_depth,1
+retained_pack,delta,pack_window,10
+retained_pack,delta,pack_depth_limit,50
+retained_pack,delta,transport_slot,uniform
+retained_pack,delta,future_distribution,four random bases with eight append-only revisions each
+retained_pack,delta,stored_delta_and_full_bytes,262864
+proposal_count,,actual_KVM_attempts,0
+proposal_count,,checked_Git_jobs,0
+proposal_count,,CRC_boundaries,0
+proposal_count,,compiled_requests,0
+proposal_count,,compiled_CRC_API_calls,0
+proposal_count,,proposal_calibration_jobs,0
+proposal_count,,proposal_future_jobs,0
+protocol,,prior_runs,[]
+protocol,,selected_before_run_ns,1792622155460819703
+protocol,,source_run,/workspaces/repository/results/wk-git-crc-frozen-refresh-20261021-01
+protocol,,fixtures,/workspaces/repository/results/wk-git-crc-mixed-concurrent-20261021-01
+protocol,,cases,['mixed']
+protocol,,copies,2
+protocol,,blocks,32
+protocol,,future_jobs,8192
+protocol,,minimum_gain_percent,5
+protocol,,minimum_wins,24
+protocol,,historical_charge_ns,39991654037103
+protocol,,history_scope,maximum prior recorded charged authoring prefix; retained unchanged and added to current reuse fee; inherited omissions remain
+protocol,,reuse_scope,"shared host preparation plus this episode calibration/selection and future wall outside all timed jobs; includes guest setup, loading, publication, output checking and teardown; future reference/native audit job time is reported separately, not charged as production work"
+protocol,,exclusions,"earlier research trials are separate; candidate creation is pre-existing and retained in history ledger; research harness construction, report writing and money/token billing remain unpriced; accounted reuse net is not full agent net"
+protocol,,scope,"retained three premeasured packs; new50percent uniform/25percent source/25percent delta qualification episode; unchanged candidate,5percent/24of32 and8192-job cost rule; new harness/reporting/billing unpriced; historical authoring unpaid"
+protocol,,orders,resident calibration with six variant permutations and reversed copy2 allocation/order; future pairs alternate; every16th native audit; pack schedule rotates each16 jobs
+protocol,,mix_slots,"['uniform', 'uniform', 'source', 'delta']"
+protocol,,routing,slots[(block+block/16)%4]; same pack per block across all arms; every16th native audit balances50/25/25
+protocol,,current_prefix_ns,0

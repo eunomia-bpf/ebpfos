@@ -54,6 +54,13 @@ def join(inventory, calls, native_calls=None, *, allow_native=True):
         for row in inventory]
 
 
+def apply_missing_call_refusal(row, missing):
+    row.update(verification='dependency_not_compiled', own_body_verdict='not_checked',
+               dependency_status='dependency not compiled', verifier_class='uncompiled_callee',
+               verifier_message='', stock_verifier_attempted=False,
+               emitted_uncompiled_callees=missing)
+
+
 def refuse_missing_calls(inventory, rows, calls, object_bytes):
     """An unresolved emitted eBPF call needs a real body before a load can work."""
     by_name = {row['function']: row for row in rows.values()}
@@ -77,10 +84,7 @@ def refuse_missing_calls(inventory, rows, calls, object_bytes):
             missing = [name for name in missing if name in direct]
             if not missing:
                 continue
-        row.update(verification='dependency_not_compiled', own_body_verdict='not_checked',
-                   dependency_status='dependency not compiled', verifier_class='uncompiled_callee',
-                   verifier_message='', stock_verifier_attempted=False,
-                   emitted_uncompiled_callees=missing)
+        apply_missing_call_refusal(row, missing)
         refused.append(dict(id=index, function=row['function'], callees=missing,
                             object_sha256=hashlib.sha256(obj).hexdigest()))
     return refused

@@ -1,0 +1,1 @@
+Incomplete fresh delta-pack run: Command '['git', 'verify-pack', '-v', '/workspaces/repository/results/wk-git-crc-fresh-delta-20261021-01/fixtures/work/uniform/expected.idx']' returned non-zero exit status 1.. 0 KVM attempts; no completed future credit. The pack/index basename is fixed before retry. [CSV](results.csv); raw `results/wk-git-crc-fresh-delta-20261021-01/`.

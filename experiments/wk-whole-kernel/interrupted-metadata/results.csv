@@ -21,3 +21,44 @@ recovery_observation,,,,,,,18694,driver_allows_async_probing,pending,,"no comple
 recovery_observation,,,,,,,19212,i8042_set_reset,pending,,"no completed object or failure recovered at scan time; pending preparation, not a compiler/verifier verdict",,,,,,,
 resume,completed_preparations_recovered,6479,watcher-recovery-progress.log.gz,,,,,,,,,,,,,,,
 inactive_scratch_relocation,,,.build/wk-whole-kernel/wk-open-image-20261019T194106Z/prepared/linked.bc,,145151016,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/prepared-linked.bc,145158144,1,True,True,True,1792575772.6327293
+saved_verdict_recovery,serialization_failure,OSError ENOSPC(28),serialization-ENOSPC-and-resume.log.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,saved_kvm_archives,3,serialization-ENOSPC-and-resume.log.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,dependency_refusals_restored,6102,serialization-ENOSPC-and-resume.log.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,original_functions,20965,serialization-ENOSPC-and-resume.log.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,auxiliary_functions,595,serialization-ENOSPC-and-resume.log.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,watch_retry_preserves_saved_cohort,True,serialization-ENOSPC-and-resume.log.gz,,,,,,,,,,,,,,,
+verification_scratch_relocation,,,verification-scratch-relocation.json.gz,.build/wk-whole-kernel/20261021T062848Z/prepared/linked.bc,149610460,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/current-prepared-linked.bc,149635072,,True,True,True,1792579934.07145
+verification_scratch_relocation,,,additional-verification-scratch-relocation.json.gz,.build/wk-whole-kernel/20261021T062848Z/inventory/functions-0.tsv,32741403,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/current-generated-inventory.tsv,32747520,1,True,True,True,1792580642.563328
+verification_scratch_relocation,,,additional-verification-scratch-relocation.json.gz,.build/wk-whole-kernel/wk-open-image-20261019T194106Z/guest-0/initramfs.gz,145603339,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/old-generated-guest-initramfs.gz,145608704,1,True,True,True,1792580643.5764012
+publication_recovery,existing_index_lock,retained; owner uncertain,publication-lock-observation.json.gz,.git/index.lock,0,,,,,,,,,,,,,1792580763.0829797
+saved_verdict_recovery,recovered_records,7423,saved-load-recovery-progress.json.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,retried_loads,0,saved-load-recovery-progress.json.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,new_KVM_boots,0,saved-load-recovery-progress.json.gz,,,,,,,,,,,,,,,
+saved_verdict_recovery,frozen_compiler_rebuilt,False,saved-load-recovery-progress.json.gz,,,,,,,,,,,,,,,
+recovery_control,test_resume_verification.py,10,saved-load-recovery-test_resume_verification.py.log.gz,,,,,,,,host controls; no kernel execution,,,,,,,
+recovery_control,test_owned_rows.py,9,saved-load-recovery-test_owned_rows.py.log.gz,,,,,,,,host controls; no kernel execution,,,,,,,
+recovery_control,test_compiled_calls.py,12,saved-load-recovery-test_compiled_calls.py.log.gz,,,,,,,,host controls; no kernel execution,,,,,,,
+recovery_control,test_batch.py,69,saved-load-recovery-test_batch.py.log.gz,,,,,,,,host controls; no kernel execution,,,,,,,
+recovery_control,test_pipeline.py,9,saved-load-recovery-test_pipeline.py.log.gz,,,,,,,,host controls; no kernel execution,,,,,,,
+verification_scratch_relocation,,,packing-scratch-relocation.json.gz,.build/wk-whole-kernel/20261021T025145Z/inventory/functions-0.tsv,32741403,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/20261021T025145Z-generated-inventory.tsv,32747520,1,True,True,True,1792581147.4799407
+verification_scratch_relocation,,,packing-scratch-relocation.json.gz,.build/wk-whole-kernel/20261021T025935Z/inventory/functions-0.tsv,32741403,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/20261021T025935Z-generated-inventory.tsv,32747520,1,True,True,True,1792581147.6730585
+verification_scratch_relocation,,,packing-scratch-relocation.json.gz,.build/wk-whole-kernel/20261021T022122Z/inventory/functions-0.tsv,32741403,,,,,,,/var/tmp/ebpfos-wk-inactive-20261021/20261021T022122Z-generated-inventory.tsv,32747520,1,True,True,True,1792581147.895038
+saved_verdict_recovery,packed_log_first_control_refusal,dependency failure classified as linked_compiled-dependencies; corrected to component_link,saved-load-recovery-packed-first-attempt.log.gz,,,,,,,,retained host failure; zero KVM calls,,,,,,,
+saved_verdict_recovery,continuation_supervisor_pid,2305036,continuation-supervisor.json.gz,,,,,,,,,,,,,,,
+packed_preparation_logs,files,349574,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+packed_preparation_logs,logical_bytes,80247632,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+packed_preparation_logs,allocated_source_path_bytes,1431855104,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+packed_preparation_logs,archive_bytes,126956602,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+packed_preparation_logs,archive_allocated_bytes,126971904,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+packed_preparation_logs,byte_equal,True,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+packed_preparation_logs,complete,True,link-packing-readback.json.gz,results/wk-20261021T062848Z/link.zip,,,,,,,"gzip members retained byte-for-byte; file-path block counts, not isolated filesystem-wide space gain",,,,,,,
+saved_verdict_recovery,resume_phase,saved-record audit passed including7380 cached load identities,whole-run-audit.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,first_audit_cached_load_records,0,whole-run-audit-before-restored-cache-accounting.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,restored_cached_load_records,7380,whole-run-audit.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,originally_fresh_load_records,43,restored-cache-accounting.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,compiled,15321,whole-run-audit.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,own_body_admitted,3134,whole-run-audit.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,closure_complete,2914,whole-run-audit.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,new_KVM_boots,0,restored-cache-accounting.json.gz,,,,,,,,,,,,,,,
+cache_accounting_recovery,per-function.jsonl.gz,7223,restored-cache-accounting.json.gz,per-function-before-cache-accounting.jsonl.gz,,,,,,,first table retained; only cache metadata restored,,,,,,,
+cache_accounting_recovery,auxiliary-functions.jsonl.gz,157,restored-cache-accounting.json.gz,auxiliary-functions-before-cache-accounting.jsonl.gz,,,,,,,first table retained; only cache metadata restored,,,,,,,

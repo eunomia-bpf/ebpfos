@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Publish complete-future native costs and explicitly scoped compiled comparisons."""
+import argparse,csv,gzip,io,json,statistics
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def record(p):return json.loads(gzip.decompress(p.read_bytes()))
+def table(p):return list(csv.DictReader(io.StringIO(gzip.decompress(p.read_bytes()).decode())))
+def payload(rows):
+ s=io.StringIO(newline='');w=csv.DictWriter(s,fieldnames=list(dict.fromkeys(k for row in rows for k in row)),lineterminator='\n');w.writeheader();w.writerows(rows);return s.getvalue().encode()
+def report(raw,dest=None):
+ dest=dest or HERE;dest.mkdir(parents=True,exist_ok=True);assert record(raw/'state.json.gz')['complete'];plan=record(raw/'plan.json.gz');proof=record(raw/'independent-controls.json.gz');rows=[];prices={}
+ for case in plan['cases']:
+  label=case['label'];batches=table(raw/label/'batches.csv.gz');wall=[int(x['batch_ns'])for x in batches];value=dict(kind='native',label=label,copy=case['copy'],algorithm='native-candidate'if case['arm']else'native-original',jobs=16384,batches=512,guest_ns=record(raw/(label+'-elapsed.json.gz'))['ns'],production_ns=sum(wall),mean_wall_ns_per_job=sum(wall)/16384,median_batch_ns=statistics.median(wall),p05_batch_ns=sorted(wall)[25],p95_batch_ns=sorted(wall)[486]);rows.append(value);prices[label]=value
+ agentrows=table(raw/'agent-report.csv.gz');agent_cost={x['metric']:int(x['value'])for x in agentrows if x['kind']=='cost'};rows.extend({**x,'kind':'agent_'+x['kind']}for x in agentrows);rows.extend(dict(kind='count',metric=k,value=v)for k,v in proof.items());final=(raw/'initial-readback-clock.json.gz').exists()and(raw/'supervisor-exit.json.gz').exists();cost={};comp=[]
+ if final:
+  shared=record(raw/'preparation.json.gz')['ns'];closed=record(raw/'supervisor-exit.json.gz')['elapsed_ns']+record(raw/'initial-readback-clock.json.gz')['ns'];remainder=closed-shared-sum(x['guest_ns']for x in prices.values());assert remainder>=0;cost=dict(shared_preparation_ns=shared,whole_native_study_ns=closed,whole_study_archive_readback_remainder_ns=remainder,new_savings_credit_ns=0);rows.extend(dict(kind='cost',metric=k,value=v)for k,v in cost.items())
+  for case in plan['cases']:
+   native=prices[case['label']];copy,arm=case['copy'],case['arm'];prefix='';retained={x['metric']:int(x['value'])for x in agentrows if x['kind']==prefix+'cost'};decision=next(x for x in agentrows if x['kind']==prefix+'decision');keep=int(decision['keep_reuse'])
+   for mode in ['agent','control']:
+    if arm!=(keep if mode=='agent'else 0):continue
+    production=next(x for x in agentrows if x['kind']==prefix+'production'and x['mode']==mode);native_full=shared+native['guest_ns']+remainder;compiled_full=retained['standalone_'+mode+'_ns'];row=dict(kind='comparison',label=case['label'],copy=copy,algorithm=native['algorithm'],compiled_mode=mode,algorithm_matched=int(arm==(keep if mode=='agent'else 0)),compiled_standalone_ns=compiled_full,compiled_production_ns=int(production['total_ns']),native_standalone_ns=native_full,native_production_ns=native['production_ns'],full_ratio=compiled_full/native_full,production_wall_ratio=int(production['total_ns'])/native['production_ns'],full_excess_ns=compiled_full-native_full);rows.append(row);comp.append(row)
+ def value(mode,key):
+  found=[x[key]for x in comp if x['compiled_mode']==mode];return f'{found[0]:.3f}×'if found else'pending'
+ decision=next(x for x in agentrows if x['kind']=='decision');algorithm='candidate'if int(decision['keep_reuse'])else'original'
+ text=(f"Two eight-vCPU KVM guests run native original/candidate CRC algorithms on the fresh agent's identical 32-object, 16 MiB Git pack, one 16,384-job future each at 32 callers. The counter-free controller, seven native artifacts and eleven application files match prior evidence. All {proof['checked_Git_outputs']:,} complete indexes/hashes and {proof['native_algorithm_differential_cases']:,} native cases match; CPU cost is unmeasured. Retained full-agent/native-{algorithm} wall cost is {value('agent','full_ratio')}; production-only cost is {value('agent','production_wall_ratio')}. Compiled control/native-original full cost is {value('control','full_ratio')}. The retained fixed agent saves {agent_cost['standalone_control_minus_agent_ns']/1e9:.3f} s against its compiled control, including its {agent_cost['prior_failed_study_ns']/1e9:.3f} s failed setup; that study versus one unchanged future balances {agent_cost['study_one_future_balance_ns']/1e9:+.3f} s. All {len(agentrows)} retained agent rows stay intact under an agent prefix. Native references each charge full shared preparation and whole-study archive/initial-readback remainder, so they are nonadditive conservative costs; the complete native study cost is separate. Native guests follow the agent pair, one reference per algorithm; sequential epochs prevent isolated causal compiler attribution. No new BPF load, decision, candidate, call price or whole-kernel result. Earlier history and later analyst costs excluded; compiled references use generic verifier extensions/cap2,048 versus upstream256. [CSV](results.csv); raw `results/{raw.name}/`, agent `{record(raw/'display-reference.json.gz')['agent_run']}/`.\n")
+ data=payload(rows);assert len(data)<1_000_000;(dest/'results.csv').write_bytes(data);(dest/'analysis.md').write_text(text);(raw/'report.csv.gz').write_bytes(gzip.compress(data));(raw/'analysis.md.gz').write_bytes(gzip.compress(text.encode()));return rows
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('--report-dir',type=Path);a=p.parse_args();report(a.raw.absolute(),a.report_dir)

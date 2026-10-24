@@ -1,0 +1,9 @@
+metric,value
+actual_KVM_attempts,1
+BPF_admissions,0
+completed_function_guests,0
+controller_exit,91
+CPU_interface,CLOCK_PROCESS_CPUTIME_ID
+clock_getres_failure,EINVAL
+wall_clock,hpet
+new_agent_credit_ns,0

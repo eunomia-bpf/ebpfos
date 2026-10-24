@@ -1,0 +1,55 @@
+kind,copy,keep_local,keep_history,performance,original_wins,unchanged_wins,original_ns,unchanged_ns,proposal_ns,local_fee_ns,history_fee_ns,credit_ns,future_jobs,selection_ns,qualification_fee_ns,rollout_allowance_ns,prefix_ns,qualification_ns,selector_wall_ns,boot_before_main_excluded,worker,keep,map_before,map_after,calls_before,calls_after,state_equal,mode,jobs,batches,wall_ns,task_clock_ns,wall_ns_per_job,CPU_ns_per_job,requests,version,method,control_ns,agent_ns,native_ns,unchanged_minus_agent_ns,agent_over_native,partial_history_ns,balance_after_partial_history_ns,remainder_charged_ns,guest_ns,task_clock_ratio,wall_ratio,metric,value
+decision,1,1,0,1,31,31,117509837,116071426,74968681,96329313068,2287765037102,168356843520,4096,354050,93150565088,3178747980,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+decision_cost,1,,,,,,,,,,,,,,,,3807416585,89342794453,3773840,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,0,1,3,3,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,1,1,16,16,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,2,1,28,28,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,3,1,40,40,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,4,1,52,52,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,5,1,64,64,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,6,1,76,76,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,1,,,,,,,,,,,,,,,,,,,,7,1,88,88,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+production,1,,,,,,,,,,,,,,,,,,,,,,,,,,,control,4096,512,471437161390,3720510278802,115096963.22998047,908327704.7856445,268447744,2,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,1,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,4096,512,306348286610,2389416194694,74792062.16064453,583353563.1577148,33566720,3,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,1,,,,,,,,,,,,,,,,,,,,,,,,,,,native,4096,512,166291683720,1228734498570,40598555.595703125,299984008.4399414,33566720,3,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+mode_cost,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,497968407388,422566551900,188287807581,75401855488,2.244258708669785,2191435724034,-2116033868546,3044826940,,,,,
+execution,1,,,,,,,,,,,,,,,,,,,,,,,,,,,control,,,,,,,,,,,,,,,,,,495317403230,,,,
+execution,1,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,,,,,,,,,,,,,,,,,,415714308375,,,,
+execution,1,,,,,,,,,,,,,,,,,,,,,,,,,,,native,,,,,,,,,,,,,,,,,,185636803423,,,,
+native_comparison,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,same4096 jobs;different sequential guests;complete process/provider/API cost,,,,,,,,,,1.9446155353127956,1.8422345589201303,,
+decision,2,1,0,1,30,30,114021968,114600726,74742928,96925552175,2288361276209,160886947840,4096,2291220,93746804195,3178747980,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+decision_cost,2,,,,,,,,,,,,,,,,3807416585,89937096390,12612980,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,0,1,96,96,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,1,1,84,84,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,2,1,72,72,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,3,1,60,60,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,4,1,48,48,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,5,1,36,36,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,6,1,24,24,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+live_owner,2,,,,,,,,,,,,,,,,,,,,7,1,12,12,2097308,2097308,1,,,,,,,,,,,,,,,,,,,,,,,
+production,2,,,,,,,,,,,,,,,,,,,,,,,,,,,control,4096,512,462963801820,3655480187072,113028271.92871094,892451217.546875,268447744,2,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,2,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,4096,512,307830449480,2408487638714,75153918.33007812,588009677.4204102,33566720,3,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+production,2,,,,,,,,,,,,,,,,,,,,,,,,,,,native,4096,512,154000581660,1198897579200,37597798.25683594,292699604.296875,33566720,3,"aggregate batch cost/jobs,not individual latency;child task-clock includes descendants and possible host descheduling;not isolated SHA-call cost",,,,,,,,,,,,,
+mode_cost,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,489008484396,424150852146,175895643177,64857632250,2.4113778174663834,2191435724034,-2126578091784,3044826940,,,,,
+execution,2,,,,,,,,,,,,,,,,,,,,,,,,,,,control,,,,,,,,,,,,,,,,,,486357480238,,,,
+execution,2,,,,,,,,,,,,,,,,,,,,,,,,,,,agent,,,,,,,,,,,,,,,,,,417298608621,,,,
+execution,2,,,,,,,,,,,,,,,,,,,,,,,,,,,native,,,,,,,,,,,,,,,,,,173244639019,,,,
+native_comparison,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,same4096 jobs;different sequential guests;complete process/provider/API cost,,,,,,,,,,2.0089185936309377,1.9988914727583504,,
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,postprocessing_charged,1
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,actual_KVM_boots,6
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,checked_digests,27392
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,provider_receipts,27392
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,private_owners,64
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,retained_proposals,2
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,agent_decisions,2
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,published_exercised_owners,16
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_production_jobs,8192
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,production_jobs,24576
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,compiled_provider_requests,675340496
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,zero_child_task_clocks,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,child_counter_sum_groups,3424
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,global_remainder_ns,3044826940
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,inferred_avoided_loss_credit_ns,0
+count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new_candidates,0
+preparation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,shared_ns,2651004158
+preparation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,agent_extra_ns,1156412427

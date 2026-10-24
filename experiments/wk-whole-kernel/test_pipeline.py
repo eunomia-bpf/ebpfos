@@ -182,6 +182,27 @@ class PipelineRecovery(unittest.TestCase):
             self.assertTrue((partial/'load-objects/8.o.gz').exists())
             with gzip.open(partial/'recipe-recovery.json.gz','rt') as stream: self.assertEqual(json.load(stream)['retry_ids'],['8'])
             self.assertEqual(discard_changed_preparations(root,recipe),[])
+            # Packing must retain the existing recipe check and retire only
+            # affected preparations, without leaving stale archived failures.
+            from retention import bundle_raw, RawDirectory
+            before=set(root.glob('interrupted-load-preparation-*'))
+            kept=(root/'link/7/types.gz').read_bytes()
+            changed=root/'link/9'; changed.mkdir()
+            stale=gzip.compress((json.dumps(dict(rc=1,argv=['opt-18','-load-pass-plugin=/old/types.so','-passes=changed-types']))+'\nstale recipe failure\n').encode())
+            (changed/'types.gz').write_bytes(stale)
+            (root/'load-objects/9.o.gz').write_bytes(gzip.compress(b'stale object'))
+            bundle_raw(root/'link')
+            self.assertEqual(discard_changed_preparations(root,recipe),['9'])
+            archived=(set(root.glob('interrupted-load-preparation-*'))-before).pop()
+            with RawDirectory(root/'link') as raw:
+                self.assertEqual(raw.read('7/types.gz'),kept)
+                self.assertIsNone(raw.read('9/types.gz'))
+            with RawDirectory(archived/'link') as raw:
+                self.assertEqual(raw.read('7/types.gz'),kept)
+                self.assertEqual(raw.read('9/types.gz'),stale)
+            self.assertTrue((archived/'load-objects/9.o.gz').exists())
+            self.assertFalse((root/'load-objects/9.o.gz').exists())
+            self.assertEqual(discard_changed_preparations(root,recipe),[])
 
 
 if __name__=='__main__': unittest.main()

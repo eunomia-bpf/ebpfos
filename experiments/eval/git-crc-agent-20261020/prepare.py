@@ -7,8 +7,8 @@ sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
 sys.path.insert(0,str(HERE.parent));from compiler_inputs import freeze_compiler
 IMAGE=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
-def prepare(out,compiler,source_run=None,object_bytes=2048,*,candidate=None,baseline=None):
- started=time.monotonic();w=out/'work';w.mkdir();source=ROOT/'results/wk-openssl-batch-20261020-03'
+def prepare(out,compiler,source_run=None,object_bytes=2048,*,candidate=None,baseline=None,work=None):
+ started=time.monotonic();w=Path(work)if work else out/'work';w.mkdir();source=ROOT/'results/wk-openssl-batch-20261020-03'
  tools=retained_work_members(source,{'manager.o','prepare.so','elf-link','contract','context_object','compiled_imports','export_abi'})
  for name,data in tools.items():(w/name).write_bytes(data);(w/name).chmod(0o755)
  headers=w/'snapshot/experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'snapshot/runtime/compiled';runtime.mkdir(parents=True)

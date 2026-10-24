@@ -1574,6 +1574,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     if CACHE is not None: CACHE.release_completed_phase()
     verify_all(build, run, indices, rows, args.jobs, args.batch_size,
                guest_jobs=getattr(args, 'guest_jobs', None))
+    bundle_raw(run/'link')
     original_names = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in original_names]
     packed_rows(run/'per-function.jsonl.gz', sorted(final, key=lambda r:r['id']))
@@ -1600,8 +1601,12 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     return key
 
 
-def recover_preparation(run, row):
+def recover_preparation(run, row, raw=None):
     """Reuse a completed object or a saved preparation failure, never a stub."""
+    if raw is None:
+        from retention import RawDirectory
+        with RawDirectory(run/'link') as saved:
+            return recover_preparation(run, row, saved)
     index = row['id']; obj = run/'load-objects'/f'{index}.o.gz'
     if obj.exists():
         try:
@@ -1613,19 +1618,25 @@ def recover_preparation(run, row):
         else:
             row['verification'] = 'ready'
             return True
-    for stage in ['source','driver',*[s[0] for s in stages(None,None,None)],'codegen']:
-        log = run/'link'/str(index)/(stage+'.gz')
-        if not log.exists(): continue
+    for stage in ['compiled-dependencies','source','driver',*[s[0] for s in stages(None,None,None)],'codegen']:
+        data = raw.read(f'{index}/{stage}.gz')
+        if data is None: continue
         try:
-            with gzip.open(log,'rt') as stream:
+            with gzip.open(io.BytesIO(data),'rt') as stream:
                 command = json.loads(stream.readline()); text = stream.read()
         except (OSError, EOFError, ValueError): continue
         if command['rc']:
             row.update(verification='link_failure',
-                verifier_class='component_link' if stage in {'source','driver'} else 'linked_'+stage,
+                verifier_class='component_link' if stage in {'compiled-dependencies','source','driver'} else 'linked_'+stage,
                 verifier_message=message(text))
             return True
     return False
+
+
+def recover_preparations(run, rows):
+    from retention import RawDirectory
+    with RawDirectory(run/'link') as raw:
+        return sum(recover_preparation(run,row,raw) for row in rows if row['compiled'])
 
 
 def resume_loads(args):
@@ -1662,21 +1673,21 @@ def resume_loads(args):
         CACHE = Cache(ROOT/'results/wk-cache', run)
         CACHE.context = prepared_context['context']
         CACHE.restore_accounting(metrics)
-        reused = sum(recover_preparation(run,row) for row in rows.values() if row['compiled'])
+        reused = recover_preparations(run,rows.values())
         print(f'resume {run}; frozen compiler/driver retained; reuse {reused} completed preparations', flush=True)
         return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
     with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
     rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
     if rc: raise RuntimeError('measurement driver rebuild: '+text)
     if digest(build/'driver') == identity['compiler']['driver']:
-        reused = sum(recover_preparation(run,row) for row in rows.values() if row['compiled'])
+        reused = recover_preparations(run,rows.values())
         print(f'resume {run}; unchanged measurement driver; reuse {reused} completed preparations',flush=True)
         return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
     # Changed measurement drivers require new objects. Keep the old evidence;
     # Linux compiler plugins and compiled units remain this run's inputs.
     partial = run/('interrupted-load-preparation-'+datetime.now(timezone.utc).strftime('%H%M%S'))
     partial.mkdir()
-    for name in ['link', 'load-objects']:
+    for name in ['link', 'link.zip', 'load-objects']:
         if (run/name).exists(): (run/name).rename(partial/name)
     packed(partial/'driver.gz', old_driver)
     packed(run/'compiler/driver.gz', (build/'driver').read_bytes())
@@ -1695,6 +1706,61 @@ def resume_loads(args):
     return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
 
 
+def restore_cached_verdict_metadata(row, inputs):
+    """Restore cache accounting and the existing object/image audit key."""
+    from cache import key
+    index = str(row['id'])
+    row.update(verdict_cached=True,verdict_cache_key=key(dict(
+        object=inputs['objects'][index],image=inputs['image'],btf=inputs['btf'],
+        loader=inputs['loader'],protocol=inputs.get('object_protocols',{}).get(index,inputs['protocol']))))
+    if row.get('errno') == 28 and row.get('stage') == 'load':
+        row['verdict_cache_measurement_limit'] = 'verifier log capacity (ENOSPC)'
+
+
+def recover_saved_load_archives(run, rows, recovered):
+    """Keep complete saved cache/guest triplets without issuing new loads."""
+    from retention import load_records
+    eligible = {index for index,row in rows.items() if row['verification'] == 'ready'}
+    cache_inputs = None
+    if (run/'verdict-cache-inputs.json.gz').exists():
+        with gzip.open(run/'verdict-cache-inputs.json.gz','rt') as stream: cache_inputs=json.load(stream)
+    for number, archive in enumerate(sorted(run.glob('interrupted-kvm-*/*.tar.gz'))):
+        complete = set(); incomplete = False
+        try:
+            for index, contents in load_records(archive):
+                if not {'json','verifier','libbpf'} <= contents.keys():
+                    incomplete = True; continue
+                try: json.loads(contents['json'])
+                except ValueError: incomplete = True; continue
+                if index in eligible: complete.add(index)
+                else: incomplete = True
+        except (OSError, EOFError, tarfile.TarError):
+            continue
+        selected = complete - recovered
+        if not selected: continue
+        destination = run/'kvm'/f'saved-{number}.tar.gz'
+        if not incomplete and not (complete & recovered):
+            # Immutable compressed bytes already live on this filesystem.
+            # Preserve the raw archive without another large disk allocation.
+            os.link(archive, destination)
+        else:
+            with tarfile.open(destination,'w:gz',compresslevel=1) as output:
+                for index, contents in load_records(archive):
+                    if index not in selected: continue
+                    for kind in ['json','verifier','libbpf']:
+                        data=contents[kind];member=tarfile.TarInfo(f'{index}.{kind}');member.size=len(data)
+                        output.addfile(member,io.BytesIO(data))
+        for index, contents in load_records(destination):
+            if index not in selected: continue
+            apply_verdict(rows[index],json.loads(contents['json']),
+                          contents['verifier'].decode(errors='replace'),
+                          contents['libbpf'].decode(errors='replace'))
+            if archive.name == 'cached.tar.gz':
+                if cache_inputs is None: raise RuntimeError('cached verdict recovery requires saved object/image inputs')
+                restore_cached_verdict_metadata(rows[index],cache_inputs)
+            recovered.add(index)
+
+
 def resume_verification(args):
     """Recover complete KVM records and retry only loads missing records."""
     global FROZEN_STAGES
@@ -1706,23 +1772,27 @@ def resume_verification(args):
     FROZEN_STAGES = recorded_stages(run, identity)
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream: inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    refusals = run/'load-dependency-refusals.json.gz'
+    saved_refusals = {}
+    if refusals.exists():
+        with gzip.open(refusals,'rt') as stream:
+            saved_refusals = {item['id']:item for item in json.load(stream).get('rows', [])}
+    from compiled_calls import apply_missing_call_refusal
+    from retention import RawDirectory, bundle_raw
     rows = {}
-    for record in inventory[:args.limit or None]:
-        index = int(record['id'])
-        with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: row = json.load(stream)
-        row['verification'] = 'not_compiled' if not row['compiled'] else 'ready'
-        if row['compiled'] and not (run/'load-objects'/f'{index}.o.gz').exists():
-            # The interrupted run completed preparation. Retain its real first
-            # source/driver/lowering failure rather than inventing a load.
-            for stage in ['source','driver',*[s[0] for s in FROZEN_STAGES],'codegen']:
-                log = run/'link'/str(index)/(stage+'.gz')
-                if not log.exists(): continue
-                with gzip.open(log,'rt') as stream: command = json.loads(stream.readline()); text = stream.read()
-                if command['rc']:
-                    row.update(verification='link_failure',verifier_class='component_link' if stage in {'source','driver'} else 'linked_'+stage,
-                               verifier_message=message(text)); break
-            if row['verification'] == 'ready': raise RuntimeError(f'no load object or recorded preparation failure for {index}')
-        rows[index] = row
+    with RawDirectory(run/'link') as saved_preparations:
+        for record in inventory[:args.limit or None]:
+            index = int(record['id'])
+            with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: row = json.load(stream)
+            row['verification'] = 'not_compiled' if not row['compiled'] else 'ready'
+            if row['compiled'] and index in saved_refusals:
+                apply_missing_call_refusal(row,saved_refusals[index]['callees'])
+            elif row['compiled'] and not (run/'load-objects'/f'{index}.o.gz').exists():
+                # The interrupted run completed preparation. Retain its real first
+                # source/driver/lowering failure rather than inventing a load.
+                row['verification'] = 'pending'
+                if not recover_preparation(run,row,saved_preparations): raise RuntimeError(f'no load object or recorded preparation failure for {index}')
+            rows[index] = row
     partial = run/('interrupted-kvm-'+datetime.now(timezone.utc).strftime('%H%M%S'))
     (run/'kvm').rename(partial); (run/'kvm').mkdir()
     # A terminated guest can leave a partial stream in its temporary folder.
@@ -1730,6 +1800,7 @@ def resume_verification(args):
         if (folder/'serial.log').exists(): packed(partial/(folder.name+'.serial.gz'),(folder/'serial.log').read_bytes())
         shutil.rmtree(folder)
     recovered = set()
+    recover_saved_load_archives(run, rows, recovered)
     serials = sorted(p for folder in run.glob('interrupted-kvm-*') for p in folder.glob('*.serial.gz'))
     for number, serial in enumerate(serials):
         with gzip.open(serial,'rt') as stream: text = stream.read()
@@ -1752,6 +1823,7 @@ def resume_verification(args):
     print(f'recovered {len(recovered)} real KVM records; retry {len(remaining)} loads missing records',flush=True)
     verify_all(build,run,remaining,rows,args.jobs,args.batch_size,
                guest_jobs=getattr(args, 'guest_jobs', None))
+    bundle_raw(run/'link')
     original_names = {o['function'] for o in original}
     final = [r for r in rows.values() if r['function'] in original_names]
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
@@ -1832,6 +1904,7 @@ def main():
         key = None
         missing_inputs = []
         resume_after_failure = None
+        verification_after_failure = None
         try:
             key = source_key()
             key = resume_report(args) if args.resume_report else resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
@@ -1855,6 +1928,7 @@ def main():
                 # Missing or mismatching restored inputs before setup must
                 # not discard a requested recovery and start a fresh cohort.
                 resume_after_failure = args.resume
+                verification_after_failure = args.resume_verification
             if CACHE is not None:
                 failed_run = CACHE.run
                 packed(failed_run/'batch-failure.json.gz',json.dumps(dict(
@@ -1877,7 +1951,7 @@ def main():
             print((f'waiting for required inputs; no new run created: {error}' if missing_inputs
                    else f'batch failed; diagnostics retained: {error}'), flush=True)
         args.resume = resume_after_failure
-        args.resume_verification = None
+        args.resume_verification = verification_after_failure
         if not args.watch: break
         refresh_watch_inputs(args)
         print('watching for required input restoration' if missing_inputs else 'watching for compiler changes', flush=True)
@@ -1895,6 +1969,7 @@ def main():
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
         if args.resume_report: argv.extend(['--resume-report', str(args.resume_report)])
+        elif args.resume_verification: argv.extend(['--resume-verification', str(args.resume_verification)])
         elif args.resume: argv.extend(['--resume', str(args.resume)])
         if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
         if args.guest_jobs is not None: argv.extend(['--guest-jobs',str(args.guest_jobs)])

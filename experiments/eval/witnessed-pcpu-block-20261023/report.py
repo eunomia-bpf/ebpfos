@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Report compilation and the first real verifier refusal without a call price."""
+import argparse,csv,gzip,io,json,re
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def record(p):return json.loads(gzip.decompress(p.read_bytes()))
+def table(p):return list(csv.DictReader(io.StringIO(gzip.decompress(p.read_bytes()).decode())))
+def report(run,dest=None):
+ run=Path(run).absolute();dest=Path(dest or HERE);dest.mkdir(parents=True,exist_ok=True);state=record(run/'state.json.gz');plan=record(run/'plan.json.gz');compiler=record(run/'compiler-results.json.gz');guest=run/'paired/copy-1';admission=table(guest/'admission.csv.gz');log=gzip.decompress((guest/'older-verifier.log.gz').read_bytes()).decode();first=log.splitlines()[0];processed=int(re.search(r'processed (\d+) insns',log).group(1));rows=[]
+ def add(kind,**values):rows.append(dict(kind=kind,**values))
+ counts=dict(KVM_attempts=record(run/'paired/state.json.gz')['KVM_boots'],compiled=int(state['compiled']),admitted_loads=sum(x['status']=='ready'for x in admission),refused_loads=len(admission),entry_slots=int(admission[0]['entry_slots']),verifier_processed_instructions=processed,baseline_controlled_names=29,denominator=279,owned_bytes=32,input_classes=8,new_controlled_names=0,new_agent_decisions=0,new_savings_credit_ns=0,actual_runner_returncode=record(run/'supervisor-exit.json.gz')['returncode'])
+ for metric,value in counts.items():add('count',metric=metric,value=value)
+ for x in compiler:add('compiler',function=x['function'],status=x['status'],reason=x['reason'])
+ for x in admission:add('admission',**x)
+ add('verifier',function=plan['function'],status='typed writable argument contract',reason=first,owner='V/SC',instruction='unreported')
+ for i,(source,receipt)in enumerate(zip(plan['prior_setup_runs'],(record(run/'prior-setup-exits.json.gz')if(run/'prior-setup-exits.json.gz').exists()else[]))):add('retained_setup',metric='recorded_parent_wait_ns',value=receipt['elapsed_ns'],source='results/'+Path(source).name+'/',runner_pid=receipt['runner_pid'],returncode=receipt['returncode'],reason='recorded duplicate parent only; first parent wait unknown'if i==2 else'host-only failure; no KVM')
+ if plan['prior_setup_runs']:
+  add('retained_setup',metric='pre_output_ENOSPC_wait_ns',value=record(Path(plan['prior_setup_runs'][0])/'pre-output-ENOSPC-supervisor-exit.json.gz')['elapsed_ns'],source='results/'+Path(plan['prior_setup_runs'][0]).name+'/',reason='one retained external fallback wait; other overwritten/missing receipts are unknown')
+ fields=['kind','metric','value','function','arm','status','reason','owner','instruction','result','entry_slots','translated_slots','jit_bytes','program_type','source','runner_pid','returncode'];stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(rows);data=stream.getvalue().encode();assert len(data)<=1_000_000
+ paragraph=(f'The unchanged witnessed `pcpu_block_update` compiles, but its143-slot measurement entry is refused in the canonical KVM guest: “{first}”. All three identical loads return-EINVAL;the first log processes {processed:,} instructions,with no measured calls or JIT output. The caller’s complete private32-byte writable metadata record does not satisfy the global function’s fixed-memory argument contract (V/SC). Eight bounded interval classes and all32-byte output hashing are prepared;they were not executed. Original TZCNT instructions receive existing assembly lowering;source,passes and verifier budgets stay unchanged. Coverage remains29/279,with no new call price,agent decision or credit. The retained measured runner exits{record(run/'supervisor-exit.json.gz')['returncode']}; independent readback launches no KVM. Existing Git/OpenSSL/function-scale results remain frozen. Generic verifier extensions/cap2048 versus upstream256;upstream-stock admission remains unmeasured.')
+ for a,b in [('its143','its 143'),('return-EINVAL','return -EINVAL'),(';the','; the'),('instructions,with','instructions, with'),('private32','private 32'),('all32-byte','all 32-byte'),(';they','; they'),(';source,passes','; source, passes'),('remains29','remains 29'),('279,with','279, with'),('price,agent','price, agent'),(';one','; one'),('wait,which','wait, which'),('exits1','exits 1'),(';this','; this'),('cap2048','cap 2048'),('upstream256;upstream','upstream 256; upstream')]:paragraph=paragraph.replace(a,b)
+ if plan['prior_setup_runs']:paragraph+=' Earlier host import/ENOSPC/archive failures remain retained; one duplicate launch overwrote the first parent wait, which remains unknown.'
+ references=[run.name]+[Path(x).name for x in plan['prior_setup_runs']];paragraph+=' [CSV](results.csv); raw '+', '.join('`results/'+x+'/`'for x in references)+'.\n'
+ (dest/'analysis.md').write_text(paragraph);(dest/'results.csv').write_bytes(data);(run/'analysis.md.gz').write_bytes(gzip.compress(paragraph.encode()));(run/'report.csv.gz').write_bytes(gzip.compress(data));return rows
+if __name__=='__main__':
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('--report-dir',type=Path);a=p.parse_args();report(a.run,a.report_dir)

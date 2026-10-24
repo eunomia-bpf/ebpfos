@@ -1,0 +1,21 @@
+kind,metric,value,fixture,function,copy,source_key,image
+protocol,selected_before_run_ns,1792598915407372625,,,,,
+protocol,counts,"[0, 1, 1024]",,,,,
+protocol,workers,"[1, 2, 4]",,,,,
+protocol,clock,tsc,,,,,
+protocol,copies,2,,,,,
+protocol,blocks,48,,,,,
+protocol,replays,128,,,,,
+protocol,arms,"['native', 'compiled-a', 'compiled-b', 'compiled-c']",,,,,
+protocol,orders,"all24 arm orders twice; each singleton CPU and pair subset equally represented; cohort,count,allocation,base arm and function orders reverse across copies; persistent forked workers pinned0..3, private native address spaces and private BPF object per worker/compiled arm; parent CPU0",,,,,
+protocol,scope,"same22 compiled/native bodies; worker elapsed prices exclude coordination; parent batch makespan includes process wake/completion; input recipes,loop/hash and test API remain included; output checks after clocks; no new function coverage or agent credit",,,,,
+compiler,,,__x64_sys_rseq,__x64_sys_rseq,1,51bf0f2af696e36fce69eeb456c7e7bf55a2980b2ef7327973e6f7b5d45a6f45,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage
+compiler,,,__x64_sys_rseq,__x64_sys_rseq,2,51bf0f2af696e36fce69eeb456c7e7bf55a2980b2ef7327973e6f7b5d45a6f45,/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage
+count,KVM_boots,0,,,,,
+count,completed_function_guests,0,,,,,
+count,admitted_loads,0,,,,,
+count,timed_requests,0,,,,,
+count,output_checks,0,,,,,
+count,source_call_sites,0,,,,,
+count,controlled_functions,22,,,,,
+count,new_priced_functions,0,,,,,

@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Run two eight-vCPU KVM guests sequentially at16/32 callers; price complete OpenSSL jobs."""
+import argparse,gzip,hashlib,importlib.util,json,subprocess,sys,tarfile,tempfile,time,traceback
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
+from run_minmax import command,retained_work_members
+IMAGE=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
+def packed(p,d):p.write_bytes(gzip.compress(json.dumps(d).encode()))
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--source-run',type=Path,default=ROOT/'results/wk-openssl-compiler-refresh-20261021-01/build');p.add_argument('--reference-run',type=Path,default=ROOT/'results/wk-openssl-sequential-scale-20261022-01');p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--work-root',type=Path,default=Path('/var/tmp/ebpfos-wk-eval-work'));p.add_argument('--raw-root',type=Path,default=Path('/var/tmp/ebpfos-wk-raw'));p.add_argument('--report-dir',type=Path);a=p.parse_args();started=time.monotonic();out=a.out.absolute();out.parent.mkdir(parents=True,exist_ok=True);a.raw_root.mkdir(parents=True,exist_ok=True);out.symlink_to(Path(tempfile.mkdtemp(prefix=out.name+'-',dir=a.raw_root.resolve())),target_is_directory=True);a.work_root.mkdir(parents=True,exist_ok=True);w=out/'work';w.symlink_to(Path(tempfile.mkdtemp(prefix=out.name+'-',dir=a.work_root.resolve())),target_is_directory=True);source=a.source_run.resolve();state=dict(complete=False,KVM_attempts=0,phase='preparation');packed(out/'state.json.gz',state)
+ plan=dict(controller_reference_run=str(a.reference_run.absolute()),selected_before_run_ns=time.time_ns(),source_run=str(source),copies=2,concurrent_guests=1,guest_vcpus=8,workers=[16,32],sizes=[64<<20],blocks=20,replays=2,arms=['original','proposal','native-16','native-128','openssl-default'],placement='caller CPU=caller%8;cyclic window starts (2*block+replay+16*(copy-1))%32;each timed arm has40 batches per fanout/copy;16/32 callers share8 guest CPUs',orders='five cyclic positions,forward/reverse order groups;each arm occurs eight times per position/fanout/size/copy;copy2 reverses allocation,fanouts,sizes and base order',clock='HPET',CPU_counter='PERF_COUNT_SW_TASK_CLOCK',inherit=True,sampling=False,CPU_scope='child enable before release through exit;includes descendants;excludes controller CPU;guest scheduled time can include host descheduling',wall_scope='fork,release,exec,wait,counter setup;counter readout and digest/receipt checking afterward',scope='retained original Linux SHA bodies and batch16/batch128 wrappers;private owners;unmodified OpenSSL processes through public provider;native bodies run in separate processes with matched16/128 batching;default provider separately;forced proposal,no agent decision or credit;two sequential guests use the shared16-core host;no whole-kernel overhead claim')
+ if a.prior_run:plan['prior_runs']=[str(x.absolute())for x in a.prior_run]
+ packed(out/'plan.json.gz',plan)
+ for name in ['run.py','control.cpp','report.py','audit.py','supervise.py']:(out/(name+'.gz')).write_bytes(gzip.compress((HERE/name).read_bytes()))
+ try:
+  names={'base.o','proposal.o','manager.o','required.bin','candidate.bin','wksha.so'};restored=retained_work_members(source,names)
+  for name,data in restored.items():(w/name).write_bytes(data)
+  for name in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h','compiler-record.json','native-no-fentry.json']:
+   data=(source/(name+'.gz')).read_bytes();(out/('source-'+name+'.gz')).write_bytes(data)
+   if name.endswith('.h'):(w/name).write_bytes(gzip.decompress(data))
+  (w/'stream-control.cpp').write_bytes((HERE.parent/'openssl-stream-20261020/control.cpp').read_bytes());(out/'stream-control.cpp.gz').write_bytes(gzip.compress((w/'stream-control.cpp').read_bytes()))
+  for d in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:d.mkdir(parents=True)
+  for name in ['manager.h','bound.h','fixture.h']:(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
+  for name in ['load.h','link.h']:(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+  relocations=command(out,['llvm-readelf-18','--relocs',w/'wksha.so'],'native-provider-relocations')
+  if b'__fentry__'in relocations:raise RuntimeError('native provider retains inherited profiling')
+  includes=['-I',w,'-I',w/'experiments/rt-component-runtime/sha-init','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',IMAGE/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
+  files={name:w/name for name in names|{'control'}}
+  for name,path in [('openssl','/usr/bin/openssl'),('ld.so','/lib64/ld-linux-x86-64.so.2')]+[(n,'/lib/x86_64-linux-gnu/'+n)for n in ['libcrypto.so.3','libssl.so.3','libc.so.6','libm.so.6','libstdc++.so.6','libgcc_s.so.1','libbpf.so.1','libelf.so.1','libz.so.1','libzstd.so.1']]:files[name]=Path(path).resolve()
+  pattern=bytes((i*29+7)&255 for i in range(256));fixtures={}
+  for size in [0,1,55,56,63,64,65,4096,1<<20,64<<20]:
+   path=w/('input-'+str(size));digest=hashlib.sha256()
+   with path.open('wb')as stream:
+    left=size
+    while left:
+     data=(pattern*4096)[:min(left,1<<20)];stream.write(data);digest.update(data);left-=len(data)
+   expected=path.with_suffix('.sha256');expected.write_text(digest.hexdigest());files[path.name]=path;files[expected.name]=expected;fixtures[str(size)]=digest.hexdigest()
+  packed(out/'fixtures.json.gz',fixtures);packed(out/'input-readback.json.gz',dict(all_byte_equal=all((w/n).read_bytes()==v for n,v in restored.items()),reused_artifacts=len(restored)))
+  path=HERE.parent/'git-crc-mixed-scale-20261021/guest.py';spec=importlib.util.spec_from_file_location('sha_scale_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);(out/'transport.py.gz').write_bytes(gzip.compress(path.read_bytes()))
+  def guest(copy):
+   label='scale-'+str(copy);packed(out/(label+'-attempt.json.gz'),dict(copy=copy,started_ns=time.time_ns()));transport.guest(out,w,IMAGE/'arch/x86/boot/bzImage',files,f'/control {copy} > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label,timeout=1800)
+   if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' stopped at actual failure')
+   packed(out/(label+'-finish.json.gz'),dict(copy=copy,finished_ns=time.time_ns()))
+   print(label+' complete',flush=True)
+  for copy in [1,2]:
+   state.update(phase='sequential guest '+str(copy),KVM_attempts=copy);packed(out/'state.json.gz',state);guest(copy)
+  state.update(phase='archiving')
+ except Exception as error:state.update(error=str(error),phase='stopped');(out/'failure.log.gz').write_bytes(gzip.compress(traceback.format_exc().encode()));print(str(error),flush=True)
+ finally:
+  packed(out/'state.json.gz',state);packed(out/'clock.json.gz',dict(seconds=time.monotonic()-started))
+  temporary=out/'work.tar.gz.partial'
+  with tarfile.open(temporary,'w:gz')as archive:
+   for entry in w.iterdir():
+    if not entry.name.endswith('-guest'):archive.add(entry,arcname='work/'+entry.name)
+  temporary.replace(out/'work.tar.gz')
+  if state['phase']=='archiving':state.update(phase='complete',complete=True)
+  packed(out/'state.json.gz',state);argv=[sys.executable,HERE/'report.py',out]
+  if a.report_dir:argv+=['--report-dir',a.report_dir.resolve()]
+  subprocess.run(argv,cwd=ROOT,check=True)
+ if not state['complete']:raise SystemExit(1)
+ subprocess.run([sys.executable,HERE/'audit.py',out],cwd=ROOT,check=True)
+if __name__=='__main__':main()

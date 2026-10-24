@@ -1,0 +1,145 @@
+kind,copy,audit_job_ns,balance_after_observed_audits_ns,balance_after_audits_and_history_ns,performance,reuse_keep,history_keep,original_wins,unchanged_wins,gain_percent,unchanged_gain_percent,original_median_ns_per_job,unchanged_median_ns_per_job,proposal_median_ns_per_job,projected_credit_ns,decision_reuse_fee_ns,decision_history_fee_ns,qualification_actual_ns,future_selected_jobs,future_selected_batches,realized_savings_ns,future_reference_ns,future_selected_ns,future_gain_percent,future_overhead_ns,accounted_reuse_net_ns,future_ratio_native,future_ratio_zlib,projected_net_ns,prediction_minus_observed_ns,savings_prediction_error_ns,qualification_fee_error_ns,rollout_overhead_ns,arm,native,ratio,paired_batches,paired_jobs,workers,method,stage,worker,phase,map_id,cpu,role,batches,jobs,mean_batch_ns,median_batch_ns,mean_ns_per_job,scope,metric,value
+observed_audit_ledger,1,608412120940,-585678500078,-40577332537181,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qualification_decision,1,,,,1,1,0,31,30,23.546424534777945,24.57854483680746,32947223,33398096,25189330,127105318912,57263478614,40048917515717,57266427276,16384,2048,112703482930,561810837660,449107354730,20.060752725850147,32703434792,22733620862,1.072552541236866,1.4005229111476862,,,,,,,,,,,,,,,,,,,,,,,,,,
+prediction_error,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,69841840298,47108219436,14401835982,2948662,32703434792,,,,,,,,,,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,native-source,1.3878768752069455,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,native-zlib,1.804984068937319,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,native-source,1.4192515885995802,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,native-zlib,1.8397985978083744,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,native-source,1.0680307069282313,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,native-zlib,1.3795954756273012,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,0,base,3,0,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,0,unchanged,6,0,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,0,proposal,11,0,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,1,base,16,1,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,1,unchanged,18,1,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,1,proposal,23,1,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,2,base,28,2,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,2,unchanged,30,2,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,2,proposal,35,2,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,3,base,40,3,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,3,unchanged,42,3,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,3,proposal,47,3,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,4,base,52,4,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,4,unchanged,54,4,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,4,proposal,59,4,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,5,base,64,5,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,5,unchanged,66,5,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,5,proposal,71,5,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,6,base,76,6,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,6,unchanged,78,6,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,6,proposal,83,6,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,7,base,88,7,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,7,unchanged,90,7,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,7,proposal,95,7,,,,,,,,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,base,,,calibration,32,256,282593857.5,263056620.0,35324232.1875,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,proposal,,,calibration,32,256,207272207.5,201470435.0,25909025.9375,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,unchanged,,,calibration,32,256,271270961.25,267113130.0,33908870.15625,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,base,,,oracle,32,256,193945142.1875,188416480.0,24243142.7734375,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,builtin,,,oracle,32,256,149100085.3125,145559640.0,18637510.6640625,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,0,proposal,3,0,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,0,base,9,0,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,1,proposal,11,1,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,1,base,16,1,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,2,proposal,18,2,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,2,base,23,2,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,3,proposal,25,3,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,3,base,30,3,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,4,proposal,32,4,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,4,base,37,4,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,5,proposal,39,5,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,5,base,44,5,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,6,proposal,46,6,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,6,base,51,6,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,7,proposal,53,7,,,,,,,,,
+worker_owner,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,7,base,58,7,,,,,,,,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,base,,,oracle,128,1024,206221568.4375,197180370.0,25777696.0546875,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,builtin,,,oracle,128,1024,157850957.1875,151425915.0,19731369.6484375,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,base,,,reference,2048,16384,274321698.0761719,267024895.0,34290212.259521484,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,proposal,,,selected,2048,16384,219290700.5517578,211714355.0,27411337.568969727,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+observed_audit_ledger,2,591037578840,-553822608473,-40545476645576,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qualification_decision,2,,,,1,1,0,31,31,23.993493965236002,22.75164944158704,33905137,33360078,25770110,124354035712,60319444563,40051973481666,60324642844,16384,2048,126584375160,547670502120,421086126960,23.11323590918251,29044761949,37214970367,1.0701776287224256,1.4052629132391388,,,,,,,,,,,,,,,,,,,,,,,,,,
+prediction_error,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,64034591149,26819620782,-2230339448,5198281,29044761949,,,,,,,,,,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,native-source,1.3796777176293051,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,base,native-zlib,1.7995383693743432,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,native-source,1.3497555222833064,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,unchanged,native-zlib,1.748383767184773,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,native-source,1.0493768781583728,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+calibration_native_ratio,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal,native-zlib,1.372057665912663,32,256,8,median of32 paired eight-job batch ratios;eight vCPUs;calibration only,,,,,,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,7,proposal,3,7,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,7,unchanged,9,7,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,7,base,14,7,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,6,proposal,16,6,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,6,unchanged,21,6,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,6,base,26,6,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,5,proposal,28,5,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,5,unchanged,33,5,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,5,base,38,5,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,4,proposal,40,4,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,4,unchanged,45,4,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,4,base,50,4,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,3,proposal,52,3,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,3,unchanged,57,3,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,3,base,62,3,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,2,proposal,64,2,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,2,unchanged,69,2,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,2,base,74,2,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,1,proposal,76,1,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,1,unchanged,81,1,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,1,base,86,1,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,0,proposal,88,0,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,0,unchanged,93,0,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,0,base,98,0,,,,,,,,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,base,,,calibration,32,256,280797618.4375,269591160.0,35099702.3046875,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,proposal,,,calibration,32,256,212629296.5625,205906075.0,26578662.0703125,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,unchanged,,,calibration,32,256,269846578.125,265279285.0,33730822.265625,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,base,,,oracle,32,256,236170755.3125,194220745.0,29521344.4140625,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,calibration,,builtin,,,oracle,32,256,173369454.375,149358305.0,21671181.796875,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,7,base,3,7,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,7,proposal,6,7,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,6,base,11,6,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,6,proposal,13,6,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,5,base,18,5,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,5,proposal,20,5,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,4,base,25,4,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,4,proposal,27,4,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,3,base,32,3,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,3,proposal,34,3,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,2,base,39,2,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,2,proposal,41,2,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,1,base,46,1,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,1,proposal,48,1,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,0,base,53,0,,,,,,,,,
+worker_owner,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,0,proposal,55,0,,,,,,,,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,base,,,oracle,128,1024,190254122.96875,188002235.0,23781765.37109375,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,builtin,,,oracle,128,1024,148551163.90625,143601055.0,18568895.48828125,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,base,,,reference,2048,16384,267417237.36328125,261005690.0,33427154.670410156,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+batch_price,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future,,proposal,,,selected,2048,16384,205608460.4296875,201376090.0,25701057.553710938,aggregate fork/exec/release/wait makespan divided by8;not individual latency or isolated call cost,,
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,actual_KVM_attempts,4
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,checked_Git_jobs,72192
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CRC_boundaries,5120
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,private_owners,80
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,compiled_requests,285592576
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_calibration_jobs,512
+proposal_count,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,proposal_future_jobs,32768
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,selected_before_run_ns,1792636926062133026
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,source_run,/workspaces/repository/results/wk-git-crc-frozen-refresh-20261021-01
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,prior_reuse_run,/workspaces/repository/results/wk-git-crc-large-eight-20261022-01
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,fixtures,/workspaces/repository/results/wk-git-crc-large-eight-20261022-01/fixtures
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,raw_backing,/var/tmp/ebpfos-wk-raw/wk-git-crc-long-reuse-20261022-01-x57fofsn
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cases,['uniform-large']
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,uniform_only,True
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,mix_slots,"['uniform', 'uniform', 'uniform', 'uniform']"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,copies,2
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,blocks,32
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future_jobs,16384
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,future_batches,2048
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,minimum_gain_percent,5
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,minimum_wins,24
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,callers,8
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,guest_vcpus,8
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,historical_charge_ns,39991654037103
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,scope,"same16MiB pack,candidate,controller and5percent/24of32 selector as the prior8192-job trial;16384-job horizon selected before timing after observing its bounded loss;no new candidate or compiler changes;no unseen-input claim"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,reuse_scope,"current preparation plus episode calibration/selection and future wall outside all timed batches;includes guest setup,loading,publication,checking,teardown;reference/native timed jobs reported separately"
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,exclusions,candidate and input construction are retained historical work;new planning/harness/reporting/billing unpriced;historical authoring charge remains separate and unpaid;bounded net is not full agent net
+protocol,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,orders,same retained controller:32 calibration blocks with reversed allocation and six arm orders by copy;reference/selected future pairs alternate;native audits each16th batch;copies run sequentially

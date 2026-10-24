@@ -1,0 +1,1 @@
+Concurrent witnessed evaluation stopped: copy-1-clock-retry/__x64_sys_rseq stopped at actual failure. Actual evidence: 2 KVM attempts, 0 admissions, 0 timed requests and 0 audited source-call sites. No completed concurrent price. This preparation failure does not change the prior22/279 controlled coverage. [CSV](results.csv); raw `results/wk-witnessed-concurrent-20261021-02/`.

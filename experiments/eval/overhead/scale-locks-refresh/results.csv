@@ -1,7 +1,7 @@
-function,compiled,compiler_stage,verifier_attempted,admitted,entry_prepared,stop,new_body_price
-tty_lock,1,ready,0,0,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2,0
-tty_lock_interruptible,1,ready,0,0,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2,0
-drivers_autoprobe_store,1,ready,1,1,1,,0
-update_per_cpu_data_slice_size,1,ready,0,0,0,libbpf: failed to find BTF for extern 'last_level_cache_is_valid' [17] section: -2,0
-sync_lazytime,0,types,0,0,0,"unresolved indirect call: void (ptr), source line 1747",0
-refcount_warn_saturate,0,source-intake,0,0,0,configured C source absent from selected tree,0
+function,compiled,compiler_stage,verifier_attempted,admitted,entry_prepared,stop,new_body_price,load_index,saved_load_instructions,saved_processed_instructions,unresolved_ELF_symbols,hook_free_execution_established,new_KVM_boots
+tty_lock,1,ready,0,0,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2,0,2,0,,arch_atomic_fetch_add;mutex_lock;refcount_warn_saturate,0,0
+tty_lock_interruptible,1,ready,0,0,0,libbpf: failed to find BTF for extern 'refcount_warn_saturate' [90] section: -2,0,1,0,,arch_atomic_fetch_add;mutex_lock_interruptible;refcount_warn_saturate;tty_kref_put,0,0
+drivers_autoprobe_store,1,ready,1,1,1,saved admission binds bus_to_subsys and kobject_put to native functions; compiled closure and owned bus-state fixture not established,0,4,42,48,bus_to_subsys;kobject_put,0,0
+update_per_cpu_data_slice_size,1,ready,0,0,0,libbpf: failed to find BTF for extern 'last_level_cache_is_valid' [17] section: -2,0,3,0,,__arch_hweight64;__ebpfos_cpu_instance_63695f6370755f6361636865696e666f;last_level_cache_is_valid;setup_pcp_cacheinfo;variable__ffs,0,0
+sync_lazytime,0,types,0,0,0,unresolved indirect call in sync_lazytime: void (ptr) line=1747,0,,,,,0,0
+refcount_warn_saturate,0,source-intake,0,0,0,configured C source absent from selected tree,0,,,,,0,0

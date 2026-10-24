@@ -1,0 +1,19 @@
+kind,copy,performance,keep,original_wins,unchanged_wins,projected_credit_ns,decision_fee_ns,rollout_allowance_ns,qualification_only_fee_ns,declared_future_jobs,future_status,realized_future_savings_ns,observed_bounded_net_ns,metric,value
+calibration_decision,1,1,1,30,29,160337297408,100110276423,32703434792,67406841631,16384,interrupted;no future readback;cost and savings unobserved,,,,
+calibration_decision,2,0,0,23,25,128544538624,101060159417,32703434792,68356724625,16384,rejected;future unobserved,,,,
+calibration_count,,,,,,,,,,,,,,completed_calibration_guests,2
+calibration_count,,,,,,,,,,,,,,actual_agent_decisions,2
+calibration_count,,,,,,,,,,,,,,cost_keeps,1
+calibration_count,,,,,,,,,,,,,,checked_Git_outputs,2560
+calibration_count,,,,,,,,,,,,,,CRC_boundaries,3200
+calibration_count,,,,,,,,,,,,,,private_owners,48
+calibration_count,,,,,,,,,,,,,,compiled_requests,6540288
+calibration_count,,,,,,,,,,,,,,ongoing_future_guests,0
+calibration_count,,,,,,,,,,,,,,completed_future_guests,0
+calibration_count,,,,,,,,,,,,,,new_candidate_proposals,0
+calibration_count,,,,,,,,,,,,,,future_outcomes_unobserved,2
+interruption,,,,,,,,,,,,,,actual_KVM_attempts,3
+interruption,,,,,,,,,,,,,,completed_future_guests,0
+interruption,,,,,,,,,,,,,,future_execution_credit,0
+interruption,,,,,,,,,,,,,,termination_cause,unknown
+interruption,,,,,,,,,,,,,,interrupted_future_cost_ns,unmeasured

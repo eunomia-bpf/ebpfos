@@ -3,6 +3,7 @@
 import argparse,csv,gzip,importlib.util,json,os,shlex,sys,tarfile,time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import mkdtemp
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'))
 from run_minmax import command,packed,retained_work_members,CANONICAL
@@ -13,7 +14,7 @@ def main():
  global ACTIVE
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T070321Z')
- p.add_argument('--jobs',type=int,default=4);p.add_argument('--source-ir',type=Path);p.add_argument('--late-bind',action='store_true',help='reconcile independent provider imports after lowering the caller ABI')
+ p.add_argument('--jobs',type=int,default=4);p.add_argument('--work-root',type=Path,help='external regenerable scratch; compressed results remain under --out');p.add_argument('--source-ir',type=Path);p.add_argument('--late-bind',action='store_true',help='reconcile independent provider imports after lowering the caller ABI')
  p.add_argument('--image',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage'))
  p.add_argument('--prior-run',type=Path,action='append',default=[]);p.add_argument('--selected-run',type=Path,help='reuse retained derived selected units after a batch-assembly failure')
  p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-witnessed-pure-20261020-16',help='retained verified runtime fixture tools')
@@ -21,15 +22,27 @@ def main():
  p.add_argument('--pure-void',action='store_true');p.add_argument('--tnum-inputs',action='store_true');p.add_argument('--owned-writes',action='store_true');p.add_argument('--owned-sparse-writes',action='store_true');p.add_argument('--owned-memory',action='store_true');p.add_argument('--owned-sparse',action='store_true');p.add_argument('--report-dir',type=Path)
  p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
  p.add_argument('--owned-tables',action='store_true',help='bounded writable objects with immutable integer-array source tables');p.add_argument('--owned-map',action='store_true',help='read-only scalar fields in fixture-owned data up to16KiB, retaining initialized source integer globals');p.add_argument('--outer-clock',action='store_true',help='omit per-request timer reads in the measurement caller only');p.add_argument('--compile-only',action='store_true',help='retain compiled fixtures without launching the timing controller')
+ p.add_argument('--sched-graph',action='store_true',help='bounded private cfs_rq/current-entity graph supplied through selected source IR')
+ p.add_argument('--name-to-int',action='store_true',help='complete private qstr and32 immutable16-byte name objects')
+ p.add_argument('--anon-merge',action='store_true',help='private complete VMA/merge objects,circular lists and opaque anonymous-mapping identities')
+ p.add_argument('--vm-stat',action='store_true',help='complete private1216-byte mm accounting object; four counters, finite flags/pages and scalar readback')
+ p.add_argument('--inode-flags',action='store_true',help='complete private inode and empty operation table; mode/automount fields and i_opflags readback')
+ p.add_argument('--nofault-addrs',action='store_true',help='32 non-dereferenced address values and32 sizes;zero boot CPU data,source alternative retained');p.add_argument('--child-wait',action='store_true',help='complete private wait options,tasks,signal,PIDs;all valid PID types and both eligibility flags');p.add_argument('--pid-dentry',action='store_true',help='complete private dentries,proc inodes,PIDs;empty/nonempty PID task lists,never live procfs')
+ p.add_argument('--dentry-ops',action='store_true',help='NULL or complete immutable empty dentry_operations;callbacks excluded')
+ p.add_argument('--chacha',action='store_true',help='complete private64-byte ChaCha state and valid0/8/12/20 round classes')
+ p.add_argument('--normalized-time',action='store_true',help='timespec64 output, bounded signed seconds/nanoseconds, original private stack and empty assembly retained')
  p.add_argument('--short-counts',action='store_true',help='price 0/4/16/64-call windows with 4096 replays after larger-window refusals')
  p.add_argument('--scale-counts',action='store_true',help='price 0/1024/4096/16384-call windows with 16 replays; default protocol unchanged')
  p.add_argument('--compiled-unit-bodies',action='store_true',help='apply the standard compiled-unit linker to each lowered source body before binding its caller')
  p.add_argument('--compose-ir',action='store_true',help='compose the prototype-bound body and caller before final BPF emission, preserving noinline global functions')
  a=p.parse_args();
  if a.scale_counts and a.short_counts:p.error('choose one measurement window')
- a.owned_writes=a.owned_writes or a.owned_tables or a.owned_sparse_writes
+ a.owned_writes=a.owned_writes or a.owned_tables or a.owned_sparse_writes or a.normalized_time
  a.owned_sparse=a.owned_sparse or a.owned_map or a.owned_sparse_writes
- a.owned_memory=a.owned_memory or a.owned_writes or a.owned_sparse;owned_flag='--owned-sparse-writes'if a.owned_sparse_writes else '--owned-tables'if a.owned_tables else '--owned-writes'if a.owned_writes else '--owned-map'if a.owned_map else '--owned-sparse'if a.owned_sparse else '--owned-memory';out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
+ a.owned_memory=a.owned_memory or a.owned_writes or a.owned_sparse;owned_flag='--normalized-time'if a.normalized_time else '--owned-sparse-writes'if a.owned_sparse_writes else '--owned-tables'if a.owned_tables else '--owned-writes'if a.owned_writes else '--owned-map'if a.owned_map else '--owned-sparse'if a.owned_sparse else '--owned-memory';out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work'
+ if a.work_root:
+  a.work_root.mkdir(parents=True,exist_ok=True);backing=Path(mkdtemp(prefix=out.parent.name+'-'+out.name+'-',dir=a.work_root.resolve()));work.symlink_to(backing,target_is_directory=True)
+ else:work.mkdir()
  a.compiler,identity,census=freeze_compiler(a.compiler,work,include_linker=a.compiled_unit_bodies);stages=identity['lowering_stages']
  image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
  packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,fixture_tools=str(a.fixture_tools.resolve()),image=str(a.image),assembly_btf=str(image_btf),fixture='pure-void'if a.pure_void else 'owned-writes'if a.owned_writes else 'owned-readonly'if a.owned_memory else 'signal-classification'if a.signal_inputs else 'pure',owned_protocol='bounded-integer-writes-v1'if a.owned_writes else 'bounded-integer-v2'if a.owned_memory else None,scope=('279-name frozen U witnessed scope; fixed scalar writes to owned buffers; return and all output-byte hashes compared; hashing and preparation included'if a.owned_writes else '279-name frozen U witnessed scope; owned bounded read-only input bytes'if a.owned_memory else '279-name frozen U witnessed scope; memory-none scalar results only, NULL pointer words where unused')+'; full source pipeline; ordinary bounded measurement loop; inclusive direct calls, no native-entry bindings'),indent=2).encode())
@@ -43,11 +56,27 @@ def main():
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='tnum-step',scope='279-name witnessed tnum_step; valid disjoint value/mask words and four bound classes; exact memory-none BSR assembly accepted only in this optional fixture, source receives full compiler pipeline; no opcode or verifier changes');packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  if a.owned_sparse_writes:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='owned-sparse-writes',owned_protocol='bounded-sparse-writes-v1',scope='279-name witnessed scope; zero-initialized complete owned objects up to448bytes, bounded scalar inputs, exact written-byte hashes plus return; bprm_stack_limits uses varied argc/envc,stack-top and resource limits, covering success/error inputs; original source and compiler passes unchanged; recipe,loop,hashing,test API included');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.sched_graph:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='sched-owned-graph',owned_protocol='cfs-rq-current-v1',scope='unchanged vruntime_eligible on a complete private typed cfs_rq with nullable private current sched_entity; finite signed-key, positive-weight and shift classes; preparation, loop and test API included; no native task context, source/pass/verifier changes');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.name_to_int:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='name-to-int',owned_protocol='complete-qstr-names-v1',scope='unchanged name_to_int; complete16-byte qstr and32 immutable terminated16-byte name objects; valid decimal,leading-zero,invalid-byte,embedded-NUL and conservative integer-limit cases; preparation,loop,API included');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.anon_merge:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='anon-merge',owned_protocol='private-vma-list-v1',scope='unchanged is_mergeable_anon_vma; complete136-byte merge/four192-byte VMA objects,circular generic list nodes and two88-byte anonymous-mapping identity objects; identities never dereferenced, no live mm/lifecycle claim;4096 finite seed classes; preparation,loop,API included');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.vm_stat:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='vm-stat',owned_protocol='complete-mm-counters-v1',scope='unchanged vm_stat_account; complete1216-byte source mm layout, finite page deltas/flags, four counter readbacks; quiescent private accounting object, no live process context; preparation,loop,readback,API included');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.inode_flags:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='inode-flags',owned_protocol='complete-inode-empty-ops-v1',scope='unchanged d_flags_for_inode; complete private typed inode and empty immutable inode_operations table; non-NULL timing input, regular/directory/special modes, absent/present nofollow cache and automount flag; return and both i_opflags bytes observed; no non-NULL callbacks or real filesystem context; preparation,loop,readback,API included');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.normalized_time:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='normalized-time',owned_protocol='timespec64-bounded-signed-v1',scope='unmodified set_normalized_timespec64; complete16-byte typed output and fixed local stack, original empty assembly retained; signed seconds[-4096,4095] and16 nanosecond boundary classes[-3000000001,3000000001]; every output byte hashed; recipe,loop,hashing,test API included; no source/pass/verifier change');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.dentry_ops:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='empty-dentry-operations',owned_protocol='complete-empty-dentry-ops-v1',scope='unchanged d_op_flags with NULL or complete immutable empty dentry_operations;no non-NULL callbacks,invocation or live filesystem context;recipe,loop,test API included;source/pass/verifier unchanged');packed(out/'context.json.gz',json.dumps(context).encode())
+ if a.chacha:
+  context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(fixture='chacha-private-state',owned_protocol='chacha-private64-valid-rounds-v1',scope='unchanged chacha_permute on private64-byte state;0/8/12/20 rounds;all16 output words hashed;recipe,loop,hashing,test API included;no live crypto lifecycle,source/pass/verifier change');packed(out/'context.json.gz',json.dumps(context).encode())
  if a.compiled_unit_bodies:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context['compiled_unit_bodies']=True;context['scope']+='; standard compiled-unit leaf linking before caller binding';packed(out/'context.json.gz',json.dumps(context).encode())
  if a.compose_ir:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context['compose_ir']=True;context['scope']+='; compose prototype-bound prepared IR without optimization before final BPF emission';packed(out/'context.json.gz',json.dumps(context).encode())
- for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h','license.cpp'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
+ for name in ('driver.cpp','control.cpp','run.py','report.py','filter.cpp','owned_memory.h','sched_graph.h','inode_flags.h','vm_stat.h','anon_merge.h','name_to_int.h','chacha.h','dentry_ops.h','proc_dentry.h','child_wait.h','nofault_addrs.h','license.cpp'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
  if a.short_counts:
   context=json.loads(gzip.decompress((out/'context.json.gz').read_bytes()));context.update(max_count=64,replays=4096);packed(out/'context.json.gz',json.dumps(context,indent=2).encode())
  if a.outer_clock:
@@ -77,7 +106,7 @@ def main():
   command(out,['llvm-link-18',*sorted((work/'filtered').glob('*.bc')),'-o',work/'selected.bc'],'source-link')
   command(out,[work/'export_abi',work/'selected.bc',work/'source.bc'],'source-abi')
  packed(out/'source.bc.gz',(work/'source.bc').read_bytes());drivers=work/'drivers';drivers.mkdir()
- command(out,[work/'driver',work/'source.bc',a.functions,drivers,*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--signal-inputs']if a.signal_inputs else ['--tnum-inputs']if a.tnum_inputs else []),*(['--scale-counts']if a.scale_counts else ['--short-counts']if a.short_counts else []),*(['--outer-clock']if a.outer_clock else [])],'generate-drivers')
+ command(out,[work/'driver',work/'source.bc',a.functions,drivers,*([owned_flag]if a.owned_memory else ['--pure-void']if a.pure_void else ['--signal-inputs']if a.signal_inputs else ['--tnum-inputs']if a.tnum_inputs else ['--sched-graph']if a.sched_graph else ['--inode-flags']if a.inode_flags else ['--vm-stat']if a.vm_stat else ['--anon-merge']if a.anon_merge else ['--name-to-int']if a.name_to_int else ['--chacha']if a.chacha else ['--dentry-ops']if a.dentry_ops else ['--pid-dentry']if a.pid_dentry else ['--child-wait']if a.child_wait else ['--nofault-addrs']if a.nofault_addrs else []),*(['--scale-counts']if a.scale_counts else ['--short-counts']if a.short_counts else []),*(['--outer-clock']if a.outer_clock else [])],'generate-drivers')
  with (drivers/'manifest.csv').open()as stream:rows=list(csv.DictReader(stream))
  if(out/'eligibility.csv.gz').exists():
   with gzip.open(out/'eligibility.csv.gz','rt')as stream:eligibility={row['function']:row['reason']for row in csv.DictReader(stream)}

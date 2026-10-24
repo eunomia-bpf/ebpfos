@@ -1,0 +1,169 @@
+kind,copy,workers,arm,clock,samples,jobs,total_ns,aggregate_ns_per_job,median_ns_per_job,p05_ns_per_job,p95_ns_per_job,unit,reference,ratio_sums,ratio_median,ratio_p05,ratio_p95,gain_percent,five_percent_wins,scope,metric,value
+price,1,1,original,task-clock,40,40,24435450993,610886274.825,601994566.5,589153989.0,648785077.0,child CPU ns/job,,,,,,,,,,
+price,1,1,unchanged,task-clock,40,40,24763997445,619099936.125,605257255.0,591909790.0,662729096.0,child CPU ns/job,,,,,,,,,,
+price,1,1,proposal,task-clock,40,40,23659069034,591476725.85,579254258.5,568626674.0,644998775.0,child CPU ns/job,,,,,,,,,,
+price,1,1,native-16,task-clock,40,40,11599266579,289981664.475,283941161.0,278263320.0,312844419.0,child CPU ns/job,,,,,,,,,,
+price,1,1,native-128,task-clock,40,40,11437309376,285932734.4,282429972.5,276130452.0,302084521.0,child CPU ns/job,,,,,,,,,,
+comparison,1,1,original,task-clock,40,,,,,,,,native-16,2.106637590107584,2.1291049713167505,1.9038861658350308,2.240284479717321,-110.6637590107584,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,unchanged,task-clock,40,,,,,,,,native-16,2.134962350967449,2.1413242991775325,1.9255349096210528,2.2884338136924973,-113.49623509674491,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,proposal,task-clock,40,,,,,,,,native-128,2.0685869601154696,2.0540171498615725,1.8754414122199605,2.203954504647761,-106.85869601154697,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,proposal,task-clock,40,,,,,,,,original,0.9682272302147233,0.9592858566846625,0.9002848549244273,1.047232719648221,3.1772769785276704,14,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,proposal,task-clock,40,,,,,,,,unchanged,0.9553816618882307,0.9558423368811177,0.8833152883885087,1.012205680170064,4.461833811176926,16,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,unchanged,task-clock,40,,,,,,,,original,1.0134454834532876,1.005430916957977,0.9767349098146373,1.0874787603333842,-1.3445483453287537,0,"matched block/replay;empirical spread,not confidence bound",,
+price,1,1,original,wall,40,40,24485086520,612127163.0,603040140.0,590332370.0,649634750.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,1,unchanged,wall,40,40,24815751300,620393782.5,606437680.0,593012470.0,663380040.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,1,proposal,wall,40,40,23712686820,592817170.5,580497065.0,570302490.0,646354780.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,1,native-16,wall,40,40,11650427270,291260681.75,285247025.0,279458580.0,314092710.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,1,native-128,wall,40,40,11488365720,287209143.0,283511220.0,277337650.0,303019460.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+comparison,1,1,original,wall,40,,,,,,,,native-16,2.101647085772503,2.124089861069196,1.8976147522247373,2.2389064175115854,-110.16470857725032,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,unchanged,wall,40,,,,,,,,native-16,2.130029287758474,2.137183241596159,1.918841445478198,2.2862782953114684,-113.00292877584738,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,proposal,wall,40,,,,,,,,native-128,2.064060928937767,2.0499872764529035,1.869619213258709,2.1974075711970427,-106.40609289377672,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,proposal,wall,40,,,,,,,,original,0.9684542793275782,0.9598617863944894,0.8997806022970862,1.0478657718402145,3.1545720672421784,14,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,proposal,wall,40,,,,,,,,unchanged,0.9555498253240473,0.9564863460286116,0.8828245617024082,1.0121629267095478,4.445017467595269,16,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,1,unchanged,wall,40,,,,,,,,original,1.013504742151101,1.00625365776044,0.9756802914232768,1.0871431928171817,-1.3504742151101046,0,"matched block/replay;empirical spread,not confidence bound",,
+price,1,2,original,task-clock,40,80,51678595794,645982447.425,637757314.5,622891308.5,702173554.0,child CPU ns/job,,,,,,,,,,
+price,1,2,unchanged,task-clock,40,80,51678855546,645985694.325,639082767.5,621491309.5,694941555.0,child CPU ns/job,,,,,,,,,,
+price,1,2,proposal,task-clock,40,80,47670582149,595882276.8625,587026499.5,573613569.0,630940481.5,child CPU ns/job,,,,,,,,,,
+price,1,2,native-16,task-clock,40,80,23455037383,293187967.2875,288046154.5,282855726.0,315714775.5,child CPU ns/job,,,,,,,,,,
+price,1,2,native-128,task-clock,40,80,23215999669,290199995.8625,287178478.25,280399573.0,303758401.0,child CPU ns/job,,,,,,,,,,
+comparison,1,2,original,task-clock,40,,,,,,,,native-16,2.2033047720254832,2.212837448871627,2.054771686789214,2.3194026904960316,-120.33047720254831,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,unchanged,task-clock,40,,,,,,,,native-16,2.2033158464908853,2.2092215421591352,2.080465126739918,2.291943013908713,-120.33158464908851,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,proposal,task-clock,40,,,,,,,,native-128,2.053350397512878,2.052636383503753,1.9799456245857645,2.139201366753166,-105.33503975128782,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,proposal,task-clock,40,,,,,,,,original,0.9224434491026682,0.9204085787071791,0.8764595730720658,0.959303791479691,7.7556550897331835,36,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,proposal,task-clock,40,,,,,,,,unchanged,0.9224388126507139,0.9236748422693021,0.870650530570848,0.9636415377497503,7.756118734928612,35,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,unchanged,task-clock,40,,,,,,,,original,1.000005026297561,0.9988738198781955,0.953030246507233,1.0481192818524858,-0.0005026297561091197,1,"matched block/replay;empirical spread,not confidence bound",,
+price,1,2,original,wall,40,80,26133669420,326670867.75,322288882.5,314312695.0,359110665.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,2,unchanged,wall,40,80,26152939220,326911740.25,322972952.5,313326610.0,352046550.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,2,proposal,wall,40,80,24147886330,301848579.125,297150855.0,289881560.0,320884830.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,2,native-16,wall,40,80,12037817880,150472723.5,146957455.0,143498400.0,165517050.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,2,native-128,wall,40,80,11859918990,148248987.375,145863170.0,141737065.0,159215615.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+comparison,1,2,original,wall,40,,,,,,,,native-16,2.1709640136207145,2.1865737642777128,1.912625557306634,2.29408762162873,-117.09640136207145,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,unchanged,wall,40,,,,,,,,native-16,2.172564785470903,2.18262568957935,2.033657766609527,2.3039588700208826,-117.2564785470903,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,proposal,wall,40,,,,,,,,native-128,2.0360920129691373,2.0418573762348773,1.9123198123500638,2.1385467089690535,-103.60920129691375,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,proposal,wall,40,,,,,,,,original,0.9240143793783399,0.920345674492648,0.8732882756505528,0.9681591130132368,7.59856206216601,32,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,proposal,wall,40,,,,,,,,unchanged,0.9233335544760999,0.9202789351381575,0.8695146892995118,0.9735767784703852,7.666644552390008,33,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,2,unchanged,wall,40,,,,,,,,original,1.0007373553131904,0.9998322178505196,0.9539884003190738,1.0556712939620139,-0.07373553131904582,1,"matched block/replay;empirical spread,not confidence bound",,
+price,1,4,original,task-clock,40,160,104475634596,652972716.225,652573509.5,642740103.25,663475337.5,child CPU ns/job,,,,,,,,,,
+price,1,4,unchanged,task-clock,40,160,104462954645,652893466.53125,654162208.75,639790113.5,663416528.0,child CPU ns/job,,,,,,,,,,
+price,1,4,proposal,task-clock,40,160,93316941937,583230887.10625,581787449.375,577324163.75,592506087.25,child CPU ns/job,,,,,,,,,,
+price,1,4,native-16,task-clock,40,160,45948065565,287175409.78125,286466470.25,283960595.75,289115484.5,child CPU ns/job,,,,,,,,,,
+price,1,4,native-128,task-clock,40,160,45828925900,286430786.875,286199750.375,283344369.0,290106207.25,child CPU ns/job,,,,,,,,,,
+comparison,1,4,original,task-clock,40,,,,,,,,native-16,2.2737765629807534,2.2788892857401715,2.2160444122514513,2.3197640410515428,-127.37765629807532,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,unchanged,task-clock,40,,,,,,,,native-16,2.2735006003075897,2.2811235721237813,2.2351802294231944,2.316970179569441,-127.350060030759,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,proposal,task-clock,40,,,,,,,,native-128,2.0362018115069986,2.034787449023623,1.9989226743325335,2.0666591938084378,-103.62018115069985,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,proposal,task-clock,40,,,,,,,,original,0.8931933488401398,0.893835221622238,0.8742055216971251,0.9148885180259907,10.680665115986026,39,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,proposal,task-clock,40,,,,,,,,unchanged,0.8933017666800841,0.8919768329734665,0.8713339479443536,0.9074235592460624,10.669823331991587,40,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,unchanged,task-clock,40,,,,,,,,original,0.999878632457711,0.9986143298747192,0.9769910023219213,1.0148028038791732,0.012136754228899864,0,"matched block/replay;empirical spread,not confidence bound",,
+price,1,4,original,wall,40,160,26516723590,165729522.4375,165280431.25,162405410.0,168790085.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,4,unchanged,wall,40,160,26554910620,165968191.375,165511788.75,162005795.0,171319265.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,4,proposal,wall,40,160,23701517080,148134481.75,147155510.0,146110592.5,152636700.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,4,native-16,wall,40,160,11761300060,73508125.375,73107928.75,72546502.5,75129357.5,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,1,4,native-128,wall,40,160,11761084960,73506781.0,73397953.75,72161140.0,75726017.5,aggregate wall ns/job;not individual latency,,,,,,,,,,
+comparison,1,4,original,wall,40,,,,,,,,native-16,2.2545741928805105,2.2529396266535473,2.173877915346583,2.3173855554626153,-125.45741928805106,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,unchanged,wall,40,,,,,,,,native-16,2.257821030373406,2.26408844607424,2.1932504102598873,2.3291837941162363,-125.78210303734059,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,proposal,wall,40,,,,,,,,native-128,2.015249201974985,2.0079954967666063,1.9311422057458543,2.083775883332804,-101.52492019749852,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,proposal,wall,40,,,,,,,,original,0.8938327919569342,0.8924601332306916,0.8687956282851047,0.9288205649653596,10.616720804306578,39,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,proposal,wall,40,,,,,,,,unchanged,0.8925474244356542,0.89163729483501,0.8558426630946527,0.917673032406581,10.745257556434584,40,"matched block/replay;empirical spread,not confidence bound",,
+comparison,1,4,unchanged,wall,40,,,,,,,,original,1.0014401111762692,0.9990588539865588,0.9828195299446962,1.0221996587167435,-0.14401111762691945,0,"matched block/replay;empirical spread,not confidence bound",,
+price,2,1,original,task-clock,40,40,23787182644,594679566.1,592563772.5,586197230.0,602824505.0,child CPU ns/job,,,,,,,,,,
+price,2,1,unchanged,task-clock,40,40,23838301052,595957526.3,593248769.5,586564728.0,620114784.0,child CPU ns/job,,,,,,,,,,
+price,2,1,proposal,task-clock,40,40,22866566869,571664171.725,571600901.0,565331820.0,576450150.0,child CPU ns/job,,,,,,,,,,
+price,2,1,native-16,task-clock,40,40,11224635557,280615888.925,278852272.5,276907810.0,282789163.0,child CPU ns/job,,,,,,,,,,
+price,2,1,native-128,task-clock,40,40,11517535492,287938387.3,277993805.0,275213421.0,283674192.0,child CPU ns/job,,,,,,,,,,
+comparison,2,1,original,task-clock,40,,,,,,,,native-16,2.119194206636459,2.121297632974326,2.059345259865753,2.165623263438241,-111.91942066364587,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,unchanged,task-clock,40,,,,,,,,native-16,2.1237483329366325,2.125580441971266,2.057519044650643,2.212057546876138,-112.37483329366326,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,proposal,task-clock,40,,,,,,,,native-128,1.9853697767966905,2.0539884271283664,1.939103835961255,2.070803220912424,-98.53697767966904,1,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,proposal,task-clock,40,,,,,,,,original,0.9612978220759484,0.9638075428220212,0.9282853078738382,0.9733159740080035,3.8702177924051595,5,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,proposal,task-clock,40,,,,,,,,unchanged,0.9592364329622193,0.962812269973775,0.9206956151692158,0.9709540726501334,4.076356703778069,6,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,unchanged,task-clock,40,,,,,,,,original,1.0021489895951547,1.000975654660886,0.9670116546284586,1.0425071945746665,-0.21489895951546803,0,"matched block/replay;empirical spread,not confidence bound",,
+price,2,1,original,wall,40,40,23838956880,595973922.0,593783120.0,587540560.0,603922240.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,1,unchanged,wall,40,40,23885585710,597139642.75,594436075.0,587616620.0,620912810.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,1,proposal,wall,40,40,22910492700,572762317.5,572693895.0,566385520.0,577609740.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,1,native-16,wall,40,40,11270346510,281758662.75,279984655.0,277954750.0,283879610.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,1,native-128,wall,40,40,11565492980,289137324.5,279138905.0,276115100.0,285128080.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+comparison,2,1,original,wall,40,,,,,,,,native-16,2.1151928965846856,2.1164175251960575,2.0552492227196284,2.1596694736687017,-111.51928965846854,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,unchanged,wall,40,,,,,,,,native-16,2.119330198836983,2.1212506032646017,2.052313025356582,2.2054147986457404,-111.93301988369832,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,proposal,wall,40,,,,,,,,native-128,1.980935247604119,2.049376314786957,1.9294226143786128,2.065607316728808,-98.0935247604119,1,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,proposal,wall,40,,,,,,,,original,0.9610526507231972,0.9638876278655832,0.927706572489955,0.9731589287174742,3.8947349276802754,5,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,proposal,wall,40,,,,,,,,unchanged,0.9591765082992391,0.9627696047130457,0.920743090456965,0.9709320042423272,4.082349170076098,6,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,1,unchanged,wall,40,,,,,,,,original,1.001955992883192,1.0010630506598035,0.9625831905752222,1.0422545794284703,-0.19559928831919596,0,"matched block/replay;empirical spread,not confidence bound",,
+price,2,2,original,task-clock,40,80,50035782780,625447284.75,624661327.5,610343427.5,635595586.5,child CPU ns/job,,,,,,,,,,
+price,2,2,unchanged,task-clock,40,80,50166753426,627084417.825,624724741.75,616580666.0,646863759.5,child CPU ns/job,,,,,,,,,,
+price,2,2,proposal,task-clock,40,80,46245788621,578072357.7625,576142366.0,571729118.5,589506969.0,child CPU ns/job,,,,,,,,,,
+price,2,2,native-16,task-clock,40,80,22607522434,282594030.425,282042763.5,279362606.5,287352279.5,child CPU ns/job,,,,,,,,,,
+price,2,2,native-128,task-clock,40,80,22544509089,281806363.6125,281103824.75,278448571.5,288525435.5,child CPU ns/job,,,,,,,,,,
+comparison,2,2,original,task-clock,40,,,,,,,,native-16,2.2132360114237892,2.2128577822863247,2.1633095039103423,2.2516729335772028,-121.32360114237895,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,unchanged,task-clock,40,,,,,,,,native-16,2.2190292444674524,2.2135345524865477,2.1689505184112887,2.265297091265093,-121.90292444674523,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,proposal,task-clock,40,,,,,,,,native-128,2.0513105181591387,2.054042894309791,1.9939963663966118,2.0832248746958584,-105.13105181591386,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,proposal,task-clock,40,,,,,,,,original,0.9242543246367495,0.9230465118536938,0.9079784453850773,0.9449828863050039,7.574567536325051,39,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,proposal,task-clock,40,,,,,,,,unchanged,0.921841368292175,0.922550635449146,0.9065444838780073,0.933689436520432,7.815863170782496,40,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,unchanged,task-clock,40,,,,,,,,original,1.0026175396630819,1.0011896446856947,0.977327122907784,1.0223935649172262,-0.2617539663081893,0,"matched block/replay;empirical spread,not confidence bound",,
+price,2,2,original,wall,40,80,25229666210,315370827.625,314344565.0,308138410.0,324177145.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,2,unchanged,wall,40,80,25286214920,316077686.5,315036795.0,310868635.0,327625460.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,2,proposal,wall,40,80,23309362450,291367030.625,290395537.5,287960770.0,296568925.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,2,native-16,wall,40,80,11480131030,143501637.875,142785167.5,141433695.0,148043380.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,2,native-128,wall,40,80,11466190450,143327380.625,142734977.5,141303315.0,146945810.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+comparison,2,2,original,wall,40,,,,,,,,native-16,2.1976810320430635,2.1970653507003894,2.138504980914661,2.2447625995541793,-119.76810320430637,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,unchanged,wall,40,,,,,,,,native-16,2.202606821640084,2.2003651072859394,2.112037815960915,2.2498015941690226,-120.26068216400837,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,proposal,wall,40,,,,,,,,native-128,2.0328776633916803,2.032950412717081,1.9600275854365818,2.071342493151864,-103.28776633916803,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,proposal,wall,40,,,,,,,,original,0.9238870723054247,0.9225910914962138,0.9012146075660427,0.9426704869412418,7.611292769457531,39,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,proposal,wall,40,,,,,,,,unchanged,0.9218209417164915,0.924431467867781,0.9007920265378457,0.94179984837212,7.817905828350841,40,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,2,unchanged,wall,40,,,,,,,,original,1.0022413578336438,1.0020972773884584,0.9745652991377156,1.0225425516510662,-0.22413578336437293,0,"matched block/replay;empirical spread,not confidence bound",,
+price,2,4,original,task-clock,40,160,104740190325,654626189.53125,649708437.875,637884215.0,670975984.25,child CPU ns/job,,,,,,,,,,
+price,2,4,unchanged,task-clock,40,160,105705136478,660657102.9875,650649859.625,632878992.25,671169003.75,child CPU ns/job,,,,,,,,,,
+price,2,4,proposal,task-clock,40,160,97691154223,610569713.89375,580236717.125,576935589.25,671461789.0,child CPU ns/job,,,,,,,,,,
+price,2,4,native-16,task-clock,40,160,50129227981,313307674.88125,285118280.5,282172745.5,388560676.0,child CPU ns/job,,,,,,,,,,
+price,2,4,native-128,task-clock,40,160,47316103345,295725645.90625,284346648.125,280960827.0,386186624.0,child CPU ns/job,,,,,,,,,,
+comparison,2,4,original,task-clock,40,,,,,,,,native-16,2.089403618278316,2.278499352318005,0.9641781375066077,2.326289574833249,-108.9403618278316,1,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,unchanged,task-clock,40,,,,,,,,native-16,2.1086527907045447,2.2848877201236113,0.827230078092153,2.3349878463775293,-110.86527907045448,2,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,proposal,task-clock,40,,,,,,,,native-128,2.0646491853037015,2.0389627062301448,1.5358073580202733,2.17073955479515,-106.46491853037016,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,proposal,task-clock,40,,,,,,,,original,0.9326997967052816,0.8921073920014686,0.8680123658241051,1.057886161085441,6.730020329471842,36,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,proposal,task-clock,40,,,,,,,,unchanged,0.9241854982452256,0.8908314963398506,0.8604563605042674,1.0324831033846853,7.581450175477442,36,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,unchanged,task-clock,40,,,,,,,,original,1.0092127592092954,1.000603484547212,0.9716972424152288,1.0329725406750645,-0.9212759209295431,1,"matched block/replay;empirical spread,not confidence bound",,
+price,2,4,original,wall,40,160,26511412780,165696329.875,164141708.75,161697487.5,169848397.5,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,4,unchanged,wall,40,160,26798697320,167491858.25,164926610.0,160010900.0,172208400.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,4,proposal,wall,40,160,24742289870,154639311.6875,146781377.5,145213355.0,169465227.5,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,4,native-16,wall,40,160,12808372810,80052330.0625,73020095.0,71883410.0,98485537.5,aggregate wall ns/job;not individual latency,,,,,,,,,,
+price,2,4,native-128,wall,40,160,12111867850,75699174.0625,72700350.0,71500672.5,97274780.0,aggregate wall ns/job;not individual latency,,,,,,,,,,
+comparison,2,4,original,wall,40,,,,,,,,native-16,2.069850181070737,2.2514160540433035,0.9626848691976648,2.306740133712397,-106.98501810707367,1,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,unchanged,wall,40,,,,,,,,native-16,2.0922796140878415,2.257904120833157,0.8308733354286124,2.3207101350049717,-109.22796140878414,2,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,proposal,wall,40,,,,,,,,native-128,2.042813724226689,2.0189293972965,1.5373188970460792,2.1329439856276737,-104.2813724226689,0,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,proposal,wall,40,,,,,,,,original,0.9332693838430741,0.8933853765909525,0.8682187084726524,1.0596832913450587,6.673061615692591,37,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,proposal,wall,40,,,,,,,,unchanged,0.9232646488206241,0.893124558287175,0.8496430197365518,1.0282013565820451,7.673535117937591,36,"matched block/replay;empirical spread,not confidence bound",,
+comparison,2,4,unchanged,wall,40,,,,,,,,original,1.0108362591757738,1.0009833871837543,0.9674029056609723,1.0487285426112578,-1.0836259175773733,1,"matched block/replay;empirical spread,not confidence bound",,
+count,,,,,,,,,,,,,,,,,,,,,actual_KVM_attempts,2
+count,,,,,,,,,,,,,,,,,,,,,checked_digests,5008
+count,,,,,,,,,,,,,,,,,,,,,provider_receipts,5008
+count,,,,,,,,,,,,,,,,,,,,,private_owners,96
+count,,,,,,,,,,,,,,,,,,,,,child_CPU_sum_groups,1338
+count,,,,,,,,,,,,,,,,,,,,,compiled_provider_requests,82455280
+count,,,,,,,,,,,,,,,,,,,,,native_provider_commands,43652352
+count,,,,,,,,,,,,,,,,,,,,,zero_child_CPU_deltas,0
+count,,,,,,,,,,,,,,,,,,,,,new_agent_decisions,0
+count,,,,,,,,,,,,,,,,,,,,,new_savings_credit_ns,0
+count,,,,,,,,,,,,,,,,,,,,,new_controlled_names,0
+count,,,,,,,,,,,,,,,,,,,,,controlled_names_union,29
+readback,,,,,,,,,,,,,,,,,,,,,actual_KVM_attempts,2
+readback,,,,,,,,,,,,,,,,,,,,,private_owners,96
+readback,,,,,,,,,,,,,,,,,,,,,compiled_manager_publications,64
+readback,,,,,,,,,,,,,,,,,,,,,compiled_manager_restorations,64
+readback,,,,,,,,,,,,,,,,,,,,,compiled_provider_requests,82455280
+readback,,,,,,,,,,,,,,,,,,,,,checked_digests,5008
+readback,,,,,,,,,,,,,,,,,,,,,provider_receipts,5008
+readback,,,,,,,,,,,,,,,,,,,,,zero_child_CPU_deltas,0
+readback,,,,,,,,,,,,,,,,,,,,,compiled_jobs,3312
+readback,,,,,,,,,,,,,,,,,,,,,native_provider_commands,43652352
+readback,,,,,,,,,,,,,,,,,,,,,native_jobs,1696
+readback,,,,,,,,,,,,,,,,,,,,,child_CPU_sum_groups,1338
+readback,,,,,,,,,,,,,,,,,,,,,worker_placements,5008
+readback,,,,,,,,,,,,,,,,,,,,,source_template_artifacts_equal,8
+readback,,,,,,,,,,,,,,,,,,,,,application_files_equal,12
+readback,,,,,,,,,,,,,,,,,,,,,price_comparison_cells,132
+readback,,,,,,,,,,,,,,,,,,,,,independent_numeric_fields,792
+readback,,,,,,,,,,,,,,,,,,,,,balanced_cyclic_window_cells,15
+readback,,,,,,,,,,,,,,,,,,,,,closed_archive_files_equal,38
+readback,,,,,,,,,,,,,,,,,,,,,closed_archives,1
+readback,,,,,,,,,,,,,,,,,,,,,new_agent_decisions,0
+readback,,,,,,,,,,,,,,,,,,,,,new_savings_credit_ns,0
+readback,,,,,,,,,,,,,,,,,,,,,new_controlled_names,0
+readback,,,,,,,,,,,,,,,,,,,,,controlled_names_union,29

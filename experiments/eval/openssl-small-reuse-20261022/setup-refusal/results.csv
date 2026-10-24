@@ -1,0 +1,8 @@
+metric,value,source
+actual_KVM_attempts,1,results/wk-openssl-small-reuse-20261022-01
+complete_trial,0,results/wk-openssl-small-reuse-20261022-01
+new_agent_decisions,0,results/wk-openssl-small-reuse-20261022-01
+production_jobs,0,results/wk-openssl-small-reuse-20261022-01
+supervised_elapsed_ns,20004683181,results/wk-openssl-small-reuse-20261022-01
+controller_expected_batches,512,results/wk-openssl-small-reuse-20261022-01
+requested_batches,8192,results/wk-openssl-small-reuse-20261022-01

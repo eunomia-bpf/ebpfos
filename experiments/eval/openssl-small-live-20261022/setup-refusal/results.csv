@@ -1,0 +1,8 @@
+metric,value,source
+actual_KVM_attempts,2,results/wk-openssl-small-live-20261022-01
+complete_trial,0,results/wk-openssl-small-live-20261022-01
+new_agent_decisions,0,results/wk-openssl-small-live-20261022-01
+proposal_production_jobs,0,results/wk-openssl-small-live-20261022-01
+supervised_elapsed_ns,75019021930,results/wk-openssl-small-live-20261022-01
+selector_input_bytes_expected,67108864,results/wk-openssl-small-live-20261022-01
+fixture_input_bytes_actual,1048576,results/wk-openssl-small-live-20261022-01

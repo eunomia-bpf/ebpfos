@@ -202,6 +202,8 @@ separate from WK's 20,965-original admission population. The failed reporter,
 corrected receipts and scoped trace-buffer query remain in
 `results/sc-call-priority-145603-20261011.tar.gz`; no new KVM or admission gain.
 
+The [29-recipe caller comparison/CSV](../../experiments/eval/witnessed-low-populations-20261022/analysis.md) completed both KVM guests, then its initial audit expected 380,928 output checks from the earlier five-population controller rather than the measured 86,016 per fixture/copy at one/two/four callers. Correcting only that reader reconciles 4,988,928 retained requests and 237,568 boundaries. The original command exits 1 after measurement; its failed reader and corrected receipts remain under `results/wk-witnessed-low-populations-20261022-01/`. A repaired readback is not a rerun. The existing ABI wrappers for two recipes also add 384 JIT binary/ELF readbacks; count those files from the actual loaded transfers.
+
 V's [type-cluster screen/CSV](../../experiments/v-verifier/TYPE-CLUSTER-SCREEN-20261011.md)
 initially expected all 42 prepared argument-ABI failures to have canonical
 source bodies. The assertion stops before publication: 41 names resolve;

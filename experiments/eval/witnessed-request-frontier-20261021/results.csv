@@ -1,0 +1,57 @@
+kind,source,snapshot,request_ratio_cells,function,clock,complete,loaded_instances,guest_copies,first_tested_count,largest_tested_count,one_call_ratio_min,one_call_ratio_max,largest_count_ratio_min,largest_count_ratio_max,scope,first_tested_count_all_later_at_most_10pct_overhead,first_tested_count_all_later_at_most_25pct_overhead,first_tested_count_all_later_at_most_50pct_overhead,inclusive_large_window_ns_min,inclusive_large_window_ns_max,inclusive_large_window_ratio_min,inclusive_large_window_ratio_max,largest_count_ratio_rank_worst_first,threshold_percent,value,complete_function_populations,metric
+source_snapshot,tsc,tsc.csv.gz,1056,,,,,,,,,,,,,,,,,,,,,,,,
+source_snapshot,inode,inode.csv.gz,96,,,,,,,,,,,,,,,,,,,,,,,,
+source_snapshot,vm,vm.csv.gz,72,,,,,,,,,,,,,,,,,,,,,,,,
+source_snapshot,anon_scale,anon_scale.csv.gz,96,,,,,,,,,,,,,,,,,,,,,,,,
+source_snapshot,name_scale,name_scale.csv.gz,96,,,,,,,,,,,,,,,,,,,,,,,,
+source_snapshot,vm_tsc,vm_tsc.csv.gz,48,,,,,,,,,,,,,,,,,,,,,,,,
+source_snapshot,fault_space,fault_space.csv.gz,96,,,,,,,,,,,,,,,,,,,,,,,,
+function_clock,anon_scale,,,is_mergeable_anon_vma,hpet,True,6,2,1,16384,1.0631038159552813,1.0833493898522801,6.425917446109291,6.595526195216188,six-instance complete population,none_observed,none_observed,none_observed,90.83948771158853,93.7543233235677,7.011571597665657,7.236557219047693,1,,,,
+function_clock,anon_scale,,,is_mergeable_anon_vma,tsc,True,6,2,1,16384,8.286764705882353,8.636363636363637,6.919063809727246,7.160833330895667,six-instance complete population,none_observed,none_observed,none_observed,89.63923899332681,93.28799438476562,6.980586104452969,7.207729149657959,1,,,,
+function_clock,fault_space,,,fault_in_kernel_space,hpet,True,6,2,1,16384,1.0492775436484045,1.0769416014449127,2.0218955731099406,2.2184839140240253,six-instance complete population,none_observed,none_observed,none_observed,11.522598266601562,12.438990275065105,2.29784611951577,2.572357937363591,3,,,,
+function_clock,fault_space,,,fault_in_kernel_space,tsc,True,6,2,1,16384,8.250833333333333,8.391666666666667,2.2732675248163705,2.4906967151742947,six-instance complete population,none_observed,none_observed,none_observed,11.113471984863281,12.37438456217448,2.2668359446932898,2.54189567364227,18,,,,
+function_clock,inode,,,d_flags_for_inode,hpet,True,6,2,1,16384,1.0451067644139962,1.0902912777340423,2.0510176827070437,2.156655850616462,six-instance complete population,none_observed,none_observed,none_observed,13.77947489420573,14.140446980794271,2.239878132466867,2.377536709055613,4,,,,
+function_clock,inode,,,d_flags_for_inode,tsc,True,6,2,1,16384,9.39622641509434,9.571428571428571,2.3325653684521015,2.411650636806078,six-instance complete population,none_observed,none_observed,none_observed,13.80108642578125,14.21001688639323,2.346575573476315,2.422025689673632,19,,,,
+function_clock,name_scale,,,name_to_int,hpet,True,6,2,1,16384,1.0509733124018839,1.0641130298273156,5.069259313200904,5.338024582839369,six-instance complete population,none_observed,none_observed,none_observed,59.54915364583333,62.24965413411458,5.5849693091102734,5.854385447013618,2,,,,
+function_clock,name_scale,,,name_to_int,tsc,True,6,2,1,16384,10.486956521739131,10.810344827586206,5.814138871330298,6.081141314449673,six-instance complete population,none_observed,none_observed,none_observed,60.08036549886067,62.60768636067708,5.8205754848262075,6.091279333882954,2,,,,
+function_clock,tsc,,,__x64_sys_ioperm,tsc,True,6,2,1,16384,9.06826923076923,9.192307692307692,2.378752328575363,2.6827140001781067,six-instance complete population,none_observed,none_observed,none_observed,3.748112996419271,4.09924570719401,2.372258849586011,2.6767294490406615,9,,,,
+function_clock,tsc,,,__x64_sys_iopl,tsc,True,6,2,1,16384,9.294117647058824,9.43235294117647,2.4454566391156374,2.681745309269422,six-instance complete population,none_observed,none_observed,none_observed,3.7752329508463545,4.169626871744792,2.421536850381627,2.6903502323505477,10,,,,
+function_clock,tsc,,,__x64_sys_rseq,tsc,True,6,2,1,16384,9.115384615384615,9.450980392156863,2.415253321161746,2.6309931054363753,six-instance complete population,none_observed,none_observed,none_observed,3.812327067057292,4.157236735026041,2.4003368965804355,2.6175006885243794,13,,,,
+function_clock,tsc,,,__x64_sys_sched_get_priority_max,tsc,True,6,2,1,16384,4.947867298578199,5.0,0.8972916622881668,0.9056392960056514,six-instance complete population,64,64,16,31.292905171712242,31.818580627441406,0.8947759371758177,0.9061522600438244,26,,,,
+function_clock,tsc,,,__x64_sys_sched_get_priority_min,tsc,True,6,2,1,16384,4.957142857142857,5.0,0.896645671212482,0.8999124405313265,six-instance complete population,64,64,16,31.419601440429688,31.519254048665367,0.8945284978009832,0.8987684085262619,27,,,,
+function_clock,tsc,,,arch_cpu_idle_exit,tsc,True,6,2,1,16384,9.192307692307692,9.326923076923077,2.4198280197919724,2.5115357108388414,six-instance complete population,none_observed,none_observed,none_observed,3.7304890950520835,3.8449147542317705,2.4205753243249872,2.5023644594516306,17,,,,
+function_clock,tsc,,,arch_cpu_idle_prepare,tsc,True,6,2,1,16384,9.791666666666666,10.042708333333334,2.4320986895029852,2.868045918859015,six-instance complete population,none_observed,none_observed,none_observed,3.7652053833007812,4.469062805175781,2.448224030161722,2.8548937359270363,7,,,,
+function_clock,tsc,,,build_open_flags,tsc,True,6,2,1,16384,4.491735537190083,4.553719008264463,1.3912375484425936,1.4325516075422258,six-instance complete population,none_observed,none_observed,256,47.14943949381511,48.27401479085287,1.3876151851311032,1.4309894408063066,23,,,,
+function_clock,tsc,,,get_rr_interval_fair,tsc,True,6,2,1,16384,7.194244604316546,7.375,1.6536210519965713,1.663140066526655,six-instance complete population,none_observed,none_observed,none_observed,17.9609375,18.164952596028648,1.6443902822915062,1.6652810210537314,21,,,,
+function_clock,tsc,,,gid_cmp,tsc,True,6,2,1,16384,7.7936507936507935,7.953174603174603,1.2180747601521709,1.3558039348280293,six-instance complete population,none_observed,none_observed,1024,10.503817240397137,11.75158945719401,1.2093838493031943,1.3480140656166388,24,,,,
+function_clock,tsc,,,inode_just_drop,tsc,True,6,2,1,16384,9.12621359223301,9.519607843137255,2.382443713997928,2.611313238486805,six-instance complete population,none_observed,none_observed,none_observed,3.7603047688802085,4.1378021240234375,2.328819896711234,2.562610348721648,14,,,,
+function_clock,tsc,,,is_valid_gup_args,tsc,True,6,2,1,16384,7.462121212121212,7.633587786259542,1.5383081201532627,1.625800612930045,six-instance complete population,none_observed,none_observed,none_observed,12.849332173665363,13.518903096516928,1.5439600668608116,1.6255683229015934,22,,,,
+function_clock,tsc,,,read_null,tsc,True,6,2,1,16384,9.09433962264151,9.163809523809524,2.347428672892382,2.5148966434990965,six-instance complete population,none_observed,none_observed,none_observed,4.4568125406901045,4.9600067138671875,2.3532358016153836,2.5634253764594086,16,,,,
+function_clock,tsc,,,set_normalized_timespec64,tsc,True,6,2,1,16384,5.394736842105263,5.4787234042553195,0.8945056554208083,0.926896273706494,six-instance complete population,256,64,64,15.274693806966145,15.527254740397137,0.9019548437581915,0.9261748845436147,25,,,,
+function_clock,tsc,,,sigaction_compat_abi,tsc,True,6,2,1,16384,9.362745098039216,9.755102040816327,2.4593384303130703,2.5293239241068974,six-instance complete population,none_observed,none_observed,none_observed,3.734937032063802,3.8346633911132812,2.43869297585778,2.5190551607309324,15,,,,
+function_clock,tsc,,,siginfo_layout,tsc,True,6,2,1,16384,8.927272727272728,9.125892857142857,4.887912449247183,5.052279170735426,six-instance complete population,none_observed,none_observed,none_observed,15.574305216471355,16.25145721435547,4.87717191968171,5.020552938806443,3,,,,
+function_clock,tsc,,,task_tick_stop,tsc,True,6,2,1,16384,9.324509803921568,9.584158415841584,2.3792442179016753,2.642329261845669,six-instance complete population,none_observed,none_observed,none_observed,3.8189849853515625,4.199170430501303,2.4170957559993367,2.666795334992563,12,,,,
+function_clock,tsc,,,tnum_step,tsc,True,6,2,1,16384,8.39655172413793,9.018181818181818,3.1783958948419473,3.332037482169857,six-instance complete population,none_observed,none_observed,none_observed,11.217816670735676,11.741378784179688,3.1544115386018112,3.3016354075861343,6,,,,
+function_clock,tsc,,,tty_termios_encode_baud_rate,tsc,True,6,2,1,16384,5.16421568627451,5.332758620689655,3.809601896218842,4.022078762141207,six-instance complete population,none_observed,none_observed,none_observed,372.97306315104163,394.08477783203125,3.8112933521728514,4.024744733575694,4,,,,
+function_clock,tsc,,,vruntime_eligible,tsc,True,6,2,1,16384,7.75,8.188976377952756,3.2851917845911682,3.476378867734395,six-instance complete population,none_observed,none_observed,none_observed,27.73572794596354,28.540766398111977,3.256498885052295,3.5048451788214354,5,,,,
+function_clock,tsc,,,write_full,tsc,True,6,2,1,16384,9.018867924528301,9.169811320754716,2.486673696115153,2.652354351781826,six-instance complete population,none_observed,none_observed,none_observed,4.735850016276041,5.08324940999349,2.4780197260915617,2.6597954469242526,11,,,,
+function_clock,tsc,,,write_null,tsc,True,6,2,1,16384,9.153846153846153,9.307692307692308,2.5469249674891836,2.7495961706756527,six-instance complete population,none_observed,none_observed,none_observed,4.730196634928385,5.095629374186197,2.54777657237098,2.7446058045816413,8,,,,
+function_clock,vm,,,vm_stat_account,hpet,True,6,2,1,16384,1.0381608159850704,1.0720904791016441,1.7612469483974689,1.8266396254305497,six-instance complete population,none_observed,none_observed,none_observed,17.221628824869793,18.408940633138023,1.8342669238103493,1.9584617340934123,5,,,,
+function_clock,vm,,,vm_stat_account,tsc,False,3,1,1,16384,9.035087719298245,9.052631578947368,1.9110506725869083,1.9262998994174714,partial observed instances;diagnostic only,none_observed,none_observed,none_observed,17.89209747314453,17.996594746907554,1.9229132900580796,1.9341439016057396,,,,,
+function_clock,vm_tsc,,,vm_stat_account,tsc,True,6,2,1,16384,8.872881355932204,9.137931034482758,1.8661637594518874,1.9909797502708297,six-instance complete population,none_observed,none_observed,none_observed,17.716504414876304,18.447794596354164,1.830467408917574,1.9836060553027648,20,,,,
+threshold_count,,,,,hpet,,,,,,,,,,,,,,,,,,,10,0,5,
+threshold_count,,,,,hpet,,,,,,,,,,,,,,,,,,,25,0,5,
+threshold_count,,,,,hpet,,,,,,,,,,,,,,,,,,,50,0,5,
+threshold_count,,,,,tsc,,,,,,,,,,,,,,,,,,,10,3,27,
+threshold_count,,,,,tsc,,,,,,,,,,,,,,,,,,,25,3,27,
+threshold_count,,,,,tsc,,,,,,,,,,,,,,,,,,,50,5,27,
+count,,,,,,,,,,,,,,,,,,,,,,,,,27,,distinct_functions
+count,,,,,,,,,,,,,,,,,,,,,,,,,33,,function_clock_populations
+count,,,,,,,,,,,,,,,,,,,,,,,,,32,,complete_function_clock_populations
+count,,,,,,,,,,,,,,,,,,,,,,,,,1,,partial_function_clock_populations
+count,,,,,,,,,,,,,,,,,,,,,,,,,27,,complete_TSC_names
+count,,,,,,,,,,,,,,,,,,,,,,,,,5,,complete_HPET_names
+count,,,,,,,,,,,,,,,,,,,,,,,,,1560,,request_ratio_cells
+count,,,,,,,,,,,,,,,,,,,,,,,,,7,,source_snapshots
+count,,,,,,,,,,,,,,,,,,,,,,,,,0,,new_KVM_boots
+count,,,,,,,,,,,,,,,,,,,,,,,,,0,,new_agent_credit_ns

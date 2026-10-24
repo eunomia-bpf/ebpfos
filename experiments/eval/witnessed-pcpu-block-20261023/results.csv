@@ -1,0 +1,24 @@
+kind,metric,value,function,arm,status,reason,owner,instruction,result,entry_slots,translated_slots,jit_bytes,program_type,source,runner_pid,returncode
+count,KVM_attempts,1,,,,,,,,,,,,,,
+count,compiled,1,,,,,,,,,,,,,,
+count,admitted_loads,0,,,,,,,,,,,,,,
+count,refused_loads,3,,,,,,,,,,,,,,
+count,entry_slots,143,,,,,,,,,,,,,,
+count,verifier_processed_instructions,2720,,,,,,,,,,,,,,
+count,baseline_controlled_names,29,,,,,,,,,,,,,,
+count,denominator,279,,,,,,,,,,,,,,
+count,owned_bytes,32,,,,,,,,,,,,,,
+count,input_classes,8,,,,,,,,,,,,,,
+count,new_controlled_names,0,,,,,,,,,,,,,,
+count,new_agent_decisions,0,,,,,,,,,,,,,,
+count,new_savings_credit_ns,0,,,,,,,,,,,,,,
+count,actual_runner_returncode,1,,,,,,,,,,,,,,
+compiler,,,pcpu_block_update,,ready,,,,,,,,,,,
+admission,,,,older,load_failure,,,,-22,143,0,0,0,,,
+admission,,,,older-copy,load_failure,,,,-22,143,0,0,0,,,
+admission,,,,latest,load_failure,,,,-22,143,0,0,0,,,
+verifier,,,pcpu_block_update,,typed writable argument contract,arg#0 fixed memory cannot erase typed write authority,V/SC,unreported,,,,,,,,
+retained_setup,recorded_parent_wait_ns,5002127121,,,,host-only failure; no KVM,,,,,,,,results/wk-witnessed-pcpu-block-20261023-01/,3805347,1
+retained_setup,recorded_parent_wait_ns,5002364789,,,,host-only failure; no KVM,,,,,,,,results/wk-witnessed-pcpu-block-20261023-02/,3809560,1
+retained_setup,recorded_parent_wait_ns,5003756070,,,,recorded duplicate parent only; first parent wait unknown,,,,,,,,results/wk-witnessed-pcpu-block-20261023-03/,3817491,1
+retained_setup,pre_output_ENOSPC_wait_ns,5001233588,,,,one retained external fallback wait; other overwritten/missing receipts are unknown,,,,,,,,results/wk-witnessed-pcpu-block-20261023-01/,,

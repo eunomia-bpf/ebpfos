@@ -63,7 +63,7 @@ class ResumeVerification(unittest.TestCase):
                 p.mkdir(parents=True, exist_ok=True)
             identity = dict(source_key='frozen', lowering_stages=[], compiler={})
             (raw/'identity.json.gz').write_bytes(gzip.compress(json.dumps(identity).encode()))
-            table = 'id\tfunction\n1\tf\n2\tg\n'
+            table = 'id\tfunction\n1\tf\n2\tg\n3\tcached\n4\trefused\n5\tmissing_callee\n'
             (raw/'functions.tsv.gz').write_bytes(gzip.compress(table.encode()))
             (build/'original/functions-0.tsv').write_text(table)
             row = dict(id=1, function='f', compiled=True, admitted=False)
@@ -72,6 +72,22 @@ class ResumeVerification(unittest.TestCase):
             row2 = dict(id=2, function='g', compiled=True, admitted=False)
             (raw/'rows/2.json.gz').write_bytes(gzip.compress(json.dumps(row2).encode()))
             (raw/'load-objects/2.o.gz').write_bytes(gzip.compress(b'other prepared object'))
+            for index,name,compiled in [(3,'cached',True),(4,'refused',True),(5,'missing_callee',False)]:
+                (raw/'rows'/f'{index}.json.gz').write_bytes(gzip.compress(json.dumps(dict(id=index,function=name,compiled=compiled,admitted=False)).encode()))
+            (raw/'load-objects/3.o.gz').write_bytes(gzip.compress(b'cached object'))
+            from cache import content, verdict_key
+            protocol=dict(verifier_log_level=1)
+            object_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections')
+            cache_inputs=dict(objects={'3':content(b'cached object')},image='same image',btf='same btf',loader='same loader',protocol=protocol,object_protocols={'3':object_protocol})
+            (raw/'verdict-cache-inputs.json.gz').write_bytes(gzip.compress(json.dumps(cache_inputs).encode()))
+            (raw/'load-dependency-refusals.json.gz').write_bytes(gzip.compress(json.dumps(dict(functions=1,rows=[dict(id=4,function='refused',callees=['missing_callee'])])).encode()))
+            cached_records={'3.json':json.dumps(dict(rc=0,stage='load')).encode(),
+                            '3.verifier':b"Func#1 ('cached') is safe for any args that match its prototype\n",
+                            '3.libbpf':b'loaded\n'}
+            with tarfile.open(raw/'kvm/cached.tar.gz','w:gz')as archive:
+                for name,data in cached_records.items():
+                    entry=tarfile.TarInfo(name);entry.size=len(data);archive.addfile(entry,io.BytesIO(data))
+            cached_inode=(raw/'kvm/cached.tar.gz').stat().st_ino
             payload = io.BytesIO()
             with tarfile.open(fileobj=payload, mode='w') as archive:
                 records = {
@@ -98,20 +114,31 @@ class ResumeVerification(unittest.TestCase):
             serial2 = ('WK_RESULTS_BEGIN\n' + base64.b64encode(gzip.compress(overlap.getvalue())).decode()
                        + '\nWK_RESULTS_END\nWK_COMPLETE\n')
             (raw/'kvm/1.serial.gz').write_bytes(gzip.compress(serial2.encode()))
-            args = argparse.Namespace(resume_verification=raw, limit=2, jobs=4,
+            args = argparse.Namespace(resume_verification=raw, limit=5, jobs=4,
                                       batch_size=128, watch=False, publish=False)
             with patch.object(run, 'ROOT', root), patch.object(run, 'CACHE', None), \
                  patch.object(run, 'configure_image'), patch('pipeline.recorded_stages', return_value=[]), \
                  patch.object(run, 'verify_all') as verify, patch('report.publish') as publish:
                 self.assertEqual(run.resume_verification(args), 'frozen')
                 self.assertEqual(verify.call_args.args[2], [])
-                result = publish.call_args.args[1][0]
+                results = publish.call_args.args[1];result=results[0]
+                refused=next(r for r in results if r['id']==4)
+                self.assertEqual(refused['verification'],'dependency_not_compiled')
+                self.assertFalse(refused['stock_verifier_attempted'])
+                self.assertEqual(refused['emitted_uncompiled_callees'],['missing_callee'])
+                cached=next(r for r in results if r['id']==3)
+                self.assertTrue(cached['admitted'])
+                self.assertTrue(cached['verdict_cached'])
+                self.assertEqual(cached['verdict_cache_key'],verdict_key(b'cached object','same image','same btf','same loader',object_protocol))
             self.assertTrue(result['admitted'])
             self.assertEqual(result['own_body_verdict'], 'admitted')
             self.assertTrue((raw/'kvm/recovered-0.tar.gz').exists())
             from retention import load_records
             ids = [i for p in (raw/'kvm').glob('recovered-*.tar.gz') for i, _ in load_records(p)]
             self.assertEqual(sorted(ids), [1, 2])
+            saved=list((raw/'kvm').glob('saved-*.tar.gz'));self.assertEqual(len(saved),1)
+            self.assertEqual(saved[0].stat().st_ino,cached_inode)
+            self.assertEqual([i for i,_ in load_records(saved[0])],[3])
 
 
 class ReportOnlyRecovery(unittest.TestCase):
@@ -219,6 +246,21 @@ class PreparationInputRecovery(unittest.TestCase):
                  patch.object(run.os,'execv',side_effect=self.RestartObserved) as restart:
                 with self.assertRaises(self.RestartObserved):run.main()
                 fresh.assert_not_called()
+                self.assertIn(str(checkpoint),restart.call_args.args[1])
+
+    def test_failed_verdict_recovery_keeps_saved_cohort_after_source_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); checkpoint=root/'saved-run'
+            with patch('sys.argv',['run.py','--watch','--resume-verification',str(checkpoint)]), \
+                 patch.object(run,'ROOT',root), patch.object(run.os,'chdir'), \
+                 patch.object(run,'configure_image'), patch.object(run,'CACHE',None), \
+                 patch.object(run,'source_key',side_effect=['candidate','changed']), \
+                 patch.object(run,'resume_verification',side_effect=RuntimeError('missing preparation record')), \
+                 patch.object(run,'run_once') as fresh, \
+                 patch.object(run.os,'execv',side_effect=self.RestartObserved) as restart:
+                with self.assertRaises(self.RestartObserved):run.main()
+                fresh.assert_not_called()
+                self.assertIn('--resume-verification',restart.call_args.args[1])
                 self.assertIn(str(checkpoint),restart.call_args.args[1])
 
     def test_missing_historical_inputs_stop_before_allocating_a_run(self):

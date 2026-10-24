@@ -28,7 +28,7 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
  try:
   parent=_git(root,'rev-parse','HEAD').decode().strip()
   for label in ['selected','preserved']:
-   descriptor,name=tempfile.mkstemp(prefix='wk-'+label+'-',dir=gitdir);os.close(descriptor);p=Path(name);shutil.copy2(gitdir/'index',p);temporary.append(p)
+   descriptor,name=tempfile.mkstemp(prefix='wk-'+label+'-',dir=gitdir);os.close(descriptor);p=Path(name);temporary.append(p);shutil.copy2(gitdir/'index',p)
   selected,preserved=temporary
   staged=_git(root,'diff','--cached','--name-only','-z',index=selected).split(b'\0');staged=[p.decode()for p in staged if p]
   if staged:_git(root,'restore','--staged','--source=HEAD','--',*staged,index=selected)

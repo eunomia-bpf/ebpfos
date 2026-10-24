@@ -24,7 +24,8 @@ int main(int argc,char **argv) {
  bool tnum=argc==5 && std::string(argv[4])=="--tnum-inputs";
  bool tables=argc==5 && std::string(argv[4])=="--owned-tables";
  bool sparseWrites=argc==5 && std::string(argv[4])=="--owned-sparse-writes";
- bool writes=tables || sparseWrites || argc==5 && std::string(argv[4])=="--owned-writes";
+ bool normalizedTime=argc==5 && std::string(argv[4])=="--normalized-time";
+ bool writes=tables || sparseWrites || normalizedTime || argc==5 && std::string(argv[4])=="--owned-writes";
  bool volatileReads=argc==5 && std::string(argv[4])=="--owned-volatile";
  bool mapInputs=argc==5 && std::string(argv[4])=="--owned-map";
  bool sparse=mapInputs || volatileReads || sparseWrites || (argc==5 && std::string(argv[4])=="--owned-sparse");
@@ -40,7 +41,8 @@ int main(int argc,char **argv) {
   auto *function=module?module->getFunction(name):nullptr;
   if(!function || function->isDeclaration())reason="no source body";
   else if(tnum && name!="tnum_step")reason="tnum recipe requires tnum_step";
-  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes,nullptr,sparse,tables,volatileReads,mapInputs,sparseWrites);}
+  else if(normalizedTime && !normalizedTimeSignature(*function))reason="normalization recipe requires void(timespec64*,i64,i64)";
+  else if(owned){std::map<unsigned,OwnedInput> inputs;reason=ownedInputs(*function,inputs,writes,nullptr,sparse,tables,volatileReads,mapInputs,sparseWrites,normalizedTime);}
   else if(!pureFixtureBody(*function))reason="needs owned memory or execution context; outside pure-body protocol";
   if(pureVoid && function && reason.empty() && !function->getReturnType()->isVoidTy())reason="non-void body; measured by separate protocol";
   if(function && reason.empty() && ((!(function->getReturnType()->isIntegerTy() && function->getReturnType()->getIntegerBitWidth()<=64) && !((writes || pureVoid) && function->getReturnType()->isVoidTy())) || function->isVarArg() || function->arg_size()>5))reason="unsupported value signature";
@@ -50,11 +52,11 @@ int main(int argc,char **argv) {
     (arg.hasNonNullAttr() || arg.getDereferenceableBytes() || arg.hasAttribute(Attribute::ByVal) || arg.hasAttribute(Attribute::StructRet) || arg.hasAttribute(Attribute::InAlloca) || arg.hasAttribute(Attribute::ByRef) || arg.hasAttribute(Attribute::Preallocated))) reason="unused pointer requires allocated object; outside NULL-word protocol";
   if(function && reason.empty()) {
    for(auto &arg:function->args())if(!arg.getType()->isPointerTy() && (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64))reason="unsupported value argument";
-   for(auto &block:*function)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm() && !(tnum && tnumRegisterAssembly(*call)))reason="assembly needs separate execution-context protocol";
+   for(auto &block:*function)for(auto &instruction:block)if(auto *call=dyn_cast<CallBase>(&instruction))if(call->isInlineAsm() && !(tnum && tnumRegisterAssembly(*call)) && !(normalizedTime && ownedLocalAssembly(*call)))reason="assembly needs separate execution-context protocol";
   }
   report<<name<<','<<reason<<'\n';
   if(!reason.empty())continue;
-  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs,writes,nullptr,sparse,tables,volatileReads,mapInputs);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
+  if(owned){std::map<unsigned,OwnedInput> inputs;ownedInputs(*function,inputs,writes,nullptr,sparse,tables,volatileReads,mapInputs,false,normalizedTime);for(auto &item:inputs)contracts<<name<<','<<item.first<<','<<item.second.bytes<<','<<item.second.alignment<<'\n';}
   internalizeModule(*module,[&](const GlobalValue &value){return value.getName()==name;});
   ModuleAnalysisManager analyses;GlobalDCEPass().run(*module,analyses);
   std::error_code error;raw_fd_ostream out(std::string(argv[3])+"/"+id+".bc",error,sys::fs::OF_None);if(error)return 3;WriteBitcodeToFile(*module,out);

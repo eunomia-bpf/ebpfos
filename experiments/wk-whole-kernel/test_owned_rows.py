@@ -5,6 +5,18 @@ from unittest.mock import patch
 from owned_rows import commit_selected,publish
 
 class OwnedRowTests(unittest.TestCase):
+ def test_failed_index_copy_cleans_own_temporary_and_preserves_shared_index(self):
+  with tempfile.TemporaryDirectory(prefix='wk-owned-full-disk-')as d:
+   r=Path(d)
+   def git(*args):return subprocess.check_output(['git',*args],cwd=r,stderr=subprocess.DEVNULL)
+   git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control');(r/'data.csv').write_text('count\n0\n');git('add','--','data.csv');git('commit','-m','initial')
+   before=git('rev-parse','HEAD');index=(r/'.git/index').read_bytes()
+   def failed_copy(source,destination):
+    Path(destination).write_bytes(Path(source).read_bytes()[:3]);raise OSError(28,'No space left on device')
+   with patch('owned_rows.shutil.copy2',side_effect=failed_copy),self.assertRaises(OSError):commit_selected(r,['data.csv'],{},'must refuse')
+   self.assertEqual(git('rev-parse','HEAD'),before);self.assertEqual((r/'.git/index').read_bytes(),index)
+   self.assertFalse((r/'.git/index.lock').exists());self.assertEqual(list((r/'.git').glob('wk-*')),[])
+
  def test_owned_phase_coalesces_checked_census_and_whole_status_preserving_foreign_rows(self):
   import publication
   with tempfile.TemporaryDirectory(prefix='wk-owned-coalesce-')as d:
