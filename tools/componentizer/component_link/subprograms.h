@@ -9,6 +9,7 @@
 #include "typed_memory_writers.h"
 #include "../idioms/local_suffix_sets.h"
 #include "../idioms/finite_global_loads.h"
+#include "../idioms/address_scalar_calls.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "../indirect_calls/ready.h"
@@ -29,6 +30,11 @@ inline bool finalizeSubprograms(llvm::Module &module) {
         errs() << "finite_stack_reads " << function.getName() << " reads=" << reads << '\n';
         changed = true;
       }
+  if (Triple(module.getTargetTriple()).isBPF())
+    if (unsigned calls = ebpfos::inlineAddressScalarCalls(module)) {
+      errs() << "address_scalar_calls " << calls << '\n';
+      changed = true;
+    }
   changed |= inlineTypedMemoryWriters(module) != 0;
   changed |= ebpfos::finalizeNativeImportNames(module);
   for (Function &function : module) {

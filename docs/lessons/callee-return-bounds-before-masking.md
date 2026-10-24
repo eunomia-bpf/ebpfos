@@ -4,6 +4,8 @@ A source array extent does not establish the range of an integer returned by a c
 
 ## What happened
 
+The [October 22 late-link replay/CSV](../../experiments/p-asm-files/late-scalar-addresses-20261022/analysis.md) recovers both table-bound admissions from retained compiled units by inlining finite, compiler-generated scalar calculations at address consumers during normal linking. The original unit bank and source export contracts remain unchanged; no mask or new range fact is introduced. Complete closures rise from 3,233 to 3,235. Two stale LZ4 body admissions fail in both fresh arms, so the retained admitted-body count stays 3,386. The 28 separate native/eBPF return comparisons use identical inputs; capability data is sampled read-only and is zero on this execution machine.
+
 The [October 20 pointer-result replay/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) extends private-call context to physical pointer results. BPF globals reject pointer returns; private helpers retain the actual caller object and offset, with entry and component-export interfaces protected. A static-only candidate still rejects caller-stack results. Ordinary LLVM inlining handles private pointer-result helpers receiving an actual alloca, while map-pointer calls retain static context. The map and stack fixtures match 514 native cases; the original clock-function IR matches another 257 in separate Linux guests. Accepted closed loads rise by ten, while the conservative all-member closure headline stays unchanged. No pointer is converted to a scalar address and no return mask is added.
 
 The [October 20 compiler replay/CSV](../../experiments/p-asm-files/scalar-context-20261020/analysis.md)
