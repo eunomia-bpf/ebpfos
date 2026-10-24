@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/Module.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/Support/ErrorHandling.h"
 
@@ -25,6 +27,8 @@ struct CheckedCompileScope : llvm::PassInfoMixin<CheckedCompileScope> {
       if(!function || function->isDeclaration())
         llvm::report_fatal_error("checked compile scope requires a defined changed function");
     }
+    if(auto *previous=module.getNamedMetadata("ebpfos.checked.task_fault_functions"))
+      module.eraseNamedMetadata(previous);
     if(auto *previous=module.getNamedMetadata("ebpfos.checked.functions"))
       module.eraseNamedMetadata(previous);
     auto *scope=module.getOrInsertNamedMetadata("ebpfos.checked.functions");
@@ -34,4 +38,38 @@ struct CheckedCompileScope : llvm::PassInfoMixin<CheckedCompileScope> {
     return llvm::PreservedAnalyses::none();
   }
 };
+// Task rollback can replace a compiler failure exit only at an effect-free
+// entry. Otherwise an early return could abandon a lock/reference or retain
+// partial writes. Source compatibility and actual task binding remain separate.
+inline bool checkedTaskFaultFunction(const llvm::Function &function) {
+  auto *scope=function.getParent()->getNamedMetadata("ebpfos.checked.task_fault_functions");
+  if(!scope)return false;
+  for(auto *entry:scope->operands())for(const auto &operand:entry->operands())
+    if(auto *name=llvm::dyn_cast<llvm::MDString>(operand.get()))
+      if(name->getString()==function.getName())return true;
+  return false;
+}
+struct CheckedTaskFaultScope : llvm::PassInfoMixin<CheckedTaskFaultScope> {
+  std::string changedName;
+  explicit CheckedTaskFaultScope(llvm::StringRef value):changedName(value.str()) {}
+  llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
+    using namespace llvm;
+    auto *function=module.getFunction(changedName);
+    if(changedName.empty() || !function || function->isDeclaration() ||
+        !(function->getReturnType()->isIntegerTy(32) || function->getReturnType()->isIntegerTy(64)))
+      report_fatal_error("task fault scope requires one integer-returning changed entry");
+    for(auto &instruction:instructions(function)) {
+      if(isa<DbgInfoIntrinsic>(instruction))continue;
+      if(instruction.mayReadOrWriteMemory() || instruction.mayHaveSideEffects() ||
+          isa<CallBase>(instruction) || isa<AllocaInst>(instruction))
+        report_fatal_error("task fault scope cannot abandon source memory or call effects");
+    }
+    CheckedCompileScope(changedName).run(module,analyses);
+    if(auto *prior=module.getNamedMetadata("ebpfos.checked.task_fault_functions"))module.eraseNamedMetadata(prior);
+    module.getOrInsertNamedMetadata("ebpfos.checked.task_fault_functions")->addOperand(
+      MDNode::get(module.getContext(),MDString::get(module.getContext(),changedName)));
+    return PreservedAnalyses::none();
+  }
+};
+
 }

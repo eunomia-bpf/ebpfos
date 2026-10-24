@@ -1,0 +1,34 @@
+kind,phase,metric,value,unit,scope
+direct,,load_errno,-22,errno,actual stock rejection; infinite loop; zero publication
+source,,resident_versions_compared,2,versions,original plus stable version; shared source effects; declared effect removal
+source,,original_unresolved_effects,8,effects,retained; no complete original scheduler effects claim
+compiler,,inserted_backedge_checks,1,checks,stock timed may_goto; changed function only; no source termination proof
+compiler,,host_scope_controls,15,cases,unsafe effects refused; unchanged providers/default exits/source bounds preserved
+proof,checked_loop,program_id,7,count,actual loaded program; independently verified global and native callable contract
+proof,checked_loop,program_type,31,count,actual loaded program; independently verified global and native callable contract
+proof,checked_loop,verified_insns,20,count,actual loaded program; independently verified global and native callable contract
+proof,checked_loop,xlated_bytes,184,bytes,actual loaded program; independently verified global and native callable contract
+proof,checked_loop,jited_bytes,140,bytes,actual loaded program; independently verified global and native callable contract
+phase,native,elapsed_ns,844022859,ns,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,native,select_ns,41700,ns,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,native,involuntary,212,switches,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,native,peer_blocks,84343,blocks,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,private,elapsed_ns,9935100,ns,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,private,select_ns,17691,ns,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,private,involuntary,1,switches,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,private,peer_blocks,357,blocks,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,automatic_restored,elapsed_ns,846977907,ns,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,automatic_restored,select_ns,0,ns,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,automatic_restored,involuntary,210,switches,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+phase,automatic_restored,peer_blocks,89853,blocks,one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference
+fault,loop_budget,elapsed_ns,268785469,ns,actual guarded execution returns ELOOP and revokes calling task
+fault,loop_budget,errno,40,errno,one actual source-loop budget failure; original unbounded version never runs
+fault,loop_budget,stable_peer_calls,22457,calls,healthy selected peer progress across the measured fault interval
+isolation,stable_policy,active_view_matches,1,boolean,cold compare-and-request validates the same existing stable view after other task faults
+isolation,automatic_restored,successful_yields,400,calls,no manager restore between failure and these native calls
+isolation,fault_program,retired_while_worker_alive,1,boolean,program ID absent while faulted process continues native execution
+peer,global,completed_blocks_or_calls,189485,blocks,healthy global CPU peer or stable selected policy; zero errors
+peer,stable_policy,completed_blocks_or_calls,200804,calls,healthy global CPU peer or stable selected policy; zero errors
+retirement,fault_program,polls_until_id_absent,7,polls,loader closed; fault view descriptors closed before execution; selected task held graph
+retirement,stable_program,polls_until_id_absent,4,polls,loader closed; fault view descriptors closed before execution; selected task held graph
+scope,,stateful_NULL_index_object_faults_shown,0,boolean,only an effect-free integer-returning task entry is supported here

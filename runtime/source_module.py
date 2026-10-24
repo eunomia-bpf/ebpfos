@@ -16,16 +16,17 @@ def compile_units(*,build,recipe,units,work,out,run):
  return sources,effects
 
 
-def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_tp/rt_callback_load'):
+def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_tp/rt_callback_load',prefix_name='callback'):
  """Use LLVM extraction and the shared load driver; stock admission is later.
 
  This direct LLVM path retains the declared C ABI. Unsupported instructions,
  imports and pointer contracts must still pass code generation and the kernel.
  The load driver's diagnostic buffers confer no native pointer authority.
  """
+ out.mkdir(parents=True,exist_ok=True)
  objects=[]
  for index,source in enumerate(effects):
-  prefix=work/('callback-'+str(index));selected=prefix.with_suffix('.root.bc')
+  prefix=work/(prefix_name+'-'+str(index));selected=prefix.with_suffix('.root.bc')
   optimized=prefix.with_suffix('.optimized.bc');load=prefix.with_suffix('.load.bc');obj=prefix.with_suffix('.o')
   run(prefix.name+'-extract',['llvm-extract-18','--func='+root,source,'-o',selected])
   run(prefix.name+'-optimize',['opt-18','-passes=default<O2>',selected,'-o',optimized])

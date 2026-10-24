@@ -817,8 +817,58 @@ def report_verified_scheduler_policy(raw,out):
  out.mkdir(parents=True,exist_ok=True);table(out,'results',output)
  return summaries
 
+def report_scheduler_loop_fault(raw,out):
+ run=raw/'run';direct=run/'scheduler-policy';checked=run/'checked/scheduler-policy'
+ def read(path):return gzip.decompress(path.read_bytes()).decode()
+ for directory in [direct,checked]:
+  assert read(directory/'controller.rc.gz').strip()=='0'
+  assert read(directory/'clock-before.gz').strip()==read(directory/'clock-after.gz').strip()=='tsc'
+  assert not re.search(r'BUG:|Kernel panic|Oops:|WARNING:',read(directory/'kernel.log.gz'))
+ refusal=json.loads(read(direct/'direct-loop.json.gz'))
+ assert refusal['stock_verifier_attempted'] and refusal['load_errno']<0 and refusal['kernel_publications']==0
+ assert 'infinite loop detected' in read(direct/'direct-loop-verifier.log.gz')
+ source=json.loads(read(run/'loop.json.gz'));assert source['complete'] and source['definitions']['$entry']['effect_free_integer_entry'] and not source['definitions']['$entry']['blocks']
+ data=rows(checked/'policy.csv.gz');faults=[r for r in data if r['kind']=='fault'];assert len(faults)==1
+ fault=faults[0];assert fault['result']=='40' and fault['iterations']=='1' and int(fault['elapsed_ns'])>0 and int(fault['peer_blocks'])>0
+ phases=[r for r in data if r['kind']=='phase'];assert [r['phase'] for r in phases]==['native','private','automatic_restored']
+ assert all(r['iterations']=='400' and r['result']=='0' for r in phases) and len({r['checksum'] for r in phases})==1
+ assert phases[-1]['select_ns']=='0'
+ isolation={r['phase']:r for r in data if r['kind']=='isolation'};assert isolation['stable_expected_view']['result']=='0'
+ retired={r['phase']:r for r in data if r['kind']=='retirement'};assert set(retired)=={'fault_program','stable_program'} and all(r['result']=='0' for r in retired.values())
+ peers={r['phase']:r for r in data if r['kind']=='peer'};assert set(peers)=={'global','stable_policy'} and all(r['result']=='0' and int(r['peer_blocks'])>0 for r in peers.values())
+ receipt=json.loads(read(checked/'fault-effects.json.gz'));assert receipt['allowed'] and receipt['compared_versions']==2 and receipt['compiler_fault_operation']=='bpf_ebpfos_task_view_revoke'
+ proof=receipt['proof'];assert proof['global_export'] and proof['revocable_binding'] and proof['verified_insns']>0
+ assert 'is safe for any args that match its prototype' in read(checked/'loop-verifier.log.gz')
+ baseline=json.loads(read(checked/'effects.json.gz'));assert baseline['original_effects_complete'] is False and len(baseline['unresolved_old'])==8
+ compiler=read(run/'task-loop-check.log.gz');assert '__x64_sys_sched_yield edges=1' in compiler and 'total=1 source_proved=0' in compiler
+ controls=list(csv.DictReader((raw/'scope-controls/results.csv').open()));assert len(controls)==15 and all(r['passed']=='1' for r in controls)
+ output=[]
+ def add(kind,phase,metric,value,unit,scope):output.append(dict(kind=kind,phase=phase,metric=metric,value=value,unit=unit,scope=scope))
+ add('direct','','load_errno',refusal['load_errno'],'errno','actual stock rejection; infinite loop; zero publication')
+ add('source','','resident_versions_compared',2,'versions','original plus stable version; shared source effects; declared effect removal')
+ add('source','','original_unresolved_effects',8,'effects','retained; no complete original scheduler effects claim')
+ add('compiler','','inserted_backedge_checks',1,'checks','stock timed may_goto; changed function only; no source termination proof')
+ add('compiler','','host_scope_controls',len(controls),'cases','unsafe effects refused; unchanged providers/default exits/source bounds preserved')
+ for key in ['program_id','program_type','verified_insns','xlated_bytes','jited_bytes']:add('proof','checked_loop',key,proof[key],'count' if 'bytes' not in key else 'bytes','actual loaded program; independently verified global and native callable contract')
+ for row in phases:
+  for metric,unit in [('elapsed_ns','ns'),('select_ns','ns'),('involuntary','switches'),('peer_blocks','blocks')]:add('phase',row['phase'],metric,row[metric],unit,'one fixed-work sample; 400 yields; equal checksum; no isolated overhead inference')
+ add('fault','loop_budget','elapsed_ns',fault['elapsed_ns'],'ns','actual guarded execution returns ELOOP and revokes calling task')
+ add('fault','loop_budget','errno',fault['result'],'errno','one actual source-loop budget failure; original unbounded version never runs')
+ add('fault','loop_budget','stable_peer_calls',fault['peer_blocks'],'calls','healthy selected peer progress across the measured fault interval')
+ add('isolation','stable_policy','active_view_matches',1,'boolean','cold compare-and-request validates the same existing stable view after other task faults')
+ add('isolation','automatic_restored','successful_yields',400,'calls','no manager restore between failure and these native calls')
+ add('isolation','fault_program','retired_while_worker_alive',isolation['fault_program_retired_worker_alive']['result'],'boolean','program ID absent while faulted process continues native execution')
+ for phase,row in peers.items():add('peer',phase,'completed_blocks_or_calls',row['peer_blocks'],'blocks' if phase=='global' else 'calls','healthy global CPU peer or stable selected policy; zero errors')
+ for phase,row in retired.items():add('retirement',phase,'polls_until_id_absent',row['iterations'],'polls','loader closed; fault view descriptors closed before execution; selected task held graph')
+ add('scope','','stateful_NULL_index_object_faults_shown',0,'boolean','only an effect-free integer-returning task entry is supported here')
+ out.mkdir(parents=True,exist_ok=True);table(out,'results',output)
+ return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='scheduler-loop-fault':
+  if len(a.raw)!=1:p.error('scheduler-loop-fault requires one direct/checked fault workflow')
+  print(json.dumps(report_scheduler_loop_fault(a.raw[0],a.out)));return
  if a.kind=='verified-scheduler-policy':
   if len(a.raw)!=1:p.error('verified-scheduler-policy requires one paired native/verified run')
   print(json.dumps(report_verified_scheduler_policy(a.raw[0],a.out)));return

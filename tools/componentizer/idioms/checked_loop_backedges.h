@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "checked_compile_scope.h"
+#include "checked_task_fault.h"
 #include "../component_link/exception_paths.h"
 #include "../btf_image.h"
 #include "../native_set/compiler_imports.h"
@@ -117,12 +118,15 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       }
       if(planned.empty())continue;
       ImageTypes types(path,module.getDataLayout());
-      auto *exception=!callbacks.contains(&function) &&
+      auto *taskExit=checkedTaskFaultFunction(function) ? checkedTaskFaultExit(module,types) : nullptr;
+      if(checkedTaskFaultFunction(function) && !taskExit)
+        report_fatal_error("task fault exit requires the matching-image task revoke operation");
+      auto *exception=!taskExit && !callbacks.contains(&function) &&
           component_link::hasStockExceptionUnwinder(path) ?
           component_link::checkedExceptionExit(module,types,"checked-loop-backedges") : nullptr;
-      unsigned abort=exception ? 0 : koperation_data::descriptorId(module,"ud2_terminal");
+      unsigned abort=(taskExit || exception) ? 0 : koperation_data::descriptorId(module,"ud2_terminal");
       auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
-      if(!exception && (!module.getNamedMetadata("ebpfos.koperation.bindings") ||
+      if(!taskExit && !exception && (!module.getNamedMetadata("ebpfos.koperation.bindings") ||
           !abort || ids.size()!=1 || ids.front()!=abort))
         report_fatal_error("checked loop backedges require existing terminal UD2");
       IRBuilder<> builder(module.getContext());
@@ -151,7 +155,13 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       // source scope at the failure, including all shared predecessors.
       for(auto [failed,latch]:cleanup) {
         builder.SetInsertPoint(failed);iterators.emitCleanup(builder,latch);
-        if(exception) {
+        if(taskExit) {
+          auto *revoked=builder.CreateCall(taskExit);
+          auto *result=function.getReturnType();
+          auto *status=builder.CreateSExtOrTrunc(revoked,result);
+          builder.CreateRet(builder.CreateSelect(builder.CreateICmpEQ(revoked,builder.getInt32(0)),
+              ConstantInt::get(result,uint64_t(int64_t(-40))),status));
+        } else if(exception) {
           component_link::closeCompilerRcuBeforeTerminal(builder);
           builder.CreateCall(exception,{builder.getInt64(uint64_t(int64_t(-40)))});
           auto *result=function.getReturnType();

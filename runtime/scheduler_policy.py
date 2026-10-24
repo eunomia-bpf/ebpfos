@@ -8,9 +8,14 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['sdk','kernel-source','kernel-build','image','image-btf','symbols','libbpf','pahole','declaration','work','out']:
   p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--backend',choices=['native','verified'],default='native');p.add_argument('--driver',type=Path)
+ p.add_argument('--from-phase',choices=['source','fault'],default='source');p.add_argument('--scope-plugin',type=Path);p.add_argument('--loop-plugin',type=Path)
+ p.add_argument('--loop-fault',action='store_true');p.add_argument('--backend',choices=['native','verified'],default='native');p.add_argument('--driver',type=Path)
  p.add_argument('--resume',action='store_true');p.add_argument('--rounds',type=int,default=5);p.add_argument('--iterations',type=int,default=400)
- a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+ a=p.parse_args()
+ if a.from_phase=='fault':
+  from runtime.scheduler_faults import finish
+  return finish(a)
+ w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  if not 1<=a.rounds<=10 or not 1<=a.iterations<=10000:p.error('rounds or iterations outside the measured workload limits')
  declaration=json.loads(a.declaration.read_text())['effects_extension']
  (w/'declaration.json').write_text(json.dumps(declaration));(out/'declaration.json.gz').write_bytes(gzip.compress((w/'declaration.json').read_bytes()))
@@ -34,7 +39,11 @@ def main():
  elif not a.driver:p.error('--backend verified requires --driver')
  original='SYSCALL_DEFINE0(sched_yield)\n{\n\tdo_sched_yield();\n\treturn 0;\n}'
  units={}
- for name,body in [('original',None),('policy','return 0;'),('write','sched_rr_timeslice = 1;\n\treturn 0;')]:
+ definitions=[('original',None),('policy','return 0;'),('write','sched_rr_timeslice = 1;\n\treturn 0;')]
+ if a.loop_fault:
+  if a.backend!='verified':p.error('--loop-fault requires the verified backend')
+  definitions.append(('loop','for (;;) {}'))
+ for name,body in definitions:
   directory=w/name;shutil.copytree(source/'kernel/sched',directory,dirs_exist_ok=a.resume)
   c=directory/'syscalls.c';text=c.read_text()
   if text.count(original)!=1:raise ValueError('original sched_yield source changed')
@@ -61,6 +70,10 @@ def main():
   compiled=compile_callbacks(effects=[w/'policy.bc'],root='__x64_sys_sched_yield',driver=a.driver.resolve(),btf=a.image_btf.resolve(),work=w,out=out,run=run,entry_section='syscall')[0]
   manifest=w/'functions.tsv';manifest.write_text('__x64_sys_sched_yield\t'+compiled['compiled_function']+'\t'+compiled['program']+'\n')
   backend_files={'policy.o':Path(compiled['object']),'functions.tsv':manifest}
+ if a.loop_fault:
+  direct=w/'direct-loop';direct.mkdir()
+  compiled_loop=compile_callbacks(effects=[w/'loop.bc'],root='__x64_sys_sched_yield',driver=a.driver.resolve(),btf=a.image_btf.resolve(),work=direct,out=out/'direct-code',run=run,entry_section='syscall',prefix_name='direct-loop')[0]
+  backend_files['loop.o']=Path(compiled_loop['object'])
  sys.path.insert(0,str(ROOT/'experiments/rt-live'))
  from entry_build import sdk_includes
  includes=sdk_includes(a.sdk.resolve(),w,run)
@@ -71,7 +84,7 @@ def main():
  for name,path in files.items():(out/(name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
  for name in ['runtime/scheduler_policy.py','runtime/host/scheduler_policy.cpp','runtime/host/source_compatibility.h','runtime/source_module.py','tools/componentizer/effects/contract.h']:(out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
  launch=('/bin/busybox insmod /rt_yield_policy.ko || exit 1\n' if a.backend=='native' else '')
- launch+=('/scheduler-policy '+str(a.rounds)+' '+str(a.iterations)+' '+a.backend+' > /output/policy.csv 2> /output/policy.err\necho $? > /output/controller.rc\n')
+ launch+=('/scheduler-policy '+str(a.rounds)+' '+str(a.iterations)+' '+('direct-loop' if a.loop_fault else a.backend)+' > /output/policy.csv 2> /output/policy.err\necho $? > /output/controller.rc\n')
  guest(w/'guest',out,a.image.resolve(),files,launch,'scheduler-policy',memory_mib=1024,timeout_seconds=180)
  status=gzip.decompress((out/'scheduler-policy/controller.rc.gz').read_bytes()).decode().strip()
  print(json.dumps(dict(controller_rc=status,trust='native module' if a.backend=='native' else 'stock verified eBPF',protected=False)))
