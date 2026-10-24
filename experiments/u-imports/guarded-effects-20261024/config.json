@@ -1,54 +1,89 @@
 {
-  "raw": "results/u-guard-effects-20261024",
+  "raw": "results/u-guard-effects-recovery-20261024",
   "image_summary": "results/u-protocol-uses-20261024/hint-summary.csv",
   "image_summary_scope": "cached 20,965-function source image; source query binary unchanged; compatibility comparison only, no new verifier or link run",
   "identical_outputs": [
     {
       "name": "source_query_binary",
-      "old": "results/u-protocol-uses-20261024/source-reader",
-      "new": "results/u-guard-effects-20261024/source-reader"
+      "old": "results/u-guard-effects-20261024/source-reader",
+      "new": "results/u-guard-effects-recovery-20261024/source-reader"
+    },
+    {
+      "name": "recovered_contracts",
+      "old": "results/u-guard-effects-20261024/owned-contracts/controls.csv",
+      "new": "results/u-guard-effects-recovery-20261024/contracts/controls.csv"
+    },
+    {
+      "name": "recovered_xxhash",
+      "old": "results/u-guard-effects-20261024/linux-guard-final/controls.csv",
+      "new": "results/u-guard-effects-recovery-20261024/linux-guard/controls.csv"
+    },
+    {
+      "name": "recovered_byte_effects",
+      "old": "results/u-guard-effects-20261024/byte-controls/controls.csv",
+      "new": "results/u-guard-effects-recovery-20261024/bytes/controls.csv"
+    },
+    {
+      "name": "recovered_complete_source",
+      "old": "results/u-guard-effects-20261024/complete/results.csv",
+      "new": "results/u-guard-effects-recovery-20261024/complete/results.csv"
+    },
+    {
+      "name": "recovered_shared_storage",
+      "old": "results/u-guard-effects-20261024/storage/controls.csv",
+      "new": "results/u-guard-effects-recovery-20261024/storage/controls.csv"
+    },
+    {
+      "name": "recovered_protocols",
+      "old": "results/u-guard-effects-20261024/owned-linux/controls.csv",
+      "new": "results/u-guard-effects-recovery-20261024/linux/controls.csv"
+    },
+    {
+      "name": "recovered_every_write",
+      "old": "results/u-guard-effects-20261024/hints/controls.csv",
+      "new": "results/u-guard-effects-recovery-20261024/hints/controls.csv"
     }
   ],
   "suites": [
     {
       "name": "source_contracts_and_guard_paths",
-      "path": "results/u-guard-effects-20261024/owned-contracts/controls.csv",
+      "path": "results/u-guard-effects-recovery-20261024/contracts/controls.csv",
       "format": "effect_contract",
       "expected": 91
     },
     {
       "name": "complete_Linux_xxhash_translation_units",
-      "path": "results/u-guard-effects-20261024/linux-guard-final/controls.csv",
+      "path": "results/u-guard-effects-recovery-20261024/linux-guard/controls.csv",
       "format": "effect_contract",
       "expected": 5
     },
     {
       "name": "byte_effects",
-      "path": "results/u-guard-effects-20261024/byte-controls/controls.csv",
+      "path": "results/u-guard-effects-recovery-20261024/bytes/controls.csv",
       "format": "passed",
       "expected": 58
     },
     {
       "name": "complete_source",
-      "path": "results/u-guard-effects-20261024/complete/results.csv",
+      "path": "results/u-guard-effects-recovery-20261024/complete/results.csv",
       "format": "host_control",
       "expected": 23
     },
     {
       "name": "shared_storage",
-      "path": "results/u-guard-effects-20261024/storage/controls.csv",
+      "path": "results/u-guard-effects-recovery-20261024/storage/controls.csv",
       "format": "rows",
       "expected": 17
     },
     {
       "name": "linux_lock_RCU_reference",
-      "path": "results/u-guard-effects-20261024/owned-linux/controls.csv",
+      "path": "results/u-guard-effects-recovery-20261024/linux/controls.csv",
       "format": "rows",
       "expected": 25
     },
     {
       "name": "every_write_hints",
-      "path": "results/u-guard-effects-20261024/hints/controls.csv",
+      "path": "results/u-guard-effects-recovery-20261024/hints/controls.csv",
       "format": "passed",
       "expected": 40
     }
@@ -60,7 +95,7 @@
     },
     {
       "source": "tools/componentizer/effects/contract.py",
-      "status": "compiler cache defaults to /var/tmp; step cache and scratch use /var/tmp/u-effects-guard-20261024 and stay under 40 GB"
+      "status": "fresh recovery builds/cache in /var/tmp/u-effects-recovery-20261024, observed below 40 GB; step scratch removed after push"
     },
     {
       "source": "experiments/u-imports/shared-effects-20261024/config.json",

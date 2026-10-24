@@ -158,7 +158,14 @@ write_observations,unknown_write_values,4208,,,,
 hint_proposals,disproved_by_recorded_write_or_initializer,75,,,,
 delivered,accepted_field_read_facts,0,,,,
 scope,image_summary_source,1,,,,"cached 20,965-function source image; source query binary unchanged; compatibility comparison only, no new verifier or link run"
-migration,source_query_binary,1,,,,byte-identical shared output: results/u-guard-effects-20261024/source-reader
+migration,source_query_binary,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/source-reader
+migration,recovered_contracts,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/contracts/controls.csv
+migration,recovered_xxhash,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/linux-guard/controls.csv
+migration,recovered_byte_effects,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/bytes/controls.csv
+migration,recovered_complete_source,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/complete/results.csv
+migration,recovered_shared_storage,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/storage/controls.csv
+migration,recovered_protocols,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/linux/controls.csv
+migration,recovered_every_write,1,,,,byte-identical shared output: results/u-guard-effects-recovery-20261024/hints/controls.csv
 contract_case,equal,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1; guarded_update=0
 contract_case,narrow,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1; guarded_update=0
 contract_case,constant,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1; guarded_update=0
@@ -252,7 +259,7 @@ contract_case,guard-complete-update-runtime,1,,,,expected=1; host=; checked_writ
 contract_case,guard-partial-update-runtime,0,,,,expected=0; host=; checked_writes=0; extension_used=0; compared=1
 controls,RT_host_preflights,82,,,,
 controls,guarded_update_containments,6,,,,
-controls,source_contracts_and_guard_paths,91,,,,results/u-guard-effects-20261024/owned-contracts/controls.csv
+controls,source_contracts_and_guard_paths,91,,,,results/u-guard-effects-recovery-20261024/contracts/controls.csv
 contract_case,old,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1; guarded_update=0
 contract_case,null-guard,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1; guarded_update=0
 contract_case,seed-guard,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1; guarded_update=1
@@ -260,13 +267,13 @@ contract_case,partial-update,0,,,,expected=0; host=0; checked_writes=0; extensio
 contract_case,changed-value,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1; guarded_update=0
 controls,RT_host_preflights,5,,,,
 controls,guarded_update_containments,1,,,,
-controls,complete_Linux_xxhash_translation_units,5,,,,results/u-guard-effects-20261024/linux-guard-final/controls.csv
-controls,byte_effects,58,,,,results/u-guard-effects-20261024/byte-controls/controls.csv
-controls,complete_source,23,,,,results/u-guard-effects-20261024/complete/results.csv
-controls,shared_storage,17,,,,results/u-guard-effects-20261024/storage/controls.csv
-controls,linux_lock_RCU_reference,25,,,,results/u-guard-effects-20261024/owned-linux/controls.csv
-controls,every_write_hints,40,,,,results/u-guard-effects-20261024/hints/controls.csv
+controls,complete_Linux_xxhash_translation_units,5,,,,results/u-guard-effects-recovery-20261024/linux-guard/controls.csv
+controls,byte_effects,58,,,,results/u-guard-effects-recovery-20261024/bytes/controls.csv
+controls,complete_source,23,,,,results/u-guard-effects-recovery-20261024/complete/results.csv
+controls,shared_storage,17,,,,results/u-guard-effects-recovery-20261024/storage/controls.csv
+controls,linux_lock_RCU_reference,25,,,,results/u-guard-effects-recovery-20261024/linux/controls.csv
+controls,every_write_hints,40,,,,results/u-guard-effects-recovery-20261024/hints/controls.csv
 shared_or_historical_source,tools/componentizer/effects/contract.h,1,,,,"one comparison shared with RT host and CLI; new acyclic complete-or-empty ordinary effect paths; protocols, atomics, calls, partial updates and attribute changes remain strict"
-shared_or_historical_source,tools/componentizer/effects/contract.py,1,,,,compiler cache defaults to /var/tmp; step cache and scratch use /var/tmp/u-effects-guard-20261024 and stay under 40 GB
+shared_or_historical_source,tools/componentizer/effects/contract.py,1,,,,"fresh recovery builds/cache in /var/tmp/u-effects-recovery-20261024, observed below 40 GB; step scratch removed after push"
 shared_or_historical_source,experiments/u-imports/shared-effects-20261024/config.json,1,,,,prior private-analysis retirements unchanged; no private source analysis added
 delivered,new_KVM_runs,0,,,,
