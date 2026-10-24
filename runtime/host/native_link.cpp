@@ -102,20 +102,35 @@ struct NativeWorkloads {
  ~NativeWorkloads(){std::ofstream("/tmp/rt-native-stop");jobs.finish();}
 };
 int main(int argc,char **argv){
- if(argc<7||argc>9)return 2;
+ if(argc<7||argc>10)return 2;
  try{
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
   if(libbpf_get_error(types))throw std::runtime_error("native BTF unavailable");
-  Policy policy(argv[1]);auto selected=names(argv[2],policy,types);policy.request.atomic=1;
+  bool source_module=argc==10&&std::string(argv[9])!="-";
+  std::string initial_module;int initial_fd=-1;btf *initial_types=types;
+  if(source_module){
+   std::string path=argv[9];int fd=open(path.c_str(),O_RDONLY|O_CLOEXEC);
+   if(fd<0)throw std::runtime_error("open source version module");
+   int error=syscall(SYS_finit_module,fd,"",0);close(fd);
+   if(error)throw std::runtime_error("load source version module: "+std::to_string(errno));
+   auto slash=path.find_last_of('/');initial_module=path.substr(slash==std::string::npos?0:slash+1);
+   if(initial_module.size()<4||initial_module.substr(initial_module.size()-3)!=".ko")throw std::runtime_error("module filename");
+   initial_module.resize(initial_module.size()-3);initial_types=module_btf(initial_module,types,initial_fd);
+  }
+  Policy policy(argv[1]);auto selected=names(argv[2],policy,types,initial_types);policy.request.atomic=source_module?0:1;
+  if(source_module&&selected.size()!=1)throw std::runtime_error("initial module mode currently supports one entry; atomic ftrace sets remain open");
+  policy.request.btf_fd=initial_fd;
+  unsigned open_operation=source_module?6:0;
   std::ofstream log("/output/transactions.csv");log<<"step,count,from,to,result,state,begin_ns,end_ns,clock_begin_ns,clock_end_ns,extra_stop_machine\n";
   auto record=[&](const std::string &step,int error){auto &r=policy.request;
    log<<step<<','<<r.count<<','<<r.from<<','<<r.to<<','<<error<<','<<r.state<<','<<r.begin<<','<<r.end<<','<<r.clock_begin<<','<<r.clock_end<<','<<(r.atomic==2)<<'\n';log.flush();};
   // A bad final member must refuse the entire preparation without a journal.
   auto last=policy.request.entries[policy.request.count-1];policy.request.entries[policy.request.count-1].second_function=0;
-  int bad=policy.call(0);record("invalid-last-member",bad);
+  int bad=policy.call(open_operation);record("invalid-last-member",bad);
   if(bad>=0||policy.request.descriptor>=0)throw std::runtime_error("partial native preparation");
   policy.request.entries[policy.request.count-1]=last;
-  int error=policy.call(0);record("prepare",error);if(error)throw std::runtime_error("native preparation refused");
+  int error=policy.call(open_operation);record("prepare",error);if(error)throw std::runtime_error("native preparation refused");
+  if(initial_fd>=0){close(initial_fd);initial_fd=-1;}
   // Optional independently owned setup (e.g. a diagnostic workload entry).
   // It is outside the measured transaction and retains its own journal.
   std::unique_ptr<Policy> setup;
@@ -144,7 +159,7 @@ int main(int argc,char **argv){
   {std::ifstream kallsyms("/proc/kallsyms");std::string line;
    while(std::getline(kallsyms,line)){std::istringstream row(line);unsigned long address;char kind;std::string name;
     if(row>>std::hex>>address>>kind>>name)addresses[name]=address;}}
-  std::vector<std::vector<unsigned char>> baseline;
+  std::vector<std::vector<unsigned char>> baseline;std::vector<unsigned long> sites;
   std::ofstream bytes("/output/entry-bytes.csv");bytes<<"round,generation,function,site,actual,expected_target,matched\n";
   auto readback=[&](int round,unsigned generation,unsigned index,unsigned long target,bool matched){
    bytes<<round<<','<<generation<<','<<selected[index]<<','<<std::hex<<policy.request.address<<',';
@@ -152,7 +167,10 @@ int main(int argc,char **argv){
    for(auto byte:policy.request.bytes)bytes<<hex[byte>>4]<<hex[byte&15];
    bytes<<','<<target<<std::dec<<','<<matched<<'\n';
   };
-  for(auto &name:selected){policy.request.address=addresses.at(name)+4;
+  for(auto &name:selected){policy.request.address=addresses.at(name);
+   if(policy.call(3))throw std::runtime_error("native entry prefix readback");
+   if(policy.request.bytes[0]==0xf3&&policy.request.bytes[1]==0x0f&&policy.request.bytes[2]==0x1e&&policy.request.bytes[3]==0xfa)policy.request.address+=4;
+   sites.push_back(policy.request.address);
    if(policy.call(3))throw std::runtime_error("native entry readback");
    baseline.emplace_back(policy.request.bytes,policy.request.bytes+5);
    readback(-1,0,baseline.size()-1,0,true);}
@@ -161,16 +179,16 @@ int main(int argc,char **argv){
    for(unsigned to:{1u,2u,1u,0u}){
     policy.request.from=policy.request.state;policy.request.to=to;
     int rc=policy.call(1);record("switch-"+std::to_string(round),rc);
-    if(rc||policy.request.state!=int(to))throw std::runtime_error("atomic native switch");
+    if(rc||policy.request.state!=int(to))throw std::runtime_error("native switch");
     workload(to);
-    for(unsigned i=0;i<selected.size();++i){policy.request.address=addresses.at(selected[i])+4;
+    for(unsigned i=0;i<selected.size();++i){policy.request.address=sites[i];
      if(policy.call(3))throw std::runtime_error("published entry readback");
      bool matched=to||std::equal(baseline[i].begin(),baseline[i].end(),policy.request.bytes);
      unsigned long expected=0;
      if(to){
       int displacement;memcpy(&displacement,policy.request.bytes+1,4);
       auto id=to==1?policy.request.entries[i].first_function:policy.request.entries[i].second_function;
-      auto *type=btf__type_by_id(types,id);std::string target=btf__name_by_offset(types,type->name_off);
+      auto *type=btf__type_by_id(initial_types,id);std::string target=btf__name_by_offset(initial_types,type->name_off);
       expected=addresses.at(target);
       matched=policy.request.bytes[0]==0xe9&&policy.request.address+5+displacement==expected;
      }
@@ -178,6 +196,8 @@ int main(int argc,char **argv){
      if(!matched)throw std::runtime_error("native entry bytes");
     }bytes.flush();
     if(to==1){
+     if(source_module){policy.request.generation=1;int active=policy.call(5);record("retire-active-source",active);
+      if(active!=-EBUSY)throw std::runtime_error("retired active source version");}
      policy.request.from=0;policy.request.to=2;int stale=policy.call(1);record("stale-from",stale);
      if(stale!=-ESTALE||policy.request.state!=1)throw std::runtime_error("stale transaction changed state");
     }
@@ -244,7 +264,7 @@ int main(int argc,char **argv){
       target_names.push_back(first);
      }
      if(target_names.size()!=selected.size())throw std::runtime_error("short generation manifest");}
-    for(unsigned i=0;i<selected.size();++i){policy.request.address=addresses.at(selected[i])+4;
+    for(unsigned i=0;i<selected.size();++i){policy.request.address=sites[i];
      if(policy.call(3))throw std::runtime_error("module entry readback");
      unsigned long expected=0;bool matched=false;
      if(!id)matched=std::equal(baseline[i].begin(),baseline[i].end(),policy.request.bytes);
@@ -272,7 +292,7 @@ int main(int argc,char **argv){
    if(active!=-EBUSY)throw std::runtime_error("retired active generation");
    // The workload owns its calls and readiness condition. The linker only
    // owns the journal and RT's supervised process subtree.
-   if(argc==9&&std::string(argv[8])!="-"){
+   if(argc>=9&&std::string(argv[8])!="-"){
     setenv("RT_NATIVE_MODULE",old.module.c_str(),1);
     setenv("RT_NATIVE_GENERATION",std::to_string(old.generation).c_str(),1);
     unlink("/tmp/rt-native-stop");work(argv[8],"module-held",true);
@@ -303,6 +323,20 @@ int main(int argc,char **argv){
     policy.request.from=0;policy.request.to=v.generation;int stale=policy.call(1);record("retired-id",stale);
     if(stale!=-ESTALE||policy.request.state)throw std::runtime_error("retired generation selected");
    }
+  }
+  if(source_module){
+   int pinned=syscall(SYS_delete_module,initial_module.c_str(),O_NONBLOCK);record("pinned-source",pinned?-errno:0);
+   if(!pinned||errno!=EWOULDBLOCK)throw std::runtime_error("source module lost journal lease");
+   for(unsigned id:{1u,2u}){
+    policy.request.generation=id;int retired=-EBUSY;
+    for(unsigned attempt=0;attempt<100&&(retired==-EBUSY||retired==-EADDRINUSE);++attempt){retired=policy.call(5);record("retire-source-attempt",retired);}
+    if(retired)throw std::runtime_error("source version retirement: "+std::to_string(retired));
+    policy.request.from=0;policy.request.to=id;int stale=policy.call(1);record("retired-source-id",stale);
+    if(stale!=-ESTALE)throw std::runtime_error("retired source version selected");
+   }
+   int unloaded=syscall(SYS_delete_module,initial_module.c_str(),O_NONBLOCK);record("unload-source",unloaded?-errno:0);
+   if(unloaded)throw std::runtime_error("retired source module unload");
+   btf__free(initial_types);
   }
   int rc=policy.call(2);record("close",rc);if(rc)throw std::runtime_error("native close");
   btf__free(types);return 0;

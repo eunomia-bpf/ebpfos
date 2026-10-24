@@ -15,6 +15,7 @@ def main(arguments=None):
     parser.add_argument('--generation-workload', type=Path, help='Optional ready-acknowledged workload held across module retirement')
     parser.add_argument('--generations', type=Path, help='Native module and manifest pairs; one complete generation per row')
     parser.add_argument('--setup', type=Path)
+    parser.add_argument('--initial-module', type=Path, help='Ordinary module supplying the first two native versions (one source entry)')
     parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
     parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
     parser.add_argument('--rounds', type=int, default=4)
@@ -45,6 +46,8 @@ def main(arguments=None):
         *libraries, '-lelf', '-lz', '-lzstd', '-o', work/'controller'])
     files = dict(controller=work/'controller', **{'manager.o':work/'manager.o',
         'manifest.tsv':args.manifest.resolve(), 'workload':args.workload.resolve()})
+    if args.initial_module:
+        files[args.initial_module.name] = args.initial_module.resolve()
     if args.generation_workload:
         files['generation-workload'] = args.generation_workload.resolve()
     if args.generations:
@@ -63,7 +66,8 @@ def main(arguments=None):
               (' /setup.tsv' if args.setup else ' -')+' /workload'+
               (' /background' if args.background_workload else ' -')+
               (' /generations.tsv' if args.generations else ' -')+
-              (' /generation-workload' if args.generation_workload else ' -')+' > /output/controller.log 2>&1\n'
+              (' /generation-workload' if args.generation_workload else ' -')+
+              (' /'+shlex.quote(args.initial_module.name) if args.initial_module else ' -')+' > /output/controller.log 2>&1\n'
               'echo $? > /output/controller.rc\n')
     (out/'launch.sh.gz').write_bytes(gzip.compress(launch.encode()))
     guest(work, out, args.image.resolve(), files, launch, 'native-link', memory_mib=2048)
@@ -71,7 +75,7 @@ def main(arguments=None):
     if rc:
         raise RuntimeError('native link controller failed: '+str(rc)+'; retain raw output')
     print(json.dumps(dict(native_functions=len(rows), switch_rounds=args.rounds,
-                          trust='trusted native modules and image code' if args.generations else 'image-resident native code', admission_required=False)))
+                          trust='trusted native modules and image code' if args.generations or args.initial_module else 'image-resident native code', admission_required=False)))
 
 
 if __name__ == '__main__':

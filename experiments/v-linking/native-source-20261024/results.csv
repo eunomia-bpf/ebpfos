@@ -1,0 +1,30 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; actual KVM image is a focused configured build
+source_units_prepared,14918,functions,prior source/DWARF preparation; not executed relinkability
+whole_image_relinkable,,functions,unmeasured; private ABI/imports and complete unit construction remain open
+changed_Linux_entries_executed,1,functions,__x64_sys_sched_get_priority_min; original Linux entry
+changed_source_versions,2,versions,changed source compiled by native-build; no handwritten replacement body
+source_journal_switches,16,switches,single ftrace entry; includes existing post-update stop_machine
+source_switch_p50,1550361.0,ns,single ftrace entry; not a large atomic transaction
+source_switch_max,11124533,ns,single-entry switches; no tail-distribution claim
+entry_readbacks,17,entries,independent direct JMP decoding or exact original NOP restoration
+behavior_cases,102,cases,workload actual/expected pairs; successful supervised receipts
+workload_receipts,17,receipts,RT owned process subtrees; all successful
+benchmark_calls,25500000,calls,batch calls counted by workload; clock once at each batch endpoint
+source_call_p50_generation_0,53.97168,ns/call,amortized syscall+caller-loop mean; not isolated body latency
+source_call_batches_generation_0,75,batches,one boot; baseline interleaved with both changed versions
+source_call_p50_generation_1,54.95935,ns/call,amortized syscall+caller-loop mean; not isolated body latency
+source_call_batches_generation_1,120,batches,one boot; baseline interleaved with both changed versions
+source_call_delta_generation_1,0.9876700000000014,ns/call,difference of batch medians; includes changed code generation and system variation
+source_call_p50_generation_2,54.856944999999996,ns/call,amortized syscall+caller-loop mean; not isolated body latency
+source_call_batches_generation_2,60,batches,one boot; baseline interleaved with both changed versions
+source_call_delta_generation_2,0.8852649999999969,ns/call,difference of batch medians; includes changed code generation and system variation
+retirement_attempts,2,attempts,same native journal ioctl; all raw attempts retained
+source_retirement_1,26473130,ns,RCU and RCU tasks grace periods plus reliable stack audit
+source_retirement_2,111999743,ns,RCU and RCU tasks grace periods plus reliable stack audit
+source_module_unloads,1,modules,pinned EWOULDBLOCK before retirement; ordinary delete_module after both generations retire
+host_controls,8,controls,"real Clang/LLVM; diagnostic only, not KVM evidence"
+prior_transaction_functions,1024,functions,separate run08: native fixture; one entry journal
+prior_journal_generations,10,generations,separate run08: immutable logical IDs; initial two plus modules
+prior_switch_p50_without_extra_stop_machine,1234526.5,ns,separate run08: kernel elapsed; includes text patch CPU synchronization
+prior_switch_p50_with_extra_stop_machine,1413295.0,ns,separate run08: kernel elapsed; includes text patch CPU synchronization

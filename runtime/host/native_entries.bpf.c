@@ -4,6 +4,7 @@
 #include <bpf/bpf_helpers.h>
 #include "../include/native_entries.h"
 extern int bpf_ebpfos_function_entries_open_native(const struct ebpfos_native_function_link *, __u32 entries__sz) __ksym;
+extern int bpf_ebpfos_function_entries_open_native_btf(__u32 btf_fd,const struct ebpfos_native_function_link *, __u32 entries__sz) __ksym;
 extern int bpf_ebpfos_function_entries_switch_atomic(__u32 fd, __u32 from, __u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_switch(__u32 fd, __u32 from, __u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_append_native(__u32 fd,__u32 btf_fd,const struct ebpfos_native_function_link *entries,__u32 entries__sz) __ksym;
@@ -18,8 +19,8 @@ SEC("syscall") int manage(void *context)
  __u32 key=0;struct rt_native_request *r=bpf_map_lookup_elem(&requests,&key);
  int result=-22;
  if(!r)return 0;
- if(r->operation==0 && resident<0 && r->count && r->count<=RT_NATIVE_CAPACITY){
-  result=bpf_ebpfos_function_entries_open_native(r->entries,r->count*sizeof(r->entries[0]));
+ if((r->operation==0 || r->operation==6) && resident<0 && r->count && r->count<=RT_NATIVE_CAPACITY){
+  result=r->operation==6?bpf_ebpfos_function_entries_open_native_btf(r->btf_fd,r->entries,r->count*sizeof(r->entries[0])):bpf_ebpfos_function_entries_open_native(r->entries,r->count*sizeof(r->entries[0]));
   if(result>=0){resident=result;result=0;}
  }else if(resident<0)result=-9;
  else if(r->operation==1){
