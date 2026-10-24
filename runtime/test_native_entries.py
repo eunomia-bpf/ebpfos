@@ -3,11 +3,33 @@ import unittest
 import os
 import subprocess
 import tempfile
+import gzip
+import json
+from unittest.mock import patch
 from pathlib import Path
-from runtime.native_entries import aggregate_members, source_member, reserve_archive
+from runtime.native_entries import aggregate_members, source_member, reserve_archive, reservation_sources
 
 
 class EntryArchives(unittest.TestCase):
+    def test_report_includes_secondary_sites_and_keeps_explicit_reservations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            names = root/'names'
+            names.write_text('prior\nmissing\n')
+            report = root/'report.json.gz'
+            report.write_bytes(gzip.compress(json.dumps(dict(refused=[
+                dict(function='missing', status='no_entry_trace_site'),
+                dict(function='typed', status='emitted_native_contract_argument_0',
+                     obligations=['no_entry_trace_site']),
+                dict(function='init', status='outside_live_core_text'),
+                dict(function='absent', status='native_symbol')])).encode()))
+            with patch('runtime.source_names.source_manifest', return_value=[]) as intake:
+                reservation_sources(names, root, root, report)
+                intake.assert_called_once_with(['prior', 'missing', 'typed'], root, root)
+                intake.reset_mock()
+                reservation_sources(None, root, root, report)
+                intake.assert_called_once_with(['missing', 'typed'], root, root)
+
     def test_merge_once_and_keep_original_tu_order(self):
         # Equal TU-local initcall ordinals must remain separate until Linux's
         # selector has been generated; its source archive cannot be aggregated.

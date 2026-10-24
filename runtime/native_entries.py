@@ -6,10 +6,20 @@ import subprocess
 from pathlib import Path
 
 
-def reservation_sources(functions, base, source):
+def reservation_sources(functions, base, source, entry_report=None):
     from runtime.source_names import source_manifest
     names = [name.strip() for name in Path(functions).read_text().splitlines()
-             if name.strip() and not name.lstrip().startswith('#')]
+             if name.strip() and not name.lstrip().startswith('#')] if functions else []
+    if entry_report:
+        data = Path(entry_report).read_bytes()
+        report = json.loads(gzip.decompress(data) if str(entry_report).endswith('.gz') else data)
+        for row in report['refused']:
+            # Patch space and the callable contract are independent. Include
+            # a missing site even when an earlier type check hid it.
+            if (row['status'] == 'no_entry_trace_site' or
+                    'no_entry_trace_site' in row.get('obligations', [])):
+                names.append(row['function'])
+    names = list(dict.fromkeys(names))
     return source_manifest(names, base, source)
 
 

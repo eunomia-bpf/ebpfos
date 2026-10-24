@@ -58,6 +58,7 @@ def main():
  p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
+ p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
@@ -118,9 +119,9 @@ def main():
  support_units=configured_support_units(base,source)|set(a.support_unit)
  objects.update(support_units)
  entry_rows=[]
- if a.entry_functions:
+ if a.entry_functions or a.entry_report:
   from runtime.native_entries import reservation_sources,source_member
-  entry_rows=reservation_sources(a.entry_functions,base,ROOT/'kernel')
+  entry_rows=reservation_sources(a.entry_functions,base,ROOT/'kernel',a.entry_report)
   objects.update(str(source_member(row).with_suffix(''))for row in entry_rows if not row.get('source_error'))
   (o/'native-entry-intake.json.gz').write_bytes(gzip.compress(json.dumps(entry_rows).encode()))
  for stem in support_units:
@@ -197,7 +198,7 @@ def main():
       helper=helper,replacements=replacements,run=run)
  elif a.scalar_import_image:p.error('--scalar-import-image requires --scalar-import-objects')
  link_archive=order_archive=archive
- if a.entry_functions:
+ if a.entry_functions or a.entry_report:
   from runtime.native_entries import reserve_archive
   link_archive,order_archive,replacements=reserve_archive(rows=entry_rows,base=base,
       archive=archive,replacements=replacements,work=w/'entry-reservations',out=o,
