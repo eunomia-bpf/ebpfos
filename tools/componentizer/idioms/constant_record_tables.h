@@ -14,8 +14,8 @@
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos {
-// Fold the actual zero sentinel of an immutable record walk. The latch reads
-// the next row and tests it before every backedge; the cursor starts at the
+// Fold the actual zero sentinel of an immutable record walk. The source reads
+// the next row and tests it on every path to the backedge; the cursor starts at the
 // complete allocation and advances exactly one row. Keep that same recurrence
 // as a scalar row and a GEP, so the stock verifier sees the terminating index
 // and the existing global pointer origin together. No trip cap is introduced.
@@ -27,7 +27,7 @@ inline unsigned lowerConstantRecordSentinels(llvm::Function &function,
   const auto &layout=function.getParent()->getDataLayout();
   struct Plan {
     LoadInst *load; ICmpInst *test; PHINode *cursor; GlobalVariable *global;
-    ArrayType *array; const SCEV *row; uint64_t stop; Value *expanded=nullptr;
+    ArrayType *array; const Loop *loop; uint64_t stop; Value *expanded=nullptr;
   };
   SmallVector<Plan,4> plans;
   for(Instruction &instruction:instructions(function)) {
@@ -69,10 +69,12 @@ inline unsigned lowerConstantRecordSentinels(llvm::Function &function,
     if(!start || !step || start->getAPInt().getActiveBits()>63 ||
         step->getAPInt().getActiveBits()>63 || step->getAPInt().getZExtValue()!=stride)continue;
     auto *loop=rec->getLoop();auto *latch=loop->getLoopLatch();
-    if(!latch || !loop->getLoopPreheader() || latch->getTerminator()!=branch ||
+    if(!latch ||
+        !loop->contains(branch->getParent()) ||
+        !dt.dominates(branch->getParent(),latch) ||
         !dt.dominates(load,branch))continue;
     unsigned backedge=test->getPredicate()==CmpInst::ICMP_NE ? 0 : 1;
-    if(branch->getSuccessor(backedge)!=loop->getHeader() ||
+    if(!loop->contains(branch->getSuccessor(backedge)) ||
         loop->contains(branch->getSuccessor(1-backedge)))continue;
     uint64_t initial=start->getAPInt().getZExtValue();
     // Only the next row of the complete allocation witnesses this walk.
@@ -101,15 +103,23 @@ inline unsigned lowerConstantRecordSentinels(llvm::Function &function,
     }
     // Absence of a concrete terminator does not supply a bound.
     if(stop==array->getNumElements())continue;
-    auto *row=se.getAddRecExpr(se.getZero(Type::getInt64Ty(function.getContext())),
-        se.getOne(Type::getInt64Ty(function.getContext())),loop,SCEV::FlagAnyWrap);
-    plans.push_back({load,test,cursor,global,array,row,stop});
+    // Two source exits can test different fields of the same cursor. One
+    // exact recurrence suffices; do not schedule the same PHI for erasure twice.
+    if(llvm::any_of(plans,[&](const Plan &plan){return plan.cursor==cursor;}))continue;
+    plans.push_back({load,test,cursor,global,array,loop,stop});
   }
-  SCEVExpander expander(se,layout,"record.sentinel.row");
+  // The existing entry edge may also exit before the walk. Build the exact
+  // zero-based row recurrence directly; a dedicated preheader is unnecessary.
+  // Every continuing source iteration crosses the sentinel test and latch.
   for(auto &plan:plans) {
-    auto *at=&*plan.cursor->getParent()->getFirstInsertionPt();
-    if(expander.isSafeToExpandAt(plan.row,at))
-      plan.expanded=expander.expandCodeFor(plan.row,Type::getInt64Ty(function.getContext()),at);
+    auto *header=plan.loop->getHeader();auto *latch=plan.loop->getLoopLatch();
+    auto *row=PHINode::Create(Type::getInt64Ty(function.getContext()),
+        pred_size(header),"record.sentinel.row",&header->front());
+    IRBuilder<> builder(latch->getTerminator());
+    Value *next=builder.CreateAdd(row,builder.getInt64(1),"record.sentinel.next");
+    for(BasicBlock *predecessor:predecessors(header))
+      row->addIncoming(predecessor==latch ? next : builder.getInt64(0),predecessor);
+    plan.expanded=row;
   }
   unsigned changed=0;
   for(auto &plan:plans) {

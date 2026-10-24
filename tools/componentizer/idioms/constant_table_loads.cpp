@@ -73,6 +73,74 @@ std::optional<Table> fieldTable(LoadInst &load) {
   }
   return result;
 }
+// A row cursor and its final field GEP can remain separate LLVM values.
+// Recover their complete modular offset, and project only exact initialized
+// fields. Power-of-two row strides preserve the field under pointer wrapping.
+std::optional<Table> chainedFieldTable(LoadInst &load,const DataLayout &layout) {
+  Type *type=load.getType();bool pointer=type->isPointerTy() &&
+      !type->getPointerAddressSpace() && !layout.isNonIntegralPointerType(type);
+  if(load.isAtomic() || load.isVolatile() || load.getPointerAddressSpace() ||
+      (!pointer && !(type->isIntegerTy(8)||type->isIntegerTy(16)||
+          type->isIntegerTy(32)||type->isIntegerTy(64))))return std::nullopt;
+  Value *base=load.getPointerOperand();APInt offset(64,0);
+  MapVector<Value *,APInt> terms;unsigned depth=0;
+  while(auto *gep=dyn_cast<GEPOperator>(base)) {
+    APInt part(64,0);MapVector<Value *,APInt> variables;
+    if(++depth>32 || gep->getPointerAddressSpace() ||
+        !gep->collectOffset(layout,64,variables,part))return std::nullopt;
+    offset+=part;
+    for(auto &[index,scale]:variables) {
+      auto [it,inserted]=terms.try_emplace(index,APInt(64,0));it->second+=scale;
+    }
+    base=gep->getPointerOperand();
+  }
+  auto *global=dyn_cast<GlobalVariable>(base);
+  auto *array=global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+  if(depth<2 || !array || !global->isConstant() ||
+      !global->hasDefinitiveInitializer() || global->isThreadLocal() ||
+      global->getAddressSpace() || !array->getNumElements() ||
+      array->getNumElements()>32 || terms.empty())return std::nullopt;
+  auto bytes=layout.getTypeAllocSize(array->getElementType());
+  if(bytes.isScalable() || !isPowerOf2_64(bytes.getFixedValue()))return std::nullopt;
+  uint64_t stride=bytes.getFixedValue(),field=offset.getZExtValue()&(stride-1);
+  unsigned shift=Log2_64(stride);
+  Table result{nullptr,stride,{},{},{},false};
+  result.offset=offset.lshr(shift).getZExtValue();
+  for(auto &[index,scale]:terms) {
+    if((scale & APInt(64,stride-1))!=0)return std::nullopt;
+    if(!scale.isZero())result.terms.emplace_back(index,scale.lshr(shift).getZExtValue());
+  }
+  if(result.terms.empty())return std::nullopt;
+  auto exactField=[&](auto &&self,Constant *value,uint64_t position,unsigned nesting)->Constant * {
+    if(!value || nesting>32)return nullptr;
+    Type *cell=value->getType();
+    if(cell==type && !position)return value;
+    if(auto *record=dyn_cast<StructType>(cell)) {
+      if(record->isOpaque())return nullptr;
+      const auto *members=layout.getStructLayout(record);
+      for(unsigned i=0;i<record->getNumElements();++i) {
+        auto width=layout.getTypeAllocSize(record->getElementType(i));
+        uint64_t start=members->getElementOffset(i);
+        if(!width.isScalable() && position>=start && position-start<width.getFixedValue())
+          return self(self,value->getAggregateElement(i),position-start,nesting+1);
+      }
+    } else if(auto *nested=dyn_cast<ArrayType>(cell)) {
+      auto width=layout.getTypeAllocSize(nested->getElementType());
+      if(!width.isScalable() && width.getFixedValue() &&
+          position/width.getFixedValue()<nested->getNumElements())
+        return self(self,value->getAggregateElement(unsigned(position/width.getFixedValue())),
+            position%width.getFixedValue(),nesting+1);
+    }
+    return nullptr; // Padding, partial fields and representation reads remain loads.
+  };
+  for(unsigned row=0;row<array->getNumElements();++row) {
+    Constant *value=exactField(exactField,global->getInitializer()->getAggregateElement(row),field,0);
+    SmallPtrSet<Constant *,8> seen;
+    if(!value || (pointer ? !dataPointer(value,seen) : !isa<ConstantInt>(value)))return std::nullopt;
+    result.values.push_back(value);result.reachable.push_back(true);
+  }
+  return result;
+}
 // A row or record address can be formed separately from the final cell
 // address. Recover the complete byte offset, rather than interpreting the
 // last GEP's spelling as a new allocation. Dense homogeneous scalar storage
@@ -363,6 +431,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             auto source = table(*load, layout);
             if (!source) source = storageTable(*load, layout);
             if (!source) source = fieldTable(*load);
+            if (!source) source = chainedFieldTable(*load,layout);
             if (source) loads.emplace_back(load, *source);
           }
       unsigned finite = ebpfos::lowerFiniteGlobalLoads(function);

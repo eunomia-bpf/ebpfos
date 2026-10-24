@@ -1,0 +1,126 @@
+kind,item,before,after,delta,detail
+installed_whole_image,admitted_original_bodies,3423,3424,1,Selective register-name unit update; no losses
+withheld_broad_trial,admitted_original_bodies,3422,3423,1,Both fresh arms lack prior init_scattered_cpuid_features evidence; seven other rebuilt units withheld
+installed_whole_image,complete_original_closures,3252,3253,1,Selective register-name unit update; no losses
+withheld_broad_trial,complete_original_closures,3251,3252,1,Both fresh arms lack prior init_scattered_cpuid_features evidence; seven other rebuilt units withheld
+installed_whole_image,compiled_original_units,15341,15341,0,20965 original image functions
+broad_before,roots,,44,,
+broad_before,candidates,,44,,
+broad_before,program_loads,,35,,
+broad_before,closed_program_loads,,1,,
+broad_before,closure_complete,,3251,,
+broad_before,named,,3422,,
+broad_first_stop_before,admitted,,35,,
+broad_first_stop_before,loop_bound,,2,,
+broad_first_stop_before,memory_bounds,,1,,
+broad_first_stop_before,unresolved_symbol,,1,,
+broad_first_stop_before,pointer_provenance,,3,,
+broad_first_stop_before,verifier_limit,,2,,
+broad_fresh_KVM_checks,before,,3,,41 exact full-ELF/field-authority reuses
+broad_after,roots,,44,,
+broad_after,candidates,,44,,
+broad_after,program_loads,,36,,
+broad_after,closed_program_loads,,2,,
+broad_after,closure_complete,,3252,,
+broad_after,named,,3423,,
+broad_first_stop_after,admitted,,36,,
+broad_first_stop_after,loop_bound,,2,,
+broad_first_stop_after,unresolved_symbol,,1,,
+broad_first_stop_after,pointer_provenance,,3,,
+broad_first_stop_after,verifier_limit,,2,,
+broad_fresh_KVM_checks,after,,7,,37 exact full-ELF/field-authority reuses
+selected_before,roots,,1,,
+selected_before,candidates,,1,,
+selected_before,program_loads,,0,,
+selected_before,closed_program_loads,,0,,
+selected_before,closure_complete,,3252,,
+selected_before,named,,3423,,
+selected_first_stop_before,memory_bounds,,1,,
+selected_fresh_KVM_checks,before,,0,,1 exact full-ELF/field-authority reuses
+selected_after,roots,,1,,
+selected_after,candidates,,1,,
+selected_after,program_loads,,1,,
+selected_after,closed_program_loads,,1,,
+selected_after,closure_complete,,3253,,
+selected_after,named,,3424,,
+selected_first_stop_after,admitted,,1,,
+selected_fresh_KVM_checks,after,,0,,1 exact full-ELF/field-authority reuses
+broad_paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0,0,0,"{""id"":1642,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_fwnode_device_dma_supported,0,0,0,"{""id"":16370,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_fwnode_device_get_dma_attr,0,0,0,"{""id"":16371,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_fwnode_device_is_available,0,0,0,"{""id"":16368,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_fwnode_get_parent,0,0,0,"{""id"":16383,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_is_pnp_device,0,0,0,"{""id"":16296,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_node_get_parent,0,0,0,"{""id"":16377,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,acpi_pnp_init,-13,-13,0,"{""id"":16299,""ELF_changed"":false,""before_stop"":""R3 invalid mem access 'scalar'"",""after_stop"":""R3 invalid mem access 'scalar'"",""before_failed_subprogram"":""acpi_pnp_init"",""after_failed_subprogram"":""acpi_pnp_init"",""installed"":false}"
+broad_paired_root,acpi_pnp_match,-7,-7,0,"{""id"":16297,""ELF_changed"":false,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_failed_subprogram"":""acpi_pnp_match"",""after_failed_subprogram"":""acpi_pnp_match"",""installed"":false}"
+broad_paired_root,acpi_processor_init_invariance_cppc,0,0,0,"{""id"":1855,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,amd_pstate_init_boost_support,0,0,0,"{""id"":20002,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,amd_pstate_init_floor_perf,0,0,0,"{""id"":20004,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,ap_init_aperfmperf,0,0,0,"{""id"":1659,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,bp_init_aperfmperf,0,0,0,"{""id"":1643,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,cet_disable,0,0,0,"{""id"":1502,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,cpu_cache_invalidate_memregion,0,0,0,"{""id"":2580,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,dev_is_pnp,0,0,0,"{""id"":17478,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,device_match_acpi_dev,0,0,0,"{""id"":18555,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,device_match_acpi_handle,0,0,0,"{""id"":18554,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,emit_spectre_bhb_barrier,0,0,0,"{""id"":2676,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,emulate_vsyscall_gp,0,0,0,"{""id"":147,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,handle_xfd_event,0,0,0,"{""id"":809,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,hid_ignore,-7,-7,0,"{""id"":20354,""ELF_changed"":true,""before_stop"":""BPF program is too large. Processed 1000001 insn"",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_failed_subprogram"":""hid_ignore"",""after_failed_subprogram"":""hid_ignore"",""installed"":false}"
+broad_paired_root,hpet_is_pc10_damaged,0,0,0,"{""id"":2283,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,hwp_get_cpu_scaling,0,0,0,"{""id"":20138,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,ibt_restore,0,0,0,"{""id"":1501,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,ibt_save,0,0,0,"{""id"":1500,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,init_scattered_cpuid_features,-22,-22,0,"{""id"":1473,""ELF_changed"":false,""before_stop"":""libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs"",""after_stop"":""libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,intel_pstate_disable_hwp_interrupt,0,0,0,"{""id"":20096,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,is_acpi_data_node,0,0,0,"{""id"":16396,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,is_acpi_device_node,0,0,0,"{""id"":16367,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,mm_free_global_asid,0,0,0,"{""id"":2516,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,mnt_ns_from_dentry,0,0,0,"{""id"":13687,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,mnt_ns_loop,0,0,0,"{""id"":13664,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,post_init_entity_util_avg,0,0,0,"{""id"":4458,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,regs_query_register_name,-13,0,13,"{""id"":1423,""ELF_changed"":true,""before_stop"":""invalid access to map value, value_size=352 off=352 size=8"",""after_stop"":""admitted"",""before_failed_subprogram"":""regs_query_register_name"",""after_failed_subprogram"":null,""installed"":true}"
+broad_paired_root,regs_query_register_offset,-22,-22,0,"{""id"":1422,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 66"",""after_stop"":""infinite loop detected at insn 158"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""installed"":false}"
+broad_paired_root,show_sb_opts,-13,-13,0,"{""id"":14405,""ELF_changed"":true,""before_stop"":""R7 invalid mem access 'mem_or_null'"",""after_stop"":""R8 invalid mem access 'mem_or_null'"",""before_failed_subprogram"":""show_sb_opts"",""after_failed_subprogram"":""show_sb_opts"",""installed"":false}"
+broad_paired_root,show_vfsmnt_opts,-13,-13,0,"{""id"":14406,""ELF_changed"":true,""before_stop"":""R7 invalid mem access 'mem_or_null'"",""after_stop"":""R6 invalid mem access 'mem_or_null'"",""before_failed_subprogram"":""show_vfsmnt_opts"",""after_failed_subprogram"":""show_vfsmnt_opts"",""installed"":false}"
+broad_paired_root,splice_balance_callbacks,0,0,0,"{""id"":4401,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,sysctl_is_alias,-22,-22,0,"{""id"":14760,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 58"",""after_stop"":""infinite loop detected at insn 58"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""installed"":false}"
+broad_paired_root,tsx_dev_mode_disable,0,0,0,"{""id"":1703,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,uevent_filter,0,0,0,"{""id"":3648,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_paired_root,x86_virt_spec_ctrl,0,0,0,"{""id"":1558,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""installed"":false}"
+broad_cohort,changed_ELFs,,5,,
+source_closed_Cpp_census,regs_query_register_offset,,1,,sentinel tests=1
+source_closed_Cpp_census,regs_query_register_name,,2,,sentinel tests=1
+source_closed_Cpp_census,init_scattered_cpuid_features,,0,,sentinel tests=1
+source_closed_Cpp_census,show_sb_opts,,2,,sentinel tests=1
+source_closed_Cpp_census,show_vfsmnt_opts,,2,,sentinel tests=1
+source_closed_Cpp_census,sysctl_is_alias,,0,,sentinel tests=1
+source_closed_Cpp_census,acpi_pnp_match,,0,,sentinel tests=1
+source_closed_Cpp_census,hid_ignore,,0,,sentinel tests=1
+new_sentinel_candidate,hid_ignore,0,1,1,hid_ignore remains at verifier complexity in the broad trial
+new_sentinel_candidate,regs_query_register_name,0,1,1,hid_ignore remains at verifier complexity in the broad trial
+compiler_rule,mandatory_sentinel,,early exit or latch,,Actual next-row zero initializer; unit stride; cursor starts at complete allocation; sentinel test dominates every backedge; exact scalar row recurrence; one rewrite per cursor
+compiler_rule,chained_immutable_fields,,exact initializer projection,,"LLVM GEP offsets; power-of-two rows; exact scalar/pointer leaf types; real addresses and modular index arithmetic retained; no padding, partial reads, mutable state, trust or new source guards"
+source_controls,host_pairs,,24576,,Host diagnostics; no Linux-function execution claim
+source_controls,negative_groups,,14,,Host diagnostics; no Linux-function execution claim
+source_controls,modular_chained_fields,,True,,Host diagnostics; no Linux-function execution claim
+source_controls,duplicate_cursor_exit,,True,,Host diagnostics; no Linux-function execution claim
+source_controls,early_entry_exit,,True,,Host diagnostics; no Linux-function execution claim
+source_controls,atomic_effects_preserved,,True,,Host diagnostics; no Linux-function execution claim
+source_controls,idempotent,,True,,Host diagnostics; no Linux-function execution claim
+source_controls,execution_claim,,False,,Host diagnostics; no Linux-function execution claim
+additional_controls,existing-chained,,passed,,"{""exact_non_power_of_two_record_walk"": true, ""original_atomic_updates_preserved"": true, ""host_comparisons"": 969, ""readonly_nested_predicate_outlined"": true, ""writes_and_ssa_outputs_not_outlined"": true, ""latch_sentinel_and_interior_terminator"": true, ""no_terminator_and_middle_start_excluded"": true, ""skipped_read_wrap_excluded"": true, ""non_unit_and_reverse_steps_excluded"": true, ""mutable_interposable_atomic_volatile_and_poison_fields_excluded"": true, ""native_unchanged"": true, ""idempotent"": true, ""stock_admission_claim"": false}"
+additional_controls,field-controls,,passed,,"{""host_paired_cases"": 61, ""differences"": 0, ""field_widths"": [8, 16, 32, 64], ""record_strides"": [16, 24], ""exclusions"": 4, ""wrapped_cross_field_case"": true}"
+additional_controls,storage-controls,,passed,,"{""host_pairs"": 1802, ""folded_loads"": 11, ""exclusions"": 5, ""modular_addresses"": true, ""scalar_limit_words"": 32, ""predicate_projection"": true, ""scalar_word_masks"": true, ""native_unchanged"": true, ""idempotent"": true, ""stock_admission_claim"": false}"
+additional_controls,table-controls,,passed,,"{""pointer_origins_preserved"": true, ""scalar_values_preserved"": true, ""modular_gep_indices_preserved"": true, ""host_comparisons"": 39, ""source_index_based_null_test_preserved"": true, ""mutable_weak_volatile_atomic_and_undefined_objects_excluded"": true, ""actual_allocation_preserved_through_array_views"": true, ""function_tables_excluded"": true, ""native_unchanged"": true, ""idempotent"": true, ""packed_integer_host_cases"": 867, ""packed_selection_limit"": 32, ""bounded_cell_host_cases"": 1320, ""dense_pointer_host_cases"": 384, ""dense_pointer_exclusions"": 4, ""packed_capacity_partial_volatile_atomic_excluded"": true, ""stock_admission_claim"": false}"
+native_eBPF_KVM_comparison,regs_query_register_name,,4096,,"Actual Linux function unchanged; all 21 possible table-pointer identities and NULL observed through a generated ordinal caller; every valid register offset, adjacent invalid offsets, UINT32_MAX and random 32-bit inputs; no cross-machine raw-address comparison; bounded checks not a proof"
+execution_fixture,externally_modified_IO,,volatile loads and result store,,Earlier scalar-only internal I/O folded to constant zero and lost its result map; corrected test caller only. Original function unchanged by llvm-diff against unobserved source
+retained_failed_execution,before-field-combination,,6,,"{""function"":""regs_query_register_name"",""mode"":""l1"",""arm"":""after"",""cases"":0,""rc"":6,""object_bytes"":0,""expected_binding_refusal"":false}"
+retained_failed_execution,instcombine-trial,,6,,"{""function"":""regs_query_register_name"",""mode"":""l1"",""arm"":""after"",""cases"":0,""rc"":6,""object_bytes"":0,""expected_binding_refusal"":false}"
+retained_failed_execution,zero-object-fixture-trial,,7,,"{""function"":""regs_query_register_name"",""mode"":""l1"",""arm"":""after"",""cases"":0,""rc"":7,""object_bytes"":0,""expected_binding_refusal"":false}"
+withheld_prototype,InstCombine,,not delivered,,Standard address combining did not expose these exact chained fields; its two changed-statistic/shape assertions are retained with corrected diagnostic tests. Final implementation uses the explicit address matcher; original existing tests pass unchanged
+withheld_evidence,init_scattered_cpuid_features,1,0,-1,Both broad fresh arms lose the older independent verdict; selective update leaves this unit and its evidence intact
+compiler,tested_dependency_paths,,275,,LLVM 18.1.3; BPF v3; frozen tested dependencies match delivered source
+kernel,admission,,Linux 7.1.8 #10,,Actual KVM; existing MAX_SUBPROGS=2048 versus upstream 256 and approved typed-store/global-contract extensions; no budgets changed; upstream-stock admission remains open
+kernel,execution,,Linux 7.1.8 #6,,Actual KVM; unbound source recompiled against actual execution BTF; native #10 runs separately; no numeric binding edits
