@@ -46,6 +46,7 @@
 #include "idioms/image_integer_contracts.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/writer_argument_contracts.h"
+#include "idioms/required_object_arguments.h"
 #include "idioms/fixed_memory_equality.h"
 #include "idioms/pointer_exchange_values.h"
 #include "idioms/user_address_values.h"
@@ -1445,6 +1446,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
 // These tags do not establish field non-nullness, ownership or live phase.
 static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool publicationOnly=false) {
   unsigned count=0;
+  for(Function &function:module)count+=ebpfos::requireInferredObjectArguments(function);
   auto &context=module.getContext();
   std::map<std::string,unsigned> names;
   for (unsigned id=1;id<btf__type_cnt(types.image.data);++id)
