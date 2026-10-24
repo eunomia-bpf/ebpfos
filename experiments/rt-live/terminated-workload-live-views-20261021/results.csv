@@ -1,0 +1,146 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,receipt-observed,native,0,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,native,1,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,native,,native,,median_ns,201153333,,,observer excluded from price
+joint completion,receipt-observed,native,,native,,max_ns,201153333,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,median_ns,189952769,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,max_ns,189952769,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,median_ns,187795154,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,max_ns,187795154,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,median_ns,187785843,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,max_ns,187785843,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,median_ns,183136806,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,max_ns,183136806,,,observer excluded from price
+shared object,receipt-observed,compiled,0,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,compiled,1,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,compiled,,native,,median_ns,190820951,,,observer excluded from price
+joint completion,receipt-observed,compiled,,native,,max_ns,190820951,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,median_ns,177951958,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,max_ns,177951958,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,median_ns,829733185,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,max_ns,829733185,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,median_ns,121304049,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,max_ns,121304049,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,median_ns,810066906,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,max_ns,810066906,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,198263398.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,215735945,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,200940123.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,541057658,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,199429632.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,483569254,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,198055159.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,451435768,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,202538301.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,263698155,,,whole page-scan and sparse-read pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,199936183.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,213812452,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,197100147.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,684586580,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,794149383.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,857832439,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,118521278.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,132002703,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,778341907.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,2238796825,,,whole page-scan and sparse-read pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.5961715340699651,0.5870091090610405,0.609146007325434,paired median completion gain 40.3828%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.607098479474574,0.584179877255586,0.6198901084331507,paired median completion gain 39.2902%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.14714743777449907,0.14610547095914123,0.14993211110008597,paired median completion gain 85.2853%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,198710080.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,217071152,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,200390301.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,632507776,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,197327565.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,213698369,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,200062763.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,209915918,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,197838516.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,209650193,,,whole page-scan and sparse-read pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:6,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,200356940.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,224723342,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,194274136.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,210767440,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,805338218.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,3034221742,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,119140921.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,966370701,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,781708324.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,837179978,,,whole page-scan and sparse-read pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.595823396863843,0.5824178850375811,0.6119460464672797,paired median completion gain 40.4177%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.6141460780658561,0.595762800289726,0.6253573205474915,paired median completion gain 38.5854%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.1506113684610904,0.1476747213418995,0.1513498900977245,paired median completion gain 84.9389%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,observed_worker_entries,0,,,
+summary,,,,,,observed_compiled_entries,32,,,
+summary,,,,,,kvm_boots,6,,,
+summary,,,,,,checked_page_reads,280800,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,43345535,,,
+summary,,,,,,new_linked_names,0,,,
+cross-group pipe buffers,receipt-observed,native,,,,shared_fifo_pairs,6,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,receipt-observed,native,,,,new_checks,336,,,
+cross-group pipe buffers,receipt-observed,compiled,,,,shared_fifo_pairs,6,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,receipt-observed,compiled,,,,new_checks,336,,,
+cross-group pipe buffers,receipt-observed,,,,,native_matching_shared_fifo_records,12,,,
+cross-group pipe buffers,priced-1,native,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-1,native,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-1,compiled,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-1,compiled,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-1,,,,,native_matching_shared_fifo_records,322,,,
+cross-group pipe buffers,priced-2,native,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-2,native,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-2,compiled,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-2,compiled,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-2,,,,,native_matching_shared_fifo_records,322,,,
+summary,,,,,,shared_pipe_native_compiled_parents,1312,,,
+summary,,,,,,shared_pipe_native_compiled_pairs,656,,,
+summary,,,,,,shared_pipe_checks,36736,,,
+summary,,,,,,shared_pipe_source_bytes,20992,,,
+summary,,,,,,shared_pipe_duplicate_reference_bytes,31488,,,
+summary,,,,,,shared_pipe_spliced_bytes,20992,,,
+pinned pipe pages,receipt-observed,native,,,,shared_fifo_pairs,6,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,receipt-observed,native,,,,new_checks,288,,,
+pinned pipe pages,receipt-observed,compiled,,,,shared_fifo_pairs,6,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,receipt-observed,compiled,,,,new_checks,288,,,
+pinned pipe pages,receipt-observed,compiled,,,,windows_shared_by_different_compiled_versions,2,,,
+pinned pipe pages,receipt-observed,,,,,native_matching_pinned_page_records,12,,,
+pinned pipe pages,priced-1,native,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-1,native,,,,new_checks,7728,,,
+pinned pipe pages,priced-1,compiled,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-1,compiled,,,,new_checks,7728,,,
+pinned pipe pages,priced-1,compiled,,,,windows_shared_by_different_compiled_versions,64,,,
+pinned pipe pages,priced-1,,,,,native_matching_pinned_page_records,322,,,
+pinned pipe pages,priced-2,native,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-2,native,,,,new_checks,7728,,,
+pinned pipe pages,priced-2,compiled,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-2,compiled,,,,new_checks,7728,,,
+pinned pipe pages,priced-2,compiled,,,,windows_shared_by_different_compiled_versions,64,,,
+pinned pipe pages,priced-2,,,,,native_matching_pinned_page_records,322,,,
+summary,,,,,,pinned_page_pairs,656,,,
+summary,,,,,,pinned_page_mixed_version_windows,130,,,
+summary,,,,,,pinned_page_checks,31488,,,
+summary,,,,,,pinned_page_source_bytes,2686976,,,
+summary,,,,,,pinned_page_selected_parents,8,,,
+summary,,,,,,pinned_page_observed_parent_entries,80,,,
+failed workload,receipt-observed,,,original,,failed_workloads_without_requested_rollback,2,,,"SIGTERM after complete native-matching mapping work drains each isolated owner; native supervisor checks WIFSIGNALED and SIGTERM; absent and false rollback options produce no undo; selection/history remain version 3, which a successful probe executes before application handoff"
+failed workload,receipt-observed,,,eager,,failed_workloads_without_requested_rollback,2,,,"SIGTERM after complete native-matching mapping work drains each isolated owner; native supervisor checks WIFSIGNALED and SIGTERM; absent and false rollback options produce no undo; selection/history remain version 4, which a successful probe executes before application handoff"
+executed kernel,receipt-observed,,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+failed workload,priced-1,,,original,,failed_workloads_without_requested_rollback,2,,,"SIGTERM after complete native-matching mapping work drains each isolated owner; native supervisor checks WIFSIGNALED and SIGTERM; absent and false rollback options produce no undo; selection/history remain version 3, which a successful probe executes before application handoff"
+failed workload,priced-1,,,eager,,failed_workloads_without_requested_rollback,2,,,"SIGTERM after complete native-matching mapping work drains each isolated owner; native supervisor checks WIFSIGNALED and SIGTERM; absent and false rollback options produce no undo; selection/history remain version 4, which a successful probe executes before application handoff"
+executed kernel,priced-1,,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+failed workload,priced-2,,,original,,failed_workloads_without_requested_rollback,2,,,"SIGTERM after complete native-matching mapping work drains each isolated owner; native supervisor checks WIFSIGNALED and SIGTERM; absent and false rollback options produce no undo; selection/history remain version 3, which a successful probe executes before application handoff"
+failed workload,priced-2,,,eager,,failed_workloads_without_requested_rollback,2,,,"SIGTERM after complete native-matching mapping work drains each isolated owner; native supervisor checks WIFSIGNALED and SIGTERM; absent and false rollback options produce no undo; selection/history remain version 4, which a successful probe executes before application handoff"
+executed kernel,priced-2,,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+summary,,,,,,failed_workloads_without_rollback,12,,,
+summary,,,,,,observed_preserved_view_entries,12,,,
+summary,,,,,,probe_checks,126,,,
+summary,,,,,,native_stdout_comparisons,159,,,
+summary,,,,,,new_linked_names,0,,,
+summary,,,,,,all_recorded_kvm_boots,6,,,
