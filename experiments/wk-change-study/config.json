@@ -33,5 +33,10 @@
   "native_versions": true,
   "native_rerun": "python3 tools/native_change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024",
   "stage_rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --classify-stages",
-  "initial_intake": "python3 tools/change_study.py --config experiments/wk-change-study/config.json"
+  "initial_intake": "python3 tools/change_study.py --config experiments/wk-change-study/config.json",
+  "binding_replay": "results/p-change-bindings-20261024/study/replay",
+  "binding_image": "results/p-change-bindings-20261024/vmlinux.gz",
+  "binding_selection": "results/p-change-bindings-20261024/ordinary-imports/native-set.def",
+  "binding_replay_tool": "tools/change_study_bindings.py",
+  "binding_compiler_identity": "retained LLVM18.1.3/BPFv3 ELF;results/p-change-bindings-20261024/compiler-tools.tar.gz"
 }

@@ -194,8 +194,10 @@ def compile_input(wk,args,row,source,digest):
     # before compiler passes populate the current image's binding table.
     source_btf=getattr(args,'source_btf',None)
     if source_btf and not row.get('source_c'):
+        from runtime.source_completion import toolkit_tool
+        image_link=toolkit_tool(args.runtime_tools,'image-link','image-link-allocated')
         aligned=work/'source-image.bc'
-        if not command('source-image',[args.runtime_tools/'image-link-allocated',source,
+        if not command('source-image',[image_link,source,
                                        source_btf,args.btf,aligned]):return result
         source=aligned
     previous=None

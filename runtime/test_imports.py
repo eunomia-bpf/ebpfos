@@ -1,8 +1,33 @@
 """Observed missing imports may select checked declarations, never invent them."""
 import gzip,json,subprocess,tempfile,unittest
 from pathlib import Path
-from runtime.imports import compiled_imports,prepare_imports,select_imports
+from runtime.imports import compiled_imports,prepare_imports,select_imports,ordinary_call_abi
 class Imports(unittest.TestCase):
+ def test_ordinary_call_transport_does_not_promote_other_native_abis(self):
+  for signature in ['void ()','ptr (ptr, i32)','i64 (i1, i8, i16, i32, i64)']:
+   self.assertTrue(ordinary_call_abi(dict(status='abi_shape',abi_signature=signature)))
+  for signature in ['void (ptr, ptr, ptr, ptr, ptr, ptr)','i128 ()','double (ptr)',
+                    'void (ptr, ...)','void (void)']:
+   self.assertFalse(ordinary_call_abi(dict(status='abi_shape',abi_signature=signature)))
+  self.assertFalse(ordinary_call_abi(dict(status='missing_function',abi_signature='void ()')))
+ def test_source_admission_receipts_keep_nested_missing_extern_diagnostics(self):
+  diagnostic="libbpf: failed to find BTF for extern 'lock' [9] section: -2"
+  failures=[[dict(function='changed',version='fix',verdict=dict(
+      verifier_message=diagnostic,load_verifier_message=diagnostic,libbpf_log=diagnostic))]]
+  catalog='NATIVE_FUNCTION(lock, lock, KF_SLEEPABLE)\nNATIVE_ARG(lock, 0, "arg:nonnull")\n'
+  result,rows=select_imports('',catalog,failures,{'lock'})
+  self.assertEqual(len(rows),1)
+  self.assertEqual(rows[0]['roots'],'changed')
+  self.assertEqual(rows[0]['affected'],1)
+  self.assertEqual(rows[0]['status'],'selected')
+  self.assertIn('NATIVE_ARG(lock, 0, "arg:nonnull")',result)
+ def test_source_receipts_do_not_invent_missing_contracts_or_image_code(self):
+  failures=[[dict(function='changed',verdict=dict(
+      libbpf_log="failed to find BTF for extern 'unknown'\nfailed to find BTF for extern 'absent'"))]]
+  result,rows=select_imports('','NATIVE_FUNCTION(absent, absent, 0)\n',failures,{'unknown'})
+  self.assertEqual({r['function']:r['status']for r in rows},
+      {'unknown':'missing_checked_declaration','absent':'checked_provider_not_in_current_image'})
+  self.assertNotIn('NATIVE_FUNCTION',result)
  def test_unmodeled_source_contract_withholds_source_or_adapter_without_rewriting_base(self):
   base='NATIVE_FUNCTION(existing, existing, KF_SLEEPABLE)\n'
   catalog=('NATIVE_FUNCTION(lock, checked_lock, KF_SLEEPABLE)\n'

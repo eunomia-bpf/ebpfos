@@ -3,7 +3,7 @@
 This is build-input selection only. Ordinary compilation, stock verification,
 current-image prototype matching and runtime context checks still decide admission.
 """
-import csv,gzip,json,re,subprocess
+import csv,gzip,io,json,re,subprocess
 from collections import defaultdict
 from pathlib import Path
 
@@ -41,7 +41,12 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
    # A provider can have a FUNC/BTF identity yet lack kfunc registration.
    # Selection does not authorize the call: keep the catalog's flags/tags,
    # and let the ordinary verifier check the newly registered boundary.
-   reason=row.get('reason','')
+   # Source admission and named binding retain the same loader failure in
+   # different receipts. Do not lose the source's nested libbpf diagnostic.
+   verdict=row.get('verdict',{})
+   reason='\n'.join(str(value)for value in [row.get('reason',''),
+       verdict.get('verifier_message',''),verdict.get('load_verifier_message',''),
+       verdict.get('libbpf_log','')] if value)
    for pattern in [r"failed to find BTF for extern '([^']+)'",
                    r"calling kernel function ([A-Za-z_][A-Za-z_0-9.]*) is not allowed"]:
     for match in re.finditer(pattern,reason):wanted[match[1]].add(row['function'])
@@ -98,7 +103,19 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
      wanted[fields[0]].add(row['function'])
  return wanted,members
 
-def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=()):
+def ordinary_call_abi(row):
+ """The ordinary kfunc transport has five scalar/pointer argument words.
+
+ Other native ABIs need their existing adapters; a code symbol alone cannot
+ authorize a variadic, aggregate, floating or stack-argument call.
+ """
+ signature=row.get('abi_signature','')
+ match=re.fullmatch(r'(void|ptr|i1|i8|i16|i32|i64) \((.*)\)',signature)
+ if row.get('status')!='abi_shape' or not match:return False
+ args=match[2].split(', ')if match[2]else[]
+ return len(args)<=5 and all(v in {'ptr','i1','i8','i16','i32','i64'}for v in args)
+
+def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(),function_probe=None):
  base,catalog,image,out=map(Path,[base,catalog,image,out]);out.mkdir(parents=True,exist_ok=True)
  failures=[]
  for path in receipts:
@@ -116,9 +133,40 @@ def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(
   for row in context['pending_native_contracts']:
    if row['registration_permitted'] is False:pending.add(row['function'])
  text,report=select_imports(base_text,catalog_text,failures,defined,imports,members,pending)
+ if function_probe:
+  selected={r['entry']for r in report if r['status']=='selected'}
+  if selected:
+   command=[str(function_probe),str(image),*sorted(selected)]
+   result=subprocess.run(command,capture_output=True,text=True)
+   (out/'call-abis.json.gz').write_bytes(gzip.compress(json.dumps(dict(argv=command,
+       rc=result.returncode,stdout=result.stdout,stderr=result.stderr)).encode()))
+   result.check_returncode()
+   abis={r['symbol']:r for r in csv.DictReader(io.StringIO(result.stdout),delimiter='\t')}
+   unsupported={n for n in selected if not ordinary_call_abi(abis.get(n,{}))}
+   # Reuse the original selector to carry only the retained flags, aliases
+   # and complete argument contracts of the supported declarations.
+   filtered='\n'.join(line for line,kind,parts in records(catalog_text)
+       if kind not in REGISTRATIONS or parts[1]not in unsupported)
+   text,_=select_imports(base_text,filtered,failures,defined,imports,members,pending)
+   for row in report:
+    if row['status']=='selected' and row['entry']in unsupported:
+     row['status']='requires_native_abi_adapter'
  target=out/'native-set.def';target.write_text(text)
  with(out/'refusals.csv').open('w')as stream:
   fields=['function','roots','affected','status','entry','flags'];writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(report)
  # Preserve the selected input text and the actual source of every request.
  (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(base=str(base),catalog=str(catalog),image=str(image),receipts=list(map(str,receipts)),objects=list(map(str,objects)),context_reports=list(map(str,context_reports)),selected=sum(r['status']=='selected'for r in report))).encode()))
  return target
+
+def main(arguments=None):
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__)
+ for name in ['base','catalog','image','out']:parser.add_argument('--'+name,type=Path,required=True)
+ for name in ['refusals','objects','context-report']:parser.add_argument('--'+name,type=Path,action='append',default=[])
+ parser.add_argument('--function-probe',type=Path,help='shared BTF function probe; select ordinary scalar/pointer calls only')
+ args=parser.parse_args(arguments)
+ target=prepare_imports(args.base,args.catalog,args.refusals,args.image,args.out,
+     args.objects,args.context_report,args.function_probe)
+ print(target)
+
+if __name__=='__main__':main()
