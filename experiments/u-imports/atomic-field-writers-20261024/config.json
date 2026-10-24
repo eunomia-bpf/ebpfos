@@ -1,0 +1,63 @@
+{
+  "raw": "results/u-atomic-writers-20261024",
+  "image_summary": "results/u-atomic-writers-20261024/hint-summary.csv",
+  "image_summary_scope": "20,965-function source image; retained verifier frontier only; no accepted read facts or new admission/link run",
+  "atomic_migration": {
+    "old": "results/u-field-contracts-20261024/effects.csv",
+    "new": "results/u-atomic-writers-20261024/effects.csv"
+  },
+  "identical_outputs": [
+    {
+      "name": "whole_image_scalar",
+      "old": "results/u-field-contracts-20261024/tables/fields.scalar",
+      "new": "results/u-atomic-writers-20261024/tables/fields.scalar"
+    },
+    {
+      "name": "whole_image_sites",
+      "old": "results/u-field-contracts-20261024/tables/fields.sites",
+      "new": "results/u-atomic-writers-20261024/tables/fields.sites"
+    }
+  ],
+  "suites": [
+    {
+      "name": "atomic_source_and_lowering",
+      "path": "results/u-atomic-writers-20261024/verified-controls/controls.csv",
+      "format": "passed",
+      "expected": 162
+    },
+    {
+      "name": "hint_obligations",
+      "path": "results/u-atomic-writers-20261024/hint-controls/controls.csv",
+      "format": "passed",
+      "expected": 40
+    },
+    {
+      "name": "image_cache",
+      "path": "results/u-atomic-writers-20261024/image-controls/controls.csv",
+      "format": "passed",
+      "expected": 21
+    },
+    {
+      "name": "generated_hints",
+      "path": "results/u-atomic-writers-20261024/generated-controls/summary.json",
+      "format": "json_list",
+      "expected": 20
+    },
+    {
+      "name": "source_ranges",
+      "path": "results/u-atomic-writers-20261024/bound-controls/summary.json",
+      "format": "json_list",
+      "expected": 21
+    }
+  ],
+  "reuse": [
+    {
+      "source": "tools/componentizer/plan/asm_lifter.h",
+      "status": "existing strict MC atomic queries; query-only desired-word metadata; instruction lowering unchanged"
+    },
+    {
+      "source": "tools/componentizer/effects/field_writes.cpp",
+      "status": "shared image analyzer; no private source analysis"
+    }
+  ]
+}

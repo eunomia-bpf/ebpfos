@@ -1309,6 +1309,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       }
       Value *destination=nullptr,*value=nullptr;
       unsigned bytes=0;
+      StringRef decodedAtomic;
+      bool conditionalWrite=false;
       std::optional<ebpfos::StoredIntegerOperation> storedOperation;
       // A lowered GS store still writes its original field. Its scalar
       // call result says nothing about the stored value; use the exact
@@ -1329,6 +1331,17 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       } else if (auto *rmw=dyn_cast<AtomicRMWInst>(&instruction)) {
         destination=rmw->getPointerOperand();value=rmw->getValOperand();
         storedOperation=ebpfos::sourceAtomicStoredOperation(*rmw);
+      } else if (auto source=sourceAtomicStore(instruction)) {
+        // Use the same strict MC query as destination authority. The query
+        // accepts one complete non-GS instruction and does not rewrite IR.
+        destination=source->memory;bytes=source->bytes;
+        value=source->conditionalValue;
+        conditionalWrite=value!=nullptr;
+        decodedAtomic=conditionalWrite ? "atomic_compare_exchange" : "atomic_read_modify_write";
+        if(value)storedOperation=ebpfos::StoredIntegerOperation::Assign;
+      } else if (auto source=sourceLockedBitStore(instruction)) {
+        destination=source->memory;bytes=source->bytes;
+        decodedAtomic="atomic_bit_update";
       } else if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if(call->getIntrinsicID()==Intrinsic::assume) {
           // This intrinsic changes the optimizer's domain, not stored bytes.
@@ -1466,6 +1479,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             auto field=storedField(image,binding.root,binding.offset,bytes,active,false);
             if (!field)openWriter(true,function.getName(),std::to_string(site),"partial_or_unbound_scalar_field");
             else {
+              if(!decodedAtomic.empty())effects<<function.getName()<<'\t'<<site<<'\t'
+                  <<decodedAtomic<<'\t'<<field->root<<'\t'<<field->offset<<'\t'
+                  <<bytes<<"\t1\t1\t0\n";
               auto &hint=scalarHints[{field->root,field->offset}];++hint.writes;
               auto maximum=storedOperation ? ebpfos::sourceStoredIntegerBound(value,bytes*8,
                   *storedOperation,instruction,dominance,&integerBounds.facts) :
@@ -1486,14 +1502,24 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           }
           continue;
         }
-        // Arithmetic supplies an amount, not a typed new pointer value.
-        // Retain that unresolved writer rather than inferring a pointee fact.
-        if (!value) { unknownSpan=true;continue; }
         std::set<unsigned> canonicalPath;
         auto field=pointerField(image,binding.root,binding.offset,bytes,canonicalPath);
         assert(field && "registered pointer field lost its identity");
         bool first=counted.emplace(field->root,field->offset).second;
         if (first) ++fact->writes;
+        if(!decodedAtomic.empty())effects<<function.getName()<<'\t'<<site<<'\t'
+            <<decodedAtomic<<'\t'<<field->root<<'\t'<<field->offset<<'\t'
+            <<bytes<<"\t1\t1\t0\n";
+        // Arithmetic on a pointer representation supplies no typed new
+        // pointer. Retain both its actual field and unresolved value/phase;
+        // destination authority is not enlarged by this observation.
+        if (!value) {
+          if(first)++fact->maybe;
+          if(first)pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
+              <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'
+              <<bytes<<"\tunproved_atomic_new_value\t0\t0\n";
+          unknownSpan=true;continue;
+        }
         if (postconditions || constructionCalls)if (auto *store=dyn_cast<StoreInst>(&instruction);
             store && value->getType()->isPointerTy()) {
           auto *object=getUnderlyingObject(destination);
@@ -1586,7 +1612,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         authority.emplace(binding.root,binding.offset,bytes,obligation);
         if(first)pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
             <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'
-            <<bytes<<'\t'<<obligation<<'\t'<<unsigned(isa<AtomicCmpXchgInst>(instruction))<<"\t0\n";
+            <<bytes<<'\t'<<obligation<<'\t'<<unsigned(conditionalWrite || isa<AtomicCmpXchgInst>(instruction))<<"\t0\n";
       }
       if (unknownSpan)openWriter(false,function.getName(),std::to_string(site),"unresolved_destination_span");
     }

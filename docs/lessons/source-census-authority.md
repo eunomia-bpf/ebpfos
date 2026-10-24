@@ -83,6 +83,10 @@ The [every-write field audit](../../experiments/u-imports/field-write-contracts-
 retains scalar widths and checks initializers alongside writes. An overlapping
 conservative interval is an unproved bound, not a demonstrated out-of-range
 value. Partial/bulk effects and unresolved writers still withhold read facts.
+The [atomic writer inventory](../../experiments/u-imports/atomic-field-writers-20261024/analysis.md)
+reuses strict complete-instruction MC footprints. CMPXCHG's desired operand is
+conditional; XADD's delta and return are not its new word. Known destinations
+retain phase/value obligations, while unsupported spans stay unresolved.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

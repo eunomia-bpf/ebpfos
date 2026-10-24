@@ -918,8 +918,12 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
 }
 
 // Query the same decoded scalar memory operand before instruction lowering.
-// This records a possible write span, never its value or a postcondition.
-struct AtomicWriteFootprint { Value *memory; unsigned bytes; bool locked; };
+// CMPXCHG's desired operand is the new word only on its successful edge.
+// XADD's delta is not a new-word value. Neither is a postcondition.
+struct AtomicWriteFootprint {
+  Value *memory; unsigned bytes; bool locked;
+  Value *conditionalValue = nullptr;
+};
 static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
                         std::string *liftedOpcode = nullptr,
                         std::string *requirement = nullptr,
@@ -1057,7 +1061,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   if (memory->getType()->getPointerAddressSpace()) return false;
   if (footprint) {
     if (gs || pointerValue || (bits!=32 && bits!=64)) return false;
-    *footprint={memory,bits/8,!local};return true;
+    *footprint={memory,bits/8,!local,desired};return true;
   }
   if (gs && local) {
     if (requirement)return false;

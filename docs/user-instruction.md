@@ -564,3 +564,8 @@ Coordinator decision, 2026-10-24: guarantee the change, not the whole kernel.
 - Verification work then scales with the size of the change, not with the kernel. Compile coverage (73%) becomes the editable surface; direct-verification coverage (about 22%) becomes the no-check surface.
 - First measurement: WK's study of about 100 real stable commits (functions changed, compile, verify, verify with checks, effects check). P adds a checked compile mode. U's effects tool also checks contracts at link time.
 - Related work to cover: KFlex (verifier plus inserted run-time checks, for hook extensions), and differential or regression verification (SymDiff, differential assertion checking).
+
+
+2026-10-24, U commit subjects:
+
+> Start every commit subject with "U: " (your last two commits had no prefix).

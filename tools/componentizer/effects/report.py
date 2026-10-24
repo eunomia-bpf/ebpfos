@@ -39,6 +39,70 @@ def check_width_migration(before, after):
     return count, widths
 
 
+def atomic_migration(before, after):
+    """Account for recovered atomic writes without dropping earlier facts."""
+    def inventory(path):
+        with path.open() as stream:
+            yield from csv.DictReader(stream)
+    def site(row):
+        return row['function'], row['instruction']
+    def field(row):
+        return (*site(row), row['btf_id'], row['offset'])
+    opaque = {site(row) for row in inventory(before) if row['kind'] == 'unknown' and
+              row['operation'] == 'unmodeled_assembly'}
+    atomic_fields, new_opaque, unresolved = set(), set(), set()
+    operations = {}
+    for row in inventory(after):
+        if row['kind'] == 'memory_effect' and row['operation'].startswith('atomic_'):
+            assert site(row) in opaque and 'phase_obligation=1' in row['detail']
+            atomic_fields.add(field(row))
+            operations[row['operation']] = operations.get(row['operation'], 0) + 1
+        if row['kind'] == 'unknown':
+            unresolved.add(site(row))
+            if row['operation'] == 'unmodeled_assembly':
+                new_opaque.add(site(row))
+    assert new_opaque <= opaque, 'new opaque assembly source sites'
+    assert opaque - new_opaque <= unresolved | {entry[:2] for entry in atomic_fields}, \
+        'opaque writer removed without a destination or an unresolved replacement'
+    stable = {'function', 'call', 'assembly', 'lock', 'rcu', 'refcount', 'lock_annotation',
+              'field_read', 'initializer'}
+    def unchanged(row):
+        if row['kind'] in stable:
+            return True
+        return row['kind'] in ('unknown', 'memory_effect') and site(row) not in opaque
+    retained = 0
+    for old, new in itertools.zip_longest((r for r in inventory(before) if unchanged(r)),
+                                         (r for r in inventory(after) if unchanged(r))):
+        assert old == new and old is not None, ('non-atomic source fact changed', retained)
+        retained += 1
+    old_writes = (r for r in inventory(before) if r['kind'] == 'field_write')
+    expected = next(old_writes, None)
+    added = matched = 0
+    for row in inventory(after):
+        if row['kind'] != 'field_write':
+            continue
+        if row == expected:
+            matched += 1
+            expected = next(old_writes, None)
+        else:
+            assert field(row) in atomic_fields, ('write added without exact atomic footprint', row)
+            added += 1
+    assert expected is None, 'earlier source write lost or changed'
+    result = [dict(kind='migration', item='unchanged_non_atomic_source_rows', count=retained),
+              dict(kind='migration', item='retained_field_write_rows', count=matched),
+              dict(kind='migration', item='new_atomic_field_write_rows', count=added),
+              dict(kind='migration', item='opaque_assembly_sites_before', count=len(opaque)),
+              dict(kind='migration', item='opaque_assembly_sites_after', count=len(new_opaque)),
+              dict(kind='migration', item='replaced_opaque_assembly_sites', count=len(opaque - new_opaque)),
+              dict(kind='migration', item='replacements_with_remaining_unknown_span',
+                   count=len((opaque - new_opaque) & unresolved)),
+              dict(kind='migration', item='decoded_sites_with_complete_field_destination',
+                   count=len({entry[:2] for entry in atomic_fields} - unresolved),
+                   detail='new-word and phase obligations remain; no read facts')]
+    result += [dict(kind='decoded_atomic_observations', item=name, count=count) for name, count in sorted(operations.items())]
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
@@ -52,6 +116,9 @@ def main():
         if config.get('image_summary_scope'):
             rows.append(dict(kind='scope', item='image_summary_source', count=1, detail=config['image_summary_scope']))
     unchanged = 0
+    if config.get('atomic_migration'):
+        record = config['atomic_migration']
+        rows.extend(atomic_migration(Path(record['old']), Path(record['new'])))
     if config.get('width_migration'):
         record = config['width_migration']
         count, widths = check_width_migration(Path(record['old']), Path(record['new']))
