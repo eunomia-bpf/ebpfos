@@ -19,6 +19,7 @@ def main(arguments=None):
     parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
     parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
     parser.add_argument('--rounds', type=int, default=4)
+    parser.add_argument('--paired-stop-rounds',type=int,default=0,help='Additional alternating rounds with/without the extra stop_machine')
     parser.add_argument('--timeout-seconds', type=int, default=1800)
     parser.add_argument('--units', type=Path, help='Require the complete computed source unit before loading native code')
     parser.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
@@ -28,8 +29,8 @@ def main(arguments=None):
     args = parser.parse_args(arguments)
     if args.mode == 'protected':
         parser.error('native replacement bodies have no verifier proof; use verified process binding, or --mode native-comparison for diagnostics')
-    if args.rounds < 1:
-        parser.error('positive switch rounds required')
+    if args.rounds < 1 or args.paired_stop_rounds < 0:
+        parser.error('positive switch rounds and nonnegative paired stop rounds required')
     if args.timeout_seconds < 1:
         parser.error('positive guest timeout required')
     if bool(args.units) != bool(args.functions):
@@ -96,7 +97,7 @@ def main(arguments=None):
             parser.error('guest file basename is empty, contains a slash or is duplicated')
         files[name] = Path(path).resolve()
     launch = ('/bin/busybox --install -s /bin\n'
-              '/bin/busybox taskset -c 0 /controller /manager.o /manifest.tsv '+str(args.rounds)+
+              'RT_NATIVE_PAIRED_STOP_ROUNDS='+str(args.paired_stop_rounds)+' /bin/busybox taskset -c 0 /controller /manager.o /manifest.tsv '+str(args.rounds)+
               (' /setup.tsv' if args.setup else ' -')+' /workload'+
               (' /background' if args.background_workload else ' -')+
               (' /generations.tsv' if args.generations else ' -')+

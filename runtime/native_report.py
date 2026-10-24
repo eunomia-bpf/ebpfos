@@ -6,6 +6,12 @@ from pathlib import Path
 
 def main(arguments=None):
  arguments=list(sys.argv[1:] if arguments is None else arguments)
+ if arguments[:1]==['scale']:
+  parser=argparse.ArgumentParser(description='Check large native journal transactions and paired stop controls')
+  parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
+  args=parser.parse_args(arguments[1:])
+  from runtime.native_scale import report
+  return report(args.raw,args.csv)
  if arguments[:1]==['linux-units']:
   parser=argparse.ArgumentParser(description='Check native Linux inline units and source generations in KVM')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)

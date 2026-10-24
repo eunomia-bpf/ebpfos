@@ -1,0 +1,29 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,original kernel denominator; fixture entries excluded
+cumulative_source_unit_originals_executed,9,functions,previous Linux source-unit runs; this scale fixture adds zero originals
+whole_image_relinkable,,functions,unmeasured; fixture size is not kernel coverage
+transaction_entries,20965,entries,generated native fixture; all entries checked after every switch/restore
+journal_switches,20,transactions,initial and alternating paired controls; complete restoration
+entry_bytes_checked,440265,entries,exact native baseline and decoded direct JMP target
+workload_receipts,21,receipts,complete-unit checksum plus eight timed batches per window
+benchmark_calls,901662720,calls,all timed batches; same per-entry checksum checked separately in every window
+switch_samples_extra_stop_0,8,transactions,same entry count; kernel elapsed
+switch_p50_extra_stop_0,23510168.5,ns,stock batch text update; optional extra stop_machine
+switch_max_extra_stop_0,89464694,ns,observed sample maximum
+switch_samples_extra_stop_1,8,transactions,same entry count; kernel elapsed
+switch_p50_extra_stop_1,30393197.5,ns,stock batch text update; optional extra stop_machine
+switch_max_extra_stop_1,109870843,ns,observed sample maximum
+call_p50_generation_0,16.570669214315526,ns/call,"batch mean includes indirect fixture dispatch, loop and code placement; not isolated entry overhead"
+call_batches_generation_0,48,batches,256 passes through every entry
+call_p50_generation_1,22.71497193984021,ns/call,"batch mean includes indirect fixture dispatch, loop and code placement; not isolated entry overhead"
+call_batches_generation_1,80,batches,256 passes through every entry
+call_p50_generation_2,22.230616224212973,ns/call,"batch mean includes indirect fixture dispatch, loop and code placement; not isolated entry overhead"
+call_batches_generation_2,40,batches,256 passes through every entry
+host_controls_passed,20,tests,"link-unit, entry archive and native-mode controls"
+prior_metrics_unchanged,159,metrics,six retained Linux source-unit reports
+invalid_final_member_refused,1,transactions,EPROTOTYPE before any journal; no partial preparation
+stale_source_refusals,10,transactions,ESTALE leaves the complete active generation unchanged
+stock_manager_admitted,1,programs,guest controller completes with rc0 after stock loading the 20965-entry request-map manager
+native_fixture_compiler,Ubuntu clang version 18.1.3 (1ubuntu1),identity,configured native kernel recipe; no verifier or budget changes
+kernel_version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 24 07:56:30 UTC 2026",identity,guest /proc/version; pinned kernel91f929642
+protected_changed_function_admissions,0,functions,native fixture comparison; manager admission is not a proof of native replacement bodies

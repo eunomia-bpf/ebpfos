@@ -167,10 +167,14 @@ int main(int argc,char **argv){
    baseline.emplace_back(policy.request.bytes,policy.request.bytes+5);
    readback(-1,0,baseline.size()-1,0,true);}
   workload(0);unsigned rounds=std::stoul(argv[3]);
-  for(unsigned round=0;round<rounds;++round){
+  unsigned paired=getenv("RT_NATIVE_PAIRED_STOP_ROUNDS")?std::stoul(getenv("RT_NATIVE_PAIRED_STOP_ROUNDS")):0;
+  unsigned ordinary_atomic=policy.request.atomic;
+  for(unsigned round=0;round<rounds+paired*2;++round){
+   bool paired_round=round>=rounds;
+   policy.request.atomic=paired_round?(((round-rounds)/2+(round-rounds)%2)%2?2:1):ordinary_atomic;
    for(unsigned to:{1u,2u,1u,0u}){
     policy.request.from=policy.request.state;policy.request.to=to;
-    int rc=policy.call(1);record("switch-"+std::to_string(round),rc);
+    int rc=policy.call(1);record(std::string(paired_round?"paired-":"switch-")+std::to_string(round),rc);
     if(rc||policy.request.state!=int(to))throw std::runtime_error("native switch");
     workload(to);
     for(unsigned i=0;i<selected.size();++i){policy.request.address=sites[i];

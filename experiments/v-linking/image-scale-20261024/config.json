@@ -1,0 +1,10 @@
+{
+  "driver": "python3 tools/rt.py check-native-scale",
+  "count": 20965,
+  "rounds": 1,
+  "paired_stop_rounds": 2,
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "raw": "results/v-image-scale-20261024",
+  "scope": "native fixture capacity and paired text-update control; zero new Linux originals",
+  "scratch_cap_bytes": 40000000000
+}
