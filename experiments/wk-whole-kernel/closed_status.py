@@ -20,16 +20,8 @@ def evaluation_caption():
 
 
 def running_in_place():
-    source = Path(__file__).resolve().parents[2]/'experiments/eval/CURRENT.csv'
-    if source.is_file():
-        with source.open() as stream:
-            row = next(csv.DictReader(stream), {})
-        count = row.get('source_functions_running_in_place')
-        if count:
-            return (f'Whole image: at least {count}/20,965 source functions demonstrated '
-                    f'running in place in WK trials ({row["execution_trust"]}); '
-                    'the whole-image eBPF execution census remains unmeasured. ')
-    return 'Whole-image batch: 0/20,965 functions demonstrated running in place by this batch. '
+    from link_headline import headline
+    return headline() + '\n\n'
 
 
 def table(summary):

@@ -1,0 +1,10 @@
+kind,metric,value,examples,source
+count,total,6,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+count,compiled,6,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+count,source_admitted,6,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+count,entry_prepared,4,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+count,verified_linked,4,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+count,runtime_unmeasured,0,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+count,diagnostic,True,,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+cause,entry_prepare,1,lcm,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz
+cause,image-link,1,gcd,/workspaces/repository/results/wk-link-census-20261024T054906Z/final-pilot-01/per-function.jsonl.gz

@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Prepare every emitted original and check actual bindings with RT's service."""
+import argparse,collections,csv,gzip,hashlib,io,json,os,shutil,subprocess,sys,time
+from concurrent.futures import ThreadPoolExecutor,as_completed
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT))
+def read(path):
+    data=Path(path).read_bytes();return json.loads(gzip.decompress(data)if str(path).endswith('.gz')else data)
+def packed(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(json.dumps(value).encode()))
+def command(path,args,timeout=None,env=None):
+    args=list(map(str,args))
+    try:q=subprocess.run(args,cwd=ROOT,capture_output=True,timeout=timeout,env=env)
+    except subprocess.TimeoutExpired as error:q=subprocess.CompletedProcess(args,124,error.stdout or b'',(error.stderr or b'')+b'\nBATCH_TIMEOUT; no completed binding inferred\n')
+    packed(path.with_suffix('.json.gz'),dict(argv=args,returncode=q.returncode));path.with_suffix('.log.gz').write_bytes(gzip.compress(q.stdout+q.stderr));return q
+
+def materialize(source,work,names=None):
+    with gzip.open(source/'functions.tsv.gz','rt')as stream:inventory=list(csv.DictReader(stream,delimiter='\t'))
+    providers=[];directory=work/'providers';directory.mkdir(exist_ok=True)
+    for row in inventory:
+        if names is not None and row['function']not in names:continue
+        unit=source/'units'/(row['id']+'.bc.gz');obj=source/'objects'/(row['id']+'.o.gz')
+        if not(unit.exists()and obj.exists()):continue
+        target=directory/row['id'];target.mkdir(exist_ok=True)
+        (target/'component-final.bc').write_bytes(gzip.decompress(unit.read_bytes()));(target/'compiled.o').write_bytes(gzip.decompress(obj.read_bytes()))
+        providers.append(dict(id=int(row['id']),function=row['function'],module='whole image',status='compiled',object=str(target/'compiled.o'),fields=str(source/'field-authority.tsv.gz')))
+    return providers
+
+def prepare_one(row,args,tools,providers,authority,source_btf):
+    name=row['function'];index=str(row['id']);work=args.work/'prepare'/index;out=args.out/'prepare'/index;work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+    provider=providers[name];original=Path(provider['object']).with_name('component-final.bc');unit=work/(index+'.bc');unit.write_bytes(original.read_bytes());manifest=work/'manifest.json.gz';packed(manifest,[dict(id=row['id'],function=name,module='whole image',status='retained',ir_sha256=hashlib.sha256(unit.read_bytes()).hexdigest())])
+    if provider.get('status')!='compiled':return dict(id=row['id'],function=name,module='whole image',status='native',stage=provider['stage'],reason=provider['reason'])
+    local_fields=authority or Path(provider['fields'])
+    if local_fields is None:
+        # Diagnostic old units need real compiler output too; an empty table
+        # is accepted only when the existing field analyzer emits it.
+        local_fields=work/'source-fields.tsv';q=command(out/'source-fields',[tools/'field-tool','--input',unit,'--btf',source_btf,'--table',work/'scalar.tsv','--report',work/'writes.tsv','--load-table',local_fields])
+        if q.returncode:return dict(id=row['id'],function=name,status='native',stage='source-fields',reason=q.stderr.decode(errors='replace')[-1200:])
+    argv=[sys.executable,args.framework/'experiments/rt-live/component.py','--manifest',manifest,'--units',work,'--storage-pass',tools/'storage.so','--publication-pass',tools/'publication.so','--audit-tool',tools/'library-audit','--source-authority',local_fields,'--btf',args.kernel_build/'vmlinux','--driver',tools/'driver','--elf-plugin',tools/'prepare.so','--field-tool',tools/'field-tool','--c-export',tools/'export-abi','--register-entry',tools/'register-entry','--component-linker',tools/'linker','--entry-abi',tools/'entry-abi','--entry-sites',tools/'entry-points','--null-pass',tools/'null.so','--global-bounds-pass',tools/'bounds.so','--percpu-bounds-pass',tools/'percpu.so','--largest-closed','--live-entries-only','--work',work/'component','--out',out/'component']
+    argv+=['--provider-manifest',args.work/'providers.json.gz','--private-providers','--compiled-imports',tools/'compiled-imports']
+    if source_btf.resolve()!=(args.kernel_build/'vmlinux').resolve():argv+=['--source-btf',source_btf,'--image-link',tools/'image-link','--field-relocator',tools/'field-relocate']
+    q=command(out/'prepare',argv,timeout=900)
+    base=dict(id=row['id'],function=name,module='whole image',source_compiled=row['compiled'])
+    if q.returncode:
+        sys.path.insert(0,str(args.framework/'experiments/rt-live'));from ondemand_prepare import refusal_details,primary_refusal_reason
+        detail=refusal_details(out,name,work);reason=primary_refusal_reason(detail or{});stage='entry_prepare'
+        if not reason:
+            from verifier_diagnostics import message
+            reason=message((q.stdout+q.stderr).decode(errors='replace'))
+            commands=out/'component/commands.json.gz'
+            failures=[x for x in read(commands)if x['rc']not in [0,5,6]]if commands.exists()else[]
+            if failures:
+                for path in(out/'component').glob('*.log.gz'):
+                    record,_,body=gzip.decompress(path.read_bytes()).partition(b'\n')
+                    if json.loads(record)['argv']==failures[0]['argv']:stage=path.name.removesuffix('.log.gz');reason=message(body.decode(errors='replace'));break
+        return dict(base,status='native',stage=stage,reason=reason,diagnostic=detail or{})
+    sites=read(out/'component/entry-sites.json.gz');site=next((x for x in sites['entries']if x['function']==name),None)
+    if site is None or site.get('status')!='prepared':return dict(base,status='native',stage='entry_site',reason=next((x['status']for x in sites.get('refused',[])if x['function']==name),'no prepared entry'))
+    from run import instruction_count
+    return dict(base,status='emitted',object=str(work/'component/component.o'),fields=str(work/'component/fields.tsv'),site=site,instructions=instruction_count(work/'component/component.o',name))
+
+def runtime_cut(rows,args,label,depth=0):
+    work=args.work/'cuts'/label;out=args.out/'cuts'/label;work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True);catalog=work/'catalog.json';catalog.write_text(json.dumps(rows));manifest=work/'manifest.json.gz';packed(manifest,[dict(id=r['id'],function=r['function'],module=r['module'])for r in rows]);baseline=work/'baseline.json';baseline.write_text('{"baseline":[]}')
+    argv=[sys.executable,args.framework/'tools/rt.py','batch','--interface','named','--snapshot',catalog,'--work',work/'runtime','--out',out/'runtime','--native-image',args.kernel_build/'arch/x86/boot/bzImage','--image',args.kernel_build/'arch/x86/boot/bzImage','--scheduler-load',args.work/'scheduler-load','--build-inputs',args.work/'runtime-inputs.json','--batch-size',len(rows),'--guest-jobs','1','--guest-memory-mib','4096','--retire-staging']
+    q=command(out/'runtime',argv,timeout=240)
+    if not q.returncode:
+        from runtime.batch_report import report
+        try:
+            report(manifest,catalog,out/'runtime',out/'readback',baseline,workload_format='bytes')
+            with(out/'readback/outcomes.csv').open()as stream:outcomes=list(csv.DictReader(stream))
+            from verifier_diagnostics import verifier_failure,classify
+            for outcome in outcomes:
+                for leaf in filter(None,outcome.get('diagnostics','').split(';')):
+                    transcript=out/'runtime/compiled'/leaf
+                    if transcript.is_file()and outcome['stage']=='program_load':
+                        message,pc=verifier_failure(gzip.decompress(transcript.read_bytes()).decode(errors='replace'));outcome.update(verifier_message=message,verifier_instruction=pc,verifier_class=classify(message));break
+            return outcomes
+        except Exception as error:packed(out/'readback-error.json.gz',dict(error=str(error)))
+    if len(rows)>1:
+        middle=len(rows)//2;return runtime_cut(rows[:middle],args,label+'a',depth+1)+runtime_cut(rows[middle:],args,label+'b',depth+1)
+    observed=(q.stdout+q.stderr).decode(errors='replace');stage='runtime_differential'if'workload differs from native'in observed else'runtime_incomplete'
+    for path in(out/'runtime').glob('*-serial.log.gz'):
+        text=gzip.decompress(path.read_bytes()).decode(errors='replace')
+        if any(token in text for token in ['Kernel panic','BUG:','Oops:']):stage='runtime_fault'
+    return [dict(id=rows[0]['id'],function=rows[0]['function'],linked='0',stage=stage,category=stage,reason='KVM or full activation/restoration readback failed; see '+str(out))]
+
+def finish(args,source_rows,prepared,outcomes):
+    by_prepared={r['function']:r for r in prepared};by_runtime={r['function']:r for r in outcomes};rows=[]
+    for original in source_rows:
+        name=original['function'];entry=by_prepared.get(name);actual=by_runtime.get(name);linked=bool(actual and str(actual['linked'])=='1')
+        stage='linked'if linked else actual.get('stage')if actual else entry.get('stage')if entry else original.get('compiler_stage','source')
+        reason='linked'if linked else actual.get('reason','')if actual else entry.get('reason','')if entry else original.get('compiler_message','not compiled')
+        rows.append(dict(id=original['id'],function=name,compiled=original['compiled'],source_admitted=original.get('admitted',False),source_instructions=original.get('instructions'),entry_instructions=(entry or{}).get('instructions'),idiom_candidates=original.get('idiom_candidates',[]),entry_prepared=bool(entry and entry['status']=='emitted'),linked=linked,stage=stage,reason=reason,category=(actual or{}).get('category',stage),source_verifier_message=original.get('verifier_message'),source_verifier_instruction=original.get('verifier_instruction'),source_verifier_class=original.get('verifier_class'),verifier_message=(actual or{}).get('verifier_message'),verifier_instruction=(actual or{}).get('verifier_instruction'),verifier_class=(actual or{}).get('verifier_class')))
+    with gzip.open(args.out/'per-function.jsonl.gz','wt')as stream:
+        for row in rows:stream.write(json.dumps(row)+'\n')
+    counts=dict(total=len(rows),compiled=sum(r['compiled']for r in rows),source_admitted=sum(r['source_admitted']for r in rows),entry_prepared=sum(r['entry_prepared']for r in rows),verified_linked=sum(r['linked']for r in rows),runtime_unmeasured=sum(r['stage']=='runtime_incomplete'for r in rows),diagnostic=args.diagnostic)
+    packed(args.out/'summary.json.gz',counts);args.report.mkdir(parents=True,exist_ok=True)
+    clusters=collections.defaultdict(list)
+    for row in rows:
+        if not row['linked']:clusters[row['category']or row['stage']].append(row['function'])
+    with(args.report/'results.csv').open('w')as stream:
+        writer=csv.writer(stream,lineterminator='\n');writer.writerow(['kind','metric','value','examples','source'])
+        for metric,value in counts.items():writer.writerow(['count',metric,value,'',str(args.out/'per-function.jsonl.gz')])
+        for cause,names in sorted(clusters.items(),key=lambda x:(-len(x[1]),x[0]))[:20]:writer.writerow(['cause',cause,len(names),'; '.join(names[:3]),str(args.out/'per-function.jsonl.gz')])
+    (args.report/'analysis.md').write_text(f"The {'diagnostic'if args.diagnostic else'whole-image'} current-compiler link run retains {counts['total']:,} source results: {counts['compiled']:,} compiled, {counts['source_admitted']:,} source-admitted, {counts['entry_prepared']:,} entries prepared and {counts['verified_linked']:,} verified bindings checked in real KVM. The shared named service verifies loads, actual entry bytes, native-equal workload windows and complete restoration; incomplete cuts are split and retried, never credited. Callees remain actual compiled providers; no native-import fallback is supplied. This is a union of checked cuts, not simultaneous whole-image residency or a positive call witness for every function. Raw `{args.out}/per-function.jsonl.gz` retains each compiler, preparation or runtime stop. {'The diagnostic does not change the headline.'if args.diagnostic else'The new census replaces the previous dated headline.'if not counts['runtime_unmeasured']else'Incomplete runtime measurements keep the previous dated headline.'} [CSV](results.csv).\n")
+    if not args.diagnostic and not counts['runtime_unmeasured']:
+        assert len(rows)==20965
+        current=HERE/'link-census/current.csv';prior=list(csv.DictReader(current.open()))[0];prior.update(census_date=time.strftime('%Y-%m-%d',time.gmtime()),verified_ebpf_running=str(counts['verified_linked']),source=str(args.out/'per-function.jsonl.gz'),scope='fresh verified-link union across checked KVM cuts; no per-function hit claim')
+        with current.open('w')as stream:writer=csv.DictWriter(stream,fieldnames=list(prior),lineterminator='\n');writer.writeheader();writer.writerow(prior)
+        from link_headline import headline
+        status=HERE/'STATUS.md';lines=status.read_text().splitlines();lines[0]=headline();status.write_text('\n'.join(lines)+'\n')
+        from publication import submit
+        submit(ROOT,[str(p.relative_to(ROOT))for p in [current,status,args.report/'analysis.md',args.report/'results.csv']],note='Complete current-compiler whole-image verified-link census; retain real per-function failures and checked-cut scope')
+    print(json.dumps(counts),flush=True)
+    return counts
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for flag in ['source-run','kernel-build','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
+    p.add_argument('--jobs',type=int,default=16);p.add_argument('--kit',type=Path);p.add_argument('--source-btf',type=Path);p.add_argument('--functions-file',type=Path);p.add_argument('--diagnostic',action='store_true');a=p.parse_args()
+    for key,value in vars(a).items():
+        if isinstance(value,Path):setattr(a,key,value.resolve())
+    a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
+    protected=a.out.parent/'source-inputs'
+    if not a.diagnostic and(protected/'complete.json.gz').exists():a.source_run=protected
+    if a.kit:kit=read(a.kit)
+    else:
+        choice=a.out.parent/'entry-tools-selected.json.gz'
+        if choice.exists():kit=read(choice)
+        else:
+            from entry_tools import build
+            compiler=ROOT/'.build/wk-whole-kernel'/a.source_run.name.removeprefix('wk-');kit=build(a.work/'entry-tools',a.out/'entry-tools',compiler,min(4,a.jobs))
+    tools=Path(kit['tools']);a.framework=Path(kit['source']);packed(a.out/'entry-tools.json.gz',kit)
+    with gzip.open(a.source_run/'per-function.jsonl.gz','rt')as stream:originals=[json.loads(line)for line in stream]
+    if a.functions_file:
+        names=set(a.functions_file.read_text().split());originals=[r for r in originals if r['function']in names];packed(a.out/'selection.json.gz',dict(requested=sorted(names),selected=[r['function']for r in originals],absent_from_canonical=sorted(names-{r['function']for r in originals})))
+    if not a.diagnostic:assert len(originals)==20965
+    providers=materialize(a.source_run,a.work,{r['function']for r in originals}if a.diagnostic else None);authority=a.source_run/'field-authority.tsv.gz';authority=authority if authority.exists()else None
+    if not a.diagnostic and authority is None:raise RuntimeError('whole-image compiler authority output is missing')
+    if authority is not None:
+        target=a.work/'authority.tsv';target.write_bytes(gzip.decompress(authority.read_bytes()));authority=target
+    for provider in providers:
+        if authority is not None:provider['fields']=str(authority)
+        else:
+            directory=Path(provider['object']).parent;table=directory/'fields.tsv';q=command(a.out/('provider-fields-'+str(provider['id'])),[tools/'field-tool','--input',directory/'component-final.bc','--btf',a.source_btf or a.kernel_build/'vmlinux','--table',directory/'scalar.tsv','--report',directory/'writes.tsv','--load-table',table]);q.check_returncode();provider['fields']=str(table)
+    source_btf=a.source_btf or a.kernel_build/'vmlinux';target_btf=a.kernel_build/'vmlinux'
+    def align_provider(provider):
+        directory=Path(provider['object']).parent;unit=directory/'component-final.bc'
+        if source_btf.resolve()!=target_btf.resolve():
+            linked=directory/'image.bc';q=command(a.out/('provider-image-'+str(provider['id'])),[tools/'image-link',unit,source_btf,target_btf,linked])
+            if q.returncode:provider.update(status='native',stage='image-link',reason=(q.stdout+q.stderr).decode(errors='replace')[:1000]);return
+            linked.replace(unit);table=directory/'target-fields.tsv';q=command(a.out/('provider-relocate-'+str(provider['id'])),[tools/'field-relocate',source_btf,target_btf,provider['fields'],table,directory/'source-types.csv','--percpu-symbols'])
+            if q.returncode:provider.update(status='native',stage='field-relocate',reason=(q.stdout+q.stderr).decode(errors='replace')[:1000]);return
+            provider['fields']=str(table)
+        bound=directory/'bound.bc';q=command(a.out/('provider-instructions-'+str(provider['id'])),['opt-18','-load-pass-plugin='+str(Path(kit['compiler_tools'])/'kop-bindings.so'),'-passes=ebpfos-complete-koperation-bindings,verify',unit,'-o',bound],env=dict(os.environ,EBPFOS_TYPE_BTF=str(target_btf)))
+        if q.returncode:provider.update(status='native',stage='instruction-bindings',reason=(q.stdout+q.stderr).decode(errors='replace')[:1000]);return
+        bound.replace(unit)
+    with ThreadPoolExecutor(max_workers=a.jobs)as pool:list(pool.map(align_provider,providers))
+    packed(a.work/'providers.json.gz',providers);providers={r['function']:r for r in providers};source_btf=a.source_btf or a.kernel_build/'vmlinux'
+    source_btf=target_btf
+    prepared=[]
+    with ThreadPoolExecutor(max_workers=a.jobs)as pool:
+        futures={pool.submit(prepare_one,row,a,tools,providers,authority,source_btf):row for row in originals if row['compiled']}
+        for future in as_completed(futures):
+            row=future.result();prepared.append(row);packed(a.out/'rows'/(str(row['id'])+'.json.gz'),row)
+            directory=a.work/'prepare'/str(row['id']);keep={Path(row[k])for k in ['object','fields']if k in row}
+            for artifact in directory.rglob('*'):
+                if not artifact.is_file()and not artifact.is_symlink():continue
+                if artifact.name=='component-final.bc'or artifact.suffix in {'.json','.tsv','.o'}:
+                    destination=a.out/'artifacts'/str(row['id'])/(str(artifact.relative_to(directory)).replace('/','__')+'.gz');destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(gzip.compress(artifact.read_bytes()))
+                if artifact not in keep:artifact.unlink()
+            if len(prepared)%100==0:print('entry preparations',len(prepared),'/',len(futures),flush=True)
+    packed(a.out/'prepared.json.gz',prepared);ready=[r for r in prepared if r['status']=='emitted'];outcomes=[]
+    if ready:
+        compiler=Path(kit['compiler_tools']);sdk=a.kernel_build.parent/'source';runtime=dict(sdk=str(sdk),libbpf=str(a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),authority=str(compiler/'field_authority.o'),authority_load=str(compiler/'field_authority_load.o'),source=str(a.framework/'experiments/rt-live'))
+        (a.work/'runtime-inputs.json').write_text(json.dumps(runtime));q=command(a.out/'scheduler-build',['clang-18','-static','-O2',a.framework/'experiments/rt-live/scheduler_load.c','-o',a.work/'scheduler-load']);q.check_returncode()
+        with ThreadPoolExecutor(max_workers=min(4,max(1,a.jobs//4)))as pool:
+            futures=[pool.submit(runtime_cut,ready[i:i+64],a,f'{i//64:04d}')for i in range(0,len(ready),64)]
+            for future in as_completed(futures):outcomes.extend(future.result())
+    result=finish(a,originals,prepared,outcomes)
+    return 0 if a.diagnostic or not result['runtime_unmeasured']else 2
+if __name__=='__main__':raise SystemExit(main())

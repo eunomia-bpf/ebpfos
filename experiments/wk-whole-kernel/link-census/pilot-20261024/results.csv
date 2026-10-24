@@ -1,0 +1,7 @@
+kind,metric,value,examples,source
+count,total,3,,/workspaces/repository/results/wk-link-census-20261024T054906Z/pilot-02/per-function.jsonl.gz
+count,compiled,3,,/workspaces/repository/results/wk-link-census-20261024T054906Z/pilot-02/per-function.jsonl.gz
+count,source_admitted,3,,/workspaces/repository/results/wk-link-census-20261024T054906Z/pilot-02/per-function.jsonl.gz
+count,entry_prepared,3,,/workspaces/repository/results/wk-link-census-20261024T054906Z/pilot-02/per-function.jsonl.gz
+count,verified_linked,3,,/workspaces/repository/results/wk-link-census-20261024T054906Z/pilot-02/per-function.jsonl.gz
+count,diagnostic,True,,/workspaces/repository/results/wk-link-census-20261024T054906Z/pilot-02/per-function.jsonl.gz

@@ -2144,3 +2144,8 @@ upstream partial-read trial,new_credit_ns,0,,read_zero,results/wk-native-zero-sc
 upstream partial-read trial,source_functions_running_in_place,2,,tty_termios_encode_baud_rate; read_zero,results/wk-native-zero-preflight-20261024-01/canonical-source-membership.json.gz
 upstream partial-read trial,verified_BPF_versions_running_in_place,0,,read_zero,results/wk-native-zero-suite-20261024-02
 upstream partial-read trial,canonical_source_id,18363,,read_zero,results/wk-native-zero-preflight-20261024-01/canonical-source-membership.json.gz
+whole-image link census,verified_eBPF_linked_prior_census,3707,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,verified_eBPF_census_date,2026-10-19,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,native_relinkable,unmeasured,V,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,current_compiler_link_census,running,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,interval_seconds,43200,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv

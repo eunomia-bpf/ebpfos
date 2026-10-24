@@ -1,0 +1,2 @@
+census_date,verified_ebpf_running,native_source,source,scope
+2026-10-19,3707,experiments/v-linking/native-generations-20261024/results.csv,experiments/wk-whole-kernel/linked-coverage/functions.csv,historical union of checked links across images; fresh whole-image rerun pending

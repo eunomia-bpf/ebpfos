@@ -1589,7 +1589,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         from kernel_comparison import publish as publish_comparison
         publish_comparison(args.compare_stock.resolve(), run, sys.modules[__name__])
     if not args.limit and (args.watch or args.publish): publish_status(run)
-    if not args.limit:
+    if not args.limit and not getattr(args, 'retain_build', False):
         from retention import prune
         for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}', flush=True)
     if CACHE is not None:
@@ -1597,7 +1597,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         print(f'incremental batch seconds {metrics["elapsed_seconds"]:.1f}; {metrics["operations"]}',flush=True)
         CACHE.close(True); CACHE.prune()
     print(f'complete {run}', flush=True)
-    shutil.rmtree(build)
+    if not getattr(args, 'retain_build', False): shutil.rmtree(build)
     return key
 
 
@@ -1879,6 +1879,7 @@ def main():
     p.add_argument('--guest-jobs', type=int, help='concurrent four-vCPU KVM guests (default: one per four host CPUs, capped by --jobs)')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
+    p.add_argument('--retain-build', action='store_true', help='retain this owned compiler build for the following whole-image link phase')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
     p.add_argument('--resume', type=Path, help='recover load preparation from a completed compilation checkpoint after a batch-driver repair')
