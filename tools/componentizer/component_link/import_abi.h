@@ -402,7 +402,8 @@ inline Function *adapt(Function &declaration,Function &provider) {
  if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
   return restorePacketArguments(declaration,provider);
  if(provider.hasFnAttribute("ebpfos.scalar-tail") &&
-    declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail"))
+    (declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
+     declaration.getCallingConv()!=provider.getCallingConv()))
   return repackPacketArguments(declaration,provider);
  if(!complete)return nullptr;
  if(auto *result=bindArgumentResult(declaration,provider))return result;

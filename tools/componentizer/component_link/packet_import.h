@@ -45,7 +45,6 @@ static bool packetCallingConvention(const Function &old,const Function &provider
     old.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
     !Triple(old.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
-    old.getFnAttribute("ebpfos.scalar-tail")==provider.getFnAttribute("ebpfos.scalar-tail") ||
     (!old.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail")) ||
     old.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs"))return false;
  for(auto *function:{&old,&provider}) {
@@ -300,7 +299,8 @@ static bool packetAddressSlots(const Function &provider,const PacketImport &layo
 }
 static Function *repackPacketArguments(Function &old,const Function &provider) {
  if(!provider.hasFnAttribute("ebpfos.scalar-tail") ||
-    old.getFnAttribute("ebpfos.scalar-tail")==provider.getFnAttribute("ebpfos.scalar-tail") ||
+    (old.getFnAttribute("ebpfos.scalar-tail")==provider.getFnAttribute("ebpfos.scalar-tail") &&
+     old.getCallingConv()==provider.getCallingConv()) ||
     old.getReturnType()!=provider.getReturnType() || provider.arg_size()>5 ||
     old.getParent()->getDataLayout().getPointerSizeInBits()!=64 ||
     old.getSection()==".ksyms" || old.hasFnAttribute(Attribute::AllocSize))return nullptr;

@@ -1,0 +1,77 @@
+check,value,unit,evidence
+_kstrtoull,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+kstrtoull,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+_parse_integer,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+_parse_integer_fixup_radix,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+kstrtoll,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+_parse_integer_limit,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+match_u64,compiled,closed_member_library;no_native_entry_offer,results/rt-integer-parsing-batches-20261021-01/functions.json.gz
+internal_member_definitions,18,private_definitions_across_seven_libraries;shared_data_linkage_preserved,results/rt-integer-parsing-batches-20261021-01/member-definitions.csv.gz
+initial_call_convention,1,compiler_refusal_before_guest;full_source_and_physical_types_matched,results/rt-integer-parsing-batches-20261021-01/pre-convention-wave-3/15390/component/provider-imports-0-0.log.gz
+missing_export_argument_layout,1,compiler_refusal_before_guest;existing_layout_retained_in_export_scope,results/rt-integer-parsing-batches-20261021-01/pre-export-wave-3/15390/component/provider-imports-0-0.log.gz
+overlapping_member_names,1,compiler_refusal_before_guest;imported_function_bodies_now_private,results/rt-integer-parsing-batches-20261021-01/pre-private-wave-4/15404/component/provider-imports-0-0.log.gz
+compiler_controls,22,host_controls_including_source_layout_and_argument_storage_refusals;not_KVM,results/rt-integer-parsing-batches-20261021-01/packet-controls-export/summary.json.gz
+compiler_host_return_state_pairs,1542,host_diagnostic_pairs;not_Linux_entry_execution,results/rt-integer-parsing-batches-20261021-01/packet-controls-export/summary.json.gz
+preparation-label-run_library_loads,14,L1_admissions_and_descriptor_closes;syscall_program_context;no_body_invocation,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-admissions.csv.gz
+preparation-label-run_member-_kstrtoull-204.verifier,1502,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_kstrtoull-204.verifier.gz
+preparation-label-run_member-_kstrtoull-337.verifier,1502,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_kstrtoull-337.verifier.gz
+preparation-label-run_member-_parse_integer-204.verifier,1310,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_parse_integer-204.verifier.gz
+preparation-label-run_member-_parse_integer-337.verifier,1310,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_parse_integer-337.verifier.gz
+preparation-label-run_member-_parse_integer_fixup_radix-204.verifier,133,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_parse_integer_fixup_radix-204.verifier.gz
+preparation-label-run_member-_parse_integer_fixup_radix-337.verifier,133,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_parse_integer_fixup_radix-337.verifier.gz
+preparation-label-run_member-_parse_integer_limit-204.verifier,1304,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_parse_integer_limit-204.verifier.gz
+preparation-label-run_member-_parse_integer_limit-337.verifier,1304,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-_parse_integer_limit-337.verifier.gz
+preparation-label-run_member-kstrtoll-204.verifier,3056,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-kstrtoll-204.verifier.gz
+preparation-label-run_member-kstrtoll-337.verifier,3056,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-kstrtoll-337.verifier.gz
+preparation-label-run_member-kstrtoull-204.verifier,1525,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-kstrtoull-204.verifier.gz
+preparation-label-run_member-kstrtoull-337.verifier,1525,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-kstrtoull-337.verifier.gz
+preparation-label-run_member-match_u64-204.verifier,2405,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-match_u64-204.verifier.gz
+preparation-label-run_member-match_u64-337.verifier,2405,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/member-match_u64-337.verifier.gz
+preparation-label-run_native_comparisons,7,separate_native_matching_files;libraries_not_invoked,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/differential.json.gz
+guest-checked_library_loads,14,L1_admissions_and_descriptor_closes;syscall_program_context;no_body_invocation,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-admissions.csv.gz
+guest-checked_member-_kstrtoull-194.verifier,1502,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_kstrtoull-194.verifier.gz
+guest-checked_member-_kstrtoull-330.verifier,1502,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_kstrtoull-330.verifier.gz
+guest-checked_member-_parse_integer-194.verifier,1310,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_parse_integer-194.verifier.gz
+guest-checked_member-_parse_integer-330.verifier,1310,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_parse_integer-330.verifier.gz
+guest-checked_member-_parse_integer_fixup_radix-194.verifier,133,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_parse_integer_fixup_radix-194.verifier.gz
+guest-checked_member-_parse_integer_fixup_radix-330.verifier,133,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_parse_integer_fixup_radix-330.verifier.gz
+guest-checked_member-_parse_integer_limit-194.verifier,1304,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_parse_integer_limit-194.verifier.gz
+guest-checked_member-_parse_integer_limit-330.verifier,1304,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-_parse_integer_limit-330.verifier.gz
+guest-checked_member-kstrtoll-194.verifier,3056,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-kstrtoll-194.verifier.gz
+guest-checked_member-kstrtoll-330.verifier,3056,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-kstrtoll-330.verifier.gz
+guest-checked_member-kstrtoull-194.verifier,1525,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-kstrtoull-194.verifier.gz
+guest-checked_member-kstrtoull-330.verifier,1525,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-kstrtoull-330.verifier.gz
+guest-checked_member-match_u64-194.verifier,2405,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-match_u64-194.verifier.gz
+guest-checked_member-match_u64-330.verifier,2405,L1_processed_instructions;unchanged_1000000_limit,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/member-match_u64-330.verifier.gz
+guest-checked_native_comparisons,7,separate_native_matching_files;libraries_not_invoked,results/rt-integer-parsing-batches-20261021-01/guest-checked/differential.json.gz
+initial_native_fixture,1,native_boot_only;zero_length_oom_score_adj_write_returns_EINVAL;compiled_arm_not_launched,results/rt-integer-parsing-batches-20261021-01/initial-native-rejection/native/launch.rc.gz
+initial_catalog_label,1,incorrect_radix_refusal_label_corrected_from_actual_compiler_output;library_admissions_unchanged,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled/session-0/commands.jsonl.gz
+command_0_link,2,active_framework_bindings,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,2,active_framework_bindings,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_framework_bindings,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,2,active_framework_bindings,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_framework_bindings,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+_kstrtoull,0,unpublished;native-entry: no_entry_trace_site,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+kstrtoull,0,unpublished;native-entry: no_entry_trace_site,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+_parse_integer,0,unpublished;native-entry: no_entry_trace_site,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+_parse_integer_fixup_radix,0,unpublished;native-entry: replacement_result_not_scalar_or_void,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+kstrtoll,0,unpublished;native-entry: no_entry_trace_site,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+_parse_integer_limit,0,unpublished;native-entry: no_entry_trace_site,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+match_u64,0,unpublished;native-entry: no_entry_trace_site,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+integer_state_cases,64,per_execution;43_inputs_and_141_checks;radix_sign_range_truncation_embedded_NUL;failed_writes_preserve_state;originals_restored,results/rt-integer-parsing-batches-20261021-01/guest-checked/native/console.csv.gz
+maps_first,192,native_matching_cases,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+__x64_sys_geteuid,771,actual_preexisting_UID_export_calls,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_preexisting_UID_export_calls,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+closed_framework_descriptors,2,preexisting_UID_components,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-integer-parsing-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boot,1,initial-native-rejection_native,results/rt-integer-parsing-batches-20261021-01/initial-native-rejection/native-command.json.gz
+kvm_boot,1,preparation-label-run_native,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/native-command.json.gz
+kvm_boot,1,preparation-label-run_compiled,results/rt-integer-parsing-batches-20261021-01/preparation-label-run/compiled-command.json.gz
+kvm_boot,1,guest-checked_native,results/rt-integer-parsing-batches-20261021-01/guest-checked/native-command.json.gz
+kvm_boot,1,guest-checked_compiled,results/rt-integer-parsing-batches-20261021-01/guest-checked/compiled-command.json.gz
+final_run_kvm_boots,2,separate_native_and_compiled_boots,results/rt-integer-parsing-batches-20261021-01/guest-checked/differential.json.gz
+all_recorded_kvm_boots,5,one_initial_native_boot_and_two_native_compiled_pairs,results/rt-integer-parsing-batches-20261021-01/guest-checked/differential.json.gz

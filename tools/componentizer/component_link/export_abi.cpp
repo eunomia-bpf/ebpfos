@@ -63,6 +63,8 @@ int main(int argc,char **argv)
    }
    entry->setMetadata("ebpfos.source.value-abi",MDNode::get(context,publicType(cast<DISubroutineType>(signature->getOperand(0)))));
   }
+  if(auto *transport=body->getMetadata("ebpfos.source.transport-abi"))
+   entry->setMetadata("ebpfos.source.transport-abi",transport);
   // The export retains the same physical formals and constant-specialized
   // implementation. Keep its original-formal mapping for checked imports;
   // source type equality alone cannot distinguish two specializations.
@@ -88,6 +90,19 @@ int main(int argc,char **argv)
    parameters.push_back(variable);
    debug.insertDbgValueIntrinsic(&argument,variable,debug.createExpression(),
      DILocation::get(context,source->getLine(),0,scope),builder.GetInsertBlock());
+  }
+  // The physical packet formal can be void*. Its retained representation
+  // describes which words carry addresses, and is needed at another checked
+  // compiled import. Keep that existing type in the new export's scope.
+  for(auto *node:source->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node)){
+   if(variable->getScope()!=source)continue;
+   auto *pointer=dyn_cast_or_null<DIDerivedType>(variable->getType());
+   auto *record=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type?
+    dyn_cast_or_null<DICompositeType>(pointer->getBaseType()):nullptr;
+   if(!record || !record->getName().starts_with("__ebpfos_scalar_tail_"))continue;
+   parameters.push_back(DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
+    variable->getLine(),variable->getType(),variable->getArg(),variable->getFlags(),
+    variable->getAlignInBits(),variable->getAnnotations()));
   }
   scope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
   auto *call=builder.CreateCall(body,arguments);call->setCallingConv(body->getCallingConv());

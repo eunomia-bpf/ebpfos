@@ -182,7 +182,9 @@ int main(int argc,char **argv)
   // Equal opaque-pointer register lists do not imply equal argument roles.
   // Reuse the ordinary unit linker's proof of private packet reconstruction
   // before LLVM coalesces the declaration with the real provider definition.
-  bool packet=candidate->getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail");
+  bool packet=candidate->getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
+      (candidate->hasFnAttribute("ebpfos.scalar-tail") && provider.hasFnAttribute("ebpfos.scalar-tail") &&
+       candidate->getCallingConv()!=provider.getCallingConv());
   if(packet) {
    candidate=adapt(*candidate,provider);
    if(!candidate){errs()<<"incompatible compiled packet transport: "<<provider.getName()<<'\n';return 1;}

@@ -27,6 +27,7 @@ def main():
     p.add_argument('--component-linker',type=Path,help='join complete compiler units with the standard source argument and memory checks')
     p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
     p.add_argument('--provider-manifest',type=Path,help='resolve needed compiled definitions from existing emitted artifacts')
+    p.add_argument('--private-providers',action='store_true',help='keep imported function bodies local to this component, preserving shared data')
     p.add_argument('--compiled-imports',type=Path,help='check and resolve source C imports before joining provider definitions')
     p.add_argument('--body-only',action='store_true',help='compile callable bodies without requiring a replaceable native entry')
     p.add_argument('--entry-abi',type=Path)
@@ -135,7 +136,8 @@ def main():
                 if not a.compiled_imports:
                     raise ValueError('needed compiled providers require compiled-imports to check argument transport')
                 checked=w/('provider-imports'+suffix+'-'+ordinal+'.bc')
-                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),'--replace-native','--link',source,checked,*[providers[name]['ir']for name in needed]])
+                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),'--replace-native',
+                    '--source-closure'if a.private_providers else '--link',source,checked,*[providers[name]['ir']for name in needed]])
                 library=checked
                 imported.update({name:providers[name]for name in needed})
             (o/('providers'+suffix+'.json.gz')).write_bytes(gzip.compress(json.dumps(imported).encode()))
