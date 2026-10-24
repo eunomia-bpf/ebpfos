@@ -1,0 +1,15 @@
+metric,count
+image_functions,20965
+source_units_blocked,6047
+source_units_prepared,14918
+units_with_inline_copies,2782
+maximum_unit_symbols,894
+blocked_members_discarded_text,2698
+blocked_members_missing_entry,6292
+inline_ranges,154893
+unresolved_native_ranges,0
+ir_instructions_without_location,57392
+inline_only_source_units,0
+host_controls_passed,7
+kvm_runs,0
+newly_relinked_functions,0

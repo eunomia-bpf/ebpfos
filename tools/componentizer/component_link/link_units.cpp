@@ -1,0 +1,185 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Source declarations and their surviving native copies, without BPF admission.
+#include "native_entry_slots.h"
+#include <llvm/DebugInfo/DWARF/DWARFContext.h>
+#include <llvm/DebugInfo/DWARF/DWARFDie.h>
+#include <llvm/IR/DebugInfoMetadata.h>
+#include <llvm/IR/InstIterator.h>
+#include <llvm/IR/IntrinsicInst.h>
+#include <llvm/IR/Module.h>
+#include <llvm/IRReader/IRReader.h>
+#include <llvm/Object/ELFObjectFile.h>
+#include <llvm/Object/ObjectFile.h>
+#include <llvm/Support/JSON.h>
+#include <llvm/Support/Path.h>
+#include <llvm/Support/SourceMgr.h>
+#include <llvm/Support/raw_ostream.h>
+#include <functional>
+#include <map>
+#include <set>
+#include <tuple>
+using namespace llvm;
+using namespace llvm::object;
+using namespace ebpfos::component_link;
+using Source = std::tuple<std::string, unsigned, std::string>;
+static std::string path(StringRef directory, StringRef filename) {
+ SmallString<256> result;
+ if (!sys::path::is_absolute(filename)) result = directory;
+ sys::path::append(result, filename);sys::path::remove_dots(result, true);
+ return result.str().str();
+}
+static Source source(const DISubprogram *scope) {
+ if (!scope || !scope->getFile()) return {};
+ return {path(scope->getFile()->getDirectory(),scope->getFile()->getFilename()),
+  scope->getLine(),scope->getName().str()};
+}
+static Source source(DWARFDie die) {
+ // decl_file indexes belong to the declaration's CU, not the inline DIE's
+ // CU. Resolve the origin before reading its file table (including LTO CUs).
+ std::set<uint64_t> visited;
+ while(visited.insert(die.getOffset()).second){
+  auto origin=die.getAttributeValueAsReferencedDie(dwarf::DW_AT_abstract_origin);
+  if(!origin)origin=die.getAttributeValueAsReferencedDie(dwarf::DW_AT_specification);
+  if(!origin)break;
+  die=origin;
+ }
+ const char *name=die.getShortName();
+ return {path("",die.getDeclFile(DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath)),
+  unsigned(die.getDeclLine()),name?name:""};
+}
+static bool known(const Source &s) {
+ return !std::get<0>(s).empty() && std::get<1>(s) && !std::get<2>(s).empty();
+}
+static json::Array strings(const std::set<std::string> &values) {
+ json::Array out;for (auto &value:values)out.push_back(value);return out;
+}
+struct Native {std::string name,section;uint64_t address,size;};
+int main(int argc,char **argv) {
+ if(argc!=3){errs()<<"usage: link-units SOURCE.bc VMLINUX\n";return 2;}
+ LLVMContext context;SMDiagnostic diagnostic;
+ auto module=parseIRFile(argv[1],diagnostic,context);
+ if(!module){diagnostic.print(argv[0],errs());return 1;}
+ auto binary=ObjectFile::createObjectFile(argv[2]);
+ if(!binary){errs()<<toString(binary.takeError());return 1;}
+ ObjectFile &image=*binary->getBinary();
+ if(!image.isLittleEndian()||image.getBytesInAddress()!=8){errs()<<"requires a 64-bit little-endian image\n";return 1;}
+ auto *elf=dyn_cast<ELFObjectFileBase>(&image);
+ if(!elf||elf->getEType()!=ELF::ET_EXEC){errs()<<"requires a linked executable ELF\n";return 1;}
+ std::map<std::string,std::vector<NativeEntryGlobal>> globals;
+ std::vector<Native> natives;
+ for(auto &symbol:image.symbols()) {
+  auto name=symbol.getName();auto address=symbol.getAddress();auto type=symbol.getType();
+  auto section=symbol.getSection();
+  if(!name||!address||!type||!section){errs()<<"unreadable ELF symbol\n";return 1;}
+  if(*section==image.section_end()||!*address)continue;
+  auto sectionName=(*section)->getName();if(!sectionName)return 1;
+  // ELF symbol sizes include cold partitions and aliases, unlike BTF names.
+  uint64_t size=ELFSymbolRef(symbol).getSize();
+  globals[name->str()].push_back({*address,size});
+  if(*type==SymbolRef::ST_Function && (*section)->isText())
+   natives.push_back({name->str(),sectionName->str(),*address,size});
+ }
+ auto read=[&](uint64_t address,void *out,uint64_t size,NativeEntryRegion region) {
+  for(auto &section:image.sections()) {
+   if(section.isText()!=(region==NativeEntryRegion::Text))continue;
+   uint64_t begin=section.getAddress(),length=section.getSize();
+   if(address<begin||address-begin>length||size>length-(address-begin))continue;
+   auto contents=section.getContents();if(!contents)return false;
+   if(out)memcpy(out,contents->data()+(address-begin),size);return true;
+  }return false;
+ };
+ std::set<uint64_t> reservations;
+ try{reservations=reservedNativeEntries(globals,read);}
+ catch(const std::exception &e){errs()<<e.what()<<'\n';return 1;}
+ std::set<uint64_t> ftrace;
+ auto begin=globals.find("__start_mcount_loc"),end=globals.find("__stop_mcount_loc");
+ if(begin!=globals.end()&&end!=globals.end()&&begin->second.size()==1&&end->second.size()==1){
+  uint64_t first=begin->second[0].address,last=end->second[0].address;
+  if(last<first||(last-first)%8){errs()<<"invalid ftrace extent\n";return 1;}
+  for(uint64_t at=first;at<last;at+=8){uint64_t value;
+   if(!read(at,&value,8,NativeEntryRegion::Constant))return 1;ftrace.insert(value);}
+ }
+ std::map<Source,std::set<std::string>> copies,definitions;
+ std::map<std::string,std::set<std::string>> symbols;
+ std::map<uint64_t,std::set<std::string>> addresses;
+ for(auto &n:natives){symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);}
+ uint64_t inlineDies=0,unresolvedRanges=0;
+ auto dwarf=DWARFContext::create(image);
+ std::function<void(DWARFDie,const std::set<std::string>&)> visit;
+ visit=[&](DWARFDie die,const std::set<std::string> &parent) {
+  auto owners=parent;
+  bool function=die.getTag()==dwarf::DW_TAG_subprogram;
+  bool inlined=die.getTag()==dwarf::DW_TAG_inlined_subroutine;
+  if(function||inlined) {
+   auto ranges=die.getAddressRanges();
+   if(!ranges){errs()<<toString(ranges.takeError());exit(1);}
+   if(function){
+    owners.clear();
+    for(auto &range:*ranges){
+     if(range.LowPC==range.HighPC)continue;
+     auto found=addresses.find(range.LowPC);
+     if(found==addresses.end()){
+      // A split range can begin inside its owner's symbol.
+      for(auto &n:natives)if(n.size&&n.address<=range.LowPC&&range.LowPC-n.address<n.size)owners.insert(n.name);
+     }else owners.insert(found->second.begin(),found->second.end());
+    }
+   }
+   Source key=source(die);
+   if(!ranges->empty()){
+    if(owners.empty())++unresolvedRanges;
+    if(known(key)){
+     copies[key].insert(owners.begin(),owners.end());
+     if(function)definitions[key].insert(owners.begin(),owners.end());
+    }
+    if(inlined)++inlineDies;
+   }
+  }
+  for(auto child:die.children())visit(child,owners);
+ };
+ for(auto &unit:dwarf->compile_units())visit(unit->getUnitDIE(false),{});
+ // LLVM identities join declarations, never guessed numeric symbol suffixes.
+ // Include IR provenance as well: later native optimization may elide ranges.
+ std::map<std::string,Source> roots;
+ for(auto &f:*module)if(!f.isDeclaration()){
+  roots[f.getName().str()]=source(f.getSubprogram());
+  if(symbols.count(f.getName().str())){
+   copies[roots[f.getName().str()]].insert(f.getName().str());
+   definitions[roots[f.getName().str()]].insert(f.getName().str());
+  }
+ }
+ uint64_t missingLocations=0;
+ for(auto &f:*module)if(!f.isDeclaration()){
+  for(auto &instruction:instructions(f)){
+   if(isa<DbgInfoIntrinsic>(instruction))continue;
+   auto *location=instruction.getDebugLoc().get();if(!location)++missingLocations;
+   while(location&&location->getInlinedAt()){
+    Source key=source(location->getScope()->getSubprogram());
+    if(known(key)){
+     auto &owner=definitions[roots[f.getName().str()]];
+     copies[key].insert(owner.begin(),owner.end());
+    }
+    location=location->getInlinedAt();
+   }
+  }
+ }
+ json::Array entries;
+ for(auto &n:natives){
+  std::string kind="missing_entry";uint64_t site=0;
+  if(n.section==".init.text"||n.section==".exit.text")kind="discarded_text";
+  else if(reservations.count(n.address+4)){site=n.address+4;kind="reserved_instruction";}
+  else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
+  entries.push_back(json::Object{{"symbol",n.name},{"address",int64_t(n.address)},
+   {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}});
+ }
+ json::Array functions;
+ for(auto &[name,key]:roots){
+  functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
+   {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
+   {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])}});
+ }
+ outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},
+  {"functions",std::move(functions)},{"entries",std::move(entries)},
+  {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
+  {"ir_instructions_without_location",int64_t(missingLocations)},
+  {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}}));
+}

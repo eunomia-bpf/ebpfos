@@ -1,0 +1,113 @@
+"""Prepare source link units independently of a version's trust tier.
+
+The compiler reader joins source declarations to emitted definitions and inline
+copies. A unit is directional: changing a helper needs every body containing
+that helper, but does not change unrelated helpers in those bodies.
+"""
+import argparse
+import csv
+import gzip
+import json
+import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+def read(path):
+    data = Path(path).read_bytes()
+    return json.loads(gzip.decompress(data) if str(path).endswith('.gz') else data)
+
+
+def write(path, value):
+    Path(path).write_bytes(gzip.compress(json.dumps(value).encode()))
+
+
+def units(inventory):
+    entries = defaultdict(list)
+    for entry in inventory['entries']:
+        entries[entry['symbol']].append(entry)
+    result = []
+    names = set()
+    for function in inventory['functions']:
+        name = function['function']
+        if name in names:
+            raise ValueError('duplicate image function: ' + name)
+        names.add(name)
+        copies = sorted(set(function['native_copies']))
+        failures = []
+        if not function['file'] or not function['line'] or not function['source_name']:
+            failures.append(dict(symbol=name, reason='missing_source_declaration'))
+        if not copies:
+            failures.append(dict(symbol=name, reason='no_surviving_native_copy'))
+        for symbol in copies:
+            candidates = entries[symbol]
+            if len(candidates) != 1:
+                failures.append(dict(symbol=symbol, reason='ambiguous_native_symbol' if candidates else 'missing_native_symbol'))
+            elif candidates[0]['entry_kind'] not in ['ftrace', 'reserved_instruction']:
+                failures.append(dict(symbol=symbol, reason=candidates[0]['entry_kind']))
+        result.append(dict(function, symbols=copies, refusals=failures,
+                           status='blocked' if failures else 'prepared'))
+    return result
+
+
+def transaction(prepared, names):
+    """Union complete source units before any binding is opened or modified."""
+    by_name = {row['function']: row for row in prepared}
+    requested = sorted(set(names))
+    symbols = set()
+    refused = []
+    for name in requested:
+        row = by_name.get(name)
+        if row is None:
+            refused.append(dict(function=name, reason='unknown_source_function'))
+        elif row['refusals']:
+            refused.extend(dict(function=name, **failure) for failure in row['refusals'])
+        else:
+            symbols.update(row['symbols'])
+    # No partially prepared selection escapes to a caller on failure.
+    return dict(functions=requested, symbols=[] if refused else sorted(symbols),
+                refusals=refused, status='blocked' if refused else 'prepared')
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reader', type=Path, required=True)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--image', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--functions', type=Path)
+    args = parser.parse_args(arguments)
+    args.out.mkdir(parents=True, exist_ok=True)
+    command = [str(p.resolve()) for p in [args.reader, args.source, args.image]]
+    (args.out/'command.json').write_text(json.dumps(command)+'\n')
+    process = subprocess.run(command, capture_output=True)
+    (args.out/'reader.log').write_bytes(process.stderr)
+    if process.returncode:
+        raise RuntimeError('source link-unit reader failed: ' + str(process.returncode))
+    inventory = json.loads(process.stdout)
+    write(args.out/'inventory.json.gz', inventory)
+    prepared = units(inventory)
+    write(args.out/'units.json.gz', prepared)
+    selected = (args.functions.read_text().splitlines() if args.functions else
+                [row['function'] for row in prepared])
+    write(args.out/'transaction.json.gz', transaction(prepared, selected))
+    counts = Counter(row['status'] for row in prepared)
+    failures = Counter(reason['reason'] for row in prepared for reason in row['refusals'])
+    with (args.out/'coverage.csv').open('w') as output:
+        writer = csv.writer(output, lineterminator='\n')
+        writer.writerow(['metric', 'count'])
+        writer.writerow(['image_functions', len(prepared)])
+        for name, count in sorted(counts.items()):
+            writer.writerow(['source_units_' + name, count])
+        writer.writerow(['units_with_inline_copies', sum(set(row['symbols']) - set(row['native_definitions']) != set() for row in prepared)])
+        writer.writerow(['maximum_unit_symbols', max((len(row['symbols']) for row in prepared), default=0)])
+        for name, count in sorted(failures.items()):
+            writer.writerow(['blocked_members_' + name, count])
+        for name in ['inline_ranges', 'unresolved_native_ranges', 'ir_instructions_without_location']:
+            writer.writerow([name, inventory[name]])
+    print(json.dumps(dict(functions=len(prepared), source_units=dict(counts),
+                          scope='preparation only; no execution or relinkability claim')))
+
+
+if __name__ == '__main__':
+    main()
