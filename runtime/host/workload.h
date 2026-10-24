@@ -62,7 +62,8 @@ class RtLinkWorkload {
   std::ofstream lifecycle(directory+"/workload-lifecycle.csv",std::ios::app);
   auto record=[&](const char *event,pid_t pid,int value,int error){lifecycle<<event<<','<<pid<<','<<value<<','<<error<<'\n';lifecycle.flush();};
   record("leader-reaped",child,status,waited==child?0:errno);
-  auto drain=rt_workload_drain(child,waited!=child||!WIFEXITED(status)||WEXITSTATUS(status),record);
+  // A failed leader is still normal completion: its descendants may finish work.
+  auto drain=rt_workload_drain(child,terminate||waited!=child,record);
   unsigned released=0;
   if(drain.complete){released=offer_pins.size();for(int fd:offer_pins)::close(fd);offer_pins.clear();}
   bool ok=waited==child&&WIFEXITED(status)&&!WEXITSTATUS(status)&&drain.complete&&!drain.failed;
