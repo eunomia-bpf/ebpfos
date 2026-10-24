@@ -180,6 +180,8 @@ def run_plan(arguments):
         if job.get('scope','global')not in ['global','task']:raise ValueError('scope must be global or task')
     from runtime.catalogs import stage_sessions
     stage_sessions(sessions,base,work,files)
+    from runtime.nested_sessions import stage_nested_sessions
+    stage_nested_sessions(plan,files,out)
     has_oracle=any('native_stdout'in json.loads(line)for i in range(len(sessions))for line in (work/f'commands-{i}.jsonl').read_text().splitlines()if line.strip())
     for i in range(len(sessions)):
         packed(out/f'session-{i}-requests.jsonl.gz',(work/f'commands-{i}.jsonl').read_bytes())
@@ -249,6 +251,8 @@ def check_plan(plan,out):
             for key,value in rule.items():
                 got=len(row.get('active',[]))if key=='active_count'else row.get(key)
                 if got!=value:raise RuntimeError(f'session {i} command {index}: {key}={got}, expected {value}')
+    from runtime.nested_sessions import check_nested_sessions
+    check_nested_sessions(plan,out)
     comparisons=[]
     for item in plan.get('compare',[]):
         def payload(arm,key):return gzip.decompress((out/arm/(item[key]+'.gz')).read_bytes())
