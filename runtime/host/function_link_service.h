@@ -72,7 +72,9 @@ class RtFunctionLinkService {
    rc=request(j->manager,r,journal,"original-"+m.source.name);
    if(!rc)rc=r.probe_result;
    if(!rc){m.source.before[0]=r.probe_first;m.source.before[1]=r.probe_second;}}
-  if(rc){r.operation=3;request(j->manager,r,journal,"refused-close-"+m.source.name);close(j->manager);return rc;}
+  // A cold refusal can return before acquiring an entry descriptor. Release
+  // only an acquired entry; the loaded manager still needs its own cleanup.
+  if(rc){if(r.descriptor>=0){r.operation=3;request(j->manager,r,journal,"refused-close-"+m.source.name);}close(j->manager);return rc;}
   j->source.before[0]=m.source.before[0];j->source.before[1]=m.source.before[1];
   if(!m.current)m.current=j.get();m.journals.push_back(std::move(j));return 0;
  }
