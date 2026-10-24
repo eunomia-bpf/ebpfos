@@ -157,8 +157,11 @@ profile. Authority is published last, after its associated metadata, so an
 interrupted export cannot look complete. None of these records enables reads.
 
 The current annotation harvester retains exact `__percpu` and `__rcu` type tags
-on the field pointer’s immediate pointee. It excludes qualifiers beyond another
-pointer indirection instead of flattening their meaning onto the outer field.
+on the field pointer’s immediate pointee, including array elements sharing one
+declaring field. Array dimensions before the pointer preserve that obligation;
+a pointer to an array does not inherit its elements' qualifiers. Flexible-array
+element tags grant no extent. It excludes qualifiers beyond another pointer
+indirection instead of flattening their meaning onto the outer field.
 An image `nonnull` store contract is source3, rather than a Linux source fact.
 The one existing current-task contract remains checked by L1 and by compiler
 initializer binding. Counted-array and lock-assertion extraction remain open.

@@ -46,6 +46,13 @@ public:
         else if(name=="nonnull")
           add(root,offset,"nonnull",3,writes,unknown,false,"image_store_obligation");
         type=node->type;
+      } else if(btf_is_array(node)) {
+        // Every element shares this declaring field's qualifier obligation.
+        // Arrays reached through a pointer belong to its pointee instead;
+        // do not flatten their element qualifiers onto the outer pointer.
+        // The element count supplies no extent or initialized-phase proof.
+        if(pointers)return;
+        type=btf_array(node)->type;
       } else if(btf_is_ptr(node)) {
         // A qualifier on a pointer cell's own pointee is a different field
         // contract from one two or more indirections away. Do not flatten it.
