@@ -286,8 +286,17 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
 // still exclude writes through the cursor, atomics, escapes and unknown calls.
 inline bool checkedReadAddressRepresentation(Value &root) {
   auto *value=dyn_cast<Instruction>(&root);
-  if(!value || !loadedReadAddress(root))return false;
+  if(!value)return false;
+  // A derived cursor may be saved after its last read. Close every loaded
+  // origin's entire use graph, including sibling uses, rather than requiring
+  // another read of the saved suffix. The origin walk still excludes incoming
+  // pointers, non-NULL fabricated arms, integer reconstruction and atomics.
   SmallVector<LoadInst *,8> reads;
+  if(loadedPointerRepresentation(root,[&](LoadInst &origin) {
+        return chainReads(origin,*value->getFunction(),reads,true);
+      }))return true;
+  reads.clear();
+  if(!loadedReadAddress(root))return false;
   return chainReads(root,*value->getFunction(),reads,true);
 }
 

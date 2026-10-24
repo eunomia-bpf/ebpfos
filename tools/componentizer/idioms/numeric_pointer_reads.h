@@ -104,7 +104,8 @@ static inline bool numericPointerRead(llvm::Value &root) {
 // loads. The existing read lowering returns those bits as scalar integers.
 // Derived addresses retain their original arithmetic and comparisons, without
 // acquiring a pointer capability. Actual incoming pointers remain excluded.
-inline bool loadedPointerRepresentation(llvm::Value &root) {
+template<class LoadedUse>
+inline bool loadedPointerRepresentation(llvm::Value &root,LoadedUse loadedUse) {
   using namespace llvm;
   SmallVector<Value *,8> pending{&root};SmallPtrSet<Value *,16> seen;
   bool loaded=false;
@@ -112,7 +113,7 @@ inline bool loadedPointerRepresentation(llvm::Value &root) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
     if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return false;
     if(auto *load=dyn_cast<LoadInst>(value)) {
-      if(load->isAtomic() || !numericPointerRead(*load))return false;
+      if(load->isAtomic() || !loadedUse(*load))return false;
       loaded=true;continue;
     }
     if(isa<ConstantPointerNull>(value))continue;
@@ -136,6 +137,11 @@ inline bool loadedPointerRepresentation(llvm::Value &root) {
     return false; // Incoming capabilities, arbitrary integers and escapes.
   }
   return loaded;
+}
+inline bool loadedPointerRepresentation(llvm::Value &root) {
+  return loadedPointerRepresentation(root,[](llvm::LoadInst &load) {
+    return numericPointerRead(load);
+  });
 }
 // A source pointer argument used solely for comparisons and full-slot address
 // observations supplies representation bits, not a consumed reference. Every
