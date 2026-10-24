@@ -1,0 +1,155 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3233,3234,,measurement-summary.json
+baseline_refresh,closure_complete,3233,3233,,
+whole_image,named,3399,3400,,measurement-summary.json
+baseline_refresh,named,3399,3399,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions",
+compiler_rule,,,,"Unsigned remaining -= umin(remaining, nonzero chunk), continuing only while the result is nonzero, strictly decreases remaining on each backedge. Existing width-derived iterators retain all source exits and effects; no guessed caps or verifier changes.",
+before_closed_source_frontier,R invalid mem access 'scalar',,167,,frontier-before.csv
+before_closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,,frontier-before.csv
+before_closed_source_frontier,no recorded diagnostic (unknown),,136,,frontier-before.csv
+before_closed_source_frontier,infinite loop detected at insn N,,107,,frontier-before.csv
+before_closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,72,,frontier-before.csv
+before_closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,frontier-before.csv
+before_closed_source_frontier,The sequence of N jumps is too complex.,,65,,frontier-before.csv
+before_closed_source_frontier,R invalid mem access 'mem_or_null',,55,,frontier-before.csv
+before_closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,,frontier-before.csv
+before_closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,frontier-before.csv
+before_closed_source_frontier,R type=scalar expected=fp,,30,,frontier-before.csv
+before_closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,frontier-before.csv
+before_closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,frontier-before.csv
+before_closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,frontier-before.csv
+before_closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,frontier-before.csv
+before_closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,frontier-before.csv
+before_closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,frontier-before.csv
+before_closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,frontier-before.csv
+before_closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,frontier-before.csv
+before_closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,10,,frontier-before.csv
+census,units_read,,15341,Read-only C++ LLVM IR census,
+decreasing_source_loop,acpi_table_upgrade,,64,unit=15878 header=,census-events.json
+decreasing_source_loop,acpi_ex_system_do_stall,,32,unit=16702 header=.preheader,census-events.json
+decreasing_source_loop,seq_buf_putmem_hex,,32,unit=20706 header=,census-events.json
+decreasing_source_loop,show_stat,,32,unit=14699 header=,census-events.json
+decreasing_source_loop,show_stat,,32,unit=14699 header=,census-events.json
+decreasing_source_loop,zlib_adler32,,32,unit=15535 header=.preheader4,census-events.json
+decreasing_source_loop,copy_from_early_mem,,64,unit=12740 header=.preheader,census-events.json
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,admitted,admitted,,after/verdicts.json
+paired_root,acpi_ex_system_do_stall,bpf_natural_spills vsnprintf slots=2,bpf_natural_spills vsnprintf slots=2,,after/verdicts.json
+paired_root,acpi_fwnode_device_dma_supported,admitted,admitted,,after/verdicts.json
+paired_root,acpi_fwnode_device_get_dma_attr,admitted,admitted,,after/verdicts.json
+paired_root,acpi_fwnode_device_is_available,admitted,admitted,,after/verdicts.json
+paired_root,acpi_fwnode_get_parent,admitted,admitted,,after/verdicts.json
+paired_root,acpi_node_get_parent,admitted,admitted,,after/verdicts.json
+paired_root,acpi_processor_init_invariance_cppc,admitted,admitted,,after/verdicts.json
+paired_root,acpi_table_upgrade,component unit duplicate state needs binding: e820_table,component unit duplicate state needs binding: e820_table,,after/verdicts.json
+paired_root,amd_pstate_init_boost_support,admitted,admitted,,after/verdicts.json
+paired_root,amd_pstate_init_floor_perf,admitted,admitted,,after/verdicts.json
+paired_root,ap_init_aperfmperf,admitted,admitted,,after/verdicts.json
+paired_root,bp_init_aperfmperf,admitted,admitted,,after/verdicts.json
+paired_root,cet_disable,admitted,admitted,,after/verdicts.json
+paired_root,copy_from_early_mem,libbpf: failed to find BTF for extern 'early_iounmap' [17] section: -2,libbpf: failed to find BTF for extern 'early_iounmap' [17] section: -2,,after/verdicts.json
+paired_root,cpu_cache_invalidate_memregion,admitted,admitted,,after/verdicts.json
+paired_root,dev_is_pnp,admitted,admitted,,after/verdicts.json
+paired_root,device_match_acpi_dev,admitted,admitted,,after/verdicts.json
+paired_root,device_match_acpi_handle,admitted,admitted,,after/verdicts.json
+paired_root,emit_spectre_bhb_barrier,admitted,admitted,,after/verdicts.json
+paired_root,emulate_vsyscall_gp,admitted,admitted,,after/verdicts.json
+paired_root,handle_xfd_event,admitted,admitted,,after/verdicts.json
+paired_root,hpet_is_pc10_damaged,admitted,admitted,,after/verdicts.json
+paired_root,hwp_get_cpu_scaling,admitted,admitted,,after/verdicts.json
+paired_root,ibt_restore,admitted,admitted,,after/verdicts.json
+paired_root,ibt_save,admitted,admitted,,after/verdicts.json
+paired_root,intel_pstate_disable_hwp_interrupt,admitted,admitted,,after/verdicts.json
+paired_root,is_acpi_data_node,admitted,admitted,,after/verdicts.json
+paired_root,is_acpi_device_node,admitted,admitted,,after/verdicts.json
+paired_root,mm_free_global_asid,admitted,admitted,,after/verdicts.json
+paired_root,mnt_ns_from_dentry,admitted,admitted,,after/verdicts.json
+paired_root,mnt_ns_loop,admitted,admitted,,after/verdicts.json
+paired_root,post_init_entity_util_avg,admitted,admitted,,after/verdicts.json
+paired_root,seq_buf_putmem_hex,R9 invalid mem access 'trusted_ptr_or_null_',R9 invalid mem access 'trusted_ptr_or_null_',,after/verdicts.json
+paired_root,show_stat,component unit duplicate state needs binding: __per_cpu_offset,component unit duplicate state needs binding: __per_cpu_offset,,after/verdicts.json
+paired_root,splice_balance_callbacks,admitted,admitted,,after/verdicts.json
+paired_root,trace_ctx_hex,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,,after/verdicts.json
+paired_root,trace_ctxwake_hex,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,trace_fn_hex,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,trace_seq_putmem_hex,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,trace_wake_hex,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,,after/verdicts.json
+paired_root,tsx_dev_mode_disable,admitted,admitted,,after/verdicts.json
+paired_root,uevent_filter,admitted,admitted,,after/verdicts.json
+paired_root,x86_virt_spec_ctrl,admitted,admitted,,after/verdicts.json
+paired_root,zlib_adler32,infinite loop detected at insn 250,admitted,,after/verdicts.json
+paired_root,zlib_inflate,R8 cannot write into rdonly_untrusted_mem,R8 cannot write into rdonly_untrusted_mem,,after/verdicts.json
+paired_root,zlib_inflateIncomp,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_relinks,,,47,44 loadable objects per arm; two component-link and one linked-codegen refusals retained,
+fresh_kvm_loads,before,,1,Other verdicts reused only for identical ELF and field authority,verify.log
+paired_first_stop,admitted,,34,before,
+paired_first_stop,other,,7,before,
+paired_first_stop,unresolved_symbol,,1,before,
+paired_first_stop,component_link,,2,before,
+paired_first_stop,loop_bound,,1,before,
+paired_first_stop,linked_codegen,,1,before,
+paired_first_stop,pointer_provenance,,1,before,
+fresh_kvm_loads,after,,10,Other verdicts reused only for identical ELF and field authority,verify.log
+paired_first_stop,admitted,,35,after,
+paired_first_stop,other,,7,after,
+paired_first_stop,unresolved_symbol,,1,after,
+paired_first_stop,component_link,,2,after,
+paired_first_stop,linked_codegen,,1,after,
+paired_first_stop,pointer_provenance,,1,after,
+evidence_delta_count,baseline_body_gains,,0,,
+evidence_delta_count,baseline_body_losses,,0,,
+evidence_delta_count,baseline_closure_gains,,0,,
+evidence_delta_count,baseline_closure_losses,,0,,
+evidence_delta_count,body_gains,,1,,
+body_gains,zlib_adler32,,,,evidence-delta.json
+evidence_delta_count,body_losses,,0,,
+evidence_delta_count,closure_gains,,1,,
+closure_gains,zlib_adler32,,,,evidence-delta.json
+evidence_delta_count,closure_losses,,0,,
+compiler_control,byte_count,,1,pass; no KVM credit,controls.log
+compiler_control,word_count,,1,pass; no KVM credit,controls.log
+compiler_control,wide_count,,1,pass; no KVM credit,controls.log
+compiler_control,unit_chunk,,1,pass; no KVM credit,controls.log
+compiler_control,maximum_chunk,,1,pass; no KVM credit,controls.log
+compiler_control,swapped_min,,1,pass; no KVM credit,controls.log
+compiler_control,dynamic_nonzero_chunk,,1,pass; no KVM credit,controls.log
+compiler_control,unknown_chunk,,1,pass; no KVM credit,controls.log
+compiler_control,zero_chunk,,1,pass; no KVM credit,controls.log
+compiler_control,signed_minimum,,1,pass; no KVM credit,controls.log
+compiler_control,continue_zero,,1,pass; no KVM credit,controls.log
+compiler_control,wrapping_increment,,1,pass; no KVM credit,controls.log
+host_model,unsigned_byte_model,,65280,pass; no KVM credit,controls.log
+compiler_controls,,,12,"Widths 8/32/64, swapped minimum operands, dynamic nonzero chunks, effect/instruction preservation and idempotence; zero/unknown chunks, signed minima, wrong exit and wrapping increment refuse",
+host_model,unsigned_count_chunk_pairs,,65280,All 256 initial 8-bit counts with all 255 nonzero chunks; finite host diagnostic,
+fixture_load,zlib_adler32,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""zlib_adler32"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 32768, ""rc"": 6}",graph-adler-canonical/zlib_adler32-before.execution
+fixture_load,zlib_adler32,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""zlib_adler32"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 32768, ""rc"": 0}",graph-adler-canonical/zlib_adler32-after.execution
+fixture_load,zlib_adler32,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""zlib_adler32"", ""mode"": ""l1"", ""object_bytes"": 32768, ""rc"": 6}",graph-adler-l1/zlib_adler32-before.execution
+native_bpf_comparison,zlib_adler32,,2048,"{""arm"": ""after"", ""cases"": 2048, ""function"": ""zlib_adler32"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 32768, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-adler-l1/zlib_adler32-after.execution
+native_bpf_cases,,,2048,"Original zlib_adler32; native runs separately; checksum and all 32,768 buffer bytes equal, no pointer normalization",
+differential_scope,,,,"Non-NULL buffers; lengths 0..32,767, chunk and unroll boundaries, varied 64-bit seeds, byte fills and twelve independently varied byte positions. Finite tests, no unbounded differential proof.",
+installed_linker,zlib_adler32,,True,,installed-integration.json
+after_closed_source_frontier,R invalid mem access 'scalar',,167,,
+after_closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,,
+after_closed_source_frontier,no recorded diagnostic (unknown),,136,,
+after_closed_source_frontier,infinite loop detected at insn N,,106,,
+after_closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,72,,
+after_closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,
+after_closed_source_frontier,The sequence of N jumps is too complex.,,65,,
+after_closed_source_frontier,R invalid mem access 'mem_or_null',,55,,
+after_closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,,
+after_closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,
+after_closed_source_frontier,R type=scalar expected=fp,,30,,
+after_closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,
+after_closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+after_closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,
+after_closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+after_closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+after_closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,
+after_closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+after_closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,
+after_closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,10,,
+open_problem,pointer_context,,,Largest scalar/typed-pointer classes still need actual source pointer/context contracts; count progress grants no dereference or store capability,
+open_problem,retry_loops,,,Polls and retries without decreasing source counts retain their actual stops; no invented completion or work caps,
+coverage_kernel,Linux 7.1.8 #10,,,Canonical image retains legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock admission remains open,graph-adler-canonical/serial.log
+execution_kernel,Linux 7.1.8 #6,,,Actual BPF execution; native Linux #10 runs separately; execution image differs from source build,graph-adler-l1/serial.log
+git_publication,,,blocked,Existing empty .git/index.lock; never removed; one separate commit/push queued for this verified step,

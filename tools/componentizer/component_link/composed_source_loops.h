@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../idioms/iterator_induction.h"
+#include "decreasing_source_loops.h"
 #include "llvm/Passes/PassBuilder.h"
 
 namespace component_link {
@@ -24,6 +25,7 @@ inline void lowerComposedSourceLoops(llvm::Module &module) {
   // Analyze them before iterator calls make those source effects opaque.
   passes.addPass(ebpfos::FiniteMemoryLoopIterators());
   passes.addPass(ebpfos::SourceLoopIterators());
+  passes.addPass(component_link::DecreasingSourceLoopIterators());
   passes.addPass(ebpfos::NumericIteratorInductions());
   passes.run(module,modules);
 }
