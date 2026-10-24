@@ -1,0 +1,120 @@
+kind,item,before,after,delta,detail
+paired,named,3399,3399,0,
+paired,closure_complete,3232,3232,0,
+paired,roots,7,7,0,
+paired,candidates,6,6,0,
+paired,program_loads,1,1,0,
+paired,closed_program_loads,1,1,0,
+installed_whole_image,compiled_units,15341,15341,0,20965 original image functions; both candidates remain outside product
+paired_root,__find_nth_and_andnot_bit,verifier_limit,verifier_limit,,"{""before_rc"":-7,""after_rc"":-7,""before_message"":""The sequence of 8193 jumps is too complex."",""after_message"":""The sequence of 8193 jumps is too complex.""}"
+emitted_equality,__find_nth_and_andnot_bit:units,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,__find_nth_and_andnot_bit:objects,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,__find_nth_and_andnot_bit:load-objects,,0,,1 means equal; byte comparison supplies no additional admission
+paired_root,__find_nth_and_bit,verifier_limit,verifier_limit,,"{""before_rc"":-7,""after_rc"":-7,""before_message"":""The sequence of 8193 jumps is too complex."",""after_message"":""The sequence of 8193 jumps is too complex.""}"
+emitted_equality,__find_nth_and_bit:units,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,__find_nth_and_bit:objects,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,__find_nth_and_bit:load-objects,,0,,1 means equal; byte comparison supplies no additional admission
+paired_root,__find_nth_bit,verifier_limit,verifier_limit,,"{""before_rc"":-7,""after_rc"":-7,""before_message"":""The sequence of 8193 jumps is too complex."",""after_message"":""The sequence of 8193 jumps is too complex.""}"
+emitted_equality,__find_nth_bit:units,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,__find_nth_bit:objects,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,__find_nth_bit:load-objects,,0,,1 means equal; byte comparison supplies no additional admission
+paired_root,acpi_rs_get_list_length,component_link,component_link,,"{""before_rc"":null,""after_rc"":null,""before_message"":""component unit duplicate state needs binding: acpi_gbl_nesting_level"",""after_message"":""component unit duplicate state needs binding: acpi_gbl_nesting_level""}"
+emitted_equality,acpi_rs_get_list_length:units,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,acpi_rs_get_list_length:objects,,0,,1 means equal; byte comparison supplies no additional admission
+paired_root,bitmap_bitremap,verifier_limit,verifier_limit,,"{""before_rc"":-7,""after_rc"":-7,""before_message"":""The sequence of 8193 jumps is too complex."",""after_message"":""The sequence of 8193 jumps is too complex.""}"
+emitted_equality,bitmap_bitremap:units,,1,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,bitmap_bitremap:objects,,1,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,bitmap_bitremap:load-objects,,0,,1 means equal; byte comparison supplies no additional admission
+paired_root,bitmap_remap,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_message"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_message"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+emitted_equality,bitmap_remap:units,,1,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,bitmap_remap:objects,,1,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,bitmap_remap:load-objects,,0,,1 means equal; byte comparison supplies no additional admission
+paired_root,cpumask_local_spread,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_message"":"""",""after_message"":""""}"
+emitted_equality,cpumask_local_spread:units,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,cpumask_local_spread:objects,,0,,1 means equal; byte comparison supplies no additional admission
+emitted_equality,cpumask_local_spread:load-objects,,0,,1 means equal; byte comparison supplies no additional admission
+source_compile,__find_nth_and_andnot_bit,compiled,compiled,,
+source_compile,__find_nth_and_bit,compiled,compiled,,
+source_compile,__find_nth_bit,compiled,compiled,,
+source_compile,acpi_rs_get_list_length,compiled,compiled,,
+source_compile,cpumask_local_spread,compiled,compiled,,
+source_census,__find_nth_bit,,7,,loop depth 1; bound in bits of the iterator cardinality
+source_census,__find_nth_and_bit,,7,,loop depth 1; bound in bits of the iterator cardinality
+source_census,__find_nth_and_andnot_bit,,7,,loop depth 1; bound in bits of the iterator cardinality
+source_census,acpi_rs_get_list_length,,5,,loop depth 2; bound in bits of the iterator cardinality
+source_census,acpi_rs_get_list_length,,5,,loop depth 2; bound in bits of the iterator cardinality
+source_census,cpumask_local_spread,,7,,loop depth 1; bound in bits of the iterator cardinality
+retained_bit_clear_census,__find_nth_and_andnot_bit,,15251,,15341 units scanned by C++; three owners have a carried x & (x - 1)
+retained_bit_clear_census,__find_nth_bit,,15237,,15341 units scanned by C++; three owners have a carried x & (x - 1)
+retained_bit_clear_census,__find_nth_and_bit,,15250,,15341 units scanned by C++; three owners have a carried x & (x - 1)
+nested_induction_census,kallsyms_expand_symbol,,6754,,libbpf: failed to find BTF for extern 'kallsyms_names' [25] section: -2
+nested_induction_census,cpu_subsys_online,,18822,,component unit duplicate state needs binding: kmalloc_caches
+nested_induction_census,acpi_ut_delete_address_lists,,17013,,libbpf: failed to find BTF for extern 'kfree' [15] section: -2
+nested_induction_census,cypress_send_ext_cmd,,19607,,component unit duplicate state needs binding: init_task
+nested_induction_census,trace_pid_list_next,,7529,,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [59] section: -2
+nested_induction_census,bpf_stack_liveness_free,,9071,,libbpf: failed to find BTF for extern 'vfree' [168] section: -2
+nested_induction_census,acpi_ec_transaction_unlocked,,16252,,component unit duplicate state needs binding: acpi_gbl_gpe_lock
+nested_induction_ELF_equality,bitmap_remap,,1,,"all six affected ELFs unchanged; redundant KVM arm interrupted, raw serial retained, no incomplete receipt credited"
+nested_induction_ELF_equality,bitmap_bitremap,,1,,"all six affected ELFs unchanged; redundant KVM arm interrupted, raw serial retained, no incomplete receipt credited"
+nested_induction_ELF_equality,__find_nth_bit,,1,,"all six affected ELFs unchanged; redundant KVM arm interrupted, raw serial retained, no incomplete receipt credited"
+nested_induction_ELF_equality,__find_nth_and_bit,,1,,"all six affected ELFs unchanged; redundant KVM arm interrupted, raw serial retained, no incomplete receipt credited"
+nested_induction_ELF_equality,__find_nth_and_andnot_bit,,1,,"all six affected ELFs unchanged; redundant KVM arm interrupted, raw serial retained, no incomplete receipt credited"
+nested_induction_ELF_equality,cpumask_local_spread,,1,,"all six affected ELFs unchanged; redundant KVM arm interrupted, raw serial retained, no incomplete receipt credited"
+host_compiler_control,bit_clear_proof_controls,15,15,0,
+host_compiler_control,shift_proof_controls,14,14,0,
+host_compiler_control,existing_loop_controls,29,29,0,"nested, sequential, iterator lifetimes and production pass registry; no execution claim"
+KVM_fixture,native:__find_nth_bit,,4096,,"{""function"":""__find_nth_bit"",""mode"":""native"",""rc"":0,""completed_cases"":4096,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[]}"
+KVM_fixture,native:__find_nth_and_bit,,4096,,"{""function"":""__find_nth_and_bit"",""mode"":""native"",""rc"":0,""completed_cases"":4096,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[]}"
+KVM_fixture,native:__find_nth_and_andnot_bit,,4096,,"{""function"":""__find_nth_and_andnot_bit"",""mode"":""native"",""rc"":0,""completed_cases"":4096,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[]}"
+KVM_fixture,canonical:__find_nth_bit,,0,,"{""function"":""__find_nth_bit"",""mode"":""canonical"",""rc"":6,""completed_cases"":0,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[""The sequence of 8193 jumps is too complex."",""processed 172242 insns (limit 1000000) max_states_per_insn 65 total_states 11514 peak_states 7443 mark_read 0""]}"
+KVM_fixture,canonical:__find_nth_and_bit,,0,,"{""function"":""__find_nth_and_bit"",""mode"":""canonical"",""rc"":6,""completed_cases"":0,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[""The sequence of 8193 jumps is too complex."",""processed 202542 insns (limit 1000000) max_states_per_insn 65 total_states 13147 peak_states 8262 mark_read 0""]}"
+KVM_fixture,canonical:__find_nth_and_andnot_bit,,0,,"{""function"":""__find_nth_and_andnot_bit"",""mode"":""canonical"",""rc"":6,""completed_cases"":0,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[""The sequence of 8193 jumps is too complex."",""processed 224647 insns (limit 1000000) max_states_per_insn 65 total_states 13965 peak_states 8266 mark_read 0""]}"
+KVM_fixture,l1:__find_nth_bit,,0,,"{""function"":""__find_nth_bit"",""mode"":""l1"",""rc"":6,""completed_cases"":0,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[""kernel btf_id 33085 is not a function"",""processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0""]}"
+KVM_fixture,l1:__find_nth_and_bit,,0,,"{""function"":""__find_nth_and_bit"",""mode"":""l1"",""rc"":6,""completed_cases"":0,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[""kernel btf_id 33085 is not a function"",""processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0""]}"
+KVM_fixture,l1:__find_nth_and_andnot_bit,,0,,"{""function"":""__find_nth_and_andnot_bit"",""mode"":""l1"",""rc"":6,""completed_cases"":0,""requested_cases"":4096,""differential_pairs"":0,""last_diagnostics"":[""kernel btf_id 33085 is not a function"",""processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0""]}"
+KVM_differential,completed_native_eBPF_pairs,0,0,0,all three native oracles finish 4096 cases each; candidate BPF fixtures reject before execution
+native_helper,__sw_hweight64,,arch/x86/lib/hweight.o,,unchanged assembled object extracted from canonical assembly-source-objects.tar.gz; linked only into the separate native oracle
+kernel,coverage_and_native,,Linux 7.1.8 #10,,legacy MAX_SUBPROGS=2048 versus upstream 256; no upstream-stock completion claim
+kernel,alternate_execution,,Linux 7.1.8 #6,,candidate fixtures fail at kernel btf_id 33085 is not a function; no wrong-image execution credited
+retained_frontier_class,unmeasured,,8302,,unmeasured rows are not verifier failures
+retained_frontier_class,pointer_provenance,,392,,unmeasured rows are not verifier failures
+retained_frontier_class,other,,255,,unmeasured rows are not verifier failures
+retained_frontier_class,unresolved_symbol,,211,,unmeasured rows are not verifier failures
+retained_frontier_class,loop_bound,,110,,unmeasured rows are not verifier failures
+retained_frontier_class,btf_prototype,,83,,unmeasured rows are not verifier failures
+retained_frontier_class,offset_bounds,,74,,unmeasured rows are not verifier failures
+retained_frontier_class,verifier_limit,,73,,unmeasured rows are not verifier failures
+retained_frontier_class,memory_bounds,,57,,unmeasured rows are not verifier failures
+retained_frontier_class,no_diagnostic_store,,44,,unmeasured rows are not verifier failures
+retained_frontier_class,return_abi,,44,,unmeasured rows are not verifier failures
+retained_frontier_class,component_link,,20,,unmeasured rows are not verifier failures
+retained_frontier_class,memory_alignment,,12,,unmeasured rows are not verifier failures
+retained_frontier_class,no_diagnostic,,10,,unmeasured rows are not verifier failures
+retained_frontier_class,global_linkage,,8,,unmeasured rows are not verifier failures
+retained_frontier_class,call_structure,,7,,unmeasured rows are not verifier failures
+retained_frontier_class,ownership,,2,,unmeasured rows are not verifier failures
+retained_frontier_class,native_catalog,,1,,unmeasured rows are not verifier failures
+retained_frontier_class,stack,,1,,unmeasured rows are not verifier failures
+retained_frontier_message,unmeasured,,8356,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,141,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,The sequence of 8193 jumps is too complex.,,63,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R1 invalid mem access 'scalar',,53,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,42,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R1 invalid mem access 'trusted_ptr_or_null_',,27,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R2 invalid mem access 'scalar',,26,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R6 invalid mem access 'mem_or_null',,22,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",,21,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R6 invalid mem access 'trusted_ptr_or_null_',,18,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,math between map_value pointer and register with unbounded min value is not allowed,,18,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R7 invalid mem access 'mem_or_null',,18,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R1 type=scalar expected=fp,,17,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,At subprogram exit the register R0 is not a scalar value (map_value),,17,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,R6 invalid mem access 'scalar',,17,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2,,17,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,16,,first emitted failure only; missing typed input is distinct from checking the named body
+retained_frontier_message,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,16,,first emitted failure only; missing typed input is distinct from checking the named body
+largest_exact_measured_message,typed_input_roots,,141,,140 named bodies not_checked; free_area_init_core rejected
+read_only_diagnostic,private_plain_constant_candidates,,0,,C++ inspection of 44 return-ABI roots; raw results/p-aggregate-symbol-results-20261022/; no product change
+publication,existing_index_lock,,blocked,,inode 2360920 since 2026-10-21 10:14:32 UTC; no lock removed; analysis commit queued behind 40 verified steps
