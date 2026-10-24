@@ -3,6 +3,7 @@
 #include "../native_set/pointer_argument_layout.h"
 #include "checked_address_identity.h"
 #include "numeric_address_uses.h"
+#include "native_inlined_object_view.h"
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/ADT/DenseSet.h>
 #include <llvm/IR/Operator.h>
@@ -81,6 +82,16 @@ inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *sou
  auto *description=dyn_cast_or_null<DIDerivedType>(source);
  if(!description || description->getTag()!=dwarf::DW_TAG_pointer_type)return false;
  source=description->getBaseType();
+ DIType *unqualified=source;
+ while(auto *alias=dyn_cast_or_null<DIDerivedType>(unqualified)) {
+  auto tag=alias->getTag();
+  if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+      tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+  unqualified=alias->getBaseType();
+ }
+ if(auto *record=dyn_cast_or_null<DICompositeType>(unqualified);record && record->isForwardDecl()) {
+  if(auto *complete=nativeInlinedObjectView(types,id,input))source=complete;
+ }
  unsigned object=pointer->type;
  int64_t extent=btf__resolve_size(types.image.data,object);
  if(extent<=0)return false;

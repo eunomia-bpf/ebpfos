@@ -8,6 +8,15 @@ On 2026-10-06, e0b6ed10 inspected mnt_put_write_access: its own parameter had no
 
 ## Root cause
 
+The [October 24 ABI repair/CSV](../../experiments/p-asm-files/inlined-object-entry-20261024/analysis.md)
+finds the same lost source view in zstd_reset_dstream: its declaration is
+opaque, while an inlined ZSTD_DCtx_reset parameter retains the full definition.
+The compiler now accepts that field layout only with the original inline
+scope/signature, a complete native layout match, and matching source GEP field
+indices, offsets and widths. A current inferred type alone does not qualify.
+The audit changes no object bytes or argument contracts; one cold entry gains,
+with no new KVM admission or runtime link credit.
+
 The report identifies blanket parameter exclusion despite LLVM's retained inlined owner/location. No TBAA was present on the inspected loads; that proposed recovery route supplied no rule. [Whole inlined-container report](https://github.com/eunomia-bpf/ebpfos/blob/2eb32452/experiments/v-verifier/BTF-INLINED-CONTAINERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/e0b6ed10).
 
 ## Options and trade-offs

@@ -13,7 +13,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
-    parser.add_argument('--before', type=Path, required=True)
+    parser.add_argument('--before', type=Path)
     parser.add_argument('--plugin', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -113,7 +113,10 @@ int root(struct object *o,int index){BODY}
         run(name + '-compile', ['clang-18', '-g', '-O1', '-fPIC', '-fno-eliminate-unused-debug-types',
                                '-emit-llvm', '-c', path, '-o', out / (name + '.bc')])
         original = (out / (name + '.bc')).read_bytes()
-        for arm, tool, expected in [('before', args.before, False), ('after', args.tool, accepted)]:
+        arms = [('after', args.tool, accepted)]
+        if args.before:
+            arms.insert(0, ('before', args.before, False))
+        for arm, tool, expected in arms:
             report = out / (name + '-' + arm + '.json')
             run(name + '-' + arm, [tool.resolve(), out / (name + '.bc'), out / 'native',
                                   out / 'members', report], 0 if expected else 6)
