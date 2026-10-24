@@ -1,0 +1,68 @@
+check,value,unit,evidence
+check_fcntl_cmd,emitted,original_C_prepared_for_named_admission,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+get_close_on_exec,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in get_close_on_exec at line 2151303587,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+set_close_on_exec,native,libbpf: failed to find BTF for extern '_raw_spin_lock': -2,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+rw_hint_valid,native,no native archive definition,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+f_getowner_uids,native,no native archive definition,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+anon_inode_setattr,emitted,original_C_prepared_for_named_admission,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+anon_inode_getattr,native,"{""bindings"":[],""native_kernel_storage"":true}
+{""unbound_kernel_storage"":[{""status"":""live allocation is not bound to kernel storage"",""symbol"":""nop_mnt_idmap""}]}
+LLVM ERROR: live Linux allocation lacks real kernel storage
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -load-pass-plugin=/var/tmp/rt-descriptor-state-source-batches-20261021-01/compiler/compiler-tools/kernel-globals.so -passes=ebpfos-native-kernel-globals,verify /var/tmp/rt-descriptor-state-source-batches-20261021-01/compiler/inode-pipeline/compile/2/constant-data.bc -o /var/tmp/rt-descriptor-state-source-batches-20261021-01/compiler/inode-pipeline/compile/2/kernel-globals.bc
+ #0 0x000072d548d493bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000072d548d474f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000072d548d49b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000072d547b53330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000072d547bacb2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000072d547b5327e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000072d547b368ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000072d548ca10c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x000072d548ca0efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x000072d54568385a (/var/tmp/rt-descriptor-state-source-batches-20261021-01/compiler/compiler-tools/kernel-globals.so+0x3085a)
+#10 0x000072d548ed1261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#11 0x00005b3b2f810a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#12 0x00005b3b2f81d411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#13 0x000072d547b381ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#14 0x000072d547b3828b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#15 0x00005b3b2f80a705 _start (/usr/lib/llvm-18/bin/opt+0x19705)",results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+generic_fillattr,native,libbpf: failed to find BTF for extern 'make_vfsuid' [217] section: -2,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+descriptor_cases,64,per_execution;27_checks;O_PATH_allowed_and_refused_commands;per_descriptor_CLOEXEC;high_duplicate_slot;invalid_minimum;BPF_map_inode_type;fchmod_fchown_EOPNOTSUPP;unlinked_file_bytes;closed_fd_EBADF,results/rt-descriptor-state-source-batches-20261021-01/guest-current/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_compiled_entry_calls;getuid_includes_128_fchown_identity_queries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,899,observed_compiled_entry_calls;getuid_includes_128_fchown_identity_queries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+anon_inode_setattr_actual_calls,256,observed_compiled_entry_calls;getuid_includes_128_fchown_identity_queries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+check_fcntl_cmd_actual_calls,1664,observed_compiled_entry_calls;getuid_includes_128_fchown_identity_queries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+command_4_check_fcntl_cmd,832,actual_console_entries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_4_anon_inode_setattr,128,actual_console_entries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_4___x64_sys_getuid,64,actual_console_entries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_9_check_fcntl_cmd,832,actual_console_entries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_9_anon_inode_setattr,128,actual_console_entries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_9___x64_sys_getuid,64,actual_console_entries,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-descriptor-state-source-batches-20261021-01/guest-current/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-descriptor-state-source-batches-20261021-01/guest-current/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/version.gz
+anon_inode_setattr_named_verifier,11,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/candidate7.verifier.gz
+check_fcntl_cmd_named_verifier,16,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-descriptor-state-source-batches-20261021-01/guest-current/compiled/session-0/candidate5.verifier.gz
+get_close_on_exec_source_stop,0,not_admitted;host_or_load_stop_preserved,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verified.json.gz
+set_close_on_exec_source_stop,0,not_admitted;host_or_load_stop_preserved,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verified.json.gz
+rw_hint_valid_source_stop,0,not_admitted;host_or_load_stop_preserved,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verified.json.gz
+check_fcntl_cmd_source_verifier,15,processed_instructions;original_configured_C;admitted,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verified.json.gz
+f_getowner_uids_source_stop,0,not_admitted;host_or_load_stop_preserved,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verified.json.gz
+anon_inode_setattr_source_verifier,10,processed_instructions;original_configured_C;admitted,results/rt-descriptor-state-source-batches-20261021-01/inode-pipeline/verified.json.gz
+anon_inode_getattr_source_stop,0,not_admitted;host_or_load_stop_preserved,results/rt-descriptor-state-source-batches-20261021-01/inode-pipeline/verified.json.gz
+generic_fillattr_source_stop,0,not_admitted;host_or_load_stop_preserved,results/rt-descriptor-state-source-batches-20261021-01/inode-pipeline/verified.json.gz
+source_verification_boot,1,all_recorded_verification_guests,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_verification_guests,results/rt-descriptor-state-source-batches-20261021-01/inode-pipeline/verify/kvm/named-source-list.serial.gz
+new_published_exports,2,two_original_C_entries;resident_UID_bindings_preserved,results/rt-descriptor-state-source-batches-20261021-01/functions.json.gz
+all_recorded_kvm_boots,4,all_verification_guests_plus_separate_native_compiled_pair,results/rt-descriptor-state-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
