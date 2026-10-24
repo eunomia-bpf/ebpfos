@@ -632,8 +632,62 @@ def report_scheduler_effects(raw,out):
  return dict(scheduler_admissions=0,remaining_unknown_classes=counts['original'],assumption_controls=len(controls),native_file_calls=regression['native_calls'])
 
 
+def report_scheduler_enums(raw,out):
+ """Separate enum-layout source gains from native publication and execution."""
+ from runtime.compatibility import compare
+ records=[]
+ def add(metric,value,unit,**details):records.append(dict(metric=metric,value=value,unit=unit,**details))
+ def read(path):return json.loads(gzip.decompress(path.read_bytes()))
+ roots=sorted(path.name.removesuffix('.after.json.gz') for path in (raw/'cohort').glob('*.after.json.gz'))
+ if len(roots)!=10:raise ValueError('scheduler source cohort incomplete')
+ totals=dict(before=0,after=0);gained=[]
+ for name in roots:
+  before=read(raw/('cohort/'+name+'.before.json.gz'));after=read(raw/('cohort/'+name+'.after.json.gz'))
+  if set(after['unresolved'])!=set(before['unresolved'])-{'incomplete_source_layout'}:
+   raise ValueError('enum reader changed another unresolved source class: '+name)
+  if before['complete'] and not after['complete']:raise ValueError('source self-comparison regressed')
+  if not before['complete'] and after['complete']:gained.append(name)
+  for phase,contract in [('before',before),('after',after)]:
+   allowed=compare(contract,contract)['allowed']
+   if allowed!=contract['complete']:raise ValueError('unknown scheduler source was accepted')
+   totals[phase]+=allowed
+   add('source_self_comparison_allowed',int(allowed),'function',function=name,phase=phase,scope='fixed source IR; no verifier or execution credit')
+   for reason in contract['unresolved']:add('unresolved_source_class',1,'class',function=name,phase=phase,reason=reason)
+ if gained!=['get_rr_interval_fair','preempt_sync']:raise ValueError('unexpected enum source gain: '+str(gained))
+ original=read(raw/'policy/original.after.json.gz');receipts=read(raw/'policy/public-preflight.json.gz')
+ for name in ['original','policy','write']:
+  before=read(raw/('policy/'+name+'.before.json.gz'));after=read(raw/('policy/'+name+'.after.json.gz'))
+  result=compare(original,after);expected=name!='write'
+  if before['complete'] or not after['complete'] or result['allowed']!=expected or receipts[name]['allowed']!=expected or receipts[name]['errno']!=(0 if expected else -91):
+   raise ValueError('scheduler policy source preflight failed: '+name)
+  add('policy_source_preflight_allowed',int(expected),'version',function='preempt_sync',case=name,reason=receipts[name]['reason'],scope='public C++ host preflight; no native policy binding')
+ controls=list(csv.DictReader((raw/'enum-controls-complete/results.csv').open()))
+ if len(controls)!=16:raise ValueError('enum layout controls incomplete')
+ for row in controls:add('enum_control_passed',1,'control',case=row['case'],allowed=row['allowed'],reason=row['reason'])
+ prior=list(csv.DictReader((raw/'contract-controls/controls.csv').open()))
+ if not prior or any(row['expected']!=row['tool'] or (row['host'] and row['host']!=row['expected']) for row in prior):raise ValueError('existing contract control failed')
+ add('existing_contract_controls',len(prior),'controls',scope='host source comparison; no verifier credit')
+ log=gzip.decompress((raw/'runtime-controls.log.gz').read_bytes()).decode();match=re.search(r'Ran (\d+) tests.*?\nOK\s*$',log,re.S)
+ if not match:raise ValueError('runtime controls failed')
+ add('runtime_host_controls',int(match[1]),'controls')
+ native=report_native_objects(raw/'native-control',raw/'native-extract')
+ add('native_file_regression_calls',native['native_calls'],'calls',scope='real KVM; retained native module and original kernel image')
+ unit=read(raw/'link-unit/transaction.json.gz')
+ if unit['functions']!=['preempt_sync'] or unit['symbols'] or unit['status']!='blocked' or [item['reason'] for item in unit['refusals']]!=['no_surviving_native_copy']:
+  raise ValueError('selected inline-unit result changed')
+ add('native_policy_unit_prepared',0,'units',function='preempt_sync',reason='no_surviving_native_copy',scope='tested image; source compatibility does not imply an executable update')
+ add('scheduler_versions_published',0,'versions',scope='no scheduler binding, verifier gain or performance benefit claimed')
+ add('source_complete_before',totals['before'],'functions',scope='ten scoped scheduler source functions')
+ add('source_complete_after',totals['after'],'functions',scope='same source IR; enum declarations retained exactly')
+ out.mkdir(parents=True,exist_ok=True);table(out,'results',records,['metric','value','unit','function','phase','case','allowed','reason','scope'])
+ return dict(source_complete_before=totals['before'],source_complete_after=totals['after'],compatible_policy_source_changes=1,native_file_calls=native['native_calls'],scheduler_publications=0)
+
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','scheduler-effects'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','scheduler-effects','scheduler-enums'],default='named');a=p.parse_args()
+ if a.kind=='scheduler-enums':
+  if len(a.raw)!=1:p.error('scheduler-enums requires one completed paired source and KVM control run')
+  print(json.dumps(report_scheduler_enums(a.raw[0],a.out)));return
  if a.kind=='scheduler-effects':
   if len(a.raw)!=1:p.error('scheduler-effects requires one completed shared source/regression run')
   print(json.dumps(report_scheduler_effects(a.raw[0],a.out)));return

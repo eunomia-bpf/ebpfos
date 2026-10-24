@@ -37,6 +37,26 @@ static std::string irType(Type *type) {
   return text;
 }
 
+// Enum constants are source layout identity, not memory operations or
+// inferred value bounds. Preserve names, representation and signedness;
+// declaration order does not change the represented values.
+static std::string enumerationType(const DICompositeType &type) {
+  std::vector<std::string> constants;
+  for (auto *element:type.getElements()) {
+    auto *enumerator=dyn_cast<DIEnumerator>(element);
+    if (!enumerator) return ";unresolved-layout-element";
+    SmallString<40> value;
+    enumerator->getValue().toString(value,10,!enumerator->isUnsigned());
+    constants.push_back(";enumerator("+std::to_string(enumerator->getName().size())+":"+
+        enumerator->getName().str()+":bits="+std::to_string(enumerator->getValue().getBitWidth())+
+        (enumerator->isUnsigned() ? ":unsigned:" : ":signed:")+value.str().str()+")");
+  }
+  llvm::sort(constants);
+  std::string result;
+  for (auto &constant:constants) result+=constant;
+  return result;
+}
+
 // Retain complete source layouts, including pointees, field names and offsets.
 // Source paths, line numbers and parameter spelling are not layout identity.
 static std::string sourceType(DIType *type, SmallPtrSetImpl<DIType *> &active) {
@@ -57,7 +77,8 @@ static std::string sourceType(DIType *type, SmallPtrSetImpl<DIType *> &active) {
       key += "(" + sourceType(argument, active) + ")";
   if (auto *composite = dyn_cast<DICompositeType>(type)) {
     key += "(" + sourceType(composite->getBaseType(), active);
-    for (DINode *element : composite->getElements()) {
+    if (composite->getTag()==dwarf::DW_TAG_enumeration_type) key+=enumerationType(*composite);
+    else for (DINode *element : composite->getElements()) {
       if (auto *field = dyn_cast<DIType>(element))
         key += ";" + sourceType(field, active);
       else if (auto *range = dyn_cast<DISubrange>(element)) {
@@ -104,7 +125,8 @@ static std::string sharedType(DIType *type, SmallPtrSetImpl<DIType *> &active,
     for (DIType *argument : signature->getTypeArray()) key += "(" + sharedType(argument, active) + ")";
   if (auto *composite = dyn_cast<DICompositeType>(type)) {
     key += "(" + sharedType(composite->getBaseType(), active, false);
-    for (DINode *element : composite->getElements()) {
+    if (composite->getTag()==dwarf::DW_TAG_enumeration_type) key+=enumerationType(*composite);
+    else for (DINode *element : composite->getElements()) {
       if (auto *field = dyn_cast<DIType>(element)) key += ";" + sharedType(field, active, false);
       else if (auto *range = dyn_cast<DISubrange>(element)) {
         auto count = range->getCount().dyn_cast<ConstantInt *>();
