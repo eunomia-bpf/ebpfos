@@ -14,6 +14,7 @@ def main(arguments=None):
                  'reader', 'extractor', 'libbpf', 'pahole', 'work', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--csv', type=Path)
+    p.add_argument('--native-ir',type=Path,help='Prepared native image IR for static source entry ABI checks')
     a = p.parse_args(arguments)
     config = json.loads(a.config.read_text())
     w, out = a.work.resolve(), a.out.resolve()
@@ -52,7 +53,7 @@ def main(arguments=None):
     (probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\nccflags-y += '+' '.join(defines)+'\n')
     run('probe-module', ['make', '-s', '-C', source, 'O='+str(build), 'LLVM=-18',
         'PAHOLE='+str(a.pahole.resolve()), 'M='+str(probe), 'modules'])
-    run('workload', ['cc', '-static', '-O2', *defines, fixtures/config.get('workload_source', 'unit_workload.c'), '-o', w/'unit-workload'])
+    run('workload', ['cc', '-static', '-O2', *defines, fixtures/config.get('workload_source', 'unit_workload.c'), '-o', w/'unit-workload',*config.get('workload_libraries',[])])
     from runtime.pipeline import guest
     baseline_files = {'rt_unit_probe.ko': probe/'rt_unit_probe.ko',
                       'unit-workload': w/'unit-workload', 'unit-launch.sh': fixtures/'unit_workload.sh'}
@@ -98,6 +99,8 @@ def main(arguments=None):
             '--module', name, '--out', directory]
         if 'translation_units' not in config:
             command += ['--recipe', recipe]
+        if a.native_ir:
+            command += ['--native-ir',a.native_ir.resolve()]
         for version in inputs:
             command += ['--version' if 'translation_units' in config else '--source', version]
         run('build-'+name, command, expected_failure)

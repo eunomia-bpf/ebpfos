@@ -52,16 +52,14 @@ struct NativeEntryConvention {
         enumeration->getSizeInBits() == physical->getIntegerBitWidth();
   }
 
-  bool plan(llvm::Function &candidate) {
+  static bool sourceSignature(llvm::Function &candidate) {
     using namespace llvm;
-    function = nullptr; calls.clear();
     Triple target(candidate.getParent()->getTargetTriple());
     auto *scope = candidate.getSubprogram();
     auto *signature = scope ? scope->getType() : nullptr;
     if (target.getArch() != Triple::x86_64 || !target.isOSLinux() ||
         candidate.getParent()->getDataLayout().getPointerSizeInBits() != 64 ||
-        candidate.isDeclaration() || !candidate.hasLocalLinkage() ||
-        candidate.getCallingConv() != CallingConv::Fast || candidate.isVarArg() ||
+        candidate.isDeclaration() || candidate.isVarArg() ||
         candidate.getAddressSpace() || candidate.arg_size() > 6 || !signature ||
         (signature->getCC() && signature->getCC() != dwarf::DW_CC_normal) ||
         signature->getTypeArray().size() != candidate.arg_size() + 1)
@@ -97,10 +95,21 @@ struct NativeEntryConvention {
           if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
             inspect(value.getVariable(), value.getExpression(),
                     value.getVariableLocationOp(0));
-        if (!isa<DbgInfoIntrinsic>(instruction)) break;
+        // Static allocas precede the frontend formal bindings but cannot
+        // change their values or source argument order.
+        if (!isa<DbgInfoIntrinsic>(instruction) &&
+            !(isa<AllocaInst>(instruction) && cast<AllocaInst>(instruction).isStaticAlloca())) break;
       }
       if (!bound) return false;
     }
+    return true;
+  }
+
+  bool plan(llvm::Function &candidate) {
+    using namespace llvm;
+    function = nullptr; calls.clear();
+    if (!candidate.hasLocalLinkage() || candidate.getCallingConv() != CallingConv::Fast ||
+        !sourceSignature(candidate)) return false;
     // Inspect uses, rather than just known callers: an address escape, alias,
     // cast, operand bundle or incompatible call leaves the whole ABI intact.
     for (Use &use : candidate.uses()) {

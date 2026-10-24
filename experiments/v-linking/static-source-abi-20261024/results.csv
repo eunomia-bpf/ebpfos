@@ -1,0 +1,36 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"sha256_blocks_generic; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,sha256_blocks_generic source expressions; every containing entry rebuilt automatically
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,184,cases,independent OpenSSL SHA256_Transform oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,306811.5,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,315827.5,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,1072929.0,ns,same 1 Linux entries; alternating control order
+sha256_blocks_generic_call_p50_generation_0,291.95787048339844,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sha256_blocks_generic_call_p50_generation_1,289.5397491455078,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sha256_blocks_generic_call_p50_generation_2,289.40570068359375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sha256_blocks_generic_call_p50_generation_3,288.2591323852539,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sha256_blocks_generic_call_p50_generation_4,288.74330139160156,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sha256_blocks_generic_call_p50_generation_5,288.89933013916016,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sha256_blocks_generic_unmodified_native_reference,298.13914489746094,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_large_fixture_transaction_functions,1024,functions,separate earlier 1024-entry fixture: native fixture; complete computed entry union
+prior_large_fixture_journal_switches,48,transactions,separate earlier 1024-entry fixture: all atomic; final original bytes restored
+prior_large_fixture_switch_p50,1290918.0,ns,"separate earlier 1024-entry fixture: kernel elapsed; stock batched text update, no extra stop_machine"
+prior_large_fixture_switch_max,1588518,ns,separate earlier 1024-entry fixture: observed sample maximum
+prior_large_fixture_call_p50_generation_0,11.995124816894531,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_1,13.418376922607422,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_2,13.467493057250977,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+cumulative_computed_source_unit_originals,8,functions,current static SHA256 entry plus prior PMU/math/parser units; fixed denominator20965
+private_native_source_abi_checks,5,generations,"prepared original C calling convention,source/formal argument order,ABI attributes and preserved entry address checked before native compilation"
+focused_host_controls,52,controls,real LLVM/native source/unit/archive/image support; includes8 new source ABI and empty-barrier cases
+closed_native_abi_controls,21,controls,existing actual native calling-convention normalization and refusal controls after shared signature factoring
+closed_native_abi_host_state_pairs,16962,pairs,unchanged native return and shared-state observations; host diagnostic only
+prior_report_metrics_reproduced,118,metrics,"LCM27,parser28,multi-source43 and parameterless-static20 prior values/units identical"
+final_compiler_inputs_reproduced,5,generations,final ABI guards produce byte-identical prepared bitcode and identical reports for all KVM-executed native versions
+protected_changed_function_admissions,0,functions,trusted native comparison; source-effects and selected-process protected admission remain separate

@@ -4,12 +4,14 @@
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/Instructions.h>
+#include <llvm/IR/InlineAsm.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/JSON.h>
 #include <llvm/Transforms/Utils/Cloning.h>
 #include "../plan/asm_object_assembler.h"
 #include <llvm/Object/ELFObjectFile.h>
 #include "../native_set/native_entry_convention.h"
+#include "../native_set/native_alias.h"
 #include <fstream>
 #include <set>
 using namespace llvm;
@@ -29,11 +31,44 @@ static bool privateNoArgumentEntry(const Function &function) {
   ebpfos::native_set::NativeEntryConvention::sourceRegister(result,
    dyn_cast_or_null<DIType>(signature->getTypeArray()[0]));
 }
+static bool preparedSourceABI(const Function &source,Module *native) {
+ if(!native)return false;
+ Triple target(source.getParent()->getTargetTriple());
+ if(target.getArch()!=Triple::x86_64||!target.isOSLinux()||source.getAddressSpace()||
+    source.getParent()->getDataLayout().getPointerSizeInBits()!=64)return false;
+ auto *original=native->getFunction(source.getName());
+ if(!original||original->getCallingConv()!=CallingConv::C||
+    original->getFunctionType()!=source.getFunctionType()||
+    !ebpfos::native_set::NativeEntryConvention::sourceSignature(*original))return false;
+ auto padding=original->getFnAttribute("patchable-function-entry");
+ if(!padding.isStringAttribute()||padding.getValueAsString()!="5")return false;
+ // This address escapes through the actual image reservation table, so LTO
+ // must preserve the checked source signature and calling convention.
+ auto *table=native->getGlobalVariable("ebpfos_native_entry_functions");
+ auto *storage=table&&table->hasInitializer()?dyn_cast<GlobalVariable>(table->getInitializer()->stripPointerCasts()):nullptr;
+ auto *array=storage&&storage->isConstant()&&storage->hasInitializer()?dyn_cast<ConstantArray>(storage->getInitializer()):nullptr;
+ bool reserved=false;
+ if(array)for(auto &value:array->operands())reserved|=value->stripPointerCasts()==original;
+ if(!reserved)return false;
+ for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg}) {
+  if(source.hasRetAttribute(kind)!=original->hasRetAttribute(kind))return false;
+  for(unsigned i=0;i<source.arg_size();++i)
+   if(source.hasParamAttribute(i,kind)!=original->hasParamAttribute(i,kind))return false;
+ }
+ for(auto &argument:source.args())
+  for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,
+      Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,
+      Attribute::SwiftError,Attribute::SwiftAsync})
+   if(argument.hasAttribute(kind))return false;
+ return true;
+}
 int main(int argc,char **argv) {
- if(argc!=7){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT\n";return 2;}
+ if(argc!=7&&argc!=8){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT [PREPARED_NATIVE_IR]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  auto fail=[](const Twine &message){errs()<<message<<"\n";return 1;};
+ std::unique_ptr<Module> native;
+ if(argc==8){native=parseIRFile(argv[7],diagnostic,context);if(!native){diagnostic.print(argv[0],errs());return 1;}}
  std::ifstream roots(argv[3]);std::string name;std::vector<std::string> source;
  while(roots>>name)source.push_back(name);
  if(source.empty())return fail("empty native source unit");
@@ -42,9 +77,11 @@ int main(int argc,char **argv) {
  bool partial=operation.ends_with("-part");
  bool prepare=operation=="prepare"||operation=="prepare-part";
  if(!prepare&&operation!="extract"&&operation!="extract-part")return fail("unknown native version operation");
+ unsigned privateSourceABIs=0;
  for(unsigned i=0;i<source.size();++i){
   std::string target=std::string(argv[4])+"_"+std::to_string(i);
   auto *function=module->getFunction(prepare?source[i]:target);
+  if(!function&&prepare)function=ebpfos::native_set::materializeNativeAlias(*module,source[i]);
   if(!function||function->isDeclaration()){
    if(!partial)return fail("missing source definition: "+source[i]);
    // Every translation unit uses the same root order and prefix. References
@@ -52,11 +89,11 @@ int main(int argc,char **argv) {
    if(prepare&&function)function->setName(target);
    continue;
   }
-  // A private entry with parameters may have an IPO-specialized ABI. Keep
-  // refusing it until that original entry and all native callers are rebuilt.
   bool privateEntry=function->hasLocalLinkage();
-  if((privateEntry&&!privateNoArgumentEntry(*function))||function->getCallingConv()!=CallingConv::C||function->isVarArg())
+  bool checkedABI=privateEntry&&preparedSourceABI(*function,native.get());
+  if((privateEntry&&!privateNoArgumentEntry(*function)&&!checkedABI)||function->getCallingConv()!=CallingConv::C||function->isVarArg())
    return fail("native source entry needs an external, fixed C ABI: "+source[i]);
+  privateSourceABIs+=checkedABI;
   if(prepare){function->setName(target);function->setDSOLocal(true);
    if(privateEntry)function->setLinkage(GlobalValue::ExternalLinkage);
    if(auto *debug=function->getSubprogram()){
@@ -65,7 +102,8 @@ int main(int argc,char **argv) {
    }}
   selected.insert(function);entries.push_back(json::Object{{"source",source[i]},{"target",target}});
  }
- json::Object report{{"entries",std::move(entries)},{"trust","native module"}};
+ json::Object report{{"entries",std::move(entries)},{"trust","native module"},
+  {"private_native_source_abis",privateSourceABIs}};
  if(!prepare){
   // Constants used by these bodies belong to the new module. Mutable Linux
   // objects remain imports, so this cannot silently create private kernel state.
@@ -82,7 +120,7 @@ int main(int argc,char **argv) {
     }
     for(auto &block:*function)for(auto &instruction:block){
      if(auto *call=dyn_cast<CallBase>(&instruction)){
-      bodyInlineAsm|=call->isInlineAsm();
+      bodyInlineAsm|=call->isInlineAsm()&&!cast<InlineAsm>(call->getCalledOperand())->getAsmString().empty();
       if(call->getCallingConv()!=CallingConv::C&&!call->isInlineAsm())return fail("non-C imported call ABI");
      }
      for(auto &operand:instruction.operands())queue.push_back(operand);

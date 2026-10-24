@@ -95,6 +95,7 @@ def main(arguments=None):
     for name in ['build', 'source-tree', 'extractor', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--recipe', type=Path, help='Saved Kbuild recipe for --source inputs')
+    p.add_argument('--native-ir', type=Path, help='Prepared IR used to build the image; check parameterized static entries against its preserved source ABI')
     roots = p.add_mutually_exclusive_group(required=True)
     roots.add_argument('--roots', type=Path)
     roots.add_argument('--units', type=Path, help='Computed source link units; expand changed functions into all containing native entries')
@@ -149,7 +150,9 @@ def main(arguments=None):
             frontend, prepared, optimized, extracted, final = [out/(label+suffix) for suffix in ['.source.bc', '.prepared.bc', '.optimized.bc', '.extracted.bc', '.bc']]
             run(label+'-frontend', [*command, '-iquote', quote_directory, '-fno-lto', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', source, '-o', frontend])
             operation = '-part' if a.version else ''
-            run(label+'-prepare', [a.extractor.resolve(), 'prepare'+operation, frontend, a.roots.resolve(), prefix, prepared, out/(label+'.prepare.json')])
+            prepare_report = out/(label+'.prepare.json')
+            run(label+'-prepare', [a.extractor.resolve(), 'prepare'+operation, frontend, a.roots.resolve(), prefix, prepared, prepare_report,
+                                  *([a.native_ir.resolve()] if a.native_ir else [])])
             run(label+'-optimize', ['opt-18', '-passes=default<O2>', prepared, '-o', optimized])
             receipt = out/(label+'.json')
             run(label+'-extract', [a.extractor.resolve(), 'extract'+operation, optimized, a.roots.resolve(), prefix, extracted, receipt])
@@ -165,7 +168,8 @@ def main(arguments=None):
                 (out/(label+'-objtool-deferred.json')).write_text(json.dumps(dict(
                     stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
             objects.append(obj.name)
-            parts.append(dict(json.loads(receipt.read_text()), source_file=str(source), recipe=str(recipe)))
+            parts.append(dict(json.loads(receipt.read_text()), source_file=str(source), recipe=str(recipe),
+                              private_native_source_abis=json.loads(prepare_report.read_text()).get('private_native_source_abis',0)))
         merged = dict(parts[0] if len(parts) == 1 else {},
                       entries=complete_entries(parts, root_names), trust='native module', translation_units=parts)
         (out/(prefix+'.json')).write_text(json.dumps(merged, indent=2)+'\n')

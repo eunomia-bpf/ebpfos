@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the Linux-source native journal KVM controls and amortized costs."""
-import argparse,csv,gzip,io,json,math,re,statistics,sys
+import argparse,csv,gzip,hashlib,io,json,math,re,statistics,sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -11,7 +11,7 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant'],default='lcm')
+  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256'],default='lcm')
   parser.add_argument('--constant-function');parser.add_argument('--constant-base',type=int)
   args=parser.parse_args(arguments[1:])
   if args.oracle=='constant' and (not args.constant_function or args.constant_base is None):parser.error('constant oracle needs --constant-function and --constant-base')
@@ -122,13 +122,15 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline','math','constant']
+ assert oracle in ['lcm','cmdline','math','constant','sha256']
  cmdline=oracle=='cmdline'
  math_units=oracle=='math'
  constant_unit=oracle=='constant'
+ sha256_unit=oracle=='sha256'
  source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
  symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
  if constant_unit:source_names=symbols=[constant['function']]
+ if sha256_unit:source_names=symbols=['sha256_blocks_generic']
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
   units=json.loads(gzip.decompress((root.parent/'units/units.json.gz').read_bytes()))
@@ -157,11 +159,29 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  generations=[0]+[int(r['to']) for r in operations if r['step'].startswith(('switch-','generation-'))]
  assert len(receipts)==len(generations) and all(not r.get('errno') for r in receipts)
  costs=defaultdict(list);cases=0;calls=0
+ sha256_reference={}
+ if sha256_unit:
+  text=gzip.decompress((root.parent/'native/native-source/native-source.csv.gz').read_bytes()).decode()
+  for fields in csv.reader(io.StringIO(text)):
+   if fields[0]=='digest':
+    index,count=map(int,fields[1:3]);assert index not in sha256_reference and len(fields)==11
+    sha256_reference[index]=(count,[int(word,16) for word in fields[3:]])
+  assert sorted(sha256_reference)==list(range(8))
+  assert [sha256_reference[i][0] for i in range(8)]==[1,1,1,2,2,3,4,4]
+  for index,message in [(0,b''),(1,b'abc')]:
+   digest=hashlib.sha256(message).digest()
+   assert sha256_reference[index][1]==[int.from_bytes(digest[i:i+4],'big') for i in range(0,32,4)]
+ def check_digest(fields,generation):
+  assert sha256_unit
+  index,count=map(int,fields[1:3]);assert index in sha256_reference and len(fields)==11
+  blocks,expected=sha256_reference[index];expected=list(expected);expected[0]=(expected[0]+generation)&0xffffffff
+  assert count==blocks and [int(word,16) for word in fields[3:]]==expected
  def log_expected(shift,generation):
   value=(shift<<24)+generation
   return value,((value*646456993)>>31)+generation
  def batch_expected(name,generation):
   if constant_unit:return constant['base']+generation
+  if sha256_unit:return (sha256_reference[2][1][0]+generation)&0xffffffff
   if cmdline:return cmdline_expected(2,generation)[name=='cmdline_find_option']
   if name in ['intlog2','intlog10']:return log_expected(3,generation)[name=='intlog10']
   return 24+generation
@@ -175,6 +195,8 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='digest':
+    check_digest(fields,generation);cases+=1
    elif fields[0]=='constant':
     assert constant_unit
     index,actual=map(int,fields[1:]);assert 0<=index<8 and actual==constant['base']+generation
@@ -191,7 +213,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     expected=batch_expected(name,generation)
     assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
     costs[(name,generation)].append(ns/count);observed+=1;calls+=count
-  assert observed==(16 if constant_unit else 64 if math_units else 32)
+  assert observed==(16 if constant_unit or sha256_unit else 64 if math_units else 32)
  assert set(generations)=={0,1,2,3,4,5}
  native=root.parent/'native/native-source'
  def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
@@ -206,6 +228,8 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='digest':
+   check_digest(fields,0);native_cases+=1
   elif fields[0]=='constant':
    assert constant_unit
    index,actual=map(int,fields[1:]);assert 0<=index<8 and actual==constant['base']
@@ -241,7 +265,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
  add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
  add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
- add('behavior_cases',cases,'cases','independent '+('token' if cmdline else 'arithmetic')+' oracle covers all original entries and all generations')
+ add('behavior_cases',cases,'cases','independent '+('token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'arithmetic')+' oracle covers all original entries and all generations')
  add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
  initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
  add('unit_switch_p50',statistics.median(initial),'ns',str(len(symbols))+' original Linux entries; atomic source-unit publication and restoration')

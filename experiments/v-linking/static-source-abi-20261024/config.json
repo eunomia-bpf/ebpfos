@@ -1,0 +1,32 @@
+{
+  "functions": [
+    "sha256_blocks_generic"
+  ],
+  "translation_unit": "lib/crypto/sha256.c",
+  "before": "memzero_explicit(W, sizeof(W));",
+  "after": "state->h[0] += {value};\n\tmemzero_explicit(W, sizeof(W));",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "sha256",
+  "probe_source": "sha256_probe.c",
+  "workload_source": "sha256_workload.c",
+  "workload_libraries": [
+    "-lcrypto",
+    "-ldl",
+    "-pthread"
+  ],
+  "probe_symbols": {
+    "entry_address": "sha256_blocks_generic"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-static-args-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "native source ABI for static pointer/size parameters; trusted global comparison; no protected admission"
+}

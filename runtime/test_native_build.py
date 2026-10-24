@@ -20,12 +20,12 @@ class NativeSource(unittest.TestCase):
     def run_command(self, *argv):
         return subprocess.run(list(map(str, argv)), capture_output=True)
 
-    def extract(self, source, root='entry'):
+    def extract(self, source, root='entry', native=None):
         (self.root/'input.c').write_text(source)
         (self.root/'roots').write_text(root+'\n')
         q = self.run_command('clang-18', '-O2', '-g', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'input.c', '-o', self.root/'source.bc')
         self.assertEqual(q.returncode, 0, q.stderr)
-        q = self.run_command(self.tool, 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json')
+        q = self.run_command(self.tool, 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []))
         if q.returncode:
             return q, ''
         q = self.run_command('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
@@ -36,6 +36,77 @@ class NativeSource(unittest.TestCase):
         q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', '-S', self.root/'extracted.bc', '-o', self.root/'final.ll')
         self.assertEqual(q.returncode, 0, q.stderr)
         return q, (self.root/'final.ll').read_text()
+
+    def native_reference(self, source):
+        reserver=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not reserver:self.skipTest('set RT_NATIVE_ENTRY_RESERVER to the compiled native image reservation tool')
+        (self.root/'original.c').write_text(source)
+        (self.root/'roots').write_text('entry\n')
+        q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'original.c','-o',self.root/'original.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command(reserver,self.root/'original.bc',self.root/'roots',self.root/'native.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        return self.root/'native.bc'
+
+    def test_static_parameters_follow_the_prepared_native_source_abi(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        native=self.native_reference(source)
+        q,ir=self.extract(source.replace('a*17+b','a*17+b+1'),native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('define internal',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+        (self.root/'main.c').write_text('int version_0(int,int); int main(void){return version_0(2,3)!=38;}')
+        q=self.run_command('clang-18',self.root/'main.c',self.root/'final.ll','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_static_native_abi_requires_the_actual_reservation(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        self.native_reference(source)
+        q,_=self.extract(source,native=self.root/'original.bc')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_formal_bindings_can_follow_stack_allocations(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){volatile int slot[2];slot[0]=a;slot[1]=b;return slot[0]*17+slot[1];}'
+        native=self.native_reference(source)
+        q,_=self.extract(source,native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+
+    def test_static_native_fastcc_is_not_called_as_c(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        native=self.native_reference(source)
+        q=self.run_command('llvm-dis-18',native,'-o','-');self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'wrong.ll').write_bytes(q.stdout.replace(b'define internal ',b'define internal fastcc ',1))
+        q,_=self.extract(source,native=self.root/'wrong.ll')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_source_argument_order_must_be_retained(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        native=self.native_reference(source)
+        q=self.run_command('llvm-dis-18',native,'-o','-');self.assertEqual(q.returncode,0,q.stderr)
+        text=q.stdout.decode().replace('metadata i32 %0,','metadata i32 %swap,').replace('metadata i32 %1,','metadata i32 %0,').replace('metadata i32 %swap,','metadata i32 %1,')
+        self.assertNotEqual(text,q.stdout.decode())
+        (self.root/'wrong.ll').write_text(text)
+        q,_=self.extract(source,native=self.root/'wrong.ll')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_return_extension_must_match(self):
+        source='static __attribute__((used,noinline)) signed char entry(signed char a){return a;}'
+        native=self.native_reference(source)
+        q,_=self.extract(source.replace('signed char entry','unsigned char entry'),native=native)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_pointer_is_not_a_by_value_argument(self):
+        source='static __attribute__((used,noinline)) int entry(void *a,int b){return *(int *)a+b;}'
+        native=self.native_reference(source)
+        q,_=self.extract('struct big {long v[4];}; static __attribute__((used,noinline)) int entry(struct big a,int b){return a.v[0]+b;}',native=native)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
 
     def test_existing_storage_and_callee_are_imports(self):
         q, ir = self.extract('int shared=7; __attribute__((noinline)) int helper(int x){return x+1;} int entry(int x){return helper(x)+shared;}')
@@ -146,6 +217,12 @@ class NativeSource(unittest.TestCase):
         q, _ = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("call hidden");return x;}')
         self.assertNotEqual(q.returncode, 0)
         self.assertIn(b'needs retained code/storage', q.stderr)
+
+    def test_empty_compiler_barrier_cannot_reference_static_call_text(self):
+        q, ir = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("":::"memory");return x;}')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('module asm',ir)
+        self.assertIn('asm sideeffect ""',ir)
 
     def test_module_export_record_can_be_removed(self):
         q, ir = self.extract(r'asm(".section \".export_symbol\",\"a\"; .quad entry; .previous"); int entry(int x){return x+1;}')
