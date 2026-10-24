@@ -1,0 +1,193 @@
+kind,arm,group,function,version,metric,value,low,high,detail
+rejected batch,,,__x64_sys_sched_get_priority_max,,errno,-125,,,stage=current_image_verified; reason=component_incomplete; no bindings or history published
+rejected batch,,,__x64_sys_sched_get_priority_min,,errno,-125,,,stage=current_image_verified; reason=component_incomplete; no bindings or history published
+rejected batch,,,__x64_sys_umask,,errno,-125,,,stage=current_image_verified; reason=component_incomplete; no bindings or history published
+rejected batch,,,__x64_sys_personality,,errno,-125,,,stage=current_image_verified; reason=component_incomplete; no bindings or history published
+rejected batch,,,__x64_sys_getgid,,errno,-125,,,stage=current_image_verified; reason=component_incomplete; no bindings or history published
+rejected batch,,,__x64_sys_getegid,,errno,-125,,,stage=current_image_verified; reason=component_incomplete; no bindings or history published
+rejected batch,,,__x64_sys_getcpu,,errno,-91,,,stage=program_load; reason=entry_check; no bindings or history published
+executed kernel,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+live shared state,native,0,,1,first_exchange_histories,5385,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+live shared state,native,1,,2,first_exchange_histories,2807,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+live shared state,native,,,,checked_exchange_pairs,8192,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,native,,,,final_file_modes_and_group_owners,16384,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,native,,,,cpu_output_queries,32798,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,native,,,,state_checks,393296,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,native,,,,overlapping_call_intervals,7666,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,native,0,,1,first_exchange_histories,184,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+foreground shared state,native,1,,history 3,first_exchange_histories,328,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+foreground shared state,native,,,,checked_exchange_pairs,512,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,native,,,,final_file_modes_and_group_owners,1024,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,native,,,,cpu_output_queries,2078,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,native,,,,state_checks,24656,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,native,,,,overlapping_call_intervals,413,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live boundary before,native,,,,completed_rounds_before,28,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary before,native,,,,completed_rounds_after,47,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary before,native,,,,begin_ns,8142197193,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary before,native,,,,end_ns,8164066421,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,native,,,,completed_rounds_before,48,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,native,,,,completed_rounds_after,64,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,native,,,,begin_ns,8165602144,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,native,,,,end_ns,8184092911,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,native,,,,completed_rounds_before,200,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,native,,,,completed_rounds_after,219,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,native,,,,begin_ns,8346135735,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,native,,,,end_ns,8368109705,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,native,,,,completed_rounds_before,220,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,native,,,,completed_rounds_after,236,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,native,,,,begin_ns,8369195578,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,native,,,,end_ns,8388087223,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,native,,,,completed_rounds_before,901,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,native,,,,completed_rounds_after,917,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,native,,,,begin_ns,10317843920,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,native,,,,end_ns,10336142863,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,native,,,,completed_rounds_before,918,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,native,,,,completed_rounds_after,934,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,native,,,,begin_ns,10337387069,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,native,,,,end_ns,10356083981,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+executed kernel,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+live shared state,compiled,0,,1,first_exchange_histories,3821,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+live shared state,compiled,1,,2,first_exchange_histories,4371,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+live shared state,compiled,,,,checked_exchange_pairs,8192,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,compiled,,,,final_file_modes_and_group_owners,16384,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,compiled,,,,cpu_output_queries,32798,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,compiled,,,,state_checks,393296,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live shared state,compiled,,,,overlapping_call_intervals,7716,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,compiled,0,,1,first_exchange_histories,366,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+foreground shared state,compiled,1,,history 3,first_exchange_histories,146,,,actual group identity retained; private GIDs/personality and shared fs mask checked; file mode and group owner agree with separate native Linux
+foreground shared state,compiled,,,,checked_exchange_pairs,512,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,compiled,,,,final_file_modes_and_group_owners,1024,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,compiled,,,,cpu_output_queries,2078,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,compiled,,,,state_checks,24656,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+foreground shared state,compiled,,,,overlapping_call_intervals,422,,,syscall brackets show opportunities for interleaving; no instruction-level switch-overlap proof or ordinary-call price
+live boundary before,compiled,,,,completed_rounds_before,25,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary before,compiled,,,,completed_rounds_after,41,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary before,compiled,,,,begin_ns,3525927052,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary before,compiled,,,,end_ns,3544108174,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,compiled,,,,completed_rounds_before,101,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,compiled,,,,completed_rounds_after,120,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,compiled,,,,begin_ns,3614509285,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary refused,compiled,,,,end_ns,3636061574,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,compiled,,,,completed_rounds_before,152,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,compiled,,,,completed_rounds_after,169,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,compiled,,,,begin_ns,3679856579,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary cold-retired,compiled,,,,end_ns,3700060908,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,compiled,,,,completed_rounds_before,255,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,compiled,,,,completed_rounds_after,272,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,compiled,,,,begin_ns,3800588717,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary published,compiled,,,,end_ns,3820057378,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,compiled,,,,completed_rounds_before,837,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,compiled,,,,completed_rounds_after,853,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,compiled,,,,begin_ns,5629087140,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary restored,compiled,,,,end_ns,5648079990,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,compiled,,,,completed_rounds_before,883,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,compiled,,,,completed_rounds_after,901,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,compiled,,,,begin_ns,5683215584,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+live boundary retired,compiled,,,,end_ns,5704102328,,,"markers bracket batch refusal, cold-candidate reclamation, correct retry, rollback and replacement retirement; original groups continue without being parked"
+compiled entries,,,__x64_sys_getcpu,1,calls,17438,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getcpu,2,calls,16399,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getcpu,3,calls,1039,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getegid,1,calls,34824,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getegid,2,calls,32772,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getegid,3,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getegid,4,calls,2052,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getgid,1,calls,34824,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getgid,2,calls,32772,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getgid,3,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_getgid,4,calls,2052,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_personality,1,calls,17414,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_personality,2,calls,17539,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_personality,3,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_personality,4,calls,1603,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_max,1,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_max,2,calls,5376,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_max,3,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_max,4,calls,2688,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_min,1,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_min,2,calls,5376,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_min,3,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_sched_get_priority_min,4,calls,2688,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_umask,1,calls,17410,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_umask,2,calls,9088,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_umask,3,calls,0,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+compiled entries,,,__x64_sys_umask,4,calls,960,,,"all CPU shards summed, including zero shards; third-version counters retained after observer detach"
+live version entries,,0,__x64_sys_getcpu,1,calls,16399,,,TGID=63; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,0,__x64_sys_getgid,1,calls,32772,,,TGID=63; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,0,__x64_sys_getegid,1,calls,32772,,,TGID=63; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,0,__x64_sys_personality,1,calls,16387,,,TGID=63; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,0,__x64_sys_umask,1,calls,16385,,,TGID=63; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,1,__x64_sys_getcpu,2,calls,16399,,,TGID=64; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,1,__x64_sys_getgid,2,calls,32772,,,TGID=64; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,1,__x64_sys_getegid,2,calls,32772,,,TGID=64; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,1,__x64_sys_personality,2,calls,16387,,,TGID=64; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+live version entries,,1,__x64_sys_umask,2,calls,8192,,,TGID=64; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,0,__x64_sys_getcpu,1,calls,1039,,,TGID=142; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,0,__x64_sys_getgid,1,calls,2052,,,TGID=142; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,0,__x64_sys_getegid,1,calls,2052,,,TGID=142; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,0,__x64_sys_personality,1,calls,1027,,,TGID=142; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,0,__x64_sys_umask,1,calls,1025,,,TGID=142; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,1,__x64_sys_getcpu,3,calls,1039,,,TGID=143; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,1,__x64_sys_getgid,4,calls,2052,,,TGID=143; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,1,__x64_sys_getegid,4,calls,2052,,,TGID=143; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,1,__x64_sys_personality,4,calls,1027,,,TGID=143; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+foreground version entries,,1,__x64_sys_umask,4,calls,512,,,TGID=143; every observed call stays in its assigned version across publication/rollback; no third-version entries from original groups
+unpublished candidate,,,__x64_sys_getegid,3,calls,0,,,all CPU shards read after observer detach; reclaimed before correct retry; original groups remained running
+unpublished candidate,,,__x64_sys_getgid,3,calls,0,,,all CPU shards read after observer detach; reclaimed before correct retry; original groups remained running
+unpublished candidate,,,__x64_sys_personality,3,calls,0,,,all CPU shards read after observer detach; reclaimed before correct retry; original groups remained running
+unpublished candidate,,,__x64_sys_sched_get_priority_max,3,calls,0,,,all CPU shards read after observer detach; reclaimed before correct retry; original groups remained running
+unpublished candidate,,,__x64_sys_sched_get_priority_min,3,calls,0,,,all CPU shards read after observer detach; reclaimed before correct retry; original groups remained running
+unpublished candidate,,,__x64_sys_umask,3,calls,0,,,all CPU shards read after observer detach; reclaimed before correct retry; original groups remained running
+foreground entry after refusal,,,__x64_sys_sched_get_priority_max,2,calls,2688,,,TGID=71; exact native output; published version selected
+foreground entry after refusal,,,__x64_sys_sched_get_priority_min,2,calls,2688,,,TGID=71; exact native output; published version selected
+foreground entry after refusal,,,__x64_sys_umask,2,calls,448,,,TGID=71; exact native output; published version selected
+foreground entry after refusal,,,__x64_sys_personality,2,calls,576,,,TGID=71; exact native output; published version selected
+foreground entry after retry,,,__x64_sys_sched_get_priority_max,4,calls,2688,,,TGID=145; exact native output; published version selected
+foreground entry after retry,,,__x64_sys_sched_get_priority_min,4,calls,2688,,,TGID=145; exact native output; published version selected
+foreground entry after retry,,,__x64_sys_umask,4,calls,448,,,TGID=145; exact native output; published version selected
+foreground entry after retry,,,__x64_sys_personality,4,calls,576,,,TGID=145; exact native output; published version selected
+foreground entry after rollback,,,__x64_sys_sched_get_priority_max,2,calls,2688,,,TGID=215; exact native output; published version selected
+foreground entry after rollback,,,__x64_sys_sched_get_priority_min,2,calls,2688,,,TGID=215; exact native output; published version selected
+foreground entry after rollback,,,__x64_sys_umask,2,calls,448,,,TGID=215; exact native output; published version selected
+foreground entry after rollback,,,__x64_sys_personality,2,calls,576,,,TGID=215; exact native output; published version selected
+named publication load,,,__x64_sys_getegid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate17.verifier.gz
+named publication load,,,__x64_sys_getgid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate25.verifier.gz
+named publication load,,,__x64_sys_personality,,verified_instructions,20,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate35.verifier.gz
+named publication load,,,__x64_sys_umask,,verified_instructions,26,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate5.verifier.gz
+named publication load,,,__x64_sys_getegid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate37.verifier.gz
+named publication load,,,__x64_sys_getcpu,,verified_instructions,36,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate9.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_max,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate32.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_min,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate22.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_max,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate21.verifier.gz
+named publication load,,,__x64_sys_personality,,verified_instructions,20,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate24.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_max,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate3.verifier.gz
+named publication load,,,__x64_sys_personality,,verified_instructions,20,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate6.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_max,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate12.verifier.gz
+named publication load,,,__x64_sys_umask,,verified_instructions,26,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate14.verifier.gz
+named publication load,,,__x64_sys_getegid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate8.verifier.gz
+named publication load,,,__x64_sys_getgid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate36.verifier.gz
+named publication load,,,__x64_sys_getcpu,,verified_instructions,36,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate38.verifier.gz
+named publication load,,,__x64_sys_getcpu,,verified_instructions,36,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate18.verifier.gz
+named publication load,,,__x64_sys_personality,,verified_instructions,20,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate15.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_min,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate13.verifier.gz
+named publication load,,,__x64_sys_umask,,verified_instructions,26,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate23.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_min,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate33.verifier.gz
+named publication load,,,__x64_sys_sched_get_priority_min,,verified_instructions,24,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate4.verifier.gz
+named publication load,,,__x64_sys_getgid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate7.verifier.gz
+named publication load,,,__x64_sys_getegid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate26.verifier.gz
+named publication load,,,__x64_sys_getgid,,verified_instructions,23,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate16.verifier.gz
+named publication load,,,__x64_sys_umask,,verified_instructions,26,,,unchanged verifier instruction limit; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate34.verifier.gz
+wrong export object,,,__x64_sys_umask,,verified_instructions,26,,,valid umask object verifies; requested getcpu export absent; EPROTOTYPE after load; evidence=results/rt-rejected-live-batch-process-20261022-01/matched/compiled/session-0/candidate27.verifier.gz
+earlier mapping benefit,,,,,priced-1,39.17438431099867,36.5558537093851,41.12996868874051,"previous L1#7 result; faster uniform compiled baseline,32 matched blocks; not rerun or combined with this L1#6 batch; evidence=/workspaces/repository/experiments/rt-live/racing-fs-batch-process-benefit-20261022/results.csv"
+earlier mapping benefit,,,,,priced-2,38.70705568700925,36.973543944834205,41.91386903304113,"previous L1#7 result; faster uniform compiled baseline,32 matched blocks; not rerun or combined with this L1#6 batch; evidence=/workspaces/repository/experiments/rt-live/racing-fs-batch-process-benefit-20261022/results.csv"
+summary,,,,,KVM_boots,2,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,native_comparisons,11,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,named_publication_loads,27,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,all_verified_object_loads,28,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,unpublished_ids_reclaimed_while_old_groups_run,6,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,source_entries_reused,7,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,new_source_guests,0,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,tracked_program_ids_reclaimed,27,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,third_version_ids_reclaimed_while_old_groups_run,7,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,checked_exchange_pairs,17408,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,overlapping_call_intervals,16217,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
+summary,,,,,compiled_entries,254314,,,matching L1#6 native/compiled pair; source admission belongs to the preceding run; no new function-name or whole-image coverage claim
