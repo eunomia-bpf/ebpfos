@@ -48,7 +48,7 @@ The [scheduler priority-loop timing prototype](../../experiments/proto/archive/p
 
 The October15 [RT compiler-frontier scheduler run](../../experiments/rt-live/frontier-analysis.md)
 finds seven own-admitted roots reaching missing scheduler bodies. Its generated
-closed selection retains the refusals instead of adding native fallback.
+closed selection retains the refusals instead of adding native fallback. The [capability/accounting batch](../../experiments/rt-live/capability-accounting-source-batches-20261022/analysis.md) likewise stops three query roots before BPF emission on retained assembly calls while publishing the nine verified members. Its verification collection contains all twelve selected roots, including not_compiled records; interpret each verdict and actual load attempt rather than treating collection membership as admission.
 A complete write table still cannot make a static BTF function independently
 global, or permit a writable byte-memory parameter to erase a typed runqueue's
 field authority. The final bound rows expose an older linked libbpf that
