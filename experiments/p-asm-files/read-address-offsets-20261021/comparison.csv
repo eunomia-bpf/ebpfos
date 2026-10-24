@@ -1,0 +1,819 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3117,3171,54,20965 original functions; configured-image coverage,results/p-read-address-offsets-20261021
+baseline_refresh,closure_complete,3117,3117,0,Fresh baseline differences are separate from candidate effects,results/p-read-address-offsets-20261021
+retained_to_after,closure_complete,3117,3171,54,,results/p-read-address-offsets-20261021
+whole_image,named,3270,3325,55,20965 original functions; configured-image coverage,results/p-read-address-offsets-20261021
+baseline_refresh,named,3273,3270,-3,Fresh baseline differences are separate from candidate effects,results/p-read-address-offsets-20261021
+retained_to_after,named,3273,3325,52,,results/p-read-address-offsets-20261021
+whole_image,compiled,15341,15341,0,,results/p-read-address-offsets-20261021
+matched_relink,roots,162,162,0,,results/p-read-address-offsets-20261021
+matched_relink,candidates,121,121,0,,results/p-read-address-offsets-20261021
+matched_relink,program_loads,0,56,56,,results/p-read-address-offsets-20261021
+matched_relink,closed_program_loads,0,54,54,,results/p-read-address-offsets-20261021
+named_body_change,gains,,55,,acpi_cpc_valid; acpi_get_cpu_uid; acpi_get_processor_handle; acpi_map_cpuid; acpi_processor_get_bios_limit; apic_default_calc_apicid; arch_asym_cpu_priority; arch_irq_stat_cpu; choose_idle_cpu; cppc_allow_fast_switch; cppc_get_transition_latency; cppc_perf_ctrs_in_pcc_cpu; cpu_is_hotpluggable; cpu_stop_park; cpufreq_cpu_get_raw; cpufreq_cpu_policy; cpus_peek_for_pending_ipi; cpus_share_cache; cpus_share_cache_shard; cpus_share_resources; cpus_share_smt; default_cpu_present_to_apicid; dl_scaled_delta_exec; dl_task_needs_bw_move; effective_cpu_util; get_cpu_device; get_cpu_idle_time; get_nr_inodes; hw_breakpoint_is_used; hwp_get_cpu_scaling; hybrid_tsx_is_visible; idle_cpu; idle_task; idle_thread_get; init_cache_level; last_level_cache_is_valid; match_smt; need_mlock_drain; nr_context_switches; nr_context_switches_cpu; nr_iowait; nr_iowait_cpu; nr_processes; nr_running; phys_package_first_cpu; post_init_entity_util_avg; rcu_cpu_beenfullyonline; rcu_cpu_online; rcu_get_gpwrap_count; rcu_tasks_is_holdout; rcu_watching_zero_in_eqs; rcutree_dying_cpu; sched_use_asym_prio; select_idle_core; task_curr,results/p-read-address-offsets-20261021
+named_body_change,losses,,0,,,results/p-read-address-offsets-20261021
+complete_closure_change,gains,,54,,acpi_cpc_valid; acpi_get_cpu_uid; acpi_get_processor_handle; acpi_map_cpuid; acpi_processor_get_bios_limit; apic_default_calc_apicid; arch_asym_cpu_priority; arch_irq_stat_cpu; choose_idle_cpu; cppc_allow_fast_switch; cppc_get_transition_latency; cppc_perf_ctrs_in_pcc; cppc_perf_ctrs_in_pcc_cpu; cpu_is_hotpluggable; cpu_stop_park; cpufreq_cpu_get_raw; cpufreq_cpu_policy; cpus_peek_for_pending_ipi; cpus_share_cache; cpus_share_cache_shard; cpus_share_resources; cpus_share_smt; default_cpu_present_to_apicid; dl_scaled_delta_exec; dl_task_needs_bw_move; effective_cpu_util; get_cpu_device; get_cpu_idle_time; get_nr_inodes; hw_breakpoint_is_used; hybrid_tsx_is_visible; idle_cpu; idle_task; idle_thread_get; init_cache_level; last_level_cache_is_valid; match_smt; need_mlock_drain; nr_context_switches; nr_context_switches_cpu; nr_iowait; nr_iowait_cpu; nr_processes; nr_running; phys_package_first_cpu; rcu_cpu_beenfullyonline; rcu_cpu_online; rcu_get_gpwrap_count; rcu_tasks_is_holdout; rcu_watching_zero_in_eqs; rcutree_dying_cpu; sched_use_asym_prio; select_idle_core; task_curr,results/p-read-address-offsets-20261021
+complete_closure_change,losses,,0,,,results/p-read-address-offsets-20261021
+baseline_named_loss,functions,,3,,__initstub__kmod_common__505_435_cpu_finalize_pre_userspace7; cpu_util_cfs; cpu_util_cfs_boost,results/p-read-address-offsets-20261021
+source,compiled_units_examined,,15341,,Read-only C++ LLVM IR census,results/p-read-address-offsets-20261021/census.cpp
+source,existing_reader_calls,,386,,156 original roots; only global-rooted integer round-trips into already checked readers,results/p-read-address-offsets-20261021
+read_site,x86_get_pmu,,x86_get_pmu,,base=cpu_hw_events; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,hybrid_tsx_is_visible,,hybrid_tsx_is_visible,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,fini_debug_store_on_cpu,,fini_debug_store_on_cpu,,base=cpu_hw_events; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=32; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_show_interrupts,,arch_show_interrupts,,base=irq_stat; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=32; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_irq_stat_cpu,,arch_irq_stat_cpu,,base=irq_stat; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,init_cache_level,,init_cache_level,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,populate_cache_leaves,,populate_cache_leaves,,base=cpu_llc_shared_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,populate_cache_leaves,,populate_cache_leaves,,base=cpu_llc_shared_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,populate_cache_leaves,,populate_cache_leaves,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_cpuinfo,,show_cpuinfo,,base=cpu_core_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,request_microcode_fw,,request_microcode_fw,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,request_microcode_fw,,request_microcode_fw,,base=cpu_info; width=8; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,request_microcode_fw,,request_microcode_fw,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,request_microcode_amd,,request_microcode_amd,,base=cpu_info; width=8; alignment=1; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_get_cpu_uid,,acpi_get_cpu_uid,,base=x86_cpu_to_acpiid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_mp_cpu_die,,acpi_mp_cpu_die,,base=x86_cpu_to_apicid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=2; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=2; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=1; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=2; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=1; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_power_init_bm_check,,acpi_processor_power_init_bm_check,,base=cpu_info; width=8; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpu_sibling_map,,set_cpu_sibling_map,,base=cpu_info; width=16; alignment=2; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,match_smt,,match_smt,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,match_smt,,match_smt,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,native_smp_cpus_done,,native_smp_cpus_done,,base=cpu_info; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,apic_default_calc_apicid,,apic_default_calc_apicid,,base=x86_cpu_to_apicid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,default_cpu_present_to_apicid,,default_cpu_present_to_apicid,,base=x86_cpu_to_apicid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,default_send_IPI_single_phys,,default_send_IPI_single_phys,,base=x86_cpu_to_apicid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,default_send_IPI_mask_sequence_phys,,default_send_IPI_mask_sequence_phys,,base=x86_cpu_to_apicid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,arch_asym_cpu_priority,,arch_asym_cpu_priority,,base=sched_core_priority; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,should_flush_tlb,,should_flush_tlb,,base=cpu_tlbstate; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,should_flush_tlb,,should_flush_tlb,,base=cpu_tlbstate_shared; width=8; alignment=1; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,nr_processes,,nr_processes,,base=process_counts; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,fail_show,,fail_show,,base=cpuhp_state; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,target_show,,target_show,,base=cpuhp_state; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,_cpu_up,,_cpu_up,,base=idle_threads; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,state_show,,state_show,,base=cpuhp_state; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,__cpuhp_state_add_instance_cpuslocked,,__cpuhp_state_add_instance_cpuslocked,,base=cpuhp_state; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpuhp_rollback_install,,cpuhp_rollback_install,,base=cpuhp_state; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,__cpuhp_setup_state_cpuslocked,,__cpuhp_setup_state_cpuslocked,,base=cpuhp_state; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_smt,,cpus_share_smt,,base=cpu_sibling_map; width=64; alignment=1; volatile=1; numeric_terms=2,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_cache_shard,,cpus_share_cache_shard,,base=sd_llc_id; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_cache_shard,,cpus_share_cache_shard,,base=sd_llc_id; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,idle_thread_get,,idle_thread_get,,base=idle_threads; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,update_rq_clock,,update_rq_clock,,base=arch_freq_scale; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,task_curr,,task_curr,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_cache,,cpus_share_cache,,base=sd_llc_id; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_cache,,cpus_share_cache,,base=sd_llc_id; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_resources,,cpus_share_resources,,base=sd_share_id; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_share_resources,,cpus_share_resources,,base=sd_share_id; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,nr_running,,nr_running,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,nr_context_switches_cpu,,nr_context_switches_cpu,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,nr_context_switches,,nr_context_switches,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,nr_iowait_cpu,,nr_iowait_cpu,,base=runqueues; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,nr_iowait,,nr_iowait,,base=runqueues; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,post_init_entity_util_avg,,post_init_entity_util_avg,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,post_init_entity_util_avg,,post_init_entity_util_avg,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,post_init_entity_util_avg,,post_init_entity_util_avg,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,post_init_entity_util_avg,,post_init_entity_util_avg,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,post_init_entity_util_avg,,post_init_entity_util_avg,,base=runqueues; width=64; alignment=32; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,remove_entity_load_avg,,remove_entity_load_avg,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=32; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=32; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=32; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_balance_find_dst_cpu,,sched_balance_find_dst_cpu,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,choose_idle_cpu,,choose_idle_cpu,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,choose_idle_cpu,,choose_idle_cpu,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,choose_idle_cpu,,choose_idle_cpu,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,choose_idle_cpu,,choose_idle_cpu,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,choose_idle_cpu,,choose_idle_cpu,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,select_idle_core,,select_idle_core,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_util,,cpu_util,,base=runqueues; width=32; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,update_group_capacity,,update_group_capacity,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_use_asym_prio,,sched_use_asym_prio,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_use_asym_prio,,sched_use_asym_prio,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_use_asym_prio,,sched_use_asym_prio,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_use_asym_prio,,sched_use_asym_prio,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_use_asym_prio,,sched_use_asym_prio,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,can_migrate_task,,can_migrate_task,,base=runqueues; width=32; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,can_migrate_task,,can_migrate_task,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,need_active_balance,,need_active_balance,,base=sched_core_priority; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,need_active_balance,,need_active_balance,,base=sched_core_priority; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,need_active_balance,,need_active_balance,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,need_active_balance,,need_active_balance,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,effective_cpu_util,,effective_cpu_util,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,effective_cpu_util,,effective_cpu_util,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,effective_cpu_util,,effective_cpu_util,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,effective_cpu_util,,effective_cpu_util,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,effective_cpu_util,,effective_cpu_util,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_cpu_util,,sched_cpu_util,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_cpu_util,,sched_cpu_util,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sched_dl_overflow,,sched_dl_overflow,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpus_allowed_dl,,set_cpus_allowed_dl,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpus_allowed_dl,,set_cpus_allowed_dl,,base=runqueues; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,set_cpus_allowed_dl,,set_cpus_allowed_dl,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,dl_scaled_delta_exec,,dl_scaled_delta_exec,,base=arch_freq_scale; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,dl_server_apply_params,,dl_server_apply_params,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,__dl_server_attach_root,,__dl_server_attach_root,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,dl_task_needs_bw_move,,dl_task_needs_bw_move,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,dl_clear_root_domain,,dl_clear_root_domain,,base=runqueues; width=16; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,dl_clear_root_domain,,dl_clear_root_domain,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,dl_clear_root_domain,,dl_clear_root_domain,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,idle_cpu,,idle_cpu,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,idle_cpu,,idle_cpu,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,idle_cpu,,idle_cpu,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,idle_cpu,,idle_cpu,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,idle_task,,idle_task,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_add_update_util_hook,,cpufreq_add_update_util_hook,,base=cpufreq_update_util_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,update_sched_domain_debugfs,,update_sched_domain_debugfs,,base=runqueues; width=64; alignment=16; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sugov_update_single_freq,,sugov_update_single_freq,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,sugov_update_shared,,sugov_update_shared,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_dl_rq,,print_dl_rq,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_dl_rq,,print_dl_rq,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,resched_latency_warn,,resched_latency_warn,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,check_all_holdout_tasks,,check_all_holdout_tasks,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_tasks_is_holdout,,rcu_tasks_is_holdout,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_tasks_is_holdout,,rcu_tasks_is_holdout,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_tasks_is_holdout,,rcu_tasks_is_holdout,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,process_srcu,,process_srcu,,base=rcu_data; width=8; alignment=1; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_rcu_gp_kthreads,,show_rcu_gp_kthreads,,base=rcu_data; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_get_gpwrap_count,,rcu_get_gpwrap_count,,base=rcu_data; width=32; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=context_tracking; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_recheck,,rcu_watching_snap_recheck,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_snap_save,,rcu_watching_snap_save,,base=context_tracking; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_zero_in_eqs,,rcu_watching_zero_in_eqs,,base=context_tracking; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_watching_zero_in_eqs,,rcu_watching_zero_in_eqs,,base=context_tracking; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_request_urgent_qs_task,,rcu_request_urgent_qs_task,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=context_tracking; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=runqueues; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=runqueues; width=32; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=runqueues; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=8; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=context_tracking; width=32; alignment=4; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=context_tracking; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=context_tracking; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=runqueues; width=64; alignment=64; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,print_cpu_stall_info,,print_cpu_stall_info,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_check_gp_kthread_expired_fqs_timer,,rcu_check_gp_kthread_expired_fqs_timer,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_check_gp_kthread_starvation,,rcu_check_gp_kthread_starvation,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_check_gp_kthread_starvation,,rcu_check_gp_kthread_starvation,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_cpu_online,,rcu_cpu_online,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_cpu_online,,rcu_cpu_online,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcu_cpu_beenfullyonline,,rcu_cpu_beenfullyonline,,base=rcu_data; width=8; alignment=1; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,rcutree_dying_cpu,,rcutree_dying_cpu,,base=rcu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,unbind_device_store,,unbind_device_store,,base=tick_cpu_device; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpus_peek_for_pending_ipi,,cpus_peek_for_pending_ipi,,base=call_single_queue; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_stop_park,,cpu_stop_park,,base=cpu_stopper; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,perf_install_in_context,,perf_install_in_context,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,__perf_install_in_context,,__perf_install_in_context,,base=runqueues; width=64; alignment=16; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,__reserve_bp_slot,,__reserve_bp_slot,,base=bp_cpuinfo; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,__reserve_bp_slot,,__reserve_bp_slot,,base=bp_cpuinfo; width=32; alignment=4; volatile=1; numeric_terms=2,results/p-read-address-offsets-20261021/census.tsv
+read_site,hw_breakpoint_is_used,,hw_breakpoint_is_used,,base=bp_cpuinfo; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,hw_breakpoint_is_used,,hw_breakpoint_is_used,,base=bp_cpuinfo; width=32; alignment=4; volatile=1; numeric_terms=2,results/p-read-address-offsets-20261021/census.tsv
+read_site,need_mlock_drain,,need_mlock_drain,,base=mlock_fbatch; width=8; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,setup_pcp_cacheinfo,,setup_pcp_cacheinfo.bounded.callback,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,proc_nr_dentry,,proc_nr_dentry,,base=nr_dentry; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,proc_nr_dentry,,proc_nr_dentry,,base=nr_dentry_unused; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,proc_nr_dentry,,proc_nr_dentry,,base=nr_dentry_negative; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,proc_nr_inodes,,proc_nr_inodes,,base=nr_unused; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_nr_inodes,,get_nr_inodes,,base=nr_inodes; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_nr_dirty_inodes,,get_nr_dirty_inodes,,base=nr_unused; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_stat,,show_stat,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,uptime_proc_show,,uptime_proc_show,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,show_softirqs,,show_softirqs,,base=kstat; width=32; alignment=4; volatile=0; numeric_terms=2,results/p-read-address-offsets-20261021/census.tsv
+read_site,__group_cpus_evenly,,__group_cpus_evenly,,base=cpu_l2c_shared_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,assign_cpus_to_groups,,assign_cpus_to_groups,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_get_processor_handle,,acpi_get_processor_handle,,base=processors; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_osc,,acpi_processor_osc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_osc,,acpi_processor_osc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_osc,,acpi_processor_osc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_osc,,acpi_processor_osc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_add,,acpi_processor_add,,base=cpu_sys_devices; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_map_cpuid,,acpi_map_cpuid,,base=x86_cpu_to_apicid; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_set_pdc,,acpi_processor_set_pdc,,base=cpu_info; width=8; alignment=2; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_set_pdc,,acpi_processor_set_pdc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_set_pdc,,acpi_processor_set_pdc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_set_pdc,,acpi_processor_set_pdc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_set_pdc,,acpi_processor_set_pdc,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,processor_get_cur_state,,processor_get_cur_state,,base=cpufreq_thermal_reduction_step; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_set_cur_state,,cpufreq_set_cur_state,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_set_cur_state,,cpufreq_set_cur_state,,base=cpufreq_thermal_reduction_step; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,phys_package_first_cpu,,phys_package_first_cpu,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,phys_package_first_cpu,,phys_package_first_cpu,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_get_power_info,,acpi_processor_get_power_info,,base=cpu_info; width=64; alignment=8; volatile=1; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_throttling_init,,acpi_processor_throttling_init,,base=processors; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_throttling_init,,acpi_processor_throttling_init,,base=processors; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_preregister_performance,,acpi_processor_preregister_performance,,base=processors; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_preregister_performance,,acpi_processor_preregister_performance,,base=processors; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_processor_get_bios_limit,,acpi_processor_get_bios_limit,,base=processors; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cppc_perf_ctrs_in_pcc_cpu,,cppc_perf_ctrs_in_pcc_cpu,,base=cpc_desc_ptr; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cppc_get_transition_latency,,cppc_get_transition_latency,,base=cpu_pcc_subspace_idx; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cppc_get_transition_latency,,cppc_get_transition_latency,,base=cpc_desc_ptr; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cppc_allow_fast_switch,,cppc_allow_fast_switch,,base=cpc_desc_ptr; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_get_psd_map,,acpi_get_psd_map,,base=cpc_desc_ptr; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_get_psd_map,,acpi_get_psd_map,,base=cpc_desc_ptr; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_cppc_processor_exit,,acpi_cppc_processor_exit.bounded.callback,,base=cpu_pcc_subspace_idx; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,acpi_cpc_valid,,acpi_cpc_valid,,base=cpc_desc_ptr; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_device,,get_cpu_device,,base=cpu_sys_devices; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_is_hotpluggable,,cpu_is_hotpluggable,,base=cpu_sys_devices; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_capacity_show,,cpu_capacity_show,,base=cpu_scale; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,topology_is_visible,,topology_is_visible,,base=cpu_info; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,package_cpus_list_read,,package_cpus_list_read,,base=cpu_core_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,package_cpus_read,,package_cpus_read,,base=cpu_core_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,die_cpus_list_read,,die_cpus_list_read,,base=cpu_die_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,die_cpus_read,,die_cpus_read,,base=cpu_die_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cluster_cpus_list_read,,cluster_cpus_list_read,,base=cpu_l2c_shared_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cluster_cpus_read,,cluster_cpus_read,,base=cpu_l2c_shared_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,core_siblings_list_read,,core_siblings_list_read,,base=cpu_core_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,core_siblings_read,,core_siblings_read,,base=cpu_core_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,thread_siblings_list_read,,thread_siblings_list_read,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,thread_siblings_read,,thread_siblings_read,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,core_cpus_list_read,,core_cpus_list_read,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,core_cpus_read,,core_cpus_read,,base=cpu_sibling_map; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,ppin_show,,ppin_show,,base=cpu_info; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,core_id_show,,core_id_show,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cluster_id_show,,cluster_id_show,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,die_id_show,,die_id_show,,base=cpu_info; width=32; alignment=4; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,physical_package_id_show,,physical_package_id_show,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cacheinfo_cpu_online,,cacheinfo_cpu_online,,base=ci_cpu_cacheinfo; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cacheinfo_cpu_online,,cacheinfo_cpu_online,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cacheinfo_cpu_online,,cacheinfo_cpu_online,,base=ci_index_dev; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_map_shared_cache,,cpu_map_shared_cache,,base=ci_cpu_cacheinfo; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_map_shared_cache,,cpu_map_shared_cache,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_map_shared_cache,,cpu_map_shared_cache,,base=ci_cpu_cacheinfo; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_map_shared_cache,,cpu_map_shared_cache,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_cache_sysfs_exit,,cpu_cache_sysfs_exit.bounded.callback,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpu_cache_sysfs_exit,,cpu_cache_sysfs_exit.bounded.callback,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,last_level_cache_is_valid,,last_level_cache_is_valid,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,last_level_cache_is_valid,,last_level_cache_is_valid,,base=ci_cpu_cacheinfo; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,detect_cache_attributes,,detect_cache_attributes,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,last_level_cache_is_shared,,last_level_cache_is_shared,,base=ci_cpu_cacheinfo; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,last_level_cache_is_shared,,last_level_cache_is_shared,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,last_level_cache_is_shared,,last_level_cache_is_shared,,base=ci_cpu_cacheinfo; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,last_level_cache_is_shared,,last_level_cache_is_shared,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,fetch_cache_info,,fetch_cache_info,,base=ci_cpu_cacheinfo; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_idle_time,,get_cpu_idle_time,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_idle_time,,get_cpu_idle_time,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_idle_time,,get_cpu_idle_time,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_idle_time,,get_cpu_idle_time,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_idle_time,,get_cpu_idle_time,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,get_cpu_idle_time,,get_cpu_idle_time,,base=kernel_cpustat; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_register_driver,,cpufreq_register_driver,,base=cpu_sys_devices; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_generic_get,,cpufreq_generic_get,,base=cpufreq_cpu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_cpu_policy,,cpufreq_cpu_policy,,base=cpufreq_cpu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,cpufreq_cpu_get_raw,,cpufreq_cpu_get_raw,,base=cpufreq_cpu_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,amd_pstate_init,,amd_pstate_init,,base=cpu_info; width=8; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,intel_pstate_set_policy,,intel_pstate_set_policy,,base=cpufreq_update_util_data; width=64; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+read_site,hwp_get_cpu_scaling,,hwp_get_cpu_scaling,,base=cpu_info; width=32; alignment=8; volatile=0; numeric_terms=1,results/p-read-address-offsets-20261021/census.tsv
+source,source_recompilations,,156,,,results/p-read-address-offsets-20261021
+source,changed_units,,156,,,results/p-read-address-offsets-20261021
+source,closed,,74,,,results/p-read-address-offsets-20261021
+source,before_stale,,92,,,results/p-read-address-offsets-20261021
+source,before_metadata_stale,,154,,,results/p-read-address-offsets-20261021
+source,abi_changed_bodies,,403,,,results/p-read-address-offsets-20261021
+source,before_abi_changed_bodies,,312,,,results/p-read-address-offsets-20261021
+paired_source,nr_context_switches_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,nr_iowait_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,arch_irq_stat_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,arch_asym_cpu_priority,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,__cpuhp_setup_state_cpuslocked,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,__cpuhp_state_add_instance_cpuslocked,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,__dl_server_attach_root,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,__group_cpus_evenly,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,__perf_install_in_context,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,__reserve_bp_slot,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,_cpu_up,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_cpc_valid,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_cppc_processor_exit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_get_cpu_uid,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_get_processor_handle,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_get_psd_map,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_map_cpuid,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_mp_cpu_die,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_add,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_get_bios_limit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_get_power_info,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_osc,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_power_init_bm_check,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_preregister_performance,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_set_pdc,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,acpi_processor_throttling_init,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,amd_pstate_init,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=True; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,apic_default_calc_apicid,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,arch_show_interrupts,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,assign_cpus_to_groups,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cacheinfo_cpu_online,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,can_migrate_task,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,check_all_holdout_tasks,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,choose_idle_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cluster_cpus_list_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cluster_cpus_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cluster_id_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,core_cpus_list_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,core_cpus_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,core_id_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,core_siblings_list_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,core_siblings_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cppc_allow_fast_switch,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cppc_get_transition_latency,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cppc_perf_ctrs_in_pcc_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpu_cache_sysfs_exit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpu_capacity_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpu_is_hotpluggable,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpu_map_shared_cache,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpu_stop_park,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpu_util,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpufreq_add_update_util_hook,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpufreq_cpu_get_raw,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpufreq_cpu_policy,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpufreq_generic_get,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpufreq_register_driver,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpufreq_set_cur_state,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpuhp_rollback_install,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,cpus_peek_for_pending_ipi,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpus_share_cache,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpus_share_cache_shard,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpus_share_resources,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,cpus_share_smt,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,default_cpu_present_to_apicid,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,default_send_IPI_mask_sequence_phys,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,default_send_IPI_single_phys,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,detect_cache_attributes,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,die_cpus_list_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,die_cpus_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,die_id_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,dl_clear_root_domain,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,dl_scaled_delta_exec,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,dl_server_apply_params,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,dl_task_needs_bw_move,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,effective_cpu_util,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,fail_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,fetch_cache_info,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,fini_debug_store_on_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,get_cpu_device,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,get_cpu_idle_time,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,get_nr_dirty_inodes,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,get_nr_inodes,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,hw_breakpoint_is_used,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,hwp_get_cpu_scaling,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,hybrid_tsx_is_visible,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,idle_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,idle_task,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,idle_thread_get,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,init_cache_level,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,intel_pstate_set_policy,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,last_level_cache_is_shared,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,last_level_cache_is_valid,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,match_smt,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,native_smp_cpus_done,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,need_active_balance,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,need_mlock_drain,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,nr_context_switches,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,nr_iowait,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,nr_processes,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,nr_running,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,package_cpus_list_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,package_cpus_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,perf_install_in_context,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,phys_package_first_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,physical_package_id_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,populate_cache_leaves,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,post_init_entity_util_avg,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,ppin_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,print_cpu_stall_info,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,print_dl_rq,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,proc_nr_dentry,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,proc_nr_inodes,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,process_srcu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,processor_get_cur_state,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,rcu_check_gp_kthread_expired_fqs_timer,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,rcu_check_gp_kthread_starvation,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,rcu_cpu_beenfullyonline,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcu_cpu_online,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcu_get_gpwrap_count,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcu_request_urgent_qs_task,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcu_tasks_is_holdout,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcu_watching_snap_recheck,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,rcu_watching_snap_save,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcu_watching_zero_in_eqs,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,rcutree_dying_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,remove_entity_load_avg,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,request_microcode_amd,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,request_microcode_fw,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,resched_latency_warn,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,sched_balance_find_dst_cpu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,sched_cpu_util,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,sched_dl_overflow,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,sched_use_asym_prio,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,select_idle_core,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,set_cpu_sibling_map,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,set_cpus_allowed_dl,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,setup_pcp_cacheinfo,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,should_flush_tlb,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,show_cpuinfo,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,show_rcu_gp_kthreads,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,show_softirqs,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,show_stat,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,state_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,sugov_update_shared,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,sugov_update_single_freq,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,target_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,task_curr,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+paired_source,thread_siblings_list_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,thread_siblings_read,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,topology_is_visible,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,unbind_device_store,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,update_group_capacity,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,update_rq_clock,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,update_sched_domain_debugfs,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,uptime_proc_show,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-read-address-offsets-20261021
+paired_source,x86_get_pmu,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=True; before_object_retained_identical=True,results/p-read-address-offsets-20261021
+root_transition,__cpuhp_setup_state_cpuslocked,component_link,component_link,,before: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import; after: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,results/p-read-address-offsets-20261021
+root_transition,__cpuhp_state_add_instance_cpuslocked,component_link,component_link,,before: component unit duplicate state needs binding: init_task; after: component unit duplicate state needs binding: init_task,results/p-read-address-offsets-20261021
+root_transition,__dl_server_attach_root,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [23] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [23] section: -2,results/p-read-address-offsets-20261021
+root_transition,__group_cpus_evenly,component_link,component_link,,before: component unit duplicate state needs binding: nr_cpu_ids; after: component unit duplicate state needs binding: nr_cpu_ids,results/p-read-address-offsets-20261021
+root_transition,__perf_install_in_context,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [179] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [179] section: -2,results/p-read-address-offsets-20261021
+root_transition,__reserve_bp_slot,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'task_bp_pinned' [174] section: -2; after: libbpf: failed to find BTF for extern 'task_bp_pinned' [174] section: -2,results/p-read-address-offsets-20261021
+root_transition,_cpu_up,component_link,component_link,,before: component unit duplicate state needs binding: kmalloc_caches; after: component unit duplicate state needs binding: kmalloc_caches,results/p-read-address-offsets-20261021
+root_transition,acpi_cpc_valid,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,acpi_cppc_processor_exit,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kfree' [63] section: -2; after: libbpf: failed to find BTF for extern 'kfree' [63] section: -2,results/p-read-address-offsets-20261021
+root_transition,acpi_get_cpu_uid,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,acpi_get_processor_handle,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,acpi_get_psd_map,unbounded_pointer_offset,offset_bounds,,"before: math between map_value pointer and register with unbounded min value is not allowed; after: R3 unbounded memory access, make sure to bounds check any such access",results/p-read-address-offsets-20261021
+root_transition,acpi_map_cpuid,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,acpi_mp_cpu_die,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__const_udelay' [15] section: -2; after: libbpf: failed to find BTF for extern '__const_udelay' [15] section: -2,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_add,component_link,component_link,,before: component unit duplicate state needs binding: init_task; after: component unit duplicate state needs binding: init_task,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_get_bios_limit,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_get_power_info,component_link,component_link,,before: component unit duplicate state needs binding: init_task; after: component unit duplicate state needs binding: init_task,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_osc,component_link,component_link,,before: component unit duplicate state needs binding: init_task; after: component unit duplicate state needs binding: init_task,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_power_init_bm_check,unbounded_pointer_offset,unbounded_pointer_offset,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_preregister_performance,component_link,component_link,,before: component unit duplicate state needs binding: init_task; after: component unit duplicate state needs binding: init_task,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_set_pdc,component_link,component_link,,before: component unit duplicate state needs binding: init_task; after: component unit duplicate state needs binding: init_task,results/p-read-address-offsets-20261021
+root_transition,acpi_processor_throttling_init,unbounded_pointer_offset,unbounded_pointer_offset,,before: math between map_value pointer and register with unbounded min value is not allowed; after: math between map_value pointer and register with unbounded min value is not allowed,results/p-read-address-offsets-20261021
+root_transition,amd_pstate_init,component_link,component_link,,before: component unit duplicate state needs binding: kmalloc_caches; after: component unit duplicate state needs binding: kmalloc_caches,results/p-read-address-offsets-20261021
+root_transition,apic_default_calc_apicid,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,arch_asym_cpu_priority,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,arch_irq_stat_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,arch_show_interrupts,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [276] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [282] section: -2,results/p-read-address-offsets-20261021
+root_transition,assign_cpus_to_groups,unbounded_pointer_offset,loop_bound,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: infinite loop detected at insn 74,results/p-read-address-offsets-20261021
+root_transition,cacheinfo_cpu_online,component_link,component_link,,before: component unit ABI mismatch: allocation_policy_show; after: component unit ABI mismatch: allocation_policy_show,results/p-read-address-offsets-20261021
+root_transition,can_migrate_task,typed_pointer_producer,typed_pointer_producer,,"before: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-read-address-offsets-20261021
+root_transition,check_all_holdout_tasks,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,choose_idle_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cluster_cpus_list_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,cluster_cpus_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,cluster_id_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [232] section: -2,results/p-read-address-offsets-20261021
+root_transition,core_cpus_list_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,core_cpus_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,core_id_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [232] section: -2,results/p-read-address-offsets-20261021
+root_transition,core_siblings_list_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,core_siblings_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,cppc_allow_fast_switch,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cppc_get_transition_latency,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cppc_perf_ctrs_in_pcc,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cppc_perf_ctrs_in_pcc_cpu,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpu_cache_sysfs_exit,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'device_del' [126] section: -2; after: libbpf: failed to find BTF for extern 'device_del' [126] section: -2,results/p-read-address-offsets-20261021
+root_transition,cpu_capacity_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [232] section: -2,results/p-read-address-offsets-20261021
+root_transition,cpu_is_hotpluggable,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpu_map_shared_cache,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,cpu_stop_park,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpu_util,btf_prototype,btf_prototype,,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-read-address-offsets-20261021
+root_transition,cpu_util_cfs,btf_prototype,btf_prototype,,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-read-address-offsets-20261021
+root_transition,cpu_util_cfs_boost,btf_prototype,btf_prototype,,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-read-address-offsets-20261021
+root_transition,cpufreq_add_update_util_hook,btf_prototype,btf_prototype,,before: arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22; after: arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,results/p-read-address-offsets-20261021
+root_transition,cpufreq_cpu_get_raw,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpufreq_cpu_policy,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpufreq_generic_get,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vprintk_emit' [19] section: -2; after: libbpf: failed to find BTF for extern 'vprintk_emit' [19] section: -2,results/p-read-address-offsets-20261021
+root_transition,cpufreq_register_driver,component_link,component_link,,before: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import; after: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,results/p-read-address-offsets-20261021
+root_transition,cpufreq_set_cur_state,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,cpuhp_rollback_install,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'cpuhp_issue_call' [16] section: -2; after: libbpf: failed to find BTF for extern 'cpuhp_issue_call' [16] section: -2,results/p-read-address-offsets-20261021
+root_transition,cpus_peek_for_pending_ipi,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpus_share_cache,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpus_share_cache_shard,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpus_share_resources,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,cpus_share_smt,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,default_cpu_present_to_apicid,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,default_send_IPI_mask_sequence_phys,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'apic_mem_wait_icr_idle_timeout' [23] section: -2; after: libbpf: failed to find BTF for extern 'apic_mem_wait_icr_idle_timeout' [23] section: -2,results/p-read-address-offsets-20261021
+root_transition,default_send_IPI_single_phys,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'apic_mem_wait_icr_idle_timeout' [16] section: -2; after: libbpf: failed to find BTF for extern 'apic_mem_wait_icr_idle_timeout' [16] section: -2,results/p-read-address-offsets-20261021
+root_transition,detect_cache_attributes,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,die_cpus_list_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,die_cpus_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,die_id_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [232] section: -2,results/p-read-address-offsets-20261021
+root_transition,dl_clear_root_domain,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [67] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [67] section: -2,results/p-read-address-offsets-20261021
+root_transition,dl_scaled_delta_exec,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,dl_server_apply_params,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [334] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [334] section: -2,results/p-read-address-offsets-20261021
+root_transition,dl_task_needs_bw_move,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,effective_cpu_util,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,fail_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [232] section: -2,results/p-read-address-offsets-20261021
+root_transition,fetch_cache_info,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__kmalloc_noprof' [12] section: -2; after: libbpf: failed to find BTF for extern '__kmalloc_noprof' [12] section: -2,results/p-read-address-offsets-20261021
+root_transition,fini_debug_store_on_cpu,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'smp_call_function_single' [13] section: -2; after: libbpf: failed to find BTF for extern 'smp_call_function_single' [13] section: -2,results/p-read-address-offsets-20261021
+root_transition,get_cpu_device,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,get_cpu_idle_time,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,get_nr_dirty_inodes,component_link,component_link,,before: component unit duplicate state needs binding: __cpu_possible_mask; after: component unit duplicate state needs binding: __cpu_possible_mask,results/p-read-address-offsets-20261021
+root_transition,get_nr_inodes,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,hw_breakpoint_is_used,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,hwp_get_cpu_scaling,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,hybrid_tsx_is_visible,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,idle_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,idle_task,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,idle_thread_get,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,init_cache_level,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,intel_pstate_set_policy,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,last_level_cache_is_shared,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,last_level_cache_is_valid,unbounded_pointer_offset,program_load,,before: math between map_value pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,match_smt,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,native_smp_cpus_done,component_link,component_link,,before: restored_callback_import __probestub_sched_set_state_tp arguments=2; after: restored_callback_import __probestub_sched_set_state_tp arguments=2,results/p-read-address-offsets-20261021
+root_transition,need_active_balance,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,need_mlock_drain,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,nr_context_switches,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,nr_context_switches_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,nr_iowait,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,nr_iowait_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,nr_processes,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,nr_running,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,package_cpus_list_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,package_cpus_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,perf_install_in_context,component_link,component_link,,before: repacked_packet_import exclusive_event_installable calls=1; after: repacked_packet_import exclusive_event_installable calls=1,results/p-read-address-offsets-20261021
+root_transition,phys_package_first_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,physical_package_id_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2,results/p-read-address-offsets-20261021
+root_transition,populate_cache_leaves,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'amd_fill_cpuid4_info' [24] section: -2; after: libbpf: failed to find BTF for extern 'amd_fill_cpuid4_info' [24] section: -2,results/p-read-address-offsets-20261021
+root_transition,post_init_entity_util_avg,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,ppin_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2,results/p-read-address-offsets-20261021
+root_transition,print_cpu_stall_info,component_link,component_link,,before: repacked_packet_import ip_addr_string calls=1; after: repacked_packet_import ip_addr_string calls=1,results/p-read-address-offsets-20261021
+root_transition,print_dl_rq,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vprintk_emit' [58] section: -2; after: libbpf: failed to find BTF for extern 'vprintk_emit' [58] section: -2,results/p-read-address-offsets-20261021
+root_transition,proc_nr_dentry,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vprintk_emit' [64] section: -2; after: libbpf: failed to find BTF for extern 'vprintk_emit' [64] section: -2,results/p-read-address-offsets-20261021
+root_transition,proc_nr_inodes,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,process_srcu,component_link,component_link,,before: restored_callback_import __probestub_timer_start arguments=2; after: restored_callback_import __probestub_timer_start arguments=2,results/p-read-address-offsets-20261021
+root_transition,processor_get_cur_state,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,rcu_check_gp_kthread_expired_fqs_timer,component_link,component_link,,before: component unit duplicate state needs binding: rcu_state; after: component unit duplicate state needs binding: rcu_state,results/p-read-address-offsets-20261021
+root_transition,rcu_check_gp_kthread_starvation,component_link,component_link,,before: component unit duplicate state needs binding: rcu_state; after: component unit duplicate state needs binding: rcu_state,results/p-read-address-offsets-20261021
+root_transition,rcu_cpu_beenfullyonline,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,rcu_cpu_online,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,rcu_get_gpwrap_count,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,rcu_request_urgent_qs_task,unbounded_pointer_offset,unbounded_pointer_offset,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/p-read-address-offsets-20261021
+root_transition,rcu_tasks_is_holdout,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,rcu_tasks_pertask,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R7 invalid mem access 'mem_or_null',results/p-read-address-offsets-20261021
+root_transition,rcu_watching_snap_recheck,component_link,component_link,,before: restored_packet_import rcu_gpnum_ovf calls=1; after: restored_packet_import rcu_gpnum_ovf calls=1,results/p-read-address-offsets-20261021
+root_transition,rcu_watching_snap_save,typed_pointer_producer,typed_pointer_producer,,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-read-address-offsets-20261021
+root_transition,rcu_watching_zero_in_eqs,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,rcutree_dying_cpu,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,remove_entity_load_avg,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [40] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [40] section: -2,results/p-read-address-offsets-20261021
+root_transition,request_microcode_amd,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [228] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [228] section: -2,results/p-read-address-offsets-20261021
+root_transition,request_microcode_fw,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vprintk_emit' [21] section: -2; after: libbpf: failed to find BTF for extern 'vprintk_emit' [21] section: -2,results/p-read-address-offsets-20261021
+root_transition,resched_latency_warn,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '___ratelimit' [30] section: -2; after: libbpf: failed to find BTF for extern '___ratelimit' [30] section: -2,results/p-read-address-offsets-20261021
+root_transition,sched_balance_find_dst_cpu,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,sched_cpu_util,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,sched_dl_overflow,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [335] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [335] section: -2,results/p-read-address-offsets-20261021
+root_transition,sched_use_asym_prio,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,select_idle_core,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,set_cpu_sibling_map,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,set_cpus_allowed_dl,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [340] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [340] section: -2,results/p-read-address-offsets-20261021
+root_transition,setup_pcp_cacheinfo,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [30] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [30] section: -2,results/p-read-address-offsets-20261021
+root_transition,should_flush_tlb,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'init_top_pgt' [137] section: -2; after: libbpf: failed to find BTF for extern 'init_top_pgt' [140] section: -2,results/p-read-address-offsets-20261021
+root_transition,show_cpuinfo,component_link,component_link,,before: compiled_argument_extensions date_str attributes=1; after: compiled_argument_extensions date_str attributes=1,results/p-read-address-offsets-20261021
+root_transition,show_rcu_gp_kthreads,component_link,component_link,,before: restored_callback_import rcu_tasks_be_rude arguments=1; after: restored_callback_import rcu_tasks_be_rude arguments=1,results/p-read-address-offsets-20261021
+root_transition,show_softirqs,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [268] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [268] section: -2,results/p-read-address-offsets-20261021
+root_transition,show_stat,component_link,component_link,,before: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import; after: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,results/p-read-address-offsets-20261021
+root_transition,smp_prepare_cpus_common,component_link,component_link,,before: component unit duplicate state needs binding: __per_cpu_offset; after: component unit duplicate state needs binding: __per_cpu_offset,results/p-read-address-offsets-20261021
+root_transition,state_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2,results/p-read-address-offsets-20261021
+root_transition,sugov_get_util,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,sugov_update_shared,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,sugov_update_single_freq,component_link,component_link,,before: restored_callback_import do_no_restart_syscall arguments=1; after: restored_callback_import do_no_restart_syscall arguments=1,results/p-read-address-offsets-20261021
+root_transition,target_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [229] section: -2,results/p-read-address-offsets-20261021
+root_transition,task_curr,unbounded_pointer_offset,program_load,,before: math between percpu_ptr_ pointer and register with unbounded min value is not allowed; after: ,results/p-read-address-offsets-20261021
+root_transition,thread_siblings_list_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,thread_siblings_read,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2; after: libbpf: failed to find BTF for extern 'kvasprintf' [27] section: -2,results/p-read-address-offsets-20261021
+root_transition,topology_is_visible,component_link,component_link,,before: repacked_packet_import strlen calls=1; after: repacked_packet_import strlen calls=1,results/p-read-address-offsets-20261021
+root_transition,unbind_device_store,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock_irq' [49] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock_irq' [49] section: -2,results/p-read-address-offsets-20261021
+root_transition,update_group_capacity,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__do_trace_sched_cpu_capacity_tp' [125] section: -2; after: libbpf: failed to find BTF for extern '__do_trace_sched_cpu_capacity_tp' [125] section: -2,results/p-read-address-offsets-20261021
+root_transition,update_rq_clock,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'sched_clock_cpu' [393] section: -2; after: libbpf: failed to find BTF for extern 'sched_clock_cpu' [393] section: -2,results/p-read-address-offsets-20261021
+root_transition,update_sched_domain_debugfs,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'dentry_name' [226] section: -2; after: libbpf: failed to find BTF for extern 'dentry_name' [226] section: -2,results/p-read-address-offsets-20261021
+root_transition,uptime_proc_show,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ktime_get_with_offset' [48] section: -2; after: libbpf: failed to find BTF for extern 'ktime_get_with_offset' [48] section: -2,results/p-read-address-offsets-20261021
+root_transition,x86_get_pmu,component_link,component_link,,before: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import; after: preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,results/p-read-address-offsets-20261021
+transition_count,btf_prototype -> btf_prototype,,4,,,results/p-read-address-offsets-20261021
+transition_count,component_link -> component_link,,41,,,results/p-read-address-offsets-20261021
+transition_count,nullable_memory -> nullable_memory,,1,,,results/p-read-address-offsets-20261021
+transition_count,typed_pointer_producer -> typed_pointer_producer,,2,,,results/p-read-address-offsets-20261021
+transition_count,unbounded_pointer_offset -> loop_bound,,1,,,results/p-read-address-offsets-20261021
+transition_count,unbounded_pointer_offset -> offset_bounds,,1,,,results/p-read-address-offsets-20261021
+transition_count,unbounded_pointer_offset -> program_load,,56,,,results/p-read-address-offsets-20261021
+transition_count,unbounded_pointer_offset -> unbounded_pointer_offset,,3,,,results/p-read-address-offsets-20261021
+transition_count,unresolved_symbol -> unresolved_symbol,,53,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_btf_prototype,,78,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_call_structure,,24,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_component_link,,273,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_instruction_limit,,20,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_jump_limit,,64,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_linked_codegen,,1,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_loop_bound,,108,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_memory_alignment,,12,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_memory_bounds,,53,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_native_catalog,,1,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_no_diagnostic,,2,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_no_diagnostic_store,,44,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_not_compiled,,204,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_nullable_memory,,109,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_offset_bounds,,14,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_other,,58,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_ownership,,2,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_pointer_provenance,,84,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_program_load,,4,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_return_abi,,55,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_scalar_dereference,,145,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_stack,,5,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_typed_pointer_producer,,230,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_unbounded_pointer_offset,,114,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_unmeasured,,15543,,,results/p-read-address-offsets-20261021
+whole_image_frontier,before_unresolved_symbol,,448,,,results/p-read-address-offsets-20261021
+verdict_reuse,before,,7,,Exact ELF/field-authority reuse or completed same-arm KVM checkpoint,results/p-read-address-offsets-20261021
+whole_image_frontier,after_btf_prototype,,78,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_call_structure,,24,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_component_link,,273,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_instruction_limit,,20,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_jump_limit,,64,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_linked_codegen,,1,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_loop_bound,,109,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_memory_alignment,,12,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_memory_bounds,,53,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_native_catalog,,1,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_no_diagnostic,,2,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_no_diagnostic_store,,44,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_not_compiled,,204,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_nullable_memory,,109,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_offset_bounds,,15,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_other,,58,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_ownership,,2,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_pointer_provenance,,84,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_program_load,,4,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_return_abi,,55,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_scalar_dereference,,145,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_stack,,5,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_typed_pointer_producer,,230,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_unbounded_pointer_offset,,57,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_unmeasured,,15543,,,results/p-read-address-offsets-20261021
+whole_image_frontier,after_unresolved_symbol,,448,,,results/p-read-address-offsets-20261021
+verdict_reuse,after,,4,,Exact ELF/field-authority reuse or completed same-arm KVM checkpoint,results/p-read-address-offsets-20261021
+differential,arch_asym_cpu_priority_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""arch_asym_cpu_priority"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 8, ""rc"": 6}",results/p-read-address-offsets-20261021/graph-summary.json
+differential,arch_asym_cpu_priority_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""arch_asym_cpu_priority"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 8, ""rc"": 0}",results/p-read-address-offsets-20261021/graph-summary.json
+differential,arch_asym_cpu_priority_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""arch_asym_cpu_priority"", ""mode"": ""l1"", ""object_bytes"": 8, ""rc"": 6}",results/p-read-address-offsets-20261021/graph-summary.json
+differential,arch_asym_cpu_priority_l1_after,,384,,"{""arm"": ""after"", ""cases"": 384, ""function"": ""arch_asym_cpu_priority"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 8, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-read-address-offsets-20261021/graph-summary.json
+executed_unit,arch_asym_cpu_priority_before,,True,,Exact measured unit; separate original canonical IR execution; private scalar global state,results/p-read-address-offsets-20261021/graphs/arch_asym_cpu_priority/before-executed-arch_asym_cpu_priority.bc.gz
+executed_unit,arch_asym_cpu_priority_after,,True,,Exact measured unit; separate original canonical IR execution; private scalar global state,results/p-read-address-offsets-20261021/graphs/arch_asym_cpu_priority/after-executed-arch_asym_cpu_priority.bc.gz
+execution_scope,private_global_inputs,,384,,"arch_asym_cpu_priority: CPUs 0..7, 16 32-bit priorities, 3 padding fills; original __per_cpu_offset array stays zero; no live kernel global writes; 8 output bytes compared; no pointer normalization",results/p-read-address-offsets-20261021
+host_controls,positive_cases,,12,,"Host diagnostics, not KVM execution",results/p-read-address-offsets-20261021/host-controls
+host_controls,excluded_cases,,10,,"Host diagnostics, not KVM execution",results/p-read-address-offsets-20261021/host-controls
+host_controls,excluded_layouts,,2,,"Host diagnostics, not KVM execution",results/p-read-address-offsets-20261021/host-controls
+host_controls,native_differential_cases,,3900,,"Host diagnostics, not KVM execution",results/p-read-address-offsets-20261021/host-controls
+host_controls,idempotent,,True,,"Host diagnostics, not KVM execution",results/p-read-address-offsets-20261021/host-controls
+host_controls,packet_abi,,True,,Existing packet ABI suite passes,results/p-read-address-offsets-20261021/packet-controls.log
+host_controls,loop_effects,,True,,"Existing callback controls include checked reads, volatile effects and 4096 ragged-loop comparisons",results/p-read-address-offsets-20261021/loop-callback-controls.log
+host_controls,geometric_bound_regression,,True,,"{""geometric_bounds_visible"": 4, ""unrelated_body_unchanged"": true, ""scope"": ""host IR controls; no execution credit""}",results/p-read-address-offsets-20261021/bound-visibility-controls
+compiler,LLVM,,18.1.3,,"C++ LLVM passes and BPF backend; no kernel, verifier or budget changes",results/p-read-address-offsets-20261021
+lowering_scope,relative_checked_reader,,base pointer plus numeric offset,,"Existing probe-only load, identical width/alignment/volatile; independently checked untrusted read-only global function; no new load selection or writable/trusted authority",results/p-read-address-offsets-20261021
+kernel_limitation,canonical,,"configured-image coverage, not upstream-stock admission",,Retained BPF_MAX_SUBPROGS=2048 versus upstream 7.1.8=256; NULL/typed-byte-call gaps; canonical load-only; strict-L1 execution,results/p-read-address-offsets-20261021
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-read-address-offsets-20261021
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-read-address-offsets-20261021
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-read-address-offsets-20261021
+raw_receipt_audit,before,,118,,complete raw triplets=118; missing=0,results/p-read-address-offsets-20261021/receipt-audit.json
+raw_receipt_audit,after,,121,,complete raw triplets=121; missing=0,results/p-read-address-offsets-20261021/receipt-audit.json
+remaining_context_problem,typed_entry_producers,,169,,Previous C++ probe found no existing scalar-writer proof for the inferred profiles; typed context authority remains required,results/p-scalar-data-results-20261021/remaining-entry-census
+diagnostic,initial_fixtures_and_invocations,,0,,AS1 host fixture referenced wrong reader; callback test used wrong plugin path; loop regression initially used an already-fixed baseline. Corrected final suites pass; no failed-attempt execution credit,results/p-read-address-offsets-20261021
+raw_retention,disk_placement,,True,,"{""reason"": ""Shared workspace had 74MB free; immutable bytes preserved off workspace with original path retained"", ""path"": ""/workspaces/repository/results/p-scalar-data-results-20261021/before"", ""retained"": ""/tmp/p-scalar-data-results-20261021/retained-before-raw"", ""sha256_verified_files"": 26122}",results/p-read-address-offsets-20261021

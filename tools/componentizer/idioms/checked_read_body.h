@@ -13,7 +13,7 @@ inline bool checkedReadBody(llvm::Function &function) {
       function.getArg(0)->getType()->getPointerAddressSpace()) return false;
   for (unsigned index=1;index<function.arg_size();++index)
     if (!function.getArg(index)->getType()->isIntegerTy(64) ||
-        !function.getArg(index)->use_empty()) return false;
+        (index>1 && !function.getArg(index)->use_empty())) return false;
   auto *scope = function.getSubprogram(); bool untrusted = false;
   if (!scope) return false;
   for (DINode *node : scope->getRetainedNodes()) {
@@ -33,11 +33,18 @@ inline bool checkedReadBody(llvm::Function &function) {
   }
   if (!untrusted) return false;
   LoadInst *read = nullptr; Value *result = nullptr;
+  Value *address=function.getArg(0);GetElementPtrInst *offset=nullptr;
   for (Instruction &instruction : instructions(function)) {
     if (isa<DbgVariableIntrinsic>(instruction)) continue;
+    if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction)) {
+      if(offset || read || function.arg_size()!=5 || gep->getPointerOperand()!=function.getArg(0) ||
+          gep->getAddressSpace() || !gep->getSourceElementType()->isIntegerTy(8) ||
+          gep->getNumIndices()!=1 || *gep->idx_begin()!=function.getArg(1))return false;
+      address=offset=gep;continue;
+    }
     if (auto *load = dyn_cast<LoadInst>(&instruction)) {
       auto *type = load->getType();
-      if (read || load->getPointerOperand() != function.getArg(0) || load->isAtomic() ||
+      if (read || load->getPointerOperand() != address || load->isAtomic() ||
           (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
            !type->isIntegerTy(32) && !type->isIntegerTy(64))) return false;
       read = load; result = read; continue;

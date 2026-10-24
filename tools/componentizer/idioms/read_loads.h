@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "read_address_offsets.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -12,7 +13,7 @@ namespace ebpfos {
 inline unsigned outlineReadLoads(llvm::Module &module,
                                  const llvm::SmallPtrSetImpl<llvm::LoadInst *> &selected) {
   using namespace llvm;
-  if(selected.empty())return 0;
+  if(selected.empty())return outlineReadAddressOffsets(module);
   // Use source order, not pointer-set iteration order, for stable helper names
   // and debug inventories. Identical ODR helpers merge across compilation units.
   SmallVector<LoadInst *,16> loads;
@@ -72,6 +73,6 @@ inline unsigned outlineReadLoads(llvm::Module &module,
         builder.CreateTruncOrBitCast(call,load->getType());
     load->replaceAllUsesWith(value);load->eraseFromParent();
   }
-  debug.finalize();return loads.size();
+  debug.finalize();return loads.size()+outlineReadAddressOffsets(module);
 }
 } // namespace ebpfos
