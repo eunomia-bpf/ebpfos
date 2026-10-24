@@ -1,0 +1,225 @@
+kind,run,arm,group,cell,baseline,metric,value,low,high,detail
+shared object,receipt-observed,native,0,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,native,1,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,native,,native,,median_ns,211672334,,,observer excluded from price
+joint completion,receipt-observed,native,,native,,max_ns,211672334,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,median_ns,198841505,,,observer excluded from price
+joint completion,receipt-observed,native,,unchanged,,max_ns,198841505,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,median_ns,211142692,,,observer excluded from price
+joint completion,receipt-observed,native,,eager,,max_ns,211142692,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,median_ns,209067679,,,observer excluded from price
+joint completion,receipt-observed,native,,per-process,,max_ns,209067679,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,median_ns,208078658,,,observer excluded from price
+joint completion,receipt-observed,native,,reverse,,max_ns,208078658,,,observer excluded from price
+shared object,receipt-observed,compiled,0,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,receipt-observed,compiled,1,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,receipt-observed,compiled,,native,,median_ns,207743061,,,observer excluded from price
+joint completion,receipt-observed,compiled,,native,,max_ns,207743061,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,median_ns,202088013,,,observer excluded from price
+joint completion,receipt-observed,compiled,,unchanged,,max_ns,202088013,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,median_ns,790100749,,,observer excluded from price
+joint completion,receipt-observed,compiled,,eager,,max_ns,790100749,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,median_ns,107564983,,,observer excluded from price
+joint completion,receipt-observed,compiled,,per-process,,max_ns,107564983,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,median_ns,767778180,,,observer excluded from price
+joint completion,receipt-observed,compiled,,reverse,,max_ns,767778180,,,observer excluded from price
+shared object,priced-1,native,0,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,native,1,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,native,,native,,median_ns,194192844.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,native,,max_ns,215358156,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,median_ns,195228356.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,unchanged,,max_ns,213649768,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,eager,,median_ns,198644498.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,eager,,max_ns,207771123,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,median_ns,192493387.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,per-process,,max_ns,224510361,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,median_ns,194480654.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,native,,reverse,,max_ns,227923223,,,whole page-scan and sparse-read pair; selection outside timed work
+shared object,priced-1,compiled,0,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-1,compiled,1,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-1,compiled,,native,,median_ns,194171372.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,native,,max_ns,232664622,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,median_ns,193424286.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,unchanged,,max_ns,1348635806,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,median_ns,807748677.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,eager,,max_ns,1748269236,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,median_ns,122227835.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,per-process,,max_ns,1468473586,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,median_ns,804257724.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-1,compiled,,reverse,,max_ns,1252282048,,,whole page-scan and sparse-read pair; selection outside timed work
+mixed comparison,priced-1,compiled,,per-process,native,paired_ratio_median,0.6187983355216822,0.5945667686525138,0.6464131364578362,median completion gain 37.0516%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,unchanged,paired_ratio_median,0.6236029971672142,0.5952533693793594,0.6540126552640281,median completion gain 36.8084%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-1,compiled,,per-process,eager,paired_ratio_median,0.15244202865606815,0.1454833422869743,0.15728326022236697,median completion gain 84.8681%; 32 matched blocks; 95% paired bootstrap interval
+shared object,priced-2,native,0,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,native,1,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,native,,native,,median_ns,197737223.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,native,,max_ns,244292871,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,median_ns,198323870.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,unchanged,,max_ns,232236707,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,eager,,median_ns,198178247.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,eager,,max_ns,298055746,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,median_ns,199633394.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,per-process,,max_ns,233359172,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,median_ns,197221526.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,native,,reverse,,max_ns,214846967,,,whole page-scan and sparse-read pair; selection outside timed work
+shared object,priced-2,compiled,0,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+shared object,priced-2,compiled,1,,,device:inode,3:7,,,read-only inode; per-process VMAs; Linux references retain file/page-cache state
+joint completion,priced-2,compiled,,native,,median_ns,199149851.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,native,,max_ns,215490709,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,median_ns,192073470.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,unchanged,,max_ns,227333408,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,median_ns,812999170.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,eager,,max_ns,1372792582,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,median_ns,119869260.5,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,per-process,,max_ns,303746510,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,median_ns,805033958.0,,,whole page-scan and sparse-read pair; selection outside timed work
+joint completion,priced-2,compiled,,reverse,,max_ns,852669654,,,whole page-scan and sparse-read pair; selection outside timed work
+mixed comparison,priced-2,compiled,,per-process,native,paired_ratio_median,0.6112988993743858,0.593950600925075,0.6352970730623206,median completion gain 39.8095%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,unchanged,paired_ratio_median,0.6265791260143718,0.6143749298526191,0.6368558664108701,median completion gain 37.5920%; 32 matched blocks; 95% paired bootstrap interval
+mixed comparison,priced-2,compiled,,per-process,eager,paired_ratio_median,0.14719265344284405,0.1433350733109983,0.15045528708703473,median completion gain 85.2559%; 32 matched blocks; 95% paired bootstrap interval
+summary,,,,,,observed_worker_entries,0,,,
+summary,,,,,,observed_compiled_entries,25682,,,
+summary,,,,,,kvm_boots,6,,,
+summary,,,,,,checked_page_reads,280800,,,
+summary,,,,,,compatibility_checks,192,,,
+summary,,,,,,minimum_overlap_ns,41626981,,,
+summary,,,,,,new_linked_names,4,,,umask and personality plus two priority controls added to this mmap runtime; no whole-image coverage credit
+cross-group pipe buffers,receipt-observed,native,,,,shared_fifo_pairs,6,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,receipt-observed,native,,,,new_checks,336,,,
+cross-group pipe buffers,receipt-observed,compiled,,,,shared_fifo_pairs,6,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,receipt-observed,compiled,,,,new_checks,336,,,
+cross-group pipe buffers,receipt-observed,,,,,native_matching_shared_fifo_records,12,,,
+cross-group pipe buffers,priced-1,native,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-1,native,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-1,compiled,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-1,compiled,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-1,,,,,native_matching_shared_fifo_records,322,,,
+cross-group pipe buffers,priced-2,native,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-2,native,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-2,compiled,,,,shared_fifo_pairs,161,,,"two process groups share one FIFO; tee duplicates page references without consuming source; splice drains source into a private pipe and a distinct file; partial duplicate reads retain both suffix references; guards, positions, sizes and original queues survive; endpoints close and source path disappears"
+cross-group pipe buffers,priced-2,compiled,,,,new_checks,9016,,,
+cross-group pipe buffers,priced-2,,,,,native_matching_shared_fifo_records,322,,,
+summary,,,,,,shared_pipe_native_compiled_parents,1312,,,
+summary,,,,,,shared_pipe_native_compiled_pairs,656,,,
+summary,,,,,,shared_pipe_checks,36736,,,
+summary,,,,,,shared_pipe_source_bytes,20992,,,
+summary,,,,,,shared_pipe_duplicate_reference_bytes,31488,,,
+summary,,,,,,shared_pipe_spliced_bytes,20992,,,
+pinned pipe pages,receipt-observed,native,,,,shared_fifo_pairs,6,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,receipt-observed,native,,,,new_checks,288,,,
+pinned pipe pages,receipt-observed,compiled,,,,shared_fifo_pairs,6,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,receipt-observed,compiled,,,,new_checks,288,,,
+pinned pipe pages,receipt-observed,compiled,,,,windows_shared_by_different_compiled_versions,2,,,
+pinned pipe pages,receipt-observed,,,,,native_matching_pinned_page_records,12,,,
+pinned pipe pages,priced-1,native,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-1,native,,,,new_checks,7728,,,
+pinned pipe pages,priced-1,compiled,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-1,compiled,,,,new_checks,7728,,,
+pinned pipe pages,priced-1,compiled,,,,windows_shared_by_different_compiled_versions,64,,,
+pinned pipe pages,priced-1,,,,,native_matching_pinned_page_records,322,,,
+pinned pipe pages,priced-2,native,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-2,native,,,,new_checks,7728,,,
+pinned pipe pages,priced-2,compiled,,,,shared_fifo_pairs,161,,,"source page pinned by vmsplice; supplying address unmapped and replaced with inaccessible different bytes; peer tee retains original page, reads 17-byte prefix and splices remaining 4079 bytes; destination offset/zero prefix, replacement/adjacent page guards, EOF, pathname removal and original queues survive"
+pinned pipe pages,priced-2,compiled,,,,new_checks,7728,,,
+pinned pipe pages,priced-2,compiled,,,,windows_shared_by_different_compiled_versions,64,,,
+pinned pipe pages,priced-2,,,,,native_matching_pinned_page_records,322,,,
+summary,,,,,,pinned_page_pairs,656,,,
+summary,,,,,,pinned_page_mixed_version_windows,130,,,
+summary,,,,,,pinned_page_checks,31488,,,
+summary,,,,,,pinned_page_source_bytes,2686976,,,
+summary,,,,,,pinned_page_selected_parents,8,,,
+summary,,,,,,pinned_page_observed_parent_entries,80,,,
+dual batch callers,receipt-observed,native,,,,priority_workload_interval_overlap_ns,137016049,,,two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously
+dual batch callers,receipt-observed,compiled,,,,priority_workload_interval_overlap_ns,12744667,,,two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously
+shared fs and private task state,receipt-observed,native,,,,checked_rounds,192,,,"each round checks raw/libc umask exchange, actual file modes before/in/after a pthread, shared fs mask, private thread personality and restoration"
+shared fs and private task state,receipt-observed,native,,,,state_checks,5376,,,native-equivalent output; state effects checked inside real callers; probes outside measured page work
+shared fs and private task state,receipt-observed,compiled,,,,checked_rounds,384,,,"each round checks raw/libc umask exchange, actual file modes before/in/after a pthread, shared fs mask, private thread personality and restoration"
+shared fs and private task state,receipt-observed,compiled,,,,state_checks,10752,,,native-equivalent output; state effects checked inside real callers; probes outside measured page work
+orphan caller lifecycle,receipt-observed,,,,,orphan_callers_drained_after_successful_work,2,,,both original leaders waitpid-reaped before either call interval; inherited process groups and task versions persist; isolated runtime supervisor reaps both successful orphan callers
+dual batch callers,receipt-observed,,,,,groups_retaining_versions_after_exec_and_leader_reap,2,,,framework hands off history 1 and current 2; each caller initializes selection before exec; resumed leader forks and exits; orphan caller waits for both leaders to be reaped and has only a reporting descriptor; outputs equal native; probes precede timed page work
+replacement batch,receipt-observed,,,,,batch_programs_retained_across_all_timed_cells,8,,,two separately verified batches; replacement selected across timed work and called after join; rollback restores exact original bindings and caller results; final rollback reclaims both
+fresh batch,receipt-observed,,,,,__x64_sys_sched_get_priority_max_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate25.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_umask_verified_instructions,26,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate27.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_sched_get_priority_min_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate32.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_sched_get_priority_max_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate31.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_personality_verified_instructions,20,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate28.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_umask_verified_instructions,26,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate33.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_sched_get_priority_min_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate26.verifier.gz
+fresh batch,receipt-observed,,,,,__x64_sys_personality_verified_instructions,20,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/candidate34.verifier.gz
+batch version execution,receipt-observed,,,version-1,,__x64_sys_personality_observed_entries,1728,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+batch version execution,receipt-observed,,,version-2,,__x64_sys_personality_observed_entries,1728,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+fresh batch,receipt-observed,,,,,__x64_sys_personality_observed_entries,3456,,,"all_CPU_rows_summed_including_zero_shards; raw/libc queries, pthread attributes and 384 real worker threads; priority checks and publication outside timed page work; observers absent in priced runs"
+batch version execution,receipt-observed,,,version-1,,__x64_sys_sched_get_priority_max_observed_entries,8064,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+batch version execution,receipt-observed,,,version-2,,__x64_sys_sched_get_priority_max_observed_entries,8064,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+fresh batch,receipt-observed,,,,,__x64_sys_sched_get_priority_max_observed_entries,16128,,,"all_CPU_rows_summed_including_zero_shards; raw/libc queries, pthread attributes and 384 real worker threads; priority checks and publication outside timed page work; observers absent in priced runs"
+batch version execution,receipt-observed,,,version-1,,__x64_sys_sched_get_priority_min_observed_entries,8064,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+batch version execution,receipt-observed,,,version-2,,__x64_sys_sched_get_priority_min_observed_entries,8064,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+fresh batch,receipt-observed,,,,,__x64_sys_sched_get_priority_min_observed_entries,16128,,,"all_CPU_rows_summed_including_zero_shards; raw/libc queries, pthread attributes and 384 real worker threads; priority checks and publication outside timed page work; observers absent in priced runs"
+batch version execution,receipt-observed,,,version-1,,__x64_sys_umask_observed_entries,1344,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+batch version execution,receipt-observed,,,version-2,,__x64_sys_umask_observed_entries,1344,,,"CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs"
+fresh batch,receipt-observed,,,,,__x64_sys_umask_observed_entries,2688,,,"all_CPU_rows_summed_including_zero_shards; raw/libc queries, pthread attributes and 384 real worker threads; priority checks and publication outside timed page work; observers absent in priced runs"
+counter readback,,,,,,CPU_counter_rows_summed,32,,,raw observed counter table has one row per function and CPU; CPU shards include zeros; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/receipt-observed/compiled/session-0/call-counts.csv.gz
+dual batch caller entries,receipt-observed,,0,version-1,,__x64_sys_personality,576,,,"TGID=425; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,0,version-1,,__x64_sys_sched_get_priority_max,2688,,,"TGID=425; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,0,version-1,,__x64_sys_sched_get_priority_min,2688,,,"TGID=425; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,0,version-1,,__x64_sys_umask,448,,,"TGID=425; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,1,version-2,,__x64_sys_personality,576,,,"TGID=426; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,1,version-2,,__x64_sys_sched_get_priority_max,2688,,,"TGID=426; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,1,version-2,,__x64_sys_sched_get_priority_min,2688,,,"TGID=426; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+dual batch caller entries,receipt-observed,,1,version-2,,__x64_sys_umask,448,,,"TGID=426; all thread rows summed; no entries from this group reach the other version; exec completed, original leaders reaped and every runtime descriptor closed before orphan workload"
+executed kernel,receipt-observed,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+executed kernel,receipt-observed,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+fresh batch,receipt-observed,,,,,verified_export_loads_published_and_reclaimed,8,,,two mapping groups retain versions 3/4; mapping producer FDs already closed; both four-function batches stay resident across timed work; replacement called after join and original after exact rollback
+dual batch callers,priced-1,native,,,,priority_workload_interval_overlap_ns,30007560,,,two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously
+dual batch callers,priced-1,compiled,,,,priority_workload_interval_overlap_ns,6583778,,,two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously
+shared fs and private task state,priced-1,native,,,,checked_rounds,192,,,"each round checks raw/libc umask exchange, actual file modes before/in/after a pthread, shared fs mask, private thread personality and restoration"
+shared fs and private task state,priced-1,native,,,,state_checks,5376,,,native-equivalent output; state effects checked inside real callers; probes outside measured page work
+shared fs and private task state,priced-1,compiled,,,,checked_rounds,384,,,"each round checks raw/libc umask exchange, actual file modes before/in/after a pthread, shared fs mask, private thread personality and restoration"
+shared fs and private task state,priced-1,compiled,,,,state_checks,10752,,,native-equivalent output; state effects checked inside real callers; probes outside measured page work
+orphan caller lifecycle,priced-1,,,,,orphan_callers_drained_after_successful_work,2,,,both original leaders waitpid-reaped before either call interval; inherited process groups and task versions persist; isolated runtime supervisor reaps both successful orphan callers
+dual batch callers,priced-1,,,,,groups_retaining_versions_after_exec_and_leader_reap,2,,,framework hands off history 1 and current 2; each caller initializes selection before exec; resumed leader forks and exits; orphan caller waits for both leaders to be reaped and has only a reporting descriptor; outputs equal native; probes precede timed page work
+replacement batch,priced-1,,,,,batch_programs_retained_across_all_timed_cells,8,,,two separately verified batches; replacement selected across timed work and called after join; rollback restores exact original bindings and caller results; final rollback reclaims both
+fresh batch,priced-1,,,,,__x64_sys_sched_get_priority_max_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate25.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_umask_verified_instructions,26,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate27.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_sched_get_priority_min_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate32.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_sched_get_priority_max_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate31.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_personality_verified_instructions,20,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate28.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_umask_verified_instructions,26,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate33.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_sched_get_priority_min_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate26.verifier.gz
+fresh batch,priced-1,,,,,__x64_sys_personality_verified_instructions,20,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-1/compiled/session-0/candidate34.verifier.gz
+executed kernel,priced-1,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+executed kernel,priced-1,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+fresh batch,priced-1,,,,,verified_export_loads_published_and_reclaimed,8,,,two mapping groups retain versions 3/4; mapping producer FDs already closed; both four-function batches stay resident across timed work; replacement called after join and original after exact rollback
+dual batch callers,priced-2,native,,,,priority_workload_interval_overlap_ns,33750548,,,two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously
+dual batch callers,priced-2,compiled,,,,priority_workload_interval_overlap_ns,10946520,,,two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously
+shared fs and private task state,priced-2,native,,,,checked_rounds,192,,,"each round checks raw/libc umask exchange, actual file modes before/in/after a pthread, shared fs mask, private thread personality and restoration"
+shared fs and private task state,priced-2,native,,,,state_checks,5376,,,native-equivalent output; state effects checked inside real callers; probes outside measured page work
+shared fs and private task state,priced-2,compiled,,,,checked_rounds,384,,,"each round checks raw/libc umask exchange, actual file modes before/in/after a pthread, shared fs mask, private thread personality and restoration"
+shared fs and private task state,priced-2,compiled,,,,state_checks,10752,,,native-equivalent output; state effects checked inside real callers; probes outside measured page work
+orphan caller lifecycle,priced-2,,,,,orphan_callers_drained_after_successful_work,2,,,both original leaders waitpid-reaped before either call interval; inherited process groups and task versions persist; isolated runtime supervisor reaps both successful orphan callers
+dual batch callers,priced-2,,,,,groups_retaining_versions_after_exec_and_leader_reap,2,,,framework hands off history 1 and current 2; each caller initializes selection before exec; resumed leader forks and exits; orphan caller waits for both leaders to be reaped and has only a reporting descriptor; outputs equal native; probes precede timed page work
+replacement batch,priced-2,,,,,batch_programs_retained_across_all_timed_cells,8,,,two separately verified batches; replacement selected across timed work and called after join; rollback restores exact original bindings and caller results; final rollback reclaims both
+fresh batch,priced-2,,,,,__x64_sys_sched_get_priority_max_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate25.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_umask_verified_instructions,26,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate27.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_sched_get_priority_min_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate32.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_sched_get_priority_max_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate31.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_personality_verified_instructions,20,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate28.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_umask_verified_instructions,26,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate33.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_sched_get_priority_min_verified_instructions,24,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate26.verifier.gz
+fresh batch,priced-2,,,,,__x64_sys_personality_verified_instructions,20,,,real named load; unchanged verifier limit; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/benefit/priced-2/compiled/session-0/candidate34.verifier.gz
+executed kernel,priced-2,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+executed kernel,priced-2,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT Mon Oct 19 18:49:47 UTC 2026",,,
+fresh batch,priced-2,,,,,verified_export_loads_published_and_reclaimed,8,,,two mapping groups retain versions 3/4; mapping producer FDs already closed; both four-function batches stay resident across timed work; replacement called after join and original after exact rollback
+current per-process benefit,priced-1,compiled,,per-process,unchanged,paired_completion_gain_percent,37.63970028327858,34.59873447359719,40.47466306206407,32 matched blocks; 95pct paired bootstrap interval; faster uniform compiled version; publication before timed work; replacement batch stays selected and original stays in history; priority callers outside timing
+current per-process benefit,priced-2,compiled,,per-process,unchanged,paired_completion_gain_percent,37.34208739856282,36.31441335891299,38.56250701473809,32 matched blocks; 95pct paired bootstrap interval; faster uniform compiled version; publication before timed work; replacement batch stays selected and original stays in history; priority callers outside timing
+fresh source admission,,,,,,__x64_sys_sched_get_priority_max,22,,,own body admitted in real L1 source guest; global_functions=2; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/explicit-btf-pipeline/verified.json.gz
+fresh source admission,,,,,,__x64_sys_sched_get_priority_min,22,,,own body admitted in real L1 source guest; global_functions=2; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/explicit-btf-pipeline/verified.json.gz
+fresh source admission,,,,,,__x64_sys_umask,28,,,own body admitted in real L1 source guest; global_functions=2; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/explicit-btf-pipeline/verified.json.gz
+fresh source admission,,,,,,__x64_sys_personality,19,,,own body admitted in real L1 source guest; global_functions=2; evidence=results/rt-task-fields-source-batch-process-benefit-20261022-01/explicit-btf-pipeline/verified.json.gz
+combined summary,,,,,,native_comparisons,174,,,one finite source-admission guest plus three separate native/compiled pairs; two stateful exports and two priority controls; each named publication load is verified again
+combined summary,,,,,,KVM_boots,7,,,one finite source-admission guest plus three separate native/compiled pairs; two stateful exports and two priority controls; each named publication load is verified again
+combined summary,,,,,,fresh_source_admissions,4,,,one finite source-admission guest plus three separate native/compiled pairs; two stateful exports and two priority controls; each named publication load is verified again
+combined summary,,,,,,field_exports_added_to_this_runtime,2,,,one finite source-admission guest plus three separate native/compiled pairs; two stateful exports and two priority controls; each named publication load is verified again
+combined summary,,,,,,component_programs_reclaimed_per_guest,16,,,one finite source-admission guest plus three separate native/compiled pairs; two stateful exports and two priority controls; each named publication load is verified again
+selection,,,,,,stateful_entries,2,,,"WK own bodies compiled, not admitted, no blocked callees; scoped target L1 source admission is measured here; no change to canonical WK census"
+source input,,,,,,recovered_symbols,36543,,,matching boot-image interfaces reconstructed in temporary RAM; allocated kernel bytes preserved; no shared disk IR/BTF/image copy
