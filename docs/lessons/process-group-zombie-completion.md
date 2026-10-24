@@ -33,7 +33,7 @@ The historical runner separates child status from live-process cleanup. [AGENTS.
 
 ## Notice it early
 
-Retain PID state, executable and parent together with waitpid status before diagnosing a lingering process.
+Retain PID state, executable and parent together with waitpid status before diagnosing a lingering process. The [orphan owner test](../../experiments/rt-live/orphan-owner-task-versions-20261023/analysis.md) preserves native EACCES from unprivileged child /proc syscall inspection and a compound first-migration refusal after inherited affinity. Keep privileged observations in the driver and initialize the child starting CPU; distinguish a terminated worker from a reaped parent.
 
 ## Related lessons
 
