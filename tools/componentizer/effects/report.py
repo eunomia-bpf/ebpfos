@@ -202,6 +202,8 @@ def memory_classification(record):
     with Path(record['pairs']).open() as stream:
         pairs = list(csv.DictReader(stream))
     rows = []
+    diagnostic = record.get('diagnostics', 'memory')
+    assert diagnostic in ('memory', 'assembly')
     for side in ('before', 'after'):
         failures = collections.defaultdict(set)
         sites = collections.Counter()
@@ -214,10 +216,11 @@ def memory_classification(record):
                 with opened(Path(str(prefix)+'-effects.json')) as stream:
                     effect = json.load(stream)
                 errors.update(effect['unresolved'])
-                with opened(Path(str(prefix)+'-memory.json')) as stream:
+                with opened(Path(str(prefix)+'-'+diagnostic+'.json')) as stream:
                     diagnostics = json.load(stream)
                 for access in diagnostics:
-                    key = ('root:' if access['function'] == pair['function'] else 'callee:')+access['base_kind']
+                    category = access['base_kind'] if diagnostic == 'memory' else access.get('classification', 'opaque')
+                    key = ('root:' if access['function'] == pair['function'] else 'callee:')+category
                     sites[key] += 1
                     owners[key].add((pair['commit'], pair['function']))
             for error in errors:
@@ -229,14 +232,58 @@ def memory_classification(record):
         rows.extend(dict(kind='effects_class_'+side, item=error, count=len(affected),
                          detail='affected_fixes='+str(len({commit for commit, function in affected})))
                     for error, affected in sorted(failures.items(), key=lambda item: (-len(item[1]), item[0])))
-        rows.extend(dict(kind='memory_base_'+side, item=key, count=count,
+        rows.extend(dict(kind=('memory_base_' if diagnostic == 'memory' else 'assembly_sites_')+side, item=key, count=count,
                          detail='affected_pairs='+str(len(owners[key]))+'; affected_fixes='+
                                 str(len({commit for commit, function in owners[key]}))+
                                 '; access observations across both source versions, not unique image instructions')
                     for key, count in sorted(sites.items(), key=lambda item: (-item[1], item[0])))
-        rows.extend(dict(kind='memory_classification_summary', item=side+':'+name, count=count)
+        rows.extend(dict(kind=diagnostic+'_classification_summary', item=side+':'+name, count=count)
                     for name, count in [('pairs', len(pairs)), ('complete_pairs', complete), ('allowed_pairs', allowed)])
     return rows
+
+
+def assembly_migration(record):
+    """Audit the same source IR; never use normalization for admission."""
+    def prior_events(value):
+        if isinstance(value, list):
+            return [prior_events(item) for item in value]
+        if isinstance(value, dict):
+            if value.get('kind') == 'assembly':
+                return dict(kind='unresolved_call')
+            return {key: prior_events(item) for key, item in value.items()}
+        return value
+
+    counts = collections.Counter()
+    with Path(record['pairs']).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    for pair in pairs:
+        for version in ('old', 'new'):
+            effects = []
+            for side in ('before', 'after'):
+                path = Path(record[side]) / (pair['index']+'-'+version+'-effects.json')
+                with opened(path) as stream:
+                    effects.append(json.load(stream))
+            before, after = effects
+            for key in ('loaded_record_storage', 'record_choice_storage', 'source_pointer_storage', 'global_storage'):
+                old, new = [effect.pop(key, {}) for effect in effects]
+                assert old.items() <= new.items(), ('lost source binding', pair['index'], version, key)
+                counts['new_'+key+'_bindings'] += len(new)-len(old)
+            old_errors, new_errors = [set(effect.pop('unresolved')) for effect in effects]
+            counts.update({'new_obligation:'+name: 1 for name in new_errors-old_errors})
+            assert old_errors-new_errors <= {'opaque_inline_assembly'}, (pair['index'], version)
+            prior, current = [effect.pop('complete') for effect in effects]
+            assert not prior or current, ('complete effects regressed', pair['index'], version)
+            assert without_range_proofs(before) == without_range_proofs(prior_events(after)), (
+                'non-assembly source effects changed', pair['index'], version)
+            events = [event for function in after['definitions'].values() for block in function.get('blocks', [])
+                      for event in block['events'] if event.get('kind') == 'assembly']
+            counts.update(reports=1, complete_before=int(prior), complete_after=int(current),
+                          decoded_assembly_events=len(events),
+                          bound_memory_accesses=sum(len(event['accesses']) for event in events),
+                          retained_temporary_stack_events=sum(event['temporary_stack'] for event in events))
+    return [dict(kind='assembly_migration', item=name, count=count,
+                 detail='same source IR; existing events/layouts retained; new unknowns exposed by machine operands')
+            for name, count in sorted(counts.items())]
 
 
 def check_width_migration(before, after):
@@ -485,6 +532,9 @@ def main():
         rows.extend(change_study_effects(config['change_study']))
     if config.get('memory_classification'):
         rows.extend(memory_classification(config['memory_classification']))
+    if config.get('assembly_classification'):
+        rows.extend(memory_classification(dict(config['assembly_classification'], diagnostics='assembly')))
+        rows.extend(assembly_migration(config['assembly_classification']))
     if config.get('array_inventory'):
         record = config['array_inventory']
         inventories = []

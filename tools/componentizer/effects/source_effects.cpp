@@ -24,6 +24,13 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "../native_set/native_alias.h"
+// The shared query header also defines lowering entry points. This reader
+// calls only its non-mutating MC memory-effect and operand-binding queries.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-function"
+#pragma clang diagnostic ignored "-Wmissing-field-initializers"
+#include "../indirect_calls/asm_memory_effects.h"
+#pragma clang diagnostic pop
 #include <map>
 #include <set>
 #include "../idioms/source_stored_integer_bounds.h"
@@ -36,6 +43,7 @@ static cl::opt<bool> Inventory("inventory",cl::desc("Emit direct whole-image cal
 static cl::opt<bool> RecordChoices("record-choices", cl::desc("List source-typed record pointer choices for focused effect queries"));
 static cl::opt<bool> LoadedRecords("loaded-records", cl::desc("List source-typed record pointer loads for focused effect queries"));
 static cl::opt<std::string> MemoryDiagnostics("memory-diagnostics", cl::desc("Write unresolved source memory accesses as diagnostic JSON"));
+static cl::opt<std::string> AssemblyDiagnostics("assembly-diagnostics", cl::desc("Write source inline assembly sites as diagnostic JSON"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -194,8 +202,10 @@ struct Reader {
   std::map<std::string, std::string> declaredStorage;
   std::map<std::string, json::Object> globalStorage;
   json::Array missingMemory;
+  json::Array assemblySites;
   const Instruction *memorySite = nullptr;
   SmallPtrSet<const Value *, 32> invalidSourceAddresses;
+  std::map<std::pair<std::string, unsigned>, std::optional<ebpfos::AssemblyMemoryEffects>> assemblyCache;
 
   explicit Reader(Module &m) : module(m) {}
 
@@ -591,10 +601,15 @@ struct Reader {
     return result;
   }
 
-  void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false) {
+  void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false, int64_t displacement = 0) {
     if (!SharedState) return;
     int64_t offset = 0;
     const Value *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
+    if ((displacement > 0 && offset > INT64_MAX-displacement) ||
+        (displacement < 0 && offset < INT64_MIN-displacement)) {
+      unknown("unresolved_shared_byte_extent");return;
+    }
+    offset += displacement;
     DIType *type = nullptr;
     if (auto *argument = dyn_cast<Argument>(base)) {
       auto *debug = argument->getParent()->getSubprogram();
@@ -669,6 +684,14 @@ struct Reader {
     memoryBytes(pointer, module.getDataLayout().getTypeStoreSize(access).getFixedValue());
   }
 
+  bool mayObserveStoredValue(const Instruction &instruction) {
+    // Inline assembly can name memory through a machine operand even when
+    // its LLVM memory attributes omit a clobber. Do not relax a preceding
+    // source store using that optimistic optimizer declaration.
+    auto *call = dyn_cast<CallBase>(&instruction);
+    return instruction.mayReadFromMemory() || (call && call->isInlineAsm());
+  }
+
   bool definedInteger(const Value *value, SmallPtrSetImpl<const Value *> &active,
                       const Instruction *context, const DominatorTree &dominance) {
     if (!value->getType()->isIntegerTy()) return false;
@@ -738,6 +761,71 @@ struct Reader {
     raw_string_ostream out(text);
     list.print(out);
     return text;
+  }
+
+  // MC supplies the complete memory footprint. Retain the original machine
+  // operation, constraints, inputs and ordering exactly: an equal footprint
+  // alone cannot justify changing a locked operation, flag result or value.
+  json::Object assemblyEffect(CallBase &call, std::string &classification) {
+    auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
+    if (!assembly) return {};
+    classification = "unsupported_stream_or_constraints";
+    unsigned exits = 0;
+    auto expanded = ebpfos::assemblyMemoryEffectsSource(call, &exits);
+    if (!expanded) return {};
+    auto key = std::make_pair(*expanded, exits);
+    auto found = assemblyCache.find(key);
+    if (found == assemblyCache.end())
+      found = assemblyCache.emplace(key, ebpfos::assemblyMemoryEffectsFromSource(*expanded, exits)).first;
+    if (!found->second) return {};
+    const auto &effects = *found->second;
+    classification = "unresolved_memory_footprint";
+    if (effects.unknownWrites) return {};
+    asm_lifter::InlineBindings bindings;
+    if (!bindings.bind(call, *assembly)) return {};
+    if (effects.requiresNoRedZone) {
+      if (!call.getFunction()->hasFnAttribute(Attribute::NoRedZone) ||
+          call.getFunction()->hasFnAttribute(Attribute::Naked)) return {};
+      for (const auto &operand : bindings.operands) if (operand.reg == "R4") return {};
+    }
+    json::Array accesses, arguments;
+    auto access = [&](const Value *address, const ebpfos::AssemblyMemoryAccess &part) {
+      if (!address || !address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
+          part.bitIndexBank || !part.bytes) return false;
+      if (part.perCpu) {
+        int64_t offset = 0;
+        auto *global = dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(address, offset, module.getDataLayout()));
+        if (!global || !global->getSection().starts_with(".data..percpu")) return false;
+      }
+      memoryBytes(address, part.bytes, true, part.offset);
+      accesses.push_back(json::Object{{"address", value(address)}, {"offset", part.offset},
+          {"bytes", part.bytes}, {"read", part.reads}, {"write", part.writes}, {"per_cpu", part.perCpu}});
+      return true;
+    };
+    if (effects.unknownReads) {
+      // The shared decoder's single symbolic MOV proof binds the one ELF
+      // relocation to the actual source operand, including a per-CPU VAR.
+      if (!effects.pointerRead || effects.pointerRead->symbol.empty() || effects.writes || !effects.accesses.empty()) return {};
+      auto *address = ebpfos::assemblyPointerReadAddress(call, effects);
+      if (!access(address, effects.pointerRead->access)) return {};
+    } else for (const auto &part : effects.accesses) {
+      const Value *address = nullptr;
+      for (const auto &operand : bindings.operands)
+        if (operand.value && operand.reg == "R"+std::to_string(part.bank)) {
+          if (address && address != operand.value) return {};
+          address = operand.value;
+        }
+      if (!access(address, part)) return {};
+    }
+    for (const Value *argument : call.args()) arguments.push_back(value(argument));
+    classification = effects.reads || effects.writes ? "decoded_memory" : "decoded_without_data_memory";
+    return json::Object{{"kind", "assembly"}, {"template", assembly->getAsmString()},
+        {"constraints", assembly->getConstraintString()}, {"signature", irType(assembly->getFunctionType())},
+        {"arguments", std::move(arguments)}, {"accesses", std::move(accesses)},
+        {"reads", effects.reads}, {"writes", effects.writes}, {"side_effects", assembly->hasSideEffects()},
+        {"temporary_stack", effects.requiresNoRedZone},
+        {"dialect", unsigned(assembly->getDialect())}, {"calling_convention", unsigned(call.getCallingConv())},
+        {"attributes", attributes(call.getAttributes())}};
   }
 
   std::string value(const Value *v) {
@@ -1138,9 +1226,11 @@ struct Reader {
                 bool independent = definedInteger(store->getValueOperand(), active, store, dominance);
                 bool repeats = isPotentiallyReachable(store->getNextNode(), store, nullptr, &dominance);
                 if (independent) for (auto &later : instructions(function)) {
-                  if (!later.mayReadFromMemory() || isa<DbgInfoIntrinsic>(later) ||
+                  if (!mayObserveStoredValue(later) || isa<DbgInfoIntrinsic>(later) ||
                       !isPotentiallyReachable(store->getNextNode(), &later, nullptr, &dominance)) continue;
-                  if (repeats || isRefSet(aliases.getModRefInfo(&later, MemoryLocation::get(store)))) { independent = false;break; }
+                  auto *assembly = dyn_cast<CallBase>(&later);
+                  if (repeats || (assembly && assembly->isInlineAsm()) ||
+                      isRefSet(aliases.getModRefInfo(&later, MemoryLocation::get(store)))) { independent = false;break; }
                 }
                 event["range_independent"] = independent;
               }
@@ -1175,8 +1265,19 @@ struct Reader {
             // The library operation includes effects on its lock, RCU state
             // or reference counter, including any conditional final release.
           } else if (!target) {
-            unknown(call->isInlineAsm() ? "opaque_inline_assembly" : "indirect_call");
-            event = json::Object{{"kind", "unresolved_call"}};
+            std::string classification;
+            if (call->isInlineAsm()) event = assemblyEffect(*call, classification);
+            if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand()); assembly && !AssemblyDiagnostics.empty()) {
+              assemblySites.push_back(json::Object{{"function", function.getName()},
+                  {"template", assembly->getAsmString()}, {"constraints", assembly->getConstraintString()},
+                  {"signature", irType(assembly->getFunctionType())}, {"side_effects", assembly->hasSideEffects()},
+                  {"dialect", unsigned(assembly->getDialect())}, {"align_stack", assembly->isAlignStack()},
+                  {"can_throw", assembly->canThrow()}, {"classification", classification}});
+            }
+            if (event.empty()) {
+              unknown(call->isInlineAsm() ? "opaque_inline_assembly" : "indirect_call");
+              event = json::Object{{"kind", "unresolved_call"}};
+            }
           } else {
             json::Array arguments;
             for (const Value *argument : call->args()) arguments.push_back(value(argument));
@@ -1250,7 +1351,7 @@ struct Reader {
           if (!target || !finished.count(target) || dependent.count(target)) continue;
           bool reads = dependent.count(caller) || !call->getNextNode();
           if (!reads) for (auto &later : instructions(*caller)) {
-            if (later.mayReadFromMemory() && !isa<DbgInfoIntrinsic>(later) &&
+            if (mayObserveStoredValue(later) && !isa<DbgInfoIntrinsic>(later) &&
                 isPotentiallyReachable(call->getNextNode(), &later, nullptr, &dominance)) { reads = true;break; }
           }
           if (reads) { dependent.insert(target);changed = true; }
@@ -1362,6 +1463,11 @@ int main(int argc, char **argv) {
     raw_fd_ostream diagnostics(MemoryDiagnostics, error);
     if (error) { errs() << error.message() << '\n';return 2; }
     diagnostics << json::Value(std::move(reader.missingMemory)) << '\n';
+  }
+  if (!AssemblyDiagnostics.empty()) {
+    raw_fd_ostream diagnostics(AssemblyDiagnostics, error);
+    if (error) { errs() << error.message() << '\n';return 2; }
+    diagnostics << json::Value(std::move(reader.assemblySites)) << '\n';
   }
   return 0;
 }

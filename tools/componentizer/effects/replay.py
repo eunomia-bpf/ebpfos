@@ -24,6 +24,7 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--reference', type=Path, help='prior INDEX-comparison.json.gz reports')
     parser.add_argument('--memory-diagnostics', action='store_true', help='retain unresolved source memory accesses')
+    parser.add_argument('--assembly-diagnostics', action='store_true', help='retain source inline assembly sites')
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -62,9 +63,11 @@ def main():
             captured.write_bytes(data)
             path = out / (str(index) + '-' + version + '-effects.json')
             diagnostics = out / (str(index) + '-' + version + '-memory.json')
+            assembly = out / (str(index) + '-' + version + '-assembly.json')
             run(str(index) + '-' + version, [args.reader.resolve(), '--input', captured,
                 '--function', pair['function'], '--shared-state', '--linux-primitives', '--output', path,
-                *(['--memory-diagnostics', diagnostics] if args.memory_diagnostics else [])])
+                *(['--memory-diagnostics', diagnostics] if args.memory_diagnostics else []),
+                *(['--assembly-diagnostics', assembly] if args.assembly_diagnostics else [])])
             captured.unlink()
             effects[version] = json.loads(path.read_text())
             path.with_suffix('.json.gz').write_bytes(gzip.compress(path.read_bytes()))
@@ -72,6 +75,9 @@ def main():
             if args.memory_diagnostics:
                 diagnostics.with_suffix('.json.gz').write_bytes(gzip.compress(diagnostics.read_bytes()))
                 diagnostics.unlink()
+            if args.assembly_diagnostics:
+                assembly.with_suffix('.json.gz').write_bytes(gzip.compress(assembly.read_bytes()))
+                assembly.unlink()
         retained_pairs.append(retained_pair)
         (out / 'retained-config.json').write_text(json.dumps(dict(pairs=retained_pairs), indent=2) + '\n')
         result = compare(effects['old'], effects['new'])

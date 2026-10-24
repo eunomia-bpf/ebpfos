@@ -84,7 +84,7 @@ def main():
                          .replace('refcount_inc(unsigned *r)', 'refcount_inc(unsigned long *r)'), False),
         'unknown-external': (SOURCE.replace('static void update(struct state *s, unsigned long x) {',
                                            'static void update(struct state *s, unsigned long x) {\n extern void opaque(void *); opaque(s);'), False),
-        'unknown-assembly': (SOURCE.replace('s->value = x;', 'asm volatile("" ::: "memory"); s->value = x;'), False),
+        'compiler-barrier': (SOURCE.replace('s->value = x;', 'asm volatile("" ::: "memory"); s->value = x;'), False),
         'dynamic-field': (SOURCE.replace('s->value = x;', '((unsigned long *)&s->value)[x] = x;'), False),
         'erased-pointer': (SOURCE.replace('s->value = x;', '*(volatile unsigned long *)(x | 4096UL) = x;'), False),
         'indirect-call': (SOURCE.replace('s->value = x;', '((void (*)(void *))x)(s); s->value = x;'), False),
@@ -120,7 +120,7 @@ def main():
                     '--reader', reader, '--function', 'entry', '--out', out/(name+'-self')], expected=1)
             rows.append(dict(case=name+'-self', expected=0, actual=0, exports=1,
                              changed_paths=0, reason='unresolved_source_effects', kind='host_control'))
-        elif name == 'dynamic-field':
+        elif name in ('dynamic-field', 'compiler-barrier'):
             command(name+'-self', ['python3', ROOT/'tools/rt.py', 'compatibility',
                     '--old', work/(name+'.bc'), '--new', work/(name+'.bc'),
                     '--reader', reader, '--function', 'entry', '--out', out/(name+'-self')])
