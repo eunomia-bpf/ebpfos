@@ -8,6 +8,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -64,6 +65,81 @@ class Study:
         path.write_bytes(gzip.compress(result.stdout + result.stderr))
         if check:result.check_returncode()
         return result
+
+    def import_effects(self):
+        """Join U's retained replay without rerunning its source analysis."""
+        prior = self.args.retained_run.resolve()
+        replay = self.args.effects_results.resolve()
+        with gzip.open(prior / 'per-function.jsonl.gz', 'rt') as stream:
+            originals = [json.loads(line) for line in stream]
+        expected = {(row['commit'], row['function']['function']): row for row in originals
+                    if row['function'].get('versions', {}).get('new', {}).get('compiled')}
+        with (replay / 'pairs.csv').open() as stream:
+            replay_rows = list(csv.DictReader(stream))
+        joined = {}
+        for row in replay_rows:
+            key = (row['commit'], row['function'])
+            if key not in expected or key in joined:
+                raise ValueError('effects replay has an unexpected or repeated source pair: ' + str(key))
+            original = expected[key]
+            verdict = read(replay / (row['index'] + '-comparison.json.gz'))
+            for version in ('old', 'new'):
+                group = Path(original['function']['versions'][version]['ir']).parent.name
+                data = gzip.decompress((prior / key[0] / group / (version + '-input.bc.gz')).read_bytes())
+                if hashlib.sha256(data).hexdigest() != verdict['inputs'][version]:
+                    raise ValueError('effects replay used different source IR: ' + str((key, version)))
+            if bool(verdict['tool']['allowed']) != bool(int(row['allowed'])):
+                raise ValueError('effects replay CSV disagrees with comparison: ' + str(key))
+            joined[key] = dict(row=row, original=original, comparison=verdict)
+        if joined.keys() != expected.keys():
+            raise ValueError('effects replay is missing compiled source pairs')
+        with (self.args.report / 'results.csv').open() as stream:
+            table = list(csv.DictReader(stream))
+        for row in table:
+            members = [value for key, value in joined.items() if key[0] == row['commit']]
+            counts = dict(tested=len(members), complete=0, allowed=0, unresolved=0,
+                          both_direct=0, both_checks=0)
+            reasons = {}
+            for value in members:
+                result, original = value['row'], value['original']
+                allowed = bool(int(result['allowed']))
+                counts['complete'] += int(result['old_complete']) and int(result['new_complete'])
+                counts['allowed'] += allowed
+                counts['unresolved'] += result['reason'] == 'unresolved_source_effects'
+                direct = bool(original['direct'].get('verdict', {}).get('admitted'))
+                checked = bool(original['checked'].get('verdict', {}).get('admitted'))
+                counts['both_direct'] += allowed and direct
+                counts['both_checks'] += allowed and (direct or checked)
+                reasons[result['reason']] = reasons.get(result['reason'], 0) + 1
+            row.update(**{'effects_replay_' + name: value for name, value in counts.items()},
+                       effects_replay_reasons=json.dumps(reasons, separators=(',', ':')),
+                       effects_replay_raw=str(replay.relative_to(ROOT)) if replay.is_relative_to(ROOT) else str(replay))
+        packed(self.out / 'effects-join.json.gz', dict(source_run=str(prior), replay=str(replay),
+            pairs=[dict(commit=key[0], function=key[1], **value['comparison']) for key, value in joined.items()],
+            kvm_runs=0))
+        with (self.args.report / 'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(table[0]), lineterminator='\n')
+            writer.writeheader();writer.writerows(table)
+        totals = {name: sum(int(row['effects_replay_' + name]) for row in table)
+                  for name in ('tested', 'complete', 'allowed', 'unresolved', 'both_checks')}
+        analysis = self.args.report / 'analysis.md'
+        text = analysis.read_text()
+        sentence = (f"U's later effects replay uses the same {totals['tested']} source pairs: "
+                    f"{totals['complete']} complete, {totals['unresolved']} unknown, {totals['allowed']} accepted "
+                    f"and {totals['both_checks']} passing both gates; no new KVM run. "
+                    f"Effects raw `{replay.relative_to(ROOT) if replay.is_relative_to(ROOT) else replay}/`; "
+                    f"join `{self.out.relative_to(ROOT) if self.out.is_relative_to(ROOT) else self.out}/`. ")
+        text = text.replace('Earlier source-effects checks accept zero; source effects and selected-process deployment are not remeasured. ', '')
+        text = re.sub(r"U's later effects replay uses.*?Effects raw `[^`]+/`(?:; join `[^`]+/`)?\. ", '', text)
+        text = re.sub(r'Selected-process deployment remains open\.\s*', '', text)
+        addition = sentence + 'Selected-process deployment remains open. '
+        if '[CSV](results.csv).' in text:
+            text = text.replace('[CSV](results.csv).', addition + '[CSV](results.csv).')
+        else:
+            text = text.strip() + ' ' + addition.rstrip() + '\n'
+        analysis.write_text(text)
+        packed(self.out / 'completed.json.gz', dict(totals, kvm_runs=0))
+        return totals
 
     def git(self, *args):
         return subprocess.check_output(['git', '-C', self.history, *args], env=self.environment)
@@ -310,6 +386,9 @@ class Study:
         return rows
 
     def run(self):
+        if getattr(self.args, 'effects_results', None):
+            if not self.args.retained_run:raise ValueError('--effects-results requires --retained-run')
+            return self.import_effects()
         if getattr(self.args, 'retained_run', None):
             return self.retained_callees()
         if not (self.history / '.git').exists():
@@ -435,7 +514,7 @@ class Study:
             f"{native} native-source compilations yielded {independent} independent BPF emissions, "
             f"{independent_admitted} direct admissions and {checked_added} checked gains. "
             f"The retained-source replay includes real configured-TU callees for {len(results)} instances: "
-            f"{sum(bool(row.get('ready')) for row in results)} final loadable graphs, "
+            f"{sum(bool(row.get('ready')) for row in results)} emitted callee graphs, "
             f"{externs} extern-binding stops, {attempted} verifier attempts and {admitted} admissions. "
             "Cross-file imports remain open; graph compilation refusals are separate from own-body failures. "
             "Compiler binaries, BTF, image and limits are unchanged "
@@ -531,6 +610,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--rediscover', action='store_true', help='repeat pinned intake without using saved selection metadata')
     parser.add_argument('--retained-run', type=Path, help='replay retained configured TUs with real source callees')
+    parser.add_argument('--effects-results', type=Path, help="join U's shared replay of the retained source pairs")
     parser.add_argument('--functions', help='optional comma-separated diagnostic subset of retained changed functions')
     parser.add_argument('--runtime-toolkit', type=Path, help='borrow a retained shared entry-tools receipt for a callee replay')
     parser.add_argument('--through', choices=['discover', 'frontend', 'verify'], default='verify')

@@ -1,5 +1,8 @@
 """Real Git/Clang controls for stable-patch projection onto an image."""
 import json
+import csv
+import gzip
+import hashlib
 from pathlib import Path
 import subprocess
 import tempfile
@@ -55,6 +58,61 @@ class ReplayTest(unittest.TestCase):
             self.assertEqual(row['applicability'],'refused')
             self.assertIn('does not apply',row['functions'][0]['source_error'])
             self.assertEqual((study.source/'unit.c').read_text(),text(9))
+
+
+class EffectsJoinTest(unittest.TestCase):
+    def fixture(self, root):
+        report = root / 'report';report.mkdir()
+        prior = root / 'prior';prior.mkdir()
+        replay = root / 'replay';replay.mkdir()
+        rows, originals = [], []
+        for index, commit in enumerate(('first-fix', 'second-fix')):
+            versions, hashes = {}, {}
+            for version in ('old', 'new'):
+                data = (commit + version).encode()
+                artifact = prior / commit / '0' / (version + '-input.bc.gz')
+                artifact.parent.mkdir(parents=True, exist_ok=True)
+                artifact.write_bytes(gzip.compress(data))
+                versions[version] = dict(ir='/retired/sources/' + commit + '/0/' + version + '.bc', compiled=True)
+                hashes[version] = hashlib.sha256(data).hexdigest()
+            # The same name appears in two distinct Linux commits.
+            originals.append(dict(commit=commit, function=dict(function='same_name', versions=versions),
+                                  direct=dict(verdict=dict(admitted=True)), checked={}))
+            allowed = index == 1
+            verdict = dict(inputs=hashes, tool=dict(allowed=allowed))
+            (replay / (str(index) + '-comparison.json.gz')).write_bytes(gzip.compress(json.dumps(verdict).encode()))
+            rows.append(dict(index=index, commit=commit, function='same_name', allowed=int(allowed),
+                             old_complete=1, new_complete=1, reason='accepted' if allowed else 'source_effects_differ'))
+        with gzip.open(prior / 'per-function.jsonl.gz', 'wt') as stream:
+            stream.writelines(json.dumps(row) + '\n' for row in originals)
+        with (replay / 'pairs.csv').open('w') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        (report / 'results.csv').write_text('commit,compiled\nfirst-fix,1\nsecond-fix,1\n')
+        (report / 'analysis.md').write_text('Header/inlining effects remain open.\n')
+        config=root/'config.json';config.write_text(json.dumps(dict(kernel_build=str(root/'sdk/image'),history=str(root/'history'))))
+        args=SimpleNamespace(config=config, work=root/'work',out=root/'out', report=report,
+                             retained_run=prior,effects_results=replay)
+        return Study(args)
+
+    def test_same_function_name_keeps_commit_outcomes_separate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            study=self.fixture(Path(directory));totals=study.import_effects()
+            with (study.args.report/'results.csv').open() as stream:
+                rows=list(csv.DictReader(stream))
+            self.assertEqual([row['effects_replay_allowed'] for row in rows], ['0','1'])
+            self.assertEqual(totals['both_checks'],1)
+            text=(study.args.report/'analysis.md').read_text()
+            study.import_effects()
+            self.assertEqual((study.args.report/'analysis.md').read_text(),text)
+
+    def test_changed_source_ir_cannot_update_the_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            study=self.fixture(Path(directory))
+            report=study.args.report/'results.csv';before=report.read_bytes()
+            artifact=study.args.retained_run/'second-fix/0/new-input.bc.gz'
+            artifact.write_bytes(gzip.compress(b'another version'))
+            with self.assertRaisesRegex(ValueError,'different source IR'):study.import_effects()
+            self.assertEqual(report.read_bytes(),before)
 
 
 if __name__=='__main__':unittest.main()
