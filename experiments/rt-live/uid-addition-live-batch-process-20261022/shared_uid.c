@@ -1,0 +1,368 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <limits.h>
+#include <string.h>
+#include <sched.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdatomic.h>
+#include <sys/mman.h>
+#include <sys/personality.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <time.h>
+#include "../../../runtime/include/cooperative_views.h"
+
+#define REQUIRE(x) do { if (!(x)) { fprintf(stderr, "shared race line=%d errno=%d\n", __LINE__, errno); _exit(2); } } while (0)
+#define EXPECT(x) do { ++checks; REQUIRE(x); } while (0)
+#ifndef ROUNDS
+#define ROUNDS 512U
+#endif
+#ifndef OUTPUT_PREFIX
+#define OUTPUT_PREFIX "shared-race"
+#endif
+struct exchange { unsigned previous; uint64_t begin_ns, end_ns; };
+struct history { struct exchange call[2]; unsigned final_mask; };
+struct record { uid_t real_uid, effective_uid, restored_real_uid, restored_effective_uid; pid_t pid, group; unsigned checks, files, cpu_queries; uint64_t begin_ns, end_ns; };
+struct shared {
+    pthread_barrier_t start, stored, checked, finished;
+    atomic_uint handoff_closed, progress, ready[ROUNDS];
+    atomic_uint_fast64_t release_ns[ROUNDS];
+    unsigned original_mask;
+    struct history history[ROUNDS];
+    struct record result[2];
+};
+struct argument { struct shared *shared; unsigned group; int compiled; };
+static uint64_t timestamp(void)
+{
+    struct timespec t;
+    REQUIRE(clock_gettime(CLOCK_MONOTONIC, &t) == 0);
+    return (uint64_t)t.tv_sec * 1000000000 + t.tv_nsec;
+}
+static void boundary(pthread_barrier_t *barrier)
+{
+    int rc = pthread_barrier_wait(barrier);
+    REQUIRE(rc == 0 || rc == PTHREAD_BARRIER_SERIAL_THREAD);
+}
+static unsigned file_mode(unsigned round, unsigned mask, gid_t expected_gid)
+{
+    unsigned checks = 0;
+    char path[128];
+    snprintf(path, sizeof(path), "/output/" OUTPUT_PREFIX "-%d-%u", getpid(), round);
+    int fd = open(path, O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC, 0777);
+    EXPECT(fd >= 0);
+    struct stat info;
+    EXPECT(fstat(fd, &info) == 0 && (info.st_mode & 0777) == (0777 & ~mask));
+    EXPECT(info.st_gid == expected_gid);
+    EXPECT(info.st_uid == 0);
+    EXPECT(close(fd) == 0);
+    EXPECT(unlink(path) == 0);
+    return checks;
+}
+static long cpu_output(unsigned *queries, void *cpu, void *node)
+{
+    ++*queries;
+    return syscall(SYS_getcpu, cpu, node, (void *)UINTPTR_MAX);
+}
+static unsigned check_cpu_outputs(unsigned expected, unsigned *queries)
+{
+    unsigned checks = 0, cpu = UINT_MAX, node = UINT_MAX, alias = UINT_MAX;
+    long page = sysconf(_SC_PAGESIZE);
+    REQUIRE(page >= 4096);
+    unsigned char *area = mmap(NULL, 3 * page, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    REQUIRE(area != MAP_FAILED);
+    memset(area, 0xa5, 3 * page);
+    REQUIRE(mprotect(area + page, page, PROT_NONE) == 0);
+    REQUIRE(mprotect(area + 2 * page, page, PROT_READ) == 0);
+    void *bad = area + page, *readonly = area + 2 * page;
+    EXPECT(cpu_output(queries, &cpu, &node) == 0);
+    EXPECT(cpu == expected && node == 0);
+    cpu = UINT_MAX; EXPECT(cpu_output(queries, &cpu, NULL) == 0); EXPECT(cpu == expected);
+    node = UINT_MAX; EXPECT(cpu_output(queries, NULL, &node) == 0); EXPECT(node == 0);
+    EXPECT(cpu_output(queries, NULL, NULL) == 0);
+    EXPECT(cpu_output(queries, &alias, &alias) == 0); EXPECT(alias == 0);
+    node = UINT_MAX; errno = 0; EXPECT(cpu_output(queries, bad, &node) == -1 && errno == EFAULT); EXPECT(node == 0);
+    cpu = UINT_MAX; errno = 0; EXPECT(cpu_output(queries, &cpu, bad) == -1 && errno == EFAULT); EXPECT(cpu == expected);
+    node = UINT_MAX; errno = 0; EXPECT(cpu_output(queries, readonly, &node) == -1 && errno == EFAULT); EXPECT(node == 0);
+    cpu = UINT_MAX; errno = 0; EXPECT(cpu_output(queries, &cpu, readonly) == -1 && errno == EFAULT); EXPECT(cpu == expected);
+    node = UINT_MAX; errno = 0; EXPECT(cpu_output(queries, (void *)UINTPTR_MAX, &node) == -1 && errno == EFAULT); EXPECT(node == 0);
+    errno = 0; EXPECT(cpu_output(queries, NULL, bad) == -1 && errno == EFAULT);
+    errno = 0; EXPECT(cpu_output(queries, readonly, NULL) == -1 && errno == EFAULT);
+    errno = 0; EXPECT(cpu_output(queries, bad, readonly) == -1 && errno == EFAULT);
+    unsigned *tail = (void *)(area + page - sizeof(unsigned));
+    node = UINT_MAX; EXPECT(cpu_output(queries, tail, &node) == 0); EXPECT(*tail == expected && node == 0);
+    node = UINT_MAX; errno = 0; EXPECT(cpu_output(queries, area + page - 2, &node) == -1 && errno == EFAULT); EXPECT(node == 0);
+    unsigned untouched; memcpy(&untouched, readonly, sizeof(untouched)); EXPECT(untouched == 0xa5a5a5a5U);
+    REQUIRE(munmap(area, 3 * page) == 0);
+    return checks;
+}
+static unsigned check_group_ids(gid_t real, gid_t effective)
+{
+    unsigned checks = 0;
+    EXPECT(syscall(SYS_getgid) == real);
+    EXPECT(getgid() == real);
+    EXPECT(syscall(SYS_getegid) == effective);
+    EXPECT(getegid() == effective);
+    return checks;
+}
+static unsigned check_user_ids(uid_t real, uid_t effective)
+{
+    unsigned checks = 0;
+    EXPECT(syscall(SYS_getuid) == real);
+    EXPECT(getuid() == real);
+    EXPECT(syscall(SYS_geteuid) == effective);
+    EXPECT(geteuid() == effective);
+    return checks;
+}
+static int caller(void *opaque)
+{
+    struct argument *argument = opaque;
+    struct shared *shared = argument->shared;
+    unsigned group = argument->group, checks = 0, files = 0, cpu_queries = 0;
+    alarm(30);
+    REQUIRE(setpgid(0, 0) == 0);
+    cpu_set_t cpus;
+    CPU_ZERO(&cpus); CPU_SET(group, &cpus);
+    REQUIRE(sched_setaffinity(0, sizeof(cpus), &cpus) == 0);
+    struct rt_cooperative_views views = {0};
+    if (argument->compiled) {
+        REQUIRE(rt_cooperative_open(&views, "/task-manager.o") == 0 && views.count == 2);
+        REQUIRE(rt_cooperative_begin(&views, group) == 0);
+        int offered[2] = {views.descriptors[0], views.descriptors[1]};
+        REQUIRE(rt_cooperative_retire(&views, 0) == 0 && rt_cooperative_retire(&views, 1) == 0);
+        for (unsigned i = 0; i < 2; ++i) {
+            errno = 0;
+            REQUIRE(fcntl(offered[i], F_GETFD) == -1 && errno == EBADF);
+        }
+    }
+    checks += check_cpu_outputs(group, &cpu_queries);
+    uid_t original_uids[3];
+    REQUIRE(syscall(SYS_getresuid, &original_uids[0], &original_uids[1], &original_uids[2]) == 0);
+    uid_t real_uid = 3001 + group, effective_uid = 0;
+    EXPECT(syscall(SYS_setresuid, real_uid, effective_uid, original_uids[2]) == 0);
+    gid_t original_ids[3];
+    REQUIRE(syscall(SYS_getresgid, &original_ids[0], &original_ids[1], &original_ids[2]) == 0);
+    gid_t real_gid = 1001 + group, effective_gid = 2001 + group;
+    EXPECT(syscall(SYS_setresgid, real_gid, effective_gid, original_ids[2]) == 0);
+    checks += check_group_ids(real_gid, effective_gid);
+    checks += check_user_ids(real_uid, effective_uid);
+    long original_personality = syscall(SYS_personality, 0xffffffffUL);
+    EXPECT(original_personality >= 0);
+    unsigned personality_value = group ? PER_LINUX : PER_LINUX32;
+    EXPECT(personality(personality_value) == original_personality);
+    EXPECT((shared->result[group].real_uid = syscall(SYS_getuid)) == real_uid);
+    EXPECT((shared->result[group].effective_uid = syscall(SYS_geteuid)) == effective_uid);
+    shared->result[group].pid = getpid();
+    shared->result[group].group = getpgrp();
+    while (!atomic_load_explicit(&shared->handoff_closed, memory_order_acquire)) usleep(100);
+    shared->result[group].begin_ns = timestamp();
+    for (unsigned round = 0; round < ROUNDS; ++round) {
+        unsigned initial = (3 * round) & 0777;
+        unsigned written[2] = {(initial + 1) & 0777, (initial + 2) & 0777};
+        struct history *history = &shared->history[round];
+        if (!group) {
+            long previous = syscall(SYS_umask, 010000 | initial);
+            EXPECT(previous >= 0 && previous <= 0777);
+            if (!round) shared->original_mask = previous;
+            else EXPECT((unsigned)previous == shared->history[round - 1].final_mask);
+        }
+        boundary(&shared->start);
+        EXPECT(sched_getcpu() == (int)group);
+        {
+            unsigned cpu = UINT_MAX, node = UINT_MAX;
+            EXPECT(cpu_output(&cpu_queries, &cpu, &node) == 0);
+            EXPECT(cpu == group && node == 0);
+        }
+        EXPECT(syscall(SYS_personality, 0xffffffffUL) == personality_value);
+        checks += check_group_ids(real_gid, effective_gid);
+    checks += check_user_ids(real_uid, effective_uid);
+        atomic_fetch_add_explicit(&shared->ready[round], 1, memory_order_acq_rel);
+        while (atomic_load_explicit(&shared->ready[round], memory_order_acquire) != 2) __asm__ volatile("pause");
+        if (!group) atomic_store_explicit(&shared->release_ns[round], timestamp() + 1000000, memory_order_release);
+        uint64_t release;
+        while (!(release = atomic_load_explicit(&shared->release_ns[round], memory_order_acquire))) __asm__ volatile("pause");
+        while (timestamp() < release) __asm__ volatile("pause");
+        struct exchange *call = &history->call[group];
+        call->begin_ns = timestamp();
+        long previous = group ? (long)umask(0170000 | written[group]) : syscall(SYS_umask, 010000 | written[group]);
+        call->end_ns = timestamp();
+        EXPECT(previous >= 0 && previous <= 0777);
+        call->previous = previous;
+        boundary(&shared->stored);
+        int first_zero = history->call[0].previous == initial && history->call[1].previous == written[0];
+        int first_one = history->call[1].previous == initial && history->call[0].previous == written[1];
+        EXPECT(first_zero != first_one);
+        unsigned final_mask = written[first_zero ? 1 : 0];
+        if (!group) history->final_mask = final_mask;
+        checks += file_mode(round, final_mask, effective_gid); ++files;
+        EXPECT(syscall(SYS_personality, 0xffffffffUL) == personality_value);
+        checks += check_group_ids(real_gid, effective_gid);
+    checks += check_user_ids(real_uid, effective_uid);
+        EXPECT(sched_getcpu() == (int)group);
+        {
+            unsigned cpu = UINT_MAX, node = UINT_MAX;
+            EXPECT(cpu_output(&cpu_queries, &cpu, &node) == 0);
+            EXPECT(cpu == group && node == 0);
+        }
+        boundary(&shared->checked);
+        if (!group) atomic_store_explicit(&shared->progress, round + 1, memory_order_release);
+    }
+    if (!group) EXPECT(syscall(SYS_umask, shared->original_mask) == shared->history[ROUNDS - 1].final_mask);
+    boundary(&shared->finished);
+    shared->result[group].end_ns = timestamp();
+    EXPECT(personality(original_personality) == (int)personality_value);
+    EXPECT(syscall(SYS_setresgid, original_ids[0], original_ids[1], original_ids[2]) == 0);
+    checks += check_group_ids(original_ids[0], original_ids[1]);
+    EXPECT(syscall(SYS_setresuid, original_uids[0], original_uids[1], original_uids[2]) == 0);
+    checks += check_user_ids(original_uids[0], original_uids[1]);
+    EXPECT((shared->result[group].restored_real_uid = syscall(SYS_getuid)) == original_uids[0]);
+    EXPECT((shared->result[group].restored_effective_uid = syscall(SYS_geteuid)) == original_uids[1]);
+    shared->result[group].cpu_queries = cpu_queries;
+    shared->result[group].checks = checks;
+    shared->result[group].files = files;
+    if (argument->compiled) {
+        REQUIRE(rt_cooperative_finish(&views, 0) == 0);
+        REQUIRE(rt_cooperative_close(&views) == 0);
+    }
+    return 0;
+}
+#ifdef LIVE_WORKLOAD
+static int snapshot(const char *tag)
+{
+    int fd = open("/output/live-race.control", O_RDWR | O_CLOEXEC);
+    REQUIRE(fd >= 0);
+    struct stat info;
+    REQUIRE(fstat(fd, &info) == 0 && info.st_size == sizeof(struct shared));
+    struct shared *shared = mmap(NULL, sizeof(*shared), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    REQUIRE(shared != MAP_FAILED && close(fd) == 0);
+    unsigned before = atomic_load_explicit(&shared->progress, memory_order_acquire), after;
+    REQUIRE(before + 16 < ROUNDS);
+    uint64_t begin = timestamp();
+    while ((after = atomic_load_explicit(&shared->progress, memory_order_acquire)) < before + 16) usleep(100);
+    uint64_t end = timestamp();
+    char path[128];
+    snprintf(path, sizeof(path), "/output/live-%s-progress.csv", tag);
+    FILE *out = fopen(path, "w"); REQUIRE(out != NULL);
+    fputs("stage,rounds_before,rounds_after,begin_ns,end_ns,pid_0,pid_1,errors\n", out);
+    fprintf(out, "%s,%u,%u,%llu,%llu,%d,%d,0\n", tag, before, after,
+        (unsigned long long)begin, (unsigned long long)end, shared->result[0].pid, shared->result[1].pid);
+    REQUIRE(fclose(out) == 0 && munmap(shared, sizeof(*shared)) == 0);
+    printf("stage,groups,progress,errors\n%s,2,1,0\n", tag);
+    return 0;
+}
+#endif
+int main(int argc, char **argv)
+{
+    alarm(40);
+#ifdef LIVE_WORKLOAD
+    if (argc == 3 && !strcmp(argv[1], "--snapshot")) return snapshot(argv[2]);
+#else
+    (void)argc; (void)argv;
+#endif
+    const char *text = getenv("RT_WORKLOAD_VIEW_FDS");
+    int compiled = text != NULL, offered[2] = {-1, -1};
+    if (compiled) {
+        char extra;
+        REQUIRE(sscanf(text, "%d,%d%c", &offered[0], &offered[1], &extra) == 2);
+        REQUIRE(offered[0] >= 0 && offered[1] >= 0);
+    }
+#ifdef LIVE_WORKLOAD
+    int control = open("/output/live-race.control", O_CREAT | O_EXCL | O_RDWR | O_CLOEXEC, 0600);
+    REQUIRE(control >= 0 && ftruncate(control, sizeof(struct shared)) == 0);
+    struct shared *shared = mmap(NULL, sizeof(*shared), PROT_READ | PROT_WRITE, MAP_SHARED, control, 0);
+    REQUIRE(close(control) == 0);
+#else
+    struct shared *shared = mmap(NULL, sizeof(*shared), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+#endif
+    REQUIRE(shared != MAP_FAILED);
+    atomic_init(&shared->handoff_closed, 0);
+    atomic_init(&shared->progress, 0);
+    for (unsigned round = 0; round < ROUNDS; ++round) {
+        atomic_init(&shared->ready[round], 0);
+        atomic_init(&shared->release_ns[round], 0);
+    }
+    pthread_barrierattr_t attribute;
+    REQUIRE(pthread_barrierattr_init(&attribute) == 0);
+    REQUIRE(pthread_barrierattr_setpshared(&attribute, PTHREAD_PROCESS_SHARED) == 0);
+    REQUIRE(pthread_barrier_init(&shared->start, &attribute, 2) == 0);
+    REQUIRE(pthread_barrier_init(&shared->stored, &attribute, 2) == 0);
+    REQUIRE(pthread_barrier_init(&shared->checked, &attribute, 2) == 0);
+    REQUIRE(pthread_barrier_init(&shared->finished, &attribute, 2) == 0);
+    REQUIRE(pthread_barrierattr_destroy(&attribute) == 0);
+    pid_t children[2];
+    struct argument arguments[2];
+    void *stacks[2];
+    const size_t stack_bytes = 1024 * 1024;
+    for (unsigned group = 0; group < 2; ++group) {
+        stacks[group] = mmap(NULL, stack_bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
+        REQUIRE(stacks[group] != MAP_FAILED);
+        arguments[group] = (struct argument){shared, group, compiled};
+        children[group] = clone(caller, (char *)stacks[group] + stack_bytes, CLONE_FS | SIGCHLD, &arguments[group]);
+        REQUIRE(children[group] >= 0);
+    }
+    if (compiled) {
+        REQUIRE(close(offered[0]) == 0);
+        if (offered[1] != offered[0]) REQUIRE(close(offered[1]) == 0);
+    }
+    atomic_store_explicit(&shared->handoff_closed, 1, memory_order_release);
+#ifdef LIVE_WORKLOAD
+    while (atomic_load_explicit(&shared->progress, memory_order_acquire) < 16) usleep(100);
+    int ready = open("/output/live-race-ready", O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC, 0600);
+    REQUIRE(ready >= 0 && close(ready) == 0);
+    const char *ready_text = getenv("RT_WORKLOAD_READY_FD");
+    if (ready_text) {
+        char *end; long descriptor = strtol(ready_text, &end, 10); int64_t pid = getpid();
+        REQUIRE(!*end && descriptor >= 0 && rt_view_write(descriptor, &pid, sizeof(pid)) == 0 && close(descriptor) == 0);
+    }
+#endif
+    for (unsigned group = 0; group < 2; ++group) {
+        int status = 0;
+        REQUIRE(waitpid(children[group], &status, 0) == children[group]);
+        REQUIRE(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+        REQUIRE(munmap(stacks[group], stack_bytes) == 0);
+    }
+    gid_t parent_ids[3];
+    REQUIRE(syscall(SYS_getresgid, &parent_ids[0], &parent_ids[1], &parent_ids[2]) == 0);
+    REQUIRE(file_mode(ROUNDS, shared->original_mask, parent_ids[1]) > 0);
+    FILE *history = fopen("/output/" OUTPUT_PREFIX "-history.csv", "w");
+    REQUIRE(history != NULL);
+    fputs("round,initial,written_0,written_1,previous_0,previous_1,final_mask,begin_0,end_0,begin_1,end_1\n", history);
+    for (unsigned round = 0; round < ROUNDS; ++round) {
+        struct history *h = &shared->history[round];
+        unsigned initial = (3 * round) & 0777;
+        fprintf(history, "%u,%u,%u,%u,%u,%u,%u,%llu,%llu,%llu,%llu\n", round, initial, (initial + 1) & 0777, (initial + 2) & 0777,
+            h->call[0].previous, h->call[1].previous, h->final_mask,
+            (unsigned long long)h->call[0].begin_ns, (unsigned long long)h->call[0].end_ns,
+            (unsigned long long)h->call[1].begin_ns, (unsigned long long)h->call[1].end_ns);
+    }
+    REQUIRE(fclose(history) == 0);
+    FILE *uids = fopen("/output/" OUTPUT_PREFIX "-uids.csv", "w");
+    REQUIRE(uids != NULL);
+    fputs("group,real_uid,effective_uid,restored_real_uid,restored_effective_uid,errors\n", uids);
+    for (unsigned group = 0; group < 2; ++group) {
+        struct record *record = &shared->result[group];
+        fprintf(uids, "%u,%u,%u,%u,%u,0\n", group, record->real_uid, record->effective_uid,
+            record->restored_real_uid, record->restored_effective_uid);
+    }
+    REQUIRE(fclose(uids) == 0);
+    FILE *ids = fopen("/output/" OUTPUT_PREFIX "-ids.csv", "w");
+    REQUIRE(ids != NULL);
+    fputs("group,pid,pgrp,cpu,begin_ns,end_ns,offered_fds_closed,errors\n", ids);
+    puts("group,rounds,exchanges,cpu_queries,state_checks,files_checked,shared_fs,private_task,errors");
+    for (unsigned group = 0; group < 2; ++group) {
+        struct record *record = &shared->result[group];
+        REQUIRE(record->pid == children[group] && record->group == children[group]);
+        fprintf(ids, "%u,%d,%d,%u,%llu,%llu,1,0\n", group, record->pid, record->group, group,
+            (unsigned long long)record->begin_ns, (unsigned long long)record->end_ns);
+        printf("%u,%u,%u,%u,%u,%u,1,1,0\n", group, ROUNDS, ROUNDS, record->cpu_queries, record->checks, record->files);
+    }
+    REQUIRE(fclose(ids) == 0);
+    REQUIRE(pthread_barrier_destroy(&shared->start) == 0 && pthread_barrier_destroy(&shared->stored) == 0);
+    REQUIRE(pthread_barrier_destroy(&shared->checked) == 0 && pthread_barrier_destroy(&shared->finished) == 0);
+    REQUIRE(munmap(shared, sizeof(*shared)) == 0);
+    return 0;
+}
