@@ -111,7 +111,7 @@ The [native-BTF finalizer controls/CSVs](../../experiments/sc-static-calls/SCHED
 initially invoke default pahole 1.25, which exits 64 on `--btf_features` before
 metadata generation. The recorded 1.31 encoder passes the unchanged global-storage
 suite through the new finalizer. Both attempts remain compressed; no kernel
-layout, pointer contract or admission is inferred from the failed encoder.
+layout, pointer contract or admission is inferred from the failed encoder. The [RT credential-output registration rebuild/CSV](../../experiments/rt-live/credential-write-source-batches-20261022/analysis.md) repeats the same failure with `/usr/bin/pahole` 1.25; the retained canonical 1.31 encoder accepts the configured feature flags. Its raw image attempts retain both commands and tool versions; an encoder failure supplies no KVM verdict.
 
 
 The [SC status-dispatch PoC/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)

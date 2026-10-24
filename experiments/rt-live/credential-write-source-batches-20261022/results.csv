@@ -1,0 +1,80 @@
+check,value,unit,evidence
+__x64_sys_getresuid_old_image_refusal,native-boundary,LLVM ERROR: native-set ebpfos_native_put_user_4: image is missing declared parameter DECL_TAG,results/rt-credential-write-source-batches-20261022-01/pipeline-functions.json.gz
+__x64_sys_getresgid_old_image_refusal,native-boundary,LLVM ERROR: native-set ebpfos_native_put_user_4: image is missing declared parameter DECL_TAG,results/rt-credential-write-source-batches-20261022-01/pipeline-functions.json.gz
+__x64_sys_getgroups_old_image_refusal,native-boundary,LLVM ERROR: native-set ebpfos_native_put_user_4: image is missing declared parameter DECL_TAG,results/rt-credential-write-source-batches-20261022-01/pipeline-functions.json.gz
+host_argument_refusal,2,relink_registered_image.py: error: btf-source requires machine-object,results/rt-credential-write-source-batches-20261022-01/image-initial-argument-refusal.json.gz
+host_argument_refusal,2,relink_registered_image.py: error: unchanged machine-object mode cannot replace native objects,results/rt-credential-write-source-batches-20261022-01/encoded-image-initial-argument-refusal.json.gz
+system_encoder_refusal,1,host_BTF_preparation_only;no_KVM_or_verifier_verdict,results/rt-credential-write-source-batches-20261022-01/image-command.json.gz
+encoder,v1.25,/usr/bin/pahole,results/rt-credential-write-source-batches-20261022-01/encoder-versions.json.gz
+encoder,v1.31,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole,results/rt-credential-write-source-batches-20261022-01/encoder-versions.json.gz
+null_role_address_unknown_before,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_unknown_after,0,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_null_before,0,inserted_guards;null_contract_conflicts=1;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_null_after,0,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_join_before,0,inserted_guards;null_contract_conflicts=1;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_join_after,0,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_kernel_pointer_before,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_kernel_pointer_after,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_then_load_before,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_then_load_after,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_then_kernel_before,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_address_then_kernel_after,1,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_kernel_guarded_before,0,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+null_role_kernel_guarded_after,0,inserted_guards;null_contract_conflicts=0;host_compiler_control_not_BPF_execution,results/rt-credential-write-source-batches-20261022-01/repair/summary.json.gz
+__x64_sys_getresuid_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+__x64_sys_getresgid_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+__x64_sys_getgroups_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+__x64_sys_umask_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+__x64_sys_personality_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+__x64_sys_getuid_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+__x64_sys_geteuid_source_preparation,emitted,original_C_with_existing_checked_user_store_registered,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+finite_source_selection,7,original_C_roots;not_a_whole_image_batch,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline/summary.json.gz
+registered-pipeline_null_guards,6,three_user_store_calls_preserved;actual_kernel_pointer_guards_remain,results/rt-credential-write-source-batches-20261022-01/null-guard-readback.json.gz
+repaired-pipeline_null_guards,3,three_user_store_calls_preserved;actual_kernel_pointer_guards_remain,results/rt-credential-write-source-batches-20261022-01/null-guard-readback.json.gz
+initial_compiled_faults,3,NULL_user_output_reaches_inserted_trap_before_checked_store;admission_did_not_establish_execution,results/rt-credential-write-source-batches-20261022-01/shared/compiled-serial.log.gz
+command_0_link,2,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_1_link,2,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_5_link,4,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_7_link,7,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_13_unlink,0,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_14_rollback,7,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_17_unlink,0,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_19_retire,0,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+command_20_status,0,active_bindings,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+exact_binding_rollback,7,same_candidates_and_versions,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+group_0_fixed_rounds,64,22_shared_state_checks,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/group-0.csv.gz
+group_1_fixed_rounds,64,27_shared_state_checks,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/group-1.csv.gz
+group_0_batch_progress,1113,shared_directory_mask_and_private_flag_iterations;not_call_cost,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/after.csv.gz
+group_1_batch_progress,1113,shared_directory_mask_and_private_flag_iterations;not_call_cost,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/after.csv.gz
+credential_output_outputs,64,69_child_checks_each;parent_credential_preservation;four_bad_address_kinds_at_each_of_three_UID_and_GID_outputs;alias_and_group_prefix_faults,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/outputs.csv.gz
+credential_output_groups,64,69_child_checks_each;parent_credential_preservation;four_bad_address_kinds_at_each_of_three_UID_and_GID_outputs;alias_and_group_prefix_faults,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/groups.csv.gz
+credential_output_restored,64,69_child_checks_each;parent_credential_preservation;four_bad_address_kinds_at_each_of_three_UID_and_GID_outputs;alias_and_group_prefix_faults,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/restored.csv.gz
+group_0_retained_generation,1,new_credential_entries_absent_from_old_process_views,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts-pid.csv.gz
+group_1_retained_generation,2,new_credential_entries_absent_from_old_process_views,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts-pid.csv.gz
+__x64_sys_geteuid_v1_calls,130,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_getgroups_v1_calls,896,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_getresgid_v1_calls,2883,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_getresuid_v1_calls,2883,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_v1_calls,130,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_personality_v1_calls,1223,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_personality_v2_calls,1225,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_umask_v1_calls,1285,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+__x64_sys_umask_v2_calls,1287,actual_compiled_entries,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+new_export_calls,6662,actual_original_C_credential_output_entries;not_a_benefit_measurement,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/call-counts.csv.gz
+final_owned_program_IDs_gone,9,all_ID_lookups_ENOENT_after_drain,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/commands.jsonl.gz
+__x64_sys_personality_named_load,20,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate3.verifier.gz
+__x64_sys_umask_named_load,26,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate6.verifier.gz
+__x64_sys_getuid_named_load,23,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate14.verifier.gz
+__x64_sys_getresuid_named_load,67,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate10.verifier.gz
+__x64_sys_getresgid_named_load,67,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate11.verifier.gz
+__x64_sys_geteuid_named_load,23,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate15.verifier.gz
+__x64_sys_umask_named_load,26,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate2.verifier.gz
+__x64_sys_personality_named_load,20,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate7.verifier.gz
+__x64_sys_getgroups_named_load,626,processed_instructions;unchanged_1000000_limit,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/session-0/candidate16.verifier.gz
+native_comparisons,7,three_credential_output_tables_two_group_tables_parent_and_release,results/rt-credential-write-source-batches-20261022-01/repaired/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-credential-write-source-batches-20261022-01/repaired/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-credential-write-source-batches-20261022-01/repaired/compiled/version.gz
+all_recorded_KVM_boots,6,source_verification_guests_plus_failed_and_repaired_native_compiled_pairs,results/rt-credential-write-source-batches-20261022-01
+new_function_names,3,published_original_credential_output_syscalls,results/rt-credential-write-source-batches-20261022-01/repaired-pipeline-functions.json.gz
+earlier_priced-1_per_process_ratio,0.6156979357524313,earlier_mmap_component_only;95pct_interval=0.5836283073086973:0.6428061324092333;not_this_test_or_image,experiments/rt-live/regroup-after-exec-views-20261022/results.csv
+earlier_priced-2_per_process_ratio,0.5858936170066007,earlier_mmap_component_only;95pct_interval=0.5676427432468861:0.6096235674064413;not_this_test_or_image,experiments/rt-live/regroup-after-exec-views-20261022/results.csv
