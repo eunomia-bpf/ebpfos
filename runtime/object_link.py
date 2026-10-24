@@ -37,7 +37,7 @@ def main():
             key=(str(source),function)
             if key not in derived:
                 name='source-effect-'+str(len(derived))+'.json';destination=work/name
-                run(name,[''+str(reader),'--input',source,'--function',function,'--shared-state','--output',destination])
+                run(name,[''+str(reader),'--input',source,'--function',function,'--shared-state','--linux-primitives','--output',destination])
                 (out/(name+'.gz')).write_bytes(gzip.compress(destination.read_bytes()))
                 derived[key]=name;contracts[name]=destination
             member['effects']='/'+derived[key]
@@ -58,7 +58,7 @@ def main():
     guest(work,out,args.image.resolve(),files,launch,'object-link',memory_mib=512,timeout_seconds=180)
     rc=int(gzip.decompress((out/'object-link/controller.rc.gz').read_bytes()))
     if rc:raise RuntimeError('object session failed: '+str(rc)+'; raw output retained')
-    print(json.dumps(dict(controller_exit=rc,trust='image-resident native versions',compatibility='source effects across session global and retained versions')))
+    print(json.dumps(dict(controller_exit=rc,trust='image-resident native versions',compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
 
 
 if __name__=='__main__':main()

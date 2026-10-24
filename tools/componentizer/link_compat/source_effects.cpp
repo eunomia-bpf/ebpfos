@@ -25,6 +25,7 @@ static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Root("function", cl::Required);
 static cl::opt<std::string> Output("output", cl::Required);
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
+static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
 static std::string irType(Type *type) {
   std::string text;
@@ -306,6 +307,164 @@ struct Reader {
     return std::to_string(unsigned(order)) + ":scope=" + names[scope].str();
   }
 
+  json::Value primitiveMetadata(const Metadata *metadata, SmallVectorImpl<const Metadata *> &active) {
+    if (!metadata) return nullptr;
+    if (isa<DINode>(metadata) || isa<DILocation>(metadata)) return "debug";
+    if (auto *text = dyn_cast<MDString>(metadata)) return text->getString().str();
+    if (auto *operand = dyn_cast<ValueAsMetadata>(metadata)) {
+      std::string text;raw_string_ostream out(text);
+      operand->getValue()->printAsOperand(out, true);return text;
+    }
+    for (unsigned i = 0; i < active.size(); ++i)
+      if (active[i] == metadata) return "cycle:" + std::to_string(i);
+    auto *node = dyn_cast<MDNode>(metadata);
+    if (!node) return unknown("unmodeled_primitive_metadata");
+    active.push_back(metadata);json::Array result;
+    for (auto &operand : node->operands()) result.push_back(primitiveMetadata(operand.get(), active));
+    active.pop_back();return result;
+  }
+
+  // A library summary must not hide a change inside an available inline
+  // implementation. Compare its complete IR closure, including instructions
+  // the ordinary source-effect reader cannot interpret (e.g. locked assembly).
+  // This establishes body equality, not a proof of the primitive algorithm.
+  json::Object primitiveBody(Function &root) {
+    json::Object bodies, globals;
+    SmallVector<Function *, 16> pending{&root};
+    SmallPtrSet<Function *, 32> visited;
+    SmallVector<StringRef, 32> metadata_names;
+    module.getContext().getMDKindNames(metadata_names);
+    while (!pending.empty()) {
+      auto *function = pending.pop_back_val();
+      if (!visited.insert(function).second) continue;
+      json::Array code, signature;
+      if (auto *debug = function->getSubprogram()) if (auto *type = debug->getType())
+        for (auto *argument : type->getTypeArray()) {
+          SmallPtrSet<DIType *, 16> active;signature.push_back(layout(argument, active));
+        }
+      for (auto &block : *function) {
+        json::Array instructions;
+        for (auto &instruction : block) {
+          if (isa<DbgInfoIntrinsic>(instruction)) continue;
+          if (auto *call = dyn_cast<CallBase>(&instruction)) {
+            if (auto *target = call->getCalledFunction()) pending.push_back(target);
+            else if (!call->isInlineAsm()) unknown("indirect_primitive_call");
+          }
+          SmallVector<const Value *, 16> operands;
+          for (auto &operand : instruction.operands()) operands.push_back(operand.get());
+          SmallPtrSet<const Value *, 32> seen;
+          while (!operands.empty()) {
+            const Value *operand = operands.pop_back_val();
+            if (!seen.insert(operand).second) continue;
+            if (isa<GlobalAlias>(operand) || isa<GlobalIFunc>(operand)) unknown("unresolved_primitive_global_alias");
+            if (auto *global = dyn_cast<GlobalVariable>(operand)) {
+              std::string initial;raw_string_ostream out(initial);
+              if (global->hasInitializer()) global->getInitializer()->printAsOperand(out, true);
+              globals[global->getName()] = json::Object{{"type", irType(global->getValueType())},
+                  {"initializer", initial}, {"constant", global->isConstant()},
+                  {"linkage", unsigned(global->getLinkage())}, {"thread_local", unsigned(global->getThreadLocalMode())},
+                  {"address_space", global->getAddressSpace()},
+                  {"alignment", global->getAlign().valueOrOne().value()}};
+              if (global->hasInitializer()) operands.push_back(global->getInitializer());
+            }
+            if (auto *target = dyn_cast<Function>(operand)) pending.push_back(const_cast<Function *>(target));
+            if (auto *constant = dyn_cast<Constant>(operand)) if (!isa<GlobalValue>(constant))
+              for (auto &child : constant->operands()) operands.push_back(child.get());
+          }
+          SmallVector<std::pair<unsigned, MDNode *>, 8> annotations;
+          instruction.getAllMetadataOtherThanDebugLoc(annotations);
+          json::Object metadata;
+          for (auto &annotation : annotations) {
+            // Clang's inline-assembly diagnostic locations depend on source
+            // buffer placement; they do not describe an instruction effect.
+            if (metadata_names[annotation.first] == "srcloc") continue;
+            SmallVector<const Metadata *, 8> active;
+            metadata[metadata_names[annotation.first]] = primitiveMetadata(annotation.second, active);
+          }
+          auto *copy = instruction.clone();copy->setName(instruction.getName());
+          copy->setDebugLoc({});for (auto &annotation : annotations) copy->setMetadata(annotation.first, nullptr);
+          json::Object metadata_operands;
+          for (unsigned i = 0; i < instruction.getNumOperands(); ++i)
+            if (auto *operand = dyn_cast<MetadataAsValue>(instruction.getOperand(i))) {
+              SmallVector<const Metadata *, 8> active;
+              metadata_operands[std::to_string(i)] = primitiveMetadata(operand->getMetadata(), active);
+              copy->setOperand(i, MetadataAsValue::get(module.getContext(),
+                  MDString::get(module.getContext(), "$metadata" + std::to_string(i))));
+            }
+          std::string text;raw_string_ostream out(text);copy->print(out);copy->deleteValue();
+          instructions.push_back(json::Object{{"instruction", text}, {"metadata", std::move(metadata)},
+              {"metadata_operands", std::move(metadata_operands)}});
+        }
+        code.push_back(std::move(instructions));
+      }
+      bodies[function->getName()] = json::Object{{"signature", irType(function->getFunctionType())},
+          {"source_signature", std::move(signature)}, {"attributes", attributes(function->getAttributes())},
+          {"calling_convention", unsigned(function->getCallingConv())}, {"blocks", std::move(code)}};
+    }
+    return json::Object{{"definitions", std::move(bodies)}, {"globals", std::move(globals)}};
+  }
+
+  // These are library contracts, not proofs of the primitive implementations.
+  // Callers opt in for IR built against the stock Linux headers/runtime. Keep
+  // source calls before inlining: arbitrary assembly and unknown APIs still
+  // refuse. In particular fput may destroy its object, not just decrement it.
+  json::Object primitive(CallBase &call, Function &target) {
+    if (!SharedState || !LinuxPrimitives) return {};
+    StringRef name = target.getName(), family, operation, object;
+    bool returned_object = false;
+    if (name == "spin_lock" || name == "spin_unlock") {
+      family = "lock";object = "spinlock";
+      operation = name == "spin_lock" ? "acquire" : "release";
+    } else if (name == "rcu_read_lock" || name == "rcu_read_unlock") {
+      family = "rcu";
+      operation = name == "rcu_read_lock" ? "read_enter" : "read_exit";
+    } else if (name == "get_file" || name == "fput") {
+      family = "reference";object = "file";returned_object = name == "get_file";
+      operation = returned_object ? "get" : "put_may_destroy";
+    } else return {};
+    auto *debug = target.getSubprogram();
+    auto types = debug && debug->getType() ? debug->getType()->getTypeArray() : DITypeRefArray();
+    unsigned count = object.empty() ? 0 : 1;
+    auto pointer_to = [&](DIType *type) {
+      auto *pointer = dyn_cast_or_null<DIDerivedType>(storageType(type));
+      if (!pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type) return false;
+      auto *storage = dyn_cast_or_null<DICompositeType>(storageType(pointer->getBaseType()));
+      return storage && storage->getTag() == dwarf::DW_TAG_structure_type && storage->getName() == object;
+    };
+    bool valid = !target.isVarArg() && call.arg_size() == count && target.arg_size() == count &&
+        call.getCallingConv() == CallingConv::C && target.getCallingConv() == CallingConv::C &&
+        types.size() == count + 1;
+    if (valid) {
+      valid = returned_object ? call.getType()->isPointerTy() && pointer_to(types[0]) :
+          call.getType()->isVoidTy() && !types[0];
+      if (count) valid &= call.getArgOperand(0)->getType()->isPointerTy() && pointer_to(types[1]);
+    }
+    if (!valid) { unknown("invalid_linux_primitive_signature:" + name);return {}; }
+    // Use the kernel's source annotation and its formal parameter, rather
+    // than accepting an acquisition/release on a different named argument.
+    if (family == "lock") {
+      bool annotated = false;
+      std::string expected = "context_" + operation.str() + ":";
+      auto *annotations = dyn_cast_or_null<MDNode>(debug->getRawAnnotations());
+      for (auto *variable : debug->getRetainedNodes()) {
+        auto *parameter = dyn_cast<DILocalVariable>(variable);
+        if (!parameter || parameter->getArg() != 1 || !annotations) continue;
+        for (const auto &annotation : annotations->operands()) {
+          auto *pair = dyn_cast_or_null<MDNode>(annotation.get());
+          if (!pair || pair->getNumOperands() != 2) continue;
+          auto *key = dyn_cast_or_null<MDString>(pair->getOperand(0));
+          auto *text = dyn_cast_or_null<MDString>(pair->getOperand(1));
+          annotated |= key && text && key->getString() == "btf_decl_tag" &&
+              text->getString() == expected + parameter->getName().str();
+        }
+      }
+      if (!annotated) { unknown("missing_linux_lock_annotation:" + name);return {}; }
+    }
+    return json::Object{{"kind", "linux_primitive"}, {"family", family}, {"operation", operation},
+        {"callee", name}, {"resource", count ? value(call.getArgOperand(0)) : "RCU"},
+        {"signature", irType(target.getFunctionType())}, {"implementation", primitiveBody(target)}};
+  }
+
   json::Object read(Function &function) {
     auto saved_blocks = std::move(blocks);
     auto saved_positions = std::move(positions);
@@ -365,7 +524,11 @@ struct Reader {
                target->getIntrinsicID() == Intrinsic::lifetime_end))) continue;
           if (SharedState && isa<MemIntrinsic>(call)) unknown("unresolved_shared_memory_intrinsic");
           if (call->hasOperandBundles()) unknown("unmodeled_call_operand_bundle");
-          if (!target) {
+          if (target) event = primitive(*call, *target);
+          if (!event.empty()) {
+            // The library operation includes effects on its lock, RCU state
+            // or reference counter, including any conditional final release.
+          } else if (!target) {
             unknown(call->isInlineAsm() ? "opaque_inline_assembly" : "indirect_call");
             event = json::Object{{"kind", "unresolved_call"}};
           } else {
@@ -429,6 +592,7 @@ struct Reader {
     for (const auto &error : errors) unresolved.push_back(error);
     return json::Object{{"format", 1}, {"function", SharedState ? StringRef("$entry") : function.getName()},
         {"comparison", SharedState ? "shared-state" : "complete-source"},
+        {"primitive_contracts", LinuxPrimitives ? "stock-linux" : "none"},
         {"target", module.getTargetTriple()}, {"data_layout", module.getDataLayoutStr()},
         {"complete", errors.empty()}, {"unresolved", std::move(unresolved)},
         {"definitions", std::move(bodies)}};

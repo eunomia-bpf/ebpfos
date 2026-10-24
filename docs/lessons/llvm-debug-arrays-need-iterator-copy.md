@@ -82,3 +82,5 @@ not verifier semantics.
 
 
 The [October17 configured source-scope repair/CSVs](../../experiments/p-asm-files/configured-source-scopes-20261017/analysis.md) repeats the DISubprogram annotation trap above:range iteration through DINodeArray asserts when Clang emits BTF declaration tags as MDTuple string pairs. Inspect the underlying tuple operands and validate the key/value strings instead. Raw host-explicit/different-config and build-annotation-consumer records retain the assertion and correction;final source controls and KVM receipts use the repaired consumer.
+
+The [RT source-protocol reader/CSV](../../experiments/rt-linking/source-protocols-20261024/analysis.md) repeats this assertion when consuming spin-lock declaration tags. Iterate `getRawAnnotations()` as `MDNode` operands and check tuple strings; the corrected actual-header positive and malformed-annotation negative controls retain this case. The initial host assertion is recorded under `results/rt-source-protocols-20261024-01/initial-annotation-assertion.json.gz`.

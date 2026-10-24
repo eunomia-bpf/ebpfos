@@ -1,0 +1,16 @@
+run,metric,value,scope
+kvm-2,compatible_two_export_batches,2,Two changed native seek versions; noop member prepared but not called by this file
+kvm-2,incompatible_proposals_refused,10,Field write;lock address/order/presence;RCU/reference presence/balance;assembly;bad last member
+kvm-2,kernel_publications_from_refusals,0,Every refusal preserves two resident views
+kvm-2,checked_private_calls,131080,Includes worker and inherited file; native bodies are trusted
+kvm-2,co_running_overlap_ns,5051676,Observed spans overlap; no cost measurement
+kvm-2,balanced_worker_and_irq_snapshots,4,Reference and preempt counts equal before/after each operation
+source-readback,host_controls,24,Compiler diagnostics only; not KVM execution
+shared-final,host_controls,17,Compiler diagnostics only; not KVM execution
+strict-final,host_controls,23,Compiler diagnostics only; not KVM execution
+scope,primitive_implementations,library_contracts_and_body_equality,Source-derived calls/resources/order; available inline/helper IR compared; out-of-line implementations trusted; no primitive algorithm proof
+scope,global_seek_source,diagnostic_change,Global null_lseek also uses the tested lock/RCU/reference protocol; original Linux version is not the baseline here
+scope,registry,session_only,Unrelated publishers and cross-session discovery remain open
+initial,host_metadata_assertion,134,DINodeArray annotation iteration; corrected with raw MDNode tuple operands
+initial,primitive_body_omission,fixed,Body-only store initially omitted; available primitive/helper IR now retained and changed store refuses
+kvm-1,credit,diagnostic_only,Initial library summary omitted inline-body changes; corrected reader rerun is kvm-2

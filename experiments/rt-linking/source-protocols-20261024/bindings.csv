@@ -1,0 +1,13 @@
+name,errno,reason,compared_versions,kernel_publications,resident_views
+seven,0,shared_state_effects_equal,2,1,1
+nine,0,shared_state_effects_equal,4,1,2
+write-change,-91,shared_state_effects_differ,1,0,2
+lock-removed,-91,shared_state_effects_differ,1,0,2
+lock-address,-91,shared_state_effects_differ,1,0,2
+write-outside-lock,-91,shared_state_effects_differ,1,0,2
+rcu-removed,-91,shared_state_effects_differ,1,0,2
+rcu-unbalanced,-91,shared_state_effects_differ,1,0,2
+reference-removed,-91,shared_state_effects_differ,1,0,2
+reference-unbalanced,-91,shared_state_effects_differ,1,0,2
+assembly,-95,unresolved_source_effects,0,0,2
+bad-last-member,-91,shared_state_effects_differ,4,0,2
