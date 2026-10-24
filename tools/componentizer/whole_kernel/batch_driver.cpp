@@ -10,6 +10,7 @@
 #include "../component_link/code_address_arguments.h"
 #include "../component_link/native_query_scopes.h"
 #include "../component_link/unused_native_tail.h"
+#include "../component_link/native_entry_contracts.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
@@ -39,6 +40,7 @@ static cl::opt<std::string> EntryList("entry-list");
 static cl::opt<std::string> EntrySection("entry-section", cl::init("syscall"));
 static cl::opt<bool> ZeroUnusedInputs("zero-unused-inputs", cl::init(false));
 static cl::opt<bool> NativeFileInput("native-file-input", cl::init(false));
+static cl::opt<bool> NativeEntryContracts("native-entry-contracts", cl::init(false));
 static cl::opt<bool> NativeExportNames("native-export-names", cl::init(false));
 static cl::opt<bool> PublishedContracts("published-contracts", cl::init(false));
 static cl::opt<bool> Inspect("inspect", cl::init(false));
@@ -76,6 +78,12 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   // orders LLVM functions; every callee body and prototype remain unchanged.
   m->getFunctionList().splice(m->getFunctionList().begin(), m->getFunctionList(), root->getIterator());
   ebpfos::BTF btf(Btf.c_str());
+  if(NativeEntryContracts) {
+    ebpfos::ImageTypes image(Btf.c_str(),m->getDataLayout());
+    if(!image.image.data || !component_link::describeNativeEntryArguments(*root,image)) {
+      errs()<<"native entry argument contract does not match complete source layout\n";return 1;
+    }
+  }
   if (!btf.data) { errs() << btf.error; return 1; }
   auto records = btf.find(BTF_KIND_FUNC, Entry);
   const btf_type *prototype = records.size() == 1 ? btf.type(btf.type(records[0])->type) : nullptr;

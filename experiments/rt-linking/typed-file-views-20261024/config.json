@@ -1,0 +1,12 @@
+{
+  "command": "python3 tools/rt.py check-native-objects --component noop --backend verified --rounds 2 --driver DRIVER --image-btf VMLINUX --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --work WORK --out OUT",
+  "kernel": "970048398f0821305540a6f0c54350ed756bccc7",
+  "raw": "results/rt-native-argument-20261024-01",
+  "final_run": "final",
+  "controls": "python3 tools/componentizer/component_link/test_native_entry_contracts.py --driver DRIVER --baseline-driver OLD_DRIVER --source SOURCE_BC --btf VMLINUX --work WORK --out OUT",
+  "report": "python3 -m runtime.measurement RAW results/rt-vfs-file-views-20261024-01 --kind typed-file-views --out OUT",
+  "source": "full fs/read_write.c; noop_llseek reads file->f_pos; changed version adds seven to the result",
+  "trust": "stock global body and typed caller admission; source-to-object build correspondence remains trusted; comparison mode retains protected-policy refusal",
+  "scope": "owner opt-in memory devices; no runtime checks, stateful fault recovery or real-fix benefit claim",
+  "scratch_cap_gib": 40
+}

@@ -1,0 +1,21 @@
+metric,value,unit,scope
+stock_verifier_instructions,12,processed,same; independent global body and actual typed file caller; unchanged one-million limit
+stock_verifier_instructions,13,processed,seven; independent global body and actual typed file caller; unchanged one-million limit
+verified_views_published,2,views,same source and changed return; file-position read preserved; no compiler-inserted runtime checks
+wrong_memory_caller_refused,-13,errno,map value cannot meet the typed native file requirement; zero publication
+added_shared_write_refused,-91,errno,shared U source checker refuses file-position write before publication
+held_file_programs_alive,1,programs,controller views closed and process selection cleared; file retains its code
+after_final_close_programs_alive,0,programs,final callback completes; last file closes; no permanent witness pin
+file_calls,8000000,calls,held; real /dev/urandom file; ordinary lseek after task selection cleared
+file_calls,2100000,calls,global-0; real /dev/urandom file; ordinary lseek after task selection cleared
+file_calls,2100000,calls,same-0; real /dev/urandom file; ordinary lseek after task selection cleared
+file_calls,2100000,calls,same-1; real /dev/urandom file; ordinary lseek after task selection cleared
+file_calls,2100000,calls,global-1; real /dev/urandom file; ordinary lseek after task selection cleared
+file_calls,2100000,calls,after; real /dev/urandom file; ordinary lseek after task selection cleared
+lseek_median_ns,57.38972,ns/call,"global round 0; complete syscall, 21 samples; order counterbalanced; not isolated callback cost"
+lseek_median_ns,57.42963,ns/call,"same round 0; complete syscall, 21 samples; order counterbalanced; not isolated callback cost"
+lseek_median_ns,57.06382,ns/call,"global round 1; complete syscall, 21 samples; order counterbalanced; not isolated callback cost"
+lseek_median_ns,57.81314,ns/call,"same round 1; complete syscall, 21 samples; order counterbalanced; not isolated callback cost"
+compiler_layout_controls,10,controls,"host diagnostics; complete layout, offset, member/type identity, explicit source contract and native entry; accepted source body unchanged"
+prior_fixed_memory_refusal,-22,errno,same kernel and changed source; old compiler lacked typed native entry precondition
+total_file_calls,18500000,calls,zero mismatches; no real-fix or application speedup claim
