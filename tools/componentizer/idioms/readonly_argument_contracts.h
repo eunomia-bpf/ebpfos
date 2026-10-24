@@ -306,11 +306,23 @@ inline unsigned memoryPointeeABI(Function &function,
           (!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
                        record->getTag()!=dwarf::DW_TAG_class_type &&
                        record->getTag()!=dwarf::DW_TAG_union_type)))continue;
+      // A compiler-inferred read role is not an explicit source contract.
+      // Recheck the complete scalar-read graph before recovering its ordinary
+      // memory interface. Stronger or source-written annotations stay intact.
+      bool inferredRead=function.getAttributes().hasParamAttr(index-1,"ebpfos.typed.object") &&
+          function.getAttributes().hasParamAttr(index-1,"ebpfos.inferred.read.object");
       bool described=false,conflict=false;
       auto inspect=[&](DILocalVariable *variable) {
         if (variable->getScope()!=scope || variable->getArg()!=index)return;
         described=true;
-        conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+        bool inferred=false;
+        if(inferredRead && variable->getAnnotations().size()==1) {
+          auto *pair=dyn_cast<MDTuple>(variable->getAnnotations()->getOperand(0));
+          auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+          auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+          inferred=kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:untrusted";
+        }
+        conflict|=variable->getType()!=source || (!variable->getAnnotations().empty() && !inferred);
       };
       for (DINode *node:scope->getRetainedNodes())
         if (auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);
@@ -323,10 +335,14 @@ inline unsigned memoryPointeeABI(Function &function,
           scalarMemoryReads(argument);
       bool addressOnly=(!record || record->getAnnotations().empty()) &&
           addressEquality(argument) && !nativeRecord(index-1,source);
-      if (described && !conflict && (retainReads ? scalarMemory :
+      if (described && !conflict && (!inferredRead || scalarMemory) && (retainReads ? scalarMemory :
           unobserved || scalarMemory || addressOnly))changed.push_back(index);
     }
     if (changed.empty())return 0;
+    for(unsigned index:changed) {
+      function.removeParamAttr(index-1,"ebpfos.typed.object");
+      function.removeParamAttr(index-1,"ebpfos.inferred.read.object");
+    }
     auto &context=function.getContext();
     if (!function.getMetadata("ebpfos.source.value-abi"))
       function.setMetadata("ebpfos.source.value-abi",MDNode::get(context,{scope->getType()}));

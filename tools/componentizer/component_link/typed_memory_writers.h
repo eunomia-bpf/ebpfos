@@ -5,6 +5,7 @@
 #include "../plan/asm_terminal_trap.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "../idioms/image_nonnull_arguments.h"
+#include "../idioms/readonly_argument_contracts.h"
 #include "llvm/Analysis/InlineCost.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
@@ -136,6 +137,34 @@ inline bool memoryInlineContracts(llvm::CallInst &call,llvm::SmallVectorImpl<uns
           !plainMemoryDebugType(pointer->getBaseType()))return false;
       continue;
     }
+    // A generated tail is read-only transport, not an explicit C parameter
+    // contract. Its untrusted memory view grants no caller capability. Recheck
+    // every packet-address use before verifying the real body in caller state;
+    // the original NULL guard and all memory accesses remain instructions.
+    auto signature=scope->getType() ? scope->getType()->getTypeArray() : DITypeRefArray();
+    bool packet=callee->hasFnAttribute("ebpfos.scalar-tail") &&
+        formal.getArgNo()+1==callee->arg_size() && formal.getType()->isPointerTy() &&
+        !formal.getType()->getPointerAddressSpace() && formal.hasNoCaptureAttr() &&
+        formal.hasAttribute(Attribute::ReadOnly) && !formal.hasByValAttr() &&
+        !formal.hasStructRetAttr() && !formal.hasInAllocaAttr() && !formal.hasPreallocatedAttr() &&
+        !formal.hasNonNullAttr() && !formal.getDereferenceableBytes() &&
+        !formal.getDereferenceableOrNullBytes() &&
+        (variable->getFlags() & DINode::FlagArtificial) &&
+        signature.size()==callee->arg_size()+1 &&
+        variable->getType()==signature[formal.getArgNo()+1] && variable->getAnnotations().size()==1;
+    auto *packetType=dyn_cast_or_null<DIDerivedType>(plainMemoryDebugType(variable->getType()));
+    packet=packet && packetType && packetType->getTag()==dwarf::DW_TAG_pointer_type &&
+        packetType->getSizeInBits()==64 && !packetType->getBaseType() &&
+        (!packetType->getDWARFAddressSpace() || !*packetType->getDWARFAddressSpace());
+    if(packet) {
+      auto *pair=dyn_cast<MDTuple>(variable->getAnnotations()->getOperand(0));
+      auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+      auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+      packet=kind && value && kind->getString()=="btf_decl_tag" &&
+          value->getString()=="arg:untrusted" &&
+          ebpfos::readonly_arguments::scalarMemoryReads(formal);
+    }
+    if(packet)continue;
     // Preserve pointer qualifiers even on a different parameter from the
     // memory operand which selected this helper for inlining.
     if(formal.getType()->isPointerTy() && !sourceMemoryPointer(formal,true))return false;
