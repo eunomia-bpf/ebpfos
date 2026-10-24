@@ -1,0 +1,40 @@
+check,value,unit,evidence
+pipeline_errseq_set_source_verifier,70,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/pipeline/verified.json.gz
+pipeline_errseq_sample_source_verifier,18,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/pipeline/verified.json.gz
+pipeline_errseq_check_source_verifier,24,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/pipeline/verified.json.gz
+pipeline_errseq_check_and_advance_source_verifier,24,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/pipeline/verified.json.gz
+caller-pipeline_errseq_set_source_verifier,70,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/caller-pipeline/verified.json.gz
+caller-pipeline_errseq_sample_source_verifier,18,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/caller-pipeline/verified.json.gz
+caller-pipeline_errseq_check_source_verifier,24,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/caller-pipeline/verified.json.gz
+caller-pipeline_errseq_check_and_advance_source_verifier,24,processed_instructions;complete_original_C_body_admitted;unchanged_1000000_limit;not_native_entry_execution,results/rt-error-sequence-source-batches-20261022-01/caller-pipeline/verified.json.gz
+errseq_set_preparation_refusal,emit,native-entry: no_entry_trace_site,results/rt-error-sequence-source-batches-20261022-01/functions.json.gz
+errseq_sample_preparation_refusal,emit,native-entry: no_entry_trace_site,results/rt-error-sequence-source-batches-20261022-01/functions.json.gz
+errseq_check_preparation_refusal,emit,native-entry: no_entry_trace_site,results/rt-error-sequence-source-batches-20261022-01/functions.json.gz
+errseq_check_and_advance_preparation_refusal,emit,native-entry: no_entry_trace_site,results/rt-error-sequence-source-batches-20261022-01/functions.json.gz
+__x64_sys_syncfs_preparation_refusal,types,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+scalar_value_abi fdget values=1
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in sync_filesystem: i32 (ptr, i32) line=56
+unresolved indirect call in sync_filesystem: i32 (ptr, i32) line=66
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":7,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":5,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":10,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",results/rt-error-sequence-source-batches-20261022-01/functions.json.gz
+checked_original_C_member_join,1,errseq_check_and_advance_joined_into_syncfs;caller_still_refuses_unresolved_filesystem_callbacks,results/rt-error-sequence-source-batches-20261022-01/caller-pipeline/source-providers/attempts.json.gz
+errseq_check_native_entry_site,unreserved,native_body_exists;ENDBR_is_followed_by_real_load;no_instruction_overwrite_attempt,results/rt-error-sequence-source-batches-20261022-01/entry-bodies.disassembly.gz
+errseq_check_and_advance_native_entry_site,unreserved,native_body_exists;ENDBR_is_followed_by_real_load;no_instruction_overwrite_attempt,results/rt-error-sequence-source-batches-20261022-01/entry-bodies.disassembly.gz
+errseq_sample_native_entry_site,unreserved,native_body_exists;ENDBR_is_followed_by_real_load;no_instruction_overwrite_attempt,results/rt-error-sequence-source-batches-20261022-01/entry-bodies.disassembly.gz
+errseq_set_native_entry_site,unreserved,native_body_exists;ENDBR_is_followed_by_real_load;no_instruction_overwrite_attempt,results/rt-error-sequence-source-batches-20261022-01/entry-bodies.disassembly.gz
+refused_framework_offers,5,all_remain_unpublished;resident_bindings_and_exact_rollback_preserved,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/session-0/commands.jsonl.gz
+file_first,64,30_checks;syncfs_fsync_fdatasync_bytes_duplicate_and_independent_positions_held_unlinked_file;no_compiled_error_sequence_execution_credit,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/console-first.csv.gz
+process_terminal_first,192,separate_native_matching_cases;resident_getters_remain_live,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/maps-first.csv.gz
+file_restored,64,30_checks;syncfs_fsync_fdatasync_bytes_duplicate_and_independent_positions_held_unlinked_file;no_compiled_error_sequence_execution_credit,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/console-restored.csv.gz
+process_terminal_restored,192,separate_native_matching_cases;resident_getters_remain_live,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,only_resident_getters_observed;error_sequence_functions_were_not_published_or_observed,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,only_resident_getters_observed;error_sequence_functions_were_not_published_or_observed,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/session-0/call-counts.csv.gz
+closed_resident_descriptors,2,all_owned_descriptors;source_admission_did_not_create_callable_native_entry,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_file_process_terminal_and_credential_outputs;no_error_sequence_semantic_or_error_injection_claim,results/rt-error-sequence-source-batches-20261022-01/guest-errors/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-error-sequence-source-batches-20261022-01/guest-errors/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-error-sequence-source-batches-20261022-01/guest-errors/compiled/version.gz
+all_recorded_kvm_boots,4,two_source_verification_guests_and_separate_native_compiled_pair,results/rt-error-sequence-source-batches-20261022-01
+unique_original_error_sequence_bodies_admitted,4,previous_missing_unit_records_replaced_by_real_original_C_loads;not_a_whole_image_measurement,results/rt-error-sequence-source-batches-20261022-01/pipeline/verified.json.gz
+new_published_exports,0,native_library_entry_sites_unreserved;caller_member_join_stops_at_unresolved_callbacks;no_new_execution_or_benefit_credit,results/rt-error-sequence-source-batches-20261022-01/functions.json.gz
