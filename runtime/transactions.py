@@ -34,8 +34,8 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
        or (pid is not None and (type(pid)is not int or pid<=0 or pid in [job,supervisor]))
        or (not reply.get('errno')and pid is None)or reply.get('children_drained')is not True):
     raise RuntimeError('exec overlapped owned background process tree without a drained supervisor')
-  if op=='commit'and scope!='task':
-   if reply.get('errno')!=-95:raise RuntimeError('commit allowed outside task scope')
+  if op=='commit'and scope!='task'and reply.get('errno')==-95:
+   # Archived global controllers refused acceptance before supporting it.
    continue
   if op=='retire'and scope!='task'and reply.get('errno')==-95:
    if reply.get('retired')or reply.get('detached_observers',0):raise RuntimeError('refused retirement dropped references')

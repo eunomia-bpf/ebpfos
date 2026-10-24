@@ -21,10 +21,8 @@ class GenerationCommit(unittest.TestCase):
  def test_exact_retirement_cannot_release_current_instead(self):
   self.replies[4]['retired'][0]['candidate']=0
   with self.assertRaisesRegex(RuntimeError,'different resident candidate'):self.check()
- def test_commit_remains_task_only(self):
+ def test_archived_global_commit_refusal_remains_readable(self):
   check_replies([dict(op='commit',expect_errno=-95)],[dict(op='commit',errno=-95)],scope='global')
-  with self.assertRaisesRegex(RuntimeError,'outside task scope'):
-   check_replies([dict(op='commit')],[dict(op='commit',errno=0)],scope='global')
  def test_retirement_cannot_acknowledge_a_boolean_handle(self):
   self.commands[4]['candidates']={'f':True}
   with self.assertRaisesRegex(RuntimeError,'invalid resident retirement selector'):self.check()
@@ -34,5 +32,28 @@ class GenerationCommit(unittest.TestCase):
   for row in r:row.update(recovery_pending=True,selection_known=False)
   r[0]['errno']=-1
   with self.assertRaisesRegex(RuntimeError,'pending recovery permitted mutation'):check_replies(c,r,scope='task')
+
+class GlobalGenerationCommit(unittest.TestCase):
+ def setUp(self):
+  self.commands=[dict(op='link'),dict(op='link'),dict(op='commit'),dict(op='retire',functions=['f'],candidates={'f':1}),dict(op='rollback',expect_errno=-2),dict(op='unlink'),dict(op='commit'),dict(op='retire',functions=['f'],candidates={'f':2})]
+  def link(index,depth):
+   row=state('link',{'f':index},depth);row['functions']=[dict(function='f',candidate=index,errno=0,applied=True)];return row
+  unlink=state('unlink',{},1);unlink['functions']=[dict(function='f',errno=0,applied=True)]
+  missing=state('rollback',{'f':2},0);missing['errno']=-2
+  self.replies=[link(1,1),link(2,2),state('commit',{'f':2},0),state('retire',{'f':2},0,retired=[dict(function='f',candidate=1)]),missing,unlink,state('commit',{},0),state('retire',{},0,retired=[dict(function='f',candidate=2)])]
+ def check(self):return check_replies(self.commands,self.replies,scope='global',require_bindings=True)
+ def test_accept_current_then_retire_old_and_accept_native(self):self.assertEqual(self.check()['active'],{})
+ def test_accept_cannot_change_current_bindings(self):
+  self.replies[2].update(active=[],bindings=[])
+  with self.assertRaisesRegex(RuntimeError,'active set differs'):self.check()
+ def test_accept_must_drop_undo_history(self):
+  self.replies[2]['history_depth']=2
+  with self.assertRaisesRegex(RuntimeError,'history depth differs'):self.check()
+ def test_accept_does_not_allow_retiring_current(self):
+  self.replies[3]['retired'][0]['candidate']=2
+  with self.assertRaisesRegex(RuntimeError,'different resident candidate'):self.check()
+ def test_old_handle_cannot_be_resurrected(self):
+  self.commands.insert(4,dict(op='link'));row=state('link',{'f':1},1);row['functions']=[dict(function='f',candidate=1,errno=0,applied=True)];self.replies.insert(4,row)
+  with self.assertRaisesRegex(RuntimeError,'selected a retired'):self.check()
 
 if __name__=='__main__':unittest.main()

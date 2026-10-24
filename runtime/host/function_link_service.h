@@ -252,7 +252,7 @@ public:
  llvm::json::Object execute(const llvm::json::Object &command){
   if(command.getString("op")=="exec"&&command.get("rollback_on_failure"))return llvm::json::Object{{"op","exec"},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes,retired;unsigned detached=0;int error=0,recovery=0;bool refused=false;
-  if(op=="spawn"||op=="join"||op=="job_status"||op=="commit")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
+  if(op=="spawn"||op=="join"||op=="job_status")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   // These options describe status only. Validate before an exec, publication,
   // unlink or retirement can have effects; an invalid query scope must never
   // turn a completed mutation into an EINVAL reply.
@@ -277,6 +277,11 @@ public:
   if(!error&&op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}
   if(error){}
   else if(op=="status"){for(auto &[name,m]:members){error=query(*m,"status-"+name);if(error)break;}}
+  else if(op=="commit"){
+   // Accept the current bindings by dropping undo history only. Entry graphs,
+   // selected versions and their code leases remain owned independently.
+   if(!pending.empty())error=-EOWNERDEAD;else history.clear();
+  }
   else if(op=="retire")error=retire(command,outcomes,retired,detached);
   else if(op=="rollback"){
    bool failed=!pending.empty();if(!failed){if(history.empty())error=-ENOENT;else pending=history.back();}
@@ -336,7 +341,7 @@ public:
    auto enabled=command.getBoolean("counts");
    if(!enabled)error=-EINVAL;else if(*enabled)error=observer.counts_snapshot(counts);
   }
-  auto result=llvm::json::Object{{"op",op},{"errno",error},{"recovery_errno",recovery},{"partial",refused&&!error},{"recovery_pending",!pending.empty()},{"recovery_function",pending.empty()?"":pending.back().name},
+  auto result=llvm::json::Object{{"op",op},{"errno",error},{"recovery_errno",recovery},{"partial",refused&&!error},{"recovery_pending",!pending.empty()},{"history_depth",int64_t(history.size())},{"recovery_function",pending.empty()?"":pending.back().name},
    {"reason",error?(error==-EOWNERDEAD?"recovery_required":op=="rollback"&&error==-ENOENT?"no_transaction":"runtime_refusal"):refused?"partial":"complete"},
    {"active",active()},{"bindings",bindings()},{"functions",std::move(outcomes)}};
   if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
