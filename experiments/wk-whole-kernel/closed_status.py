@@ -19,6 +19,19 @@ def evaluation_caption():
     return row['caption'] + f' [Evaluation/CSV]({link}). '
 
 
+def running_in_place():
+    source = Path(__file__).resolve().parents[2]/'experiments/eval/CURRENT.csv'
+    if source.is_file():
+        with source.open() as stream:
+            row = next(csv.DictReader(stream), {})
+        count = row.get('source_functions_running_in_place')
+        if count:
+            return (f'Whole image: at least {count}/20,965 source functions demonstrated '
+                    f'running in place in WK trials ({row["execution_trust"]}); '
+                    'the whole-image eBPF execution census remains unmeasured. ')
+    return 'Whole-image batch: 0/20,965 functions demonstrated running in place by this batch. '
+
+
 def table(summary):
     output = io.StringIO()
     writer = csv.writer(output, lineterminator='\n')
@@ -33,7 +46,9 @@ def table(summary):
 
 def page(summary, identity, limit=False):
     run = Path(summary['raw']).name
-    text = evaluation_caption()
+    # Admission is not evidence that a function has run at its linked entry.
+    # This batch loads bodies but does not execute them in place.
+    text = running_in_place()
     if limit:
         text += f'Diagnostic only: {summary["measured"]}/20,965 measured; full census pending. '
     text += (f'Whole image: {summary["compiled"]}/20,965 compiled, '
@@ -50,4 +65,4 @@ def page(summary, identity, limit=False):
              f'[Counts/top20 causes, owners/examples](STATUS.csv); '
              f'[run analysis/CSV](../../docs/history/wk-runs/{run}.md). '
              f'Raw `{summary["raw"]}/per-function.jsonl.gz`.\n')
-    return text
+    return text + '\n' + evaluation_caption().rstrip() + '\n'

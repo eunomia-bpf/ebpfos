@@ -2028,3 +2028,62 @@ priority task-link cost control,diagnostic_native_loop_calls,32000,,__x64_sys_sc
 priority task-link cost control,new_function_prices,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
 priority task-link cost control,new_agent_decisions,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
 priority task-link cost control,new_credit_ns,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+global native TTY trial,source_functions_running_in_place,1,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,verified_BPF_versions_running_in_place,0,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,KVM_attempts,6,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,TTY_ioctl_pairs,189072,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,worker_jobs,304,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,before_mismatches,4112,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,before_pairs,9252,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,fixed_native_restored_mismatches,0,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,per_process_versions_installed,0,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,new_function_prices,0,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,new_agent_decisions,0,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,new_credit_ns,0,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02
+global native TTY trial,native_cohort_2_child_CPU_ratio_median,1.0189078292199811,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-01/native-link
+global native TTY trial,native_cohort_2_child_CPU_ratio_low,0.9918212539545586,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-01/native-link
+global native TTY trial,native_cohort_2_child_CPU_ratio_high,1.0841063904629613,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-01/native-link
+global native TTY trial,livepatch_cohort_2_child_CPU_ratio_median,1.007891532236779,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-01/livepatch/livepatch
+global native TTY trial,livepatch_cohort_2_child_CPU_ratio_low,0.9695655332752107,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-01/livepatch/livepatch
+global native TTY trial,livepatch_cohort_2_child_CPU_ratio_high,1.0399097007894096,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-01/livepatch/livepatch
+global native TTY trial,native_cohort_3_child_CPU_ratio_median,0.9956639865810224,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02/native-link
+global native TTY trial,native_cohort_3_child_CPU_ratio_low,0.983858128223888,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02/native-link
+global native TTY trial,native_cohort_3_child_CPU_ratio_high,1.049121156207041,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02/native-link
+global native TTY trial,livepatch_cohort_3_child_CPU_ratio_median,0.9952820340561164,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02/livepatch/livepatch
+global native TTY trial,livepatch_cohort_3_child_CPU_ratio_low,0.9440868162881333,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02/livepatch/livepatch
+global native TTY trial,livepatch_cohort_3_child_CPU_ratio_high,1.0591025810589254,,tty_termios_encode_baud_rate,results/wk-native-tty-global-priced-20261024-02/livepatch/livepatch
+global native TTY one-command rerun,native_cohort_2_child_CPU_ratio_median,0.9862510748297764,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/native-link
+global native TTY one-command rerun,native_cohort_2_child_CPU_ratio_low,0.9726586972251826,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/native-link
+global native TTY one-command rerun,native_cohort_2_child_CPU_ratio_high,1.0001200728913082,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/native-link
+global native TTY one-command rerun,native_cohort_2_sum_worker_elapsed_ratio_median,0.9839371181980598,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/native-link
+global native TTY one-command rerun,native_cohort_2_sum_worker_elapsed_ratio_low,0.9712735047014106,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/native-link
+global native TTY one-command rerun,native_cohort_2_sum_worker_elapsed_ratio_high,0.9963479367175606,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/native-link
+global native TTY one-command rerun,livepatch_cohort_2_child_CPU_ratio_median,0.9963348829282628,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_2_child_CPU_ratio_low,0.9588250131228228,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_2_child_CPU_ratio_high,1.0151024734647909,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_2_sum_worker_elapsed_ratio_median,0.9997539966530453,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_2_sum_worker_elapsed_ratio_low,0.9582896890277405,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_2_sum_worker_elapsed_ratio_high,1.0127509364397043,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-native-first/livepatch/livepatch
+global native TTY one-command rerun,native_cohort_3_child_CPU_ratio_median,0.9853623014595673,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/native-link
+global native TTY one-command rerun,native_cohort_3_child_CPU_ratio_low,0.9604035838472099,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/native-link
+global native TTY one-command rerun,native_cohort_3_child_CPU_ratio_high,0.997041663822867,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/native-link
+global native TTY one-command rerun,native_cohort_3_sum_worker_elapsed_ratio_median,0.984129977777267,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/native-link
+global native TTY one-command rerun,native_cohort_3_sum_worker_elapsed_ratio_low,0.9618278133379153,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/native-link
+global native TTY one-command rerun,native_cohort_3_sum_worker_elapsed_ratio_high,1.0017046655422368,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/native-link
+global native TTY one-command rerun,livepatch_cohort_3_child_CPU_ratio_median,1.0108214424110566,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_3_child_CPU_ratio_low,0.9786979349614539,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_3_child_CPU_ratio_high,1.0444303153003491,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_3_sum_worker_elapsed_ratio_median,1.0116561466618212,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_3_sum_worker_elapsed_ratio_low,0.9897124282719987,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/livepatch/livepatch
+global native TTY one-command rerun,livepatch_cohort_3_sum_worker_elapsed_ratio_high,1.0362712049970644,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first/livepatch/livepatch
+global native TTY one-command rerun,KVM_attempts,6,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,ioctl_pairs,189072,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,case_rows,2736,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,worker_jobs,304,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,native_switches,50,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,livepatch_switches,60,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,per_process_versions_installed,0,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,new_function_prices,0,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,new_agent_decisions,0,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,new_credit_ns,0,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01/priced-livepatch-first
+global native TTY one-command rerun,elapsed_ns,510089936392,,tty_termios_encode_baud_rate,/workspaces/repository/results/wk-native-tty-suite-20261024-01
