@@ -1,0 +1,38 @@
+check,value,unit,evidence
+__init_waitqueue_head,emitted,prepared_before_guest_admission,results/rt-wait-state-batches-20261021-01/functions.json.gz
+__init_swait_queue_head,emitted,prepared_before_guest_admission,results/rt-wait-state-batches-20261021-01/functions.json.gz
+__futex_hash,native,native-entry: replacement_result_not_scalar_or_void,results/rt-wait-state-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_unlink,0,active_bindings,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_8_rollback,4,active_bindings,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_13_unlink,0,active_bindings,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+process_and_terminal_cases,192,native_cases_per_execution;fork_exec_signal_and_floating_point_state;live_terminal_payloads,results/rt-wait-state-batches-20261021-01/guest-checked/native/maps.csv.gz
+blocked_pipe_cases,64,per_execution;21_checks;two_observed_sleeping_reads;signal_interrupt_preserves_guards;second_wait_transfers_eight_bytes;descriptor_flags;writer_alias_postpones_EOF;EAGAIN_and_hangup,results/rt-wait-state-batches-20261021-01/guest-checked/native/console.csv.gz
+blocked_pipe_checks,1344,checks_per_execution,results/rt-wait-state-batches-20261021-01/guest-checked/native/console.csv.gz
+contended_PI_futex_cases,64,per_execution;kernel_waiter_seen_before_release;owner_value_handoff;final_word_zero;worker_joined,results/rt-wait-state-batches-20261021-01/guest-checked/native/pi.csv.gz
+maps_first,192,native_matching_cases,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+pi_first,64,native_matching_cases,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/pi-first.csv.gz
+pi_restored,64,native_matching_cases,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/pi-restored.csv.gz
+__init_swait_queue_head,0,actual_published_entry_calls;constructors_unreached_admission_only,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__init_waitqueue_head,0,actual_published_entry_calls;constructors_unreached_admission_only,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;constructors_unreached_admission_only,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;constructors_unreached_admission_only,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4___init_swait_queue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4___init_waitqueue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_5___init_swait_queue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_5___init_waitqueue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_10___init_swait_queue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_10___init_waitqueue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_11___init_swait_queue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_11___init_waitqueue_head,0,actual_workload_parent_entries,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+__init_waitqueue_head,14,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+__init_swait_queue_head,14,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,9,separate_native_matching_files,results/rt-wait-state-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-wait-state-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-wait-state-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-wait-state-batches-20261021-01/guest-checked/differential.json.gz
