@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
     parser.add_argument('--followup-plan',type=Path,action='append',default=[],help='Run another independent controller in the same boot after this plan')
     parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
-    parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison'],default='protected',
+    parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison','mixed-comparison'],default='protected',
                         help='protected refuses changed callbacks until protected admission and guard-fault rollback are complete; comparison modes are explicit')
     args=parser.parse_args();work=args.work.resolve();out=args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
@@ -99,6 +99,7 @@ def main():
         path=out/('object-link/session-'+str(index)+'/controller.rc.gz')
         if not path.exists() or int(gzip.decompress(path.read_bytes())):raise RuntimeError('followup controller failed: '+str(index)+'; raw output retained')
     trust={'protected':'changed callbacks refused',
+           'mixed-comparison':'native members trusted; BPF members verifier-admitted; source-to-object correspondence trusted',
            'native-comparison':'trusted native replacements; no memory-safety or termination proof',
            'verified-comparison':'verifier-admitted BPF callbacks; source-to-object correspondence trusted'}[args.mode]
     print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust=trust,compatibility='boot-local shared registry; source effects across this linker’s global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))

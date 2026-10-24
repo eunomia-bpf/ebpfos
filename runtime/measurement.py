@@ -354,8 +354,8 @@ def report_object_link(raw,out):
  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines() if line.strip()]
  if not commands or len(commands)!=len(replies):raise ValueError('incomplete object session')
  modes={reply.get('mode') for reply in replies}
- if len(modes)!=1 or not modes <= {'protected','native-comparison','verified-comparison'}:raise ValueError('unknown object admission mode')
- mode=next(iter(modes));published=refused=prepared=0
+ if len(modes)!=1 or not modes <= {'protected','native-comparison','verified-comparison','mixed-comparison'}:raise ValueError('unknown object admission mode')
+ mode=next(iter(modes));published=verified_published=refused=prepared=composed=composition_refused=0
  for step,(command,reply) in enumerate(zip(commands,replies),1):
   if reply.get('step')!=step or reply.get('errno')!=command.get('expect_errno',0):
    raise ValueError('unexpected object session result')
@@ -363,6 +363,8 @@ def report_object_link(raw,out):
    raise ValueError('native comparison cannot claim changed-function verification or guard-fault rollback')
   if command['op']=='prepare':
    prepared+=1
+   if mode=='mixed-comparison' and (command.get('backend') not in ['native','verified'] or reply.get('backend')!=command['backend']):
+    raise ValueError('mixed comparison lost explicit member backend')
    if mode=='protected':
     if reply.get('errno')!=-95 or reply.get('kernel_publications')!=0 or reply.get('descriptor')!=-1 or reply.get('resident_views')!=0:
      raise ValueError('unproved object change entered the protected path')
@@ -373,17 +375,28 @@ def report_object_link(raw,out):
    else:
     if reply.get('kernel_publications')!=1 or reply.get('descriptor',-1)<0:
      raise ValueError('native comparison omitted its actual publication')
-    if mode=='verified-comparison':
+    if mode=='verified-comparison' or (mode=='mixed-comparison' and command.get('backend')=='verified'):
      ids=reply.get('program_ids',[])
      if reply.get('replacement_verified') is not True or len(ids)!=len(command.get('bindings',[])) or not ids or any(type(i) is not int or i<=0 for i in ids):
       raise ValueError('verified comparison omitted replacement admission')
      for index in range(len(ids)):
       log=gzip.decompress((boot/('verifier-'+str(step)+'-'+str(index)+'.log.gz')).read_bytes())
       if b'processed ' not in log:raise ValueError('replacement verifier output missing')
+     verified_published+=1
+    elif mode=='mixed-comparison' and (reply.get('replacement_verified') is not False or reply.get('program_ids')):
+     raise ValueError('native member cannot claim BPF verification')
     published+=1
- result=dict(mode=mode,prepared_batches=prepared,native_publications=published if mode=='native-comparison' else 0,
-             verified_publications=published if mode=='verified-comparison' else 0,refused_batches=refused,
+  if command['op']=='compose':
+   if reply.get('errno'):
+    if reply.get('kernel_publications')!=0 or reply.get('descriptor')!=-1:raise ValueError('refused composition published a partial view')
+    composition_refused+=1
+   else:
+    if mode=='protected' or reply.get('kernel_publications')!=1 or reply.get('descriptor',-1)<0 or reply.get('functions',0)<=0:raise ValueError('invalid composed publication')
+    composed+=1
+ result=dict(mode=mode,prepared_batches=prepared,native_publications=published-verified_published,
+             verified_publications=verified_published,refused_batches=refused,
              changed_function_verification=0,guard_fault_rollback=0,controller_exit=0)
+ if mode=='mixed-comparison':result.update(composed_views=composed,refused_compositions=composition_refused)
  out.mkdir(parents=True,exist_ok=True);table(out,'results',[result]);return result
 
 def report_object_check(raw,out):
@@ -436,6 +449,87 @@ def report_object_retirement(raw,out,regression=None):
   rows.append(dict(scope='original_object_test',**prior,calls=calls,errors=0))
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
+
+def report_mixed_component(raw,out):
+ """Mixed code trust, real application work and whole-view fault revocation."""
+ records=[];apps=[];all_ratios={};calls=0
+ def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ for label,run in [('initial',raw/'run'),('final',raw/'run-a/run')]:
+  admission=report_object_link(run,raw/('measurement-'+label))
+  assert admission['native_publications']==admission['verified_publications']==2 and admission['refused_compositions']==1
+  boot=run/'object-link';replies=[json.loads(l) for l in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  prepared={r['name']:r for r in replies if r['op']=='prepare'}
+  assert prepared['base']['reason']=='shared_state_effects_within_contract' and prepared['base']['backend']=='native' and not prepared['base']['replacement_verified']
+  assert all(prepared[n]['backend']=='verified' and prepared[n]['replacement_verified'] for n in ['good-code','fault-code'])
+  duplicate=next(r for r in replies if r.get('name')=='duplicate');assert duplicate['errno']==-76 and duplicate['kernel_publications']==0
+  for n in ['candidate','fault']:
+   composed=next(r for r in replies if r['op']=='compose' and r['name']==n);assert composed['functions']==2 and composed['kernel_publications']==1
+  for n in ['good-code','fault-code']:
+   log=gzip.decompress((boot/('verifier-'+str(prepared[n]['step'])+'-0.log.gz')).read_bytes()).decode()
+   assert 'limit 1000000' in log
+   add('verified_member_processed',int(re.search(r'processed (\d+) insns',log)[1]),'instructions',label+' '+n+'; native seek policy is not verifier-proved')
+  held={name:rows(boot/('held-'+name+'.csv.gz')) for name in ['fault','candidate']}
+  for name,values in held.items():
+   assert len(values)==3 and len({(r['pid'],r['file']) for r in values})==1 and all(r['phase']==str(i) and r['errors']=='0' for i,r in enumerate(values))
+   assert [r['seek_before'] for r in values]==(['7','7','0'] if name=='fault' else ['7']*3)
+   assert [r['seek_after'] for r in values]==(['7','0','0'] if name=='fault' else ['7']*3)
+   assert [r['write_errno'] for r in values]==(['0','40','0'] if name=='fault' else ['0','5','5'])
+   assert [r['recovered_write'] for r in values]==(['0','1','1'] if name=='fault' else ['0','-1','-1'])
+   calls+=sum(int(r['calls']) for r in values)
+  fault=held['fault'][1];peer=held['candidate'][1]
+  assert max(int(fault['begin_ns']),int(peer['begin_ns']))<min(int(fault['end_ns']),int(peer['end_ns']))
+  add('guard_fault_elapsed_ms',(int(fault['end_ns'])-int(fault['begin_ns']))/1e6,'ms',label+'; held file returns ELOOP and both seek/write slots restore; healthy peer overlaps')
+  assert not any(r.get('binding_revoked') for r in replies)
+  assert rows(boot/'pinned.csv.gz')[0]['module_error']=='-11' and rows(boot/'unload.csv.gz')[0]['module_error']=='0'
+  for path in boot.glob('*.csv.gz'):
+   for row in rows(path):
+    if row.get('phase')=='application':apps.append(dict(boot=label,**row))
+  for name in ['native','candidate']:
+   trace=gzip.decompress((boot/('trace-'+name+'.txt.gz')).read_bytes()).decode()
+   assert trace.count('lseek(1, 64, SEEK_CUR)')==16 and '+++ exited with 0 +++' in trace
+  if label=='final':
+   statuses=[(r['name'],r['code_units_alive'],r['programs_alive'],r['modules_alive']) for r in replies if r['op']=='status']
+   assert statuses==[('same',2,1,1),('candidate',2,1,1),('fault',2,1,1),('fault',1,0,1),('candidate',1,0,1),('fault',0,0,0),('candidate',0,0,0)]
+   registry=json.loads(gzip.decompress((boot/'source-registry.json.gz').read_bytes()))
+   assert not registry['leases'] and len(registry['contracts'])==2 and all(r['owner']=='' for r in registry['contracts'])
+ assert len(apps)==96 and all(r['errors']=='0' for r in apps)
+ pairs={}
+ for r in apps:pairs.setdefault((r['boot'],r['round']),{})[r['tag']]=r
+ for (boot,tag),members in sorted(pairs.items()):
+  assert len(members)==2
+  left,right=('native','candidate') if 'candidate' in members and 'native' in members else ('native','same') if 'native' in members else ('same','candidate')
+  a,b=members[left],members[right]
+  assert all(a[k]==b[k] for k in ['jobs','block_bytes','blocks_per_job'])
+  assert min(int(a['end_ns']),int(b['end_ns']))>max(int(a['begin_ns']),int(b['begin_ns']))
+  ratio=(int(b['end_ns'])-int(b['begin_ns']))/(int(a['end_ns'])-int(a['begin_ns']))
+  key=(boot,left,right,int(a['jobs']),int(a['block_bytes']));all_ratios.setdefault(key,[]).append(ratio)
+  add('application_pair_ratio',ratio,'right/left wall',f'{boot} {left}/{right}; jobs={a["jobs"]}; block={a["block_bytes"]}; round={tag}; same work, overlapping groups')
+ for key,values in sorted(all_ratios.items()):
+  assert len(values)==4
+  boot,left,right,jobs,block=key
+  add('application_ratio_median',statistics.median(values),'right/left wall',f'{boot} {left}/{right}; jobs={jobs}; block={block}; four counterbalanced pairs; native policy trusted')
+ preflight=raw/'write-preflight/run';refusal=report_object_link(preflight,raw/'measurement-preflight');assert refusal['refused_batches']==2 and refusal['verified_publications']==0
+ for step in [2,3]:assert b'only read is supported' in gzip.decompress((preflight/('object-link/verifier-'+str(step)+'-0.log.gz')).read_bytes())
+ protected=raw/'protected';report_object_link(protected,raw/'measurement-protected')
+ refusal=json.loads(gzip.decompress((protected/'object-link/object-session.jsonl.gz').read_bytes()).decode());assert refusal['errno']==-95 and refusal['kernel_publications']==0
+ tests=json.loads((raw/'verification.json').read_text());assert tests['host_controls']==29 and tests['passed']
+ add('gnu_dd_jobs',sum(int(r['jobs']) for r in apps),'jobs','two KVM boots; two-worker benefit/native-private control and one-worker controls; all zero errors')
+ add('held_file_calls',calls,'calls','same PID/file across before/fault/after; healthy peer preserves both changed members')
+ add('in_call_component_revocations',2,'views','checked I/O fault revokes its entire mixed view; no supervisor revoke')
+ add('changed_functions_per_component',2,'functions','one native seek policy and one verified I/O callback; remaining methods use global entries')
+ add('duplicate_import_refusal',-76,'errno','kernel refuses duplicate composition before publication; parents remain usable')
+ add('protected_composition_refusal',-95,'errno','mixed comparison does not enter protected admission')
+ add('direct_policy_store_refusals',2,'versions','original and guarded-policy typed BPF store still refuse; no verifier change or write grant')
+ add('final_programs_alive',0,'programs','after held files close; module remains loaded until ordinary unload')
+ add('final_code_units_alive',0,'units','after module unload, program and module BTF IDs absent; original source registry owners retire')
+ add('host_controls',tests['host_controls'],'controls','admission/retirement/application-report controls; includes six mixed-trust and protected-composition counterexamples')
+ regression=raw/'typed-regression/run';admitted=report_object_link(regression,raw/'measurement-typed-regression')
+ assert admitted['verified_publications']==2 and admitted['refused_batches']==2
+ samples=[r for name in ['held','global-0','same-0','same-1','global-1','after'] for r in rows(regression/('object-link/'+name+'.csv.gz'))]
+ assert len(samples)==185 and all(r['errors']=='0' and r['calls']=='100000' for r in samples)
+ add('typed_file_regression_calls',sum(int(r['calls']) for r in samples),'calls','fresh legacy verified-comparison workload and enlarged shared request; zero errors')
+ table(out,'results',records,['metric','value','unit','scope'])
+ return dict(gnu_dd_jobs=sum(int(r['jobs']) for r in apps),held_file_calls=calls,in_call_revocations=2,supervisor_revocations=0,host_controls=tests['host_controls'],regression_calls=18500000)
 
 def report_typed_file_views(raw,prior,out):
  """Actual native file pointers satisfy independently checked source bodies."""
@@ -1351,7 +1445,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='mixed-component':
+  if len(a.raw)!=1:p.error('mixed-component requires native/verified composition trials')
+  print(json.dumps(report_mixed_component(a.raw[0],a.out)));return
  if a.kind=='typed-file-views':
   if len(a.raw)!=2:p.error('typed-file-views requires typed file trials and previous fixed-memory refusal')
   print(json.dumps(report_typed_file_views(*a.raw,a.out)));return

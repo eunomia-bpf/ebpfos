@@ -40,7 +40,7 @@ struct ObjectPolicy {
   unsigned key=0;if(bpf_map_update_elem(map,&key,&request,BPF_ANY))return -errno;
   LIBBPF_OPTS(bpf_test_run_opts,run);if(bpf_prog_test_run_opts(program,&run))return -errno;
   if(run.retval)return -EIO;if(bpf_map_lookup_elem(map,&key,&request))return -errno;
-  if((request.operation==0||request.operation==2||request.operation==4)&&!request.result)++publications;
+  if((request.operation==0||request.operation==2||request.operation==4||request.operation==5)&&!request.result)++publications;
   return request.result;
  }
  int select(int fd){rt_object_request request{};request.operation=1;request.descriptor=fd;return call(request);}
@@ -103,7 +103,7 @@ static int64_t now_ns(){timespec t{};clock_gettime(CLOCK_MONOTONIC_RAW,&t);retur
 int main(int argc,char **argv){
  if(argc!=3&&argc!=4)return 2;
  const std::string mode=argc==4?argv[3]:"protected";
- if(mode!="protected"&&mode!="native-comparison"&&mode!="verified-comparison")return 2;
+ if(mode!="protected"&&mode!="native-comparison"&&mode!="verified-comparison"&&mode!="mixed-comparison")return 2;
  const bool native_comparison=mode=="native-comparison";
  const bool verified_comparison=mode=="verified-comparison";
  try{
@@ -117,6 +117,8 @@ int main(int argc,char **argv){
   std::map<std::string,int> views;std::map<std::string,std::unique_ptr<ObjectJob>> jobs;
   using SourceLease=RtSourceLease;
   std::map<std::string,SourceLease> view_code;
+  std::map<std::string,std::map<std::string,SourceLease>> view_members;
+  std::set<std::string> composed_views;
   std::vector<SourceLease> source_leases;
   auto alive=[](const SourceLease &lease){
    unsigned count=0;
@@ -153,14 +155,14 @@ int main(int argc,char **argv){
    auto op=string(*command,"op");llvm::json::Object result{{"step",index},{"op",op},{"errno",0}};
    RtSharedSourceRegistry shared;shared.load(compatibility,source_leases);
    auto retired=collect_sources();shared.save(compatibility,source_leases);
-   const bool publication=op=="baseline"||op=="prepare"||op=="prepare_global";
+   const bool publication=op=="baseline"||op=="prepare"||op=="prepare_global"||op=="compose";
    if(!publication)shared.unlock();
    int error=0;
    if(op=="baseline"){
     auto name=string(*command,"function");compatibility.baseline({name,RtSourceCompatibility::read(string(*command,"effects"))});
    }else if(op=="prepare"){
     auto name=string(*command,"name");if(views.count(name))throw std::runtime_error("view name already resident");
-    if(!native_comparison&&!verified_comparison){
+    if(mode=="protected"){
      // A verified callback comparison is still missing the protected path's
      // compiler-guard fault rollback. Native comparisons supply no memory
      // safety or termination proof. Keep both out of protected admission.
@@ -169,6 +171,11 @@ int main(int argc,char **argv){
      result["compared_versions"]=0;result["kernel_publications"]=0;
      result["resident_views"]=int64_t(views.size());result["descriptor"]=-1;result["name"]=name;
     }else{
+    auto backend=command->getString("backend").value_or(native_comparison?"native":verified_comparison?"verified":"");
+    if(backend!="native"&&backend!="verified")throw std::runtime_error("mixed preparation requires an explicit backend");
+    if((native_comparison&&backend!="native")||(verified_comparison&&backend!="verified"))throw std::runtime_error("backend differs from comparison mode");
+    const bool native_comparison=backend=="native",verified_comparison=backend=="verified";
+    result["backend"]=backend;
     auto *bindings=command->getArray("bindings");if(!bindings||bindings->size()>RT_OBJECT_CAPACITY)throw std::runtime_error("invalid native batch size");
     std::vector<RtSourceCompatibility::Member> effects;rt_object_request request{};request.descriptor=-1;request.generation=index;
     btf *target_types=types;int module_descriptor=-1;
@@ -246,6 +253,7 @@ int main(int argc,char **argv){
     if(error && source_allowed)reason="replacement_load_refused";
     if(!error){error=policy.call(request);if(!error){
      views[name]=request.descriptor;leases.push_back(request.descriptor);
+     view_code.erase(name);view_members.erase(name);composed_views.erase(name);
      SourceLease lease{session_owner+std::to_string(index),name,verified_comparison ? "program" : "module_btf",{}};
      for(auto &id:program_ids)lease.ids.insert(unsigned(*id.getAsInteger()));
      if(native_comparison && module_descriptor>=0){
@@ -257,11 +265,36 @@ int main(int argc,char **argv){
      // contracts conservatively, without requiring BPF verification to link.
      compatibility.published(std::move(effects),lease.ids.empty() ? "" : lease.owner);
      if(!lease.ids.empty()){view_code[name]=lease;source_leases.push_back(std::move(lease));}
+     // Composition reuses these exact checked members. Their original
+     // registry owners remain live through the kernel's copied code leases;
+     // no parent descriptor or synthetic lifetime witness is retained.
+     auto code=view_code.count(name) ? view_code.at(name) : SourceLease{};
+     if(code.kind.empty())code.kind="builtin";
+     for(auto &binding:*bindings)view_members[name][string(*binding.getAsObject(),"function")]=code;
     }}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
     result["replacement_verified"]=verified_comparison&&!error;
     result["program_ids"]=std::move(program_ids);
+    }
+   }else if(op=="compose"){
+    auto name=string(*command,"name"),base=string(*command,"base");
+    auto *imports=command->getArray("imports");
+    result["name"]=name;result["kernel_publications"]=0;result["descriptor"]=-1;
+    if(mode=="protected"){error=-EOPNOTSUPP;result["reason"]="comparison_required";}
+    else {
+     if(views.count(name)||!views.count(base)||!view_members.count(base)||!imports||imports->empty()||imports->size()>RT_OBJECT_CAPACITY)throw std::runtime_error("invalid composed view");
+     auto members=view_members.at(base);
+     rt_object_request request{};request.operation=5;request.descriptor=views.at(base);request.generation=index;
+     for(auto &item:*imports){auto *member=item.getAsObject();if(!member)throw std::runtime_error("invalid composed import");
+      auto source=string(*member,"view"),function=string(*member,"function");
+      if(!views.count(source)||!view_members.count(source)||!view_members.at(source).count(function)||!members.count(function))throw std::runtime_error("unresolved composed member");
+      request.imports[request.count++]={unsigned(views.at(source)),function_id(function)};
+      members[function]=view_members.at(source).at(function);
+     }
+     error=policy.call(request);
+     if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);view_code.erase(name);view_members[name]=std::move(members);composed_views.insert(name);result["kernel_publications"]=1;result["descriptor"]=request.descriptor;}
+     result["reason"]="reuse_checked_members";result["functions"]=int64_t(error?0:view_members.at(name).size());
     }
    }else if(op=="prepare_global"){
     auto name=string(*command,"name");std::string reason;unsigned compared=0;
@@ -327,15 +360,25 @@ int main(int argc,char **argv){
     if(close(found->second))error=-errno;else{leases.erase(lease);views.erase(found);}
     result["name"]=name;result["controller_lease_closed"]=!error;
    }else if(op=="status"){
-    auto name=string(*command,"name");if(!view_code.count(name))throw std::runtime_error("object view has no code lifetime witness");
+    auto name=string(*command,"name");if(!view_code.count(name)&&!composed_views.count(name))throw std::runtime_error("object view has no code lifetime witness");
     auto remaining=command->getInteger("release_wait_ms").value_or(0);if(remaining<0||remaining>10000)throw std::runtime_error("invalid release wait");
     unsigned count;
+    if(!view_code.count(name)){
+     std::set<std::pair<std::string,unsigned>> units;
+     unsigned builtins=0;
+     for(auto &member:view_members.at(name)){builtins+=member.second.kind=="builtin";for(auto id:member.second.ids)units.emplace(member.second.kind,id);}
+     unsigned programs=0,modules=0;
+     do{count=programs=modules=0;for(auto &unit:units){SourceLease code;code.kind=unit.first;code.ids.insert(unit.second);unsigned live=alive(code);count+=live;if(unit.first=="program")programs+=live;else modules+=live;}if(!count||!remaining)break;usleep(1000);--remaining;}while(true);
+     result["code_kind"]="composed";result["code_units"]=int64_t(units.size());result["programs_alive"]=int64_t(programs);result["modules_alive"]=int64_t(modules);
+     if(builtins)result["builtin_members"]=int64_t(builtins);
+    }else{
     do{count=alive(view_code[name]);if(!count||remaining==0)break;usleep(1000);--remaining;}while(true);
-    result["name"]=name;result["code_kind"]=view_code[name].kind;
-    result["code_units_alive"]=int64_t(count);result["code_units"]=int64_t(view_code[name].ids.size());
+    result["code_kind"]=view_code[name].kind;result["code_units"]=int64_t(view_code[name].ids.size());
     if(view_code[name].kind=="program"){
      result["programs_alive"]=int64_t(count);result["programs"]=int64_t(view_code[name].ids.size());
     }
+    }
+    result["name"]=name;result["code_units_alive"]=int64_t(count);
     shared.lock();shared.load(compatibility,source_leases);
     auto later=collect_sources();for(auto &entry:later)retired.push_back(std::move(entry));
     shared.save(compatibility,source_leases);shared.unlock();

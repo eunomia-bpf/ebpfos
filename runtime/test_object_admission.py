@@ -85,5 +85,37 @@ class ObjectAdmission(unittest.TestCase):
         self.reply.update(mode='verified-comparison',kernel_publications=1,descriptor=9)
         with self.assertRaisesRegex(ValueError,'partial view'):self.report()
 
+    def test_mixed_native_member_stays_trusted(self):
+        self.commands[0].update(expect_errno=0,backend='native')
+        self.reply.update(errno=0,mode='mixed-comparison',backend='native',kernel_publications=1,
+                          descriptor=9,resident_views=1,replacement_verified=False,program_ids=[])
+        result=self.report()
+        self.assertEqual((result['native_publications'],result['verified_publications']),(1,0))
+
+    def test_mixed_verified_member_needs_its_own_admission(self):
+        self.verified();self.commands[0]['backend']='verified'
+        self.reply.update(mode='mixed-comparison',backend='verified')
+        result=self.report()
+        self.assertEqual((result['native_publications'],result['verified_publications']),(0,1))
+
+    def test_mixed_member_cannot_infer_backend(self):
+        self.reply.update(mode='mixed-comparison')
+        with self.assertRaisesRegex(ValueError,'explicit member backend'):self.report()
+
+    def test_mixed_backend_cannot_change_in_report(self):
+        self.verified();self.commands[0]['backend']='native'
+        self.reply.update(mode='mixed-comparison',backend='verified')
+        with self.assertRaisesRegex(ValueError,'explicit member backend'):self.report()
+
+    def test_failed_composition_cannot_publish(self):
+        self.commands=[dict(op='compose',expect_errno=-76)]
+        self.reply.update(op='compose',errno=-76,mode='mixed-comparison',descriptor=9,kernel_publications=1)
+        with self.assertRaisesRegex(ValueError,'partial view'):self.report()
+
+    def test_composition_stays_outside_protected_admission(self):
+        self.commands=[dict(op='compose',expect_errno=0)]
+        self.reply.update(op='compose',errno=0,descriptor=9,kernel_publications=1,functions=2)
+        with self.assertRaisesRegex(ValueError,'invalid composed publication'):self.report()
+
 
 if __name__=='__main__':unittest.main()

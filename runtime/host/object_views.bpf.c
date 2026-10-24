@@ -8,6 +8,7 @@ extern int bpf_ebpfos_function_view_open_native_btf(const struct rt_object_sourc
 extern int bpf_ebpfos_object_view_select(int descriptor) __ksym;
 extern int bpf_ebpfos_object_view_revoke(__u32 descriptor) __ksym;
 extern int bpf_ebpfos_function_view_open_pure(const struct rt_verified_object_source *, __u32 sources__sz, __u64 generation, __u32 program_type) __ksym;
+extern int bpf_ebpfos_function_view_compose(__u32 base, const struct rt_object_import *, __u32 imports__sz, __u64 generation) __ksym;
 struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
  __type(key,__u32); __type(value,struct rt_object_request); } object_requests SEC(".maps");
 SEC("syscall") int manage_objects(void *context)
@@ -26,6 +27,10 @@ SEC("syscall") int manage_objects(void *context)
  }
  else if(r->operation==2 && r->count && r->count<=RT_OBJECT_CAPACITY){
   result=bpf_ebpfos_function_view_open_pure(r->verified,r->count*sizeof(r->verified[0]),r->generation,r->program_type);
+  if(result>=0){r->descriptor=result;result=0;}
+ }
+ else if(r->operation==5 && r->count && r->count<=RT_OBJECT_CAPACITY){
+  result=bpf_ebpfos_function_view_compose(r->descriptor,r->imports,r->count*sizeof(r->imports[0]),r->generation);
   if(result>=0){r->descriptor=result;result=0;}
  }
  r->result=result;return 0;
