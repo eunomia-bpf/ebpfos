@@ -71,3 +71,5 @@ exit tracepoint supplies conservation because replacing a trampoline image
 may deliberately skip its own fexit callback. This extends compiled real-entry
 evidence without promoting the earlier native prototype or bounded calls to
 a general reclamation proof. Raw final: `results/rt-rseq-switch-20261014-06/`.
+
+October24 [entry-journal retirement/CSV](../../experiments/v-linking/native-generations-20261024/retirement.md): an RCU-tasks grace period does not exclude a sleeping module frame. Follow-up KVM runs also find that a reliable stack walk can refuse the manager’s own BPF frame and that an unrelated running task can stall retries. The same journal’s native ioctl shares all retirement checks; per-CPU snapshots inspect running stacks and scheduler locks protect sleeping stacks. The corrected control identifies the held old frame with EADDRINUSE, preserves its return, then retires and unloads all eight modules. This bounded native fixture does not prove general kernel task transitions or retirement of escaped BPF callbacks.

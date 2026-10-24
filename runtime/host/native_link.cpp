@@ -8,6 +8,9 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/syscall.h>
+#include <sys/ioctl.h>
+#include <time.h>
+#include <linux/ebpfos.h>
 #include <cerrno>
 #include <algorithm>
 #include <cstdlib>
@@ -36,7 +39,16 @@ struct Policy {
   program=bpf_program__fd(p);map=bpf_object__find_map_fd_by_name(object,"requests");
  }
  int call(unsigned operation){
-  request.operation=operation;unsigned key=0;
+  request.operation=operation;
+  if(operation==5){
+   // The journal fd is shared with the BPF manager. Keep retirement's
+   // stack audit outside the manager's JIT frame; never waive that audit.
+   auto now=[](){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return __u64(t.tv_sec)*1000000000+t.tv_nsec;};
+   request.begin=now();
+   int result=ioctl(request.descriptor,EBPFOS_IOC_FUNCTION_ENTRIES_RETIRE,&request.generation);
+   request.result=result?-errno:0;request.end=now();return request.result;
+  }
+  unsigned key=0;
   if(bpf_map_update_elem(map,&key,&request,BPF_ANY))return -errno;
   LIBBPF_OPTS(bpf_test_run_opts,options);
   if(bpf_prog_test_run_opts(program,&options))return -errno;
@@ -185,7 +197,7 @@ int main(int argc,char **argv){
     std::istringstream row(line);std::string module,manifest,extra;
     if(!(row>>module>>manifest)||(row>>extra))throw std::runtime_error("module generation needs module and manifest paths");
     int fd=open(module.c_str(),O_RDONLY|O_CLOEXEC);if(fd<0)throw std::runtime_error("open native module");
-    int loaded=syscall(SYS_finit_module,fd,"hold_ms=2000",0);close(fd);
+    int loaded=syscall(SYS_finit_module,fd,"",0);close(fd);
     if(loaded)throw std::runtime_error("load native module: "+std::to_string(errno));
     auto slash=module.find_last_of('/');std::string modname=module.substr(slash==std::string::npos?0:slash+1);
     if(modname.size()>3&&modname.substr(modname.size()-3)==".ko")modname.resize(modname.size()-3);
@@ -198,6 +210,11 @@ int main(int argc,char **argv){
      auto &last=policy.request.entries[policy.request.count-1];auto saved=last.first_function;last.first_function=0;
      int invalid=policy.call(4);record("invalid-module-final-member",invalid);last.first_function=saved;
      if(invalid>=0||policy.request.state)throw std::runtime_error("partial module append");
+     saved=last.first_function;last.first_function=last.native_function;
+     int base=policy.call(4);record("module-base-function-id",base);last.first_function=saved;
+     if(base!=-EPROTOTYPE||policy.request.state)throw std::runtime_error("module target used base BTF function");
+     --policy.request.count;int partial=policy.call(4);record("partial-module-unit",partial);++policy.request.count;
+     if(partial!=-EINVAL||policy.request.state)throw std::runtime_error("partial source unit appended");
     }
     int id=policy.call(4);close(module_fd);record("append-"+modname,id);
     if(id!=int(versions.size()+3))throw std::runtime_error("append native generation: "+std::to_string(id));
@@ -260,8 +277,10 @@ int main(int argc,char **argv){
     setenv("RT_NATIVE_GENERATION",std::to_string(old.generation).c_str(),1);
     unlink("/tmp/rt-native-stop");work(argv[8],"module-held",true);
     select(next.generation,"leave-sleeping-generation");
-    int blocked=policy.call(5);record("retire-sleeping",blocked);
-    if(blocked!=-EBUSY)throw std::runtime_error("retirement ignored live module frame");
+    int blocked=-EBUSY;
+    for(unsigned attempt=0;attempt<10&&blocked==-EBUSY;++attempt){blocked=policy.call(5);record("retire-sleeping-attempt",blocked);}
+    record("retire-sleeping",blocked);
+    if(blocked!=-EADDRINUSE)throw std::runtime_error("retirement ignored live module frame");
     std::ofstream("/tmp/rt-native-stop");auto result=workloads.jobs.join();
     bool ok=!result.getInteger("errno").value_or(-EIO);
     executions<<llvm::formatv("{0}\n",llvm::json::Value(std::move(result))).str();executions.flush();
@@ -276,7 +295,7 @@ int main(int argc,char **argv){
    select(0,"restore-before-retirement");
    for(auto &v:versions){
     policy.request.generation=v.generation;int retired=-EBUSY;
-    for(unsigned attempt=0;attempt<100&&retired==-EBUSY;++attempt){retired=policy.call(5);record("retire-attempt-"+v.module,retired);if(retired==-EBUSY)usleep(10000);}
+    for(unsigned attempt=0;attempt<100&&(retired==-EBUSY||retired==-EADDRINUSE);++attempt){retired=policy.call(5);record("retire-attempt-"+v.module,retired);if(retired==-EBUSY||retired==-EADDRINUSE)usleep(10000);}
     record("retire-"+v.module,retired);if(retired)throw std::runtime_error("module retirement: "+std::to_string(retired));
     btf__free(v.types);v.types=nullptr;
     int unloaded=syscall(SYS_delete_module,v.module.c_str(),O_NONBLOCK);int error=unloaded?-errno:0;

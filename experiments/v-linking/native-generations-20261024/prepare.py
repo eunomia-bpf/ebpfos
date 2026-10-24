@@ -19,7 +19,7 @@ def main():
   with subprocess.Popen(['git','-C',str(ROOT/'kernel'),'archive',pin],stdout=subprocess.PIPE) as ar:
    subprocess.run(['tar','-x','-C',str(source)],stdin=ar.stdout,check=True);ar.stdout.close();assert ar.wait()==0
   (r/'kernel-base.txt').write_text(pin+'\n')
- for path in ['kernel/ebpfos/function_entries.c','kernel/ebpfos/function_entry_slots.h']:
+ for path in ['kernel/ebpfos/function_entries.c','kernel/ebpfos/function_entry_slots.h','include/uapi/linux/ebpfos.h']:
   content=(ROOT/'kernel'/path).read_bytes();(source/path).write_bytes(content)
   (r/(path.replace('/','-')+'.gz')).write_bytes(gzip.compress(content))
  run('fixture-generate',['python3',PARENT/'fixture.py','--count',a.count,'--out',w/'fixture'])
@@ -38,7 +38,7 @@ def main():
  for generation in range(a.generations):
   name='rt_version_'+str(generation+3)
   code=['#include <linux/module.h>','#include <linux/delay.h>',
-   'static unsigned int hold_ms; module_param(hold_ms,uint,0600);',
+   'static unsigned int hold_ms=2000; module_param(hold_ms,uint,0600);',
    'static unsigned int entered; module_param(entered,uint,0400);']
   for i in range(a.count):
    symbol='rt_module_function_'+str(i)

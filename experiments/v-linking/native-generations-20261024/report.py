@@ -15,7 +15,7 @@ def main():
  appended=[r for r in operations if r['step'].startswith('append-')]
  ids=[int(r['result']) for r in appended];assert ids==list(range(3,3+len(ids))) and len(ids)>=3
  assert [int(r['result']) for r in operations if r['step']=='retire-active']==[-16]
- assert [int(r['result']) for r in operations if r['step']=='retire-sleeping']==[-16]
+ assert [int(r['result']) for r in operations if r['step']=='retire-sleeping'] in ([-16],[-98])
  assert [int(r['result']) for r in operations if r['step']=='invalid-module-final-member']==[-91]
  assert all(int(r['result'])==-116 and int(r['state'])==0 for r in operations if r['step']=='retired-id')
  bytes=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
@@ -49,9 +49,20 @@ def main():
  add('module_unloads',sum(r['step'].startswith('unload-') for r in operations),'modules','delete_module succeeds only after retirement')
  add('pinned_unload_refusals',sum(r['step'].startswith('pinned-') and int(r['result'])==-11 for r in operations),'refusals','prepared journal owns module references')
  add('active_retirement_refusal',1,'refusals','EBUSY; no code or journal change')
- add('sleeping_retirement_refusal',1,'refusals','EBUSY after RCU grace periods; held module frame')
+ add('sleeping_retirement_refusal',1,'refusals','stack refusal after RCU grace periods; held module frame')
+ sleeping_errno=next(int(r['result']) for r in operations if r['step']=='retire-sleeping')
+ add('sleeping_retirement_errno',sleeping_errno,'errno','specific retiring frame' if sleeping_errno==-98 else 'refusal while frame held; generic EBUSY cause unresolved')
  add('retired_generation_refusals',sum(r['step']=='retired-id' for r in operations),'refusals','ESTALE after unload')
  add('invalid_module_final_member',1,'refusals','EPROTOTYPE; no ID consumed; no partial append')
+ for step,label,expected in [('module-base-function-id','module_base_btf_refusal',-91),('partial-module-unit','partial_module_unit_refusal',-22)]:
+  found=[r for r in operations if r['step']==step]
+  if found:
+   assert len(found)==1 and int(found[0]['result'])==expected and int(found[0]['state'])==0
+   add(label,1,'refusals','no ID consumed; no text or journal change')
+ attempts=[r for r in operations if r['step'].startswith('retire-attempt-')]
+ add('retirement_attempts',len(attempts),'attempts','includes refused attempts; never hides retries')
+ successful=[int(r['end_ns'])-int(r['begin_ns']) for r in attempts if not int(r['result'])]
+ if successful:add('retirement_p50',statistics.median(successful),'ns','native ioctl elapsed when used; RCU and stack checks included')
  add('entry_bytes_checked',len(bytes),'entries','independently decoded JMP or exact original bytes')
  add('workload_receipts',len(receipts),'receipts','RT supervised processes; all errno zero')
  for mode in [0,1]:
