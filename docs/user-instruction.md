@@ -545,3 +545,10 @@ Coordinator review of the linking design, 2026-10-24:
 - Per-process layer (task_views.c): a per-task syscall table, inherited at fork and changed only at the task's own syscall boundary. Each entry is a separately compiled graph with private copies of its callees. Interrupts and kernel threads stay on the global binding, which is the right domain. The private copies are static linking: a fix linked globally does not reach them.
 - Per-object layer (function_views.*): resolve once at object creation. It is designed but no kernel object uses it yet.
 - Decisions: drop the per-address-space text views. Bind per process at the syscall table and per object at creation. A per-process version contains only the changed functions; the rest go through the global entry. V adds native versions, more generations, link units, retirement through synchronize_rcu_tasks and a per-task transition for changed units.
+
+> 有没有一些重复的工作? poc 现在充分了没有? 我们的方案真的能 scale 和实用吗
+
+Coordinator review, 2026-10-24:
+- Duplication: in three days RT added 268 experiment directories and 1,153 code files, WK 147 and 538. The repository has 8,420 experiment directories and 943 per-experiment report scripts. At least four separate analyses of field writes exist (P, U, RT and the old process-version experiments). Over three days RT also produced many lifecycle variants of the same credential-query syscalls.
+- Decisions: experiment directories hold only config, CSV and analysis.md. Guests run through tools/kvm_guest.py and runtime/pipeline.py. U owns one shared source-effects analysis in tools/componentizer/effects, used for hints (U), the version compatibility check (RT) and entry audits (P). RT moves per-process versions to a real component with measured benefit. WK rewrites docs/acceptance-pocs.md as the list of paper claims with acceptance tests.
+- PoCs: none of the eight acceptance PoCs is accepted, and the linking claims are not in the list yet.
