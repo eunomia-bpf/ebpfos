@@ -18,7 +18,8 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
  """Use a cached private index; preserve foreign staged and working changes.
 
  paths are explicit ordinary pathspecs; row_edits maps shared paths to
- (owned prefix,new complete row). No branch/worktree or worktree rewrite.
+ (owned prefix,new complete row), or a list of those pairs for one table.
+ No branch/worktree or worktree rewrite.
  """
  patch_edits=patch_edits or{};root=Path(root);gitdir=root/'.git';lock=gitdir/'index.lock'
  while True:
@@ -39,11 +40,14 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
   def blob(path,data,index):
    oid=_git(root,'hash-object','-w','--stdin',data=data).decode().strip()
    _git(root,'update-index','--add','--cacheinfo','100644,'+oid+','+path,index=index)
-  for path,(prefix,row)in row_edits.items():
+  for path,edits in row_edits.items():
+   if isinstance(edits[0],str):edits=[edits]
    old=_git(root,'show',parent+':'+path);kept=_git(root,'show',':'+path,index=preserved)
-   blob(path,replace_row(old,prefix,row),selected)
+   for prefix,row in edits:
+    old=replace_row(old,prefix,row);kept=replace_row(kept,prefix,row)
+   blob(path,old,selected)
    # Rebase any staged foreign rows onto the newly committed owned row.
-   blob(path,replace_row(kept,prefix,row),preserved)
+   blob(path,kept,preserved)
   for path,patch in patch_edits.items():
    # Standard Git three-way application preserves committed and staged
    # foreign paragraphs;conflicts remain only in these disposable indexes.

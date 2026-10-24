@@ -1,17 +1,569 @@
-metric,value
-total_originals,20965
-compiled,16540
-verified_linked,pending
-prior_verified_linked,3707
-prior_census_date,2026-10-19
-native_relinkable,unmeasured
-canonical_inputs_copied,0
-compiled_auxiliary,487
-compilation_checkpoint_complete,1
-load_preparation_resumed,1
-node_scratch_cap_bytes,40000000000
-scratch_reserve_bytes,4000000000
-canonical_restored_in_place,1
-restored_inputs_match_checkpoint,1
-inherited_subprogram_cap,2048
-upstream_subprogram_cap_measured,0
+kind,metric,value,owner,examples,idioms,source
+count,total,20965,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,compiled,16540,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,source_admitted,2247,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,source_closure_complete,1949,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,entry_prepared,2514,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,verified_linked,1465,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,runtime_unmeasured,0,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,runtime_differential_failed,1,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,runtime_controller_failed,1,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,diagnostic,False,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,prior_verified_linked,3707,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,linked_gained,99,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,linked_lost,2341,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+count,linked_net,-2242,,,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+cause,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,7237,V,FSE_buildDTable_internal; FSE_buildDTable_wksp; FSE_readNCount,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,6461,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,2418,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,2206,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,2160,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,1542,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,1467,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,1068,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,1005,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,959,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,958,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,940,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,933,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,914,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,864,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,797,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,769,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,763,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,749,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,635,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,635,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,591,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,552,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,417,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,350,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,324,V,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,255,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,251,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,212,V,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,183,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,164,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,157,V,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,135,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,127,V,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,109,V,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,69,V,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,61,V,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,28,V,,lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,28,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: bpf_iter_num_next physical=0 discarded=0 registers=1 complete=1 source=0,5,V,,indirect_call,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,uncompiled_callee: emit: missing_compiled_dependency,3255,SC,MP_lintsrc_info; ZSTD_DCtx_loadDictionary; ZSTD_DCtx_loadDictionary_byReference,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,3186,SC,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1269,SC,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1134,SC,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1048,SC,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1008,SC,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,961,SC,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,715,SC,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,661,SC,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,618,SC,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,493,SC,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,368,SC,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,367,SC,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,316,SC,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,298,SC,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,260,SC,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,219,SC,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,212,SC,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,211,SC,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,201,SC,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,173,SC,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,144,SC,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,123,SC,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,115,SC,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,110,SC,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,106,SC,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,80,SC,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,76,SC,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,55,SC,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,44,SC,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,23,SC,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,21,SC,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,11,SC,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,4,SC,,lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,3,SC,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,3,SC,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1,SC,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1,SC,,indirect_call,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,uncompiled_callee: emit: missing_compiled_dependency,1,SC,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2186,SC,,indirect_call,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1486,SC,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,979,SC,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,948,SC,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,862,SC,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,859,SC,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,830,SC,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,621,SC,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,592,SC,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,565,SC,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,508,SC,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,485,SC,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,471,SC,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,404,SC,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,395,SC,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,385,SC,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,369,SC,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,307,SC,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,278,SC,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,263,SC,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,212,SC,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,181,SC,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,169,SC,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,168,SC,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,156,SC,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,135,SC,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,134,SC,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,103,SC,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,84,SC,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,80,SC,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,58,SC,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,57,SC,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,53,SC,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,44,SC,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,34,SC,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,17,SC,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,12,SC,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5,SC,,lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,assembly: typed CPU/context storage binding required,1901,U,___migrate_enable; __acpi_probe_device_table; __alloc_frozen_pages_noprof,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,1890,U,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,1756,U,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,1266,U,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,1251,U,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,1146,U,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,1036,U,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,969,U,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,960,U,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,840,U,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,578,U,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,558,U,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,511,U,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,447,U,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,397,U,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,394,U,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,333,U,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,317,U,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,316,U,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,314,U,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,238,U,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,185,U,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,167,U,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,151,U,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,150,U,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,149,U,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,149,U,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,133,U,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,127,U,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,105,U,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,97,U,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,96,U,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,94,U,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,90,U,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,37,U,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,18,U,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,15,U,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,6,U,,lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: typed CPU/context storage binding required,3,U,,indirect_call,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,585,V,___bpf_copy_key; __alloc; __bpf_map_area_alloc,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,581,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,499,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,326,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,314,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,287,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,183,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,167,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,163,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,157,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,105,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,94,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,88,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,85,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,84,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,78,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,52,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,50,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,38,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,32,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,30,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,28,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,26,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,22,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,20,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,19,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,16,V,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,11,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,11,V,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,10,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,9,V,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,4,V,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,3,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,3,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,3,V,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,2,V,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,1,V,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,1,V,,indirect_call,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,cold_link:execution_context: execution_context,476,V,ZSTD_DCtx_getParameter; ZSTD_DDict_dictSize; ZSTD_checkContinuity,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,310,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,74,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,30,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,23,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,15,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,15,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,14,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,14,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,14,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,12,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,6,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,3,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,2,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,1,V,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,1,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,1,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,cold_link:execution_context: execution_context,1,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_site: no_entry_trace_site,421,V,BUG_func; FSE_initDState; __add_hash_entry,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,208,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,91,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,54,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,47,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,36,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,28,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,21,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,20,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,19,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,14,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,10,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,10,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,3,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,3,V,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,2,V,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,1,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,1,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: no_entry_trace_site,1,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_site: replacement_result_not_scalar_or_void,273,V,ZSTD_DDict_dictContent; __bpf_list_del; __bpf_map_inc_not_zero,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,142,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,46,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,32,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,31,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,26,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,25,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,24,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,23,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,16,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,8,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,7,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,5,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,5,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,1,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,1,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,1,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,1,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,1,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: replacement_result_not_scalar_or_void,1,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_site: outside_live_core_text,259,V,__alt_reloc_selftest; __early_set_fixmap; __get_ibs_caps,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,125,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,83,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,33,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,26,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,25,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,16,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,11,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,7,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,2,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,2,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,1,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,1,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,1,V,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,1,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,1,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_site: outside_live_core_text,1,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_prepare: emit: native_register_limit,200,V,FSE_decompress_wksp_bmi2; FSE_decompress_wksp_body_bmi2; HUF_DecompressFastArgs_init,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,185,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,108,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,73,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,60,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,57,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,54,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,46,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,45,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,41,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,40,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,40,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,38,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,38,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,34,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,27,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,26,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,24,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,21,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,14,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,14,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,13,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,12,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,11,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,8,V,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,8,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,8,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,8,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,6,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,6,V,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,3,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,3,V,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,1,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,1,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,1,V,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_register_limit,1,V,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,186,V,__acpi_dev_get_resources; acpi_ac_battery_notify; acpi_ac_get_state,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,186,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,47,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,44,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,34,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,31,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,26,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,24,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,15,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,15,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,15,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,14,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,9,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,7,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,6,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,5,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,5,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,4,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,3,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,3,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,2,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,2,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,1,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_prepare: emit: address_field_layout,174,V,ZSTD_decompressBegin_usingDDict; ZSTD_decompress_usingDDict; __bpf_prog_map_compatible,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,130,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,62,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,38,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,36,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,31,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,28,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,26,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,23,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,21,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,18,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,17,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,17,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,14,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,12,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,11,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,11,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,11,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,10,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,9,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,9,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,8,V,,native_effect:no_memory,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,7,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,7,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,7,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,7,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,6,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,5,V,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,5,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,4,V,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,2,V,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,2,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,1,V,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,1,V,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,1,V,,lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,1,V,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: address_field_layout,1,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,125,V,__anon_vma_prepare; __do_trace_kmem_cache_alloc; __kernfs_iattrs,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,125,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,97,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,59,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,53,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,43,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,42,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,37,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,29,V,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,20,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,18,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,18,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,18,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,18,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,17,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,17,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,15,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,14,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,14,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,13,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,13,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,12,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,8,V,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,7,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,6,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,6,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,6,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,5,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,4,V,,lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,4,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,3,V,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,3,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,2,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,2,V,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,1,V,,user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,program_load:other: ,118,V,__cpa_flush_all; __cpa_flush_tlb; __get_current_cr3_fast,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,67,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,34,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,12,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,11,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,6,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,5,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,3,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,3,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,2,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,2,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,2,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,2,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,2,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,2,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,program_load:other: ,1,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_prepare: emit: missing_source_or_native_entry,89,V,__get_pfnblock_flags_mask; __initstub__kmod_common__505_435_cpu_finalize_pre_userspace7; __initstub__kmod_core__1269_8858_migration_initearly,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,51,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,16,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,9,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,8,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,8,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,8,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,6,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,6,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,3,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,2,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,2,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,1,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,1,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,1,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: missing_source_or_native_entry,1,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,P,___ratelimit; ___slab_alloc; __folio_batch_add_and_move,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,P,,interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,77,P,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,59,P,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,49,P,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,47,P,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,40,P,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,37,P,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,37,P,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,28,P,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,28,P,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,27,P,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,27,P,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,23,P,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,23,P,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,19,P,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,14,P,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,12,P,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,12,P,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,12,P,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,10,P,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,9,P,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,7,P,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,5,P,,user_copy_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,5,P,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,5,P,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,5,P,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,5,P,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,4,P,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,assembly: opcode=CLI; effect instruction requires its lowering: CLI,1,P,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_prepare: emit: logical_argument_layout,74,V,__mark_reg_unknown; __ptrace_link; attach_pid,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,49,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,19,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,14,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,10,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,7,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,5,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,4,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,3,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,3,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,2,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,2,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,1,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: logical_argument_layout,1,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_prepare: emit: native_entry_identity,73,V,BIT_initDStream; BIT_initDStream.16695; ZSTD_findFrameSizeInfo,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,41,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,22,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,20,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,14,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,12,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,12,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,10,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,10,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,7,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,5,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,5,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,4,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,3,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,3,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,3,V,,lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,rcu_pointer_load_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,2,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,1,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,1,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,1,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: native_entry_identity,1,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,entry_prepare: emit: packet_address_descriptor,66,V,ZSTD_execSequenceEnd; ZSTD_execSequenceEndSplitLitBuffer; __trace_bprintk,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,66,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,11,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,10,V,,native_effect:free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,9,V,,native_effect:allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,9,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,9,V,,native_effect:lock_acquire,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,9,V,,native_effect:lock_release,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,8,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,4,V,,native_effect:user_copy,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,4,V,,native_effect:interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,3,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,3,V,,free,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,3,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,2,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,2,V,,allocation,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,2,V,,native_effect:lock_bottom_half,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,native_effect:lock_interrupt_state,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,native_effect:rcu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,allocation_escape,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,native_effect:per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,entry_prepare: emit: packet_address_descriptor,1,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+cause,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",66,V,__d_instantiate; __dec_node_page_state; __dec_node_state,,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",50,V,,kernel_field_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",19,V,,native_effect:may_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",15,V,,list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",15,V,,loop_no_static_bound,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",12,V,,kernel_global_write,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",12,V,,per_cpu,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,V,,none,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,V,,pointer_traversal_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",5,V,,container_of_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4,V,,reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,,native_effect:list_or_tree,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2,V,,native_effect:read_only,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,,native_effect:unknown,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,,tagged_pointer_candidate,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+idiom,"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,,native_effect:reference_count,/workspaces/repository/results/wk-link-census-20261024T075946Z/entries/clusters.json.gz
+runtime,entry_guest_boot_transcripts,172,WK,,,results/wk-link-census-20261024T075946Z/runtime-budget-observations.json.gz
+runtime,retry_guest_boot_transcripts,4,WK,,,results/wk-link-census-20261024T075946Z/runtime-budget-observations.json.gz
+runtime,max_loaded_subprogram_exports,12,WK,,,results/wk-link-census-20261024T075946Z/runtime-budget-observations.json.gz
+runtime,image_bpf_max_subprogs,2048,WK,,,results/wk-link-census-20261024T075946Z/runtime-budget-observations.json.gz
+runtime_failure,fpstate_reset,runtime_differential,RT/P,,,results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz
+runtime_failure,bpf_prog_test_run_syscall,runtime_controller,RT/P,,,results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz

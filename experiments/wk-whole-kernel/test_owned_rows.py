@@ -5,6 +5,22 @@ from unittest.mock import patch
 from owned_rows import commit_selected,publish
 
 class OwnedRowTests(unittest.TestCase):
+ def test_two_owned_rows_preserve_adjacent_committed_staged_and_working_rows(self):
+  with tempfile.TemporaryDirectory(prefix='wk-owned-adjacent-')as d:
+   r=Path(d)
+   def git(*args):return subprocess.check_output(['git',*args],cwd=r,stderr=subprocess.DEVNULL)
+   git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control')
+   old='| WK census | old |\n| RT | old |\n| WK study | old |\n'
+   (r/'table.md').write_text(old);git('add','--','table.md');git('commit','-m','initial')
+   (r/'table.md').write_text(old.replace('| RT | old |','| RT | committed |'));git('add','--','table.md');git('commit','-m','foreign')
+   (r/'table.md').write_text(old.replace('| RT | old |','| RT | staged |'));git('add','--','table.md')
+   working=old.replace('| RT | old |','| RT | working |');(r/'table.md').write_text(working)
+   edits=[('| WK census |','| WK census | new |'),('| WK study |','| WK study | new |')]
+   commit=commit_selected(r,[],{'table.md':edits},'WK: two rows')
+   self.assertEqual(git('show',commit+':table.md'),old.replace('old','new').replace('| RT | new |','| RT | committed |').encode())
+   self.assertEqual(git('show',':table.md'),old.replace('old','new').replace('| RT | new |','| RT | staged |').encode())
+   self.assertEqual((r/'table.md').read_text(),working)
+
  def test_failed_index_copy_cleans_own_temporary_and_preserves_shared_index(self):
   with tempfile.TemporaryDirectory(prefix='wk-owned-full-disk-')as d:
    r=Path(d)

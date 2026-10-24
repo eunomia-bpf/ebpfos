@@ -143,6 +143,8 @@ def complete_functions(rows, graph):
 
 
 def normalize_cause_label(value):
+    # Provider graph positions vary per caller; they are not distinct causes.
+    value=re.sub(r'^provider-imports-\d+-\d+:', 'provider-imports:', value)
     # Saved display labels clipped after the root's name, splitting one NULL
     # guard refusal by both spelling and name length. This exact compiler
     # diagnostic has one cause; retain individual roots in the function CSV.

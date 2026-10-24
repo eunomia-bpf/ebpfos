@@ -1,5 +1,6 @@
 """Recovered worker progress must not retain an earlier terminal failure."""
 import json
+import gzip
 import os
 from pathlib import Path
 import sys
@@ -9,6 +10,42 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from tools.whole_image import link_census as census
+from tools.whole_image.link_entries import completed_runtime_failure, candidate_counts, failure_clusters
+
+
+class CompletedFailure(unittest.TestCase):
+    def test_provider_positions_do_not_split_the_same_binding_failure(self):
+        rows=[dict(function=name,compiled=True,admitted=False,verification='link_failure',verifier_class='linked_prepare',preparation_cause='provider-imports-'+position+': incompatible logical source prototype: bpf_iter_num_next',idiom_candidates=[])
+              for name,position in [('caller_a','0-0'),('caller_b','0-2')]]
+        clusters=failure_clusters(rows)
+        self.assertEqual(len(clusters),1);self.assertEqual(clusters[0]['functions'],2)
+        self.assertEqual(clusters[0]['owner'],'V')
+
+    def test_candidate_counts_preserve_overlaps_without_combination_rows(self):
+        cluster=dict(idiom_breakdown=[dict(idioms=['load','store'],functions=3),dict(idioms=['load'],functions=2),dict(idioms=[],functions=1)])
+        self.assertEqual(dict(candidate_counts(cluster)),dict(load=5,store=3,none=1))
+
+    def test_completed_workload_fault_is_measured(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            for name,value in [('native/controller.rc.gz','0'),('compiled/workload-status.csv.gz','phase,rc\n0,0\n1,139\n')]:
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(value.encode()))
+            self.assertEqual(completed_runtime_failure(root)[0],'runtime_differential')
+
+    def test_controller_failure_preserves_recovery_reply(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            for name,value in [('native/controller.rc.gz','0'),('compiled/controller.rc.gz','1'),('compiled/command-replies.jsonl.gz','{"recovery_errno":-524}')]:
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(value.encode()))
+            result=completed_runtime_failure(root)
+            self.assertEqual(result[0],'runtime_controller');self.assertIn('-524',result[1])
+
+    def test_missing_or_failed_native_control_remains_unmeasured(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);self.assertIsNone(completed_runtime_failure(root))
+            for name,value in [('native/controller.rc.gz','1'),('compiled/controller.rc.gz','1')]:
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(value.encode()))
+            self.assertIsNone(completed_runtime_failure(root))
 
 
 class Progress(unittest.TestCase):

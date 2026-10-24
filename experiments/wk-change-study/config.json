@@ -43,9 +43,9 @@
   "source_units_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
   "checked_policy": "verifier_refusals",
   "verification_snapshot": {
-    "btf": "results/p-change-bindings-20261024/vmlinux.gz",
-    "image": "results/p-change-bindings-20261024/bzImage.gz",
-    "native_set": "results/p-change-bindings-20261024/ordinary-imports/native-set.def",
+    "btf": "results/p-change-prototypes-20261024/fresh-vmlinux.gz",
+    "image": "results/p-change-prototypes-20261024/fresh-bzImage.gz",
+    "native_set": "results/p-change-prototypes-20261024/fresh-selection/imports/native-set.def",
     "source_btf": ".build/wk-link-image/image/vmlinux"
   },
   "binding_source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz"
