@@ -3,6 +3,7 @@
 // cannot acquire a descriptor ID, and an image table overrides stale IDs.
 #include "koperation_bindings.cpp"
 #include "../plan/koperation_binding.h"
+#include "llvm/IR/Verifier.h"
 #include <cstdio>
 #include <sys/wait.h>
 #include <sys/resource.h>
@@ -43,6 +44,8 @@ int main(int argc, char **argv) {
   function("bpf_ebpfos_kop_rdtsc", signedWord, {});
   unsigned wrongWidth = function("bpf_ebpfos_kop_pushf64", half, {});
   unsigned current = function("bpf_ebpfos_kop_current_task", pointer, {});
+  unsigned frame = function("bpf_ebpfos_kop_frame_address0", word, {});
+  unsigned address = function("bpf_ebpfos_kop_return_address0", word, {});
   __u32 bytes;
   auto *data = btf__raw_data(types, &bytes);
   FILE *file = std::fopen(argv[1], "wb");
@@ -85,7 +88,7 @@ int main(int argc, char **argv) {
   expect(koperation_data::descriptorId(module, "current_task") == 0, true);
   // Re-running must replace the table, not append duplicate records.
   Bind().run(module, analyses);
-  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 5, true);
+  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 7, true);
   auto retain=[&](Module &target,StringRef name,unsigned id) {
     target.getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(
         MDNode::get(context,{MDString::get(context,name),ConstantAsMetadata::get(
@@ -104,6 +107,43 @@ int main(int argc, char **argv) {
     int status=0;if(waitpid(child,&status,0)!=child)std::abort();
     expect(WIFSIGNALED(status)&&WTERMSIG(status)==SIGABRT,true);
   }
+  // The image linker can make an instruction available after source lowering.
+  // Completion must finish depth-zero snapshots without running CPU producers.
+  for(auto intrinsic:{Intrinsic::returnaddress,Intrinsic::frameaddress})
+    for(unsigned form=0;form<5;++form) {
+      if(intrinsic==Intrinsic::returnaddress && form==4)continue;
+      Module late("late-image-frame",context);
+      late.setDataLayout(form==3 ? "e-p:32:32":"e-p:64:64");
+      auto *result=PointerType::get(context,form==4?1:0);
+      auto *owner=Function::Create(FunctionType::get(result,false),
+          GlobalValue::ExternalLinkage,"snapshot",late);
+      owner->setMemoryEffects(MemoryEffects::none());
+      IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));
+      auto *declaration=intrinsic==Intrinsic::frameaddress ?
+          Intrinsic::getDeclaration(&late,intrinsic,{result}):
+          Intrinsic::getDeclaration(&late,intrinsic);
+      builder.CreateRet(builder.CreateCall(declaration,builder.getInt32(form==1?1:form==2?255:0)));
+      Bind(true).run(late,analyses);
+      unsigned operations=0,remaining=0;
+      for(Instruction &instruction:instructions(owner))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+        if(call->getMetadata("ebpfos.koperation.func")) {
+          ++operations;expect(call->getType()->isIntegerTy(64),true);
+          expect(ebpfos::koperationFunction(*call)==(intrinsic==Intrinsic::frameaddress?frame:address),true);
+          expect(ebpfos::readOnlyKoperation(*call),true);
+        }
+        if(auto *original=dyn_cast<IntrinsicInst>(call))remaining+=original->getIntrinsicID()==intrinsic;
+      }
+      expect(operations==unsigned(form==0),true);
+      expect(remaining==unsigned(form!=0),true);
+      expect(owner->getMemoryEffects()==(form==0?MemoryEffects::unknown():MemoryEffects::none()),true);
+      expect(koperation_data::descriptorId(late,"current_task")==0,true);
+      expect(!verifyModule(late,&errs()),true);
+      Bind(true).run(late,analyses);
+      unsigned repeated=0;
+      for(Instruction &instruction:instructions(owner))if(auto *call=dyn_cast<CallBase>(&instruction))
+        repeated+=bool(call->getMetadata("ebpfos.koperation.func"));
+      expect(repeated==operations,true);
+    }
   std::printf("BTF_BINDINGS checks=%u real_btf=1 stale_id_ignored=1\n", checks);
   return 0;
 }

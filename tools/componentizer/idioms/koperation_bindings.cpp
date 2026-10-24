@@ -333,7 +333,13 @@ struct Bind : PassInfoMixin<Bind> {
       ++bound;
     }
     errs() << "KOperation bindings: " << bound << " matching image descriptors\n";
-    if (complete) return PreservedAnalyses::none();
+    if (complete) {
+      // Linking can supply a descriptor absent from the source image. Finish
+      // these existing raw-address intrinsics before ELF instruction selection;
+      // CPU storage producers below still require their original source proof.
+      x86_effects::lowerFrameAddresses(module);
+      return PreservedAnalyses::none();
+    }
     x86_effects::bindCpuSymbols(module,path);
     selectCpuObjects(module);
     x86_effects::lowerGsLocalArithmetic(module);
