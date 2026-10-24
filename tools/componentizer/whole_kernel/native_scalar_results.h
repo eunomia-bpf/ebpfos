@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../idioms/scalar_shift_counts.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/IR/IRBuilder.h"
@@ -11,19 +12,26 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
-// A native C bool/char/short result defines only its low return-register bits.
+// A C bool/char/short result defines only its low return-register bits.
 // LLVM's BPF call lowering otherwise permits a wider test of that register.
-// Keep the logical result type and native prototype; materialize its width at
+// Keep the logical result type and prototype; materialize its width at
 // the physical call boundary, where InstCombine cannot erase the narrowing.
-inline unsigned normalizeNativeScalarResults(llvm::Module &module) {
+// Compiled globals need this at address or extent consumers: their independent
+// verifier checks do not transfer narrow scalar result bounds to callers.
+inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
  using namespace llvm;
  if(!Triple(module.getTargetTriple()).isBPF())return 0;
  SmallVector<CallInst *,16> calls;
  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
   auto *call=dyn_cast<CallInst>(&instruction);
   auto *callee=call?call->getCalledFunction():nullptr;
-  if(!callee || !callee->isDeclaration() || callee->getSection()!=".ksyms" ||
-     !callee->getMetadata("ebpfos.native.entry") || !call->getType()->isIntegerTy())continue;
+  if(!callee || callee->isIntrinsic() || !call->getType()->isIntegerTy())continue;
+  bool native=callee->isDeclaration() && callee->getSection()==".ksyms" &&
+      callee->getMetadata("ebpfos.native.entry");
+  bool compiled=!callee->hasLocalLinkage() && callee->getSection()!=".ksyms" &&
+      (call->hasRetAttr(Attribute::ZExt) || call->hasRetAttr(Attribute::SExt)) &&
+      scalarNeedsCallerContext(call);
+  if(!native && !compiled)continue;
   unsigned width=call->getType()->getIntegerBitWidth();
   if(width==1 || width==8 || width==16)calls.push_back(call);
  }
@@ -42,12 +50,12 @@ inline unsigned normalizeNativeScalarResults(llvm::Module &module) {
    else needed=true;
   }
   if(!needed)continue;
-  if(call->isMustTailCall())report_fatal_error("cannot normalize a narrow native musttail result");
+  if(call->isMustTailCall())report_fatal_error("cannot normalize a narrow musttail result");
   if(!normalized) {
    IRBuilder<> builder(call->getNextNode());builder.SetCurrentDebugLocation(call->getDebugLoc());
    auto *signature=FunctionType::get(call->getType(),{call->getType()},false);
    auto *assembly=InlineAsm::get(signature,mask,"=r,0",false);
-   normalized=builder.CreateCall(assembly,{call},"native.result.lowbits");
+   normalized=builder.CreateCall(assembly,{call},"call.result.lowbits");
    call->setTailCallKind(CallInst::TCK_None);
   }
   for(Use &use:make_early_inc_range(call->uses()))

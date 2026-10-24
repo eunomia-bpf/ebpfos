@@ -44,7 +44,7 @@ int main(int argc,char **argv) {
  if(!Triple(module->getTargetTriple()).isBPF() || module->getDataLayout()!=machine->createDataLayout()) {
   errs()<<"BPF codegen requires the lowered target and data layout\n";return 4;
  }
- ebpfos::normalizeNativeScalarResults(*module);
+ ebpfos::normalizeNarrowScalarResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return 5;}
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));

@@ -11,8 +11,8 @@ int main(int argc,char **argv) {
  if(argc==4 && StringRef(argv[1])=="--rewrite") {
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
   if(!module){error.print(argv[0],errs());return 1;}
-  auto count=ebpfos::normalizeNativeScalarResults(*module);
-  if(verifyModule(*module,&errs()) || ebpfos::normalizeNativeScalarResults(*module))return 2;
+  auto count=ebpfos::normalizeNarrowScalarResults(*module);
+  if(verifyModule(*module,&errs()) || ebpfos::normalizeNarrowScalarResults(*module))return 2;
   std::error_code ec;raw_fd_ostream out(argv[3],ec,sys::fs::OF_None);if(ec)return 3;
   WriteBitcodeToFile(*module,out);outs()<<"normalized_native_results="<<count<<'\n';return 0;
  }
@@ -29,9 +29,9 @@ int main(int argc,char **argv) {
   auto *call=builder.CreateCall(callee);
   builder.CreateRet(mode==3?static_cast<Value *>(ConstantInt::get(type,0)):call);
   bool expected=bits<32 && mode==0;
-  unsigned count=ebpfos::normalizeNativeScalarResults(module);
+  unsigned count=ebpfos::normalizeNarrowScalarResults(module);
   assert(count==unsigned(expected));assert(!verifyModule(module,&errs()));
-  assert(ebpfos::normalizeNativeScalarResults(module)==0);
+  assert(ebpfos::normalizeNarrowScalarResults(module)==0);
   if(expected) {
    auto *mask=dyn_cast<CallInst>(root->back().getTerminator()->getOperand(0));assert(mask);
    assert(cast<InlineAsm>(mask->getCalledOperand())->getAsmString()=="$0 &= "+std::to_string((1u<<bits)-1));
