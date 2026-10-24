@@ -13,6 +13,10 @@
 #include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
+#ifndef __user
+#define __user
+#endif
+#include <linux/capability.h>
 #include "runtime/include/object_selection.h"
 #include "runtime/include/view_channel.h"
 
@@ -73,7 +77,7 @@ static int peer(void)
   if(got>0){
    if(got!=sizeof(request))return 35;
    struct reply reply={.result=1,.error=0};
-   if(request.operation==1){
+   if(request.operation==1||request.operation==4){
     int producer=syscall(SYS_pidfd_open,request.producer,0),incoming=-1;if(producer<0)return 36;
     struct pollfd wait={.fd=requests,.events=POLLIN};if(poll(&wait,1,5000)<=0)return 36;
     int error=rt_view_receive(requests,producer,&incoming);close(producer);if(error)return 36;
@@ -82,7 +86,7 @@ static int peer(void)
    if(request.operation==1||request.operation==2){
     if(held<0)return 37;uint64_t begin=now();errno=0;reply.result=write(held,"x",1);reply.error=errno;
     fprintf(probes,"%s,%s,%ld,%d,%llu,%llu\n",request.tag,request.operation==1?"before":"after",reply.result,reply.error,(unsigned long long)begin,(unsigned long long)now());fflush(probes);
-   }else if(request.operation==3)stop=1;else return 38;
+   }else if(request.operation==3)stop=1;else if(request.operation!=4)return 38;
    if(rt_view_write(replies,&reply,sizeof(reply)))return 39;
   }else if(errno!=EAGAIN&&errno!=EWOULDBLOCK&&errno!=EINTR)return 40;
   if(!stop&&application("dd","peer",0,0))return 41;
@@ -90,9 +94,80 @@ static int peer(void)
  if(held>=0)close(held);close(requests);close(replies);fclose(probes);return stop?0:42;
 }
 
+static int handled_application(const char *app,const char *tag)
+{
+ int file=open("/dev/null",O_WRONLY),other=open("/dev/zero",O_WRONLY);
+ if(file<0||other<0)return 50;
+ int stop[2];if(pipe2(stop,O_CLOEXEC|O_NONBLOCK))return 56;
+ pid_t opener=fork();if(opener<0)return 56;
+ if(!opener){
+  close(stop[1]);close(file);close(other);pin(0);unsigned long opens=0;char signal;
+  while(read(stop[0],&signal,1)<0 && errno==EAGAIN){
+   int a=open("/dev/null",O_WRONLY),b=open("/dev/zero",O_WRONLY);
+   if(a<0||b<0)_exit(57);close(a);close(b);opens+=2;
+  }
+  int a=open("/dev/null",O_WRONLY),b=open("/dev/zero",O_WRONLY);
+  errno=0;long x=write(a,"x",1);int xe=errno;errno=0;long y=write(b,"x",1);int ye=errno;
+  char path[160];snprintf(path,sizeof(path),"/output/%s.opens.csv",tag);FILE *out=fopen(path,"w");if(!out)_exit(58);
+  fprintf(out,"opens,null_result,null_errno,zero_result,zero_errno\n%lu,%ld,%d,%ld,%d\n",opens,x,xe,y,ye);fclose(out);
+  close(a);close(b);_exit(!opens||x!=1||xe||y!=1||ye?59:0);
+ }
+ close(stop[0]);
+ /* Keep both pre-existing tables for dd; gzip also races creation/removal
+  * of the zero table against revocation. Neither opener writes before stop. */
+ if(!strcmp(app,"gzip")){close(other);other=-1;}
+ if(exchange(4,file,0,tag)||rt_object_view_select("/manager.o",-1))return 51;
+ for(int attempt=0;attempt<2;++attempt){
+  char path[160];snprintf(path,sizeof(path),"/output/%s.%s.stderr",tag,attempt?"retry":"fault");
+  int errors=open(path,O_CREAT|O_TRUNC|O_WRONLY,0600);if(errors<0)return 52;
+  uint64_t begin=now();pid_t child=fork();
+  if(!child){
+   if(dup2(file,STDOUT_FILENO)<0||dup2(errors,STDERR_FILENO)<0)_exit(126);
+   close(file);close(other);close(errors);
+   if(!strcmp(app,"dd"))execl("/bin/busybox","busybox","dd","if=/dev/zero","bs=4096","count=8192",NULL);
+   else execl("/bin/busybox","busybox","gzip","-c","/input",NULL);
+   _exit(127);
+  }
+  if(child<0)return 53;
+  int status;pid_t waited;do{waited=waitpid(child,&status,0);}while(waited<0&&errno==EINTR);
+  int code=waited==child&&WIFEXITED(status)?WEXITSTATUS(status):128;uint64_t end=now();close(errors);
+  if(other<0){other=open("/dev/zero",O_WRONLY);if(other<0)return 50;}
+  errno=0;long probe=write(file,"x",1);int error=errno;
+  errno=0;long second=write(other,"x",1);int second_error=errno;
+  printf("%s,%s,%d,%d,%llu,%llu,%ld,%d,%ld,%d\n",app,tag,attempt,code,(unsigned long long)begin,(unsigned long long)end,probe,error,second,second_error);fflush(stdout);
+  if(code!=(attempt?0:1)||probe!=1||error||second!=1||second_error)return 54;
+  if(!attempt){
+   close(other);other=-1;
+   if(write(stop[1],"x",1)!=1)return 56;close(stop[1]);
+   int status;if(waitpid(opener,&status,0)!=opener||!WIFEXITED(status)||WEXITSTATUS(status))return 57;
+   if(exchange(2,-1,0,tag))return 55;
+  }
+ }
+ close(other);close(file);return 0;
+}
+
 int main(int argc,char **argv)
 {
  if(argc<2)return 2;
+ if(!strcmp(argv[1],"denied-load")){
+  if(argc!=3)return 2;
+  struct __user_cap_header_struct header={.version=_LINUX_CAPABILITY_VERSION_3};
+  struct __user_cap_data_struct saved[2],limited[2];
+  if(syscall(SYS_capget,&header,saved))return 60;memcpy(limited,saved,sizeof(saved));
+  limited[CAP_SYS_BOOT/32].effective&=~(1U<<(CAP_SYS_BOOT%32));
+  if(syscall(SYS_capset,&header,limited))return 61;
+  char *log=calloc(1,1<<20);if(!log)return 62;
+  LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_buf=log,.kernel_log_size=1<<20,.kernel_log_level=1);
+  struct bpf_object *object=bpf_object__open_file(argv[2],&options);if(libbpf_get_error(object))return 63;
+  int result=bpf_object__load(object);
+  if(syscall(SYS_capset,&header,saved))return 64;
+  FILE *out=fopen("/output/denied-verifier.log","w");if(!out)return 65;fputs(log,out);fclose(out);
+  printf("load_errno,sys_boot_removed\n%d,1\n",result);fflush(stdout);
+  int valid=result<0&&strstr(log,"CAP_SYS_BOOT");bpf_object__close(object);free(log);return valid?0:66;
+ }
+ if(!strcmp(argv[1],"handled")){
+  if(argc!=4)return 2;pin(2);puts("app,tag,attempt,exit_status,begin_ns,end_ns,same_file_result,same_file_errno,other_file_result,other_file_errno");return handled_application(argv[2],argv[3]);
+ }
  if(!strcmp(argv[1],"stop"))return exchange(3,-1,0,"stop")?3:0;
  if(!strcmp(argv[1],"unload")||!strcmp(argv[1],"pinned")){
   errno=0;int rc=syscall(SYS_delete_module,"rt_file_errors",O_NONBLOCK);int error=rc?-errno:0;

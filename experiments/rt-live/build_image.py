@@ -68,9 +68,13 @@ def main():
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
  p.add_argument('--native-object',type=Path,action='append',default=[],help='Trusted native version object, linked by Linux alongside the retained image')
  p.add_argument('--kernel-revision',help='Rebuild a recorded committed kernel revision; defaults to HEAD')
+ p.add_argument('--refresh-kernel',action='store_true',help='with --resume, refresh the recorded source to --kernel-revision')
+ p.add_argument('--refresh-unit',action='append',default=[],help='caller-supplied source-only rebuild cut, without .c; otherwise refresh rebuilds all cached objects')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
  if a.entry_units and not a.entry_functions:p.error('--entry-units requires changed source functions in --entry-functions')
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
+ if a.refresh_kernel and (not a.resume or not a.kernel_revision):p.error('--refresh-kernel requires --resume and an explicit --kernel-revision')
+ if a.refresh_unit and not a.refresh_kernel:p.error('--refresh-unit requires --refresh-kernel')
  if a.entry_units:
   from runtime.link_units import selection,write
   entry_plan=selection(a.entry_units,a.entry_functions,reserve_entries=True)
@@ -120,8 +124,31 @@ def main():
   if r.returncode:raise RuntimeError(r.stderr.decode(errors='replace')[-3000:])
   return r.stdout
  source=w/'source'
+ refreshed=None
  if a.resume:
-  pin=json.loads(gzip.decompress((o/'source-context.json.gz').read_bytes()))['kernel']
+  if (o/'source-context.json.gz').exists():
+   pin=json.loads(gzip.decompress((o/'source-context.json.gz').read_bytes()))['kernel']
+  else:
+   # An interrupted compile has not reached source-context publication yet.
+   # Reuse its successful initial pin, not the checkout's changing HEAD.
+   header,_,body=gzip.decompress((o/'kernel-pin.log.gz').read_bytes()).partition(b'\n')
+   pin=body.decode().strip()
+   if json.loads(header)['rc'] or not re.fullmatch(r'[0-9a-f]{40}',pin):raise RuntimeError('missing successful initial kernel pin')
+  if a.refresh_kernel:
+   previous=pin;pin=run('kernel-refresh-pin',['git','-C',ROOT/'kernel','rev-parse',a.kernel_revision+'^{commit}']).decode().strip()
+   paths=run('kernel-refresh-paths',['git','-C',ROOT/'kernel','diff','--name-only',previous,pin]).decode().splitlines()
+   removed=set(run('kernel-refresh-removed',['git','-C',ROOT/'kernel','diff','--name-only','--diff-filter=D',previous,pin]).decode().splitlines())
+   for path in removed:
+    if (source/path).is_file():(source/path).unlink()
+   changed=[path for path in paths if path not in removed]
+   if changed:
+    snapshot=run('kernel-refresh-source',['git','-C',ROOT/'kernel','archive',pin,*changed])
+    with tarfile.open(fileobj=io.BytesIO(snapshot)) as t:t.extractall(source,filter='data')
+   cut=set(a.refresh_unit)
+   # Reusing a source-only cut is an explicit caller choice. Headers and
+   # build/configuration changes always invalidate every cached object.
+   all_objects=not cut or any(path not in {unit+'.c' for unit in cut} for path in paths)
+   refreshed=dict(previous=previous,kernel=pin,paths=paths,units=sorted(cut),all_objects=all_objects)
  else:
   pin=run('kernel-pin',['git','-C',ROOT/'kernel','rev-parse',(a.kernel_revision or 'HEAD')+'^{commit}']).decode().strip()
   source.mkdir()
@@ -186,6 +213,7 @@ def main():
   args=support_command(base,source,original_source,stem,target)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
   completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
+  if refreshed and (refreshed['all_objects'] or stem in refreshed['units']):completed=False
   if not a.resume or not completed:builds.append((label,args))
   if count or auxiliary:replacements.append(suffix+'='+str(target))
   else:extras.append(target)
@@ -232,6 +260,7 @@ def main():
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(link_archive),initcall_archive=str(order_archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)
+ if refreshed:record['source_refresh']=refreshed
  (o/'source-context.json.gz').write_bytes(gzip.compress(json.dumps(record,indent=2).encode()))
  image_output=a.image_output.resolve() if a.image_output else w/'image'
  args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',link_archive,'--initcall-archive',order_archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]

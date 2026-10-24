@@ -499,6 +499,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-checked-null-uses",LLVM_VERSION_STRING,
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+        if (name.starts_with("ebpfos-file-fault-scope<") && name.ends_with(">")) {
+          passes.addPass(ebpfos::CheckedTaskFaultScope(name.drop_front(StringRef("ebpfos-file-fault-scope<").size()).drop_back(),false,true));return true;
+        }
         if (name.starts_with("ebpfos-callback-fault-scope<") && name.ends_with(">")) {
           passes.addPass(ebpfos::CheckedTaskFaultScope(name.drop_front(StringRef("ebpfos-callback-fault-scope<").size()).drop_back(),true));return true;
         }

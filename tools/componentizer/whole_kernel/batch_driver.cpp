@@ -38,6 +38,7 @@ static cl::opt<std::string> Entry("entry"), Btf("btf");
 static cl::opt<std::string> EntryList("entry-list");
 static cl::opt<std::string> EntrySection("entry-section", cl::init("syscall"));
 static cl::opt<bool> ZeroUnusedInputs("zero-unused-inputs", cl::init(false));
+static cl::opt<bool> NativeFileInput("native-file-input", cl::init(false));
 static cl::opt<bool> NativeExportNames("native-export-names", cl::init(false));
 static cl::opt<bool> PublishedContracts("published-contracts", cl::init(false));
 static cl::opt<bool> Inspect("inspect", cl::init(false));
@@ -505,6 +506,37 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   // entry skips optimization; the compiled Linux bodies still receive O2.
   entry->addFnAttr(Attribute::NoInline); entry->addFnAttr(Attribute::OptimizeNone);
   IRBuilder<> builder(BasicBlock::Create(c, "entry", entry));
+  Value *nativeFile=nullptr;
+  if(NativeFileInput) {
+    if(EntrySection!="iter/task_file" || root->arg_empty() || !root->getArg(0)->getType()->isPointerTy()) {
+      errs()<<"native file input requires iter/task_file and pointer argument zero\n";return 1;
+    }
+    auto contexts=btf.find(BTF_KIND_STRUCT,"bpf_iter__task_file");
+    if(contexts.size()!=1){errs()<<"native file iterator context missing\n";return 1;}
+    unsigned matches=0,offset=0;
+    std::function<void(unsigned,unsigned,unsigned)> field=[&](unsigned id,unsigned base,unsigned depth) {
+     auto *layout=btf.type(btf.strip(id));
+     if(depth>8 || !layout || (!btf_is_struct(layout) && !btf_is_union(layout)))return;
+     for(unsigned i=0;i<btf_vlen(layout);++i) {
+      auto member=btf_members(layout)[i];
+      auto name=StringRef(btf__name_by_offset(btf.data,member.name_off));
+      if(btf_member_bitfield_size(layout,i) || btf_member_bit_offset(layout,i)%8)continue;
+      unsigned displacement=base+btf_member_bit_offset(layout,i)/8;
+      if(name.empty()){field(member.type,displacement,depth+1);continue;}
+      if(name!="file")continue;
+      auto *pointer=btf.type(btf.strip(member.type));
+      if(!pointer || !btf_is_ptr(pointer) || btf.name(btf.strip(pointer->type))!="file" ||
+          btf_member_bitfield_size(layout,i) || btf_member_bit_offset(layout,i)%8)continue;
+      offset=displacement;++matches;
+     }
+    };
+    field(contexts.front(),0,0);
+    if(matches!=1){errs()<<"native file iterator field missing or ambiguous\n";return 1;}
+    nativeFile=builder.CreateLoad(builder.getPtrTy(),builder.CreateGEP(builder.getInt8Ty(),entry->getArg(0),builder.getInt64(offset)),"native.file");
+    auto *present=BasicBlock::Create(c,"file.present",entry),*absent=BasicBlock::Create(c,"file.absent",entry);
+    builder.CreateCondBr(builder.CreateICmpNE(nativeFile,ConstantPointerNull::get(builder.getPtrTy())),present,absent);
+    builder.SetInsertPoint(absent);builder.CreateRet(builder.getInt32(0));builder.SetInsertPoint(present);
+  }
   Function *callback=nullptr;
   Value *nativeTask=nullptr,*nativeVma=nullptr;
   auto taskProducer=[&]() {
@@ -524,6 +556,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
+    if(nativeFile && arg.getArgNo()==0){args.push_back(nativeFile);continue;}
     // An unused user address still has its native address-space contract.
     // A diagnostic kernel buffer cannot satisfy it. NULL needs no invented
     // object or lifetime; ordinary call checking still enforces nullable
@@ -703,6 +736,9 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   Value *result = builder.getInt32(0);
   if (root->getReturnType()->isIntegerTy()) result = builder.CreateZExtOrTrunc(call, builder.getInt32Ty());
   else if (root->getReturnType()->isPointerTy()) result = builder.CreatePtrToInt(call, builder.getInt32Ty());
+  // The iterator is only an admission caller, never the native callback's
+  // error channel. Its own 0/1 return contract does not constrain the root.
+  if(NativeFileInput)result=builder.getInt32(0);
   builder.CreateRet(callback ? builder.getInt32(0) : result);
   if(callback) {
     builder.SetInsertPoint(&entry->getEntryBlock());

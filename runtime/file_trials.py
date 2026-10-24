@@ -17,8 +17,11 @@ def main():
  p.add_argument('--scope-plugin',type=Path);p.add_argument('--loop-plugin',type=Path)
  p.add_argument('--direct-run',type=Path,help='retained direct stock rejection required before inserting checks')
  p.add_argument('--effects-reader',type=Path,help='retained U source-effects executable')
+ p.add_argument('--file-revoke',action='store_true',help='revoke from the live file argument before the checked callback returns')
+ p.add_argument('--image-btf',type=Path,help='actual image ELF; needed for new compiler failure operations')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  reader_args=['--effects-reader',str(a.effects_reader.resolve())] if a.effects_reader else []
+ image_btf=a.image_btf.resolve() if a.image_btf else a.kernel_build.resolve()/'vmlinux'
  def run(label,argv,cwd=None):
   argv=list(map(str,argv));q=subprocess.run(argv,cwd=cwd,capture_output=True)
   (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
@@ -26,6 +29,7 @@ def main():
   return q.stdout
  if not 1<=a.repeats<=8:p.error('one to eight repeats required')
  if a.loop_fault and a.backend!='verified':p.error('loop faults require stock verified callbacks')
+ if a.file_revoke and (not a.loop_fault or a.fault_stage!='trials'):p.error('--file-revoke requires --loop-fault trials')
  source=a.kernel_source.resolve()/'drivers/char/mem.c';original=source.read_text();recipe=a.kernel_build.resolve()/'drivers/char/.mem.o.cmd'
  before='static ssize_t write_null(struct file *file, const char __user *buf,\n\t\t\t  size_t count, loff_t *ppos)\n{\n\treturn count;\n}'
  if original.count(before)!=1:raise ValueError('Linux write_null source definition changed')
@@ -49,13 +53,14 @@ def main():
   log=gzip.decompress((boot/('verifier-'+str(direct['step'])+'-0.log.gz')).read_bytes())
   if direct['errno']!=-22 or direct['kernel_publications']!=0 or b'infinite loop detected' not in log:raise ValueError('checks require a retained direct infinite-loop rejection')
   checked=w/'checked';checked.mkdir();scoped=checked/'scoped.bc';guarded=checked/'guarded.bc'
-  environment=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build.resolve()/'vmlinux'))
-  for label,plugin,pipeline,source,target in [('callback-fault-scope',a.scope_plugin,'ebpfos-callback-fault-scope<write_null>,verify',w/'callback-1.optimized.bc',scoped),('callback-loop-check',a.loop_plugin,'ebpfos-checked-loop-backedges,verify',scoped,guarded)]:
+  environment=dict(os.environ,EBPFOS_TYPE_BTF=str(image_btf))
+  pipeline='ebpfos-file-fault-scope<write_null>,verify' if a.file_revoke else 'ebpfos-callback-fault-scope<write_null>,verify'
+  for label,plugin,pipeline,source,target in [('callback-fault-scope',a.scope_plugin,pipeline,w/'callback-1.optimized.bc',scoped),('callback-loop-check',a.loop_plugin,'ebpfos-checked-loop-backedges,verify',scoped,guarded)]:
    argv=['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes='+pipeline,str(source),'-o',str(target)]
    q=subprocess.run(argv,env=environment,capture_output=True);(out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr));q.check_returncode()
   for path in [scoped,guarded]:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
-  objects[1]=compile_callbacks(effects=[guarded],root='write_null',driver=a.driver.resolve(),btf=a.kernel_build.resolve()/'vmlinux',work=checked,out=out/'checked-code',run=run,prefix_name='checked-loop')[0]
-  (out/'fault.json.gz').write_bytes(gzip.compress(json.dumps(dict(source='changed Linux write_null: for (;;) {}',direct_run=str(a.direct_run.resolve()),fault_stage=a.fault_stage,failure='ELOOP return; supervisor revokes object view after application failure',source_effects='effect-free callback only')).encode()))
+  objects[1]=compile_callbacks(effects=[guarded],root='write_null',driver=a.driver.resolve(),btf=image_btf,work=checked,out=out/'checked-code',run=run,prefix_name='checked-loop',entry_section='iter/task_file' if a.file_revoke else 'raw_tp/rt_callback_load',native_file_input=a.file_revoke)[0]
+  (out/'fault.json.gz').write_bytes(gzip.compress(json.dumps(dict(source='changed Linux write_null: for (;;) {}',direct_run=str(a.direct_run.resolve()),fault_stage=a.fault_stage,failure='live file revokes its view before ELOOP' if a.file_revoke else 'ELOOP return; supervisor revokes object view after application failure',source_effects='effect-free callback only',in_call_revoke=a.file_revoke)).encode()))
  if a.loop_fault and a.fault_stage in ['direct','binding']:
   member=dict(function='write_null',source_function='write_null',source=str(effects[1]),**objects[1])
   name='direct-loop' if a.fault_stage=='direct' else 'checked-loop'
@@ -71,6 +76,7 @@ def main():
  commands=[dict(op='baseline',function='write_null',source=str(effects[0]))]
  if a.backend=='native':commands.append(dict(op='exec',argv=['/bin/busybox','insmod','/rt_file_errors.ko']))
  commands.append(dict(op='exec',argv=['/bin/busybox','dd','if=/dev/zero','of=/input','bs=4096','count=8192']))
+ if a.file_revoke:commands.append(dict(op='exec',argv=['/file-app','denied-load','/fault-object.o'],stdout='/output/denied.csv'))
  def prepare(name,index,**extra):
   member=dict(function='write_null',source_function='write_null',source=str(effects[index]))
   if a.backend=='native':member['replacement']=versions[index]['entries'][0]['target']
@@ -88,8 +94,12 @@ def main():
   for app in ['dd','gzip']:
    for repeat in range(a.repeats):
     tag=name+'_'+app+'_'+str(repeat);commands.append(prepare(tag,index))
-    commands.append(dict(op='exec',view=tag,argv=['/file-app',app,tag,str(error),'1'],stdout='/output/'+tag+'.csv',rollback_on_failure=True,expect_errno=-10))
-    commands.append(dict(op='exec',argv=['/file-app',app,'recovered_'+tag,'0','2'],stdout='/output/recovered_'+tag+'.csv'))
+    if a.file_revoke:
+     commands.append(dict(op='exec',view=tag,argv=['/file-app','handled',app,tag],stdout='/output/'+tag+'.csv',rollback_on_failure=True))
+     commands.append(dict(op='exec',view=tag,argv=['/bin/busybox','false'],expect_errno=-130))
+    else:
+     commands.append(dict(op='exec',view=tag,argv=['/file-app',app,tag,str(error),'1'],stdout='/output/'+tag+'.csv',rollback_on_failure=True,expect_errno=-10))
+     commands.append(dict(op='exec',argv=['/file-app',app,'recovered_'+tag,'0','2'],stdout='/output/recovered_'+tag+'.csv'))
     commands.append(dict(op='close_view',name=tag))
  if a.backend=='native':commands.append(dict(op='exec',argv=['/file-app','pinned'],stdout='/output/pinned.csv'))
  else:commands.append(dict(op='status',name=tag))
@@ -98,6 +108,7 @@ def main():
  else:commands.append(dict(op='status',name=tag,release_wait_ms=5000))
  plan=w/'session.json';plan.write_text(json.dumps(dict(commands=commands),indent=2)+'\n')
  files=['--file','rt_file_errors.ko='+str(module_work/'rt_file_errors.ko')] if a.backend=='native' else []
+ if a.file_revoke:files+=['--file','fault-object.o='+objects[1]['object']]
  run('object-link',[sys.executable,ROOT/'tools/rt.py','object-link','--mode',a.backend+'-comparison','--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--work',w/'link','--out',out/'run','--file','file-app='+str(w/'file-app'),*files,*reader_args])
 
 

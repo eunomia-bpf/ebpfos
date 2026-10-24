@@ -2,6 +2,7 @@
 #pragma once
 #include "checked_compile_scope.h"
 #include "checked_task_fault.h"
+#include "checked_file_fault.h"
 #include "../component_link/exception_paths.h"
 #include "../btf_image.h"
 #include "../native_set/compiler_imports.h"
@@ -119,15 +120,18 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       if(planned.empty())continue;
       ImageTypes types(path,module.getDataLayout());
       bool callbackExit=checkedCallbackFaultFunction(function);
+      auto *fileExit=checkedFileFaultFunction(function) ? checkedFileFaultExit(function,types) : nullptr;
+      if(checkedFileFaultFunction(function) && !fileExit)
+        report_fatal_error("file fault exit requires the matching native file argument and revoke operation");
       auto *taskExit=checkedTaskFaultFunction(function) ? checkedTaskFaultExit(module,types) : nullptr;
       if(checkedTaskFaultFunction(function) && !taskExit)
         report_fatal_error("task fault exit requires the matching-image task revoke operation");
-      auto *exception=!taskExit && !callbackExit && !callbacks.contains(&function) &&
+      auto *exception=!taskExit && !fileExit && !callbackExit && !callbacks.contains(&function) &&
           component_link::hasStockExceptionUnwinder(path) ?
           component_link::checkedExceptionExit(module,types,"checked-loop-backedges") : nullptr;
-      unsigned abort=(taskExit || callbackExit || exception) ? 0 : koperation_data::descriptorId(module,"ud2_terminal");
+      unsigned abort=(taskExit || fileExit || callbackExit || exception) ? 0 : koperation_data::descriptorId(module,"ud2_terminal");
       auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
-      if(!taskExit && !callbackExit && !exception && (!module.getNamedMetadata("ebpfos.koperation.bindings") ||
+      if(!taskExit && !fileExit && !callbackExit && !exception && (!module.getNamedMetadata("ebpfos.koperation.bindings") ||
           !abort || ids.size()!=1 || ids.front()!=abort))
         report_fatal_error("checked loop backedges require existing terminal UD2");
       IRBuilder<> builder(module.getContext());
@@ -156,8 +160,8 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       // source scope at the failure, including all shared predecessors.
       for(auto [failed,latch]:cleanup) {
         builder.SetInsertPoint(failed);iterators.emitCleanup(builder,latch);
-        if(taskExit) {
-          auto *revoked=builder.CreateCall(taskExit);
+        if(taskExit || fileExit) {
+          auto *revoked=fileExit ? builder.CreateCall(fileExit,{function.getArg(0)}) : builder.CreateCall(taskExit);
           auto *result=function.getReturnType();
           auto *status=builder.CreateSExtOrTrunc(revoked,result);
           builder.CreateRet(builder.CreateSelect(builder.CreateICmpEQ(revoked,builder.getInt32(0)),

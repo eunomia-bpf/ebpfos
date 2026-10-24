@@ -1,0 +1,23 @@
+{
+  "command": "python3 tools/rt.py file-trials --backend verified --loop-fault --file-revoke --fault-stage trials --image-btf VMLINUX --scope-plugin SCOPE --loop-plugin LOOPS --driver DRIVER --effects-reader EFFECTS",
+  "repeats": 1,
+  "function": "drivers/char/mem.c:write_null",
+  "kernel": "6aa9c6b585c978e4110d4b7b2010947a51b036a7",
+  "source_and_build": ".build/wk-link-image/{source,image}",
+  "direct": "results/rt-file-direct-fault-20261024-01/direct",
+  "raw": "results/rt-file-direct-fault-20261024-01",
+  "completed_trials": "trials-resolved",
+  "retained_inputs": [
+    "linked-bzImage.gz",
+    "linked-vmlinux.gz",
+    "scope.so.gz",
+    "loops.so.gz",
+    "driver-final.gz",
+    "effects-reader.gz",
+    "compiler-inputs.tar.gz"
+  ],
+  "scope": "effect-free callback only; native file argument revokes object view before ELOOP; no supervisor action",
+  "report": "python3 -m runtime.measurement RAW/trials-resolved RAW/direct RAW --kind file-direct-fault --out OUT",
+  "scratch_cap_gib": 40,
+  "protected": false
+}

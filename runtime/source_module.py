@@ -16,7 +16,7 @@ def compile_units(*,build,recipe,units,work,out,run):
  return sources,effects
 
 
-def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_tp/rt_callback_load',prefix_name='callback'):
+def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_tp/rt_callback_load',prefix_name='callback',native_file_input=False):
  """Use LLVM extraction and the shared load driver; stock admission is later.
 
  This direct LLVM path retains the declared C ABI. Unsupported instructions,
@@ -30,7 +30,7 @@ def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_
   optimized=prefix.with_suffix('.optimized.bc');load=prefix.with_suffix('.load.bc');obj=prefix.with_suffix('.o')
   run(prefix.name+'-extract',['llvm-extract-18','--func='+root,source,'-o',selected])
   run(prefix.name+'-optimize',['opt-18','-passes=default<O2>',selected,'-o',optimized])
-  run(prefix.name+'-driver',[driver,'--input',optimized,'--entry',root,'--entry-section',entry_section,'--zero-unused-inputs','--native-export-names','--btf',btf,'--out',load])
+  run(prefix.name+'-driver',[driver,'--input',optimized,'--entry',root,'--entry-section',entry_section,'--zero-unused-inputs','--native-export-names','--btf',btf,'--out',load,*(['--native-file-input'] if native_file_input else [])])
   names=run(prefix.name+'-names',[driver,'--input',load,'--source-names','--out','/dev/null'])
   compiled=dict(line.split('\t') for line in names.decode().splitlines())[root]
   run(prefix.name+'-object',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',load,'-o',obj])

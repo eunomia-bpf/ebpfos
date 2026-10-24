@@ -661,6 +661,72 @@ def report_file_loop_fault(raw,direct,binding,controls,out):
  table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
  return dict(result,direct_rejected=True,old_binding_refused=True,compiler_guard_fault_rollback='supervised effect-free callback only')
 
+def report_file_direct_fault(raw,direct,controls,out):
+ """Handled application failures must recover before any supervisor action."""
+ admission=report_object_link(raw/'run',out);boot=raw/'run/object-link'
+ def read(name):return gzip.decompress((boot/(name+'.gz')).read_bytes()).decode()
+ commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ replies=[json.loads(line) for line in read('object-session.jsonl').splitlines()]
+ trials=[(c,r) for c,r in zip(commands,replies) if c.get('argv',[None,None])[1:2]==['handled']]
+ assert admission['verified_publications']==len(trials)==2 and admission['refused_batches']==2
+ assert all(c['op']!='revoke' for c in commands) and not any(r.get('binding_revoked') for r in replies)
+ records=[]
+ def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ refused={r.get('name'):r for r in replies if r['op']=='prepare' and r['errno']}
+ assert refused['write']['errno']==-91 and refused['write']['reason']=='source_effects_differ'
+ assert refused['missing-program']['errno']==-2
+ add('source_write_refused',-91,'errno','added file field write; shared U source-effects comparison; zero publication')
+ add('missing_program_refused',-2,'errno','no replacement program; zero publication')
+ for command,reply in trials:
+  assert reply['errno']==0 and reply['children_drained'] and command['rollback_on_failure']
+  app,tag=command['argv'][2:4];samples=list(csv.DictReader(io.StringIO(read(tag+'.csv'))))
+  assert len(samples)==2
+  for i,sample in enumerate(samples):
+   assert sample['app']==app and sample['tag']==tag and int(sample['attempt'])==i
+   assert int(sample['exit_status'])==(0 if i else 1) and int(sample['end_ns'])>int(sample['begin_ns'])
+   assert all(int(sample[key])==expected for key,expected in [('same_file_result',1),('same_file_errno',0),('other_file_result',1),('other_file_errno',0)])
+   add('application_retry_ns' if i else 'guarded_application_failure_ns',int(sample['end_ns'])-int(sample['begin_ns']),'ns',tag)
+  assert 'Too many levels of symbolic links' in read(tag+'.fault.stderr')
+  if app=='dd':assert '8192+0 records out' in read(tag+'.retry.stderr')
+  opened=list(csv.DictReader(io.StringIO(read(tag+'.opens.csv'))));assert len(opened)==1
+  opened=opened[0];assert int(opened['opens'])>0 and [int(opened[k]) for k in ['null_result','null_errno','zero_result','zero_errno']]==[1,0,1,0]
+  add('concurrent_selected_opens',opened['opens'],'opens',tag+'; same revoked view; final writes global')
+  stale=[r for c,r in zip(commands,replies) if c.get('view')==tag and c.get('expect_errno')==-130]
+  assert len(stale)==1 and stale[0]['errno']==-130
+ held=list(csv.DictReader(io.StringIO(read('held-probes.csv'))));assert len(held)==2
+ assert all(r['phase']=='after' and r['result']=='1' and r['errno']=='0' for r in held)
+ peers=list(csv.DictReader(io.StringIO(read('peer.csv'))));assert peers and all(r['exit_status']=='0' and r['probe_result']=='1' and r['probe_errno']=='0' for r in peers)
+ assert int(peers[0]['begin_ns'])<int(held[0]['begin_ns']) and int(peers[-1]['end_ns'])>int(held[-1]['end_ns'])
+ status=[r for r in replies if r['op']=='status'];assert [r['programs_alive'] for r in status]==[1,0]
+ denied=list(csv.DictReader(io.StringIO(read('denied.csv'))));assert denied==[dict(load_errno='-13',sys_boot_removed='1')]
+ assert 'destructive kfunc calls require CAP_SYS_BOOT' in read('denied-verifier.log')
+ old=direct/'run/object-link';rows=[json.loads(line) for line in gzip.decompress((old/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ assert rows[-1]['errno']==-22 and rows[-1]['kernel_publications']==0
+ assert b'infinite loop detected' in gzip.decompress((old/'verifier-2-0.log.gz').read_bytes())
+ add('unguarded_loop_refused',-22,'errno','stock infinite-loop rejection before compiler check; zero publication')
+ check=gzip.decompress((raw/'callback-loop-check.log.gz').read_bytes());assert b'edges=1' in check and b'compiler_kfunc_imports calls=1' in check
+ for name in ['task','callback','file']:
+  tests=list(csv.DictReader((controls/(name+'-controls/results.csv')).open()));assert len(tests)==16 and all(t['passed']=='1' for t in tests)
+  add(name+'_scope_controls',len(tests),'controls','effect-free failure exits; no source memory/calls; ordinary modes preserved')
+ context=list(csv.DictReader((controls/'context-controls/results.csv').open()))
+ assert len(context)==10 and all(t['accepted']==t['expected'] for t in context)
+ add('native_context_controls',len(context),'controls','exact resolved core address or retained far BTF ID; other calls refused')
+ for row in replies:
+  if row['op']=='prepare' and not row['errno']:
+   log=read('verifier-'+str(row['step'])+'-0.log');assert "('write_null') is safe for any args that match its prototype" in log
+   processed=re.search(r'processed (\d+) insns \(limit (\d+)\)',log);assert processed and int(processed[2])==1000000
+   add('verifier_processed',processed[1],'instructions',row['name'])
+ add('handled_faults_recovered',2,'files','same null file and its peer-held reference; no supervisor revocation')
+ add('other_operations_table_recovered',1,'tables','dd holds zero file before the null-file fault; gzip races zero-table creation/removal')
+ add('global_peer_jobs',len(peers),'jobs','native dd; fixed 32 MiB; successful exits')
+ add('supervisor_revocations',0,'calls','outer jobs return success despite handled child failures')
+ add('program_id_after_view_close',1,'program','held file retains code after fault and controller close')
+ add('program_id_after_last_file_close',0,'program','ID absence after peer drains; no physical page reclamation claim')
+ add('destructive_load_refused',-13,'errno','CAP_SYS_BOOT removed only during load; no publication')
+ add('stock_verifier_instruction_limit',1000000,'instructions','unchanged')
+ table(out,'results',records)
+ return dict(handled_faults=2,same_file_recoveries=2,peer_jobs=len(peers),supervisor_revocations=0,scope_controls=48,context_controls=10)
+
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
  from runtime.compatibility import compare
@@ -921,7 +987,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='file-direct-fault':
+  if len(a.raw)!=3:p.error('file-direct-fault requires trials, direct rejection and controls root')
+  print(json.dumps(report_file_direct_fault(*a.raw,a.out)));return
  if a.kind=='file-loop-fault':
   if len(a.raw)!=4:p.error('file-loop-fault requires trials, direct rejection, old binding refusal and callback controls')
   print(json.dumps(report_file_loop_fault(*a.raw,a.out)));return

@@ -31,6 +31,8 @@ struct CheckedCompileScope : llvm::PassInfoMixin<CheckedCompileScope> {
       module.eraseNamedMetadata(previous);
     if(auto *previous=module.getNamedMetadata("ebpfos.checked.callback_fault_functions"))
       module.eraseNamedMetadata(previous);
+    if(auto *previous=module.getNamedMetadata("ebpfos.checked.file_fault_functions"))
+      module.eraseNamedMetadata(previous);
     if(auto *previous=module.getNamedMetadata("ebpfos.checked.functions"))
       module.eraseNamedMetadata(previous);
     auto *scope=module.getOrInsertNamedMetadata("ebpfos.checked.functions");
@@ -59,12 +61,21 @@ inline bool checkedCallbackFaultFunction(const llvm::Function &function) {
       if(name->getString()==function.getName())return true;
   return false;
 }
+inline bool checkedFileFaultFunction(const llvm::Function &function) {
+  auto *scope=function.getParent()->getNamedMetadata("ebpfos.checked.file_fault_functions");
+  if(!scope)return false;
+  for(auto *entry:scope->operands())for(const auto &operand:entry->operands())
+    if(auto *name=llvm::dyn_cast<llvm::MDString>(operand.get()))
+      if(name->getString()==function.getName())return true;
+  return false;
+}
 struct CheckedTaskFaultScope : llvm::PassInfoMixin<CheckedTaskFaultScope> {
   std::string changedName;
   // A callback returns the error to its ordinary caller. A supervising
   // runtime owns revocation; this mode never revokes the calling task.
   bool callback;
-  explicit CheckedTaskFaultScope(llvm::StringRef value,bool callback=false):changedName(value.str()),callback(callback) {}
+  bool file;
+  explicit CheckedTaskFaultScope(llvm::StringRef value,bool callback=false,bool file=false):changedName(value.str()),callback(callback),file(file) {}
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
     auto *function=module.getFunction(changedName);
@@ -77,8 +88,11 @@ struct CheckedTaskFaultScope : llvm::PassInfoMixin<CheckedTaskFaultScope> {
           isa<CallBase>(instruction) || isa<AllocaInst>(instruction))
         report_fatal_error("task fault scope cannot abandon source memory or call effects");
     }
+    if(file && (function->arg_empty() || !function->getArg(0)->getType()->isPointerTy() ||
+        function->getArg(0)->getType()->getPointerAddressSpace()))
+      report_fatal_error("file fault scope requires a native file pointer as argument zero");
     CheckedCompileScope(changedName).run(module,analyses);
-    module.getOrInsertNamedMetadata(callback ? "ebpfos.checked.callback_fault_functions" :
+    module.getOrInsertNamedMetadata(file ? "ebpfos.checked.file_fault_functions" : callback ? "ebpfos.checked.callback_fault_functions" :
         "ebpfos.checked.task_fault_functions")->addOperand(
       MDNode::get(module.getContext(),MDString::get(module.getContext(),changedName)));
     return PreservedAnalyses::none();
