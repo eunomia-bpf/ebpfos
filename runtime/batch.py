@@ -46,7 +46,7 @@ def build_runtime(snapshots, inputs, work, out):
         inputs={name:str(path)for name,path in arguments.items()})).encode())
  return runtime/'controller',runtime/'function_entries.bpf.o'
 
-def named_launch(commands, observed=False, background=False):
+def named_launch(commands, observed=False, background=False, timed=False):
  """Drive the public resident interface; publication stays in RT's service."""
  launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'
  if background:
@@ -56,6 +56,7 @@ def named_launch(commands, observed=False, background=False):
  if commands:
   launch+='if [ "$initial" -eq 0 ]; then\nmkfifo /tmp/requests /tmp/replies\nexec 3<> /tmp/requests 4<> /tmp/replies\n'
   environment='RT_LINK_COUNT_PLAN=/sample-plan.json RT_LINK_COUNT_OBJECT=/sample-observer.o 'if observed else''
+  if observed and timed:environment+='RT_LINK_SAMPLE_TIMING=1 '
   launch+=environment+'/bin/busybox taskset -c 0 /controller /snapshot0.json /manager.o commands - /output < /tmp/requests > /tmp/replies 2> /output/controller.log 3>&- 4>&- &\nserver=$!\nphase=0\n'
   launch+='while IFS= read -r command; do\n printf "%s\\n" "$command" >&3\n IFS= read -r reply <&4 || break\n printf "%s\\n" "$reply" >> /output/command-replies.jsonl\n phase=$((phase + 1))\n run_workload "$phase" || break\ndone < /commands.jsonl\n'
   launch+='exec 3>&-\nwait "$server"\necho $? > /output/controller.rc\nexec 4>&-\nelse\necho 0 > /output/controller.rc\nfi\n'
@@ -118,7 +119,6 @@ def main():
  if a.background_workload and a.interface!='named':p.error('--background-workload requires --interface named')
  if a.interface=='named':
   if a.arm and a.arm!=['native','compiled']:p.error('named differential replay requires native then compiled arms')
-  if a.sample_size and not a.count_only:p.error('named observations currently support --count-only')
  if a.sample_size and not a.build_inputs:p.error('sampled run requires build-inputs')
  if a.count_only and not a.sample_size:p.error('--count-only requires a nonempty automatic sample selection')
  if bool(a.build_inputs)==bool(a.controller or a.manager) or (not a.build_inputs and not(a.controller and a.manager)):
@@ -222,7 +222,7 @@ def main():
   packed(o/'named-commands.jsonl.gz',command_file.read_bytes())
   def run_arm(arm):
    selected=commands if arm=='compiled'else[]
-   launch=named_launch(bool(selected),a.sample_size>0,bool(a.background_workload))
+   launch=named_launch(bool(selected),a.sample_size>0,bool(a.background_workload),not a.count_only)
    packed(o/(arm+'-launch.sh.gz'),launch.encode())
    try:
     guest(w,o,(a.native_image if arm=='native'else a.image).resolve(),files,launch,arm,memory_mib=a.guest_memory_mib,retire_staging=a.retire_staging)

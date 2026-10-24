@@ -248,7 +248,8 @@ public:
   journal<<"step,transport_rc,result,active_version,descriptor,recovery\n";patches<<"phase,module,function,version,trace_address,word0,word1,target,matched,dump_prefix\n";
  }
  bool observe(){auto *plan=getenv("RT_LINK_COUNT_PLAN"),*object=getenv("RT_LINK_COUNT_OBJECT");if(!plan&&!object)return true;if(!plan||!object)return false;
-  std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(plan,object,true,output);return observing;}
+  auto *timing=getenv("RT_LINK_SAMPLE_TIMING");
+  std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(plan,object,!(timing&&std::string(timing)=="1"),output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
   if(command.getString("op")=="exec"&&command.get("rollback_on_failure"))return llvm::json::Object{{"op","exec"},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes,retired;unsigned detached=0;int error=0,recovery=0;bool refused=false;

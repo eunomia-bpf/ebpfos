@@ -3,6 +3,12 @@ import gzip,subprocess,tempfile,unittest,os,signal
 from pathlib import Path
 from runtime.batch import named_launch,check_named
 class BackgroundWorkload(unittest.TestCase):
+ def test_timing_is_explicit_and_uses_the_same_named_controller(self):
+  counted=named_launch(True,observed=True)
+  timed=named_launch(True,observed=True,timed=True)
+  self.assertNotIn('RT_LINK_SAMPLE_TIMING',counted)
+  self.assertEqual(timed,counted.replace('RT_LINK_COUNT_OBJECT=/sample-observer.o ',
+      'RT_LINK_COUNT_OBJECT=/sample-observer.o RT_LINK_SAMPLE_TIMING=1 '))
  def run_guest_shell_on_host(self,background):
   temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup);root=Path(temporary.name);out=root/'native';out.mkdir();tmp=root/'tmp';tmp.mkdir();work=root/'workload';work.write_text('echo native-output\n');bg=root/'background';bg.write_text(background.replace('/tmp',str(tmp)))
   script=named_launch(False,background=True)
