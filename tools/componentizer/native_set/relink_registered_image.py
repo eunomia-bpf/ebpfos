@@ -18,6 +18,30 @@ import shutil
 LINK_OBJECTS = ("init/version-timestamp.o",)
 
 
+def configured_objtool_command(base, obj):
+    """Keep the actual configured unwind, IBT and validation options."""
+    recipe = Path(base)/'.vmlinux.o.cmd'
+    line = recipe.read_text().splitlines()[0].split(':=', 1)[1]
+    lexer = shlex.shlex(line, posix=True, punctuation_chars=';&|')
+    lexer.whitespace_split = True
+    lexer.commenters = ''
+    commands = [[]]
+    for word in lexer:
+        if word == ';':
+            commands.append([])
+        elif word in ['&&', '||', '&', '|']:
+            raise ValueError('unsupported conditional native link recipe')
+        else:
+            commands[-1].append(word)
+    stages = [words for words in commands if words and Path(words[0]).name == 'objtool']
+    if len(stages) != 1 or not stages[0][-1].endswith('.o'):
+        raise ValueError('native relink requires one saved final objtool stage')
+    command = stages[0][:-1]
+    if not Path(command[0]).is_absolute():
+        command[0] = str(Path(base)/command[0])
+    return [*command, str(obj)]
+
+
 def capture_storage_declarations(flags, source, output, run):
     """Recover extern types from the configured C headers, without linking them.
 
@@ -419,8 +443,7 @@ def main():
                          "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",
                          "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
                          "--start-group", "--end-group"])
-        run("objtool", [base / "tools/objtool/objtool", "--hacks=jump_label", "--hacks=noinstr",
-                        "--ibt", "--mcount", "--mnop", "--static-call", "--uaccess", "--link", "vmlinux.o"])
+        run("objtool", configured_objtool_command(base, "vmlinux.o"))
     flags = {}
     for mode, path in (("c", "kernel/ebpfos/.native_set.o.cmd"), ("asm", "arch/x86/kernel/.head_64.o.cmd")):
         command = dependencies(saved(path))

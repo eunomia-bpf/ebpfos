@@ -6,6 +6,12 @@ from pathlib import Path
 
 def main(arguments=None):
  arguments=list(sys.argv[1:] if arguments is None else arguments)
+ if arguments[:1]==['linux-units']:
+  parser=argparse.ArgumentParser(description='Check native Linux inline units and source generations in KVM')
+  parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
+  parser.add_argument('--large-csv',type=Path)
+  parser.add_argument('--task-csv',type=Path)
+  args=parser.parse_args(arguments[1:]);return linux_units_report(args.raw,args.csv,args.large_csv,args.task_csv)
  if arguments[:1]==['units']:
   parser=argparse.ArgumentParser(description='Check complete native source-unit transactions in KVM')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
@@ -87,6 +93,101 @@ def main(arguments=None):
  with a.csv.open('w') as stream:
   writer=csv.writer(stream,lineterminator='\n');writer.writerow(['metric','value','unit','scope']);writer.writerows(result)
  print(json.dumps(dict(calls=calls_total,cost_p50={g:statistics.median(v) for g,v in costs.items()},switch_p50_ns=statistics.median(times),retirement_attempts=len(retired))))
+
+def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None):
+ root=Path(raw_directory)
+ def raw(name):return gzip.decompress((root/'native-link'/(name+'.gz')).read_bytes()).decode()
+ assert raw('controller.rc').strip()=='0'
+ assert raw('clock-before').strip()==raw('clock-after').strip()=='tsc'
+ operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
+ checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
+ plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
+ assert plan['functions']==['lcm'] and plan['symbols']==['lcm','lcm_not_zero']
+ baseline={r['function']:r['actual'] for r in checks if int(r['round'])==-1}
+ assert set(baseline)==set(plan['symbols'])
+ for row in checks:
+  assert int(row['matched'])==1
+  if not int(row['generation']):assert row['actual']==baseline[row['function']]
+  else:
+   code=bytes.fromhex(row['actual']);assert code[0]==0xe9
+   assert int(row['site'],16)+5+int.from_bytes(code[1:],'little',signed=True)==int(row['expected_target'],16)
+ assert [int(r['result']) for r in operations if r['step']=='unit-atomic-preflight']==[0]
+ appended=[int(r['result']) for r in operations if r['step'].startswith('append-')]
+ assert appended==[3,4,5]
+ switches=[r for r in operations if r['step'].startswith(('switch-','generation-','scale-module','restore-before'))]
+ assert all(int(r['result'])==0 for r in switches)
+ assert [int(r['result']) for r in operations if r['step']=='invalid-module-final-member']==[-91]
+ assert [int(r['result']) for r in operations if r['step']=='partial-module-unit']==[-22]
+ assert [int(r['result']) for r in operations if r['step']=='retire-active']==[-16]
+ assert all(int(r['result'])==-116 for r in operations if r['step'] in ['retired-id','retired-source-id'])
+ unloads=[r for r in operations if r['step'].startswith('unload-')]
+ assert len(unloads)==4 and all(int(r['result'])==0 for r in unloads)
+ receipts=[json.loads(line) for line in raw('workloads.jsonl').splitlines()]
+ generations=[0]+[int(r['to']) for r in operations if r['step'].startswith(('switch-','generation-'))]
+ assert len(receipts)==len(generations) and all(not r.get('errno') for r in receipts)
+ costs=defaultdict(list);cases=0;calls=0
+ for window,generation in enumerate(generations):
+  observed=0
+  for fields in csv.reader(io.StringIO(raw('workload'+str(window)+'.stdout'))):
+   if fields[0]=='case':
+    a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
+    assert actual==expected and nonzero==(expected or b or a)
+    cases+=1
+   else:
+    assert fields[0]=='cost' and fields[1] in ['lcm','lcm_not_zero']
+    sample,count,ns,total=map(int,fields[2:]);assert count==65536 and total==(24+generation)*count and ns>0
+    costs[(fields[1],generation)].append(ns/count);observed+=1;calls+=count
+  assert observed==32
+ assert set(generations)=={0,1,2,3,4,5}
+ native=root.parent/'native/native-source'
+ def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
+ assert native_raw('controller.rc').strip()=='0'
+ assert native_raw('clock-before').strip()==native_raw('clock-after').strip()=='tsc'
+ references=defaultdict(list);native_cases=0
+ for fields in csv.reader(io.StringIO(native_raw('native-source.csv'))):
+  if fields[0]=='case':
+   a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
+   assert actual==expected and nonzero==(expected or b or a);native_cases+=1
+  else:
+   assert fields[0]=='cost' and fields[1] in ['lcm','lcm_not_zero']
+   sample,count,ns,total=map(int,fields[2:]);assert count==65536 and total==24*count and ns>0
+   references[fields[1]].append(ns/count)
+ assert native_cases==8 and all(len(references[name])==16 for name in ['lcm','lcm_not_zero'])
+ rows=[]
+ def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])
+ add('canonical_image_functions',20965,'functions','fixed denominator; current test is a two-entry cut')
+ add('native_originals_relinked',len(baseline),'functions','lcm and lcm_not_zero; actual Linux source, not fixture entries')
+ add('whole_image_relinkable','','functions','unmeasured outside this executed source unit')
+ add('changed_source_functions',1,'functions','lcm source expression; caller containing its inline copy rebuilt automatically')
+ add('native_source_generations',5,'generations','source changes compiled by saved Kbuild recipe; trusted ordinary modules')
+ add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
+ add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
+ add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
+ add('behavior_cases',cases,'cases','independent arithmetic oracle covers both original entries and all generations')
+ add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
+ initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
+ add('unit_switch_p50',statistics.median(initial),'ns','two original Linux entries; atomic source-unit publication and restoration')
+ for mode in [0,1]:
+  values=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step']=='scale-module' and int(r['extra_stop_machine'])==mode]
+  assert len(values)==48
+  label='with_extra_stop_machine' if mode else 'without_extra_stop_machine'
+  add('unit_switch_p50_'+label,statistics.median(values),'ns','same two Linux entries; alternating control order')
+ for (name,generation),values in sorted(costs.items()):
+  add(name+'_call_p50_generation_'+str(generation),statistics.median(values),'ns/call','median native batch mean; probe indirect call and loop included; generation zero has reserved entry space')
+ for name,values in sorted(references.items()):
+  add(name+'_unmodified_native_reference',statistics.median(values),'ns/call','separate original-source boot before entry reservation; same native probe; not isolated branch cost')
+ if large_csv:
+  for row in csv.DictReader(Path(large_csv).open()):
+   if row['metric'] in ['transaction_functions','journal_switches','switch_p50','switch_max','call_p50_generation_0','call_p50_generation_1','call_p50_generation_2']:
+    add('prior_large_fixture_'+row['metric'],row['value'],row['unit'],'separate earlier 1024-entry fixture: '+row['scope'])
+ if task_csv:
+  for row in csv.DictReader(Path(task_csv).open()):
+   if row['metric'] in ['automatic_task_revocations','retired_program_ids','held_module_unload_errno','module_unload_attempts']:
+    add('task_retirement_regression_'+row['metric'],row['value'],row['unit'],'separate RT task-view regression on the corrected image: '+row['scope'])
+ with Path(csv_path).open('w') as stream:
+  writer=csv.writer(stream,lineterminator='\n');writer.writerow(['metric','value','unit','scope']);writer.writerows(rows)
+ print(json.dumps(dict(originals=len(baseline),generations=appended,cases=cases,calls=calls,switch_p50_ns=statistics.median(initial),cost_p50_ns={str(k):statistics.median(v) for k,v in costs.items()})))
+
 
 def units_report(raw_directory,refusal_directory,csv_path,host_controls):
  """Source-unit preflight plus real publication, rollback and native call cost."""

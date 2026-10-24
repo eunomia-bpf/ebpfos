@@ -1,0 +1,39 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a two-entry cut
+native_originals_relinked,2,functions,"lcm and lcm_not_zero; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,lcm source expression; caller containing its inline copy rebuilt automatically
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,240,entries,direct JMP targets and exact original restorations
+behavior_cases,184,cases,independent arithmetic oracle covers both original entries and all generations
+benchmark_calls,48234496,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,483380.5,ns,two original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,529111.0,ns,same two Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,2054899.5,ns,same two Linux entries; alternating control order
+lcm_call_p50_generation_0,5.0809173583984375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_1,5.186576843261719,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_2,5.263938903808594,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_3,5.08990478515625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_4,5.1974945068359375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_5,5.159187316894531,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_0,5.313606262207031,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_1,4.964935302734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_2,4.937858581542969,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_3,4.8539276123046875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_4,4.9087066650390625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_5,4.8684234619140625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_unmodified_native_reference,5.127227783203125,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+lcm_not_zero_unmodified_native_reference,5.124397277832031,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_large_fixture_transaction_functions,1024,functions,separate earlier 1024-entry fixture: native fixture; complete computed entry union
+prior_large_fixture_journal_switches,48,transactions,separate earlier 1024-entry fixture: all atomic; final original bytes restored
+prior_large_fixture_switch_p50,1290918.0,ns,"separate earlier 1024-entry fixture: kernel elapsed; stock batched text update, no extra stop_machine"
+prior_large_fixture_switch_max,1588518,ns,separate earlier 1024-entry fixture: observed sample maximum
+prior_large_fixture_call_p50_generation_0,11.995124816894531,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_1,13.418376922607422,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_2,13.467493057250977,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+task_retirement_regression_automatic_task_revocations,1,operations,separate RT task-view regression on the corrected image: unprivileged child returns ERANGE; next syscall uses native original without a control request
+task_retirement_regression_retired_program_ids,2,programs,separate RT task-view regression on the corrected image: controller FDs close while faulted child retains a frame; IDs disappear after return and grace/stack audit
+task_retirement_regression_held_module_unload_errno,-11,errno,separate RT task-view regression on the corrected image: real EWOULDBLOCK within faulted invocation after controller retirement
+task_retirement_regression_module_unload_attempts,5,attempts,separate RT task-view regression on the corrected image: all attempts retained; final ordinary delete_module succeeds

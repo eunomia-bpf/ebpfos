@@ -127,10 +127,11 @@ def main(arguments=None):
     # moved; a stale .mod.o can have the same size with different member offsets.
     for name in ['bootstrap.o', a.module+'.mod.o', a.module+'.o']:
         (out/name).unlink(missing_ok=True)
-    run('module', ['make', '-s', '-C', source_tree, 'O='+str(build), 'LLVM=-18', 'PAHOLE='+a.pahole, 'M='+str(out), 'modules'])
+    pahole = str(Path(a.pahole).resolve()) if '/' in a.pahole else a.pahole
+    run('module', ['make', '-s', '-C', source_tree, 'O='+str(build), 'LLVM=-18', 'PAHOLE='+pahole, 'M='+str(out), 'modules'])
     (out/'versions.json').write_text(json.dumps(dict(module=a.module, versions=receipts, scope='external fixed C ABI roots; exported imports; selected bodies only'), indent=2)+'\n')
-    if len(receipts)>=2:
-        (out/'functions.tsv').write_text(''.join(first['source']+'\t'+first['target']+'\t'+second['target']+'\n' for first,second in zip(receipts[0]['entries'],receipts[1]['entries'])))
+    second = receipts[1] if len(receipts)>=2 else receipts[0]
+    (out/'functions.tsv').write_text(''.join(first['source']+'\t'+first['target']+'\t'+other['target']+'\n' for first,other in zip(receipts[0]['entries'],second['entries'])))
     print(json.dumps(dict(module=str(out/(a.module+'.ko')), versions=len(receipts), functions=len(receipts[0]['entries']), trust='native module')))
 
 

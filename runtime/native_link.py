@@ -19,8 +19,10 @@ def main(arguments=None):
     parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
     parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
     parser.add_argument('--rounds', type=int, default=4)
+    parser.add_argument('--timeout-seconds', type=int, default=1800)
     parser.add_argument('--units', type=Path, help='Require the complete computed source unit before loading native code')
     parser.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
+    parser.add_argument('--controller-source', type=Path, help='Optional frozen C++ controller source for replay in a shared checkout')
     parser.add_argument('--mode', choices=['protected','native-comparison'], default='protected',
                         help='native-comparison is a trusted-code diagnostic; native bodies have no changed-function verifier guarantee')
     args = parser.parse_args(arguments)
@@ -28,6 +30,8 @@ def main(arguments=None):
         parser.error('native replacement bodies have no verifier proof; use verified process binding, or --mode native-comparison for diagnostics')
     if args.rounds < 1:
         parser.error('positive switch rounds required')
+    if args.timeout_seconds < 1:
+        parser.error('positive guest timeout required')
     if bool(args.units) != bool(args.functions):
         parser.error('--units and --functions must be supplied together')
     rows = [line for line in args.manifest.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')]
@@ -71,7 +75,8 @@ def main(arguments=None):
         *includes, '-I/usr/include/x86_64-linux-gnu', '-c', ROOT/'runtime/host/native_entries.bpf.c', '-o', work/'manager.o'])
     libraries = shlex.split(subprocess.check_output(['llvm-config-18', '--link-static', '--ldflags', '--system-libs', '--libs', 'support'], text=True))
     run('native-controller-build', ['clang++-18', '-static', '-O2', '-std=c++17', define,
-        *includes, '-I/usr/lib/llvm-18/include', ROOT/'runtime/host/native_link.cpp', args.libbpf.resolve(),
+        *includes, '-I/usr/lib/llvm-18/include', '-I'+str(ROOT/'runtime/host'),
+        args.controller_source.resolve() if args.controller_source else ROOT/'runtime/host/native_link.cpp', args.libbpf.resolve(),
         *libraries, '-lelf', '-lz', '-lzstd', '-o', work/'controller'])
     files = dict(controller=work/'controller', **{'manager.o':work/'manager.o',
         'manifest.tsv':args.manifest.resolve(), 'workload':args.workload.resolve()})
@@ -99,7 +104,8 @@ def main(arguments=None):
               (' /'+shlex.quote(args.initial_module.name) if args.initial_module else ' -')+' > /output/controller.log 2>&1\n'
               'echo $? > /output/controller.rc\n')
     (out/'launch.sh.gz').write_bytes(gzip.compress(launch.encode()))
-    guest(work, out, args.image.resolve(), files, launch, 'native-link', memory_mib=2048)
+    guest(work, out, args.image.resolve(), files, launch, 'native-link', memory_mib=2048,
+          timeout_seconds=args.timeout_seconds)
     rc = int(gzip.decompress((out/'native-link/controller.rc.gz').read_bytes()))
     if rc:
         raise RuntimeError('native link controller failed: '+str(rc)+'; retain raw output')

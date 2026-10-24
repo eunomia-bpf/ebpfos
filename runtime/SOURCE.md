@@ -15,6 +15,13 @@ Multi-entry source modules require atomic publication; legacy ftrace units
 refuse before switching. The inventory still records preparation, with private
 ABIs, imports and missing patch sites as remaining linking limits.
 
+`image --entry-units units.json.gz --entry-functions changed.txt` expands
+that same source selection before reserving entry space, including containers
+with missing patch sites. Discarded text still refuses. `check-native-unit`
+exercises Linux's `lcm` and its inline caller through source-built native
+generations, atomic publication, rollback and retirement; it uses ordinary
+Kbuild module checks, including the configured final objtool pass.
+
 Configured unmodified C sources can use the same command. A row supplies
 `source: "/configured/source/fs/read_write.c"`, `source_build` (the matching
 Kbuild directory), and `source_command: "fs/.read_write.o.cmd"`; pass

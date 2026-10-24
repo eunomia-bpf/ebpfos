@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Ordinary module callers of the original Linux entries, with no link policy. */
+#include <linux/module.h>
+#include <linux/lcm.h>
+#include <linux/proc_fs.h>
+#include <linux/seq_file.h>
+#include <linux/timekeeping.h>
+
+/* The source declares both functions const. Volatile pointers keep actual
+ * calls in the measured loops instead of hoisting one pure call out of each. */
+static unsigned long (*volatile call_lcm)(unsigned long,unsigned long)=lcm;
+static unsigned long (*volatile call_nonzero)(unsigned long,unsigned long)=lcm_not_zero;
+
+static int show(struct seq_file *file, void *unused)
+{
+ static const unsigned long inputs[][2] = {
+  {0,0},{0,9},{9,0},{6,8},{21,14},{1000,64},{17,19},{65535,51}
+ };
+ unsigned int i, sample;
+ for (i=0;i<ARRAY_SIZE(inputs);++i) {
+  unsigned long a=inputs[i][0], b=inputs[i][1];
+  seq_printf(file,"case,%lu,%lu,%lu,%lu\n",a,b,lcm(a,b),lcm_not_zero(a,b));
+ }
+ for (sample=0;sample<16;++sample) {
+  unsigned long sum=0;
+  unsigned int call;
+  u64 begin=ktime_get_ns(), elapsed;
+  for (call=0;call<65536;++call) sum+=call_lcm(6,8);
+  elapsed=ktime_get_ns()-begin;
+  seq_printf(file,"cost,lcm,%u,65536,%llu,%lu\n",sample,elapsed,sum);
+  sum=0;begin=ktime_get_ns();
+  for (call=0;call<65536;++call) sum+=call_nonzero(6,8);
+  elapsed=ktime_get_ns()-begin;
+  seq_printf(file,"cost,lcm_not_zero,%u,65536,%llu,%lu\n",sample,elapsed,sum);
+ }
+ return 0;
+}
+static int start(void)
+{return proc_create_single("rt_native_unit",0400,NULL,show)?0:-ENOMEM;}
+static void finish(void) {remove_proc_entry("rt_native_unit",NULL);}
+module_init(start);module_exit(finish);MODULE_LICENSE("GPL");

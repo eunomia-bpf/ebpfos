@@ -58,6 +58,7 @@ def main():
  p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
+ p.add_argument('--entry-units',type=Path,help='Computed source units; expand --entry-functions into every containing native entry before reservation')
  p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
@@ -65,7 +66,14 @@ def main():
  p.add_argument('--native-object',type=Path,action='append',default=[],help='Trusted native version object, linked by Linux alongside the retained image')
  p.add_argument('--kernel-revision',help='Rebuild a recorded committed kernel revision; defaults to HEAD')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
+ if a.entry_units and not a.entry_functions:p.error('--entry-units requires changed source functions in --entry-functions')
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
+ if a.entry_units:
+  from runtime.link_units import selection,write
+  entry_plan=selection(a.entry_units,a.entry_functions,reserve_entries=True)
+  write(o/'entry-unit-request.json.gz',entry_plan)
+  a.entry_functions=w/'entry-unit-functions'
+  a.entry_functions.write_text(''.join(name+'\n' for name in entry_plan['symbols']))
  archive=a.archive.resolve() if a.archive else base/'vmlinux.a'
  members=subprocess.check_output(['llvm-ar-18','t',archive],text=True).splitlines()
  missing=[s for s in members if not Path(s).is_file()]

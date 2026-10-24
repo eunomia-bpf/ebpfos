@@ -50,7 +50,7 @@ def units(inventory):
     return result
 
 
-def transaction(prepared, names):
+def transaction(prepared, names, *, reserve_entries=False):
     """Union complete source units before any binding is opened or modified."""
     by_name = {row['function']: row for row in prepared}
     requested = sorted(set(names))
@@ -60,22 +60,25 @@ def transaction(prepared, names):
         row = by_name.get(name)
         if row is None:
             refused.append(dict(function=name, reason='unknown_source_function'))
-        elif row['refusals']:
-            refused.extend(dict(function=name, **failure) for failure in row['refusals'])
         else:
-            symbols.update(row['symbols'])
+            failures = [failure for failure in row['refusals']
+                        if not (reserve_entries and failure['reason'] == 'missing_entry')]
+            if failures:
+                refused.extend(dict(function=name, **failure) for failure in failures)
+            else:
+                symbols.update(row['symbols'])
     # No partially prepared selection escapes to a caller on failure.
     return dict(functions=requested, symbols=[] if refused else sorted(symbols),
                 refusals=refused, status='blocked' if refused else 'prepared')
 
 
-def selection(units_path, functions_path):
+def selection(units_path, functions_path, *, reserve_entries=False):
     """Expand an explicit source change before compiling or loading its unit."""
     names = [line.strip() for line in Path(functions_path).read_text().splitlines()
              if line.strip() and not line.lstrip().startswith('#')]
     if not names:
         raise ValueError('empty source function selection')
-    plan = transaction(read(units_path), names)
+    plan = transaction(read(units_path), names, reserve_entries=reserve_entries)
     if plan['refusals']:
         raise ValueError('source link unit refused: ' + json.dumps(plan['refusals']))
     return plan

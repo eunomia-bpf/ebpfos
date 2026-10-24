@@ -1,0 +1,23 @@
+{
+  "functions": [
+    "lcm"
+  ],
+  "translation_unit": "lib/math/lcm.c",
+  "before": "return (a / gcd(a, b)) * b;",
+  "after": "return (a / gcd(a, b)) * b + {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-linux-unit-20261024",
+  "scope": "global trusted-native comparison; two actual Linux originals from the 20965-original denominator",
+  "final_run": "run03",
+  "native_reference": "run03/native",
+  "retirement_regression": "task-regression",
+  "image": "replay/bzImage.gz"
+}

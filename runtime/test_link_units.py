@@ -72,6 +72,25 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
         self.assertEqual(plan['symbols'], [])
         self.assertEqual(plan['refusals'], [dict(function='helper', symbol='second', reason='missing_entry')])
 
+    def test_missing_inline_container_can_request_complete_reservation(self):
+        inventory = json.loads(json.dumps(self.inventory))
+        for row in inventory['entries']:
+            if row['symbol'] == 'second':
+                row['entry_kind'] = 'missing_entry'
+        requested = transaction(units(inventory), ['helper'], reserve_entries=True)
+        self.assertEqual(requested['status'], 'prepared')
+        self.assertEqual(requested['symbols'], ['first', 'second'])
+        self.assertEqual(transaction(units(inventory), ['helper'])['symbols'], [])
+
+    def test_discarded_container_still_refuses_reservation(self):
+        inventory = json.loads(json.dumps(self.inventory))
+        for row in inventory['entries']:
+            if row['symbol'] == 'second':
+                row['entry_kind'] = 'discarded_text'
+        requested = transaction(units(inventory), ['helper', 'other'], reserve_entries=True)
+        self.assertEqual(requested['symbols'], [])
+        self.assertEqual(requested['refusals'], [dict(function='helper', symbol='second', reason='discarded_text')])
+
     def test_native_manifest_cannot_omit_an_inline_container(self):
         plan = transaction(self.prepared, ['helper'])
         with self.assertRaisesRegex(ValueError, 'second'):
