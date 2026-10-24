@@ -3,6 +3,7 @@
 #include "../btf_object_layout.h"
 #include "../btf_debug_types.h"
 #include "../debug_linkage.h"
+#include "native_array_shapes.h"
 #include <llvm/IR/DIBuilder.h>
 
 namespace component_link {
@@ -59,8 +60,14 @@ inline unsigned restoreNativePointees(llvm::Function &function,
         writer=count && lower && lower->isZero() && count->getValue()==extent;
       }
     }
-    if (!erased && !writer)continue;
     unsigned nativeId=btf_params(prototype)[index-1].type;
+    // The native and LLVM BTF producers can serialize equal fixed arrays as
+    // flattened or nested dimensions. Retain the logical source prototype;
+    // normalize only a fully matching physical object description.
+    bool arrays=!erased && !writer &&
+        ebpfos::objectParameterLayout(types,nativeId,current) &&
+        nativeArrayShapeMismatch(types,nativeId,current);
+    if (!erased && !writer && !arrays)continue;
     auto *pointer=types.image.type(types.image.strip(nativeId));
     auto *record=pointer && btf_is_ptr(pointer) ?
         types.image.type(types.image.strip(pointer->type)):nullptr;

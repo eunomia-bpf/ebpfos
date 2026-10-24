@@ -24,6 +24,15 @@ Compare storage size as well as subrange encoding. Test the zero-storage form al
 
 ## Nonempty array dimensions, 2026-10-14
 
+The [October 24 entry repair/CSV](../../experiments/p-asm-files/native-array-entry-20261024/analysis.md)
+finds the same representation difference in emitted entry BTF: xa_node.tags
+is flattened as three elements natively and emitted as 3×1 by LLVM. Matching
+the source layout was insufficient; the physical description must use the
+native array shape too. The compiler now imports that shape only after both
+complete source and physical layouts match, preserving source metadata and
+argument tags. One cold entry gains, with unchanged instructions and no new
+KVM admission or runtime link credit.
+
 The [SC storage check/CSV](../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
 finds canonical BTF type 2741 as 42 contiguous scalar elements, while LLVM
 retains `7 × 3 × 2` in both PMU cache-array fields. Comparing each dimension

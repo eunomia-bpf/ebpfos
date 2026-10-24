@@ -2,6 +2,8 @@
 #include "native_entry_pointees.h"
 #include <llvm/IR/IRBuilder.h>
 #include <llvm/IR/Verifier.h>
+#include <llvm/Bitcode/BitcodeWriter.h>
+#include <llvm/Support/FileSystem.h>
 #include <cassert>
 #include <fstream>
 #include <cstdio>
@@ -184,6 +186,101 @@ int main(int argc,char **argv) {
       if(auto *variable=dyn_cast<DILocalVariable>(node);variable&&variable->getArg()==1)
         assert(variable->getAnnotations().get()==parameter->getAnnotations().get());
     assert(!component_link::restoreNativePointees(*function,types));assert(!verifyModule(module,&errs()));++checks;
+  }
+  for(unsigned variant=0;variant<16;++variant) {
+    auto *image=btf__new_empty();int word=btf__add_int(image,"unsigned long",8,0);
+    int values=btf__add_array(image,word,word,variant==2?3:6);
+    if(variant==2)values=btf__add_array(image,word,values,2);
+    int object=btf__add_struct(image,"matrix",56);
+    assert(!btf__add_field(image,"values",values,0,0));
+    assert(!btf__add_field(image,"guard",word,384,0));
+    int pointer=btf__add_ptr(image,object),prototype=btf__add_func_proto(image,word);
+    assert(!btf__add_func_param(image,"input",pointer));
+    assert(btf__add_func(image,"matrix_entry",BTF_FUNC_GLOBAL,prototype)>0);
+    __u32 size=0;const void *raw=btf__raw_data(image,&size);
+    auto path=std::string(argv[1])+"/matrix-"+std::to_string(variant)+".btf";
+    {std::ofstream stream(path,std::ios::binary);stream.write((const char *)raw,size);}btf__free(image);
+    LLVMContext context;Module module("matrix-entry",context);module.setDataLayout("e-p:64:64");
+    module.setTargetTriple("bpfel");DIBuilder debug(module);auto *file=debug.createFile("matrix.c","/");
+    debug.createCompileUnit(dwarf::DW_LANG_C11,file,"array control",false,"",0);
+    auto *integer=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+    auto *leaf=variant==5 ? debug.createBasicType("long",64,dwarf::DW_ATE_signed):integer;
+    auto *count=ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),2));
+    Metadata *lower=variant==13 ? static_cast<Metadata *>(debug.createExpression({dwarf::DW_OP_constu,0})):
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),variant==12?1:0));
+    Metadata *stride=variant==14 ? ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),64)):nullptr;
+    auto *first=DISubrange::get(context,count,lower,nullptr,stride);
+    auto *last=debug.getOrCreateSubrange(0,variant==4?4:3);
+    DIType *array;
+    if(variant==0) {
+      auto *inner=debug.createArrayType(192,64,leaf,debug.getOrCreateArray({last}));
+      array=debug.createArrayType(384,64,inner,debug.getOrCreateArray({first}));
+    } else array=debug.createArrayType(variant==9?448:384,64,leaf,
+        debug.getOrCreateArray(variant==3 ? SmallVector<Metadata *,2>{debug.getOrCreateSubrange(0,6)}:
+            SmallVector<Metadata *,2>{first,last}));
+    auto *record=debug.createStructType(file,"matrix",file,1,448,64,DINode::FlagZero,nullptr,
+        debug.getOrCreateArray({}));
+    auto *field=debug.createMemberType(record,variant==10?"renamed":"values",file,1,384,64,0,DINode::FlagZero,array);
+    debug.replaceArrays(record,debug.getOrCreateArray({field,
+        debug.createMemberType(record,"guard",file,1,64,64,384,DINode::FlagZero,integer)}));
+    auto *physical=debug.createPointerType(record,64);
+    DIType *logical=physical;
+    if(variant==6)logical=debug.createPointerType(debug.createStructType(file,"other",file,1,448,64,
+        DINode::FlagZero,nullptr,debug.getOrCreateArray({field})),64);
+    auto *address=PointerType::get(context,variant==11?1:0);
+    auto *function=Function::Create(FunctionType::get(Type::getInt64Ty(context),{address},false),
+        GlobalValue::ExternalLinkage,"matrix_entry",module);
+    auto *scope=debug.createFunction(file,"matrix_entry","matrix_entry",file,1,
+        debug.createSubroutineType(debug.getOrCreateTypeArray({integer,physical})),1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+    function->setSubprogram(scope);
+    function->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{
+        debug.createSubroutineType(debug.getOrCreateTypeArray({integer,logical}))}));
+    SmallVector<Metadata *,3> tags;
+    auto tag=[&](StringRef text){tags.push_back(MDTuple::get(context,{
+        MDString::get(context,"btf_decl_tag"),MDString::get(context,text)}));};
+    tag(variant==7?"arg:trusted":"arg:untrusted");
+    if(variant==8 || variant==15)tag("arg:nonnull");
+    if(variant==15)tag("arg:nullable");
+    auto *parameter=debug.createParameterVariable(scope,"input",1,file,1,physical,true,
+        DINode::FlagZero,debug.getOrCreateArray(tags));
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+    auto *storage=StructType::get(context,{ArrayType::get(ArrayType::get(builder.getInt64Ty(),3),2),builder.getInt64Ty()});
+    auto *tail=builder.CreateInBoundsGEP(storage,function->getArg(0),
+        {builder.getInt32(0),builder.getInt32(0),builder.getInt32(1),builder.getInt32(2)});
+    auto *head=builder.CreateInBoundsGEP(storage,function->getArg(0),
+        {builder.getInt32(0),builder.getInt32(0),builder.getInt32(0),builder.getInt32(0)});
+    auto *next=builder.CreateAdd(builder.CreateLoad(builder.getInt64Ty(),tail),builder.getInt64(17));
+    builder.CreateStore(next,tail);
+    auto *identity=builder.CreateXor(builder.CreateLoad(builder.getInt64Ty(),head),next);
+    auto *ret=builder.CreateRet(identity);
+    debug.insertDbgValueIntrinsic(function->getArg(0),parameter,debug.createExpression(),
+        DILocation::get(context,1,0,scope),ret);debug.finalize();
+    auto attrs=function->getAttributes();auto *saved=function->getMetadata("ebpfos.source.value-abi");
+    unsigned before=function->getInstructionCount();ebpfos::ImageTypes types(path.c_str(),module.getDataLayout());
+    auto save=[&](const char *arm){if(variant!=1)return;std::error_code error;
+      raw_fd_ostream stream(std::string(argv[1])+"/matrix-body-"+arm+".bc",error,sys::fs::OF_None);
+      assert(!error);WriteBitcodeToFile(module,stream);};
+    save("before");
+    unsigned changed=component_link::restoreNativePointees(*function,types);
+    bool expected=variant==0 || variant==1 || variant==8;
+    if(changed!=unsigned(expected))std::fprintf(stderr,"matrix variant %u changed %u expected %u\n",variant,changed,unsigned(expected));
+    assert(changed==unsigned(expected));assert(function->getInstructionCount()==before);
+    assert(function->getAttributes()==attrs && function->getMetadata("ebpfos.source.value-abi")==saved);
+    assert(ret->getReturnValue()==identity && function->getArg(0)->getType()==address);
+    if(expected) {
+      auto *recovered=cast<DIDerivedType>(function->getSubprogram()->getType()->getTypeArray()[1]);
+      assert(ebpfos::objectParameterLayout(types,pointer,recovered));
+      assert(!component_link::nativeArrayShapeMismatch(types,pointer,recovered));
+      auto *matrix=cast<DICompositeType>(recovered->getBaseType());
+      auto *values=cast<DICompositeType>(cast<DIDerivedType>(matrix->getElements()[0])->getBaseType());
+      assert(values->getElements().size()==1 && values->getSizeInBits()==384);
+      for(DINode *node:function->getSubprogram()->getRetainedNodes())
+        if(auto *variable=dyn_cast<DILocalVariable>(node);variable&&variable->getArg()==1)
+          assert(variable->getAnnotations().get()==parameter->getAnnotations().get());
+    }
+    assert(!component_link::restoreNativePointees(*function,types));assert(!verifyModule(module,&errs()));++checks;
+    save("after");
   }
   std::printf("native entry pointee family: %u controls, instructions/roles unchanged, repeat0 (host only)\n",checks);
 }
