@@ -13,6 +13,7 @@
 #include "llvm/TargetParser/Triple.h"
 #include <filesystem>
 #include <fstream>
+#include <optional>
 
 using namespace llvm;
 using namespace ebpfos::native_set;
@@ -37,7 +38,27 @@ static void emitRegistration(std::ostream &out,const Row &row) {
   }
   out<<")\n";
 }
-static std::string exportRefusal(Module *module,StringRef sourceName,StringRef originalName) {
+static bool sizedPrefix(const List *registry,Function &original,unsigned index) {
+  if(!registry)return false;
+  std::optional<unsigned> count;
+  for(const auto &contract:registry->contracts) {
+    if(contract.macro!="NATIVE_ARG" || contract.arguments.size()!=3 ||
+        contract.arguments[0]!=original.getName())continue;
+    unsigned parameter;
+    if(StringRef(contract.arguments[1]).getAsInteger(10,parameter) || parameter!=index)continue;
+    StringRef tag(contract.arguments[2]);
+    if(!tag.consume_front("arg:sz:"))continue;
+    unsigned target;
+    // The literal format is removed. Only unchanged fixed-prefix indices
+    // can carry the count, and the existing kernel contract requires u64.
+    if(count || tag.getAsInteger(10,target) || target==index ||
+        target>=original.arg_size()-1 || !original.getArg(target)->getType()->isIntegerTy(64))return false;
+    count=target;
+  }
+  return count.has_value();
+}
+static std::string exportRefusal(Module *module,StringRef sourceName,StringRef originalName,
+                                 const List *registry=nullptr) {
   Function *original = module->getFunction(originalName);
   auto *scope = original ? original->getSubprogram() : nullptr;
   Triple target(module->getTargetTriple());
@@ -64,7 +85,8 @@ static std::string exportRefusal(Module *module,StringRef sourceName,StringRef o
       original->hasFnAttribute(Attribute::NoReturn))
     return "formatted entry requires a final char format and integer or void return";
   for (unsigned i=0;i+1<original->arg_size();++i)
-    if (variadicStringType(types,i+1)) return "char-pointer prefix requires its source buffer contract";
+    if (variadicStringType(types,i+1) && !sizedPrefix(registry,*original,i))
+      return "char-pointer prefix requires its source buffer contract";
   return {};
 }
 static json::Array appendEntries(Module *module,StringRef sourceName,StringRef originalName,
@@ -254,7 +276,7 @@ int main(int argc, char **argv) {
     json::Array rows,targets;
     for(auto &name:originals) {
       std::string source="__ebpfos_direct_varargs_"+name;
-      auto why=exportRefusal(module.get(),source,name);
+      auto why=exportRefusal(module.get(),source,name,&registry);
       auto entry=registry.entries.find(name);
       if(why.empty() && (entry==registry.entries.end() || entry->second.macro!="NATIVE_FUNCTION"))why="original has no registered native effect contract";
       if(why.empty())for(auto &contract:registry.contracts)if(contract.arguments[0]==name) {

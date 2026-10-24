@@ -170,6 +170,11 @@ public:
       // verifier-visible argument contracts remain independently checked.
       if (!original && prototype && !f->isDeclaration())
         original=MDNode::get(unit.getContext(),{prototype});
+      // A C variadic declaration carries the real fixed-formal types needed
+      // after GP-frame lowering. Keep that source signature even without a
+      // local callee body; the native export and stock call checks still apply.
+      if (!original && prototype && f->isDeclaration() && f->isVarArg())
+        original=MDNode::get(unit.getContext(),{prototype});
       if (original) copy->setMetadata("ebpfos.source.value-abi", original);
       if (auto *containers=f->getMetadata("ebpfos.container.arguments"))
         copy->setMetadata("ebpfos.container.arguments",containers);

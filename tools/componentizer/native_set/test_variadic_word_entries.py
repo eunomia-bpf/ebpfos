@@ -61,6 +61,11 @@ void collect_prefix(struct context *context, int level, const char *format, ...)
 void *escaped_prefix=(void *)collect_prefix;
 __attribute__((noinline,used,format(printf,2,3)))
 void collect_buffer(char *output, const char *format, ...) { output[0]=format[0]; }
+__attribute__((noinline,used,format(printf,3,4)))
+int collect_sized(char *output, word size, const char *format, ...) {
+  va_list list; va_start(list, format);
+  int result=vsnprintf(output,size,format,list); va_end(list); return result;
+}
 __attribute__((noinline,used,noreturn,format(printf,1,2)))
 void collect_noreturn(const char *format, ...) { __builtin_trap(); }
 __attribute__((noinline)) word entry_prefix(word value) {
@@ -86,7 +91,7 @@ __attribute__((noinline)) word entry_prefix(word value) {
     assert {row['profile'] for row in rows} == {'', 'w', 'ww', 's', 'ws'}
     body = args.out / 'body.bc'
     run('native-body', ['llvm-extract-18', '--recursive', '--glob=sink', '--func=collect',
-                        '--func=collect_prefix', '--func=collect_buffer', '--func=collect_noreturn',
+                        '--func=collect_prefix', '--func=collect_buffer', '--func=collect_sized', '--func=collect_noreturn',
                         '--func=read_sink', '--func=reset_sink', original, '-o', body])
     exported, fragment = args.out / 'exported.bc', args.out / 'native.def'
     entries = args.out / 'entries.json'
@@ -328,10 +333,40 @@ int main(void) {
                            args.out / 'bulk.o', '-o', args.out / 'bulk-candidate'])
     assert run('bulk-host-diagnostic', [args.out / 'bulk-candidate']) == direct_outputs[0]
     controls += 5
+    sized_profiles=args.out/'sized-profiles.json'
+    sized_profiles.write_text(json.dumps([dict(callee='collect_sized',fixed=3,
+        profile='w',format='[%llu]',reason='')]))
+    for label,contract,accept in [
+        ('valid','NATIVE_ARG(collect_sized, 0, "arg:sz:1")\n',True),
+        ('missing','',False),
+        ('format','NATIVE_ARG(collect_sized, 0, "arg:sz:2")\n',False),
+        ('self','NATIVE_ARG(collect_sized, 0, "arg:sz:0")\n',False),
+        ('large','NATIVE_ARG(collect_sized, 0, "arg:sz:4294967295")\n',False),
+        ('duplicate','NATIVE_ARG(collect_sized, 0, "arg:sz:1")\n'*2,False)]:
+        definition=args.out/('sized-'+label+'.def')
+        definition.write_text('NATIVE_FUNCTION(collect_sized, collect_sized, KF_DESTRUCTIVE)\n'+contract+
+            'NATIVE_ARG(collect_sized, 0, "arg:nullable")\n'
+            'NATIVE_ARG(collect_sized, 0, "arg:nonnull-size")\n')
+        target=args.out/('sized-'+label+'.bc');fragment=args.out/('sized-'+label+'-fragment.def')
+        report=args.out/('sized-'+label+'.json')
+        run('sized-'+label,[args.tool,'export-all-literal',body,sized_profiles,
+            definition,target,fragment,report])
+        rows=json.loads(report.read_text());assert bool(rows['entries'])==accept,rows
+        if accept:
+            entry=rows['entries'][0]['native']
+            assert 'NATIVE_ARG('+entry+', 0, "arg:sz:1")'in fragment.read_text()
+            assert 'NATIVE_ARG('+entry+', 0, "arg:nullable")'in fragment.read_text()
+            assert 'NATIVE_ARG('+entry+', 0, "arg:nonnull-size")'in fragment.read_text()
+            run('sized-original-body',['llvm-diff-18',body,target,'collect_sized'])
+        else:
+            assert rows['targets'][0]['status']=='refused',rows
+            assert not fragment.read_text()
+    controls += 6
     result = dict(profiles=8, host_comparisons=8192, return_and_store_differences=0,
                   direct_sites=10, direct_host_comparisons=12288,
                   bulk_sites=10, bulk_repeat_changes=0, bulk_original_bodies_equal=True,
-                  refusal_controls=controls, mismatch_controls=8, KVM=False)
+                  refusal_controls=controls, mismatch_controls=8,
+                  sized_prefix_exports=1,sized_prefix_refusals=5,KVM=False)
     (args.out / 'result.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
 

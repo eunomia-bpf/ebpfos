@@ -1,0 +1,17 @@
+{
+  "raw": "results/p-change-sized-format-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "export_tool": "python3 -m runtime.native_variadic export --classification CLASSIFICATION",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "native_registry": "results/p-change-sized-format-20261024/export/native-set.def",
+  "matched_before": "results/p-change-sized-format-20261024/before-prototypes/replay",
+  "matched_after": "results/p-change-sized-format-20261024/after-prototypes/replay",
+  "initial_no_gain_trial": [
+    "before",
+    "after"
+  ],
+  "image_sha256": "6cf7d5237fe437ba6716085fab9b79045f63ad85ff40e1bc5294fcec8d9e831a",
+  "compiler": "retained LLVM18.1.3 ELF with rebuilt source extractor; same compiler in matched arms;-mcpu=v4",
+  "scratch": "/var/tmp/ebpfos-p/change-sized-format-20261024",
+  "scratch_cap_bytes": 42949672960
+}

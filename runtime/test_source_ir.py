@@ -13,6 +13,26 @@ from runtime.source_ir import extract_sources
 
 class SourceIRTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('EBPFOS_TEST_SOURCE_UNITS'), 'needs the existing source extractor')
+    def test_variadic_declaration_keeps_its_actual_source_prototype(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);source=root/'source.c'
+            source.write_text('extern int format(char *, unsigned long, const char *, ...);\n'
+                'int root(unsigned long x) { char buffer[32]; return format(buffer,32,"%lu",x); }\n')
+            unit=root/'source.bc'
+            subprocess.run(['clang-18','-O1','-g','-fno-inline','-Xclang','-disable-llvm-passes',
+                '-emit-llvm','-c',source,'-o',unit],capture_output=True,check=True)
+            native=root/'native.def';native.write_text('')
+            args=SimpleNamespace(work=root/'work',out=root/'out',
+                compiler_tools=Path(os.environ['EBPFOS_TEST_SOURCE_UNITS']).parent,
+                native_set=native,btf=Path(os.environ['EBPFOS_TEST_SOURCE_BTF']))
+            row,=extract_sources(args,[dict(id=1,function='root',source=str(unit))])
+            self.assertNotIn('source_error',row,row)
+            code=subprocess.check_output(['llvm-dis-18',row['source'],'-o','-'],text=True)
+            declaration=next(line for line in code.splitlines()if line.startswith('declare ')and'@format('in line)
+            self.assertIn('!dbg',declaration)
+            self.assertIn('!ebpfos.source.value-abi',declaration)
+
+    @unittest.skipUnless(os.environ.get('EBPFOS_TEST_SOURCE_UNITS'), 'needs the existing source extractor')
     def test_unbound_direct_source_bodies_survive_and_native_edges_stay_imports(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

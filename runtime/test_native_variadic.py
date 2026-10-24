@@ -46,11 +46,13 @@ class NativeVariadic(unittest.TestCase):
                 self.assertEqual(Path(command[1]).read_text(),'missing\n')
                 self.assertEqual(Path(command[2]).read_text(),original)
                 Path(command[-1]).write_text(original+'NATIVE_FUNCTION(missing, missing, KF_DESTRUCTIVE)\n')
-            with patch('runtime.source_names.source_manifest',return_value=[]),patch(
+            with patch('runtime.source_names.source_manifest',return_value=[])as manifest,patch(
                     'runtime.native_variadic.build_tool',return_value=Path('exporter')):
                 native,replacements=export_interfaces(profiles=profiles,registry=registry,
                     catalog=catalog,base=root,source=root,work=root/'work',out=out,
-                    helper=root,replacements=[],run=run,register_prototypes=Path('registrar'),image=root/'image')
+                    helper=root,replacements=[],run=run,register_prototypes=Path('registrar'),image=root/'image',
+                    functions=['missing'])
+            self.assertEqual(manifest.call_args.args[0],['missing'])
             self.assertEqual(native.read_text().strip(),registry.read_text().strip())
             self.assertEqual(replacements,[])
             self.assertEqual(catalog.read_text(),original)

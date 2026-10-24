@@ -44,7 +44,8 @@ def inventory_interfaces(*, replay, compiler_work, work, out, source, helper, ru
 
 
 def export_interfaces(*, profiles, registry, catalog, base, source, work, out,
-                      helper, replacements, run, register_prototypes=None, image=None):
+                      helper, replacements, run, register_prototypes=None, image=None,
+                      functions=None):
     from runtime.source_names import source_manifest
     data = Path(profiles).read_bytes()
     rows = json.loads(gzip.decompress(data) if str(profiles).endswith('.gz') else data)
@@ -53,7 +54,8 @@ def export_interfaces(*, profiles, registry, catalog, base, source, work, out,
     groups = defaultdict(list)
     for row in rows:
         if row.get('reason') == '' and isinstance(row.get('callee'), str):
-            groups[row['callee'].removeprefix('__ebpfos_direct_varargs_')].append(row)
+            name=row['callee'].removeprefix('__ebpfos_direct_varargs_')
+            if functions is None or name in functions:groups[name].append(row)
     work.mkdir(parents=True, exist_ok=True)
     if register_prototypes:
         if image is None:raise ValueError('native prototype metadata needs its image')
@@ -122,6 +124,8 @@ def main():
     export.add_argument('--register-prototypes', type=Path,
         help='existing BTF registrar; fill missing original catalog metadata only')
     export.add_argument('--image', type=Path, help='native ELF/BTF for prototype metadata')
+    export.add_argument('--classification', type=Path,
+        help='select the variadic functions in the shared binding classification')
     export.add_argument('--replace', action='append', default=[],
         help='retain an earlier native member replacement: ORIGINAL=EXPORTED')
     args = parser.parse_args()
@@ -141,11 +145,15 @@ def main():
             work=args.work, out=args.out, source=args.source, helper=helper, run=run)
         print(target)
     else:
+        functions=None
+        if args.classification:
+            from runtime.native_abi import requested_functions
+            functions,_=requested_functions(classification=args.classification,abi_detail='variadic')
         registry, replacements = export_interfaces(profiles=args.profiles,
             registry=args.registry, catalog=args.catalog, base=args.base, source=args.source,
             work=args.work, out=args.out, helper=helper, replacements=args.replace, run=run,
-            register_prototypes=args.register_prototypes, image=args.image)
-        result = dict(native_set=str(registry), replacements=replacements)
+            register_prototypes=args.register_prototypes, image=args.image,functions=functions)
+        result = dict(native_set=str(registry), replacements=replacements,functions=functions)
         (args.out/'selection.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
         print(json.dumps(result))
 
