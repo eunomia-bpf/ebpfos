@@ -1,0 +1,32 @@
+{
+  "functions": [
+    "sysctl_max_threads"
+  ],
+  "translation_unit": "kernel/fork.c",
+  "before": "int threads = max_threads;",
+  "after": "int threads = max_threads + {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "threads",
+  "probe_source": "threads_probe.c",
+  "workload_source": "threads_workload.c",
+  "probe_symbols": {
+    "entry_address": "sysctl_max_threads",
+    "state_address": "max_threads"
+  },
+  "linked_probe_symbols": {
+    "entry_address": "sysctl_max_threads",
+    "state_address": "__ebpfos_native_import_max_threads"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-data-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native changed-source comparison; original private scalar storage; sysctl writes retained",
+  "scratch_cap_bytes": 40000000000
+}

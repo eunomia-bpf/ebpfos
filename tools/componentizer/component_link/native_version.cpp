@@ -8,6 +8,7 @@
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
+#include "../native_set/native_data.h"
 #include <llvm/Transforms/Utils/Cloning.h>
 #include "../plan/asm_object_assembler.h"
 #include <llvm/Object/ELFObjectFile.h>
@@ -87,6 +88,34 @@ int main(int argc,char **argv) {
   for(auto &item:*imports){
    auto *row=item.getAsObject();auto name=row?row->getString("function"):std::nullopt;
    auto alias=row?row->getString("alias"):std::nullopt;
+   if(row&&row->getString("variable")){
+    auto variable=*row->getString("variable");auto owner=row->getString("owner");
+    if(!alias||!owner||alias->str()!="__ebpfos_native_import_"+variable.str())return fail("invalid native data import");
+    auto *global=module->getGlobalVariable(variable,true);
+    if(!global){if(partial)continue;return fail("missing native data source");}
+    auto *exported=native->getNamedAlias(*alias);
+    auto *bound=exported?ebpfos::native_set::nativeDataAlias(*exported):native->getGlobalVariable(*alias);
+    auto *original=native->getGlobalVariable(variable,true);
+    auto *sourceOwner=module->getFunction(*owner),*nativeOwner=native->getFunction(*owner);
+    auto *sourceDebug=ebpfos::native_set::nativeDataSource(*global);
+    auto *nativeDebug=bound?ebpfos::native_set::nativeDataSource(*bound):nullptr;
+    auto sourceType=ebpfos::native_set::nativeDataScalar(*global);
+    auto nativeType=bound?ebpfos::native_set::nativeDataScalar(*bound):std::nullopt;
+    if(!bound || (original&&bound!=original) || !sourceType || !nativeType || !(*sourceType==*nativeType) ||
+       global->getValueType()!=bound->getValueType() || global->getAlign()!=bound->getAlign() ||
+       !sourceDebug || !nativeDebug || sourceDebug->getName()!=variable || nativeDebug->getName()!=variable ||
+       !sourceOwner || !nativeOwner || !sourceOwner->getSubprogram() || !nativeOwner->getSubprogram() ||
+       sourceDebug->getFile()!=sourceOwner->getSubprogram()->getFile() ||
+       nativeDebug->getFile()!=nativeOwner->getSubprogram()->getFile())
+     return fail("native data import needs its original source storage: "+variable);
+    if(auto *existing=module->getNamedValue(*alias);existing&&existing!=global){
+     auto *sourceAlias=dyn_cast<GlobalAlias>(existing);
+     if(!sourceAlias||ebpfos::native_set::nativeDataAlias(*sourceAlias)!=global)return fail("native data source alias mismatch");
+     sourceAlias->replaceAllUsesWith(global);sourceAlias->eraseFromParent();
+    }
+    global->setName(*alias);global->setInitializer(nullptr);global->setLinkage(GlobalValue::ExternalLinkage);
+    global->clearMetadata();++importsBound;continue;
+   }
    if(!name||!alias||(*alias!=*name&&alias->str()!="__ebpfos_native_import_"+name->str()))return fail("invalid native import alias");
    if(std::find(source.begin(),source.end(),name->str())!=source.end())return fail("function is both changed and imported");
    auto *function=module->getFunction(*name);if(!function){if(partial)continue;return fail("missing native import source");}
@@ -170,11 +199,11 @@ int main(int argc,char **argv) {
   // Recognize its actual four-byte PC-relative record and require both its
   // target and every defined symbol to be absent from the selected closure.
   // Other assembly storage and executable definitions remain refusals.
-  unsigned initcallRecords=0,staticCallSections=0;
+  unsigned initcallRecords=0,staticCallSections=0,tracepointRecords=0;
   if(!module->getModuleInlineAsm().empty()){
    auto assembled=asm_lifter::assembleTemplate(module->getModuleInlineAsm());
    if(!assembled)return fail("module assembly cannot be decoded: "+toString(assembled.takeError()));
-   std::set<uint64_t> initcallSections,staticCallText;
+   std::set<uint64_t> initcallSections,staticCallText,tracepointSections;
    for(auto section:assembled->getBinary()->sections()){
     auto name=section.getName();if(!name)return fail(toString(name.takeError()));
     object::ELFSectionRef elf(section);
@@ -184,6 +213,33 @@ int main(int argc,char **argv) {
     // all defined symbols below before dropping this executable section.
     if(*name==".static_call.text"&&section.isText()&&elf.getType()==ELF::SHT_PROGBITS&&!bodyInlineAsm){
      staticCallText.insert(section.getIndex());++staticCallSections;
+    }
+    if(*name=="__tracepoints_ptrs" && !bodyInlineAsm && section.getSize() && section.getSize()%4==0 &&
+       elf.getType()==ELF::SHT_PROGBITS && !(elf.getFlags()&(ELF::SHF_WRITE|ELF::SHF_EXECINSTR))){
+     bool valid=true;unsigned records=0;
+     auto contents=section.getContents();if(!contents)return fail(toString(contents.takeError()));
+     valid=contents->find_first_not_of('\0')==StringRef::npos;
+     for(auto carrier:assembled->getBinary()->sections()){
+      object::ELFSectionRef relocationSection(carrier);
+      if(relocationSection.getType()!=ELF::SHT_REL&&relocationSection.getType()!=ELF::SHT_RELA)continue;
+      auto relocated=carrier.getRelocatedSection();if(!relocated)return fail(toString(relocated.takeError()));
+      if(*relocated==assembled->getBinary()->section_end()||(*relocated)->getIndex()!=section.getIndex())continue;
+      for(auto relocation:carrier.relocations()){
+       auto symbol=relocation.getSymbol();auto addend=object::ELFRelocationRef(relocation).getAddend();
+       if(!addend)return fail(toString(addend.takeError()));
+       if(symbol==assembled->getBinary()->symbol_end()){valid=false;continue;}
+       auto target=symbol->getName();if(!target)return fail(toString(target.takeError()));
+       auto *global=module->getGlobalVariable(*target,true);
+       valid &= relocation.getType()==ELF::R_X86_64_PC32 && relocation.getOffset()==records*4 && *addend==0 &&
+        global && global->hasInitializer() && global->getSection()=="__tracepoints" && !seen.count(global);
+       ++records;
+      }
+     }
+     for(auto *value:seen)if(auto *global=dyn_cast<GlobalValue>(value)){
+      StringRef symbol=global->getName();symbol.consume_front("\1");
+      if(symbol=="__start___tracepoints_ptrs"||symbol=="__stop___tracepoints_ptrs"||symbol=="__tracepoints_ptrs")valid=false;
+     }
+     if(valid&&records==section.getSize()/4){tracepointSections.insert(section.getIndex());tracepointRecords+=records;}
     }
     if(name->starts_with(".initcall")&&!section.isText()&&section.getSize()==4&&
        elf.getType()==ELF::SHT_PROGBITS){
@@ -211,7 +267,7 @@ int main(int argc,char **argv) {
      if(valid){initcallSections.insert(section.getIndex());++initcallRecords;}
     }
     if((elf.getFlags()&ELF::SHF_ALLOC)&&section.getSize()&&
-       (*name!=".export_symbol"||section.isText())&&!initcallSections.count(section.getIndex())&&!staticCallText.count(section.getIndex()))
+       (*name!=".export_symbol"||section.isText())&&!initcallSections.count(section.getIndex())&&!staticCallText.count(section.getIndex())&&!tracepointSections.count(section.getIndex()))
      return fail("module assembly needs retained code/storage: "+*name);
    }
    for(auto symbol:assembled->getBinary()->symbols()){
@@ -222,10 +278,12 @@ int main(int argc,char **argv) {
     auto name=(*section)->getName();if(!name)return fail(toString(name.takeError()));
     if(*name!=".export_symbol"){
      bool staticCall=staticCallText.count((*section)->getIndex());
-     if(!initcallSections.count((*section)->getIndex())&&!staticCall)return fail("module assembly defines a non-export symbol");
+     if(!initcallSections.count((*section)->getIndex())&&!staticCall&&!tracepointSections.count((*section)->getIndex()))return fail("module assembly defines a non-export symbol");
      auto symbolName=symbol.getName();if(!symbolName)return fail(toString(symbolName.takeError()));
-     if(auto *value=module->getNamedValue(*symbolName))if(seen.count(value))
-      return fail(staticCall?"selected body uses its static-call trampoline":"selected body uses its initcall record");
+     for(auto *value:seen)if(auto *global=dyn_cast<GlobalValue>(value)){
+      StringRef sourceName=global->getName();sourceName.consume_front("\1");
+      if(sourceName==*symbolName)return fail(staticCall?"selected body uses its static-call trampoline":tracepointSections.count((*section)->getIndex())?"selected body uses its tracepoint record":"selected body uses its initcall record");
+     }
     }
    }
   }
@@ -236,6 +294,7 @@ int main(int argc,char **argv) {
   report["source_translation_unit_asm_bytes"]=int64_t(extracted->getModuleInlineAsm().size());
   report["source_translation_unit_initcall_records"]=initcallRecords;
   report["source_translation_unit_static_call_sections"]=staticCallSections;
+  report["source_translation_unit_tracepoint_records"]=tracepointRecords;
   extracted->setModuleInlineAsm("");
   for(auto &global:extracted->globals())if(global.isDeclaration()){
    global.setLinkage(GlobalValue::ExternalLinkage);global.setVisibility(GlobalValue::DefaultVisibility);

@@ -128,15 +128,15 @@ def main(arguments=None):
     files = ['--file', 'unit-workload='+str(w/'unit-workload'),
              '--file', 'rt_unit_probe.ko='+str(probe/'rt_unit_probe.ko')]
     if a.native_imports:
-        (w/'native-imports.tsv').write_text(''.join(row['function']+' '+row['alias']+'\n'
+        (w/'native-imports.tsv').write_text(''.join((row['function'] if 'function' in row else row['variable'])+' '+row['alias']+'\n'
             for row in json.loads(a.native_imports.read_text())['imports']))
         files += ['--file','native-imports.tsv='+str(w/'native-imports.tsv')]
-    if config.get('probe_symbols'):
-        files += ['--file', 'probe-symbols='+str(w/'probe-symbols')]
-    elif config.get('linked_probe_symbols'):
+    if config.get('linked_probe_symbols'):
         (w/'linked-probe-symbols').write_text(''.join(parameter+' '+symbol+'\n'
             for parameter,symbol in config['linked_probe_symbols'].items()))
         files += ['--file','probe-symbols='+str(w/'linked-probe-symbols')]
+    elif config.get('probe_symbols'):
+        files += ['--file', 'probe-symbols='+str(w/'probe-symbols')]
     generations = []
     for index, version in enumerate(versions[2:], 3):
         name = 'rt_linux_unit_'+str(index)

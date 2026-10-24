@@ -9,6 +9,7 @@
 #include <set>
 #include <algorithm>
 #include <cctype>
+#include "native_data.h"
 using namespace llvm;
 static bool identifier(StringRef name) {
  if(name.empty()||!(std::isalpha(static_cast<unsigned char>(name.front()))||name.front()=='_'))return false;
@@ -24,6 +25,17 @@ int main(int argc,char **argv) {
  while(names>>name){
   if(!seen.insert(name).second){errs()<<"duplicate native import\n";return 1;}
   auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
+  if(!function){
+   auto *global=module->getGlobalVariable(name,true);
+   auto *source=global?ebpfos::native_set::nativeDataSource(*global):nullptr;
+   if(!global||global->isDeclaration()||!source||!identifier(name)||source->getName()!=name||
+      !ebpfos::native_set::nativeDataScalar(*global)){
+    errs()<<"native data import needs its original file-scope integer: "<<name<<'\n';return 1;
+   }
+   std::string alias="__ebpfos_native_import_"+name;
+   text+="extern typeof("+name+") "+alias+" __attribute__((alias(\""+name+"\")));\nEXPORT_SYMBOL_GPL("+alias+");\n";
+   entries.push_back(json::Object{{"variable",name},{"alias",alias}});continue;
+  }
   if(!function||function->isDeclaration()||!scope||!identifier(name)||!identifier(scope->getName())){
    errs()<<"native import needs its original C definition: "<<name<<'\n';return 1;
   }

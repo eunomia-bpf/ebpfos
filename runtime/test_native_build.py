@@ -69,6 +69,56 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
+    def data_fixture(self):
+        source='static int shared=7; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(int x){shared+=x;return shared;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_data_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.data_fixture()
+        q,ir=self.extract(source.replace('shared+=x;return shared;', 'shared+=x;return shared+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(2)!=10||read_shared()!=9)return 1;set_shared(11);if(version_0(3)!=15||read_shared()!=14)return 2;return entry(2)!=16||version_0(0)!=17;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_data_import_rejects_signedness_change(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('static int shared','static unsigned int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_alignment_change(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('shared=7','shared __attribute__((aligned(32)))=7'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_another_allocation(self):
+        source,native,imports=self.data_fixture()
+        wrong=source.replace('extern typeof(shared)', 'static int other=9; extern typeof(shared)').replace('alias("shared")','alias("other")')
+        native=self.native_reference(wrong)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_needs_exported_alias(self):
+        source,native,imports=self.data_fixture()
+        native=self.native_reference(source[:source.index(' extern typeof')])
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_volatile_change(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('static int shared','static volatile int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_another_source_file(self):
+        source,native,imports=self.data_fixture()
+        source='#line 1 "state.h"\n'+source.replace(' void set_shared','\n#line 1 "owner.c"\nvoid set_shared')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
     def test_native_import_without_exported_alias_refuses(self):
         source,native,imports=self.import_fixture(alias=False)
         q,_=self.extract(source,native=native,imports=imports)
@@ -262,6 +312,30 @@ class NativeSource(unittest.TestCase):
         q, _ = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("call hidden");return x;}')
         self.assertNotEqual(q.returncode, 0)
         self.assertIn(b'needs retained code/storage', q.stderr)
+
+    def tracepoint_fixture(self,body):
+        return r'int point __attribute__((section("__tracepoints")))=9; asm(".pushsection __tracepoints_ptrs,\"a\"; .long point - .; .popsection"); '+body
+
+    def test_unreferenced_tracepoint_registration_is_not_repeated(self):
+        q,ir=self.extract(self.tracepoint_fixture('int entry(int x){return x+1;}'))
+        self.assertEqual(q.returncode,0,q.stderr);self.assertNotIn('@point',ir);self.assertNotIn('module asm',ir)
+        self.assertEqual(json.loads((self.root/'extract.json').read_text())['source_translation_unit_tracepoint_records'],1)
+
+    def test_tracepoint_registration_used_by_selected_body_refuses(self):
+        q,_=self.extract(self.tracepoint_fixture('int entry(int x){return x+point;}'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_tracepoint_collection_boundary_cannot_be_dropped(self):
+        q,_=self.extract(self.tracepoint_fixture('extern int __start___tracepoints_ptrs[]; int entry(int x){return x+__start___tracepoints_ptrs[0];}'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_tracepoint_body_assembly_cannot_be_dropped(self):
+        q,_=self.extract(self.tracepoint_fixture('int entry(int x){asm volatile("nop");return x;}'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_malformed_tracepoint_record_refuses(self):
+        q,_=self.extract(self.tracepoint_fixture('int entry(int x){return x+1;}').replace('point - .','point - . + 1'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
 
     def test_empty_compiler_barrier_cannot_reference_static_call_text(self):
         q, ir = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("":::"memory");return x;}')

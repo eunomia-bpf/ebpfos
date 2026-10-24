@@ -1,0 +1,37 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"sysctl_max_threads; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,sysctl_max_threads source expressions; every containing entry rebuilt automatically
+original_private_scalar_checks,138,cases,native sysctl reads/writes and direct original-storage observations; every window restores its initial value
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,138,cases,independent sysctl/shared-data oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,289510.5,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,125978.0,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,249650.0,ns,same 1 Linux entries; alternating control order
+sysctl_max_threads_call_p50_generation_0,104.40089416503906,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sysctl_max_threads_call_p50_generation_1,104.87759399414062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sysctl_max_threads_call_p50_generation_2,105.31277465820312,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sysctl_max_threads_call_p50_generation_3,105.84226989746094,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sysctl_max_threads_call_p50_generation_4,104.93046569824219,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sysctl_max_threads_call_p50_generation_5,105.20298767089844,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+sysctl_max_threads_unmodified_native_reference,154.21288299560547,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_large_transaction_functions,20965,functions,separate earlier module fixture: native fixture; one entry journal
+prior_large_retirement_p50,90645195,ns,separate earlier module fixture: native ioctl elapsed when used; RCU and stack checks included
+prior_large_switch_p50_without_extra_stop_machine,22377930.0,ns,separate earlier module fixture: kernel elapsed; includes text patch CPU synchronization
+prior_large_switch_p50_with_extra_stop_machine,27951632.0,ns,separate earlier module fixture: kernel elapsed; includes text patch CPU synchronization
+cumulative_source_unit_originals_executed,10,functions,previous9 plus sysctl_max_threads; out of20965
+host_controls_passed,69,tests,seven new scalar-binding controls and five tracepoint-record controls plus57 prior controls
+prior_metrics_unchanged,308,metrics,"six Linux source-unit reports,image scale,module scale and two earlier generation runs"
+original_image_exports_preserved,4447,exports,stock modpost table preserves all previous names
+native_data_exports_added,1,exports,source alias of original max_threads; no copied allocation
+native_data_bindings,5,generations,one checked original scalar binding in every changed-source generation
+native_private_storage_copies,0,definitions,all four modules have only an undefined original-storage alias
+unused_tracepoint_records_omitted,3,records/generation,valid unreferenced PC-relative registration records remain only in original kernel
+protected_changed_function_admissions,0,functions,trusted native global comparison; no stock proof/source-effects/process/fault admission for replacement bodies
+native_compiler,Ubuntu clang version 18.1.3 (1ubuntu1),identity,saved Linux build recipe; stock LLVM optimization/object generation
+guest_kernel,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 24 07:56:30 UTC 2026",identity,kernel91f929642; actual /proc/version from successful KVM
