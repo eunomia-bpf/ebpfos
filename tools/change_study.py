@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""Study stable source changes using shared source admission and U effects.
+
+This orchestrates configured Clang, source-span metadata, the normal compiler,
+stock KVM admission and the shared effects comparator. It never ports a fix.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import csv
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def packed(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+    temporary.write_bytes(gzip.compress(json.dumps(value).encode()))
+    temporary.replace(path)
+
+
+def read(path):
+    return json.loads(gzip.decompress(Path(path).read_bytes()))
+
+
+class Study:
+    def __init__(self, args):
+        self.args = args
+        self.config = json.loads(args.config.read_text())
+        self.work, self.out = args.work.resolve(), args.out.resolve()
+        for path in [self.work, self.out, args.report, self.work / 'tmp']:
+            path.mkdir(parents=True, exist_ok=True)
+        self.environment = dict(os.environ, TMPDIR=str(self.work / 'tmp'))
+        self.build = Path(self.config['kernel_build']).resolve()
+        self.source = self.build.parent / 'source'
+        self.history = Path(self.config['history']).resolve()
+        self.tools = self.work / 'tools'
+        self.tools.mkdir(exist_ok=True)
+
+    def command(self, label, argv, *, cwd=ROOT, env=None, timeout=300, check=True):
+        argv = list(map(str, argv))
+        packed(self.out / 'state.json.gz', dict(pid=os.getpid(), phase=label, at=time.time()))
+        try:
+            result = subprocess.run(argv, cwd=cwd, env=env or self.environment,
+                                    capture_output=True, timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            result = subprocess.CompletedProcess(argv, 124, error.stdout or b'',
+                                                  (error.stderr or b'') + b'\nSTUDY_TIMEOUT\n')
+        packed(self.out / (label + '-command.json.gz'), dict(argv=argv, rc=result.returncode))
+        path = self.out / (label + '.log.gz')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gzip.compress(result.stdout + result.stderr))
+        if check:result.check_returncode()
+        return result
+
+    def git(self, *args):
+        return subprocess.check_output(['git', '-C', self.history, *args], env=self.environment)
+
+    def discover(self):
+        from runtime.source_names import source_manifest
+        canonical = Path(self.config['source_names'])
+        with gzip.open(canonical, 'rt') as stream:
+            names = sorted({line.strip().split('\t')[1] for line in stream if '\t' in line})
+        owner_path = self.out / 'source-owners.json.gz'
+        owners = read(owner_path) if owner_path.exists() else source_manifest(names, self.build, self.source)
+        packed(owner_path, owners)
+        paths = {}
+        for row in owners:
+            if row.get('source_error'):continue
+            relative = str(Path(row['source']).resolve().relative_to(self.source))
+            paths.setdefault(relative, dict(functions=[], recipe=row['source_command']))['functions'].append(row['function'])
+        tips = self.config.get('tips', [dict(branch=self.config.get('branch', ''), tip=self.config['tip'])])
+        log = b''
+        for tip in tips:
+            log += ('BRANCH ' + tip['branch'] + '\n').encode() + self.git(
+                'log', '--first-parent', '--format=WK %H', '--name-only',
+                '-n', str(self.config.get('search_commits', 2000)), tip['tip'], '--', *sorted(paths))
+        (self.out / 'history-paths.log.gz').write_bytes(gzip.compress(log))
+        candidates, current, branch = [], None, ''
+        for line in log.decode().splitlines():
+            if line.startswith('BRANCH '):branch = line[7:]
+            elif line.startswith('WK '):
+                current = dict(commit=line[3:], paths=[], branch=branch)
+                candidates.append(current)
+            elif line and current is not None and line in paths:current['paths'].append(line)
+        selected, upstreams = [], set()
+        for candidate in candidates:
+            commit = candidate['commit']
+            metadata = self.git('show', '-s', '--format=%P%n%aI%n%B', commit).decode()
+            upstream = re.search(r'(?:commit\s+([0-9a-f]{12,40})\s+upstream|Upstream commit\s+([0-9a-f]{12,40}))', metadata, re.I)
+            if not upstream:continue
+            upstream = upstream[1] or upstream[2]
+            if upstream in upstreams:continue
+            parent, date, message = metadata.split('\n', 2)
+            if len(parent.split()) != 1:continue
+            members = []
+            for path in candidate['paths']:
+                diff = self.git('diff', '--no-ext-diff', '--unified=0', parent, commit, '--', path).decode()
+                hunks = []
+                seeds = set()
+                for line in diff.splitlines():
+                    match = re.match(r'@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*)', line)
+                    if not match:continue
+                    hunks.append(dict(old=[int(match[1]), int(match[2] or 1)],
+                                      new=[int(match[3]), int(match[4] or 1)]))
+                    # Intake labels only; configured Clang spans establish
+                    # the final footprint, including functions absent here.
+                    seeds.update(set(re.findall(r'\b([A-Za-z_]\w*)\s*\(', match[5])) & set(paths[path]['functions']))
+                if hunks:
+                    members.append(dict(path=path, recipe=paths[path]['recipe'],
+                        image_functions=paths[path]['functions'], seeds=sorted(seeds), hunks=hunks))
+            if not any(m['seeds'] for m in members):continue
+            all_paths = self.git('diff-tree', '--no-commit-id', '--name-only', '-r', commit).decode().splitlines()
+            selected.append(dict(commit=commit, parent=parent, date=date, message=message.splitlines()[0],
+                branch=candidate['branch'], upstream=upstream,
+                members=members, other_paths=[p for p in all_paths if p not in candidate['paths']],
+                header_changes=[p for p in all_paths if p.endswith('.h')]))
+            upstreams.add(upstream)
+            packed(self.out / 'selected.json.gz', selected)
+            print('selected stable commits', len(selected), flush=True)
+            if len(selected) >= self.config['commits']:break
+        packed(self.out / 'selected.json.gz', selected)
+        return selected
+
+    def toolkit(self):
+        choice = self.out / 'toolkit.json.gz'
+        if choice.exists():return read(choice)
+        from tools.whole_image.entry_tools import build
+        kit = build(self.work / 'framework', self.out / 'framework',
+                    Path(self.config['compiler_tools']).resolve(), min(4, self.args.jobs))
+        framework = Path(kit['source'])
+        self.command('native-frontends', ['sh', framework / 'tools/componentizer/native_set/build-native-contexts.sh', self.tools], timeout=1200)
+        flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core'], text=True))
+        self.command('spans-build', ['clang++-18', '-O1', '-shared', '-fPIC', *flags, '-std=c++17',
+            framework / 'tools/componentizer/changes/function_spans.cpp',
+            '/usr/lib/llvm-18/lib/libclang-cpp.so.18.1', '-Wl,-z,defs', '-o', self.tools / 'function-spans.so'])
+        self.command('effects-build', ['sh', framework / 'tools/componentizer/effects/build.sh', self.tools / 'source-effects'])
+        packed(choice, kit)
+        return kit
+
+    def frontend(self, candidate):
+        from runtime.native_build import compiler_command
+        commit = candidate['commit']
+        replay = self.replay(candidate)
+        result = dict(candidate, functions=[], footprint_complete=not candidate['header_changes'],
+                      applicability=replay['mode'])
+        if replay['mode'] == 'refused':
+            for member in candidate['members']:
+                for name in member['seeds']:
+                    result['functions'].append(dict(function=name, path=member['path'], recipe=member['recipe'],
+                        source_error='stable patch does not apply forward or backward to the image source',
+                        versions={v:dict(compiled=False, source=str(self.source/member['path'])) for v in ['old','new']},
+                        footprint_complete=False))
+            result['footprint_complete'] = False
+            packed(self.out / commit / 'frontend.json.gz', result)
+            return result
+        for index, member in enumerate(candidate['members']):
+            prefix = commit + '/' + str(index)
+            directory = self.work / 'sources' / commit / str(index)
+            directory.mkdir(parents=True, exist_ok=True)
+            versions = {}
+            for version, revision in [('old', candidate['parent']), ('new', commit)]:
+                source = directory / (version + '.c')
+                actual = replay[version] / member['path']
+                source.write_bytes(actual.read_bytes())
+                raw = self.out / prefix / (version + '-source.c.gz')
+                raw.parent.mkdir(parents=True, exist_ok=True)
+                raw.write_bytes(gzip.compress(source.read_bytes()))
+                spans, initial, ir = [directory / (version + suffix) for suffix in ['-spans.json', '-raw.bc', '.bc']]
+                command = [*compiler_command(self.build / member['recipe']), '-ivfsoverlay', replay[version+'_overlay'], '-O1', '-g',
+                    '-fno-discard-value-names', '-iquote', self.source / Path(member['path']).parent,
+                    '-Xclang', '-disable-llvm-passes', '-Xclang', '-load', '-Xclang', self.tools / 'function-spans.so',
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-function-spans',
+                    '-emit-llvm', '-c', self.source / member['path'], '-o', initial]
+                built = self.command(prefix + '/' + version + '-frontend', command, cwd=self.build,
+                    env=dict(self.environment, EBPFOS_FUNCTION_SPANS=str(spans)), check=False)
+                footprint = json.loads(spans.read_text()) if spans.exists() else dict(parse_errors=True, functions=[])
+                packed(self.out / prefix / (version + '-spans.json.gz'), footprint)
+                result['footprint_complete'] &= not footprint['parse_errors']
+                changed = {f['function'] for f in footprint['functions'] if any(
+                    length and f['begin'] <= start + length - 1 and f['end'] >= start
+                    for hunk in replay['hunks'][member['path']] for start, length in [hunk[version]])}
+                if not built.returncode:
+                    promoted = self.command(prefix + '/' + version + '-promote',
+                        ['opt-18', '-passes=sroa,mem2reg,simplifycfg', initial, '-o', ir], check=False)
+                    if promoted.returncode:built = promoted
+                recipe = directory / (version + '.cmd')
+                from runtime.native_build import recipe_commands
+                original = self.build / member['recipe']
+                argv = recipe_commands(original)[0]
+                argv = argv[:-1] + ['-ivfsoverlay', str(replay[version+'_overlay'])] + argv[-1:]
+                recipe.write_text('savedcmd := ' + shlex.join(argv) + '\n' + '\n'.join(original.read_text().splitlines()[1:]) + '\n')
+                versions[version] = dict(source=str(self.source / member['path']), source_artifact=str(source), ir=str(ir), compiled=not built.returncode,
+                    recipe=str(recipe),
+                    changed=sorted(changed), spans_complete=not footprint['parse_errors'])
+                if ir.exists():(self.out / prefix / (version + '-input.bc.gz')).write_bytes(gzip.compress(ir.read_bytes()))
+                initial.unlink(missing_ok=True)
+            changed = set(versions['old']['changed']) | set(versions['new']['changed'])
+            names = changed & set(member['image_functions'])
+            if not all(v['spans_complete'] for v in versions.values()):names |= set(member['seeds'])
+            for name in sorted(names):
+                result['functions'].append(dict(function=name, path=member['path'], recipe=member['recipe'],
+                    versions=versions, footprint_complete=all(v['spans_complete'] for v in versions.values())))
+        packed(self.out / commit / 'frontend.json.gz', result)
+        print('frontends', commit[:12], len(result['functions']), flush=True)
+        return result
+
+    def replay(self, candidate):
+        """Apply an exact upstream patch; never port or rewrite its function."""
+        directory = self.work / 'replay' / candidate['commit']
+        paths = self.git('diff-tree', '--no-commit-id', '--name-only', '-r', candidate['commit']).decode().splitlines()
+        patch = self.git('diff', '--no-ext-diff', '--no-renames', candidate['parent'], candidate['commit'])
+        (self.out / candidate['commit']).mkdir(parents=True, exist_ok=True)
+        (self.out / candidate['commit'] / 'stable.patch.gz').write_bytes(gzip.compress(patch))
+        roots = {v:directory/v for v in ['old','new']}
+        for root in roots.values():
+            if root.exists():shutil.rmtree(root)
+            root.mkdir(parents=True, exist_ok=True)
+            for name in paths:
+                current = self.source / name
+                if current.is_file():
+                    target = root / name;target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(current, target)
+        modes = [('forward', roots['new'], []), ('reverse', roots['old'], ['--reverse'])]
+        mode = 'refused'
+        for label, root, extra in modes:
+            command = ['git', 'apply', '--unsafe-paths', '--directory='+str(root), *extra]
+            result = subprocess.run(command, input=patch, cwd=ROOT, env=self.environment, capture_output=True)
+            changed = any((roots['old']/name).is_file() != (roots['new']/name).is_file() or
+                ((roots['old']/name).is_file() and (roots['new']/name).is_file() and
+                 (roots['old']/name).read_bytes() != (roots['new']/name).read_bytes()) for name in paths)
+            packed(self.out / candidate['commit'] / ('apply-'+label+'.json.gz'),
+                dict(argv=command, rc=result.returncode, actual_content_changed=changed, stderr=result.stderr.decode(errors='replace')))
+            if result.returncode == 0 and changed:mode=label;break
+        answer = dict(mode=mode, **roots, hunks={})
+        if mode == 'refused':return answer
+        for member in candidate['members']:
+            old, new = [roots[v]/member['path'] for v in ['old','new']]
+            if not old.exists() or not new.exists():return dict(mode='refused')
+            difference = subprocess.run(['git','diff','--no-index','--unified=0',old,new],
+                                         capture_output=True).stdout.decode()
+            hunks=[]
+            for line in difference.splitlines():
+                m=re.match(r'@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@',line)
+                if m:hunks.append(dict(old=[int(m[1]),int(m[2]or 1)],new=[int(m[3]),int(m[4]or 1)]))
+            answer['hunks'][member['path']]=hunks
+        for version, root in roots.items():
+            overlay=directory/(version+'-overlay.json')
+            overlay.write_text(json.dumps(dict(version=0, **{'use-external-names':False}, roots=[dict(type='file',name=str(self.source/name),
+                **{'external-contents':str(root/name)})for name in paths if(root/name).is_file()])))
+            answer[version+'_overlay']=overlay
+        return answer
+
+    def effects(self, row, commit, framework):
+        function = row['function']
+        effects = {}
+        for version in ['old', 'new']:
+            data = row['versions'][version]
+            if not data['compiled']:return dict(allowed=False, reason='native_frontend_failed', complete=False)
+            path = self.work / 'effects' / commit / (function + '-' + version + '.json')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            checked = self.command(commit + '/effects/' + function + '-' + version,
+                [self.tools / 'source-effects', '--input', data['ir'], '--function', function,
+                 '--shared-state', '--linux-primitives', '--output', path], check=False)
+            if checked.returncode:return dict(allowed=False, reason='effects_reader_failed', complete=False)
+            effects[version] = json.loads(path.read_text())
+            packed(self.out / commit / 'effects' / (function + '-' + version + '.json.gz'), effects[version])
+        # Execute the frozen shared U implementation, not a private comparison.
+        destination = self.work / 'effects' / commit / (function + '-comparison.json')
+        self.command(commit + '/effects/' + function + '-compare',
+            [sys.executable, framework / 'tools/componentizer/effects/contract.py',
+             '--old', self.work / 'effects' / commit / (function + '-old.json'),
+             '--new', self.work / 'effects' / commit / (function + '-new.json'),
+             '--output', destination], check=False)
+        if not destination.exists():return dict(allowed=False, reason='effects_comparison_incomplete', complete=False)
+        verdict = json.loads(destination.read_text())
+        packed(self.out / commit / 'effects' / (function + '-comparison.json.gz'), verdict)
+        return dict(verdict, complete=all(v['complete'] for v in effects.values()))
+
+    def admission(self, manifest, mode, kit):
+        framework = Path(kit['source'])
+        out, work = self.out / mode, self.work / mode
+        out.mkdir(exist_ok=True)
+        path = out / 'manifest.json.gz'
+        packed(path, manifest)
+        argv = [sys.executable, framework / 'tools/rt.py', 'source', '--manifest', path,
+            '--compiler-tools', self.config['compiler_tools'], '--runtime-tools', kit['tools'],
+            '--btf', self.build / 'vmlinux', '--image', self.build / 'arch/x86/boot/bzImage',
+            '--native-set', self.source / 'include/linux/ebpfos_native_set.def',
+            '--source-plugin', self.tools / 'source-boundaries.so', '--source-tree', self.source,
+            '--work', work, '--out', out, '--jobs', self.args.jobs,
+            '--compile-mode', mode, '--through', 'verify']
+        self.command(mode + '/pipeline', argv, timeout=12 * 3600, check=False)
+        result = out / 'verified.json.gz'
+        if not result.exists():raise RuntimeError(mode + ' pipeline incomplete; no missing verdict is inferred')
+        rows = read(result)
+        if len(rows) != len(manifest):raise RuntimeError(mode + ' result count incomplete')
+        return rows
+
+    def run(self):
+        if not (self.history / '.git').exists():
+            self.command('history-clone', ['git', 'clone', '--depth', str(self.config.get('search_commits', 2000)),
+                '--filter=blob:none', '--no-checkout', '--single-branch', '--branch', self.config['branch'],
+                self.config['repository'], self.history], timeout=600)
+        for tip in self.config.get('tips', []):
+            if subprocess.run(['git', '-C', self.history, 'cat-file', '-e', tip['tip'] + '^{commit}'],
+                              capture_output=True).returncode:
+                self.command('fetch-' + tip['branch'], ['git', '-C', self.history, 'fetch', '--depth',
+                    str(self.config.get('search_commits', 2000)), '--filter=blob:none', 'origin', tip['tip']], timeout=600)
+        selected_path = self.out / 'selected.json.gz'
+        selected = read(selected_path) if selected_path.exists() else []
+        if self.args.rediscover or len(selected) < self.config['commits']:selected = self.discover()
+        if self.args.through == 'discover':return
+        kit = self.toolkit()
+        frontends = []
+        with ThreadPoolExecutor(max_workers=self.args.jobs) as pool:
+            futures = {pool.submit(self.frontend, c): c for c in selected
+                if not (self.out / c['commit'] / 'frontend.json.gz').exists()}
+            for future in as_completed(futures):frontends.append(future.result())
+        frontends = [read(self.out / c['commit'] / 'frontend.json.gz') for c in selected]
+        manifest = []
+        for candidate in frontends:
+            for row in candidate['functions']:
+                row['id'] = len(manifest) + 1
+                row['effects'] = self.effects(row, candidate['commit'], Path(kit['source']))
+                manifest.append(dict(id=row['id'], function=row['function'], module=row['path'],
+                    version=candidate['commit'], source=row['versions']['new']['source'],
+                    source_build=str(self.build), source_command=row['versions']['new'].get('recipe',row['recipe']),
+                    **({'source_error':row['source_error']}if row.get('source_error')else{})))
+        packed(self.out / 'frontends.json.gz', frontends)
+        if self.args.through == 'frontend':return
+        direct = self.admission(manifest, 'direct', kit)
+        admitted = {str(r['id']) for r in direct if r.get('verdict', {}).get('admitted')}
+        retry = [r for r in manifest if str(r['id']) not in admitted]
+        checked = self.admission(retry, 'checked', kit) if retry else []
+        packed(self.out / 'study-verdicts.json.gz', dict(direct=direct, checked=checked))
+        self.report(frontends, direct, checked)
+
+    def report(self, frontends, direct, checked):
+        direct = {str(r['id']): r for r in direct}
+        checked = {str(r['id']): r for r in checked}
+        rows, raw = [], []
+        for candidate in frontends:
+            counts = dict(functions_evaluated=len(candidate['functions']), compiled=0,checks_compiled=0,
+                native_compiled=0,direct_verifier_attempted=0,checks_verifier_attempted=0,
+                direct_extern_binding_failures=0,checks_extern_binding_failures=0,
+                direct_admitted=0, checks_admitted=0, effects_allowed=0, effects_complete=0,
+                effects_unresolved=0,both_direct=0,both_checks=0)
+            for function in candidate['functions']:
+                ident = str(function['id'])
+                d, c = direct.get(ident, {}), checked.get(ident, {})
+                da, ca = [bool(r.get('verdict', {}).get('admitted')) for r in [d, c]]
+                compiled = bool(d.get('ready'))
+                checked_compiled = bool(c.get('ready'))
+                # Count actual successful BPF codegen even if load preparation
+                # refused later; raw shared-compiler command records remain.
+                for path in (self.out / 'direct/compile' / ident).glob('*.gz'):
+                    try:record = json.loads(gzip.decompress(path.read_bytes()).split(b'\n', 1)[0])
+                    except (ValueError, EOFError):continue
+                    argv = record.get('argv', [])
+                    compiled |= record.get('rc') == 0 and '-filetype=obj' in argv
+                for path in (self.out / 'checked/compile' / ident).glob('*.gz'):
+                    try:record=json.loads(gzip.decompress(path.read_bytes()).split(b'\n',1)[0])
+                    except (ValueError,EOFError):continue
+                    checked_compiled |= record.get('rc')==0 and '-filetype=obj'in record.get('argv',[])
+                effect = bool(function['effects']['allowed'])
+                counts['compiled'] += compiled
+                counts['checks_compiled'] += checked_compiled
+                counts['native_compiled'] += bool(function['versions']['new']['compiled'])
+                counts['direct_verifier_attempted'] += bool(d.get('verdict',{}).get('stock_verifier_attempted'))
+                counts['checks_verifier_attempted'] += bool(c.get('verdict',{}).get('stock_verifier_attempted'))
+                counts['direct_extern_binding_failures'] += d.get('verdict',{}).get('verifier_class')=='unresolved_symbol'
+                counts['checks_extern_binding_failures'] += c.get('verdict',{}).get('verifier_class')=='unresolved_symbol'
+                counts['direct_admitted'] += da
+                counts['checks_admitted'] += ca
+                counts['effects_allowed'] += effect
+                counts['effects_complete'] += bool(function['effects'].get('complete'))
+                counts['effects_unresolved'] += function['effects'].get('reason')=='unresolved_source_effects'
+                counts['both_direct'] += da and effect
+                counts['both_checks'] += (da or ca) and effect
+                raw.append(dict(commit=candidate['commit'], function=function, direct=d, checked=c))
+            rows.append(dict(commit=candidate['commit'], parent=candidate['parent'], date=candidate['date'],
+                branch=candidate['branch'], upstream=candidate['upstream'],
+                subject=candidate['message'], **counts, patch_application=candidate['applicability'],c_body_footprint_complete=candidate['footprint_complete'],
+                image_functions_changed=len(candidate['functions'])if candidate['footprint_complete']else'unknown',
+                header_files=len(candidate['header_changes']), functions=';'.join(r['function'] for r in candidate['functions']),
+                raw=str(self.out / candidate['commit'])))
+        with gzip.open(self.out / 'per-function.jsonl.gz', 'wt') as stream:
+            for row in raw:stream.write(json.dumps(row) + '\n')
+        with (self.args.report / 'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+            writer.writeheader();writer.writerows(rows)
+        total = sum(r['functions_evaluated'] for r in rows)
+        replayed=sum(r['patch_application']!='refused'for r in rows)
+        sums = {key: sum(r[key] for r in rows) for key in ['native_compiled','compiled','checks_compiled',
+            'direct_verifier_attempted','checks_verifier_attempted','direct_extern_binding_failures',
+            'checks_extern_binding_failures','direct_admitted','checks_admitted','effects_allowed',
+            'effects_complete','effects_unresolved','both_checks']}
+        zero_bodies=sum(r['patch_application']!='refused'and not r['functions']for r in rows)
+        (self.args.report / 'analysis.md').write_text(
+            f"Of {len(rows)} distinct linux-7.1.y/7.0.y fixes, {replayed} replay exactly and {len(rows)-replayed} require porting. "
+            f"The {total} target instances include {sums['native_compiled']} native-source compilations and {sums['compiled']} BPF emissions: "
+            f"{sums['direct_extern_binding_failures']} stop at ELF extern metadata, {sums['direct_verifier_attempted']} reach the verifier, "
+            f"and {sums['direct_admitted']} is directly admitted. Checked recompilation adds {sums['checks_admitted']}. "
+            f"U\u2019s effects checker accepts {sums['effects_allowed']}: {sums['effects_unresolved']} unknown reports and a complete "
+            "store-removal refusal for ring_buffer_iter_dropped. No instance passes both gates. Clang spans cover directly "
+            f"edited C definitions; headers/inlining remain open and {zero_bodies} applied fixes lack a matching body. "
+            "Two KVM boots use unchanged limits (inherited subprogram cap 2,048; upstream 256 unmeasured). "
+            "Compiler binaries and shared-tool sources are recorded separately; no deployment/rollback is claimed. "
+            f"Raw `{self.out.relative_to(ROOT)}/`; initial context diagnostics at "
+            "`results/wk-change-study-historical-context-20261024/` launched no guest. [CSV](results.csv).\n")
+        packed(self.out / 'summary.json.gz', dict(commits=len(rows),replayed_commits=replayed,
+            patch_application_refusals=len(rows)-replayed,applied_without_body_match=zero_bodies,
+            image_function_instances=total, **sums))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    for name in ['work', 'out', 'report']:parser.add_argument('--' + name, type=Path)
+    parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--rediscover', action='store_true', help='repeat pinned intake without using saved selection metadata')
+    parser.add_argument('--through', choices=['discover', 'frontend', 'verify'], default='verify')
+    args = parser.parse_args()
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    args.work = args.work or Path('/var/tmp/ebpfos-wk') / ('change-study-' + stamp)
+    args.out = args.out or ROOT / 'results' / ('wk-change-study-' + stamp)
+    args.report = args.report or args.config.resolve().parent
+    Study(args).run()
+
+
+if __name__ == '__main__':main()

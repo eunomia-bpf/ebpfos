@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild a committed L1 image on the workspace, then restart the census.
+"""Rebuild a committed L1 image in bounded node scratch, then run the census.
 
 Canonical IR, BTF and images are borrowed in place. Only source and the small
 kernel configuration are materialized. Temporary build files stay in --work.
@@ -19,11 +19,13 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
+sys.path.insert(0, str(ROOT))
+from tools.whole_image.scratch_space import ROOT as SCRATCH, CAP_BYTES, RESERVE_BYTES, allocated
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--work', type=Path, default=ROOT / '.build/wk-link-image')
+    parser.add_argument('--work', type=Path, default=SCRATCH / 'image')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--pin', default='HEAD')
@@ -34,20 +36,21 @@ def main():
     parser.add_argument('--then-census', action='store_true')
     args = parser.parse_args()
     work = args.work.resolve()
-    if not work.is_relative_to(Path('/workspaces')):
-        parser.error('this rebuild uses the persistent workspace volume')
+    if not work.is_relative_to(SCRATCH):
+        parser.error('regenerable image builds belong under ' + str(SCRATCH))
     source, image, temporary = work / 'source', work / 'image', work / 'tmp'
     for path in [work, args.out, args.report, temporary]:
         path.mkdir(parents=True, exist_ok=True)
     environment = dict(os.environ, TMPDIR=str(temporary))
     pin = subprocess.check_output(['git', '-C', ROOT / 'kernel', 'rev-parse', args.pin], text=True).strip()
     state = dict(pin=pin, work=str(work), image=str(image), started_at=time.time(),
-                 phase='building', external_scratch_bytes=0, canonical_assets_copied=0)
+                 phase='building', external_scratch_bytes=allocated(work), canonical_assets_copied=0)
 
     def record(name, value):
         (args.out / (name + '.json.gz')).write_bytes(gzip.compress(json.dumps(value).encode()))
 
     def save():
+        state['external_scratch_bytes'] = allocated(work)
         record('state', state)
         target = ROOT / '.build/wk-whole-kernel/image-restart-current.json'
         target.write_text(json.dumps(state, indent=2) + '\n')
@@ -63,10 +66,10 @@ def main():
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
             def monitor():
                 while not stopped.wait(15):
-                    size = int(subprocess.check_output(['du', '-sb', work]).split()[0])
+                    size = allocated(work)
                     free = shutil.disk_usage(work).free
-                    if size > args.max_build_gib * (1 << 30) or free < (1 << 30):
-                        record(label + '-disk-stop', dict(build_bytes=size, workspace_free_bytes=free))
+                    if size > args.max_build_gib * (1 << 30) or allocated(SCRATCH) >= CAP_BYTES - RESERVE_BYTES or free < (1 << 30):
+                        record(label + '-disk-stop', dict(build_bytes=size, scratch_free_bytes=free))
                         os.killpg(process.pid, signal.SIGTERM)
                         return
             watcher = threading.Thread(target=monitor, daemon=True)
@@ -120,9 +123,9 @@ def main():
             f"A committed-source image at kernel {pin} was rebuilt under `{work}` after the pod eviction; "
             "the canonical configuration adds module/livepatch support for the comparison arm. This is host "
             "preparation, with no new verifier admission or KVM link count. Canonical IR, BTF and images "
-            f"were not copied; external scratch is zero. Raw: `{args.out}/`; [CSV](results.csv).\n")
+            f"were not copied; node scratch is capped at 40 GB across WK. Raw: `{args.out}/`; [CSV](results.csv).\n")
         (args.report / 'results.csv').write_text(
-            'metric,value\nkernel_pin,' + pin + '\nexternal_scratch_bytes,0\ncanonical_assets_copied,0\nkvm_runs,0\n')
+            'metric,value\nkernel_pin,' + pin + '\nexternal_scratch_bytes,' + str(allocated(work)) + '\nnode_scratch_cap_bytes,40000000000\ncanonical_assets_copied,0\nkvm_runs,0\n')
         if args.then_census:
             run('census-launch', [sys.executable, ROOT / 'tools/whole_image/link_census.py',
                 '--kernel-build', image, '--jobs', args.jobs, '--guest-jobs', '4', '--detach'])

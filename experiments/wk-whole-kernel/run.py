@@ -1009,10 +1009,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                                   {path.name:path.read_bytes() for path in logs.glob('*.gz')})
         shutil.rmtree(folder)
     selected_indices = tuple(rows if indices is None else indices)
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in selected_indices]), 1):
-            f.result()
-            if count % 100 == 0: print(f'load preparation {count}/{len(selected_indices)}', flush=True)
+    from tools.whole_image.work_pool import results as work_results
+    cleanup = lambda index: shutil.rmtree(out/str(index), ignore_errors=True)
+    for count, _ in enumerate(work_results(selected_indices, assemble, cleanup, jobs), 1):
+        if count % 100 == 0: print(f'load preparation {count}/{len(selected_indices)}', flush=True)
     if retry_resources:
         failed = preparation_resource_failures(run, rows)
         if failed: retry_preparations(build, run, prepared, inventory, rows, failed)
@@ -1366,7 +1366,9 @@ def run_once(args):
     if not reuse_snapshot: require_preparation_inputs()
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
-    build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
+    build = ROOT/'.build/wk-whole-kernel'/stamp
+    from tools.whole_image.scratch_space import configured_build
+    configured_build(build)
     source_types_input = SOURCE_CALLSITE_TYPES.capture(build, run)
     native_input = None
     inline_input = None

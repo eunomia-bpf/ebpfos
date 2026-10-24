@@ -60,6 +60,27 @@ class RecoveryTest(unittest.TestCase):
                 self.assertEqual(link_census.recover(Mock())['returncode'], 2)
                 entries.assert_not_called()
 
+    def test_completed_compilation_resumes_loads_before_entry_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw, source = root / 'raw', root / 'source'
+            raw.mkdir(); source.mkdir()
+            (source / 'compiler-checkpoint.json.gz').write_bytes(gzip.compress(b'{}'))
+            state = root / 'state.json'
+            state.write_text(json.dumps(dict(pid=99999999, child_pid=99999998,
+                raw='raw', source_run=str(source), cache_policy='terminal')))
+            args = Mock()
+            args.kernel_build = root / 'image'
+            args.jobs = 2
+            args.guest_jobs = 1
+            with patch.object(link_census, 'ROOT', root), patch.object(link_census, 'STATE', state), \
+                 patch.object(link_census, 'execute', return_value=0) as execute, \
+                 patch.object(link_census, 'entries', return_value={'completed': True}) as entries:
+                self.assertEqual(link_census.recover(args), {'completed': True})
+                self.assertIn('--resume', execute.call_args.args[0])
+                self.assertIn(source, execute.call_args.args[0])
+                entries.assert_called_once()
+
 
 if __name__ == '__main__':
     unittest.main()

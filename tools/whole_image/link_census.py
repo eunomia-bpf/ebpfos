@@ -8,14 +8,32 @@ sys.path.insert(0,str(HERE));sys.path.insert(0,str(ROOT))
 DEFAULT_IMAGE=ROOT/'.build/wk-link-image/image'
 def packed(path,value):path.write_bytes(gzip.compress(json.dumps(value).encode()))
 def execute(argv,raw,label,state):
+    from tools.whole_image.scratch_space import ROOT as scratch_root, allocated, CAP_BYTES, RESERVE_BYTES
     argv=list(map(str,argv));start=time.time();packed(raw/(label+'-command.json.gz'),dict(argv=argv,started_at=start))
     with gzip.open(raw/(label+'.log.gz'),'wb')as log:
-        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,env=dict(os.environ,TMPDIR=str(ROOT/'.build/wk-whole-kernel/tmp'),EBPFOS_WK_CACHE_POLICY='terminal'))
+        temporary=scratch_root/'tmp';temporary.mkdir(parents=True,exist_ok=True)
+        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,env=dict(os.environ,TMPDIR=str(temporary),EBPFOS_WK_CACHE_POLICY='terminal',EBPFOS_WK_SCRATCH_ROOT=str(scratch_root)))
         state.update(child_pid=child.pid,child_argv=argv);save(state)
-        for line in iter(child.stdout.readline,b''):
-            log.write(line);log.flush()
-            if label=='source'and line.startswith(b'run '):
-                state['source_run']=line.decode().split()[1].rstrip(';');save(state)
+        checked=0
+        while child.poll() is None:
+            if time.monotonic()-checked>5:
+                used=allocated();checked=time.monotonic()
+                state.update(scratch_allocated_bytes=used,external_scratch_bytes=used,scratch_cap_bytes=CAP_BYTES);save(state)
+                if used>=CAP_BYTES-RESERVE_BYTES:
+                    packed(raw/(label+'-scratch-stop.json.gz'),dict(allocated_bytes=used,cap_bytes=CAP_BYTES,reserve_bytes=RESERVE_BYTES,compiler_or_verifier_failure=False))
+                    os.killpg(child.pid,signal.SIGTERM)
+                    try:child.wait(timeout=5)
+                    except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL)
+                    break
+            if select.select([child.stdout],[],[],1)[0]:
+                block=os.read(child.stdout.fileno(),65536)
+                if block:log.write(block);log.flush()
+                if label=='source':
+                    for line in block.splitlines():
+                        if line.startswith(b'run '):state['source_run']=line.decode().split()[1].rstrip(';');save(state)
+        remainder=child.stdout.read()
+        if remainder:log.write(remainder)
+        child.stdout.close()
         code=child.wait()
     packed(raw/(label+'-exit.json.gz'),dict(returncode=code,elapsed_seconds=time.time()-start));return code
 STATE=ROOT/'.build/wk-whole-kernel/link-census-current.json'
@@ -28,7 +46,9 @@ def retain(state):
     worker=threading.Thread(target=capture,args=(Path(state['source_run']),ROOT/state['raw']/'source-inputs'),daemon=True)
     worker.start();return worker
 def entries(args,state):
+    from tools.whole_image.scratch_space import place
     stamp=Path(state['raw']).name.removeprefix('wk-link-census-');raw=ROOT/state['raw'];out=ROOT/state['report']
+    place(ROOT/'.build/wk-whole-kernel'/('link-'+stamp))
     state['phase']='whole-image entry preparation and KVM link checks';save(state)
     code=execute([sys.executable,CODE/'link_entries.py','--source-run',state['source_run'],'--kernel-build',args.kernel_build,'--work',ROOT/'.build/wk-whole-kernel'/('link-'+stamp),'--out',raw/'entries','--report',out,'--jobs',args.jobs],raw,'entries',state)
     state.update(phase='completed'if not code else'entry controller failed; raw retained',returncode=code,completed_at=time.time(),next_run_at=state['started_at']+args.interval_seconds);save(state);packed(raw/'census-exit.json.gz',state)
@@ -55,6 +75,11 @@ def recover(args):
     # No exit status can be recovered for an orphan. Require its actual
     # complete per-function results and summary before attempting entries.
     if not(source/'per-function.jsonl.gz').exists()or not(source/'summary.json.gz').exists():
+        if (source/'compiler-checkpoint.json.gz').exists():
+            state['phase']='resuming completed compilation and interrupted load preparation';save(state)
+            label='source-resume-'+datetime.now(timezone.utc).strftime('%H%M%S')
+            code=execute([sys.executable,HERE/'run.py','--resume',source,'--kernel-build',args.kernel_build,'--jobs',args.jobs,'--load-jobs',args.jobs,'--guest-jobs',args.guest_jobs,'--batch-size',32,'--retain-build'],raw,label,state)
+            if not code:return entries(args,state)
         state.update(phase='recovered source exited without complete results; checkpoint retained',returncode=2);save(state);return state
     if worker is not None:worker.join(timeout=30)
     if worker is not None and not(raw/'source-inputs/complete.json.gz').exists():

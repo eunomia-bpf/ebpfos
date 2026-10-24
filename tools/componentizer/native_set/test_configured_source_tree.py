@@ -4,10 +4,37 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from tools.componentizer.native_set.compile_original_unit import configured_command
+from tools.componentizer.native_set.compile_original_unit import configured_command, preserve_source
 
 
 class ConfiguredSourceTreeTests(unittest.TestCase):
+    def test_relocated_version_keeps_original_quoted_header_search(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original, versions = root / 'original', root / 'versions'
+            original.mkdir(); versions.mkdir()
+            (original / 'local.h').write_text('#define VALUE 17\n')
+            before = original / 'unit.c'
+            before.write_text('#include "local.h"\nint value(void) { return VALUE; }\n')
+            changed = versions / 'unit.c'
+            changed.write_text(before.read_text())
+            recipe = root / 'unit.cmd'
+            command = ['clang-18', '-nostdinc', '-O1', '-S', '-emit-llvm', '-c',
+                       '-o', str(root / 'before.ll'), str(before)]
+            recipe.write_text('savedcmd := ' + shlex.join(command) + '\n')
+            stale = [*command[:-1], str(changed)]
+            refused = subprocess.run(stale, capture_output=True)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn(b'local.h', refused.stderr)
+            def run(label, argv):
+                # This control measures C include lookup independently of the
+                # unrelated ABI-retention plugin used by production callers.
+                argv = [a for a in argv if not str(a).startswith('-fpass-plugin=')]
+                subprocess.run(argv, cwd=root, capture_output=True, check=True)
+            output = root / 'after.ll'
+            preserve_source(root, Path('unit.cmd'), output, root / 'unused.so', run, source=changed)
+            self.assertIn('ret i32 17', output.read_text())
+
     def test_actual_frontend_uses_new_source_and_headers_with_saved_config(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

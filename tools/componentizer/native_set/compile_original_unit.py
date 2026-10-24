@@ -63,7 +63,10 @@ def preserve_source(build, command, output, plugin, run, *, source=None,
     argv = configured_command(build, command, source_root=source_root)
     argv[argv.index("-o") + 1] = str(output.resolve())
     if source:
+        original = Path(argv[-1])
+        if not original.is_absolute(): original = Path(build) / original
         argv[-1] = str(source.resolve())
+        argv += ["-iquote", str(original.resolve().parent)]
     argv += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
              "-fpass-plugin=" + str(plugin.resolve())]
     if source_root is not None:

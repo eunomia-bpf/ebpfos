@@ -148,7 +148,7 @@ compile cache operation,function_prefix_saved_executed,21594,operations,compiler
 compile cache operation,function_result_executed,21594,operations,compiler-checkpoint.json.gz
 compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/compiled-calls_executed,2,operations,compiler-checkpoint.json.gz
+compile cache operation,image/compiled-calls_executed,3,operations,compiler-checkpoint.json.gz
 compile cache operation,image/original-inventory_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/prepared-inventory_executed,1,operations,compiler-checkpoint.json.gz
@@ -170,4 +170,4 @@ compile cache operation,lower/refine_executed,21594,operations,compiler-checkpoi
 compile cache operation,lower/source-control_executed,21594,operations,compiler-checkpoint.json.gz
 compile cache operation,lower/stack-records_executed,21594,operations,compiler-checkpoint.json.gz
 compile cache operation,lower/types_executed,21594,operations,compiler-checkpoint.json.gz
-compile phase before preparation,cache_elapsed,9483.044521074742,seconds,compiler-checkpoint.json.gz
+compile phase before preparation,cache_elapsed,9994.652500623837,seconds,compiler-checkpoint.json.gz

@@ -1,0 +1,22 @@
+{
+  "commits": 100,
+  "tip": "81d3924095fd017e473332a9b6dd6dd0e3d9a59b",
+  "branch": "linux-7.1.y",
+  "history": ".build/wk-change-study/history",
+  "search_commits": 2000,
+  "kernel_build": ".build/wk-link-image/image",
+  "compiler_tools": "/workspaces/repository/.build/wk-whole-kernel/20261024T075947Z",
+  "source_names": "results/wk-20261024T075947Z/function-debug-names.tsv.gz",
+  "tips": [
+    {
+      "branch": "linux-7.1.y",
+      "tip": "81d3924095fd017e473332a9b6dd6dd0e3d9a59b"
+    },
+    {
+      "branch": "linux-7.0.y",
+      "tip": "458c6079fc1d41d564c37679c8ace02cd83ee817"
+    }
+  ],
+  "repository": "https://github.com/gregkh/linux.git",
+  "rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json"
+}

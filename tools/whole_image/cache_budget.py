@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 DEFAULT_BYTES = 12 * (1 << 30)
-MAX_BYTES = 50_000_000_000
+MAX_BYTES = 40_000_000_000
 
 
 class CacheCapacityError(RuntimeError):
