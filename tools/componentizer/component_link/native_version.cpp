@@ -99,10 +99,11 @@ int main(int argc,char **argv) {
     auto *sourceOwner=module->getFunction(*owner),*nativeOwner=native->getFunction(*owner);
     auto *sourceDebug=ebpfos::native_set::nativeDataSource(*global);
     auto *nativeDebug=bound?ebpfos::native_set::nativeDataSource(*bound):nullptr;
-    auto sourceType=ebpfos::native_set::nativeDataScalar(*global);
-    auto nativeType=bound?ebpfos::native_set::nativeDataScalar(*bound):std::nullopt;
+    auto sourceType=ebpfos::native_set::nativeDataStorage(*global);
+    auto nativeType=bound?ebpfos::native_set::nativeDataStorage(*bound):std::nullopt;
     if(!bound || (original&&bound!=original) || !sourceType || !nativeType || !(*sourceType==*nativeType) ||
        global->getValueType()!=bound->getValueType() || global->getAlign()!=bound->getAlign() ||
+       global->getSection()!=bound->getSection() ||
        !sourceDebug || !nativeDebug || sourceDebug->getName()!=variable || nativeDebug->getName()!=variable ||
        !sourceOwner || !nativeOwner || !sourceOwner->getSubprogram() || !nativeOwner->getSubprogram() ||
        sourceDebug->getFile()!=sourceOwner->getSubprogram()->getFile() ||

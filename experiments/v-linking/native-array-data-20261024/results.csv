@@ -1,0 +1,47 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"devkmsg_sysctl_set_loglvl; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,devkmsg_sysctl_set_loglvl source expressions; every containing entry rebuilt automatically
+original_shared_array_cases,161,cases,real sysctl writes/readbacks; invalid writes restore original string and read-mostly flag storage across every native generation
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,161,cases,independent printk-sysctl/shared-array oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,268960.5,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,122222.0,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,267261.0,ns,same 1 Linux entries; alternating control order
+devkmsg_sysctl_set_loglvl_call_p50_generation_0,18.994850158691406,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+devkmsg_sysctl_set_loglvl_call_p50_generation_1,18.73552703857422,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+devkmsg_sysctl_set_loglvl_call_p50_generation_2,18.93579864501953,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+devkmsg_sysctl_set_loglvl_call_p50_generation_3,18.828994750976562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+devkmsg_sysctl_set_loglvl_call_p50_generation_4,18.908645629882812,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+devkmsg_sysctl_set_loglvl_call_p50_generation_5,18.96135711669922,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+devkmsg_sysctl_set_loglvl_unmodified_native_reference,18.954872131347656,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cumulative_source_unit_originals_executed,11,functions,previous ten Linux originals plus devkmsg_sysctl_set_loglvl; unchanged parser and fixture entries excluded
+original_shared_storage_imports,2,objects,original devkmsg_log_str[10] and .data..read_mostly devkmsg_log; no module copies
+unchanged_private_function_imports,1,functions,original __control_devkmsg; source C ABI preserved; no new Linux relinkability count
+changed_generation_error_checks,54,cases,18 changed-generation windows times three invalid sysctl writes; errno22+generation and exact shared state restored
+original_generation_error_checks,15,cases,five original-generation windows times three invalid writes; original EINVAL and shared state restored
+exports_preserved,4447,symbols,all original stock exports remain; three source aliases added
+exports_added,3,symbols,one original private parser plus original flag and string storage
+load_average_original_unit_entries,3,functions,preparation only: get_avenrun plus __x64_sys_sysinfo and loadavg_proc_show from original image DWARF
+incomplete_load_average_unit_refusals,1,builds,getter-only changed source refused missing __x64_sys_sysinfo before .ko or functions.tsv exists; no load-average relinkability claim
+host_controls_passed,79,tests,"real LLVM extraction, source-unit, archive, native-mode and image-support controls; host diagnostics"
+prior_numeric_metrics_unchanged,318,metrics,"seven previous Linux-unit reports, two image-sized fixture reports and two earlier lifetime reports"
+protected_changed_function_admissions,0,functions,"trusted native global comparison; no changed-body stock proof, U effect containment or selected-process fault rollback claim"
+kernel_version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 24 07:56:30 UTC 2026",identity,actual KVM guest; configured Clang18.1.3 and LLD18.1.3; Linux7.1.8
+kernel_revision,91f9296423e3dcafacfb03f3cb4b9347f45d45b0,identity,recorded landed kernel source; no kernel changes in this step
+prior_large_fixture_transaction_functions,20965,functions,"separate earlier 20,965-entry module fixture: native fixture; one entry journal"
+prior_large_fixture_retirement_p50,90645195,ns,"separate earlier 20,965-entry module fixture: native ioctl elapsed when used; RCU and stack checks included"
+prior_large_fixture_entry_bytes_checked,607985,entries,"separate earlier 20,965-entry module fixture: independently decoded JMP or exact original bytes"
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,"separate earlier 20,965-entry module fixture: kernel elapsed; includes text patch CPU synchronization"
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,"separate earlier 20,965-entry module fixture: kernel elapsed; includes text patch CPU synchronization"
+prior_large_fixture_call_p50_generation_0,16.66402467654424,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_1,22.063196380127593,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_2,23.4811554413606,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_3,21.933650950989744,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_4,21.78189802945385,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_5,22.099650272776056,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"

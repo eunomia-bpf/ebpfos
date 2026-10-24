@@ -1,0 +1,34 @@
+{
+  "functions": [
+    "devkmsg_sysctl_set_loglvl"
+  ],
+  "translation_unit": "kernel/printk/printk.c",
+  "before": "strscpy(devkmsg_log_str, old_str);\n\n\t\t\treturn -EINVAL;",
+  "after": "strscpy(devkmsg_log_str, old_str);\n\n\t\t\treturn -EINVAL - {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "devkmsg",
+  "probe_source": "devkmsg_probe.c",
+  "workload_source": "devkmsg_workload.c",
+  "probe_symbols": {
+    "entry_address": "devkmsg_sysctl_set_loglvl",
+    "state_address": "devkmsg_log_str",
+    "flags_address": "devkmsg_log"
+  },
+  "linked_probe_symbols": {
+    "entry_address": "devkmsg_sysctl_set_loglvl",
+    "state_address": "__ebpfos_native_import_devkmsg_log_str",
+    "flags_address": "__ebpfos_native_import_devkmsg_log"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-array-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native comparison; original char array and read-mostly scalar; real sysctl writes and restoration",
+  "scratch_cap_bytes": 40000000000
+}

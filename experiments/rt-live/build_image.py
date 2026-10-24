@@ -59,7 +59,7 @@ def main():
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
  p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
- p.add_argument('--native-import-data',type=Path,help='File-scope scalar imports as variable/owner function pairs')
+ p.add_argument('--native-import-data',type=Path,help='File-scope integer/array imports as variable/owner function pairs')
  p.add_argument('--entry-units',type=Path,help='Computed source units; expand --entry-functions into every containing native entry before reservation')
  p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')

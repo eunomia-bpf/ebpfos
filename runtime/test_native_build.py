@@ -119,6 +119,71 @@ class NativeSource(unittest.TestCase):
         q,_=self.extract(source,native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
+    def array_fixture(self):
+        source='static int shared[2][3]={{1,2,3},{4,5,6}}; void set_shared(int i,int x){shared[i/3][i%3]=x;} int read_shared(int i){return shared[i/3][i%3];} int entry(int x){shared[1][x]+=1;return shared[1][x];} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_array_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.array_fixture()
+        q,ir=self.extract(source.replace('return shared[1][x];','return shared[1][x]+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(int);void set_shared(int,int);int main(void){if(version_0(0)!=6||read_shared(3)!=5)return 1;set_shared(4,40);if(version_0(1)!=42||read_shared(4)!=41)return 2;return entry(1)!=42||version_0(1)!=44;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_array_import_rejects_reshaping(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]={{1,2,3},{4,5,6}}','shared[3][2]={{1,2},{3,4},{5,6}}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_signedness_change(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('static int shared','static unsigned int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_volatile_change(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('static int shared','static volatile int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_alignment_change(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((aligned(64)))='),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_percpu_section(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..percpu")))='),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_keeps_read_mostly_storage(self):
+        source,_,imports=self.array_fixture()
+        source=source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..read_mostly")))=')
+        native=self.native_reference(source)
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+
+    def test_native_array_import_rejects_changed_section(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..read_mostly")))='),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_pointer_elements(self):
+        source='static int *shared[2]; int entry(int x){return shared[x]!=0;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_empty_dimension(self):
+        source='static int shared[0]; int entry(int x){return shared[x];} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
     def test_native_import_without_exported_alias_refuses(self):
         source,native,imports=self.import_fixture(alias=False)
         q,_=self.extract(source,native=native,imports=imports)

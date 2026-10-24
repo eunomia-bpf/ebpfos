@@ -29,8 +29,8 @@ int main(int argc,char **argv) {
    auto *global=module->getGlobalVariable(name,true);
    auto *source=global?ebpfos::native_set::nativeDataSource(*global):nullptr;
    if(!global||global->isDeclaration()||!source||!identifier(name)||source->getName()!=name||
-      !ebpfos::native_set::nativeDataScalar(*global)){
-    errs()<<"native data import needs its original file-scope integer: "<<name<<'\n';return 1;
+      !ebpfos::native_set::nativeDataStorage(*global)){
+    errs()<<"native data import needs its original file-scope integer or integer array: "<<name<<'\n';return 1;
    }
    std::string alias="__ebpfos_native_import_"+name;
    text+="extern typeof("+name+") "+alias+" __attribute__((alias(\""+name+"\")));\nEXPORT_SYMBOL_GPL("+alias+");\n";
