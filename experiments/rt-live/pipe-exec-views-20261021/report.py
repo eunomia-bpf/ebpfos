@@ -5,8 +5,8 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('pipe_flags_report',Path(__file__).resolve().parents[1]/'pipe-flags-views-20261021/report.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous);base=previous.base
 
-def report(raw,destination):
- previous.report(raw,destination,child_extra_calls=(1,1))
+def report(raw,destination,parent_extra_by_slot=((0,0),(0,0))):
+ previous.report(raw,destination,child_extra_calls=(1,1),parent_extra_by_slot=parent_extra_by_slot)
  with destination.open()as stream:rows=list(csv.DictReader(stream))
  columns=list(rows[0]);transitions=checks_total=words_total=0
  def add(**values):rows.append({key:values.get(key,'')for key in columns})
