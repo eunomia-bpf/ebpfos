@@ -1,0 +1,24 @@
+"""Build source-effect inputs and native versions from full Linux C units."""
+import gzip,json,sys
+from pathlib import Path
+from runtime.pipeline import ROOT
+from runtime.native_build import compiler_command
+
+
+def build_versions(*,source_tree,build,recipe,root,module,units,work,out,run,pahole):
+ sources=[];effects=[]
+ for name,text in units:
+  source=work/(name+'.c');source.write_text(text);sources.append(source)
+  frontend=work/(name+'.frontend.bc');effect=work/(name+'.bc');effects.append(effect)
+  run(name+'-source',[*compiler_command(recipe),'-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',source,'-o',frontend],cwd=build)
+  run(name+'-source-locals',['opt-18','-passes=sroa,mem2reg,simplifycfg',frontend,'-o',effect])
+  for path in [source,frontend,effect]:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+ extractor=work/'native-version';run('native-tool',['sh',ROOT/'tools/componentizer/component_link/build-native-version.sh',extractor])
+ roots=work/'roots.txt';roots.write_text(root+'\n');module_work=work/'versions'
+ run('native-build',[sys.executable,ROOT/'tools/rt.py','native-build','--build',build,'--source-tree',source_tree,'--recipe',recipe,'--extractor',extractor,'--out',module_work,'--roots',roots,'--module',module,'--pahole',pahole,*[word for path in sources for word in ['--source',path]]])
+ versions=json.loads((module_work/'versions.json').read_text())['versions']
+ for path in module_work.iterdir():
+  if path.suffix in ['.json','.gz','.ko','.bc']:
+   (out/('native-'+path.name+('' if path.suffix=='.gz' else '.gz'))).write_bytes(path.read_bytes() if path.suffix=='.gz' else gzip.compress(path.read_bytes()))
+ run('native-symbols',['llvm-nm-18','-S','--size-sort',module_work/(module+'.ko')])
+ return module_work,versions,effects

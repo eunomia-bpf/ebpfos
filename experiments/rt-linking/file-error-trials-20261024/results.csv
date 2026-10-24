@@ -1,0 +1,38 @@
+metric,value,unit,scope,app,errno,elapsed_ns
+application_result,0,exit status,baseline_dd,dd,0,5074315
+application_result,0,exit status,baseline_gzip,gzip,0,320555533
+application_result,1,exit status,eio_dd_0,dd,5,760247
+application_result,0,exit status,recovered_eio_dd_0,dd,0,9116548
+object_binding_revocation,3020,ns,eio_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,eio_dd_1,dd,5,790778
+application_result,0,exit status,recovered_eio_dd_1,dd,0,6568700
+object_binding_revocation,2310,ns,eio_dd_1; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,eio_gzip_0,gzip,5,3977770
+application_result,0,exit status,recovered_eio_gzip_0,gzip,0,629549731
+object_binding_revocation,2150,ns,eio_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,eio_gzip_1,gzip,5,1019964
+application_result,0,exit status,recovered_eio_gzip_1,gzip,0,588798753
+object_binding_revocation,2840,ns,eio_gzip_1; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,enospc_dd_0,dd,28,778658
+application_result,0,exit status,recovered_enospc_dd_0,dd,0,7928131
+object_binding_revocation,2550,ns,enospc_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,enospc_dd_1,dd,28,816348
+application_result,0,exit status,recovered_enospc_dd_1,dd,0,7317847
+object_binding_revocation,2520,ns,enospc_dd_1; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,enospc_gzip_0,gzip,28,6006827
+application_result,0,exit status,recovered_enospc_gzip_0,gzip,0,457204135
+object_binding_revocation,2210,ns,enospc_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,enospc_gzip_1,gzip,28,1002223
+application_result,0,exit status,recovered_enospc_gzip_1,gzip,0,335661777
+object_binding_revocation,2920,ns,enospc_gzip_1; controller bracket; future object dispatch; retains old callbacks,,,
+native_object_views_published,8,views,trusted native source-built write_null; shared effects checked,,,
+shared_field_write_refused,1,binding,file.f_flags write exceeds original source effects; no publication,,,
+application_faults_observed,8,runs,real BusyBox dd and gzip; EIO and ENOSPC,,,
+same_open_file_recovered,8,files,global peer retains each exact object across automatic trial revocation,,,
+application_retries_succeeded,8,runs,fresh global objects after trial revocation,,,
+global_peer_successful_jobs,231,jobs,unselected dd; fixed 32 MiB input per successful exit,,,
+global_peer_requested_bytes,7751073792,bytes,requested input of successful fixed-count jobs; not direct byte instrumentation,,,
+global_peer_interval,2953949520,ns,first begin to last end; includes idle and protocol time,,,
+changed_function_verification,0,proofs,trusted native comparison; protected guarantee remains incomplete,,,
+compiler_guard_fault_rollback,0,proofs,application exit triggers revocation; no compiler guard fault,,,
+native_file_regression_calls,18500000,calls,"existing null_lseek views, source refusals and module ownership",,,

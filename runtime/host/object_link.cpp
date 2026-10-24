@@ -224,8 +224,9 @@ int main(int argc,char **argv){
     }if(!alive||remaining==0)break;usleep(1000);--remaining;}while(true);
     result["name"]=name;result["programs_alive"]=int64_t(alive);result["programs"]=int64_t(view_programs[name].size());
    }else if(op=="spawn"){
-    auto id=string(*command,"id"),view=string(*command,"view");if(jobs.count(id)||!views.count(view))throw std::runtime_error("invalid workload or view name");
-    error=policy.select(views[view]);
+    auto id=string(*command,"id");auto view=command->getString("view");
+    if(jobs.count(id)||(view&&!views.count(view->str())))throw std::runtime_error("invalid workload or view name");
+    error=policy.select(view?views[view->str()]:-1);
     if(!error){auto job=std::make_unique<ObjectJob>();result=job->start(*command,true,policy);error=result.getInteger("errno").value_or(-EIO);jobs[id]=std::move(job);}
     int restored=policy.select(-1);if(!error)error=restored;
    }else if(op=="join"){

@@ -2,7 +2,7 @@
 import argparse,gzip,json,subprocess,sys
 from pathlib import Path
 from runtime.pipeline import ROOT
-from runtime.native_build import compiler_command
+from runtime.source_module import build_versions
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
  source=a.kernel_source.resolve()/'drivers/char/mem.c';recipe=a.kernel_build.resolve()/'drivers/char/.mem.o.cmd'
  original=source.read_text();before='static loff_t null_lseek(struct file *file, loff_t offset, int orig)\n{\n\treturn file->f_pos = 0;\n}'
  if original.count(before)!=1:raise ValueError('Linux null_lseek definition changed')
- sources=[];effects=[]
+ units=[]
  for name in ['same','seven','write','abi']:
   after=before.replace('static loff_t','loff_t')
   if name=='seven':after=after.replace('return file->f_pos = 0;','file->f_pos = 0;\n\treturn 7;')
@@ -30,18 +30,8 @@ def main():
    # Keep the real fops initializer type-correct; this separate deliberately
    # wrong root tests the kernel constructor rather than a C diagnostic.
    unit=original.replace('null_lseek','rt_saved_null_lseek')+'\nint null_lseek(struct file *file, loff_t offset, int orig) { return 0; }\n'
-  changed=w/(name+'.c');changed.write_text(unit);sources.append(changed)
-  bc=w/(name+'.bc');effects.append(bc)
-  run(name+'-source',[*compiler_command(recipe),'-O1','-fno-discard-value-names','-emit-llvm','-c',changed,'-o',bc],cwd=a.kernel_build.resolve())
-  for artifact in [changed,bc]:(out/(artifact.name+'.gz')).write_bytes(gzip.compress(artifact.read_bytes()))
- extractor=w/'native-version';run('native-tool',['sh',ROOT/'tools/componentizer/component_link/build-native-version.sh',extractor])
- roots=w/'roots.txt';roots.write_text('null_lseek\n');module_work=w/'versions'
- run('native-build',[sys.executable,ROOT/'tools/rt.py','native-build','--build',a.kernel_build.resolve(),'--source-tree',a.kernel_source.resolve(),'--recipe',recipe,'--extractor',extractor,'--out',module_work,'--roots',roots,'--module','rt_file_versions','--pahole',a.pahole,*[word for path in sources for word in ['--source',path]]])
- versions=json.loads((module_work/'versions.json').read_text())['versions']
- for path in module_work.iterdir():
-  if path.suffix in ['.json','.gz','.ko','.bc']:
-   (out/('native-'+path.name+('' if path.suffix=='.gz' else '.gz'))).write_bytes(path.read_bytes() if path.suffix=='.gz' else gzip.compress(path.read_bytes()))
- run('native-symbols',['llvm-nm-18','-S','--size-sort',module_work/'rt_file_versions.ko'])
+  units.append((name,unit))
+ module_work,versions,effects=build_versions(source_tree=a.kernel_source.resolve(),build=a.kernel_build.resolve(),recipe=recipe,root='null_lseek',module='rt_file_versions',units=units,work=w,out=out,run=run,pahole=a.pahole)
  sys.path.insert(0,str(ROOT/'experiments/rt-live'))
  from entry_build import sdk_includes
  includes=sdk_includes(a.sdk.resolve(),w,run)

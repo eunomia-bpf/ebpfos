@@ -1,0 +1,16 @@
+{
+  "command": "python3 tools/rt.py file-trials",
+  "source": "drivers/char/mem.c:write_null",
+  "apps": [
+    "BusyBox dd",
+    "BusyBox gzip"
+  ],
+  "errors": [
+    "EIO",
+    "ENOSPC"
+  ],
+  "repeats": 2,
+  "mode": "native-comparison",
+  "raw": "results/rt-file-errors-20261024-{01,02,03}",
+  "report": "python3 -m runtime.measurement --kind file-trials results/rt-file-errors-20261024-02/check results/rt-file-errors-20261024-03/check --out EXTRACT"
+}

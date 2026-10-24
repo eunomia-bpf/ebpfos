@@ -516,8 +516,84 @@ def report_native_objects(raw,out,verified=None,journal=None):
  table(out,'results',records,fields)
  return dict(native_calls=total,paired_ratio_median=statistics.median(ratios),replacement_verification=False)
 
+def report_file_trials(raw,out,regression=None):
+ """Check real application failures, same-file recovery and healthy peer I/O."""
+ admission=report_object_link(raw/'run',out)
+ boot=raw/'run/object-link'
+ def read(name):return gzip.decompress((boot/(name+'.gz')).read_bytes()).decode()
+ commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ replies=[json.loads(line) for line in read('object-session.jsonl').splitlines()]
+ trials=[(command,reply) for command,reply in zip(commands,replies) if command.get('rollback_on_failure')]
+ if not trials or admission['native_publications']!=len(trials) or admission['refused_batches']!=1:
+  raise ValueError('file application trial admissions incomplete')
+ if admission['mode']!='native-comparison':raise ValueError('file application trial trust tier changed')
+ peer_request=next(command for command in commands if command.get('id')=='peer' and command['op']=='spawn')
+ if 'view' in peer_request:raise ValueError('peer must use the global binding')
+ probes=list(csv.DictReader(io.StringIO(read('held-probes.csv'))))
+ if len(probes)!=2*len(trials):raise ValueError('shared file recovery probes missing')
+ rows=[]
+ def add(metric,value,unit,scope):rows.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ def application(name,expected,app):
+  samples=list(csv.DictReader(io.StringIO(read(name+'.csv'))))
+  if len(samples)!=1:raise ValueError('application result missing: '+name)
+  row=samples[0]
+  if row['app']!=app or row['tag']!=name or int(row['expected_errno'])!=expected or int(row['probe_errno'])!=expected or int(row['probe_result'])!=(-1 if expected else 1) or int(row['exit_status'])!=(1 if expected else 0) or row['task_global']!='1' or int(row['end_ns'])<=int(row['begin_ns']):
+   raise ValueError('application failure or recovery mismatch: '+name)
+  stderr=read(name+'.stderr')
+  if expected and ('Input/output error' if expected==5 else 'No space left on device') not in stderr:
+   raise ValueError('application did not observe its actual I/O error: '+name)
+  if not expected and app=='dd' and '8192+0 records out' not in stderr:
+   raise ValueError('healthy dd did not finish its fixed input: '+name)
+  rows.append(dict(scope=name,app=app,metric='application_result',value=row['exit_status'],unit='exit status',errno=expected,elapsed_ns=int(row['end_ns'])-int(row['begin_ns'])))
+  return row
+ for app in ['dd','gzip']:application('baseline_'+app,0,app)
+ failed=[]
+ for index,(command,reply) in enumerate(trials):
+  _,app,tag,error,held=command['argv'];error=int(error)
+  if error not in [5,28] or held!='1' or command.get('view')!=tag:
+   raise ValueError('trial selection or errno changed')
+  if not reply.get('binding_revoked') or reply.get('rollback_errno')!=0 or not reply.get('children_drained') or int(reply.get('revocation_ns',0))<=0:
+   raise ValueError('failed application did not revoke its object view')
+  row=application(tag,error,app);failed.append(row)
+  application('recovered_'+tag,0,app)
+  for probe,phase,name,expected in [(probes[2*index],'before',tag,error),(probes[2*index+1],'after','recovered_'+tag,0)]:
+   if probe['tag']!=name or probe['phase']!=phase or int(probe['errno'])!=expected or int(probe['result'])!=(-1 if expected else 1) or int(probe['end_ns'])<int(probe['begin_ns']):
+    raise ValueError('same open file did not recover: '+tag)
+  if int(probes[2*index]['end_ns'])>int(row['begin_ns']) or int(probes[2*index+1]['begin_ns'])<int(row['end_ns']):
+   raise ValueError('retained-file probes do not bracket the failed application')
+  rows.append(dict(metric='object_binding_revocation',value=reply['revocation_ns'],unit='ns',scope=tag+'; controller bracket; future object dispatch; retains old callbacks'))
+ bad=[reply for command,reply in zip(commands,replies) if command['op']=='prepare' and command.get('expect_errno')==-91]
+ if len(bad)!=1 or bad[0].get('reason')!='source_effects_differ':raise ValueError('added shared-field write was not refused')
+ peer=list(csv.DictReader(io.StringIO(read('peer.csv'))))
+ if not peer or any(row['app']!='dd' or row['tag']!='peer' or row['task_global']!='1' or int(row['expected_errno']) or int(row['probe_errno']) or int(row['probe_result'])!=1 or int(row['exit_status']) or int(row['requested_bytes'])!=33554432 or int(row['end_ns'])<=int(row['begin_ns']) for row in peer):
+  raise ValueError('unselected peer I/O failed')
+ if '8192+0 records out' not in read('peer.stderr'):raise ValueError('last peer job did not finish')
+ if int(peer[0]['begin_ns'])>=min(int(row['begin_ns']) for row in failed) or int(peer[-1]['end_ns'])<=max(int(row['end_ns']) for row in failed):
+  raise ValueError('global peer did not span the application trials')
+ for name,expected in [('pinned',-11),('unload',0)]:
+  if list(csv.DictReader(io.StringIO(read(name+'.csv'))))!=[dict(module_errno=str(expected))]:
+   raise ValueError('module ownership failed: '+name)
+ add('native_object_views_published',len(trials),'views','trusted native source-built write_null; shared effects checked')
+ add('shared_field_write_refused',1,'binding','file.f_flags write exceeds original source effects; no publication')
+ add('application_faults_observed',len(failed),'runs','real BusyBox dd and gzip; EIO and ENOSPC')
+ add('same_open_file_recovered',len(failed),'files','global peer retains each exact object across automatic trial revocation')
+ add('application_retries_succeeded',len(failed),'runs','fresh global objects after trial revocation')
+ add('global_peer_successful_jobs',len(peer),'jobs','unselected dd; fixed 32 MiB input per successful exit')
+ add('global_peer_requested_bytes',sum(int(row['requested_bytes']) for row in peer),'bytes','requested input of successful fixed-count jobs; not direct byte instrumentation')
+ add('global_peer_interval',int(peer[-1]['end_ns'])-int(peer[0]['begin_ns']),'ns','first begin to last end; includes idle and protocol time')
+ add('changed_function_verification',0,'proofs','trusted native comparison; protected guarantee remains incomplete')
+ add('compiler_guard_fault_rollback',0,'proofs','application exit triggers revocation; no compiler guard fault')
+ if regression is not None:
+  baseline=report_native_objects(regression,regression/'file-trial-extract')
+  add('native_file_regression_calls',baseline['native_calls'],'calls','existing null_lseek views, source refusals and module ownership')
+ table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
+ return dict(application_faults=len(failed),same_file_recoveries=len(failed),peer_jobs=len(peer),changed_function_verification=False)
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials'],default='named');a=p.parse_args()
+ if a.kind=='file-trials':
+  if len(a.raw) not in [1,2]:p.error('file-trials requires application trials and an optional native-object regression')
+  print(json.dumps(report_file_trials(a.raw[0],a.out,a.raw[1] if len(a.raw)==2 else None)));return
  if a.kind=='native-objects':
   if not 1<=len(a.raw)<=3:p.error('native-objects requires native objects, optional verified regression, optional journal regression')
   print(json.dumps(report_native_objects(a.raw[0],a.out,*a.raw[1:])));return
