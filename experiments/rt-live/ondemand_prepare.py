@@ -19,15 +19,17 @@ def completed_preparations(pending,work,discard=False):
      artifact.unlink()
   yield result
 
-def preflight_component(directory, source=None):
+def preflight_component(directory, source=None, executables=()):
  # A missing Python dependency is one broken toolchain, not a source/body
  # refusal for every member of the class. Run the common entry before jobs.
  source=Path(source)if source else Path(__file__).with_name('component.py')
  argv=[sys.executable,str(source),'--help']
  result=subprocess.run(argv,capture_output=True)
  receipt=directory/'component-preflight.log.gz'
- receipt.write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr))
+ missing=[str(path)for path in executables if path and not(Path(path).is_file()and os.access(path,os.X_OK))]
+ receipt.write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=result.returncode,missing_executables=missing)).encode()+b'\n'+result.stdout+result.stderr))
  if result.returncode:raise RuntimeError('component toolchain unavailable; see '+str(receipt))
+ if missing:raise RuntimeError('component executable unavailable: '+', '.join(missing)+'; see '+str(receipt))
 
 def refusal_details(directory, name, build=None):
  # A failed nested compiler used to collapse every structured ABI refusal
@@ -89,7 +91,7 @@ def main():
  if not a.koperation_pass:
   candidate=a.native_pass.with_name('kop-bindings.so')
   if candidate.is_file():a.koperation_pass=candidate
- preflight_component(o)
+ preflight_component(o,executables=[a.register_entry])
  providers=set()
  if a.provider_manifest:
   payload=a.provider_manifest.read_bytes()

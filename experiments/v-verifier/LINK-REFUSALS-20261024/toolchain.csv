@@ -1,0 +1,7 @@
+metric,value,scope
+preflight_controls,4,host
+false_per_function_emit_failures,36,one missing executable
+pre_verifier_option_refusals,63,stock loader paired with old libbpf
+corrected_complete_admissions,36,same 106-root source cut; 82 compiled; old retained image
+new_linked_names,not measured,no publication claim
+per_call_ns,not measured,no timing claim
