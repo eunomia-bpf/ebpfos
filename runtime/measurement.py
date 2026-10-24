@@ -401,8 +401,47 @@ def report_object_check(raw,out):
  fields=['scope',*result.keys(),'version','calls','worker_existing','worker_new_global','errors']
  table(out,'results',[dict(scope='admission',**result),*rows],fields);return result
 
+def report_object_retirement(raw,out,regression=None):
+ """Check failed-trial binding rollback and code ownership in the KVM test."""
+ result=report_object_link(raw/'run',out)
+ if result['mode']!='verified-comparison' or result['verified_publications']!=2 or result['refused_batches']!=1:
+  raise ValueError('unexpected object retirement admissions')
+ boot=raw/'run/object-link'
+ replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ failed=[row for row in replies if row.get('binding_revoked')]
+ if len(failed)!=1 or failed[0].get('errno')!=-10 or failed[0].get('rollback_errno')!=0:
+  raise ValueError('failed object trial did not revoke its binding')
+ if failed[0].get('rollback_scope')!='future_object_dispatch; old callbacks and shared writes are retained':
+  raise ValueError('object rollback scope missing')
+ if len([row for row in replies if row['errno']==-130])!=1:
+  raise ValueError('revoked object view was reused')
+ statuses=[(row.get('name'),row.get('programs_alive'),row.get('programs')) for row in replies if row['op']=='status']
+ if statuses!=[('seven',1,1),('seven',0,1),('nine',0,1)]:
+  raise ValueError('object code lease did not survive queued work or retire after close')
+ rows=[]
+ for name,version,saved in [('held',0,7),('peer',9,-1),('global',0,-1),('after',0,-1)]:
+  values=list(csv.DictReader(io.StringIO(gzip.decompress((boot/(name+'.csv.gz')).read_bytes()).decode())))
+  expected=dict(version=version,calls=131072,saved_callback=saved,errors=0)
+  if len(values)!=1 or {key:int(value) for key,value in values[0].items()}!=expected:
+   raise ValueError('object retirement callback differential failed: '+name)
+  rows.append(dict(scope=name,**expected))
+ fault=list(csv.DictReader(io.StringIO(gzip.decompress((boot/'fault.csv.gz').read_bytes()).decode())))
+ if fault!=[dict(result='-1',errno='14')]:raise ValueError('explicit device fault missing')
+ fields=['scope',*result.keys(),'version','calls','saved_callback','errors','programs_alive','programs','binding_revoked','revocation_ns']
+ statuses=[dict(scope='held_code' if i==0 else 'released_'+name,programs_alive=alive,programs=count) for i,(name,alive,count) in enumerate(statuses)]
+ if regression is not None:
+  extracted=regression/'retirement-extract'
+  prior=report_object_check(regression,extracted)
+  calls=sum(int(row['calls']) for row in table_rows(extracted,'results') if row['calls'])
+  rows.append(dict(scope='original_object_test',**prior,calls=calls,errors=0))
+ table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
+ return result
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement'],default='named');a=p.parse_args()
+ if a.kind=='object-retirement':
+  if len(a.raw) not in [1,2]:p.error('object-retirement requires one raw directory and an optional original-object regression')
+  print(json.dumps(report_object_retirement(a.raw[0],a.out,a.raw[1] if len(a.raw)==2 else None)));return
  if a.kind=='object-check':
   if len(a.raw)!=1:p.error('object-check needs one raw directory')
   print(json.dumps(report_object_check(a.raw[0].resolve(),a.out.resolve())));return

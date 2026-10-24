@@ -74,7 +74,10 @@ def main():
     guest(work,out,args.image.resolve(),files,launch,'object-link',memory_mib=512,timeout_seconds=180)
     rc=int(gzip.decompress((out/'object-link/controller.rc.gz').read_bytes()))
     if rc:raise RuntimeError('object session failed: '+str(rc)+'; raw output retained')
-    print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust='unchanged native code; object comparisons outside the full fault-rollback guarantee',compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
+    trust={'protected':'changed callbacks refused',
+           'native-comparison':'trusted native replacements; no memory-safety or termination proof',
+           'verified-comparison':'verifier-admitted BPF callbacks; source-to-object correspondence trusted'}[args.mode]
+    print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust=trust,compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
 
 
 if __name__=='__main__':main()

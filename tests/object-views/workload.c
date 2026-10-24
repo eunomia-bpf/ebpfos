@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "commands.h"
 int main(int argc,char **argv)
 {
  if(argc!=3)return 2;
@@ -18,7 +19,7 @@ int main(int argc,char **argv)
   if(lseek(fd,0,SEEK_SET)!=expected)++errors;
   if(fsync(fd)!=expected)++errors;
  }
- long worker=ioctl(fd,0,0),fresh=ioctl(fd,1,0);
+ long worker=ioctl(fd,RT_OBJECT_WORK,0),fresh=ioctl(fd,RT_OBJECT_FRESH,0);
  errors+=worker!=expected;errors+=fresh!=0;close(fd);
  printf("version,calls,worker_existing,worker_new_global,errors\n%ld,%lu,%ld,%ld,%d\n",expected,calls*2,worker,fresh,errors);
  return !!errors;

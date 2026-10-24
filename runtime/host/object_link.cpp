@@ -17,6 +17,8 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <algorithm>
+#include <set>
 #include "../../experiments/rt-live/workload_processes.h"
 #include "workload.h"
 #include "source_compatibility.h"
@@ -39,6 +41,7 @@ struct ObjectPolicy {
   return request.result;
  }
  int select(int fd){rt_object_request request{};request.operation=1;request.descriptor=fd;return call(request);}
+ int revoke(int fd){rt_object_request request{};request.operation=3;request.descriptor=fd;return call(request);}
  ~ObjectPolicy(){if(object)bpf_object__close(object);}
 };
 // RtLinkWorkload owns every descendant of its subreaper. Give each parallel
@@ -63,13 +66,17 @@ class ObjectJob {
   close(reply);close(control);owner=0;reply=control=-1;
  }
 public:
- llvm::json::Object start(const llvm::json::Object &command,bool background){
+ llvm::json::Object start(const llvm::json::Object &command,bool background,ObjectPolicy &policy){
   int requests[2],replies[2];if(pipe2(requests,O_CLOEXEC)||pipe2(replies,O_CLOEXEC))throw std::runtime_error("workload owner pipes");
   owner=fork();if(owner<0)throw std::runtime_error("workload owner fork");
   if(!owner){
    close(requests[1]);close(replies[0]);DIR *fds=opendir("/proc/self/fd");if(!fds)_exit(126);
-   while(auto *entry=readdir(fds)){char *end=nullptr;long fd=strtol(entry->d_name,&end,10);if(!end||*end||fd<=2||fd==dirfd(fds)||fd==requests[0]||fd==replies[1])continue;close(fd);}closedir(fds);
+   while(auto *entry=readdir(fds)){char *end=nullptr;long fd=strtol(entry->d_name,&end,10);if(!end||*end||fd<=2||fd==dirfd(fds)||fd==requests[0]||fd==replies[1]||fd==policy.program||fd==policy.map)continue;close(fd);}closedir(fds);
    RtLinkWorkload job;auto result=job.start(command,"/output",background);bool active=background&&!result.getInteger("errno").value_or(-EIO);
+   // The forked workload inherited selection. Its subreaper owner must not
+   // keep a hidden task lease after an opened object becomes the sole owner.
+   int cleared=policy.select(-1);close(policy.program);close(policy.map);
+   if(cleared){result["errno"]=cleared;job.finish();active=false;}
    send(replies[1],std::move(result));
    if(active){char request;ssize_t n;do{n=read(requests[0],&request,1);}while(n<0&&errno==EINTR);send(replies[1],job.join());}
    _exit(0);
@@ -89,6 +96,7 @@ public:
 static std::string string(const llvm::json::Object &object,const char *name){
  auto value=object.getString(name);if(!value)throw std::runtime_error(std::string("missing ")+name);return value->str();
 }
+static int64_t now_ns(){timespec t{};clock_gettime(CLOCK_MONOTONIC_RAW,&t);return int64_t(t.tv_sec)*1000000000+t.tv_nsec;}
 int main(int argc,char **argv){
  if(argc!=3&&argc!=4)return 2;
  const std::string mode=argc==4?argv[3]:"protected";
@@ -103,6 +111,7 @@ int main(int argc,char **argv){
   for(unsigned id=1;id<btf__type_cnt(types);++id){auto *type=btf__type_by_id(types,id);if(btf_kind(type)==BTF_KIND_FUNC)ids[btf__name_by_offset(types,type->name_off)].push_back(id);}
   auto function_id=[&](const std::string &name){if(ids[name].size()!=1)throw std::runtime_error("missing or ambiguous native function: "+name);return ids[name][0];};
   std::map<std::string,int> views;std::map<std::string,std::unique_ptr<ObjectJob>> jobs;
+  std::map<std::string,std::set<unsigned>> view_programs;
   // Hold all leases until the session's process trees have fully drained.
   std::vector<int> leases;
   struct Cleanup {
@@ -172,21 +181,47 @@ int main(int argc,char **argv){
     std::string reason;unsigned compared=0,before=policy.publications;
     if(!error)error=compatibility.check(effects,reason,compared);
     else reason="replacement_load_refused";
-    if(!error){error=policy.call(request);if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);compatibility.published(std::move(effects));}}
+    if(!error){error=policy.call(request);if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);compatibility.published(std::move(effects));
+     for(auto &id:program_ids)view_programs[name].insert(unsigned(*id.getAsInteger()));}}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
     result["replacement_verified"]=verified_comparison&&!error;
     result["program_ids"]=std::move(program_ids);
     }
+   }else if(op=="revoke"){
+    auto name=string(*command,"name");if(!views.count(name))throw std::runtime_error("unknown object view");
+    auto begin=now_ns();error=policy.revoke(views[name]);result["revocation_ns"]=now_ns()-begin;
+    result["name"]=name;result["binding_revoked"]=!error;
+   }else if(op=="close_view"){
+    auto name=string(*command,"name");auto found=views.find(name);if(found==views.end())throw std::runtime_error("unknown object view");
+    auto lease=std::find(leases.begin(),leases.end(),found->second);if(lease==leases.end())throw std::runtime_error("object lease missing");
+    if(close(found->second))error=-errno;else{leases.erase(lease);views.erase(found);}
+    result["name"]=name;result["controller_lease_closed"]=!error;
+   }else if(op=="status"){
+    auto name=string(*command,"name");if(!view_programs.count(name))throw std::runtime_error("unknown verified view");
+    auto remaining=command->getInteger("release_wait_ms").value_or(0);if(remaining<0||remaining>10000)throw std::runtime_error("invalid release wait");
+    unsigned alive;
+    do{alive=0;for(auto id:view_programs[name]){
+     int fd=bpf_prog_get_fd_by_id(id);if(fd>=0){++alive;close(fd);}else if(errno!=ENOENT)throw std::runtime_error("query object program");
+    }if(!alive||remaining==0)break;usleep(1000);--remaining;}while(true);
+    result["name"]=name;result["programs_alive"]=int64_t(alive);result["programs"]=int64_t(view_programs[name].size());
    }else if(op=="spawn"){
     auto id=string(*command,"id"),view=string(*command,"view");if(jobs.count(id)||!views.count(view))throw std::runtime_error("invalid workload or view name");
     error=policy.select(views[view]);
-    if(!error){auto job=std::make_unique<ObjectJob>();result=job->start(*command,true);error=result.getInteger("errno").value_or(-EIO);jobs[id]=std::move(job);}
+    if(!error){auto job=std::make_unique<ObjectJob>();result=job->start(*command,true,policy);error=result.getInteger("errno").value_or(-EIO);jobs[id]=std::move(job);}
     int restored=policy.select(-1);if(!error)error=restored;
    }else if(op=="join"){
     auto id=string(*command,"id");if(!jobs.count(id))throw std::runtime_error("unknown workload");result=jobs[id]->join();error=result.getInteger("errno").value_or(-EIO);
    }else if(op=="exec"){
-    ObjectJob job;result=job.start(*command,false);error=result.getInteger("errno").value_or(-EIO);
+    auto view=command->getString("view");
+    if(view){if(!views.count(view->str()))throw std::runtime_error("unknown object view");error=policy.select(views[view->str()]);}
+    if(!error){ObjectJob job;result=job.start(*command,false,policy);error=result.getInteger("errno").value_or(-EIO);}
+    int restored=policy.select(-1);if(!error)error=restored;
+    if(error&&view&&command->getBoolean("rollback_on_failure").value_or(false)){
+     auto begin=now_ns();int rollback=policy.revoke(views[view->str()]);result["revocation_ns"]=now_ns()-begin;
+     result["rollback_errno"]=rollback;result["binding_revoked"]=!rollback;
+     result["rollback_scope"]="future_object_dispatch; old callbacks and shared writes are retained";
+    }
    }else throw std::runtime_error("unknown object session operation");
    result["step"]=index;result["errno"]=error;result["mode"]=mode;
    result["changed_function_verification"]=false;result["guard_fault_rollback"]=false;

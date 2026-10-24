@@ -1,0 +1,11 @@
+scope,mode,prepared_batches,native_publications,verified_publications,refused_batches,changed_function_verification,guard_fault_rollback,controller_exit,version,calls,saved_callback,errors,programs_alive,programs,binding_revoked,revocation_ns
+admission,verified-comparison,3,0,2,1,0,0,0,,,,,,,,
+failed_trial,,,,,,,,,,,,,,,1,3600
+held_code,,,,,,,,,,,,,1,1,,
+released_seven,,,,,,,,,,,,,0,1,,
+released_nine,,,,,,,,,,,,,0,1,,
+held,,,,,,,,,0,131072,7,0,,,,
+peer,,,,,,,,,9,131072,-1,0,,,,
+global,,,,,,,,,0,131072,-1,0,,,,
+after,,,,,,,,,0,131072,-1,0,,,,
+original_object_test,verified-comparison,3,0,2,1,0,0,0,,393216,,0,,,,

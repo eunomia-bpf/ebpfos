@@ -9,7 +9,9 @@ def main():
  for name in ['sdk','kernel-source','kernel-build','image','libbpf','work','out']:
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--pahole',required=True)
+ p.add_argument('--kernel-cflags',default='',help='KCFLAGS used for the diagnostic image and fixture module')
  p.add_argument('--build-module-image',action='store_true',help='enable modules in the supplied build and rebuild its bzImage for this test fixture')
+ p.add_argument('--revocation',action='store_true',help='exercise failed-trial revocation with a queued callback and final code release')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  fixtures=ROOT/'tests/object-views'
  def run(label,argv,cwd=None):
@@ -22,10 +24,12 @@ def main():
   config=a.kernel_build.resolve()/'.config'
   (out/'config-before.gz').write_bytes(gzip.compress(config.read_bytes()))
   run('module-config',[a.kernel_source.resolve()/'scripts/config','--file',config,'-e','MODULES','-e','MODULE_UNLOAD'])
-  make=['make','-s','-C',a.kernel_source.resolve(),'O='+str(a.kernel_build.resolve()),'LLVM=-18','PAHOLE='+a.pahole]
+  make=['make','-s','-C',a.kernel_source.resolve(),'O='+str(a.kernel_build.resolve()),'LLVM=-18','PAHOLE='+a.pahole,'KCFLAGS='+a.kernel_cflags]
   run('module-olddefconfig',make+['olddefconfig'])
   source=ROOT/'kernel/kernel/ebpfos/file_views.c'
   (a.kernel_source.resolve()/'kernel/ebpfos/file_views.c').write_bytes(source.read_bytes())
+  header=ROOT/'kernel/kernel/ebpfos/function_views.h'
+  (a.kernel_source.resolve()/'kernel/ebpfos/function_views.h').write_bytes(header.read_bytes())
   (out/'file_views.c.gz').write_bytes(gzip.compress(source.read_bytes()))
   run('module-image',make+['-j8','bzImage','modules'])
   (out/'config-after.gz').write_bytes(gzip.compress(config.read_bytes()))
@@ -63,18 +67,34 @@ def main():
  (out/'native.h.gz').write_bytes(gzip.compress((w/'native.h').read_bytes()))
  (out/'image.json.gz').write_bytes(gzip.compress(json.dumps(dict(image=str(a.image.resolve()),sha256=hashlib.sha256(a.image.read_bytes()).hexdigest(),scope='retained diagnostic image; module/config and file-view changes only')).encode()))
  run('workload',['cc','-static','-O2',fixtures/'workload.c','-o',w/'object-workload'])
+ if a.revocation:run('retirement-workload',['cc','-static','-O2','-pthread',fixtures/'retirement.c','-o',w/'object-retirement'])
  modules=w/'modules';modules.mkdir(exist_ok=True);(modules/'device.c').write_bytes((fixtures/'device.c').read_bytes());(modules/'Makefile').write_text('obj-m += rt_object.o\nrt_object-y := device.o\n')
- run('module',['make','-s','-C',a.kernel_source.resolve(),'O='+str(a.kernel_build.resolve()),'LLVM=-18','PAHOLE='+a.pahole,'M='+str(modules),'modules'])
+ (modules/'commands.h').write_bytes((fixtures/'commands.h').read_bytes())
+ run('module',['make','-s','-C',a.kernel_source.resolve(),'O='+str(a.kernel_build.resolve()),'LLVM=-18','PAHOLE='+a.pahole,'KCFLAGS='+a.kernel_cflags,'M='+str(modules),'modules'])
  commands=[dict(op='baseline',function=function,source=str(versions['baseline'][function])) for function in ['noop_llseek','noop_fsync']]
  for name in ['seven','nine','write']:
   commands.append(dict(op='prepare',name=name,bindings=[dict(function=function,object=str(w/(name+'.o')),source=str(versions[name][function])) for function in ['noop_llseek','noop_fsync']],expect_errno=-91 if name=='write' else 0))
  commands.append(dict(op='exec',argv=['/bin/busybox','insmod','/rt_object.ko']))
- for name,value in [('seven',7),('nine',9)]:
-  commands.append(dict(op='spawn',id=name,view=name,argv=['/object-workload',str(value),name],stdout='/output/'+name+'.csv'))
- commands += [dict(op='exec',argv=['/object-workload','0','global'],stdout='/output/global.csv'),dict(op='join',id='seven'),dict(op='join',id='nine')]
+ if a.revocation:
+  commands += [dict(op='spawn',id='held',view='seven',argv=['/object-retirement','hold'],stdout='/output/held.csv',ready=True),
+   dict(op='exec',view='seven',argv=['/object-retirement','fault'],stdout='/output/fault.csv',rollback_on_failure=True,expect_errno=-10),
+   dict(op='exec',view='seven',argv=['/object-retirement','7'],expect_errno=-130),
+   dict(op='exec',view='nine',argv=['/object-retirement','9'],stdout='/output/peer.csv'),
+   dict(op='exec',argv=['/object-retirement','0'],stdout='/output/global.csv'),
+   dict(op='close_view',name='seven'),dict(op='status',name='seven'),
+   dict(op='exec',argv=['/object-retirement','release']),dict(op='join',id='held'),
+   dict(op='status',name='seven',release_wait_ms=5000),
+   dict(op='exec',argv=['/object-retirement','0'],stdout='/output/after.csv'),
+   dict(op='close_view',name='nine'),dict(op='status',name='nine',release_wait_ms=5000)]
+ else:
+  for name,value in [('seven',7),('nine',9)]:
+   commands.append(dict(op='spawn',id=name,view=name,argv=['/object-workload',str(value),name],stdout='/output/'+name+'.csv'))
+  commands += [dict(op='exec',argv=['/object-workload','0','global'],stdout='/output/global.csv'),dict(op='join',id='seven'),dict(op='join',id='nine')]
  plan=w/'session.json'
  plan.write_text(json.dumps(dict(commands=commands)))
- run('object-link',[sys.executable,ROOT/'tools/rt.py','object-link','--mode','verified-comparison','--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--work',w/'link'/out.name,'--out',out/'run','--file','object-workload='+str(w/'object-workload'),'--file','rt_object.ko='+str(modules/'rt_object.ko')])
+ files=['--file','object-workload='+str(w/'object-workload'),'--file','rt_object.ko='+str(modules/'rt_object.ko')]
+ if a.revocation:files+=['--file','object-retirement='+str(w/'object-retirement')]
+ run('object-link',[sys.executable,ROOT/'tools/rt.py','object-link','--mode','verified-comparison','--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--work',w/'link'/out.name,'--out',out/'run',*files])
 
 
 if __name__=='__main__':main()
