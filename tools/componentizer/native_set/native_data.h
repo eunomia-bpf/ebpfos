@@ -11,6 +11,8 @@
 #include <set>
 #include <map>
 #include <string>
+#include <vector>
+#include "../component_link/unit_types.h"
 namespace ebpfos::native_set {
 inline llvm::DIGlobalVariable *nativeDataSource(llvm::GlobalVariable &global) {
  using namespace llvm;
@@ -31,6 +33,15 @@ inline std::optional<std::string> nativeDataType(llvm::DIType *source,llvm::Type
  if(auto *derived=dyn_cast<DIDerivedType>(source)){
   if(!derived->getAnnotations().empty())return {};
   unsigned tag=derived->getTag();
+  if(tag==dwarf::DW_TAG_pointer_type){
+   auto *pointer=dyn_cast<PointerType>(physical);
+   if(!pointer || pointer->getAddressSpace() ||
+      derived->getSizeInBits()!=layout.getPointerSizeInBits() ||
+      derived->getDWARFAddressSpace())return {};
+   // This describes the stored address cell only. The complete pointee
+   // source graph is compared separately before binding a changed version.
+   return "p"+std::to_string(derived->getSizeInBits());
+  }
   if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
      tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)return {};
   auto child=nativeDataType(derived->getBaseType(),physical,layout,active);if(!child)return {};
@@ -104,6 +115,29 @@ inline std::optional<std::string> nativeDataStorage(llvm::GlobalVariable &global
     (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
  std::set<llvm::DIType *> active;
  return nativeDataType(source->getType(),global.getValueType(),global.getParent()->getDataLayout(),active);
+}
+// Opaque LLVM pointers cannot distinguish int *, char *, a changed record or
+// callback prototype. Reuse the shared recursive source-type comparison; this
+// supplies no dereference permission, lifetime fact or effects containment.
+inline bool sameNativeDataPointers(llvm::DIType *a,llvm::DIType *b) {
+ using namespace llvm;
+ auto collect=[](DIType *type,std::vector<DIType *> &pointers,auto &self)->void {
+  if(auto *derived=dyn_cast_or_null<DIDerivedType>(type)){
+   if(derived->getTag()==dwarf::DW_TAG_pointer_type)pointers.push_back(type);
+   else self(derived->getBaseType(),pointers,self);
+  }else if(auto *record=dyn_cast_or_null<DICompositeType>(type)){
+   if(record->getTag()==dwarf::DW_TAG_array_type)self(record->getBaseType(),pointers,self);
+   else if(record->getTag()==dwarf::DW_TAG_structure_type)
+    for(auto *element:record->getElements())self(dyn_cast<DIType>(element),pointers,self);
+  }
+ };
+ std::vector<DIType *> left,right;collect(a,left,collect);collect(b,right,collect);
+ if(left.size()!=right.size())return false;
+ for(unsigned i=0;i<left.size();++i){
+  std::set<std::pair<DIType *,DIType *>> seen;
+  if(!component_link::sameSourceType(left[i],right[i],seen,true,true))return false;
+ }
+ return true;
 }
 // Mutable imports retain live Linux state. Read-only imports must also retain
 // the source value: discarding a changed initializer would hide that change.

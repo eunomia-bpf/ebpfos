@@ -64,9 +64,13 @@ class PublicExports(unittest.TestCase):
         q=self.export('int shared;int entry(void){return shared;}','shared\n',imports='shared\n')
         self.assertNotEqual(q.returncode,0);self.assertIn(b'duplicate or invalid',q.stderr)
 
-    def test_pointer_storage_remains_unsupported(self):
-        q=self.export('int *shared;int entry(void){return shared!=0;}','shared\n')
-        self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)
+    def test_pointer_export_keeps_original_cell_and_live_target(self):
+        q=self.export('static int a=7,b=11;static int *shared=&a;void set(void){shared=&b;}int entry(void){return *shared;}','',imports='shared\n')
+        self.assertEqual(q.returncode,0,q.stderr)
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('extern int *__ebpfos_native_import_shared;int entry(void);void set(void);int main(void){if(entry()!=7||*__ebpfos_native_import_shared!=7)return 1;set();if(*__ebpfos_native_import_shared!=11)return 2;*__ebpfos_native_import_shared=19;return entry()!=19;}')
+        q=subprocess.run(['clang-18','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
 
     def test_stock_symbol_file_includes_alias_and_public_names(self):
         manifest=self.root/'manifest';manifest.write_text(json.dumps(dict(imports=[dict(variable='private',alias='public_alias')],exports=[dict(symbol='shared',kind='data'),dict(symbol='entry',kind='function')])))

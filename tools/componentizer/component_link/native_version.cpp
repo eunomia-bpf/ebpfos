@@ -106,6 +106,7 @@ int main(int argc,char **argv) {
        !ebpfos::native_set::sameObjectStorage(global->getValueType(),bound->getValueType(),module->getDataLayout()) || global->getAlign()!=bound->getAlign() ||
        global->getSection()!=bound->getSection() ||
        !sourceDebug || !nativeDebug || sourceDebug->getName()!=variable || nativeDebug->getName()!=variable ||
+       !ebpfos::native_set::sameNativeDataPointers(sourceDebug->getType(),nativeDebug->getType()) ||
        !sourceOwner || !nativeOwner || !sourceOwner->getSubprogram() || !nativeOwner->getSubprogram() ||
        sourceDebug->getFile()!=sourceOwner->getSubprogram()->getFile() ||
        nativeDebug->getFile()!=nativeOwner->getSubprogram()->getFile())

@@ -280,11 +280,11 @@ class NativeSource(unittest.TestCase):
         q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..read_mostly")))='),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
-    def test_native_array_import_rejects_pointer_elements(self):
+    def test_native_array_import_keeps_pointer_elements(self):
         source='static int *shared[2]; int entry(int x){return shared[x]!=0;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
         native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
         q,_=self.extract(source,native=native,imports=imports)
-        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+        self.assertEqual(q.returncode,0,q.stderr)
 
     def test_native_array_import_rejects_empty_dimension(self):
         source='static int shared[0]; int entry(int x){return shared[x];} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
@@ -338,10 +338,65 @@ class NativeSource(unittest.TestCase):
         q,_=self.extract(source.replace('unsigned short bins','volatile unsigned short bins'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
-    def test_native_record_import_rejects_pointer_field(self):
-        source,native,imports=self.record_fixture('struct record{int *p;};static struct record shared;int entry(void){return shared.p!=0;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
-        q,_=self.extract(source,native=native,imports=imports)
+    def pointer_fixture(self,source=None):
+        return self.record_fixture(source or 'static int a=7,b=11;static int *shared=&a;void set_shared(void){shared=&b;}int entry(int x){*shared+=x;return *shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+
+    def test_native_pointer_import_keeps_original_cell_and_live_pointee(self):
+        source,native,imports=self.pointer_fixture()
+        q,ir=self.extract(source.replace('return *shared;','return *shared+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@a =',ir);self.assertNotIn('@b =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int);void set_shared(void);int main(void){if(version_0(2)!=10||entry(0)!=9)return 1;set_shared();return version_0(3)!=15||entry(0)!=14;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_record_pointer_array_keeps_original_cells(self):
+        source,native,imports=self.pointer_fixture('struct cell{int value;};static struct cell a={7},b={11};struct record{struct cell *p[2];long count;};static struct record shared={{&a,&b},0};int read_shared(void){return shared.p[1]->value;}int entry(int x){shared.p[1]->value+=x;return shared.p[1]->value;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source.replace('return shared.p[1]->value;}extern','return shared.p[1]->value+1;}extern'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);int main(void){return version_0(3)!=15||read_shared()!=14||entry(2)!=16;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_pointer_pointee_signedness_change_refuses(self):
+        source,native,imports=self.pointer_fixture()
+        q,_=self.extract(source.replace('static int a=','static unsigned int a=').replace('static int *shared','static unsigned int *shared'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_pointee_qualifier_change_refuses(self):
+        source,native,imports=self.pointer_fixture()
+        q,_=self.extract(source.replace('static int *shared','static volatile int *shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_record_layout_change_refuses(self):
+        source,native,imports=self.pointer_fixture('struct cell{int low,high;};static struct cell a={7,11};static struct cell *shared=&a;int entry(void){return shared->low;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source.replace('int low,high;','int high,low;'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_recursive_record_matches(self):
+        source,native,imports=self.pointer_fixture('struct cell{int value;struct cell *next;};static struct cell a={7,0};static struct cell *shared=&a;int entry(void){return shared->value;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('int value;','unsigned int value;'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_callback_prototype_change_refuses(self):
+        source,native,imports=self.pointer_fixture('static int callback(int x){return x+7;}static int (*shared)(int)=callback;int entry(void){return shared(1);}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('callback(int x)','callback(long x)').replace('(*shared)(int)','(*shared)(long)'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_cell_cannot_be_integer(self):
+        source,native,imports=self.pointer_fixture('static int *shared;int entry(void){return shared!=0;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source.replace('int *shared','unsigned long shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_constant_pointer_still_requires_initializer_binding(self):
+        source,native,imports=self.pointer_fixture('static int a=7;static int *const shared=&a;int entry(void){return *shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
 
     def test_native_record_import_rejects_union_field(self):
         source,native,imports=self.record_fixture('struct record{union{int a,b;}value;};static struct record shared;int entry(void){return shared.value.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')

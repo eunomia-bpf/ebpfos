@@ -28,3 +28,5 @@ Compare pre/post-O2 loads and stores to shared globals. Include a separately upd
 ## Related lessons
 
 [per function compilation](per-function-compilation.md), [debug type recovery](debug-type-recovery.md), [source less admissions](source-less-admissions.md).
+
+October24 [native pointer imports/CSV](../../experiments/v-linking/native-pointer-data-20261024/analysis.md): the importer refused printk's original log_buf pointer cell. Bind the original cell before optimization, discarding the replacement initializer, so reads and writes still reach live original targets. Equal opaque LLVM pointer cells do not establish equal pointees: the shared recursive source comparison rejects changed target layouts, qualifiers and callback signatures. Host execution observes original pointer reassignment and writes through replacement code; KVM switches both buffer getters through five generations and unloads their modules while preserving original storage. This trusted-native binding supplies no pointer lifetime, NULL or effects guarantee.

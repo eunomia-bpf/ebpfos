@@ -1,0 +1,30 @@
+{
+  "functions": ["log_buf_addr_get", "log_buf_len_get"],
+  "translation_unit": "kernel/printk/printk.c",
+  "edits": [
+    {"before": "return log_buf;", "after": "return log_buf + {value};"},
+    {"before": "return log_buf_len;", "after": "return log_buf_len - {value};"}
+  ],
+  "values": [1, 2, 3, 4, 5],
+  "rounds": 4,
+  "oracle": "logbuf",
+  "probe_source": "logbuf_probe.c",
+  "workload_source": "logbuf_workload.c",
+  "probe_symbols": {
+    "entry_address": "log_buf_addr_get",
+    "length_address": "log_buf_len_get",
+    "state_address": "log_buf",
+    "size_address": "log_buf_len"
+  },
+  "linked_probe_symbols": {
+    "entry_address": "log_buf_addr_get",
+    "length_address": "log_buf_len_get",
+    "state_address": "__ebpfos_native_import_log_buf",
+    "size_address": "__ebpfos_native_import_log_buf_len"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-pointer-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native two-unit transaction; original mutable pointer and length storage; no protected admission",
+  "scratch_cap_bytes": 40000000000
+}

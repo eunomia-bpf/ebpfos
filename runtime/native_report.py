@@ -18,7 +18,7 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp'],default='lcm')
+  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf'],default='lcm')
   parser.add_argument('--constant-function');parser.add_argument('--constant-base',type=int)
   args=parser.parse_args(arguments[1:])
   if args.oracle=='constant' and (not args.constant_function or args.constant_base is None):parser.error('constant oracle needs --constant-function and --constant-base')
@@ -129,7 +129,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid']
+ assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf']
  cmdline=oracle=='cmdline'
  math_units=oracle=='math'
  constant_unit=oracle=='constant'
@@ -142,6 +142,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  string_unit=oracle=='string'
  uuid_unit=oracle=='uuid'
  guid_unit=oracle=='guid'
+ logbuf_unit=oracle=='logbuf'
  source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
  symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
  if constant_unit:source_names=symbols=[constant['function']]
@@ -154,6 +155,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if string_unit:source_names=['_proc_do_string'];symbols=['proc_dostring']
  if uuid_unit:source_names=symbols=['uuid_parse']
  if guid_unit:source_names=['guid_parse'];symbols=['acpi_osc_handshake','acpi_run_osc','guid_parse']
+ if logbuf_unit:source_names=symbols=['log_buf_addr_get','log_buf_len_get']
  cost_symbols=['guid_parse'] if guid_unit else ['get_avenrun'] if loadavg_unit else symbols
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
@@ -275,7 +277,13 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   case,error,a,b=values
   assert case==index and 0<=case<8 and error==(-22 if case<3 or generation else -61)
   assert a==(0x55aa55aa if case<3 or generation else 1) and b==0xa5a5a5a5
+ def check_logbuf(fields,generation,index,previous):
+  case,offset,length,size,unchanged=map(int,fields[1:])
+  assert case==index and 0<=case<8 and size>=64 and offset==generation and length==size-generation and unchanged==1
+  assert previous is None or previous==size
+  return size
  def batch_expected(name,generation):
+  if logbuf_unit:return generation if name=='log_buf_addr_get' else logbuf_size-generation
   if guid_unit:return 120+generation
   if uuid_unit:return 18+generation
   if string_unit:return 77+generation
@@ -290,6 +298,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   if name in ['intlog2','intlog10']:return log_expected(3,generation)[name=='intlog10']
   return 24+generation
  for window,generation in enumerate(generations):
+  logbuf_cases=0;logbuf_size=None
   observed=0;imports_observed=0;thread_cases=0;thread_state=None;devkmsg_cases=0;loadavg_cases=0;caller_cases=0;loadavg_pending=False;loadavg_value=None;ntp_cases=0;ntp_initial=None;string_cases=0;sysctlstring_cases=0;uuid_cases=0;guid_cases=0;osc_cases=0;handshake_cases=0;guid_entries=None
   for fields in csv.reader(io.StringIO(raw('workload'+str(window)+'.stdout'))):
    if fields[0]=='case':
@@ -299,6 +308,9 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='logbuf':
+    assert logbuf_unit
+    logbuf_size=check_logbuf(fields,generation,logbuf_cases,logbuf_size);logbuf_cases+=1;cases+=1
    elif fields[0]=='guid-probe':
     assert guid_unit and guid_entries is None and fields==['guid-probe','3'];guid_entries=3
    elif fields[0]=='guid':
@@ -369,6 +381,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     if loadavg_unit:assert loadavg_pending;loadavg_pending=False
   assert observed==(16 if constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit or ntp_unit or string_unit or uuid_unit or guid_unit else 64 if math_units else 32)
   if guid_unit:assert guid_cases==osc_cases==handshake_cases==8 and guid_entries==3
+  if logbuf_unit:assert logbuf_cases==8 and logbuf_size is not None
   if uuid_unit:assert uuid_cases==8
   if string_unit:assert string_cases==20 and sysctlstring_cases==12
   if ntp_unit:assert ntp_cases==6 and ntp_initial is not None
@@ -381,7 +394,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
  assert native_raw('controller.rc').strip()=='0'
  assert native_raw('clock-before').strip()==native_raw('clock-after').strip()=='tsc'
- references=defaultdict(list);native_cases=0;thread_state=None;loadavg_pending=False;loadavg_value=None;loadavg_cases=0;caller_cases=0;ntp_initial=None;string_cases=0;sysctlstring_cases=0;guid_cases=0;osc_cases=0;guid_entries=None
+ references=defaultdict(list);native_cases=0;thread_state=None;loadavg_pending=False;loadavg_value=None;loadavg_cases=0;caller_cases=0;ntp_initial=None;string_cases=0;sysctlstring_cases=0;guid_cases=0;osc_cases=0;guid_entries=None;logbuf_size=None
  for fields in csv.reader(io.StringIO(native_raw('native-source.csv'))):
   if fields[0]=='case':
    if cmdline:
@@ -390,6 +403,9 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='logbuf':
+   assert logbuf_unit
+   logbuf_size=check_logbuf(fields,0,native_cases,logbuf_size);native_cases+=1
   elif fields[0]=='guid-probe':
    assert guid_unit and guid_entries is None and fields==['guid-probe','2'];guid_entries=2
   elif fields[0]=='guid':
@@ -461,6 +477,12 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if cmdline:add('inline_only_functions_relinked',1,'functions','myisspace has no LLVM definition or native body; both containing parsers switch together')
  add('whole_image_relinkable','','functions','unmeasured outside this executed source unit')
  add('changed_source_functions',len(source_names),'functions',', '.join(source_names)+' source expressions; every containing entry rebuilt automatically')
+ if logbuf_unit:
+  imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
+  expected={name:'__ebpfos_native_import_'+name for name in ['log_buf','log_buf_len']}
+  assert len(imports)==2 and {r[0]:r[1] for r in imports}==expected
+  assert all(r[2]==r[3] and int(r[2],16)>0 for r in imports)
+  add('original_pointer_storage_cases',cases,'cases','returned pointer offset and length use original cells across both entries, every generation and restoration; no private buffer copy')
  if guid_unit:
   imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
   expected={name:'__ebpfos_native_import_'+name for name in ['guid_index','__uuid_parse','acpi_eval_osc']}
@@ -526,7 +548,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
  add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
  add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
- add('behavior_cases',cases,'cases','independent '+('GUID bytes, unchanged UUID parser and both ACPI inline callers' if guid_unit else 'UUID bytes and unchanged native GUID parser' if uuid_unit else 'sysctl-string/shared-enum and uname' if string_unit else 'adjtimex/shared-record and original-native reset' if ntp_unit else 'load-average/shared-array and real syscall/proc callers' if loadavg_unit else 'printk-sysctl/shared-array' if devkmsg_unit else 'sysctl/shared-data' if threads_unit else 'token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'errno/output' if cppc_unit else 'arithmetic')+' oracle covers all original entries and all generations')
+ add('behavior_cases',cases,'cases','independent '+('printk-buffer/original-pointer-cell and length' if logbuf_unit else 'GUID bytes, unchanged UUID parser and both ACPI inline callers' if guid_unit else 'UUID bytes and unchanged native GUID parser' if uuid_unit else 'sysctl-string/shared-enum and uname' if string_unit else 'adjtimex/shared-record and original-native reset' if ntp_unit else 'load-average/shared-array and real syscall/proc callers' if loadavg_unit else 'printk-sysctl/shared-array' if devkmsg_unit else 'sysctl/shared-data' if threads_unit else 'token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'errno/output' if cppc_unit else 'arithmetic')+' oracle covers all original entries and all generations')
  add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
  initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
  add('unit_switch_p50',statistics.median(initial),'ns',str(len(symbols))+' original Linux entries; atomic source-unit publication and restoration')
