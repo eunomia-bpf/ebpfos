@@ -66,6 +66,105 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
         self.assertEqual(transaction(self.prepared, ['first'])['symbols'], ['first'])
         self.assertEqual(transaction(self.prepared, ['middle', 'other'])['symbols'], ['first', 'other'])
 
+    def stripped_inventory(self, *symbols, optimized=False):
+        """Keep real inline DWARF while removing an owner's ELF symbol."""
+        image = self.root/('stripped-'+'-'.join(symbols))
+        subprocess.run(['llvm-objcopy-18', *['--strip-symbol='+name for name in symbols],
+                        self.root/'image', image], check=True)
+        source = self.root/'source.bc'
+        if optimized:
+            source = self.root/'stripped-source-optimized.bc'
+            subprocess.run(['opt-18', '-passes=default<O2>', self.root/'source.bc',
+                            '-o', source], check=True)
+        return json.loads(subprocess.check_output([self.reader, source, image]))
+
+    def test_missing_inline_owner_refuses_the_whole_change(self):
+        prepared = units(self.stripped_inventory('second'))
+        helper, = [r for r in prepared if r['function'] == 'helper']
+        self.assertEqual(helper['symbols'], ['first'])
+        self.assertEqual(helper['unresolved_native_ranges'], 1)
+        plan = transaction(prepared, ['helper', 'other'])
+        self.assertEqual(plan['symbols'], [])
+        self.assertEqual(plan['refusals'], [dict(function='helper', symbol='helper',
+                                               reason='unresolved_native_range')])
+
+    def test_missing_inline_owner_cannot_be_fixed_by_reserving_known_entries(self):
+        plan = transaction(units(self.stripped_inventory('second')), ['helper'],
+                           reserve_entries=True)
+        self.assertEqual(plan['status'], 'blocked')
+        self.assertEqual(plan['symbols'], [])
+        self.assertEqual(plan['refusals'][0]['reason'], 'unresolved_native_range')
+
+    def test_missing_owner_does_not_block_unrelated_source_units(self):
+        prepared = units(self.stripped_inventory('second'))
+        for name in ['first', 'middle', 'other']:
+            self.assertEqual(transaction(prepared, [name])['status'], 'prepared')
+        self.assertEqual(transaction(prepared, ['middle'])['symbols'], ['first'])
+
+    def test_missing_nested_inline_owner_is_retained(self):
+        prepared = units(self.stripped_inventory('first'))
+        middle, = [r for r in prepared if r['function'] == 'middle']
+        self.assertEqual(middle['unresolved_native_ranges'], 1)
+        self.assertEqual(middle['status'], 'blocked')
+        self.assertEqual(transaction(prepared, ['helper'])['symbols'], [])
+
+    def test_optimized_away_helper_with_no_resolved_owners_is_still_reported(self):
+        inventory = self.stripped_inventory('first', 'second', optimized=True)
+        prepared = units(inventory)
+        helper, = [r for r in prepared if r['source_name'] == 'helper']
+        self.assertEqual(helper['origin'], 'dwarf_inline')
+        self.assertEqual(helper['symbols'], [])
+        self.assertEqual(helper['unresolved_native_ranges'], 2)
+        reasons = {r['reason'] for r in transaction(prepared, ['helper'])['refusals']}
+        self.assertEqual(reasons, {'no_surviving_native_copy', 'unresolved_native_range'})
+
+    def test_missing_owner_refuses_before_native_build_or_load(self):
+        from runtime.native_link import main
+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
+            root = Path(directory)
+            write(root/'units.json.gz', units(self.stripped_inventory('second')))
+            (root/'changed').write_text('helper\n')
+            (root/'manifest').write_text('first a b\n')
+            args = ['--mode', 'native-comparison', '--units', str(root/'units.json.gz'),
+                    '--functions', str(root/'changed'), '--manifest', str(root/'manifest')]
+            for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'workload']:
+                args += ['--'+name, str(root/name)]
+            with self.assertRaisesRegex(ValueError, 'unresolved_native_range'):
+                main(args)
+            self.assertFalse((root/'work').exists())
+            self.assertFalse((root/'out').exists())
+
+    def test_old_reader_inventory_requires_new_owner_accounting(self):
+        inventory = json.loads(json.dumps(self.inventory))
+        inventory['schema'] = 2
+        for row in inventory['functions']:
+            row.pop('unresolved_native_ranges')
+        plan = transaction(units(inventory), ['helper'], reserve_entries=True)
+        self.assertEqual(plan['symbols'], [])
+        self.assertEqual(plan['refusals'], [dict(function='helper', symbol='helper',
+                                               reason='missing_native_range_accounting')])
+
+    def test_old_saved_units_cannot_bypass_owner_accounting(self):
+        prepared = json.loads(json.dumps(self.prepared))
+        for row in prepared:
+            row.pop('unresolved_native_ranges')
+        plan = transaction(prepared, ['helper'])
+        self.assertEqual(plan['symbols'], [])
+        self.assertEqual(plan['refusals'][0]['reason'], 'missing_native_range_accounting')
+
+    def test_missing_owner_refuses_before_compiling_a_native_generation(self):
+        from runtime.native_build import main
+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
+            root = Path(directory)
+            write(root/'units.json.gz', units(self.stripped_inventory('second')))
+            (root/'changed').write_text('helper\n')
+            args = ['--units', str(root/'units.json.gz'), '--functions', str(root/'changed')]
+            for name in ['build', 'source-tree', 'extractor', 'out', 'source', 'recipe']:
+                args += ['--'+name, str(root/name)]
+            with self.assertRaisesRegex(ValueError, 'unresolved_native_range'):
+                main(args)
+            self.assertFalse((root/'out').exists())
+
     def test_unknown_function_blocks_whole_transaction(self):
         plan = transaction(self.prepared, ['first', 'absent'])
         self.assertEqual(plan['status'], 'blocked')

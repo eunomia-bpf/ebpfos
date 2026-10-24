@@ -1,0 +1,18 @@
+{
+  "driver": "python3 tools/rt.py link-units; python3 tools/rt.py native-link",
+  "raw": "results/v-unit-owners-20261024",
+  "canonical_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "canonical_image": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux",
+  "regression": "replay five trusted-native NTP generations from 867140a7fa, with newly computed units",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "refusals": [
+    "missing inline owner",
+    "nested owner",
+    "all owners absent after optimization",
+    "legacy inventory",
+    "legacy saved units",
+    "before native build",
+    "before native load"
+  ],
+  "scratch_cap_bytes": 40000000000
+}

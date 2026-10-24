@@ -1,0 +1,38 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"ntp_adjtimex; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,ntp_adjtimex source expressions; every containing entry rebuilt automatically
+original_native_record_reset_checks,138,calls,unchanged native ntp_clear resets original record; changed adjtimex observes that reset after each real syscall write
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,138,cases,independent adjtimex/shared-record and original-native reset oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,309996.5,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,123258.0,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,249921.0,ns,same 1 Linux entries; alternating control order
+ntp_adjtimex_call_p50_generation_0,16.501113891601562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+ntp_adjtimex_call_p50_generation_1,18.0908203125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+ntp_adjtimex_call_p50_generation_2,18.067543029785156,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+ntp_adjtimex_call_p50_generation_3,18.338394165039062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+ntp_adjtimex_call_p50_generation_4,18.066551208496094,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+ntp_adjtimex_call_p50_generation_5,18.04351806640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+ntp_adjtimex_unmodified_native_reference,16.79950714111328,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+host_controls,106,tests,23 source-unit plus83 native source/export/archive/mode controls; host diagnostics
+canonical_source_units_unchanged,34065,source units,same exact native symbol sets and refusals as preceding canonical source-unit inventory
+canonical_originals_prepared,14918,functions,preparation only out of20965; no new execution coverage
+cumulative_originals_executed,15,functions,"unchanged; NTP is a rerun, no newly relinked Linux functions"
+new_originals_executed,0,functions,planner repair; no new Linux bodies
+protected_changed_function_admissions,0,functions,trusted global native comparison; no verifier or selected-process fault guarantee
+missing_owner_before_symbols,2,symbols,old reader accepted first+other while omitting second containing helper
+missing_owner_after_symbols,0,symbols,new plan refuses whole helper+other transaction
+canonical_unresolved_ranges,0,ranges,all canonical source rows retain zero unresolved ranges
+prior_large_fixture_transaction_functions,20965,functions,prior KVM only: native fixture; one entry journal
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,prior KVM only: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,prior KVM only: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_call_p50_generation_3,21.933650950989744,ns/call,prior KVM only: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_4,21.78189802945385,ns/call,prior KVM only: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_5,22.099650272776056,ns/call,prior KVM only: amortized batch mean; indirect caller loop included
+prior_large_fixture_retirement_p50,90645195,ns,prior KVM only: native ioctl elapsed when used; RCU and stack checks included

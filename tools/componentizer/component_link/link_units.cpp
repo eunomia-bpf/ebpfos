@@ -100,13 +100,14 @@ int main(int argc,char **argv) {
    if(!read(at,&value,8,NativeEntryRegion::Constant))return 1;ftrace.insert(value);}
  }
  std::map<Source,std::set<std::string>> copies,definitions;
+ std::map<Source,uint64_t> unresolved;
  std::map<std::string,std::set<std::string>> symbols;
  std::map<uint64_t,std::set<std::string>> addresses;
  for(auto &n:natives){symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);}
  uint64_t inlineDies=0,unresolvedRanges=0;
  auto dwarf=DWARFContext::create(image);
- std::function<void(DWARFDie,const std::set<std::string>&)> visit;
- visit=[&](DWARFDie die,const std::set<std::string> &parent) {
+ std::function<void(DWARFDie,const std::set<std::string>&,bool)> visit;
+ visit=[&](DWARFDie die,const std::set<std::string> &parent,bool incomplete) {
   auto owners=parent;
   bool function=die.getTag()==dwarf::DW_TAG_subprogram;
   bool inlined=die.getTag()==dwarf::DW_TAG_inlined_subroutine;
@@ -114,29 +115,35 @@ int main(int argc,char **argv) {
    auto ranges=die.getAddressRanges();
    if(!ranges){errs()<<toString(ranges.takeError());exit(1);}
    if(function){
-    owners.clear();
+    owners.clear();incomplete=false;
     for(auto &range:*ranges){
      if(range.LowPC==range.HighPC)continue;
+     std::set<std::string> resolved;
      auto found=addresses.find(range.LowPC);
      if(found==addresses.end()){
       // A split range can begin inside its owner's symbol.
-      for(auto &n:natives)if(n.size&&n.address<=range.LowPC&&range.LowPC-n.address<n.size)owners.insert(n.name);
-     }else owners.insert(found->second.begin(),found->second.end());
+      for(auto &n:natives)if(n.size&&n.address<=range.LowPC&&range.LowPC-n.address<n.size)resolved.insert(n.name);
+     }else resolved=found->second;
+     if(resolved.empty())incomplete=true;
+     owners.insert(resolved.begin(),resolved.end());
     }
    }
    Source key=source(die);
    if(!ranges->empty()){
-    if(owners.empty())++unresolvedRanges;
+    if(owners.empty()||incomplete)++unresolvedRanges;
     if(known(key)){
      copies[key].insert(owners.begin(),owners.end());
      if(function)definitions[key].insert(owners.begin(),owners.end());
+     // An unresolved containing range must follow its source declaration,
+     // including nested inline copies. Knowing another owner is insufficient.
+     if(owners.empty()||incomplete)++unresolved[key];
     }
     if(inlined)++inlineDies;
    }
   }
-  for(auto child:die.children())visit(child,owners);
+  for(auto child:die.children())visit(child,owners,incomplete);
  };
- for(auto &unit:dwarf->compile_units())visit(unit->getUnitDIE(false),{});
+ for(auto &unit:dwarf->compile_units())visit(unit->getUnitDIE(false),{},false);
  // LLVM identities join declarations, never guessed numeric symbol suffixes.
  // Include IR provenance as well: later native optimization may elide ranges.
  std::map<std::string,Source> roots;
@@ -178,21 +185,23 @@ int main(int argc,char **argv) {
   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
    {"origin","llvm_definition"},
+   {"unresolved_native_ranges",int64_t(unresolved[key])},
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])}});
  }
  // Optimized IR has already erased many always-inline/static definitions.
  // Their final DWARF ranges still identify every surviving containing body.
  // Keep source-qualified selectors so equal names in different declarations
  // cannot silently select one another. The fixed LLVM census stays separate.
- for(auto &[key,owners]:copies)if(known(key)&&!owners.empty()&&!represented.count(key)){
+ for(auto &[key,owners]:copies)if(known(key)&&(!owners.empty()||unresolved[key])&&!represented.count(key)){
   std::string selector="source:"+std::get<0>(key)+":"+
    std::to_string(std::get<1>(key))+":"+std::get<2>(key);
   functions.push_back(json::Object{{"function",selector},{"file",std::get<0>(key)},
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
    {"origin",definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
+   {"unresolved_native_ranges",int64_t(unresolved[key])},
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)}});
  }
- outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",2},
+ outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
   {"functions",std::move(functions)},{"entries",std::move(entries)},
   {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
