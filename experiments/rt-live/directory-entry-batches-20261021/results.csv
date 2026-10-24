@@ -1,0 +1,44 @@
+check,value,unit,evidence
+stream_open,native,emit: logical_argument_layout,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+nonseekable_open,native,emit: logical_argument_layout,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+generic_file_open,native,emit: address_field_layout,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+noop_llseek,native,emit: address_field_layout,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+simple_get_link,native,native-entry: replacement_result_not_scalar_or_void,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+inode_set_bytes,emitted,prepared_before_guest_admission,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+simple_offset_init,emitted,prepared_before_guest_admission,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+generic_read_dir,emitted,prepared_before_guest_admission,results/rt-directory-entry-batches-20261021-01/functions.json.gz
+initial_directory_callback,1,current_tools_still_refused_unused_arguments_before_fix;before_guests,results/rt-directory-entry-batches-20261021-01/before-register-erasure-functions.json.gz
+erased_unobserved_argument_words,4,physical_arguments_only;original_C_signature_retained;no_pointee_capability,results/rt-directory-entry-batches-20261021-01/generic-read-dir-register-report.json.gz
+compiled_directory_formals,0,native_prefix_arity;four_original_C_arguments_and_return_still_described,results/rt-directory-entry-batches-20261021-01/generic-read-dir-ir.txt.gz
+compiler_host_controls,14,used_or_undefined_body;escaped_entry;special_register;wrong_result;nonregister_native_inputs_keep_formals,results/rt-directory-entry-batches-20261021-01/register-controls/summary.json.gz
+compiler_host_return_state_pairs,514,diagnostics_only;not_KVM,results/rt-directory-entry-batches-20261021-01/register-controls/summary.json.gz
+command_0_link,2,active_bindings,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+process_and_terminal_cases,192,native_cases_per_execution,results/rt-directory-entry-batches-20261021-01/guest-checked/native/maps.csv.gz
+tmpfs_directory_cases,64,per_execution;35_checks;directory_reads_with_valid_NULL_zero_count_and_protected_outputs;invalid_addresses_refuse_before_callback;guarded_names_and_types;saved_seek_cookie;rename_remove_insert;hard_links;held_inode_after_unlink;mount_removed,results/rt-directory-entry-batches-20261021-01/guest-checked/native/console.csv.gz
+maps_first,192,native_matching_cases,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+generic_read_dir,512,actual_published_entry_calls;zero_is_admission_only,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+inode_set_bytes,0,actual_published_entry_calls;zero_is_admission_only,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+simple_offset_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_generic_read_dir,256,actual_console_parent_entries,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_inode_set_bytes,0,actual_console_parent_entries,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_simple_offset_init,0,actual_console_parent_entries,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_generic_read_dir,256,actual_console_parent_entries,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_inode_set_bytes,0,actual_console_parent_entries,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_simple_offset_init,0,actual_console_parent_entries,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,5,descriptors,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+inode_set_bytes,12,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+simple_offset_init,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+generic_read_dir,5,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-directory-entry-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-directory-entry-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-directory-entry-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-directory-entry-batches-20261021-01/guest-checked/differential.json.gz

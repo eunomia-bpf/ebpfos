@@ -63,14 +63,19 @@ static Type *registerType(ebpfos::ImageTypes &types,unsigned id,LLVMContext &c) 
 #include "native_packet_import.h"
 static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Object &row) {
  auto *m=source.getParent();auto &c=m->getContext();auto packet=source.getFnAttribute("ebpfos.scalar-tail");
- if(!packet.isStringAttribute())return "already_registers";
+ bool packed=packet.isStringAttribute();
+ // An ordinary register entry can have an entirely unobserved suffix too.
+ // Its source signature stays retained; dropping the physical words grants
+ // no object access and uses the same defined-body proof as packet entries.
+ if(!packed && (source.arg_empty() ||
+     !llvm::all_of(source.args(),component_link::unusedNativeArgument)))return "already_registers";
  if(m->getDataLayout().getPointerSizeInBits()!=64)return "pointer_storage_size";
  auto ids=types.image.find(BTF_KIND_FUNC,source.getName());
  if(ids.size()!=1)return "native_entry_identity";
  auto *prototype=types.image.type(types.image.type(ids[0])->type);
  if(!prototype||!btf_is_func_proto(prototype))return "native_prototype";
  unsigned count=btf_vlen(prototype);row["native_arguments"]=int(count);
- if(count>5 && llvm::all_of(source.args(),component_link::unusedNativeArgument)) {
+ if((!packed || count>5) && llvm::all_of(source.args(),component_link::unusedNativeArgument)) {
   auto *scope=source.getSubprogram();auto *saved=source.getMetadata("ebpfos.source.value-abi");
   auto *logical=saved && saved->getNumOperands()==1?dyn_cast_or_null<DISubroutineType>(saved->getOperand(0)):nullptr;
   if(scope && logical && logical->getTypeArray().size()==count+1 &&
@@ -82,6 +87,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
    }
   }
  }
+ if(!packed)return "already_registers";
  PacketImport plan;if(!component_link::compiled_import::packetLayout(source,count,plan))return "packet_descriptor";
  if(!source.getArg(plan.registers.size())->hasAttribute(Attribute::ReadOnly)||
     !source.getArg(plan.registers.size())->hasAttribute(Attribute::NoCapture))return "mutable_or_captured_packet";
