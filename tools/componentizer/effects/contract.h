@@ -60,6 +60,7 @@ struct ContractComparison {
             br->getString("interpretation")=="unsigned_new_word" &&
             range(a->get("value_range"),before) && range(b->get("value_range"),after);
         if(writeRange)writeRange=a->getBoolean("range_independent")==true && b->getBoolean("range_independent")==true;
+        if(writeRange)writeRange=!a->getBoolean("overlapping").value_or(false) && !b->getBoolean("overlapping").value_or(false);
       }
       if(writeRange) {
         ++checked;bool allowed=contains(before,after);

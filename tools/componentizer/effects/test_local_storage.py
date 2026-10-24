@@ -70,7 +70,7 @@ def main():
                                         'fill(&buffer,x); ((unsigned long *)&buffer)[2]=9;'), False, False),
         'union-local': (SOURCE.replace('struct cell buffer;',
                                       'union {struct cell cell; unsigned char bytes[16];} storage;')
-                       .replace('&buffer', '&storage.cell').replace('sizeof(buffer)', 'sizeof(storage.cell)'), False, False),
+                       .replace('&buffer', '&storage.cell').replace('sizeof(buffer)', 'sizeof(storage.cell)'), False, True),
         'unknown-callee': (SOURCE.replace('fill(&buffer,x);',
                                          'extern void opaque(struct cell *); opaque(&buffer);'), False, False),
     }

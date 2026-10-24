@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--memory-diagnostics', action='store_true', help='retain unresolved source memory accesses')
     parser.add_argument('--assembly-diagnostics', action='store_true', help='retain source inline assembly sites')
     parser.add_argument('--address-diagnostics', action='store_true', help='retain source pointer/integer conversions')
+    parser.add_argument('--union-diagnostics', action='store_true', help='retain source union and negative-offset accesses')
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -74,11 +75,13 @@ def main():
             diagnostics = out / (str(index) + '-' + version + '-memory.json')
             assembly = out / (str(index) + '-' + version + '-assembly.json')
             addresses = out / (str(index) + '-' + version + '-addresses.json')
+            unions = out / (str(index) + '-' + version + '-union.json')
             run(str(index) + '-' + version, [args.reader.resolve(), '--input', captured,
                 '--function', pair['function'], '--shared-state', '--linux-primitives', '--output', path,
                 *(['--memory-diagnostics', diagnostics] if args.memory_diagnostics else []),
                 *(['--assembly-diagnostics', assembly] if args.assembly_diagnostics else []),
-                *(['--address-diagnostics', addresses] if args.address_diagnostics else [])])
+                *(['--address-diagnostics', addresses] if args.address_diagnostics else []),
+                *(['--union-diagnostics', unions] if args.union_diagnostics else [])])
             captured.unlink()
             effects[version] = json.loads(path.read_text())
             path.with_suffix('.json.gz').write_bytes(gzip.compress(path.read_bytes()))
@@ -92,6 +95,9 @@ def main():
             if args.address_diagnostics:
                 addresses.with_suffix('.json.gz').write_bytes(gzip.compress(addresses.read_bytes()))
                 addresses.unlink()
+            if args.union_diagnostics:
+                unions.with_suffix('.json.gz').write_bytes(gzip.compress(unions.read_bytes()))
+                unions.unlink()
         retained_pairs.append(retained_pair)
         (out / 'retained-config.json').write_text(json.dumps(dict(pairs=retained_pairs), indent=2) + '\n')
         result = compare(effects['old'], effects['new'])

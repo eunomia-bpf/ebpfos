@@ -46,6 +46,7 @@ static cl::opt<bool> LoadedRecords("loaded-records", cl::desc("List source-typed
 static cl::opt<std::string> MemoryDiagnostics("memory-diagnostics", cl::desc("Write unresolved source memory accesses as diagnostic JSON"));
 static cl::opt<std::string> AssemblyDiagnostics("assembly-diagnostics", cl::desc("Write source inline assembly sites as diagnostic JSON"));
 static cl::opt<std::string> AddressDiagnostics("address-diagnostics", cl::desc("Write source pointer/integer conversions as diagnostic JSON"));
+static cl::opt<std::string> UnionDiagnostics("union-diagnostics", cl::desc("Write source union and negative-offset accesses as diagnostic JSON"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -251,7 +252,10 @@ struct Reader {
   std::map<std::string, std::string> chosenStorage;
   std::map<std::string, std::string> declaredStorage;
   std::map<std::string, json::Object> globalStorage;
+  std::map<std::string, json::Object> overlappingStorage;
+  SmallPtrSet<const StoreInst *, 32> overlappingWrites;
   json::Array missingMemory;
+  json::Array unionSites;
   json::Array assemblySites;
   json::Array addressSites;
   std::set<std::pair<const Function *, const Value *>> seenAddresses;
@@ -370,6 +374,62 @@ struct Reader {
     std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
     auto inserted = declaredStorage.emplace(function+":"+value(pointer), description);
     if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
+    return true;
+  }
+
+  // Retain storage type flags and annotations as well as all union members.
+  // Pointer targets are nominal here; their fields require a separate access.
+  void overlapTypes(DIType *type, const std::string &path, json::Array &details,
+                    SmallPtrSetImpl<DIType *> &active, bool nominal = false) {
+    if (!type) return;
+    json::Object part{{"path",path},{"tag",unsigned(type->getTag())},{"name",type->getName()},
+        {"bits",type->getSizeInBits()},{"alignment",type->getAlignInBits()},
+        {"offset",type->getOffsetInBits()},{"flags",unsigned(type->getFlags())}};
+    if (!active.insert(type).second) { part["recursive"] = true;details.push_back(std::move(part));return; }
+    const Metadata *annotations = nullptr;
+    if (auto *derived = dyn_cast<DIDerivedType>(type)) {
+      annotations = derived->getRawAnnotations();
+      part["address_space"] = derived->getDWARFAddressSpace().value_or(0);
+    } else if (auto *record = dyn_cast<DICompositeType>(type)) annotations = record->getRawAnnotations();
+    if (annotations) {
+      SmallVector<const Metadata *, 8> metadata;
+      part["annotations"] = primitiveMetadata(annotations, metadata);
+    }
+    details.push_back(std::move(part));
+    if (auto *derived = dyn_cast<DIDerivedType>(type)) {
+      bool pointer = derived->getTag() == dwarf::DW_TAG_pointer_type;
+      overlapTypes(derived->getBaseType(),path+"/base",details,active,nominal || pointer);
+    } else if (!nominal) if (auto *record = dyn_cast<DICompositeType>(type)) {
+      unsigned index = 0;
+      for (auto *element : record->getElements()) {
+        if (auto *member = dyn_cast<DIType>(element))
+          overlapTypes(member,path+"/"+std::to_string(index),details,active);
+        ++index;
+      }
+      if (record->getTag() == dwarf::DW_TAG_array_type)
+        overlapTypes(record->getBaseType(),path+"/element",details,active);
+    }
+    active.erase(type);
+  }
+
+  bool bindOverlappingStorage(const Value *base, DIType *type, int64_t offset, uint64_t bytes) {
+    auto *storage = storageType(type);
+    if (!storage || offset < 0 || !bytes || uint64_t(offset) > storage->getSizeInBits()/8 ||
+        bytes > storage->getSizeInBits()/8-uint64_t(offset)) return false;
+    SmallPtrSet<DIType *, 16> active;
+    auto description = sharedType(type,active);
+    if (StringRef(description).contains("unresolved")) return false;
+    json::Array details;active.clear();overlapTypes(type,"",details,active);
+    std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
+    std::string key = function+":"+value(base)+":"+std::to_string(offset)+":"+std::to_string(bytes);
+    json::Object record{{"source",description},{"details",std::move(details)},
+        {"offset",offset},{"bytes",bytes},{"active_member","unproved"}};
+    auto found = overlappingStorage.find(key);
+    if (found != overlappingStorage.end() && json::Value(json::Object(found->second)) != json::Value(json::Object(record))) {
+      unknown("ambiguous_overlapping_source_storage");return false;
+    }
+    overlappingStorage[key] = std::move(record);
+    if (auto *store = dyn_cast<StoreInst>(memorySite)) overlappingWrites.insert(store);
     return true;
   }
 
@@ -860,6 +920,7 @@ struct Reader {
     // Typedef/qualifier nodes often have no size of their own. Keep their
     // full identity in the contract layout, but use the represented storage
     // type for byte extents and overlapping-union checks.
+    DIType *declared = type;
     type = storageType(type);
     if (!type) { unknown("memory_without_source_storage");return; }
     // Byte operations require a complete, fixed source object and an exact
@@ -873,8 +934,20 @@ struct Reader {
       unknown("unresolved_shared_byte_extent");return;
     }
     SmallPtrSet<DIType *, 16> active;
-    if (offset < 0 || uint64_t(offset) > uint64_t(INT64_MAX / 8) || touchesUnion(type, offset * 8, bytes * 8, active))
-      unknown("union_or_negative_storage_access");
+    if (offset < 0 || uint64_t(offset) > uint64_t(INT64_MAX / 8) || touchesUnion(type, offset * 8, bytes * 8, active)) {
+      bool described = offset >= 0 && bindOverlappingStorage(base,declared,offset,bytes);
+      if (!described) unknown("union_or_negative_storage_access");
+      if (!UnionDiagnostics.empty()) {
+        std::string operation, address;
+        raw_string_ostream instruction(operation), operand(address);
+        if (memorySite) memorySite->print(instruction);
+        pointer->printAsOperand(operand, true);
+        unionSites.push_back(json::Object{{"function",memorySite ? memorySite->getFunction()->getName() : ""},
+            {"instruction",operation},{"pointer",address},{"offset",offset},{"bytes",bytes},
+            {"source_tag",unsigned(type->getTag())},{"source_name",type->getName()},
+            {"source_bits",type->getSizeInBits()},{"negative",offset<0},{"described",described}});
+      }
+    }
   }
 
   void memory(const Value *pointer, Type *access) {
@@ -1461,10 +1534,11 @@ struct Reader {
                   if (repeats || (assembly && assembly->isInlineAsm()) ||
                       isRefSet(aliases.getModRefInfo(&later, MemoryLocation::get(store)))) { independent = false;break; }
                 }
-                event["range_independent"] = independent;
+                event["range_independent"] = independent && !overlappingWrites.count(store);
               }
             }
           }
+          if (overlappingWrites.count(store)) event["overlapping"] = true;
         } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
           memory(atomic->getPointerOperand(), atomic->getValOperand()->getType());
           event = json::Object{ {"kind", "atomic"}, {"operation", AtomicRMWInst::getOperationName(atomic->getOperation())},
@@ -1618,6 +1692,11 @@ struct Reader {
       for (auto &entry : declaredStorage) layouts[entry.first] = std::move(entry.second);
       result["source_pointer_storage"] = std::move(layouts);
     }
+    if (!overlappingStorage.empty()) {
+      json::Object layouts;
+      for (auto &entry : overlappingStorage) layouts[entry.first] = std::move(entry.second);
+      result["overlapping_storage"] = std::move(layouts);
+    }
     if (!globalStorage.empty()) {
       json::Object globals;
       for (auto &entry : globalStorage) globals[entry.first] = std::move(entry.second);
@@ -1736,6 +1815,11 @@ int main(int argc, char **argv) {
     raw_fd_ostream diagnostics(AddressDiagnostics, error);
     if (error) { errs() << error.message() << '\n';return 2; }
     diagnostics << json::Value(std::move(reader.addressSites)) << '\n';
+  }
+  if (!UnionDiagnostics.empty()) {
+    raw_fd_ostream diagnostics(UnionDiagnostics, error);
+    if (error) { errs() << error.message() << '\n';return 2; }
+    diagnostics << json::Value(std::move(reader.unionSites)) << '\n';
   }
   return 0;
 }

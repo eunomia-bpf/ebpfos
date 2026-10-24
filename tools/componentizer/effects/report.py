@@ -20,6 +20,9 @@ def without_range_proofs(value):
             if key == 'range_independent' and value.get('kind') == 'write':
                 assert isinstance(item, bool)
                 continue
+            if key == 'overlapping' and value.get('kind') == 'write':
+                assert item is True
+                continue
             result[key] = without_range_proofs(item)
         return result
     return value
@@ -297,6 +300,52 @@ def declaration_classification(record):
                      detail='original data/aliases/module assembly compared; all original function IR compared by LLVM')
                 for name,count in [('source_modules_compared',len(receipts)),
                                   ('original_definitions_compared',sum(len(row['functions']) for row in receipts))])
+    return rows
+
+
+def union_migration(record):
+    """Audit exact byte operations and a stricter proof rule for overlaps."""
+    rows=memory_classification(dict(record,diagnostics=None))
+    with Path(record['pairs']).open() as stream:pairs=list(csv.DictReader(stream))
+    counts=collections.Counter();sites=collections.Counter();owners=collections.defaultdict(set)
+    for pair in pairs:
+        for version in ('old','new'):
+            prefix=pair['index']+'-'+version
+            effects=[]
+            for side in ('before','after'):
+                with opened(Path(record[side])/(prefix+'-effects.json'))as stream:effects.append(json.load(stream))
+            before,after=effects
+            overlay=after.pop('overlapping_storage',{})
+            counts['overlapping_storage_bindings']+=len(overlay)
+            for name,body in after['definitions'].items():
+                for index,block in enumerate(body['blocks']):
+                    prior=before['definitions'][name]['blocks'][index]['events']
+                    for old_event,event in zip(prior,block['events']):
+                        if event.get('kind')!='write':continue
+                        assert not event.get('range_independent',False) or old_event.get('range_independent',False),('new numeric proof',prefix)
+                        if old_event.get('range_independent',False) and not event.get('range_independent',False):
+                            assert event.get('overlapping')is True,('lost unrelated proof',prefix)
+                            counts['numeric_proofs_disabled_for_overlaps']+=1
+            for body in after['definitions'].values():
+                for block in body['blocks']:
+                    for event in block['events']:
+                        if event.get('overlapping'):
+                            assert event['kind']=='write' and not event.get('range_independent',False)
+                            counts['exact_overlapping_writes']+=1
+            old_errors,new_errors=[set(effect.pop('unresolved'))for effect in effects]
+            assert old_errors-new_errors<={'union_or_negative_storage_access'},(prefix,old_errors-new_errors)
+            old_complete,new_complete=[effect.pop('complete')for effect in effects]
+            assert not old_complete or new_complete,('complete source regressed',prefix)
+            assert without_range_proofs(before)==without_range_proofs(after),('source operations/layouts changed',prefix)
+            counts.update(reports=1,newly_complete=int(new_complete)-int(old_complete))
+            with opened(Path(record['before'])/(prefix+'-union.json'))as stream:diagnostics=json.load(stream)
+            for site in diagnostics:
+                kind='negative_offset'if site['negative']else 'union_inside_record'if site['source_tag']==19 else 'union_object'
+                sites[kind]+=1;owners[kind].add((pair['commit'],pair['function']))
+    rows.extend(dict(kind='union_migration',item=key,count=value)for key,value in sorted(counts.items()))
+    rows.extend(dict(kind='union_source_class',item=key,count=value,
+                     detail='affected_pairs='+str(len(owners[key]))+'; affected_fixes='+str(len({c for c,f in owners[key]}))+
+                     '; access observations across both source versions, not unique image instructions')for key,value in sites.items())
     return rows
 
 
@@ -625,6 +674,8 @@ def main():
         rows.extend(assembly_migration(config['assembly_classification']))
     if config.get('declaration_classification'):
         rows.extend(declaration_classification(config['declaration_classification']))
+    if config.get('union_migration'):
+        rows.extend(union_migration(config['union_migration']))
     if config.get('address_classification'):
         rows.extend(address_classification(config['address_classification']))
     if config.get('array_inventory'):

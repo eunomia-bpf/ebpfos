@@ -97,9 +97,9 @@ def main():
         'memmove': (SOURCE.replace('__builtin_memcpy', '__builtin_memmove'), False, True),
         'inline-copy': (SOURCE.replace('__builtin_memcpy', '__builtin_memcpy_inline'), False, True),
         'variable-size': (SOURCE.replace(',32)', ',n)'), False, False),
-        'union-destination': (SOURCE.replace('s->bytes+8,t->bytes+16,32', '&s->u,t->bytes+16,8'), False, False),
-        'union-source': (SOURCE.replace('t->bytes+16,32', '&t->u,8'), False, False),
-        'cross-union': (SOURCE.replace('s->bytes+8,t->bytes+16,32', 's->bytes+120,t->bytes+16,16'), False, False),
+        'union-destination': (SOURCE.replace('s->bytes+8,t->bytes+16,32', '&s->u,t->bytes+16,8'), False, True),
+        'union-source': (SOURCE.replace('t->bytes+16,32', '&t->u,8'), False, True),
+        'cross-union': (SOURCE.replace('s->bytes+8,t->bytes+16,32', 's->bytes+120,t->bytes+16,16'), False, True),
         'loaded-destination': (SOURCE.replace('s->bytes+8', 's->next'), False, False),
         'loaded-source': (SOURCE.replace('t->bytes+16', 't->next'), False, False),
         'negative-offset': (SOURCE.replace('s->bytes+8', 's->bytes-1'), False, False),
@@ -174,7 +174,7 @@ typedef union cell cell_t;
 int entry(cell_t *s, cell_t *t) { __builtin_memcpy(s->bytes+8,t->bytes+16,32); return 1; }
 '''
     union = source('typedef-union', union_code)
-    check('typedef-union', union, union, False, False)
+    check('typedef-union', union, union, True, True)
     incomplete = source('typedef-incomplete', '''struct cell; typedef struct cell cell_t;
 int entry(cell_t *s, cell_t *t) { __builtin_memcpy((char *)s+8,(char *)t+16,32); return 1; }
 ''')
