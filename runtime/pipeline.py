@@ -152,7 +152,10 @@ def run_plan(arguments):
     parser.add_argument('--guest-jobs',type=int,choices=[1,2],default=2,help='parallel independent native/compiled boots; compare only after both finish')
     a=parser.parse_args(arguments);plan=json.loads(a.plan.read_text());base=a.plan.resolve().parent
     def path(value):return (base/value).resolve()
-    work=a.work.resolve();out=a.out.resolve();work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+    work=a.work.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    if any(out.iterdir()):
+        raise FileExistsError('named run output already contains evidence: '+str(out))
+    work.mkdir(parents=True,exist_ok=True)
     files={name:path(value)for name,value in plan.get('files',{}).items()}
     sessions=plan.get('sessions',[])
     for job in sessions:
