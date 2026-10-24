@@ -23,3 +23,5 @@ Relying on PATH is convenient but may choose wrappers or incompatible installati
 ## Notice it early
 
 Inspect the executable actually invoked inside the guest and its first stderr. Test launch with the guest environment, rather than only the host shell.
+
+The [October24 native-record comparison/CSV](../../experiments/v-linking/native-record-data-20261024/analysis.md) finds glibc adjtimex issuing clock_adjtime(0), while the pinned kernel lacks CONFIG_POSIX_TIMERS and that syscall. Two original-baseline attempts stop before any generation switch. The workload uses SYS_adjtimex directly; retained wrapper disassembly and successful KVM show the configured real syscall and original native reset sharing the same NTP record. This is a workload route repair, with no kernel configuration or verifier change.

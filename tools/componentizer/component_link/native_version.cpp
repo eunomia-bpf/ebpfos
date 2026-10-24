@@ -9,6 +9,7 @@
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
 #include "../native_set/native_data.h"
+#include "../native_set/object_formals.h"
 #include <llvm/Transforms/Utils/Cloning.h>
 #include "../plan/asm_object_assembler.h"
 #include <llvm/Object/ELFObjectFile.h>
@@ -102,7 +103,7 @@ int main(int argc,char **argv) {
     auto sourceType=ebpfos::native_set::nativeDataStorage(*global);
     auto nativeType=bound?ebpfos::native_set::nativeDataStorage(*bound):std::nullopt;
     if(!bound || (original&&bound!=original) || !sourceType || !nativeType || !(*sourceType==*nativeType) ||
-       global->getValueType()!=bound->getValueType() || global->getAlign()!=bound->getAlign() ||
+       !ebpfos::native_set::sameObjectStorage(global->getValueType(),bound->getValueType(),module->getDataLayout()) || global->getAlign()!=bound->getAlign() ||
        global->getSection()!=bound->getSection() ||
        !sourceDebug || !nativeDebug || sourceDebug->getName()!=variable || nativeDebug->getName()!=variable ||
        !sourceOwner || !nativeOwner || !sourceOwner->getSubprogram() || !nativeOwner->getSubprogram() ||

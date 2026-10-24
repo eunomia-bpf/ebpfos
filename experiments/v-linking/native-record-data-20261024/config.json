@@ -1,0 +1,28 @@
+{
+  "functions": [
+    "ntp_adjtimex"
+  ],
+  "translation_unit": "kernel/time/ntp.c",
+  "before": "\n\treturn result;",
+  "after": "\n\treturn result + {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "ntp",
+  "probe_source": "ntp_probe.c",
+  "workload_source": "ntp_workload.c",
+  "probe_symbols": {
+    "entry_address": "ntp_adjtimex",
+    "clear_address": "ntp_clear"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-record-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native comparison; private ntp_data record array; real adjtimex writes and original native ntp_clear reset",
+  "scratch_cap_bytes": 40000000000
+}

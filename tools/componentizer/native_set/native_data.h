@@ -3,10 +3,12 @@
 #include <llvm/IR/GlobalAlias.h>
 #include <llvm/IR/GlobalVariable.h>
 #include <llvm/IR/DebugInfoMetadata.h>
+#include <llvm/IR/Module.h>
 #include <llvm/BinaryFormat/Dwarf.h>
 #include <llvm/ADT/SmallVector.h>
 #include <optional>
-#include <vector>
+#include <set>
+#include <string>
 namespace ebpfos::native_set {
 inline llvm::DIGlobalVariable *nativeDataSource(llvm::GlobalVariable &global) {
  using namespace llvm;
@@ -16,62 +18,74 @@ inline llvm::DIGlobalVariable *nativeDataSource(llvm::GlobalVariable &global) {
  return source && source->isDefinition() && source->getFile() &&
   !isa_and_nonnull<DISubprogram>(source->getScope()) ? source : nullptr;
 }
-struct NativeDataScalar {
- unsigned bits,encoding;std::vector<unsigned> qualifiers;
- bool operator==(const NativeDataScalar &other)const {
-  return bits==other.bits && encoding==other.encoding && qualifiers==other.qualifiers;
- }
-};
-struct NativeDataStorage {
- NativeDataScalar element;std::vector<uint64_t> dimensions;
- bool operator==(const NativeDataStorage &other)const {
-  return element==other.element && dimensions==other.dimensions;
- }
-};
-inline std::optional<NativeDataStorage> nativeDataStorage(llvm::GlobalVariable &global) {
+// A source storage description, not effects or write authority. Compare field
+// names/types as well as actual allocated cells: a same-sized field permutation
+// must not silently bind a changed definition to a different original field.
+inline std::optional<std::string> nativeDataType(llvm::DIType *source,llvm::Type *physical,
+ const llvm::DataLayout &layout,std::set<llvm::DIType *> &active) {
  using namespace llvm;
- auto *source=nativeDataSource(global);Type *physical=global.getValueType();
- if(!source || global.isConstant() || global.isThreadLocal() ||
-    global.getAddressSpace() || global.isExternallyInitialized() ||
-    (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
- NativeDataStorage storage{{0,0,{}},{}};auto &result=storage.element;
- DIType *type=source->getType();
- for(unsigned depth=0;depth<32;++depth){
-  if(auto *array=dyn_cast_or_null<DICompositeType>(type)){
-   if(array->getTag()!=dwarf::DW_TAG_array_type ||
-      (array->getFlags()&DINode::FlagVector) || array->getElements().empty())return {};
-   // Keep every source dimension, including equal-sized but reshaped arrays.
-   // Dynamic bounds, custom strides and nonzero lower bounds have no C import.
-   result.qualifiers.push_back(dwarf::DW_TAG_array_type);
-   for(auto *element:array->getElements()){
-    auto *range=dyn_cast<DISubrange>(element);if(!range)return {};
-    auto *count=range->getCount().dyn_cast<ConstantInt *>();
-    auto lower=range->getLowerBound();auto *zero=lower.dyn_cast<ConstantInt *>();
-    auto *layout=dyn_cast<ArrayType>(physical);
-    if(!count || count->isNegative() || count->isZero() || count->getValue().getActiveBits()>63 ||
-       (!lower.isNull()&&(!zero||!zero->isZero())) ||
-       !range->getUpperBound().isNull() || !range->getStride().isNull() ||
-       !layout || layout->getNumElements()!=count->getZExtValue())return {};
-    storage.dimensions.push_back(layout->getNumElements());physical=layout->getElementType();
-   }
-   type=array->getBaseType();continue;
-  }
-  auto *derived=dyn_cast_or_null<DIDerivedType>(type);if(!derived)break;
-  unsigned tag=derived->getTag();if(!derived->getAnnotations().empty())return {};
-  if(tag==dwarf::DW_TAG_typedef){} // The underlying C type is the storage contract.
-  else if(tag==dwarf::DW_TAG_const_type || tag==dwarf::DW_TAG_volatile_type ||
-          tag==dwarf::DW_TAG_restrict_type)result.qualifiers.push_back(tag);
-  else return {};
-  type=derived->getBaseType();
+ if(!source || !active.insert(source).second || !physical->isSized())return {};
+ struct Cleanup {std::set<DIType *> &set;DIType *type;~Cleanup(){set.erase(type);}} cleanup{active,source};
+ if(auto *derived=dyn_cast<DIDerivedType>(source)){
+  if(!derived->getAnnotations().empty())return {};
+  unsigned tag=derived->getTag();
+  if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+     tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)return {};
+  auto child=nativeDataType(derived->getBaseType(),physical,layout,active);if(!child)return {};
+  return tag==dwarf::DW_TAG_typedef?*child:"q"+std::to_string(tag)+"("+*child+")";
  }
- auto *integer=dyn_cast<IntegerType>(physical);if(!integer)return {};
- unsigned bits=integer->getBitWidth();if(bits!=8&&bits!=16&&bits!=32&&bits!=64)return {};
- result.bits=bits;
- auto *basic=dyn_cast_or_null<DIBasicType>(type);if(!basic || basic->getSizeInBits()!=bits)return {};
- result.encoding=basic->getEncoding();
- if(result.encoding!=dwarf::DW_ATE_signed && result.encoding!=dwarf::DW_ATE_unsigned &&
-    result.encoding!=dwarf::DW_ATE_signed_char && result.encoding!=dwarf::DW_ATE_unsigned_char)return {};
- return storage;
+ if(auto *basic=dyn_cast<DIBasicType>(source)){
+  auto *integer=dyn_cast<IntegerType>(physical);if(!integer)return {};
+  unsigned bits=integer->getBitWidth(),encoding=basic->getEncoding();
+  if((bits!=8&&bits!=16&&bits!=32&&bits!=64) || basic->getSizeInBits()!=bits ||
+     (encoding!=dwarf::DW_ATE_signed && encoding!=dwarf::DW_ATE_unsigned &&
+      encoding!=dwarf::DW_ATE_signed_char && encoding!=dwarf::DW_ATE_unsigned_char))return {};
+  return "i"+std::to_string(bits)+":"+std::to_string(encoding);
+ }
+ auto *record=dyn_cast<DICompositeType>(source);
+ if(!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
+    record->getElements().empty() || (record->getFlags()&DINode::FlagVector))return {};
+ auto bytes=layout.getTypeAllocSize(physical);if(bytes.isScalable() || record->getSizeInBits()!=bytes.getFixedValue()*8)return {};
+ if(record->getTag()==dwarf::DW_TAG_array_type){
+  std::string result;
+  for(auto *element:record->getElements()){
+   auto *range=dyn_cast<DISubrange>(element);if(!range)return {};
+   auto *count=range->getCount().dyn_cast<ConstantInt *>();
+   auto lower=range->getLowerBound();auto *zero=lower.dyn_cast<ConstantInt *>();
+   auto *array=dyn_cast<ArrayType>(physical);
+   if(!count || count->isNegative() || count->isZero() || count->getValue().getActiveBits()>63 ||
+      (!lower.isNull()&&(!zero||!zero->isZero())) || !range->getUpperBound().isNull() ||
+      !range->getStride().isNull() || !array || array->getNumElements()!=count->getZExtValue())return {};
+   result+="a"+std::to_string(array->getNumElements())+":";physical=array->getElementType();
+  }
+  auto child=nativeDataType(record->getBaseType(),physical,layout,active);if(!child)return {};
+  return result+"("+*child+")";
+ }
+ if(record->getTag()!=dwarf::DW_TAG_structure_type)return {};
+ auto *storage=dyn_cast<StructType>(physical);
+ if(!storage || storage->isOpaque() || storage->getNumElements()!=record->getElements().size())return {};
+ auto *offsets=layout.getStructLayout(storage);
+ auto named=[](StringRef name){return std::to_string(name.size())+":"+name.str();};
+ std::string result="s"+named(record->getName())+":"+std::to_string(record->getSizeInBits())+"{";
+ for(unsigned index=0;index<storage->getNumElements();++index){
+  auto *field=dyn_cast<DIDerivedType>(record->getElements()[index]);
+  if(!field || field->getTag()!=dwarf::DW_TAG_member || field->isStaticMember() || field->isBitField() ||
+     !field->getAnnotations().empty() || field->getOffsetInBits()!=offsets->getElementOffsetInBits(index))return {};
+  auto *cell=storage->getElementType(index);
+  if(!cell->isSized() || layout.getTypeAllocSize(cell).isScalable() ||
+     field->getSizeInBits()!=layout.getTypeAllocSize(cell).getFixedValue()*8)return {};
+  auto child=nativeDataType(field->getBaseType(),cell,layout,active);if(!child)return {};
+  result+=named(field->getName())+":"+std::to_string(field->getOffsetInBits())+"("+*child+");";
+ }
+ return result+"}";
+}
+inline std::optional<std::string> nativeDataStorage(llvm::GlobalVariable &global) {
+ auto *source=nativeDataSource(global);
+ if(!source || global.isConstant() || global.isThreadLocal() || global.getAddressSpace() ||
+    global.isExternallyInitialized() ||
+    (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
+ std::set<llvm::DIType *> active;
+ return nativeDataType(source->getType(),global.getValueType(),global.getParent()->getDataLayout(),active);
 }
 inline llvm::GlobalVariable *nativeDataAlias(llvm::GlobalAlias &alias) {
  auto *global=llvm::dyn_cast<llvm::GlobalVariable>(alias.getAliasee());

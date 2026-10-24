@@ -184,6 +184,67 @@ class NativeSource(unittest.TestCase):
         q,_=self.extract(source,native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
+    def record_fixture(self,source=None):
+        source=source or 'struct inner{int low;unsigned int high;};struct record{int count;long total;struct inner limits;unsigned short bins[2];};static struct record shared={2,10,{3,4},{5,6}};void set_shared(long x){shared.total=x;}long read_shared(void){return shared.total;}long entry(int x){shared.count+=x;shared.total+=shared.count;shared.bins[1]+=x;return shared.total+shared.limits.low+shared.bins[1];}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def check_record_storage(self,source,native,imports):
+        q,ir=self.extract(source.replace('shared.bins[1];','shared.bins[1]+1;').replace('shared[1].bins[1];','shared[1].bins[1]+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('long entry(int),version_0(int),read_shared(void);void set_shared(long);int main(void){if(version_0(1)!=24||read_shared()!=13)return 1;set_shared(100);return entry(2)!=117||version_0(0)!=123||read_shared()!=110;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_record_import_keeps_original_reads_and_writes(self):
+        self.check_record_storage(*self.record_fixture())
+
+    def test_native_record_array_import_keeps_original_storage(self):
+        source,_,_=self.record_fixture()
+        source=source.replace('shared={2,10,{3,4},{5,6}}','shared[2]={{0},{2,10,{3,4},{5,6}}}').replace('shared.','shared[1].')
+        self.check_record_storage(*self.record_fixture(source))
+
+    def test_native_record_import_rejects_renamed_field(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('int low;','int renamed;').replace('.low','.renamed'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_field_signedness(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('unsigned int high','int high'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_member_reordering(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('int low;unsigned int high;','unsigned int high;int low;'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_packed_layout_change(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('struct record{','struct __attribute__((packed)) record{'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_nested_qualifier_change(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('unsigned short bins','volatile unsigned short bins'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_pointer_field(self):
+        source,native,imports=self.record_fixture('struct record{int *p;};static struct record shared;int entry(void){return shared.p!=0;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_union_field(self):
+        source,native,imports=self.record_fixture('struct record{union{int a,b;}value;};static struct record shared;int entry(void){return shared.value.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_bitfields(self):
+        source,native,imports=self.record_fixture('struct record{unsigned a:3;};static struct record shared;int entry(void){return shared.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
     def test_native_import_without_exported_alias_refuses(self):
         source,native,imports=self.import_fixture(alias=False)
         q,_=self.extract(source,native=native,imports=imports)

@@ -18,7 +18,7 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg'],default='lcm')
+  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp'],default='lcm')
   parser.add_argument('--constant-function');parser.add_argument('--constant-base',type=int)
   args=parser.parse_args(arguments[1:])
   if args.oracle=='constant' and (not args.constant_function or args.constant_base is None):parser.error('constant oracle needs --constant-function and --constant-base')
@@ -129,7 +129,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg']
+ assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp']
  cmdline=oracle=='cmdline'
  math_units=oracle=='math'
  constant_unit=oracle=='constant'
@@ -138,6 +138,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  threads_unit=oracle=='threads'
  devkmsg_unit=oracle=='devkmsg'
  loadavg_unit=oracle=='loadavg'
+ ntp_unit=oracle=='ntp'
  source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
  symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
  if constant_unit:source_names=symbols=[constant['function']]
@@ -146,6 +147,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if threads_unit:source_names=symbols=['sysctl_max_threads']
  if devkmsg_unit:source_names=symbols=['devkmsg_sysctl_set_loglvl']
  if loadavg_unit:source_names=['get_avenrun'];symbols=['__x64_sys_sysinfo','get_avenrun','loadavg_proc_show']
+ if ntp_unit:source_names=symbols=['ntp_adjtimex']
  cost_symbols=['get_avenrun'] if loadavg_unit else symbols
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
@@ -226,7 +228,18 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   values=list(map(int,fields[1:]));assert len(values)==7 and values[0]==index
   assert values[1:4]==values[4:7]
   return sum(((value+13+generation*32)<<2)&((1<<64)-1) for value in values[1:4])&((1<<64)-1)
+ ntp_initial=None
+ def check_ntp(fields,generation,index,initial):
+  values=list(map(int,fields[1:]));assert len(values)==8
+  case,input,expected,visible,reset,written,read,cleared=values
+  assert case==index and 0<=index<6
+  if index==5:assert initial is not None and input==initial
+  else:assert input==[0,1,4096,16000001,-1][index]
+  assert expected==max(0,min(16000000,input)) and visible==expected and reset==16000000
+  assert written==read==cleared==5+generation
+  return initial
  def batch_expected(name,generation):
+  if ntp_unit:return ntp_initial+5+generation
   if loadavg_unit:return loadavg_value
   if devkmsg_unit:return 10
   if threads_unit:return thread_state+generation
@@ -237,7 +250,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   if name in ['intlog2','intlog10']:return log_expected(3,generation)[name=='intlog10']
   return 24+generation
  for window,generation in enumerate(generations):
-  observed=0;imports_observed=0;thread_cases=0;thread_state=None;devkmsg_cases=0;loadavg_cases=0;caller_cases=0;loadavg_pending=False;loadavg_value=None
+  observed=0;imports_observed=0;thread_cases=0;thread_state=None;devkmsg_cases=0;loadavg_cases=0;caller_cases=0;loadavg_pending=False;loadavg_value=None;ntp_cases=0;ntp_initial=None
   for fields in csv.reader(io.StringIO(raw('workload'+str(window)+'.stdout'))):
    if fields[0]=='case':
     if cmdline:
@@ -246,6 +259,12 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='ntp-initial':
+    assert ntp_unit and ntp_initial is None and int(fields[1])==5+generation
+    ntp_initial=int(fields[2]);assert 0<=ntp_initial<=16000000
+   elif fields[0]=='ntp':
+    assert ntp_unit
+    ntp_initial=check_ntp(fields,generation,ntp_cases,ntp_initial);ntp_cases+=1;cases+=1
    elif fields[0]=='loadavg':
     assert loadavg_unit
     check_loadavg(fields,generation,loadavg_cases);loadavg_cases+=1;cases+=1
@@ -288,7 +307,8 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
     costs[(name,generation)].append(ns/count);observed+=1;calls+=count
     if loadavg_unit:assert loadavg_pending;loadavg_pending=False
-  assert observed==(16 if constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit else 64 if math_units else 32)
+  assert observed==(16 if constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit or ntp_unit else 64 if math_units else 32)
+  if ntp_unit:assert ntp_cases==6 and ntp_initial is not None
   if loadavg_unit:assert loadavg_cases==8 and caller_cases==8 and not loadavg_pending
   if devkmsg_unit:assert devkmsg_cases==7
   if threads_unit:assert thread_cases==6
@@ -298,7 +318,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
  assert native_raw('controller.rc').strip()=='0'
  assert native_raw('clock-before').strip()==native_raw('clock-after').strip()=='tsc'
- references=defaultdict(list);native_cases=0;thread_state=None;loadavg_pending=False;loadavg_value=None;loadavg_cases=0;caller_cases=0
+ references=defaultdict(list);native_cases=0;thread_state=None;loadavg_pending=False;loadavg_value=None;loadavg_cases=0;caller_cases=0;ntp_initial=None
  for fields in csv.reader(io.StringIO(native_raw('native-source.csv'))):
   if fields[0]=='case':
    if cmdline:
@@ -307,6 +327,12 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='ntp-initial':
+   assert ntp_unit and ntp_initial is None and int(fields[1])==5
+   ntp_initial=int(fields[2]);assert 0<=ntp_initial<=16000000
+  elif fields[0]=='ntp':
+   assert ntp_unit
+   ntp_initial=check_ntp(fields,0,native_cases,ntp_initial);native_cases+=1
   elif fields[0]=='loadavg':
    assert loadavg_unit
    check_loadavg(fields,0,loadavg_cases);loadavg_cases+=1;native_cases+=1
@@ -346,7 +372,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
    assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
    references[name].append(ns/count)
    if loadavg_unit:assert loadavg_pending;loadavg_pending=False
- assert native_cases==(16 if loadavg_unit else 7 if devkmsg_unit else 6 if threads_unit else 11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in cost_symbols)
+ assert native_cases==(6 if ntp_unit else 16 if loadavg_unit else 7 if devkmsg_unit else 6 if threads_unit else 11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in cost_symbols)
  rows=[]
  def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])
  add('canonical_image_functions',20965,'functions','fixed denominator; current test is a '+str(len(symbols))+'-entry cut')
@@ -364,6 +390,11 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   assert len(imports)==1 and imports[0][:2]==['max_threads','__ebpfos_native_import_max_threads']
   assert imports[0][2]==imports[0][3] and int(imports[0][2],16)>0
   add('original_private_scalar_checks',cases,'cases','native sysctl reads/writes and direct original-storage observations; every window restores its initial value')
+ if ntp_unit:
+  imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
+  assert len(imports)==1 and imports[0][:2]==['tk_ntp_data','__ebpfos_native_import_tk_ntp_data']
+  assert imports[0][2]==imports[0][3] and int(imports[0][2],16)>0
+  add('original_native_record_reset_checks',cases,'calls','unchanged native ntp_clear resets original record; changed adjtimex observes that reset after each real syscall write')
  if loadavg_unit:
   assert loadavg_cases==8 and caller_cases==8 and not loadavg_pending
   imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
@@ -389,7 +420,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
  add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
  add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
- add('behavior_cases',cases,'cases','independent '+('load-average/shared-array and real syscall/proc callers' if loadavg_unit else 'printk-sysctl/shared-array' if devkmsg_unit else 'sysctl/shared-data' if threads_unit else 'token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'errno/output' if cppc_unit else 'arithmetic')+' oracle covers all original entries and all generations')
+ add('behavior_cases',cases,'cases','independent '+('adjtimex/shared-record and original-native reset' if ntp_unit else 'load-average/shared-array and real syscall/proc callers' if loadavg_unit else 'printk-sysctl/shared-array' if devkmsg_unit else 'sysctl/shared-data' if threads_unit else 'token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'errno/output' if cppc_unit else 'arithmetic')+' oracle covers all original entries and all generations')
  add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
  initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
  add('unit_switch_p50',statistics.median(initial),'ns',str(len(symbols))+' original Linux entries; atomic source-unit publication and restoration')
