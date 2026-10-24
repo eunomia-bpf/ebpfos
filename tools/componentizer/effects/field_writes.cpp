@@ -1410,6 +1410,15 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           }
           auto bindings=loadingBindings(memory->getRawDest(),function,signature,image,true);
           bool unresolved=bindings.empty();
+          // Fixed local records also feed later copies into shared state.
+          // Recover their actual source fields, but retain the old unresolved
+          // writer and a construction obligation for each observed field.
+          bool stack=false;
+          if(bindings.empty() && extent<=UINT_MAX &&
+              isa<AllocaInst>(getUnderlyingObject(memory->getRawDest())))
+            if(auto source=sourceStackWriter(memory->getRawDest(),extent,image)) {
+              bindings.push_back(*source);stack=true;
+            }
           std::set<std::pair<unsigned,uint64_t>> counted;
           std::set<std::tuple<unsigned,uint64_t,bool>> valueKinds;
           auto *fill=dyn_cast<MemSetInst>(memory);
@@ -1427,6 +1436,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
               effects<<function.getName()<<'\t'<<site<<'\t'
                   <<(fill ? "bulk_fill" : "bulk_copy")<<'\t'<<field->root<<'\t'<<field->offset
                   <<'\t'<<write.writtenBytes<<'\t'<<whole<<"\t1\t0\n";
+              if(stack)effects<<function.getName()<<'\t'<<site<<"\tstack_construction_write\t"
+                  <<field->root<<'\t'<<field->offset<<'\t'<<write.writtenBytes
+                  <<'\t'<<whole<<"\t1\t0\n";
               // Repeated array instances share one field obligation. Keep
               // both partial and whole outcomes, without counting the same
               // outcome repeatedly as independent source writers.
@@ -1442,7 +1454,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                     <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'
                     <<write.writtenBytes<<'\t'<<obligation<<"\t0\t0\n";
                 if(whole && byte && !byte->isZero())++fact.integerAddresses;
-                if(whole)authority.emplace(binding.root,write.offset,write.bytes,obligation);
+                if(whole && !stack)authority.emplace(binding.root,write.offset,write.bytes,obligation);
               } else {
                 auto &fact=scalarHints[{field->root,field->offset}];if(first)++fact.writes;
                 std::optional<uint64_t> maximum;

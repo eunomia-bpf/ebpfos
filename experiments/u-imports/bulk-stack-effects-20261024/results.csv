@@ -1,0 +1,363 @@
+kind,item,count,associated_functions,verified_gain,linked_gain,detail
+scope,source_functions,20965,,,,
+field_write_contract,1223:64:nonnull,0,1,,,.vdso_image; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,9752:8:nonnull,0,1,,,.mnt_last_node; writes=3; initializers=1; checked=0; violations=1; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,9752:16:nonnull,0,1,,,.mnt_first_node; writes=2; initializers=1; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,28489:8:nonnull,0,1,,,__va_list_tag.overflow_arg_area; writes=31; initializers=0; checked=0; violations=0; unknown_values=31; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,30390:0:nonnull,0,1,,,acpi_namespace_node.object; writes=6; initializers=1; checked=0; violations=4; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,30915:3:nonnull,0,1,,,acpi_resource_source.string_ptr; writes=4; initializers=0; checked=0; violations=1; unknown_values=3; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,32613:24:nonnull,0,1,,,bin_attribute.private; writes=0; initializers=13; checked=0; violations=13; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,32745:200:unsigned_max=0,0,1,,,boot_params.ext_cmd_line_ptr; writes=0; initializers=2; checked=2; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,32745:495:unsigned_max=0,0,1,,,boot_params.sentinel; writes=0; initializers=2; checked=2; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,32980:0:nonnull,0,1,,,bpf_dynptr_kern.data; writes=7; initializers=0; checked=1; violations=4; unknown_values=2; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34076:72:nonnull,0,1,,,bpf_prog.bpf_func; writes=3; initializers=1; checked=1; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34076:80:nonnull,0,6,,,bpf_prog.aux; writes=4; initializers=1; checked=0; violations=5; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34102:344:nonnull,0,1,,,bpf_prog_aux.kfunc_tab; writes=2; initializers=0; checked=1; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34102:1152:nonnull,0,1,,,bpf_prog_aux.jited_linfo; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34544:0:nonnull,0,2,,,bpf_tuple.prog; writes=7; initializers=0; checked=0; violations=3; unknown_values=4; phases=7; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34544:8:nonnull,0,2,,,bpf_tuple.link; writes=7; initializers=0; checked=0; violations=4; unknown_values=3; phases=7; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34570:48:nonnull,0,2,,,bpf_verifier_env.cur_state; writes=2; initializers=0; checked=1; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34570:2160:nonnull,0,2,,,bpf_verifier_env.insn_aux_data; writes=4; initializers=0; checked=1; violations=0; unknown_values=3; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34580:72:nonnull,0,2,,,bpf_verifier_state.refs; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,34580:112:nonnull,0,1,,,bpf_verifier_state.active_lock_ptr; writes=3; initializers=0; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,35378:64:nonnull,0,2,,,bus_type.sync_state; writes=0; initializers=10; checked=0; violations=10; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,35579:16:unsigned_max=0,0,1,,,cfs_rq.nr_queued; writes=0; initializers=1; checked=1; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,35579:32:unsigned_max=0,0,1,,,cfs_rq.sum_w_vruntime; writes=7; initializers=1; checked=2; violations=0; unknown_values=6; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,35579:40:unsigned_max=0,0,1,,,cfs_rq.sum_weight; writes=3; initializers=1; checked=2; violations=0; unknown_values=2; phases=2; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,35579:48:unsigned_max=18446744073708503040,0,1,,,cfs_rq.zero_vruntime; writes=3; initializers=1; checked=2; violations=0; unknown_values=2; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,36616:6728:nonnull,0,1,,,cpu_hw_events.pmu; writes=0; initializers=1; checked=0; violations=0; unknown_values=1; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,36968:64:unsigned_max=1,0,1,,,cpuidle_state.flags; writes=2; initializers=10; checked=12; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,36998:4:unsigned_max=15,0,1,,,cpuinfo_x86.x86_stepping; writes=2; initializers=2; checked=4; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,36998:324:unsigned_max=0,0,2,,,cpuinfo_x86.cpu_index; writes=1; initializers=2; checked=3; violations=0; unknown_values=0; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,37000:0:unsigned_max=255,0,21,,,cpumask.bits; writes=118; initializers=166; checked=239; violations=0; unknown_values=45; phases=2; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,37435:48:nonnull,0,1,,,dentry.d_inode; writes=3; initializers=0; checked=1; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37736:288:nonnull,0,1,,,device.dma_mask; writes=2; initializers=4; checked=0; violations=4; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37736:320:nonnull,0,1,,,device.dma_parms; writes=2; initializers=4; checked=0; violations=4; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37737:64:nonnull,0,1,,,device.parent; writes=6; initializers=3; checked=0; violations=3; unknown_values=6; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37737:72:nonnull,0,1,,,device.p; writes=2; initializers=3; checked=0; violations=4; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37737:96:nonnull,0,2,,,device.bus; writes=4; initializers=3; checked=3; violations=4; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37737:104:nonnull,0,2,,,device.driver; writes=3; initializers=3; checked=1; violations=5; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37737:120:nonnull,0,1,,,device.driver_data; writes=9; initializers=3; checked=2; violations=7; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37737:360:nonnull,0,2,,,device.fwnode; writes=6; initializers=3; checked=1; violations=6; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,37765:64:nonnull,0,2,,,device_driver.sync_state; writes=0; initializers=9; checked=0; violations=9; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,40128:72:nonnull,0,1,,,event_trigger_data.name; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,40554:16:nonnull,0,1,,,file_operations.llseek; writes=2; initializers=42; checked=0; violations=10; unknown_values=34; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,40554:24:nonnull,0,1,,,file_operations.read; writes=2; initializers=42; checked=0; violations=22; unknown_values=22; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,40554:32:nonnull,0,1,,,file_operations.write; writes=2; initializers=42; checked=0; violations=34; unknown_values=10; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,40554:40:nonnull,0,1,,,file_operations.read_iter; writes=2; initializers=42; checked=0; violations=26; unknown_values=18; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,40554:48:nonnull,0,1,,,file_operations.write_iter; writes=2; initializers=42; checked=0; violations=32; unknown_values=12; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,41506:8:nonnull,0,1,,,ftrace_hash.buckets; writes=1; initializers=1; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,41552:80:nonnull,0,2,,,ftrace_ops.func_hash; writes=17; initializers=8; checked=4; violations=6; unknown_values=15; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,41557:0:nonnull,0,2,,,ftrace_ops_hash.notrace_hash; writes=11; initializers=16; checked=3; violations=17; unknown_values=7; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,41557:8:nonnull,0,2,,,ftrace_ops_hash.filter_hash; writes=16; initializers=16; checked=7; violations=17; unknown_values=8; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,41804:0:nonnull,0,2,,,fwnode_handle.secondary; writes=1; initializers=0; checked=0; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,42375:0:unsigned_max=5,0,1,,,hid_device_id.bus; writes=0; initializers=410; checked=410; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,42496:0:nonnull,0,2,,,hlist_head.first; writes=60; initializers=3496; checked=9; violations=3515; unknown_values=32; phases=18; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,42840:0:nonnull,0,1,,,i8042_port.serio; writes=2; initializers=6; checked=1; violations=7; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,43314:32:nonnull,0,2,,,inode.i_mapping; writes=2; initializers=0; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,43971:16:nonnull,0,1,,,io_tlb_pool.vaddr; writes=2; initializers=1; checked=0; violations=2; unknown_values=1; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,43971:48:nonnull,0,1,,,io_tlb_pool.areas; writes=3; initializers=1; checked=0; violations=2; unknown_values=2; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,43971:56:nonnull,0,2,,,io_tlb_pool.slots; writes=3; initializers=1; checked=0; violations=2; unknown_values=2; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,45385:84:unsigned_max=3,0,1,,,lb_env.migration_type; writes=9; initializers=0; checked=9; violations=0; unknown_values=0; phases=11; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,45461:0:nonnull,0,9,,,list_head.next; writes=1320; initializers=2132; checked=385; violations=1734; unknown_values=1333; phases=345; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,45461:8:nonnull,0,7,,,list_head.prev; writes=1309; initializers=2132; checked=365; violations=1733; unknown_values=1343; phases=1266; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,45514:0:unsigned_max=0,0,2,,,load_weight.weight; writes=3; initializers=2; checked=2; violations=0; unknown_values=3; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,45671:0:nonnull,0,2,,,ma_state.tree; writes=89; initializers=0; checked=4; violations=8; unknown_values=77; phases=105; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,45671:24:nonnull,0,3,,,ma_state.node; writes=205; initializers=0; checked=0; violations=135; unknown_values=70; phases=198; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,45745:8:nonnull,0,2,,,maple_tree.ma_root; writes=12; initializers=1; checked=1; violations=6; unknown_values=6; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46059:24:nonnull,0,2,,,memblock_type.regions; writes=1; initializers=2; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46279:24:nonnull,0,1,,,mm_walk.vma; writes=10; initializers=0; checked=2; violations=6; unknown_values=2; phases=12; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46279:40:nonnull,0,1,,,mm_walk.private; writes=8; initializers=0; checked=0; violations=0; unknown_values=8; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46414:16:nonnull,0,2,,,mount.mnt_parent; writes=6; initializers=0; checked=1; violations=0; unknown_values=5; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46414:24:nonnull,0,1,,,mount.mnt_mountpoint; writes=6; initializers=0; checked=0; violations=0; unknown_values=6; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46414:224:nonnull,0,1,,,mount.mnt_master; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=4; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46414:232:nonnull,0,3,,,mount.mnt_ns; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,46414:304:nonnull,0,1,,,mount.overmount; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,47073:24:nonnull,0,1,,,nsproxy.mnt_ns; writes=3; initializers=1; checked=1; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,47588:8:nonnull,0,1,,,path.dentry; writes=4; initializers=0; checked=0; violations=1; unknown_values=3; phases=4; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,48058:0:unsigned_max=65535,0,1,,,perf_branch_stack.nr; writes=6; initializers=1; checked=3; violations=0; unknown_values=4; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,48060:248:nonnull,0,1,,,perf_buffer.aux_pages; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,48092:152:nonnull,0,3,,,perf_event.pmu; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,48102:72:unsigned_max=9,0,2,,,perf_event_attr.branch_sample_type; writes=3; initializers=0; checked=1; violations=0; unknown_values=2; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,48300:8:nonnull,0,1,,,perf_output_handle.rb; writes=4; initializers=1; checked=4; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,48354:0:unsigned_max=16793856,0,1,,,perf_sample_data.sample_flags; writes=42; initializers=6; checked=11; violations=0; unknown_values=37; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,48354:16:unsigned_max=0,0,1,,,perf_sample_data.dyn_size; writes=17; initializers=6; checked=10; violations=0; unknown_values=13; phases=2; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,48656:4160:nonnull,0,2,,,pglist_data.per_cpu_nodestats; writes=3; initializers=1; checked=1; violations=2; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,48807:0:nonnull,0,2,,,pipe_buffer.page; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,48957:88:unsigned_max=2147483647,0,1,,,pmu.type; writes=1; initializers=12; checked=13; violations=0; unknown_values=0; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,49288:0:unsigned_max=3,0,1,,,prb_data_blk_lpos.begin; writes=10; initializers=4096; checked=4104; violations=0; unknown_values=2; phases=13; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,49288:8:unsigned_max=3,0,1,,,prb_data_blk_lpos.next; writes=10; initializers=4096; checked=4104; violations=0; unknown_values=2; phases=13; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,49290:8:nonnull,0,2,,,prb_data_ring.data; writes=1; initializers=2; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,49292:8:nonnull,0,1,,,prb_desc_ring.descs; writes=1; initializers=2; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50170:8:nonnull,0,1,,,psmouse.dev; writes=3; initializers=0; checked=1; violations=1; unknown_values=1; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50719:8:nonnull,0,4,,,rb_node.rb_right; writes=37; initializers=12; checked=0; violations=47; unknown_values=2; phases=123; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50719:16:nonnull,0,3,,,rb_node.rb_left; writes=37; initializers=12; checked=0; violations=47; unknown_values=2; phases=133; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50724:0:nonnull,0,5,,,rb_root.rb_node; writes=43; initializers=48; checked=6; violations=69; unknown_values=16; phases=20; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50725:8:nonnull,0,1,,,rb_root_cached.rb_leftmost; writes=48; initializers=7; checked=7; violations=20; unknown_values=28; phases=16; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50745:24:unsigned_max=0,0,1,,,rc_dec.in_pos; writes=18; initializers=0; checked=1; violations=0; unknown_values=17; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,50890:0:nonnull,0,1,,,rcu_cblist.head; writes=17; initializers=0; checked=0; violations=8; unknown_values=9; phases=12; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,50890:8:nonnull,0,1,,,rcu_cblist.tail; writes=18; initializers=0; checked=10; violations=0; unknown_values=8; phases=10; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,51033:8:nonnull,0,1,,,rcu_segcblist.tails[]; writes=5; initializers=44; checked=0; violations=44; unknown_values=5; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,51684:16:nonnull,0,1,,,ring_buffer_per_cpu.buffer; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,51782:2496:unsigned_max=0,0,1,,,rq.clock_task; writes=1; initializers=1; checked=1; violations=0; unknown_values=1; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,51782:2568:nonnull,0,1,,,rq.rd; writes=1; initializers=1; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,52034:56:unsigned_max=0,0,1,,,sched_dl_entity.dl_density; writes=2; initializers=2; checked=2; violations=0; unknown_values=2; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52034:72:unsigned_max=0,0,1,,,sched_dl_entity.deadline; writes=7; initializers=2; checked=2; violations=0; unknown_values=7; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:40:unsigned_max=0,0,2,,,sched_entity.deadline; writes=7; initializers=1; checked=1; violations=0; unknown_values=7; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:88:unsigned_max=1,0,1,,,sched_entity.on_rq; writes=2; initializers=1; checked=3; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:89:unsigned_max=1,0,1,,,sched_entity.sched_delayed; writes=3; initializers=1; checked=4; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:90:unsigned_max=1,0,1,,,sched_entity.rel_deadline; writes=4; initializers=1; checked=5; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:91:unsigned_max=1,0,2,,,sched_entity.custom_slice; writes=5; initializers=1; checked=6; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:96:unsigned_max=0,0,1,,,sched_entity.exec_start; writes=11; initializers=1; checked=2; violations=0; unknown_values=10; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:120:unsigned_max=0,0,2,,,sched_entity.vruntime; writes=4; initializers=1; checked=1; violations=0; unknown_values=4; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:128:unsigned_max=0,0,1,,,sched_entity.vlag; writes=5; initializers=1; checked=1; violations=0; unknown_values=5; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52052:144:unsigned_max=4294967295,0,2,,,sched_entity.slice; writes=8; initializers=1; checked=6; violations=0; unknown_values=3; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52209:0:nonnull,0,3,,,seq_buf.buffer; writes=22; initializers=2; checked=1; violations=3; unknown_values=20; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,52225:0:nonnull,0,7,,,seq_file.buf; writes=2; initializers=0; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,52225:104:nonnull,0,2,,,seq_file.private; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,52226:0:nonnull,0,9,,,seq_file.buf; writes=2; initializers=0; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,52226:104:nonnull,0,2,,,seq_file.private; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,52700:55:unsigned_max=0,0,1,,,setup_header.cmd_line_ptr; writes=0; initializers=2; checked=2; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,52782:0:nonnull,0,2,,,sg_page_iter.sg; writes=11; initializers=0; checked=0; violations=5; unknown_values=6; phases=7; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,53576:24:nonnull,0,2,,,srcu_struct.srcu_sup; writes=2; initializers=7; checked=0; violations=2; unknown_values=7; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:32:nonnull,0,2,,,task_struct.stack; writes=1; initializers=1; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:52:unsigned_max=1,0,1,,,task_struct.on_cpu; writes=2; initializers=1; checked=3; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,54422:1200:nonnull,0,2,,,task_struct.thread_pid; writes=2; initializers=1; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:1480:nonnull,0,1,,,task_struct.nsproxy; writes=2; initializers=1; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:1488:nonnull,0,4,,,task_struct.signal; writes=1; initializers=1; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:1496:nonnull,0,1,,,task_struct.sighand; writes=1; initializers=1; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:2000:nonnull,0,1,,,task_struct.utask; writes=2; initializers=1; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54422:2104:nonnull,0,1,,,task_struct.bpf_ctx; writes=58; initializers=1; checked=15; violations=1; unknown_values=43; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,54755:56:unsigned_max=0,0,2,,,timekeeper.xtime_sec; writes=10; initializers=2; checked=2; violations=0; unknown_values=10; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,54817:8:unsigned_max=4294967295,0,2,,,timespec64.tv_nsec; writes=106; initializers=3; checked=79; violations=0; unknown_values=30; phases=204; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,54838:0:nonnull,0,1,,,tk_read_base.clock; writes=14; initializers=9; checked=2; violations=5; unknown_values=16; phases=10; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,55014:56:nonnull,0,2,,,trace_buffer.buffers; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,56183:16512:nonnull,0,1,,,trace_iterator.ent; writes=4; initializers=1; checked=0; violations=2; unknown_values=3; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,56241:8:nonnull,0,1,,,trace_print_flags.name; writes=0; initializers=923; checked=0; violations=22; unknown_values=901; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,57804:0:nonnull,0,1,,,uprobes_state.xol_area; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,58078:464:nonnull,0,1,,,vc_data.vc_screenbuf; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,58126:0:nonnull,0,1,,,vdso_image.data; writes=0; initializers=1; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,58249:24:nonnull,0,1,,,vfsmount.mnt_idmap; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,58333:16:nonnull,0,1,,,vm_area_struct.vm_mm; writes=0; initializers=1; checked=0; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,58994:10:unsigned_max=1,0,1,,,x86_cpu_id.flags; writes=0; initializers=532; checked=532; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+field_write_contract,59082:744:nonnull,0,4,,,x86_pmu.hybrid_pmu; writes=6; initializers=1; checked=0; violations=2; unknown_values=5; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59180:0:nonnull,0,2,,,xa_state.xa; writes=55; initializers=0; checked=0; violations=0; unknown_values=55; phases=55; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59180:24:nonnull,0,5,,,xa_state.xa_node; writes=130; initializers=0; checked=0; violations=4; unknown_values=126; phases=95; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59183:8:nonnull,0,4,,,xarray.xa_head; writes=12; initializers=28; checked=1; violations=36; unknown_values=3; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59238:32:nonnull,0,1,,,xol_area.page; writes=2; initializers=0; checked=1; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59268:0:nonnull,0,1,,,xz_buf.in; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59356:80:nonnull,0,1,,,zone.zone_pgdat; writes=0; initializers=3; checked=0; violations=3; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+field_write_contract,59378:8:unsigned_max=0,0,1,,,zoneref.zone_idx; writes=0; initializers=4; checked=4; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_stop_class,index_range,133,35,0,0,source association only; no accepted read fact or admission/link run
+retained_stop_class,loop_bounds,105,0,0,0,excluded; no field establishes a loop or verifier-work bound
+retained_stop_class,pointer_may_be_NULL,198,48,0,0,source association only; no accepted read fact or admission/link run
+retained_stop_class,pointer_origin,177,76,0,0,source association only; no accepted read fact or admission/link run
+retained_stop_class,verifier_complexity,54,0,0,0,excluded; no field establishes a loop or verifier-work bound
+unknown_writer_domain,all_fields,85168,,,,
+unknown_writer_domain,scalar_fields,34764,,,,
+hint_proposals,nonnull,109,,,,
+hint_proposals,unsigned_max,39,,,,
+write_observations,checked_write_values,10442,,,,
+write_observations,out_of_range_write_values,7751,,,,
+write_observations,unknown_write_values,4610,,,,
+hint_proposals,disproved_by_recorded_write_or_initializer,79,,,,
+delivered,accepted_field_read_facts,0,,,,
+scope,image_summary_source,1,,,,"whole 20,965-function source image; same retained verifier-stop frontier and 148 proposals; no new stock-verifier or link run"
+bulk_stack_source_migration,retained_original_rows_except_hint_metadata,1032270,,,,
+bulk_stack_source_migration,earlier_unresolved_bulk_sites,3993,,,,
+bulk_stack_source_migration,new_stack_field_write_rows,7371,,,,
+bulk_stack_source_migration,new_stack_field_phases,7479,,,,
+bulk_stack_source_migration,new_stack_atomic_effects,0,,,,
+bulk_stack_source_migration,new_exact_scalar_values,4326,,,,
+bulk_stack_source_migration,new_null_pointer_values,2395,,,,
+bulk_stack_source_migration,new_partial_or_unresolved_diagnostics,0,,,,
+bulk_stack_source_migration,functions_with_recovered_stack_fields,990,,,,
+bulk_stack_source_migration,declaring_fields_with_stack_writes,1472,,,,
+bulk_stack_source_migration,new_bulk_field_effects,7479,,,,
+bulk_stack_source_migration,bulk_sites_with_recovered_fields,1294,,,,
+retained_hint_write_contract,1223:64:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,9752:8:nonnull,0,,,,prior_violations=1; writes=3; initializers=1; checked=0; violations=1; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,9752:16:nonnull,0,,,,prior_violations=1; writes=2; initializers=1; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,28489:8:nonnull,0,,,,prior_violations=0; writes=31; initializers=0; checked=0; violations=0; unknown_values=31; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,30390:0:nonnull,0,,,,prior_violations=4; writes=6; initializers=1; checked=0; violations=4; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,30915:3:nonnull,0,,,,prior_violations=1; writes=4; initializers=0; checked=0; violations=1; unknown_values=3; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,32613:24:nonnull,0,,,,prior_violations=13; writes=0; initializers=13; checked=0; violations=13; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,32745:200:unsigned_max=0,0,,,,prior_violations=0; writes=0; initializers=2; checked=2; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,32745:495:unsigned_max=0,0,,,,prior_violations=0; writes=0; initializers=2; checked=2; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,32980:0:nonnull,0,,,,prior_violations=3; writes=7; initializers=0; checked=1; violations=4; unknown_values=2; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34076:72:nonnull,0,,,,prior_violations=1; writes=3; initializers=1; checked=1; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34076:80:nonnull,0,,,,prior_violations=5; writes=4; initializers=1; checked=0; violations=5; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34102:344:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=1; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34102:1152:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34544:0:nonnull,0,,,,prior_violations=1; writes=7; initializers=0; checked=0; violations=3; unknown_values=4; phases=7; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34544:8:nonnull,0,,,,prior_violations=2; writes=7; initializers=0; checked=0; violations=4; unknown_values=3; phases=7; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34570:48:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=1; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34570:2160:nonnull,0,,,,prior_violations=0; writes=4; initializers=0; checked=1; violations=0; unknown_values=3; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34580:72:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,34580:112:nonnull,0,,,,prior_violations=0; writes=3; initializers=0; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,35378:64:nonnull,0,,,,prior_violations=10; writes=0; initializers=10; checked=0; violations=10; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,35579:16:unsigned_max=0,0,,,,prior_violations=0; writes=0; initializers=1; checked=1; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,35579:32:unsigned_max=0,0,,,,prior_violations=0; writes=7; initializers=1; checked=2; violations=0; unknown_values=6; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,35579:40:unsigned_max=0,0,,,,prior_violations=0; writes=3; initializers=1; checked=2; violations=0; unknown_values=2; phases=2; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,35579:48:unsigned_max=18446744073708503040,0,,,,prior_violations=0; writes=3; initializers=1; checked=2; violations=0; unknown_values=2; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,36616:6728:nonnull,0,,,,prior_violations=0; writes=0; initializers=1; checked=0; violations=0; unknown_values=1; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,36968:64:unsigned_max=1,0,,,,prior_violations=0; writes=2; initializers=10; checked=12; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,36998:4:unsigned_max=15,0,,,,prior_violations=0; writes=2; initializers=2; checked=4; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,36998:324:unsigned_max=0,0,,,,prior_violations=0; writes=1; initializers=2; checked=3; violations=0; unknown_values=0; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37000:0:unsigned_max=255,0,,,,prior_violations=0; writes=118; initializers=166; checked=239; violations=0; unknown_values=45; phases=2; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37435:48:nonnull,0,,,,prior_violations=1; writes=3; initializers=0; checked=1; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37736:288:nonnull,0,,,,prior_violations=4; writes=2; initializers=4; checked=0; violations=4; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37736:320:nonnull,0,,,,prior_violations=4; writes=2; initializers=4; checked=0; violations=4; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37737:64:nonnull,0,,,,prior_violations=3; writes=6; initializers=3; checked=0; violations=3; unknown_values=6; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37737:72:nonnull,0,,,,prior_violations=4; writes=2; initializers=3; checked=0; violations=4; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37737:96:nonnull,0,,,,prior_violations=4; writes=4; initializers=3; checked=3; violations=4; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37737:104:nonnull,0,,,,prior_violations=5; writes=3; initializers=3; checked=1; violations=5; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37737:120:nonnull,0,,,,prior_violations=7; writes=9; initializers=3; checked=2; violations=7; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37737:360:nonnull,0,,,,prior_violations=6; writes=6; initializers=3; checked=1; violations=6; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,37765:64:nonnull,0,,,,prior_violations=9; writes=0; initializers=9; checked=0; violations=9; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,40128:72:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,40554:16:nonnull,0,,,,prior_violations=10; writes=2; initializers=42; checked=0; violations=10; unknown_values=34; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,40554:24:nonnull,0,,,,prior_violations=22; writes=2; initializers=42; checked=0; violations=22; unknown_values=22; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,40554:32:nonnull,0,,,,prior_violations=34; writes=2; initializers=42; checked=0; violations=34; unknown_values=10; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,40554:40:nonnull,0,,,,prior_violations=26; writes=2; initializers=42; checked=0; violations=26; unknown_values=18; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,40554:48:nonnull,0,,,,prior_violations=32; writes=2; initializers=42; checked=0; violations=32; unknown_values=12; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,41506:8:nonnull,0,,,,prior_violations=0; writes=1; initializers=1; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,41552:80:nonnull,0,,,,prior_violations=6; writes=17; initializers=8; checked=4; violations=6; unknown_values=15; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,41557:0:nonnull,0,,,,prior_violations=17; writes=11; initializers=16; checked=3; violations=17; unknown_values=7; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,41557:8:nonnull,0,,,,prior_violations=17; writes=16; initializers=16; checked=7; violations=17; unknown_values=8; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,41804:0:nonnull,0,,,,prior_violations=1; writes=1; initializers=0; checked=0; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,42375:0:unsigned_max=5,0,,,,prior_violations=0; writes=0; initializers=410; checked=410; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,42496:0:nonnull,0,,,,prior_violations=3515; writes=60; initializers=3496; checked=9; violations=3515; unknown_values=32; phases=18; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,42840:0:nonnull,0,,,,prior_violations=7; writes=2; initializers=6; checked=1; violations=7; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,43314:32:nonnull,0,,,,prior_violations=0; writes=2; initializers=0; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,43971:16:nonnull,0,,,,prior_violations=2; writes=2; initializers=1; checked=0; violations=2; unknown_values=1; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,43971:48:nonnull,0,,,,prior_violations=2; writes=3; initializers=1; checked=0; violations=2; unknown_values=2; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,43971:56:nonnull,0,,,,prior_violations=2; writes=3; initializers=1; checked=0; violations=2; unknown_values=2; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45385:84:unsigned_max=3,0,,,,prior_violations=0; writes=9; initializers=0; checked=9; violations=0; unknown_values=0; phases=11; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45461:0:nonnull,0,,,,prior_violations=1710; writes=1320; initializers=2132; checked=385; violations=1734; unknown_values=1333; phases=345; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45461:8:nonnull,0,,,,prior_violations=1709; writes=1309; initializers=2132; checked=365; violations=1733; unknown_values=1343; phases=1266; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45514:0:unsigned_max=0,0,,,,prior_violations=0; writes=3; initializers=2; checked=2; violations=0; unknown_values=3; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45671:0:nonnull,0,,,,prior_violations=0; writes=89; initializers=0; checked=4; violations=8; unknown_values=77; phases=105; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45671:24:nonnull,0,,,,prior_violations=66; writes=205; initializers=0; checked=0; violations=135; unknown_values=70; phases=198; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,45745:8:nonnull,0,,,,prior_violations=6; writes=12; initializers=1; checked=1; violations=6; unknown_values=6; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46059:24:nonnull,0,,,,prior_violations=0; writes=1; initializers=2; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46279:24:nonnull,0,,,,prior_violations=4; writes=10; initializers=0; checked=2; violations=6; unknown_values=2; phases=12; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46279:40:nonnull,0,,,,prior_violations=0; writes=8; initializers=0; checked=0; violations=0; unknown_values=8; phases=6; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46414:16:nonnull,0,,,,prior_violations=0; writes=6; initializers=0; checked=1; violations=0; unknown_values=5; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46414:24:nonnull,0,,,,prior_violations=0; writes=6; initializers=0; checked=0; violations=0; unknown_values=6; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46414:224:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=4; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46414:232:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,46414:304:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,47073:24:nonnull,0,,,,prior_violations=1; writes=3; initializers=1; checked=1; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,47588:8:nonnull,0,,,,prior_violations=0; writes=4; initializers=0; checked=0; violations=1; unknown_values=3; phases=4; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48058:0:unsigned_max=65535,0,,,,prior_violations=0; writes=6; initializers=1; checked=3; violations=0; unknown_values=4; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48060:248:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48092:152:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48102:72:unsigned_max=9,0,,,,prior_violations=0; writes=3; initializers=0; checked=1; violations=0; unknown_values=2; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48300:8:nonnull,0,,,,prior_violations=1; writes=4; initializers=1; checked=4; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48354:0:unsigned_max=16793856,0,,,,prior_violations=0; writes=42; initializers=6; checked=11; violations=0; unknown_values=37; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48354:16:unsigned_max=0,0,,,,prior_violations=0; writes=17; initializers=6; checked=10; violations=0; unknown_values=13; phases=2; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48656:4160:nonnull,0,,,,prior_violations=2; writes=3; initializers=1; checked=1; violations=2; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48807:0:nonnull,0,,,,prior_violations=0; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,48957:88:unsigned_max=2147483647,0,,,,prior_violations=0; writes=1; initializers=12; checked=13; violations=0; unknown_values=0; phases=1; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,49288:0:unsigned_max=3,0,,,,prior_violations=0; writes=10; initializers=4096; checked=4104; violations=0; unknown_values=2; phases=13; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,49288:8:unsigned_max=3,0,,,,prior_violations=0; writes=10; initializers=4096; checked=4104; violations=0; unknown_values=2; phases=13; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,49290:8:nonnull,0,,,,prior_violations=1; writes=1; initializers=2; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,49292:8:nonnull,0,,,,prior_violations=1; writes=1; initializers=2; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50170:8:nonnull,0,,,,prior_violations=1; writes=3; initializers=0; checked=1; violations=1; unknown_values=1; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50719:8:nonnull,0,,,,prior_violations=35; writes=37; initializers=12; checked=0; violations=47; unknown_values=2; phases=123; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50719:16:nonnull,0,,,,prior_violations=35; writes=37; initializers=12; checked=0; violations=47; unknown_values=2; phases=133; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50724:0:nonnull,0,,,,prior_violations=69; writes=43; initializers=48; checked=6; violations=69; unknown_values=16; phases=20; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50725:8:nonnull,0,,,,prior_violations=20; writes=48; initializers=7; checked=7; violations=20; unknown_values=28; phases=16; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50745:24:unsigned_max=0,0,,,,prior_violations=0; writes=18; initializers=0; checked=1; violations=0; unknown_values=17; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50890:0:nonnull,0,,,,prior_violations=8; writes=17; initializers=0; checked=0; violations=8; unknown_values=9; phases=12; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,50890:8:nonnull,0,,,,prior_violations=0; writes=18; initializers=0; checked=10; violations=0; unknown_values=8; phases=10; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,51033:8:nonnull,0,,,,prior_violations=44; writes=5; initializers=44; checked=0; violations=44; unknown_values=5; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,51684:16:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,51782:2496:unsigned_max=0,0,,,,prior_violations=0; writes=1; initializers=1; checked=1; violations=0; unknown_values=1; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,51782:2568:nonnull,0,,,,prior_violations=1; writes=1; initializers=1; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52034:56:unsigned_max=0,0,,,,prior_violations=0; writes=2; initializers=2; checked=2; violations=0; unknown_values=2; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52034:72:unsigned_max=0,0,,,,prior_violations=0; writes=7; initializers=2; checked=2; violations=0; unknown_values=7; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:40:unsigned_max=0,0,,,,prior_violations=0; writes=7; initializers=1; checked=1; violations=0; unknown_values=7; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:88:unsigned_max=1,0,,,,prior_violations=0; writes=2; initializers=1; checked=3; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:89:unsigned_max=1,0,,,,prior_violations=0; writes=3; initializers=1; checked=4; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:90:unsigned_max=1,0,,,,prior_violations=0; writes=4; initializers=1; checked=5; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:91:unsigned_max=1,0,,,,prior_violations=0; writes=5; initializers=1; checked=6; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:96:unsigned_max=0,0,,,,prior_violations=0; writes=11; initializers=1; checked=2; violations=0; unknown_values=10; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:120:unsigned_max=0,0,,,,prior_violations=0; writes=4; initializers=1; checked=1; violations=0; unknown_values=4; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:128:unsigned_max=0,0,,,,prior_violations=0; writes=5; initializers=1; checked=1; violations=0; unknown_values=5; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52052:144:unsigned_max=4294967295,0,,,,prior_violations=0; writes=8; initializers=1; checked=6; violations=0; unknown_values=3; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52209:0:nonnull,0,,,,prior_violations=3; writes=22; initializers=2; checked=1; violations=3; unknown_values=20; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52225:0:nonnull,0,,,,prior_violations=0; writes=2; initializers=0; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52225:104:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52226:0:nonnull,0,,,,prior_violations=0; writes=2; initializers=0; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52226:104:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52700:55:unsigned_max=0,0,,,,prior_violations=0; writes=0; initializers=2; checked=2; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,52782:0:nonnull,0,,,,prior_violations=3; writes=11; initializers=0; checked=0; violations=5; unknown_values=6; phases=7; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,53576:24:nonnull,0,,,,prior_violations=2; writes=2; initializers=7; checked=0; violations=2; unknown_values=7; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:32:nonnull,0,,,,prior_violations=1; writes=1; initializers=1; checked=0; violations=1; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:52:unsigned_max=1,0,,,,prior_violations=0; writes=2; initializers=1; checked=3; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:1200:nonnull,0,,,,prior_violations=0; writes=2; initializers=1; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:1480:nonnull,0,,,,prior_violations=0; writes=2; initializers=1; checked=0; violations=0; unknown_values=3; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:1488:nonnull,0,,,,prior_violations=0; writes=1; initializers=1; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:1496:nonnull,0,,,,prior_violations=0; writes=1; initializers=1; checked=0; violations=0; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:2000:nonnull,0,,,,prior_violations=1; writes=2; initializers=1; checked=0; violations=1; unknown_values=2; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54422:2104:nonnull,0,,,,prior_violations=1; writes=58; initializers=1; checked=15; violations=1; unknown_values=43; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54755:56:unsigned_max=0,0,,,,prior_violations=0; writes=10; initializers=2; checked=2; violations=0; unknown_values=10; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54817:8:unsigned_max=4294967295,0,,,,prior_violations=0; writes=106; initializers=3; checked=79; violations=0; unknown_values=30; phases=204; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,54838:0:nonnull,0,,,,prior_violations=5; writes=14; initializers=9; checked=2; violations=5; unknown_values=16; phases=10; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,55014:56:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,56183:16512:nonnull,0,,,,prior_violations=2; writes=4; initializers=1; checked=0; violations=2; unknown_values=3; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,56241:8:nonnull,0,,,,prior_violations=22; writes=0; initializers=923; checked=0; violations=22; unknown_values=901; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,57804:0:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,58078:464:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=2; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,58126:0:nonnull,0,,,,prior_violations=0; writes=0; initializers=1; checked=0; violations=0; unknown_values=1; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,58249:24:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,58333:16:nonnull,0,,,,prior_violations=1; writes=0; initializers=1; checked=0; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,58994:10:unsigned_max=1,0,,,,prior_violations=0; writes=0; initializers=532; checked=532; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59082:744:nonnull,0,,,,prior_violations=2; writes=6; initializers=1; checked=0; violations=2; unknown_values=5; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59180:0:nonnull,0,,,,prior_violations=0; writes=55; initializers=0; checked=0; violations=0; unknown_values=55; phases=55; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59180:24:nonnull,0,,,,prior_violations=3; writes=130; initializers=0; checked=0; violations=4; unknown_values=126; phases=95; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59183:8:nonnull,0,,,,prior_violations=36; writes=12; initializers=28; checked=1; violations=36; unknown_values=3; phases=3; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59238:32:nonnull,0,,,,prior_violations=1; writes=2; initializers=0; checked=1; violations=1; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59268:0:nonnull,0,,,,prior_violations=0; writes=1; initializers=0; checked=1; violations=0; unknown_values=0; phases=1; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59356:80:nonnull,0,,,,prior_violations=3; writes=0; initializers=3; checked=0; violations=3; unknown_values=0; phases=0; unresolved=85168; closed_bound=False; read_promotion=0
+retained_hint_write_contract,59378:8:unsigned_max=0,0,,,,prior_violations=0; writes=0; initializers=4; checked=4; violations=0; unknown_values=0; phases=0; unresolved=119932; closed_bound=False; read_promotion=0
+retained_hint_before,nonnull,109,,,,
+retained_hint_before,unsigned_max,39,,,,
+retained_hint_before,checked_write_values,10376,,,,
+retained_hint_before,out_of_range_write_values,7590,,,,
+retained_hint_before,unknown_write_values,4592,,,,
+retained_hint_before,disproved_by_recorded_write_or_initializer,76,,,,
+retained_hint_after,nonnull,109,,,,
+retained_hint_after,unsigned_max,39,,,,
+retained_hint_after,checked_write_values,10442,,,,
+retained_hint_after,out_of_range_write_values,7751,,,,
+retained_hint_after,unknown_write_values,4610,,,,
+retained_hint_after,disproved_by_recorded_write_or_initializer,79,,,,
+retained_hint_migration,proposals_with_additional_out_of_range_writes,14,,,,
+migration,compiler_fields.scalar,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/after-tables/fields.scalar
+migration,compiler_fields.sites,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/after-tables/fields.sites
+migration,compiler_fields.pointers,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/after-tables/fields.pointers
+migration,compiler_fields.hints.writers.tsv.arguments.tsv,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/after-tables/fields.hints.writers.tsv.arguments.tsv
+migration,cache_hit_effects,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/cache-hit/effects.csv
+migration,cache_hit_summary,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/cache-hit/summary.csv
+migration,same_148_proposals,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/final-proposals.json
+migration,existing_every_writer_controls,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/hint-controls/controls.csv
+migration,existing_source_stack_controls,1,,,,byte-identical shared output: results/u-bulk-stack-effects-20261024/stack-controls/controls.csv
+controls,source_bulk_stack_writes,80,,,,results/u-bulk-stack-effects-20261024/final-bulk-controls/controls.csv
+controls,source_stack_writes,86,,,,results/u-bulk-stack-effects-20261024/stack-controls/controls.csv
+controls,every_recorded_writer,40,,,,results/u-bulk-stack-effects-20261024/hint-controls/controls.csv
+controls,image_cache_and_source,37,,,,results/u-bulk-stack-effects-20261024/image-controls/controls.csv
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/build.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/probe.cpp,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/report.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/test_query.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+shared_or_historical_source,experiments/u-imports/shared-effects-20261024/config.json,1,,,,prior retirements rechecked; no additional private implementation retired
+shared_or_historical_source,tools/componentizer/idioms/field_write_table.cpp,1,,,,retired_implementation; compatibility symlink to shared field_writes.cpp
+shared_or_historical_source,tools/componentizer/link_compat/source_effects.cpp,1,,,,retired_implementation by RT; compatibility symlink to shared source_effects.cpp
+shared_or_historical_source,experiments/p-asm-files/record-writer-views-20261021,1,,,,historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P
+shared_or_historical_source,experiments/p-asm-files/address-copy-writers-20261021,1,,,,historical measurement retained; shared exact-MC memory and pointer-origin helpers reused
+shared_or_historical_source,experiments/pp-process-versions/field_report.py,1,,,,"historical VMA KVM measurement, not a source analyzer; no handwritten policy treated as inferred effects"
+shared_or_historical_source,experiments/pp-process-versions/factory_effects.h,1,,,,historical rollback workload retained; progress counters and effect prefixes are not source-effect proofs
+delivered,new_KVM_runs,0,,,,

@@ -138,7 +138,7 @@ def protocol_migration(before, after):
     return rows
 
 
-def stack_migration(before, after):
+def stack_migration(before, after, *, bulk=False):
     """Keep all earlier rows; new field writes need a retained stack phase."""
     def inventory(path):
         with path.open() as stream:
@@ -147,14 +147,15 @@ def stack_migration(before, after):
         return row['function'], row['instruction']
     def field(row):
         return (*site(row), row['btf_id'], row['offset'], row['bytes'])
+    prior = 'bulk_unresolved_destination_or_layout' if bulk else 'stack_construction_write'
     stack = {site(row) for row in inventory(before) if row['kind'] == 'unknown' and
-             row['operation'] == 'stack_construction_write'}
+             row['operation'] == prior}
     phases = {field(row) for row in inventory(after) if row['kind'] == 'memory_effect' and
               row['operation'] == 'stack_construction_write' and row['btf_id']}
     original = (row for row in inventory(before) if row['kind'] != 'field_hint')
     expected = next(original, None)
-    retained = writes = phase_rows = atomic_rows = unknown = exact = nulls = 0
-    functions, fields = set(), set()
+    retained = writes = phase_rows = atomic_rows = bulk_rows = unknown = exact = nulls = 0
+    functions, fields, recovered_sites = set(), set(), set()
     for row in inventory(after):
         assert row['read_promotion'] == '0'
         if row['kind'] == 'field_hint':
@@ -171,26 +172,35 @@ def stack_migration(before, after):
             nulls += row['value_kind'] == 'null'
             functions.add(row['function'])
             fields.add((row['btf_id'], row['offset']))
+            recovered_sites.add(site(row))
         elif row['kind'] == 'memory_effect':
-            assert field(row) in phases and row['operation'] in (
+            operations = ('stack_construction_write', 'bulk_fill', 'bulk_copy') if bulk else (
                 'stack_construction_write', 'atomic_compare_exchange',
-                'atomic_read_modify_write', 'atomic_bit_update'), row
+                'atomic_read_modify_write', 'atomic_bit_update')
+            assert field(row) in phases and row['operation'] in operations, row
             if row['operation'] == 'stack_construction_write':
                 phase_rows += 1
+            elif row['operation'] in ('bulk_fill', 'bulk_copy'):
+                bulk_rows += 1
             else:
                 atomic_rows += 1
         else:
-            assert row['kind'] == 'unknown' and row['operation'] in (
+            assert not bulk and row['kind'] == 'unknown' and row['operation'] in (
                 'partial_or_unbound_scalar_field', 'unresolved_destination_span'), row
             unknown += 1
     assert expected is None, ('earlier source row lost or changed', expected)
-    return [dict(kind='stack_source_migration', item=name, count=count) for name, count in [
-        ('retained_original_rows_except_hint_metadata', retained), ('earlier_stack_write_sites', len(stack)),
+    result = [dict(kind='bulk_stack_source_migration' if bulk else 'stack_source_migration', item=name, count=count) for name, count in [
+        ('retained_original_rows_except_hint_metadata', retained),
+        ('earlier_unresolved_bulk_sites' if bulk else 'earlier_stack_write_sites', len(stack)),
         ('new_stack_field_write_rows', writes), ('new_stack_field_phases', phase_rows),
         ('new_stack_atomic_effects', atomic_rows),
         ('new_exact_scalar_values', exact), ('new_null_pointer_values', nulls),
         ('new_partial_or_unresolved_diagnostics', unknown), ('functions_with_recovered_stack_fields', len(functions)),
         ('declaring_fields_with_stack_writes', len(fields))]]
+    if bulk:
+        result.append(dict(kind='bulk_stack_source_migration', item='new_bulk_field_effects', count=bulk_rows))
+        result.append(dict(kind='bulk_stack_source_migration', item='bulk_sites_with_recovered_fields', count=len(recovered_sites)))
+    return result
 
 
 def retained_hint_migration(before, after):
@@ -243,6 +253,9 @@ def main():
     if config.get('stack_migration'):
         record = config['stack_migration']
         rows.extend(stack_migration(Path(record['old']), Path(record['new'])))
+    if config.get('bulk_stack_migration'):
+        record = config['bulk_stack_migration']
+        rows.extend(stack_migration(Path(record['old']), Path(record['new']), bulk=True))
     if config.get('retained_hint_migration'):
         record = config['retained_hint_migration']
         rows.extend(retained_hint_migration(Path(record['old']), Path(record['new'])))
