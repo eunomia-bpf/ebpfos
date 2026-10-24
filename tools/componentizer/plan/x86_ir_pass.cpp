@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory target-dependent calls in normal x86 Kbuild IR.
+#include "../idioms/local_suffix_sets.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -1533,7 +1534,7 @@ struct Lower : PassInfoMixin<Lower> {
         }
       }
       for (MemSetInst *set : loopSets) {
-        expandMemSetAsLoop(set);
+        if (!ebpfos::expandLocalSuffixSet(*set)) expandMemSetAsLoop(set);
         set->eraseFromParent();
         ++changed;
         errs() << "P_MEMSET_LOOP\t" << F.getName() << '\n';

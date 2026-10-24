@@ -7,6 +7,7 @@
 #include "llvm/IR/Module.h"
 #include "parameter_debug.h"
 #include "typed_memory_writers.h"
+#include "../idioms/local_suffix_sets.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "../indirect_calls/ready.h"
@@ -19,7 +20,9 @@ namespace component_link {
 inline bool finalizeSubprograms(llvm::Module &module) {
   using namespace llvm;
   ebpfos::requireResolvedCalls(module);
-  bool changed = inlineTypedMemoryWriters(module) != 0;
+  bool changed = Triple(module.getTargetTriple()).isBPF() &&
+      ebpfos::canonicalizeLocalSuffixSets(module) != 0;
+  changed |= inlineTypedMemoryWriters(module) != 0;
   changed |= ebpfos::finalizeNativeImportNames(module);
   for (Function &function : module) {
     if (function.isDeclaration()) continue;

@@ -1,6 +1,6 @@
 # Optimization reconstructed an unsupported dynamic copy intrinsic
 
-Expanding a memory intrinsic before optimization does not guarantee that the BPF backend receives the expanded loops. LLVM can recognize those loops and recreate memcpy or memmove, whose overlap contracts also differ.
+Expanding a memory intrinsic before optimization does not guarantee that the BPF backend receives the expanded loops. LLVM can recognize those loops and recreate memcpy or memmove, whose overlap contracts also differ. The [fixed local suffix repair](../../experiments/p-asm-files/local-suffix-clears-20261021/analysis.md) keeps the complete byte window and zero-length bypass while using one absolute array index; both intrinsic and already-expanded forms need the same source bound.
 
 ## What happened
 

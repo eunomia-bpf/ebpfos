@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
+#include "../idioms/local_suffix_sets.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -18,7 +19,7 @@ struct LowerDynamicMemset : PassInfoMixin<LowerDynamicMemset> {
             if (!isa<ConstantInt>(memset->getLength()))
               calls.push_back(memset);
     for (MemSetInst *memset : calls) {
-      expandMemSetAsLoop(memset);
+      if (!ebpfos::expandLocalSuffixSet(*memset)) expandMemSetAsLoop(memset);
       memset->eraseFromParent();
     }
     return calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();

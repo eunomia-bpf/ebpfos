@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Keep unsupported memory transfers as visible loops, without a native libcall.
+#include "local_suffix_sets.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -55,7 +56,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     }
     for (MemSetInst *set : sets) {
       constantSets += isa<ConstantInt>(set->getLength());
-      expandMemSetAsLoop(set);
+      if (!ebpfos::expandLocalSuffixSet(*set)) expandMemSetAsLoop(set);
       set->eraseFromParent();
     }
     unsigned expandedMoves = 0;
