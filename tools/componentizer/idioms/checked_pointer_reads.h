@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "numeric_pointer_reads.h"
+#include "checked_read_body.h"
 #include "scalar_data_results.h"
 #include "writable_byte_arguments.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -57,11 +58,17 @@ inline bool loadedReadAddress(Value &root) {
       // The ordinary global ABI returns an integral address representation.
       // Its retained unannotated source result supplies bits, never a pointee;
       // stock verification checks the actual callee and every subsequent read.
+      bool checkedWordRead=callee && type->isIntegerTy(64) &&
+          call->getCallingConv()==callee->getCallingConv() && checkedReadBody(*callee) &&
+          llvm::any_of(instructions(*callee),[](Instruction &instruction) {
+            auto *read=dyn_cast<LoadInst>(&instruction);
+            return read && read->getType()->isIntegerTy(64);
+          });
       if(call->hasOperandBundles() || call->isMustTailCall() || !callee ||
           callee->isIntrinsic() || callee->isInterposable() ||
           call->getFunctionType()!=callee->getFunctionType() ||
-          (!callee->isDeclaration() ? !addressRepresentationResult(*callee) :
-           !callee->getMetadata("ebpfos.source.value-abi") || !addressRepresentationResult(*callee)))return false;
+          (!checkedWordRead && (!callee->isDeclaration() ? !addressRepresentationResult(*callee) :
+           !callee->getMetadata("ebpfos.source.value-abi") || !addressRepresentationResult(*callee))))return false;
       loaded=true;continue;
     }
     if(isa<ConstantPointerNull>(value) || isa<ConstantInt>(value))continue;
@@ -278,7 +285,7 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
   if(numericIndices)*numericIndices=indexed;
   if (describe)return observed;
   return (pointerLoad || scalarView || wordAddress) &&
-      (!reads.empty() || (returnedPointer && isa<LoadInst>(root)));
+      (observed || (returnedPointer && isa<LoadInst>(root)));
 }
 
 // A complete unowned output slot may save a cursor that is also read here.

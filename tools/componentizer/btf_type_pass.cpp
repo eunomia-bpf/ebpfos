@@ -2828,11 +2828,11 @@ static unsigned readonlyChains(Module &module) {
 struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     unsigned restored=ebpfos::native_set::restoreNativeCallWitnesses(module);
-    // Expose checked address-bit exchanges before inferring nominal object
-    // roles. Preserve their mandatory source accesses before those roles
-    // and later packet guards obscure the ordinary source descriptions.
+    // Preserve mandatory source objects, including checked address-bit
+    // exchanges, before nominal roles and packet guards obscure the source
+    // accesses. These are call requirements, never LLVM pointer facts.
     unsigned exchanges=ebpfos::lowerPointerExchangeValues(module);
-    unsigned required=exchanges ? ebpfos::retainRequiredMemoryArguments(module) : 0;
+    unsigned required=ebpfos::retainRequiredMemoryArguments(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());

@@ -55,7 +55,10 @@ inline unsigned lowerScalarObjectWriters(llvm::Module &module) {
         retained.push_back(node);continue;
       }
       auto *argument=function.getArg(index-1);
-      bool required=ebpfos::requiresIncomingMemoryObject(*argument,record->getSizeInBits()/8);
+      auto retainedRequirement=function.getAttributes().getParamAttr(index-1,ebpfos::RequiredMemoryAttribute);
+      bool required=ebpfos::requiresIncomingMemoryObject(*argument,record->getSizeInBits()/8) ||
+          (retainedRequirement.isStringAttribute() && retainedRequirement.getValueAsString()==
+              std::to_string(record->getSizeInBits()/8));
       if(!required) {retained.push_back(node);continue;}
       SmallVector<Metadata *,1> annotations;
       if(required)annotations.push_back(MDTuple::get(module.getContext(),{
