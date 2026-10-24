@@ -25,6 +25,8 @@ The [October 14 ACPI follow-up/CSV](../../experiments/v-verifier/OUTLINED-BYTE-W
 
 ## What happened
 
+The [October22 scalar-reader entry report/CSV](../../experiments/p-asm-files/required-scalar-readers-20261022/analysis.md) catches six root-admission regressions when inferred read roles become fixed-memory contracts inside private providers: existing callers supply scalar address packets or smaller typed field views. Restricting recovery to actual linker entries preserves those private transports and restores all six admissions; 259 paired relinks gain one complete closure, and 3,072 separate native/eBPF cases compare two original readers and their complete fixture bytes. This checks the selected entry contract, not real Linux object production or lifetime. Raw: `results/p-required-scalar-readers-20261022/`.
+
 The [October17 CPU-base merge control](../../experiments/u-imports/cpu-root-merges-20261017/analysis.md)
 first executes while libbpf drops optional invalid fixture BTF. Requiring a
 loaded BTF descriptor exposes the next fixture refusal; retaining the actual

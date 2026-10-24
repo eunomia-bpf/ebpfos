@@ -30,6 +30,7 @@
 #include "code_dependencies.h"
 #include "contextual_arguments.h"
 #include "scalar_object_writers.h"
+#include "scalar_object_readers.h"
 #include "../idioms/scalar_arg_packet_lowering.h"
 #include "../idioms/finite_symbol_results.h"
 #include "record_representation_readers.h"
@@ -869,6 +870,9 @@ int main(int argc, char **argv) {
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF()) {
     component_link::lowerRecordRepresentationReaders(*module);
     component_link::lowerScalarObjectWriters(*module);
+    component_link::lowerScalarObjectReaders(*module, [&](const Function &function) {
+      return entries.count(function.getName().str());
+    });
     // Import decoding exposes finite address choices that were unavailable
     // while each caller was compiled separately. Reuse its normal result ABI.
     while (ebpfos::lowerFiniteSymbolResults(*module, true)) {}
