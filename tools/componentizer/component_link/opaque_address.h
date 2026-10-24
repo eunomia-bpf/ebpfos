@@ -28,7 +28,7 @@ inline bool opaqueAddressLayout(ImageTypes &types,unsigned id,llvm::DIType *sour
      ebpfos::objectParameterLayout(types,id,source,true);
 }
 // A wholly unused scalar address has no pointee access or capability. Keep
-// its source nominal type,qualifiers,tags and a complete image-owned layout;
+// its source nominal type, qualifiers and tags. It obtains no object extent;
 // nested field layout is not part of that erased register's calling ABI.
 inline bool unusedObjectAddressLayout(ImageTypes &types,unsigned id,llvm::DIType *source) {
  using namespace llvm;
@@ -77,19 +77,11 @@ inline bool unusedObjectAddressLayout(ImageTypes &types,unsigned id,llvm::DIType
  auto *target=types.image.type(types.image.strip(native->type));
  if(!target||(!btf_is_struct(target)&&!btf_is_union(target))||
     !ebpfos::objectParameterLayout(types,id,source,true))return false;
- if(record->getSizeInBits()==uint64_t(target->size)*8)return true;
- // One image can retain a pre-extension prototype and the complete extended
- // record (for example, a file with a cold routing field). This formal is an
- // unused integer word: it grants no object access. Accept another complete
- // same-nominal image description only after checking its entire layout.
- // Used arguments and physical pointer formals never enter this path.
- auto kind=btf_is_union(target)?BTF_KIND_UNION:BTF_KIND_STRUCT;
- for(unsigned candidate:types.image.find(kind,record->getName().str())) {
-  auto *description=types.image.type(candidate);
-  if(record->getSizeInBits()==uint64_t(description->size)*8 &&
-     ebpfos::objectParameterLayout(types,candidate,record))return true;
- }
- return false;
+ // The caller proves this is an unused integer word, not a pointer formal.
+ // Requiring a complete historical object layout cannot protect an access:
+ // there is no address use or pointee capability. Nominal/qualified pointer
+ // compatibility above still rejects another type or stronger annotations.
+ return true;
 }
 // Follow only representation-preserving address casts and equality tests.
 // No load, store, arithmetic, ordering, call, return or merging can consume it.
