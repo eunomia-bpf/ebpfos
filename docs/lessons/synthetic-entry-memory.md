@@ -2,6 +2,8 @@
 
 Calling an unchanged function with NULL or a private bounded map object measures that synthetic entry. Neither rejection of the NULL input nor admission of the map input establishes whether the actual Linux caller's object and lifetime can be compiled faithfully.
 
+The [October22 constructor report/CSV](../../experiments/p-asm-files/recovered-record-writers-20261022/analysis.md) recovers two missing byte extents from consistent local source record views behind void formals. Both complete closures admit and 8,192 separate native/eBPF private-object comparisons pass; self-links are compared by allocation identity and offset. Four smaller-buffer calls reject before execution. These checks establish the reconstructed entry requirement and constructor outputs; they do not establish real allocator ownership, caller lifetime, boot or upstream-stock admission.
+
 The [October22 iterator-induction batch/CSV](../../experiments/p-asm-files/iterator-induction-20261022/analysis.md) found a concrete input error: its task object had eight-byte alignment although the source DI and load require 64 bytes. The graph fixture now honors record alignment and checks actual object addresses; BPF fixtures requesting stronger alignment use page-aligned mappable array storage. Earlier misaligned executions receive no differential credit. The unchanged native function keeps Linux's C ABI, while the BPF fixture uses the compiled export's declared registers and scalar tail; the original-C-ABI import refusal is retained separately. These controlled inputs do not establish the real task's ownership or lifetime.
 
 The [October14 lowered-container repair/CSV](../../experiments/v-verifier/CONTAINER-INPUTS-20261014.md)

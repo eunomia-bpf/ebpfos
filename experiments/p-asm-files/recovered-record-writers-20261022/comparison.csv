@@ -1,0 +1,515 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3234,3236,,measurement-summary.json
+baseline_refresh,closure_complete,3234,3234,,
+whole_image,named,3401,3403,,measurement-summary.json
+baseline_refresh,named,3401,3401,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions; no new assembly body",
+compiler_rule,,,,"A void formal may retain one consistent complete zero-offset mutable source record view. Reuse the full writer-use proof and mandatory-object proof, then emit the existing checked byte extent at selected entries. Retain logical source ABI, every instruction, NULL-slot and self-link checks; no function names, replacements, LLVM nonnull fact or verifier changes.",
+potential_source_view,setup_pebs_adaptive_sample_data,,32,unit=558 argument=2; eligibility is not admission,potential-events.json
+potential_source_view,bpf_mklink,,80,unit=8837 argument=2; eligibility is not admission,potential-events.json
+potential_source_view,trie_get_next_key,,4,unit=9347 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,bpf_map_fd_put_ptr,,320,unit=9358 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,bpf_arena_free_pages,,528,unit=9824 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,bpf_ebpfos_effect_locked_u64_irqsave,,24,unit=10137 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,zoneinfo_show,,4672,unit=11545 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,pagetypeinfo_show,,4672,unit=11555 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,init_once.16116,,536,unit=15018 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,HUF_readDTableX1_wksp,,1492,unit=15571 argument=3; eligibility is not admission,potential-events.json
+potential_source_view,acpi_fan_notify_handler,,464,unit=17211 argument=2; eligibility is not admission,potential-events.json
+potential_source_view,task_storage_ptr,,2368,unit=9460 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,perf_bp_event,,168,unit=10607 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,frag_show,,4672,unit=11556 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,pidfs_put_data,,128,unit=14366 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,acpi_battery_notify,,528,unit=17361 argument=2; eligibility is not admission,potential-events.json
+potential_source_view,__driver_attach_async_helper,,464,unit=18695 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,bpf_arena_alloc_pages_non_sleepable,,528,unit=9834 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,nsfs_init_inode,,256,unit=14252 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,acpi_ev_pci_config_region_setup,,72,unit=16559 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,__device_attach_async_helper,,464,unit=18718 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,show_cpuinfo,,336,unit=1692 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,acpi_processor_ffh_cstate_probe_cpu,,52,unit=1868 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,l_show,,64,unit=7242 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,bpf_mkmap,,320,unit=8836 argument=2; eligibility is not admission,potential-events.json
+potential_source_view,bpf_wq_init,,320,unit=8922 argument=1; eligibility is not admission,potential-events.json
+potential_source_view,bpf_arena_alloc_pages,,528,unit=9823 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,bpf_arena_free_pages_non_sleepable,,528,unit=9835 argument=0; eligibility is not admission,potential-events.json
+potential_source_view,init_once,,504,unit=13517 argument=0; eligibility is not admission,potential-events.json
+eligible_source_view,init_once,,1,unit=13517,final-census.tsv
+eligible_source_view,init_once.16116,,1,unit=15018,final-census.tsv
+census,units_read,,15341,Read-only C++ scans; final stricter rule checked across all 29 potential units,
+rejected_probe,union_scalar_writer,,0,No eligible image functions; candidate remains outside product,results/p-union-record-writers-20261022/census.log
+rejected_probe,rerun_existing_byte_writer_proof,,0,No new eligible image functions; candidate remains outside product,results/p-composed-byte-writers-20261022/census.log
+baseline_diagnostic_refresh,,,128,"128 complete-source roots with no retained diagnostic; all 128 fresh loads reject, no body or closure correction",results/p-entry-frontier-20261022/measurement-summary.json
+refreshed_root,clear_bss,no retained diagnostic,libbpf: failed to find BTF for extern '__bss_start' [23] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,clear_page,no retained diagnostic,libbpf: failed to find BTF for extern 'init_top_pgt' [14] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,text_poke_memcpy,no retained diagnostic,arg#0 has unsupported set of tags,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,text_poke_memset,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__initstub__kmod_uprobes__436_908_arch_uprobes_init7,no retained diagnostic,libbpf: failed to find BTF for extern 'uprobe_trampoline_entry' [12] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,cleanup_highmap,no retained diagnostic,libbpf: failed to find BTF for extern 'level2_kernel_pgt' [16] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,clflush_cache_range,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,arch_invalidate_pmem,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,jit_fill_hole,no retained diagnostic,libbpf: failed to alloc map '.bss.wkarg0' content buffer: -EINVAL,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,core_kernel_text,no retained diagnostic,libbpf: failed to find BTF for extern '_stext' [11] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,in_sched_functions,no retained diagnostic,libbpf: failed to find BTF for extern '__sched_text_end' [14] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,cpu_in_idle,no retained diagnostic,libbpf: failed to find BTF for extern '__cpuidle_text_end' [14] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__mutex_remove_waiter,no retained diagnostic,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,in_lock_functions,no retained diagnostic,libbpf: failed to find BTF for extern '__lock_text_end' [12] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,stack_trace_consume_entry_nosched,no retained diagnostic,libbpf: failed to find BTF for extern '__sched_text_end' [22] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,filter_irq_stacks,no retained diagnostic,libbpf: failed to find BTF for extern '__irqentry_text_start' [27] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,sysfs_get_uname,no retained diagnostic,arg#0 has unsupported set of tags,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,kallsyms_expand_symbol,no retained diagnostic,libbpf: failed to find BTF for extern 'kallsyms_names' [13] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,kallsyms_sym_address,no retained diagnostic,libbpf: failed to find BTF for extern 'kallsyms_offsets' [11] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__add_hash_entry,no retained diagnostic,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,trace_is_tracepoint_string,no retained diagnostic,libbpf: failed to find BTF for extern '__stop___tracepoint_str': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,get_func_arg,no retained diagnostic,R3 type=scalar expected=fp,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,get_func_ret,no retained diagnostic,R2 type=scalar expected=fp,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,bpf_jit_fill_hole_with_zero,no retained diagnostic,libbpf: failed to alloc map '.bss.wkarg0' content buffer: -EINVAL,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,copy_map_value,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,check_and_init_map_value,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,adjust_btf_func,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,is_bpf_rbtree_api_kfunc,no retained diagnostic,libbpf: failed to find BTF for extern 'special_kfunc_list' [15] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,mark_btf_func_reg_size,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,is_bpf_list_api_kfunc,no retained diagnostic,libbpf: failed to find BTF for extern 'special_kfunc_list' [15] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,pcpu_freelist_populate,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,bpf_lru_populate,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,bpf_prog_update_insn_ptrs,no retained diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,hash_cands,no retained diagnostic,"invalid access to map value, value_size=1 off=0 size=16",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,bpf_mem_alloc_set_dtor,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,apply_range_clear_cb,no retained diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,stack_map_get_next_key,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,bpf_struct_ops_get,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,bpf_struct_ops_map_sys_lookup_elem,no retained diagnostic,libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_cmp_mask_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_cmp_mask_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_cmp_mask_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_cmp_mask_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_current_task_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_current_task_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_current_task_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_current_task_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_load32_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_load32_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_load32_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_load32_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_tzcnt64_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_tzcnt64_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_tzcnt64_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_tzcnt64_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_compiler_barrier_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_compiler_barrier_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_compiler_barrier_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_compiler_barrier_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_xadd64_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kprog_terminal_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kprog_terminal_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_prefetchw_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_prefetchw_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_prefetchw_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_prefetchw_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_prefetcht0_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_prefetcht0_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_prefetcht0_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_prefetcht0_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_invlpg_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_invlpg_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_invlpg_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_invlpg_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_clwb_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_clwb_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_clwb_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_clwb_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_clflushopt_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_clflushopt_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_clflushopt_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_clflushopt_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_clflush_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_clflush_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_clflush_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_clflush_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_cpuid_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_cpuid_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_cpuid_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_cpuid_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_rdseed64_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdseed64_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_rdseed64_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdseed64_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_rdtscp_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdtscp_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_rdtscp_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdtscp_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_rdtsc_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdtsc_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_rdtsc_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdtsc_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_reload_cr3_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_reload_cr3_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_reload_cr3_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_reload_cr3_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr4_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr4_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr4_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr4_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr3_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr3_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr3_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr3_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr2_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr2_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr2_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr2_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr0_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr0_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_read_cr0_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr0_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_sti_restore_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_sti_restore_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_sti_restore_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_sti_restore_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_popf64_restore_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_popf64_restore_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_popf64_restore_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_popf64_restore_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_cli_save_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_cli_save_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_cli_save_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_cli_save_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_pushf64_requirements,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_pushf64_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ebpfos_kop_pushf64_instantiate,no retained diagnostic,libbpf: failed to find BTF for extern 'ebpfos_kprog_pushf64_ids': -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,exclusive_event_init,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,uprobe_copy_from_page,no retained diagnostic,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__is_kernel_percpu_address,no retained diagnostic,libbpf: failed to find BTF for extern '__per_cpu_start' [15] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,vma_interval_tree_augment_rotate,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__anon_vma_interval_tree_augment_rotate,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,free_vmap_area_rb_augment_cb_rotate,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,setup_initial_init_mm,no retained diagnostic,libbpf: failed to find BTF for extern 'init_top_pgt' [117] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,memblock_remove_region,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ksize,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__kmem_obj_info,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,vmemmap_wrprotect_hvo,no retained diagnostic,libbpf: failed to find BTF for extern 'init_top_pgt' [119] section: -2,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,find_submount,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,init_once,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,memory_read_from_buffer,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,init_once.16116,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,import_ubuf,no retained diagnostic,arg#1 has unsupported set of tags,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,kfifo_out_copy_r,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__kfifo_out_peek,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__kfifo_out,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,memcpy_and_pad,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,hex2bin,no retained diagnostic,arg#0 has unsupported set of tags,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__iowrite64_copy,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,__ioread32_copy,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,ZSTD_readSkippableFrame,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,acpi_get_entry_length,no retained diagnostic,"invalid access to map value, value_size=1 off=0 size=16",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,memset_io,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,memcpy_toio,no retained diagnostic,arg#0 has unsupported set of tags,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,memcpy_fromio,no retained diagnostic,arg#0 has unsupported set of tags,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,get_acpi_device,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,stop_on_next,no retained diagnostic,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,acpi_ut_check_and_repair_ascii,no retained diagnostic,libbpf: failed to alloc map '.bss.wkarg0' content buffer: -EINVAL,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,klist_children_get,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,klist_devices_get,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,acpi_pmtmr_register_suspend_resume_callback,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,hid_concatenate_last_usage_page,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,push_data_sib,no retained diagnostic,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,mas_wr_walk_descend,no retained diagnostic,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_root,arch_wb_cache_pmem,no retained diagnostic,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,results/p-entry-frontier-20261022/after/verdicts.json
+refreshed_first_stop,unresolved_symbol,,69,,
+refreshed_first_stop,btf_prototype,,37,,
+refreshed_first_stop,other,,20,,
+refreshed_first_stop,memory_bounds,,2,,
+paired_root,HUF_decompress1X1_DCtx_wksp,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,id=15579,before/verdicts.json;after/verdicts.json
+paired_root,HUF_decompress1X_DCtx_wksp,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,id=15578,before/verdicts.json;after/verdicts.json
+paired_root,HUF_decompress4X_hufOnly_wksp,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,id=15592,before/verdicts.json;after/verdicts.json
+paired_root,HUF_readDTableX1_wksp,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first","R3 pointer arithmetic on mem_or_null prohibited, null-check it first",id=15571,before/verdicts.json;after/verdicts.json
+paired_root,ZSTD_decodeLiteralsBlock,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,id=15677,before/verdicts.json;after/verdicts.json
+paired_root,ZSTD_decodeLiteralsBlock_wrapper,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,id=15676,before/verdicts.json;after/verdicts.json
+paired_root,__device_attach_async_helper,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [35] section: -2,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [35] section: -2,id=18718,before/verdicts.json;after/verdicts.json
+paired_root,__driver_attach_async_helper,component unit duplicate state needs binding: init_task,component unit duplicate state needs binding: init_task,id=18695,before/verdicts.json;after/verdicts.json
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,admitted,admitted,id=1642,before/verdicts.json;after/verdicts.json
+paired_root,acpi_battery_notify,component unit duplicate state needs binding: init_task,component unit duplicate state needs binding: init_task,id=17361,before/verdicts.json;after/verdicts.json
+paired_root,acpi_ev_pci_config_region_setup,component unit duplicate state needs binding: init_task,component unit duplicate state needs binding: init_task,id=16559,before/verdicts.json;after/verdicts.json
+paired_root,acpi_fan_notify_handler,component unit duplicate state needs binding: init_task,component unit duplicate state needs binding: init_task,id=17211,before/verdicts.json;after/verdicts.json
+paired_root,acpi_fwnode_device_dma_supported,admitted,admitted,id=16370,before/verdicts.json;after/verdicts.json
+paired_root,acpi_fwnode_device_get_dma_attr,admitted,admitted,id=16371,before/verdicts.json;after/verdicts.json
+paired_root,acpi_fwnode_device_is_available,admitted,admitted,id=16368,before/verdicts.json;after/verdicts.json
+paired_root,acpi_fwnode_get_parent,admitted,admitted,id=16383,before/verdicts.json;after/verdicts.json
+paired_root,acpi_node_get_parent,admitted,admitted,id=16377,before/verdicts.json;after/verdicts.json
+paired_root,acpi_processor_ffh_cstate_probe_cpu,bpf_natural_spills vsnprintf slots=2,bpf_natural_spills vsnprintf slots=2,id=1868,before/verdicts.json;after/verdicts.json
+paired_root,acpi_processor_init_invariance_cppc,admitted,admitted,id=1855,before/verdicts.json;after/verdicts.json
+paired_root,amd_pstate_init_boost_support,admitted,admitted,id=20002,before/verdicts.json;after/verdicts.json
+paired_root,amd_pstate_init_floor_perf,admitted,admitted,id=20004,before/verdicts.json;after/verdicts.json
+paired_root,ap_init_aperfmperf,admitted,admitted,id=1659,before/verdicts.json;after/verdicts.json
+paired_root,bp_init_aperfmperf,admitted,admitted,id=1643,before/verdicts.json;after/verdicts.json
+paired_root,bpf_arena_alloc_pages,libbpf: failed to find BTF for extern 'arena_alloc_pages' [110] section: -2,libbpf: failed to find BTF for extern 'arena_alloc_pages' [110] section: -2,id=9823,before/verdicts.json;after/verdicts.json
+paired_root,bpf_arena_alloc_pages_non_sleepable,libbpf: failed to find BTF for extern 'arena_alloc_pages' [110] section: -2,libbpf: failed to find BTF for extern 'arena_alloc_pages' [110] section: -2,id=9834,before/verdicts.json;after/verdicts.json
+paired_root,bpf_arena_free_pages,libbpf: failed to find BTF for extern 'arena_free_pages' [107] section: -2,libbpf: failed to find BTF for extern 'arena_free_pages' [107] section: -2,id=9824,before/verdicts.json;after/verdicts.json
+paired_root,bpf_arena_free_pages_non_sleepable,libbpf: failed to find BTF for extern 'arena_free_pages' [107] section: -2,libbpf: failed to find BTF for extern 'arena_free_pages' [107] section: -2,id=9835,before/verdicts.json;after/verdicts.json
+paired_root,bpf_ebpfos_effect_locked_u64_irqsave,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [33] section: -2,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [33] section: -2,id=10137,before/verdicts.json;after/verdicts.json
+paired_root,bpf_map_fd_put_ptr,component unit duplicate state needs binding: rcu_tasks_trace_srcu_struct,component unit duplicate state needs binding: rcu_tasks_trace_srcu_struct,id=9358,before/verdicts.json;after/verdicts.json
+paired_root,bpf_mklink,component unit ABI mismatch: bpf_iter_link_replace,component unit ABI mismatch: bpf_iter_link_replace,id=8837,before/verdicts.json;after/verdicts.json
+paired_root,bpf_mkmap,component unit ABI mismatch: bpffs_map_open,component unit ABI mismatch: bpffs_map_open,id=8836,before/verdicts.json;after/verdicts.json
+paired_root,bpf_wq_init,libbpf: failed to find BTF for extern 'bpf_timer_cb' [98] section: -2,libbpf: failed to find BTF for extern 'bpf_timer_cb' [98] section: -2,id=8922,before/verdicts.json;after/verdicts.json
+paired_root,cet_disable,admitted,admitted,id=1502,before/verdicts.json;after/verdicts.json
+paired_root,cpu_cache_invalidate_memregion,admitted,admitted,id=2580,before/verdicts.json;after/verdicts.json
+paired_root,dev_is_pnp,admitted,admitted,id=17478,before/verdicts.json;after/verdicts.json
+paired_root,device_match_acpi_dev,admitted,admitted,id=18555,before/verdicts.json;after/verdicts.json
+paired_root,device_match_acpi_handle,admitted,admitted,id=18554,before/verdicts.json;after/verdicts.json
+paired_root,emit_spectre_bhb_barrier,admitted,admitted,id=2676,before/verdicts.json;after/verdicts.json
+paired_root,emulate_vsyscall_gp,admitted,admitted,id=147,before/verdicts.json;after/verdicts.json
+paired_root,frag_show,bpf_natural_spills vsnprintf slots=2,bpf_natural_spills vsnprintf slots=2,id=11556,before/verdicts.json;after/verdicts.json
+paired_root,handle_xfd_event,admitted,admitted,id=809,before/verdicts.json;after/verdicts.json
+paired_root,hpet_is_pc10_damaged,admitted,admitted,id=2283,before/verdicts.json;after/verdicts.json
+paired_root,hwp_get_cpu_scaling,admitted,admitted,id=20138,before/verdicts.json;after/verdicts.json
+paired_root,ibt_restore,admitted,admitted,id=1501,before/verdicts.json;after/verdicts.json
+paired_root,ibt_save,admitted,admitted,id=1500,before/verdicts.json;after/verdicts.json
+paired_root,init_once,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,admitted,id=13517,before/verdicts.json;after/verdicts.json
+paired_root,init_once.16116,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,admitted,id=15018,before/verdicts.json;after/verdicts.json
+paired_root,intel_pstate_disable_hwp_interrupt,admitted,admitted,id=20096,before/verdicts.json;after/verdicts.json
+paired_root,is_acpi_data_node,admitted,admitted,id=16396,before/verdicts.json;after/verdicts.json
+paired_root,is_acpi_device_node,admitted,admitted,id=16367,before/verdicts.json;after/verdicts.json
+paired_root,l_show,bpf_natural_spills vsnprintf slots=2,bpf_natural_spills vsnprintf slots=2,id=7242,before/verdicts.json;after/verdicts.json
+paired_root,mm_free_global_asid,admitted,admitted,id=2516,before/verdicts.json;after/verdicts.json
+paired_root,mnt_ns_from_dentry,admitted,admitted,id=13687,before/verdicts.json;after/verdicts.json
+paired_root,mnt_ns_loop,admitted,admitted,id=13664,before/verdicts.json;after/verdicts.json
+paired_root,nsfs_init_inode,libbpf: failed to find BTF for extern '__ns_ref_active_get' [136] section: -2,libbpf: failed to find BTF for extern '__ns_ref_active_get' [136] section: -2,id=14252,before/verdicts.json;after/verdicts.json
+paired_root,pagetypeinfo_show,bpf_natural_spills vsnprintf slots=2,bpf_natural_spills vsnprintf slots=2,id=11555,before/verdicts.json;after/verdicts.json
+paired_root,perf_bp_event,libbpf: failed to find BTF for extern 'perf_swevent_event' [320] section: -2,libbpf: failed to find BTF for extern 'perf_swevent_event' [320] section: -2,id=10607,before/verdicts.json;after/verdicts.json
+paired_root,pidfs_put_data,component unit duplicate state needs binding: pidfs_free_list,component unit duplicate state needs binding: pidfs_free_list,id=14366,before/verdicts.json;after/verdicts.json
+paired_root,post_init_entity_util_avg,admitted,admitted,id=4458,before/verdicts.json;after/verdicts.json
+paired_root,setup_pebs_adaptive_sample_data,component unit duplicate state needs binding: init_task,component unit duplicate state needs binding: init_task,id=558,before/verdicts.json;after/verdicts.json
+paired_root,show_cpuinfo,component unit duplicate state needs binding: __per_cpu_offset,component unit duplicate state needs binding: __per_cpu_offset,id=1692,before/verdicts.json;after/verdicts.json
+paired_root,splice_balance_callbacks,admitted,admitted,id=4401,before/verdicts.json;after/verdicts.json
+paired_root,task_storage_ptr,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,id=9460,before/verdicts.json;after/verdicts.json
+paired_root,trie_get_next_key,libbpf: failed to find BTF for extern '__kmalloc_noprof' [78] section: -2,libbpf: failed to find BTF for extern '__kmalloc_noprof' [78] section: -2,id=9347,before/verdicts.json;after/verdicts.json
+paired_root,tsx_dev_mode_disable,admitted,admitted,id=1703,before/verdicts.json;after/verdicts.json
+paired_root,uevent_filter,admitted,admitted,id=3648,before/verdicts.json;after/verdicts.json
+paired_root,x86_virt_spec_ctrl,admitted,admitted,id=1558,before/verdicts.json;after/verdicts.json
+paired_root,zoneinfo_show,bpf_natural_spills vsnprintf slots=2,bpf_natural_spills vsnprintf slots=2,id=11545,before/verdicts.json;after/verdicts.json
+paired_relinks,,,68,53 loadable objects per arm; 10 component-link and 5 linked-codegen refusals retained,
+fresh_kvm_loads,before,,5,Other verdicts reused only for identical ELF and field authority,verify.log;verify-expanded.log
+paired_first_stop,admitted,,34,before,
+paired_first_stop,component_link,,10,before,
+paired_first_stop,linked_codegen,,5,before,
+paired_first_stop,unresolved_symbol,,10,before,
+paired_first_stop,btf_prototype,,8,before,
+paired_first_stop,pointer_provenance,,1,before,
+fresh_kvm_loads,after,,2,Other verdicts reused only for identical ELF and field authority,verify.log;verify-expanded.log
+paired_first_stop,admitted,,36,after,
+paired_first_stop,component_link,,10,after,
+paired_first_stop,linked_codegen,,5,after,
+paired_first_stop,unresolved_symbol,,10,after,
+paired_first_stop,btf_prototype,,6,after,
+paired_first_stop,pointer_provenance,,1,after,
+evidence_delta_count,baseline_body_gains,,0,,
+evidence_delta_count,baseline_body_losses,,0,,
+evidence_delta_count,baseline_closure_gains,,0,,
+evidence_delta_count,baseline_closure_losses,,0,,
+evidence_delta_count,body_gains,,2,,
+body_gains,init_once,,,,evidence-delta.json
+body_gains,init_once.16116,,,,evidence-delta.json
+evidence_delta_count,body_losses,,0,,
+evidence_delta_count,closure_gains,,2,,
+closure_gains,init_once,,,,evidence-delta.json
+closure_gains,init_once.16116,,,,evidence-delta.json
+evidence_delta_count,closure_losses,,0,,
+gained_complete_closure,init_once,unsized void pointer,admitted,"fs/inode.c; checked input extent=504; complete program load, independently verified body and execution",after/verdicts.json
+gained_complete_closure,init_once.16116,unsized void pointer,admitted,"fs/tracefs/inode.c; checked input extent=536; complete program load, independently verified body and execution",after/verdicts.json
+compiler_control,scalar,,pass,extent=16,controls.log
+compiler_control,self-link,,pass,extent=16,controls.log
+compiler_control,null-slot,,pass,extent=16,controls.log
+compiler_control,volatile,,pass,extent=16,controls.log
+compiler_control,same-view,,pass,extent=16,controls.log
+compiler_control,pointee-read,,pass,extent=16,controls.log
+compiler_control,optional,,pass,extent=0,controls.log
+compiler_control,null-test,,pass,extent=0,controls.log
+compiler_control,offset,,pass,extent=0,controls.log
+compiler_control,missing-view,,pass,extent=0,controls.log
+compiler_control,const-view,,pass,extent=0,controls.log
+compiler_control,source-const,,pass,extent=0,controls.log
+compiler_control,qualified-member,,pass,extent=0,controls.log
+compiler_control,conflict,,pass,extent=0,controls.log
+compiler_control,out-of-bounds,,pass,extent=0,controls.log
+compiler_control,read-only,,pass,extent=0,controls.log
+compiler_control,external-pointer,,pass,extent=0,controls.log
+compiler_control,partial-pointer,,pass,extent=0,controls.log
+compiler_control,atomic-pointer,,pass,extent=0,controls.log
+compiler_control,pointee-write,,pass,extent=0,controls.log
+compiler_control,escape,,pass,extent=0,controls.log
+compiler_control,unknown-call,,pass,extent=0,controls.log
+compiler_control,explicit,,pass,extent=0,controls.log
+compiler_control,local,,pass,extent=0,controls.log
+compiler_control,foreign-source,,pass,extent=0,controls.log
+compiler_control,foreign-view,,pass,extent=0,controls.log
+compiler_control,foreign-ir,,pass,extent=0,controls.log
+compiler_controls,,,27,"Instruction identities and retained logical prototype unchanged; no LLVM nonnull; idempotent. Conflicting, missing, shifted, const and foreign-address-space views, optional objects, escapes, external writes, unknown calls and explicit profiles remain excluded. Existing closed read-only pointee graphs retain their independent access checks.",
+source_text_identity,147,,True,[],code-identity.json
+source_text_identity,809,,True,[],code-identity.json
+source_text_identity,1500,,True,[],code-identity.json
+source_text_identity,1501,,True,[],code-identity.json
+source_text_identity,1502,,True,[],code-identity.json
+source_text_identity,1558,,True,[],code-identity.json
+source_text_identity,1642,,True,[],code-identity.json
+source_text_identity,1643,,True,[],code-identity.json
+source_text_identity,1659,,True,[],code-identity.json
+source_text_identity,1703,,True,[],code-identity.json
+source_text_identity,1855,,True,[],code-identity.json
+source_text_identity,2283,,True,[],code-identity.json
+source_text_identity,2516,,True,[],code-identity.json
+source_text_identity,2580,,True,[],code-identity.json
+source_text_identity,2676,,True,[],code-identity.json
+source_text_identity,3648,,True,[],code-identity.json
+source_text_identity,4401,,True,[],code-identity.json
+source_text_identity,4458,,True,[],code-identity.json
+source_text_identity,8922,,True,[],code-identity.json
+source_text_identity,9347,,True,[],code-identity.json
+source_text_identity,9460,,True,[],code-identity.json
+source_text_identity,9823,,True,[],code-identity.json
+source_text_identity,9824,,True,[],code-identity.json
+source_text_identity,9834,,True,[],code-identity.json
+source_text_identity,9835,,True,[],code-identity.json
+source_text_identity,10137,,True,[],code-identity.json
+source_text_identity,10607,,True,[],code-identity.json
+source_text_identity,13517,,True,[],code-identity.json
+source_text_identity,13664,,True,[],code-identity.json
+source_text_identity,13687,,True,[],code-identity.json
+source_text_identity,14252,,True,[],code-identity.json
+source_text_identity,15018,,True,[],code-identity.json
+source_text_identity,15571,,True,[],code-identity.json
+source_text_identity,15578,,True,[],code-identity.json
+source_text_identity,15579,,True,[],code-identity.json
+source_text_identity,15592,,True,[],code-identity.json
+source_text_identity,15676,,True,[],code-identity.json
+source_text_identity,15677,,True,[],code-identity.json
+source_text_identity,16367,,True,[],code-identity.json
+source_text_identity,16368,,True,[],code-identity.json
+source_text_identity,16370,,True,[],code-identity.json
+source_text_identity,16371,,True,[],code-identity.json
+source_text_identity,16377,,True,[],code-identity.json
+source_text_identity,16383,,True,[],code-identity.json
+source_text_identity,16396,,True,[],code-identity.json
+source_text_identity,17478,,True,[],code-identity.json
+source_text_identity,18554,,True,[],code-identity.json
+source_text_identity,18555,,True,[],code-identity.json
+source_text_identity,18718,,True,[],code-identity.json
+source_text_identity,20002,,True,[],code-identity.json
+source_text_identity,20004,,True,[],code-identity.json
+source_text_identity,20096,,True,[],code-identity.json
+source_text_identity,20138,,True,[],code-identity.json
+final_compiler_identity,147,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,809,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1500,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1501,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1502,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1558,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1642,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1643,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1659,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1703,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,1855,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,2283,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,2516,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,2580,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,2676,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,3648,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,4401,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,4458,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,8922,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,9347,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,9460,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,9823,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,9824,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,9834,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,9835,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,10137,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,10607,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,13517,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,13664,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,13687,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,14252,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15018,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15571,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15578,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15579,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15592,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15676,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,15677,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16367,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16368,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16370,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16371,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16377,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16383,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,16396,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,17478,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,18554,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,18555,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,18718,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,20002,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,20004,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,20096,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+final_compiler_identity,20138,,True,Final address-space controls retain byte-identical tested ELFs and field authority,final-qualification-identity.json
+fixture_load,init_once,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""init_once"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 504, ""rc"": 6}",graph-constructors-canonical/init_once-before.execution
+fixture_load,init_once,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""init_once"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 504, ""rc"": 0}",graph-constructors-canonical/init_once-after.execution
+fixture_load,init_once,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""init_once"", ""mode"": ""l1"", ""object_bytes"": 504, ""rc"": 6}",graph-constructors-l1/init_once-before.execution
+native_bpf_comparison,init_once,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""init_once"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 504, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-constructors-l1/init_once-after.execution
+fixture_load,init_once.16116,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""init_once.16116"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 536, ""rc"": 6}",graph-constructors-canonical/init_once.16116-before.execution
+fixture_load,init_once.16116,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""init_once.16116"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 536, ""rc"": 0}",graph-constructors-canonical/init_once.16116-after.execution
+fixture_load,init_once.16116,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""init_once.16116"", ""mode"": ""l1"", ""object_bytes"": 536, ""rc"": 6}",graph-constructors-l1/init_once.16116-before.execution
+native_bpf_comparison,init_once.16116,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""init_once.16116"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 536, ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-constructors-l1/init_once.16116-after.execution
+native_bpf_cases,,,8192,"4,096 inputs for each gained constructor; original functions run in separate native Linux. Every 504/536 object byte agrees after declared internal pointer slots are normalized to allocation identity and offset.",
+differential_scope,,,,"All 256 dirty-byte fills plus four independently varied 64-bit regions. Finite tests; no invalid native input execution, guessed caps, pointer dereference oracle or replacement body.",
+undersized_load_only,init_once,496,504,"canonical: Validating __wk_btf_666978747572655f626f6479() func#1...
+3: R10=fp0
+;  @ private-pointer-graph-fixture:1
+3: (18) r6 = 0xffff8880003b0150       ; R6=map_value(ks=4,vs=552)
+5: (18) r1 = 0xffff8880003b0150       ; R1=map_value(ks=4,vs=552)
+7: (07) r1 += 56                      ; R1=map_value(ks=4,vs=552,imm=56)
+8: (7b) *(u64 *)(r6 +48) = r1         ; R1=map_value(ks=4,vs=552,imm=56) R6=map_value(ks=4,vs=552)
+9: (85) call pc+4
+invalid access to map value, value_size=552 off=56 size=504
+R1 min value is outside of the allowed memory range
+Caller passes invalid args into func#2 ('__wk_btf_696e69745f6f6e6365')
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",graph-undersized-canonical/init_once-after.verifier
+undersized_load_only,init_once.16116,528,536,"canonical: Validating __wk_btf_666978747572655f626f6479() func#1...
+3: R10=fp0
+;  @ private-pointer-graph-fixture:1
+3: (18) r6 = 0xffff88800075c150       ; R6=map_value(ks=4,vs=584)
+5: (18) r1 = 0xffff88800075c150       ; R1=map_value(ks=4,vs=584)
+7: (07) r1 += 56                      ; R1=map_value(ks=4,vs=584,imm=56)
+8: (7b) *(u64 *)(r6 +48) = r1         ; R1=map_value(ks=4,vs=584,imm=56) R6=map_value(ks=4,vs=584)
+9: (85) call pc+4
+invalid access to map value, value_size=584 off=56 size=536
+R1 min value is outside of the allowed memory range
+Caller passes invalid args into func#2 ('__wk_btf_696e69745f6f6e63652e3136313136')
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",graph-undersized-canonical/init_once.16116-after.verifier
+undersized_load_only,init_once,496,504,"l1: Validating __wk_btf_666978747572655f626f6479() func#1...
+3: R10=fp0
+;  @ private-pointer-graph-fixture:1
+3: (18) r6 = 0xffff888000372150       ; R6=map_value(ks=4,vs=552)
+5: (18) r1 = 0xffff888000372150       ; R1=map_value(ks=4,vs=552)
+7: (07) r1 += 56                      ; R1=map_value(ks=4,vs=552,imm=56)
+8: (7b) *(u64 *)(r6 +48) = r1         ; R1=map_value(ks=4,vs=552,imm=56) R6=map_value(ks=4,vs=552)
+9: (85) call pc+4
+invalid access to map value, value_size=552 off=56 size=504
+R1 min value is outside of the allowed memory range
+Caller passes invalid args into func#2 ('__wk_btf_696e69745f6f6e6365')
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",graph-undersized-l1/init_once-after.verifier
+undersized_load_only,init_once.16116,528,536,"l1: Validating __wk_btf_666978747572655f626f6479() func#1...
+3: R10=fp0
+;  @ private-pointer-graph-fixture:1
+3: (18) r6 = 0xffff8880007a2150       ; R6=map_value(ks=4,vs=584)
+5: (18) r1 = 0xffff8880007a2150       ; R1=map_value(ks=4,vs=584)
+7: (07) r1 += 56                      ; R1=map_value(ks=4,vs=584,imm=56)
+8: (7b) *(u64 *)(r6 +48) = r1         ; R1=map_value(ks=4,vs=584,imm=56) R6=map_value(ks=4,vs=584)
+9: (85) call pc+4
+invalid access to map value, value_size=584 off=56 size=536
+R1 min value is outside of the allowed memory range
+Caller passes invalid args into func#2 ('__wk_btf_696e69745f6f6e63652e3136313136')
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",graph-undersized-l1/init_once.16116-after.verifier
+installed_linker,init_once,,True,,installed-integration.json
+installed_linker,init_once.16116,,True,,installed-integration.json
+before_closed_source_frontier,R invalid mem access 'scalar',,165,,
+before_closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,158,,
+before_closed_source_frontier,infinite loop detected at insn N,,106,,
+before_closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,77,,
+before_closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,73,,
+before_closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,
+before_closed_source_frontier,The sequence of N jumps is too complex.,,65,,
+before_closed_source_frontier,R invalid mem access 'mem_or_null',,59,,
+before_closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,
+before_closed_source_frontier,R type=scalar expected=fp,,32,,
+before_closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,
+before_closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+before_closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,
+before_closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+before_closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+before_closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,
+before_closed_source_frontier,libbpf: failed to find BTF for extern 'init_top_pgt' [N] section: -N,,12,,
+before_closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,12,,
+before_closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+before_closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,
+after_closed_source_frontier,R invalid mem access 'scalar',,165,,
+after_closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,158,,
+after_closed_source_frontier,infinite loop detected at insn N,,106,,
+after_closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,75,,
+after_closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,73,,
+after_closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,
+after_closed_source_frontier,The sequence of N jumps is too complex.,,65,,
+after_closed_source_frontier,R invalid mem access 'mem_or_null',,59,,
+after_closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,
+after_closed_source_frontier,R type=scalar expected=fp,,32,,
+after_closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,
+after_closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+after_closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,
+after_closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+after_closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+after_closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,
+after_closed_source_frontier,libbpf: failed to find BTF for extern 'init_top_pgt' [N] section: -N,,12,,
+after_closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,12,,
+after_closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+after_closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,
+open_problem,pointer_context,,,"Scalar dereferences, native typed inputs, field lifetimes, retry loops and execution-context/bootstrap storage remain open; a recovered byte extent grants none of those capabilities.",
+open_problem,bpf_ebpfos_effect_locked_u64_irqsave,,,Retains unresolved _raw_spin_lock_irqsave; no native coexistence mechanism or replacement added.,
+coverage_kernel,Linux 7.1.8 #10,,,Canonical image retains legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock admission remains open,graph-constructors-canonical/serial.log
+execution_kernel,Linux 7.1.8 #6,,,Actual BPF execution with a separate native Linux #10 oracle; execution image differs from source build,graph-constructors-l1/serial.log
+excluded_host_diagnostics,,,,"Initial frontier selection/default and copied-script syntax errors occurred before KVM; a fixture guessed proc_inode instead of source tracefs_inode and stopped before execution. Initial compiler control expected closed pointee reads to refuse, but the existing proof retains their independent checks; corrected controls distinguish reads from writes.",results/p-entry-frontier-20261022/selection-missing-default.log;results/p-entry-frontier-20261022/verify-initial-syntax.log;prepare-execution-initial-record-name.log;controls-initial-pointee.log
+git_publication,,,blocked,Existing empty .git/index.lock; never removed. One separate compiler commit/push queued; no shared staging.,

@@ -879,8 +879,10 @@ int main(int argc, char **argv) {
     // Refine selected entry byte spans after import decoding exposes loads.
     // Private caller/provider interfaces retain their separately compiled ABI.
     for(Function &function:*module)
-      if(entries.count(function.getName().str()))
+      if(entries.count(function.getName().str())) {
+        ebpfos::describeRecoveredRecordWriterParameters(function);
         ebpfos::describeInstructionReaderParameters(function);
+      }
     component_link::lowerRecordRepresentationReaders(*module);
     component_link::lowerScalarObjectWriters(*module);
     component_link::lowerScalarObjectReaders(*module, [&](const Function &function) {

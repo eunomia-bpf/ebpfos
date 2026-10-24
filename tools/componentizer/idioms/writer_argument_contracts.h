@@ -2,6 +2,7 @@
 #pragma once
 #include "writable_source_record_arguments.h"
 #include "image_nonnull_arguments.h"
+#include "recovered_record_writers.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/DIBuilder.h"
 
@@ -10,7 +11,7 @@ namespace ebpfos {
 // stores or decoded instruction footprint. This adds a checked requirement, not an LLVM
 // pointer fact, allocation proof or permission to write a pointer field.
 inline unsigned describeByteMemoryParameters(llvm::Function &function,
-                                            bool includeLocal=false,bool instructionReaders=false) {
+                                            bool includeLocal=false,bool instructionReaders=false,bool recoverRecordViews=false) {
   using namespace llvm;
   auto *scope=function.getSubprogram();
   if(function.isDeclaration() || (!includeLocal && function.hasLocalLinkage()) ||
@@ -26,8 +27,9 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
         pointer->getDWARFAddressSpace())continue;
     uint64_t extent=instructionReaders ? instructionReaderByteExtent(argument,source) :
         writableEnclosingRecordExtent(argument,source);
-    bool byteWriter=false;
-    if(!extent && !instructionReaders) {
+    if(recoverRecordViews)extent=recoveredRecordWriterExtent(argument);
+    bool byteWriter=recoverRecordViews && extent;
+    if(!extent && !instructionReaders && !recoverRecordViews) {
       extent=writableByteExtent(argument,source,includeLocal);
       byteWriter=extent!=0;
     }
@@ -125,6 +127,9 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
 }
 inline unsigned describeByteWriterParameters(llvm::Function &function,bool includeLocal=false) {
   return describeByteMemoryParameters(function,includeLocal);
+}
+inline unsigned describeRecoveredRecordWriterParameters(llvm::Function &function) {
+  return describeByteMemoryParameters(function,false,false,true);
 }
 inline unsigned describeInstructionReaderParameters(llvm::Function &function) {
   return describeByteMemoryParameters(function,false,true);
