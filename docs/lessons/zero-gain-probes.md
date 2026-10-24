@@ -1,5 +1,7 @@
 # Testing rules with no expected admission gain
 
+The [October22 compiler trials](../../experiments/p-asm-files/entry-contract-trials-20261022/analysis.md) retain two observed traps: a dominating access does not pass the existing late-NULL source control, and direct result-selector admissions do not establish compatibility with function-table pointer-return prototypes. Both candidates stay isolated despite new load verdicts.
+
 The [October21 required-object readback and CSV](../../experiments/eval/witnessed-required-object-refresh-20261021/analysis.md) repeat the bprm_stack_limits witness after stronger mandatory-object contracts. The generated and loaded BPF ELF objects are byte-identical to the preceding attempt; its implementation already carries arg:nonnull. One KVM guest repeats the fixed-memory/typed-write-authority refusal, with no new price and20/279 historical coverage. The report retains the stable compiler keys, emitted parameter readback, exact object comparison and first rejection.
 
 The [October19 Git target audit/CSV](../../experiments/eval/git-mmap-agent-20261019/candidate-audit.csv)
