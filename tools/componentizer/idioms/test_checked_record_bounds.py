@@ -31,7 +31,7 @@ void ordinary_array(struct record *p,unsigned long i,unsigned long v){p[i].last=
 void sized_array(struct record *p,unsigned long bytes__sz,unsigned long v){p->words[bytes__sz]=v;}
 '''
 def main():
- p=argparse.ArgumentParser();p.add_argument('--tool',type=Path,required=True);p.add_argument('--seed',type=Path,required=True);p.add_argument('--btf',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+ p=argparse.ArgumentParser();p.add_argument('--tool',type=Path,required=True);p.add_argument('--seed',type=Path,required=True);p.add_argument('--btf',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--scope-plugin',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(name,argv):
   argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True);commands.append(dict(label=name,argv=argv,rc=r.returncode));(a.out/(name+'.log.gz')).write_bytes(gzip.compress((r.stdout+r.stderr).encode()));r.check_returncode();return r.stdout
  names=re.findall(r'(?:void|unsigned long) (\w+)\(',SOURCE)
@@ -49,6 +49,19 @@ def main():
  actual={r['fixed_record_bounds']['function'].removeprefix('v_record_bounds_'):r['fixed_record_bounds']for r in reports if'fixed_record_bounds'in r};expected={'dynamic','signed_index','atomic_write','volatile_write'}
  assert set(actual)==expected,actual
  assert all(r['bytes']==24 and r['maximum_index']==2 for r in actual.values()),actual
+ scope_controls=0
+ if a.scope_plugin:
+  for label,name in [('direct',''),('changed','v_record_bounds_dynamic')]:
+   scoped=a.out/(label+'-source.bc');target=a.out/(label+'-bounds.bc')
+   run(label+'-scope',['opt-18','-load-pass-plugin='+str(a.scope_plugin.resolve()),'-passes=ebpfos-check-scope<'+name+'>,verify',a.out/'source.bc','-o',scoped])
+   report=[json.loads(l)for l in run(label+'-bounds',[a.tool.resolve(),scoped,a.seed.resolve(),a.btf.resolve(),a.out/'control-btf.o',target]).splitlines()if l.startswith('{')]
+   selected={r['fixed_record_bounds']['function']for r in report if'fixed_record_bounds'in r}
+   assert selected==({name}if name else set()),(label,selected)
+   # The helper appends matching-image metadata, renumbering debug IDs.
+   # LLVM compares the actual unselected bodies independently of those IDs.
+   untouched=['v_record_bounds_'+n for n in names if n!='consume' and 'v_record_bounds_'+n not in selected]
+   run(label+'-unchanged',['llvm-diff-18',scoped,target,*untouched])
+   scope_controls+=1
  repeat=[json.loads(l)for l in run('repeat',[a.tool.resolve(),a.out/'after.bc',a.seed.resolve(),a.btf.resolve(),a.out/'control-btf.o',a.out/'repeat.bc']).splitlines()if l.startswith('{')];assert repeat==[dict(checks=0)],repeat
  run('unchanged',['llvm-diff-18',a.out/'after.bc',a.out/'repeat.bc'])
  run('host-guards',[*command[:-1],a.out/'host.bc','host'])
@@ -72,5 +85,5 @@ def main():
    if not pid:
     fn(ctypes.byref(data,64),index,71);os._exit(1)
    _,status=os.waitpid(pid,0);assert os.WIFSIGNALED(status)and os.WTERMSIG(status)==signal.SIGILL,(n,index,status);assert memory[:]==b'X'*4096;failures+=1;del data;memory.close()
- (a.out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));result=dict(controls=15,inserted_checks=len(expected),repeat_checks=0,host_state_pairs=pairs,differences=0,failures_before_write=failures);(a.out/'counts.json').write_text(json.dumps(result));print(json.dumps(result))
+ (a.out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));result=dict(controls=15,scope_controls=scope_controls,inserted_checks=len(expected),repeat_checks=0,host_state_pairs=pairs,differences=0,failures_before_write=failures);(a.out/'counts.json').write_text(json.dumps(result));print(json.dumps(result))
 if __name__=='__main__':main()

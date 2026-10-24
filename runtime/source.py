@@ -191,7 +191,11 @@ def compile_input(wk,args,row,source,digest):
         nonlocal previous
         if previous and previous!=output:previous.unlink()
         previous=output
-    tools=args.compiler_tools.resolve();planned=wk.stages(tools,source,work)
+    from runtime.source_checks import checked_stages
+    mode=getattr(args,'compile_mode',None)
+    tools=args.compiler_tools.resolve()
+    planned=checked_stages(wk.stages(tools,source,work),mode,row['function'])
+    if mode is not None:result.update(compile_mode=mode,checked_functions=[row['function']]if mode=='checked'else[])
     units=getattr(wk,'NATIVE_UNITS',None)
     members=set(row.get('source_component_imports',[]))
     if members and not hasattr(units,'components'):
@@ -384,6 +388,8 @@ def main():
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--memory-mib',type=int,default=4096)
     parser.add_argument('--bpf-cpu',default='v4')
+    parser.add_argument('--compile-mode',choices=['direct','checked'],default='direct',
+                        help='direct: source proofs without fallback checks (default); checked: existing NULL, bounds and loop checks in each requested function only; both require ordinary verifier admission')
     parser.add_argument('--sample-size',type=int,default=0,choices=range(0,17),
                         help='removable entry-count sample; per-call timing remains separate')
     parser.add_argument('--through',choices=['compile','verify','prepare','run'],default='run')

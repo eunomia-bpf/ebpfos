@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // An explicit checked failure exit never supplies pointer type or lifetime.
+#include "checked_compile_scope.h"
 #include "../btf_image_types.h"
 #include "../btf_debug_types.h"
 #include "image_nonnull_arguments.h"
@@ -275,7 +276,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     auto callbackReachable=component_link::exceptionCallbackClosure(module);
     DenseMap<Function *,unsigned> sunk;
     unsigned sunkTotal=0;
-    for (Function &function:module)if (!function.isDeclaration()) {
+    for (Function &function:module)if (!function.isDeclaration() && ebpfos::checkedCompileFunction(function)) {
       sunk[&function]=sinkSingleUseAddresses(function);
       sunkTotal+=sunk[&function];
     }
@@ -287,7 +288,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     DenseMap<Function *,unsigned> lengthGuards;
     unsigned lengthGuardTotal=0;
     SmallVector<AnyMemIntrinsic *,16> memory;
-    for (Function &function:module)for (Instruction &instruction:instructions(function))
+    for (Function &function:module)if (ebpfos::checkedCompileFunction(function))for (Instruction &instruction:instructions(function))
       if(auto *operation=dyn_cast<AnyMemIntrinsic>(&instruction))memory.push_back(operation);
     for(auto *operation:memory) {
       Value *length=operation->getLength();
@@ -315,7 +316,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     }
     struct RequiredUse { Instruction *instruction;Value *pointer;bool contract=false; };
     SmallVector<RequiredUse,32> uses;
-    for (Function &function:module)for (Instruction &instruction:instructions(function)) {
+    for (Function &function:module)if (ebpfos::checkedCompileFunction(function))for (Instruction &instruction:instructions(function)) {
       Value *pointer=nullptr;
       if (auto *load=dyn_cast<LoadInst>(&instruction))pointer=load->getPointerOperand();
       else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -451,7 +452,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     // still checked by the verifier.
     DenseMap<Function *,unsigned> addressDependencies;
     unsigned dependencyTotal=0;
-    for (Function &function:module)for (Instruction &instruction:instructions(function)) {
+    for (Function &function:module)if (ebpfos::checkedCompileFunction(function))for (Instruction &instruction:instructions(function)) {
       auto *gep=dyn_cast<GetElementPtrInst>(&instruction);
       if (!gep || gep->hasAllZeroIndices())continue;
       Value *base=gep->getPointerOperand();
@@ -468,7 +469,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     }
     if (verifyModule(module,&errs()))report_fatal_error("invalid checked NULL use lowering");
     json::Array functions;
-    for (Function &function:module)if (!function.isDeclaration()) {
+    for (Function &function:module)if (!function.isDeclaration() && ebpfos::checkedCompileFunction(function)) {
       unsigned checks=inserted.lookup(&function);
       functions.push_back(json::Object{{"function",function.getName()},
           {"memory_length_guards",lengthGuards.lookup(&function)},
@@ -498,6 +499,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-checked-null-uses",LLVM_VERSION_STRING,
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+        if (name.starts_with("ebpfos-check-scope<") && name.ends_with(">")) {
+          passes.addPass(ebpfos::CheckedCompileScope(name.drop_front(19).drop_back()));return true;
+        }
         if (name!="ebpfos-checked-null-uses")return false;
         passes.addPass(CheckedNullUses());return true;
       });}};

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Check a complete word access into an existing one-word Linux global.
+#include "checked_compile_scope.h"
 #include "../component_link/exception_paths.h"
 #include "../plan/asm_terminal_trap.h"
 #include "checked_typed_words.h"
@@ -17,7 +18,7 @@ struct CheckedGlobalWords:PassInfoMixin<CheckedGlobalWords>{
   struct Site{Instruction *access;GetElementPtrInst *gep;GlobalVariable *global;};
   SmallVector<Site,16> sites;
   auto &layout=m.getDataLayout();
-  for(auto &f:m)for(auto &i:instructions(f))if(auto *gep=dyn_cast<GetElementPtrInst>(&i)){
+  for(auto &f:m)if(ebpfos::checkedCompileFunction(f))for(auto &i:instructions(f))if(auto *gep=dyn_cast<GetElementPtrInst>(&i)){
    if(gep->getNumIndices()!=1||!gep->getType()->isPointerTy()||
       !gep->getOperand(1)->getType()->isIntegerTy()||!gep->getSourceElementType()->isIntegerTy(64)||
       isa<ConstantInt>(gep->getOperand(1))||gep->getAddressSpace())continue;

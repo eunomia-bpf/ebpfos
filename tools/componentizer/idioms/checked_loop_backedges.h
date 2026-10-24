@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "checked_compile_scope.h"
 #include "../btf_image.h"
 #include "../native_set/compiler_imports.h"
 #include "checked_loop_iterator_state.h"
@@ -80,7 +81,7 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
     using namespace llvm;
     auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
     unsigned checked=0,proved=0;
-    for(Function &function:module)if(!function.isDeclaration()) {
+    for(Function &function:module)if(!function.isDeclaration() && checkedCompileFunction(function)) {
       auto &loops=functions.getResult<LoopAnalysis>(function);
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       SmallVector<std::pair<BasicBlock *,BasicBlock *>,8> edges;

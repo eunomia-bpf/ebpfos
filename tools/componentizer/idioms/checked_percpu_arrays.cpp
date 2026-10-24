@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Keep the CPU template unchanged; select an existing instruction displacement.
+#include "checked_compile_scope.h"
 #include "../component_link/exception_paths.h"
 #include "percpu_store_footprint.h"
 #include "../plan/asm_terminal_trap.h"
@@ -39,7 +40,7 @@ struct CheckedPerCpuArrays:PassInfoMixin<CheckedPerCpuArrays> {
   ebpfos::BTF image(path);auto area=ebpfos::cpuAreaView(image);
   struct Site {CallInst *call;GetElementPtrInst *gep;Value *index;unsigned count,bytes,payload;};
   SmallVector<Site,8> sites;
-  for(auto &function:module)for(auto &instruction:instructions(function)) {
+  for(auto &function:module)if(ebpfos::checkedCompileFunction(function))for(auto &instruction:instructions(function)) {
    auto *call=dyn_cast<CallInst>(&instruction);if(!call)continue;
    auto *record=ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.percpu-rmw");
    if(!area||!record||record->getNumOperands()!=2||call->arg_size()!=2||

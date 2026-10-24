@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "checked_compile_scope.h"
 #include "../component_link/exception_paths.h"
 #include "../plan/asm_terminal_trap.h"
 #include "llvm/ADT/MapVector.h"
@@ -52,7 +53,7 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
   struct Plan {Instruction *access;WeakTrackingVH base;unsigned operand,bytes;
     SmallVector<Term,4> terms;APInt constant;uint64_t extent;};
   SmallVector<Plan,16> plans;
-  for(auto &function:module)for(auto &instruction:instructions(function)) {
+  for(auto &function:module)if(ebpfos::checkedCompileFunction(function))for(auto &instruction:instructions(function)) {
     Value *address=nullptr;Type *type=nullptr;unsigned operand=0;
     if(auto *load=dyn_cast<LoadInst>(&instruction)) {address=load->getPointerOperand();type=load->getType();}
     else if(auto *store=dyn_cast<StoreInst>(&instruction)) {

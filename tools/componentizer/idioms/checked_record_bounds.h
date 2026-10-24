@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "checked_compile_scope.h"
 #include "writable_source_record_arguments.h"
 #include "../component_link/exception_paths.h"
 #include "../plan/asm_terminal_trap.h"
@@ -36,7 +37,7 @@ inline unsigned checkFixedRecordBounds(llvm::Module &module,ImageTypes &types) {
   SmallPtrSet<Function *,16> failures;
   if(layout.getIndexSizeInBits(0)!=64)return 0;
   for(Function &function:module) {
-    if(function.isDeclaration() || function.hasLocalLinkage())continue;
+    if(!checkedCompileFunction(function) || function.isDeclaration() || function.hasLocalLinkage())continue;
     // A C record pointer can denote an array of records. sizeof(*p) cannot
     // bound it. Use only an existing kfunc object's checked type boundary,
     // with no sized-array contract, and require exact native/source layout.
