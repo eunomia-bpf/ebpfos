@@ -103,8 +103,13 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
     }
     if (auto *store=dyn_cast<StoreInst>(&instruction)) {
       auto *type=store->getValueOperand()->getType();
-      if (store->isAtomic() || store->isVolatile() || !type->isIntegerTy() ||
-          type->getIntegerBitWidth()>64)return false;
+      bool scalar=type->isIntegerTy() && type->getIntegerBitWidth()<=64;
+      bool pointer=type->isPointerTy() && !type->getPointerAddressSpace() &&
+          !layout.isNonIntegralPointerType(type) && layout.getPointerTypeSizeInBits(type)==64;
+      // A fixed pointer cell contributes its complete integral address word
+      // to the source state, just like an integer cell. The actual store and
+      // all type, lifetime and write-authority checks remain unchanged.
+      if (store->isAtomic() || store->isVolatile() || (!scalar && !pointer))return false;
       auto mapped=address(store->getPointerOperand(),arguments);
       auto size=layout.getTypeStoreSize(type);
       if (!mapped.root || !mapped.exact || size.isScalable() ||

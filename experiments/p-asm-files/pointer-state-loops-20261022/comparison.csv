@@ -1,0 +1,227 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3230,3233,,measurement-summary.json
+baseline_refresh,closure_complete,3230,3230,,
+whole_image,named,3396,3399,,measurement-summary.json
+baseline_refresh,named,3396,3396,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions",
+compiler_rule,,,,"Count complete 64-bit integral pointer values stored in fixed cells as source loop state; preserve actual stores, source exits, pointer contracts and verifier budgets. No volatile/atomic/variable-address writes or opaque calls.",
+before_closed_source_frontier,R invalid mem access 'scalar',,167,,frontier-before.csv
+before_closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,,frontier-before.csv
+before_closed_source_frontier,no recorded diagnostic (unknown),,136,,frontier-before.csv
+before_closed_source_frontier,infinite loop detected at insn N,,110,,frontier-before.csv
+before_closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,72,,frontier-before.csv
+before_closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,frontier-before.csv
+before_closed_source_frontier,The sequence of N jumps is too complex.,,65,,frontier-before.csv
+before_closed_source_frontier,R invalid mem access 'mem_or_null',,55,,frontier-before.csv
+before_closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,,frontier-before.csv
+before_closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,frontier-before.csv
+before_closed_source_frontier,R type=scalar expected=fp,,30,,frontier-before.csv
+before_closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,frontier-before.csv
+before_closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,frontier-before.csv
+before_closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,frontier-before.csv
+before_closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,frontier-before.csv
+before_closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,frontier-before.csv
+before_closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,frontier-before.csv
+before_closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,frontier-before.csv
+before_closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,frontier-before.csv
+before_closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,10,,frontier-before.csv
+census,units_read,,15341,Read-only C++ LLVM IR census,
+new_source_loop_state,ftrace_rec_iter_start,-1,128,unit=6918 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,perf_output_skip,-1,352,unit=10697 header= source_exit=True,census-events.json
+new_source_loop_state,pvm_determine_end_from_reverse,-1,128,unit=12354 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,__sg_page_iter_dma_next,-1,320,unit=15168 header= source_exit=True,census-events.json
+new_source_loop_state,ftrace_replace_code,-1,128,unit=2267 header=.preheader7 source_exit=True,census-events.json
+new_source_loop_state,ftrace_replace_code,-1,128,unit=2267 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,ftrace_rec_iter_next,-1,128,unit=6919 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,acpi_ut_remove_leading_zeros,-1,128,unit=17152 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,bpf_get_linfo_file_line,-1,128,unit=8392 header=btf_name_by_offset.exit3 source_exit=True,census-events.json
+new_source_loop_state,acpi_ut_remove_whitespace,-1,128,unit=17153 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,xas_find_conflict,-1,136,unit=20846 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,unknown_bootoption,-1,160,unit=38 header=.preheader source_exit=True,census-events.json
+new_source_loop_state,__sg_page_iter_next,-1,320,unit=15146 header= source_exit=True,census-events.json
+new_source_loop_state,mte_dead_walk,-1,192,unit=20590 header= source_exit=True,census-events.json
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,admitted,admitted,,after/verdicts.json
+paired_root,__sg_page_iter_dma_next,R3 invalid mem access 'scalar',R9 invalid mem access 'scalar',,after/verdicts.json
+paired_root,__sg_page_iter_next,R3 invalid mem access 'scalar',R9 invalid mem access 'scalar',,after/verdicts.json
+paired_root,acpi_fwnode_device_dma_supported,admitted,admitted,,after/verdicts.json
+paired_root,acpi_fwnode_device_get_dma_attr,admitted,admitted,,after/verdicts.json
+paired_root,acpi_fwnode_device_is_available,admitted,admitted,,after/verdicts.json
+paired_root,acpi_fwnode_get_parent,admitted,admitted,,after/verdicts.json
+paired_root,acpi_node_get_parent,admitted,admitted,,after/verdicts.json
+paired_root,acpi_processor_init_invariance_cppc,admitted,admitted,,after/verdicts.json
+paired_root,acpi_ut_remove_leading_zeros,infinite loop detected at insn 16,admitted,,after/verdicts.json
+paired_root,acpi_ut_remove_whitespace,infinite loop detected at insn 33,admitted,,after/verdicts.json
+paired_root,amd_pstate_init_boost_support,admitted,admitted,,after/verdicts.json
+paired_root,amd_pstate_init_floor_perf,admitted,admitted,,after/verdicts.json
+paired_root,ap_init_aperfmperf,admitted,admitted,,after/verdicts.json
+paired_root,bp_init_aperfmperf,admitted,admitted,,after/verdicts.json
+paired_root,bpf_get_linfo_file_line,infinite loop detected at insn 458,admitted,,after/verdicts.json
+paired_root,bpf_prog_get_file_line,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,after/verdicts.json
+paired_root,cet_disable,admitted,admitted,,after/verdicts.json
+paired_root,cpu_cache_invalidate_memregion,admitted,admitted,,after/verdicts.json
+paired_root,dev_is_pnp,admitted,admitted,,after/verdicts.json
+paired_root,device_match_acpi_dev,admitted,admitted,,after/verdicts.json
+paired_root,device_match_acpi_handle,admitted,admitted,,after/verdicts.json
+paired_root,emit_spectre_bhb_barrier,admitted,admitted,,after/verdicts.json
+paired_root,emulate_vsyscall_gp,admitted,admitted,,after/verdicts.json
+paired_root,ftrace_rec_iter_next,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,after/verdicts.json
+paired_root,ftrace_rec_iter_start,R2 invalid mem access 'scalar',R8 invalid mem access 'scalar',,after/verdicts.json
+paired_root,ftrace_replace_code,component unit duplicate state needs binding: ftrace_bug_type,component unit duplicate state needs binding: ftrace_bug_type,,after/verdicts.json
+paired_root,handle_xfd_event,admitted,admitted,,after/verdicts.json
+paired_root,hpet_is_pc10_damaged,admitted,admitted,,after/verdicts.json
+paired_root,hwp_get_cpu_scaling,admitted,admitted,,after/verdicts.json
+paired_root,ibt_restore,admitted,admitted,,after/verdicts.json
+paired_root,ibt_save,admitted,admitted,,after/verdicts.json
+paired_root,intel_pstate_disable_hwp_interrupt,admitted,admitted,,after/verdicts.json
+paired_root,is_acpi_data_node,admitted,admitted,,after/verdicts.json
+paired_root,is_acpi_device_node,admitted,admitted,,after/verdicts.json
+paired_root,mm_free_global_asid,admitted,admitted,,after/verdicts.json
+paired_root,mnt_ns_from_dentry,admitted,admitted,,after/verdicts.json
+paired_root,mnt_ns_loop,admitted,admitted,,after/verdicts.json
+paired_root,mte_dead_walk,R3 invalid mem access 'scalar',R9 invalid mem access 'scalar',,after/verdicts.json
+paired_root,perf_output_skip,R5 invalid mem access 'scalar',R3 invalid mem access 'scalar',,after/verdicts.json
+paired_root,post_init_entity_util_avg,admitted,admitted,,after/verdicts.json
+paired_root,pvm_determine_end_from_reverse,R3 invalid mem access 'scalar',R6 invalid mem access 'scalar',,after/verdicts.json
+paired_root,sg_miter_get_next_page,R3 invalid mem access 'scalar',R9 invalid mem access 'scalar',,after/verdicts.json
+paired_root,splice_balance_callbacks,admitted,admitted,,after/verdicts.json
+paired_root,tsx_dev_mode_disable,admitted,admitted,,after/verdicts.json
+paired_root,uevent_filter,admitted,admitted,,after/verdicts.json
+paired_root,unknown_bootoption,libbpf: failed to find BTF for extern 'repair_env_string' [18] section: -2,libbpf: failed to find BTF for extern 'repair_env_string' [18] section: -2,,after/verdicts.json
+paired_root,x86_virt_spec_ctrl,admitted,admitted,,after/verdicts.json
+paired_root,xas_find_conflict,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar',,after/verdicts.json
+paired_relinks,,,49,48 loadable objects per arm; one actual link refusal retained,
+fresh_kvm_loads,before,,44,Includes the two after-change pilot loads; reuse requires identical ELF and field authority,verify-full.log
+paired_first_stop,unresolved_symbol,,1,before,
+paired_first_stop,admitted,,34,before,
+paired_first_stop,component_link,,1,before,
+paired_first_stop,pointer_provenance,,8,before,
+paired_first_stop,other,,1,before,
+paired_first_stop,loop_bound,,3,before,
+paired_first_stop,verifier_limit,,1,before,
+fresh_kvm_loads,after,,14,Includes the two after-change pilot loads; reuse requires identical ELF and field authority,verify-full.log
+paired_first_stop,unresolved_symbol,,1,after,
+paired_first_stop,admitted,,37,after,
+paired_first_stop,component_link,,1,after,
+paired_first_stop,pointer_provenance,,8,after,
+paired_first_stop,other,,1,after,
+paired_first_stop,verifier_limit,,1,after,
+evidence_delta_count,baseline_body_gains,,0,,
+evidence_delta_count,baseline_body_losses,,0,,
+evidence_delta_count,baseline_closure_gains,,0,,
+evidence_delta_count,baseline_closure_losses,,0,,
+evidence_delta_count,body_gains,,3,,
+body_gains,acpi_ut_remove_leading_zeros,,,,evidence-delta.json
+body_gains,acpi_ut_remove_whitespace,,,,evidence-delta.json
+body_gains,bpf_get_linfo_file_line,,,,evidence-delta.json
+evidence_delta_count,body_losses,,0,,
+evidence_delta_count,closure_gains,,3,,
+closure_gains,acpi_ut_remove_leading_zeros,,,,evidence-delta.json
+closure_gains,acpi_ut_remove_whitespace,,,,evidence-delta.json
+closure_gains,bpf_get_linfo_file_line,,,,evidence-delta.json
+evidence_delta_count,closure_losses,,0,,
+compiler_control,fixed_effect,,40,pass,controls.log
+compiler_control,overlapping_cells,,56,pass,controls.log
+compiler_control,duplicate_cell,,40,pass,controls.log
+compiler_control,no_writes,,8,pass,controls.log
+compiler_control,pointer_read_state,,64,pass,controls.log
+compiler_control,paired_pointer_state,,64,pass,controls.log
+compiler_control,paired_integer_state,,8,pass,controls.log
+compiler_control,aligned_cursor_period,,61,pass,controls.log
+compiler_control,different_cursor_periods,,62,pass,controls.log
+compiler_control,variable_cursor_stride,,72,pass,controls.log
+compiler_control,cached_read_transient,,65,pass,controls.log
+compiler_control,cached_wrong_initial,,80,pass,controls.log
+compiler_control,cached_wrong_backedge,,80,pass,controls.log
+compiler_control,cached_volatile,,-1,pass,controls.log
+compiler_control,read_helper,,8,pass,controls.log
+compiler_control,outside_unknown_call,,8,pass,controls.log
+compiler_control,outside_atomic,,8,pass,controls.log
+compiler_control,outside_fence,,8,pass,controls.log
+compiler_control,inside_sync_helper,,-1,pass,controls.log
+compiler_control,readonly_missing_progress,,-1,pass,controls.log
+compiler_control,readonly_missing_nosync,,8,pass,controls.log
+compiler_control,helper,,40,pass,controls.log
+compiler_control,aliased_actuals,,40,pass,controls.log
+compiler_control,integer_intrinsic,,40,pass,controls.log
+compiler_control,volatile_load,,-1,pass,controls.log
+compiler_control,volatile_store,,-1,pass,controls.log
+compiler_control,atomic_load,,-1,pass,controls.log
+compiler_control,atomic_store,,-1,pass,controls.log
+compiler_control,fence,,-1,pass,controls.log
+compiler_control,unknown_call,,-1,pass,controls.log
+compiler_control,readnone_call,,-1,pass,controls.log
+compiler_control,assembly,,-1,pass,controls.log
+compiler_control,variable_write,,-1,pass,controls.log
+compiler_control,loaded_write,,-1,pass,controls.log
+compiler_control,pointer_store,,72,pass,controls.log
+compiler_control,pointer_cell_helper,,72,pass,controls.log
+compiler_control,duplicate_pointer_cell,,72,pass,controls.log
+compiler_control,volatile_pointer_store,,-1,pass,controls.log
+compiler_control,atomic_pointer_store,,-1,pass,controls.log
+compiler_control,variable_pointer_cell,,-1,pass,controls.log
+compiler_control,pointer_poison,,-1,pass,controls.log
+compiler_control,foreign_pointer_space,,-1,pass,controls.log
+compiler_control,address_conversion,,8,pass,controls.log
+compiler_control,integer_pointer,,8,pass,controls.log
+compiler_control,freeze,,-1,pass,controls.log
+compiler_control,poison,,-1,pass,controls.log
+compiler_control,undefined,,-1,pass,controls.log
+compiler_control,missing_progress,,-1,pass,controls.log
+compiler_control,missing_nosync,,40,pass,controls.log
+compiler_control,recursive_helper,,-1,pass,controls.log
+compiler_control,helper_stack,,-1,pass,controls.log
+compiler_control,helper_bundles,,-1,pass,controls.log
+compiler_control,joint_period_exhaustive,,65536,pass,controls.log
+compiler_control,initial_cached_transient,,257,pass,controls.log
+compiler_control,empty_import,,native,pass,controls.log
+compiler_control,compatible_import,,native,pass,controls.log
+compiler_control,source_body,,native___ebpfos_compiler,pass,controls.log
+compiler_control,other_declaration,,native___ebpfos_compiler,pass,controls.log
+compiler_control,data_symbol,,native___ebpfos_compiler,pass,controls.log
+compiler_control,compatible_flavor,,native___ebpfos_compiler,pass,controls.log
+compiler_control,occupied_flavor,,refused,pass,controls.log
+compiler_controls,,,61,Seven additional pointer-cell controls plus existing loop/effect/import controls; separate finite model diagnostics included,
+fixture_load,acpi_ut_remove_leading_zeros,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""acpi_ut_remove_leading_zeros"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-canonical"", ""rc"": 6}",graph-pointer-state-canonical/acpi_ut_remove_leading_zeros-before.execution
+fixture_load,acpi_ut_remove_leading_zeros,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""acpi_ut_remove_leading_zeros"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-canonical"", ""rc"": 0}",graph-pointer-state-canonical/acpi_ut_remove_leading_zeros-after.execution
+fixture_load,acpi_ut_remove_leading_zeros,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""acpi_ut_remove_leading_zeros"", ""mode"": ""l1"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-l1"", ""rc"": 6}",graph-pointer-state-l1/acpi_ut_remove_leading_zeros-before.execution
+native_bpf_comparison,acpi_ut_remove_leading_zeros,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""acpi_ut_remove_leading_zeros"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-pointer-state-l1/acpi_ut_remove_leading_zeros-after.execution
+fixture_load,acpi_ut_remove_whitespace,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""acpi_ut_remove_whitespace"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-canonical"", ""rc"": 6}",graph-pointer-state-canonical/acpi_ut_remove_whitespace-before.execution
+fixture_load,acpi_ut_remove_whitespace,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""acpi_ut_remove_whitespace"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-canonical"", ""rc"": 0}",graph-pointer-state-canonical/acpi_ut_remove_whitespace-after.execution
+fixture_load,acpi_ut_remove_whitespace,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""acpi_ut_remove_whitespace"", ""mode"": ""l1"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-l1"", ""rc"": 6}",graph-pointer-state-l1/acpi_ut_remove_whitespace-before.execution
+native_bpf_comparison,acpi_ut_remove_whitespace,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""acpi_ut_remove_whitespace"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 72, ""raw_execution_folder"": ""graph-pointer-state-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-pointer-state-l1/acpi_ut_remove_whitespace-after.execution
+fixture_load,bpf_get_linfo_file_line,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""bpf_get_linfo_file_line"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 540, ""raw_execution_folder"": ""graph-linfo-canonical"", ""rc"": 6}",graph-linfo-canonical/bpf_get_linfo_file_line-before.execution
+fixture_load,bpf_get_linfo_file_line,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""bpf_get_linfo_file_line"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 540, ""raw_execution_folder"": ""graph-linfo-canonical"", ""rc"": 0}",graph-linfo-canonical/bpf_get_linfo_file_line-after.execution
+fixture_load,bpf_get_linfo_file_line,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""bpf_get_linfo_file_line"", ""mode"": ""l1"", ""object_bytes"": 540, ""raw_execution_folder"": ""graph-linfo-l1"", ""rc"": 6}",graph-linfo-l1/bpf_get_linfo_file_line-before.execution
+native_bpf_comparison,bpf_get_linfo_file_line,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""bpf_get_linfo_file_line"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 540, ""raw_execution_folder"": ""graph-linfo-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-linfo-l1/bpf_get_linfo_file_line-after.execution
+native_bpf_cases,,,12288,Three original Linux functions; native runs separately; returns and every object byte equal after declared private pointer slots are normalized,
+differential_scope,,,,"4,096 cases per function. Zero/space prefixes of lengths 0..40 with varied tails; BTF file paths, mixed whitespace source lines and line numbers. Finite tests, no unbounded proof; real source stores retained.",
+installed_compiler,acpi_ut_remove_leading_zeros,,True,,installed-integration.json
+installed_compiler,acpi_ut_remove_whitespace,,True,,installed-integration.json
+installed_compiler,bpf_get_linfo_file_line,,True,,installed-integration.json
+excluded_host_orchestration,prepare_before_linker_ready,,failed,Preparation retried after build completion; no KVM credit,prepare-before-linker-ready.log
+excluded_host_orchestration,stale_fixture_names,,failed,Before-fixture preparation now reads actual execution names; no KVM credit,prepare-before-stale-names.log
+after_closed_source_frontier,R invalid mem access 'scalar',,167,,
+after_closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,,
+after_closed_source_frontier,no recorded diagnostic (unknown),,136,,
+after_closed_source_frontier,infinite loop detected at insn N,,107,,
+after_closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,72,,
+after_closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,
+after_closed_source_frontier,The sequence of N jumps is too complex.,,65,,
+after_closed_source_frontier,R invalid mem access 'mem_or_null',,55,,
+after_closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,,
+after_closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,
+after_closed_source_frontier,R type=scalar expected=fp,,30,,
+after_closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,
+after_closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+after_closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,
+after_closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+after_closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+after_closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,
+after_closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+after_closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,
+after_closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,10,,
+open_problem,pointer_context,,,Remaining scalar dereferences and typed-pointer entry mismatches need actual source pointer/context contracts; cardinality grants no dereference or store capability,
+open_problem,retry_loops,,,"Externally changing polling, atomic retries and synchronization remain excluded; no work caps or invented completion",
+coverage_kernel,Linux 7.1.8 #10,,,Canonical image retains legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock admission remains open,graph-pointer-state-canonical/serial.log
+execution_kernel,Linux 7.1.8 #6,,,Actual BPF execution; native Linux #10 runs separately; execution image differs from source build,graph-linfo-l1/serial.log
+git_publication,,,blocked,Existing empty .git/index.lock; never removed; one separate commit/push queued for this verified step,
