@@ -74,7 +74,8 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
     switch (id) {
     case Intrinsic::smin:case Intrinsic::smax:case Intrinsic::umin:case Intrinsic::umax:
     case Intrinsic::cttz:case Intrinsic::ctlz:case Intrinsic::ctpop:case Intrinsic::bswap:
-    case Intrinsic::fshl:case Intrinsic::fshr:return true;
+    case Intrinsic::fshl:case Intrinsic::fshr:
+    case Intrinsic::bpf_passthrough:return true;
     default:return false;
     }
   };
