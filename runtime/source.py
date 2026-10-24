@@ -230,7 +230,7 @@ def load_input(args,result,source,terminal,work,logs,command,authorities=()):
     # lowering. Apply the existing entry audit before offering such a body
     # for admission, including --through verify without an entry preparation.
     if not command('native-text-variants',[args.native_text_tool,terminal,args.btf,
-                   result['function'],logs/'native-text-variants.json']):return result
+                   result['function'],logs/'native-text-variants-result.json']):return result
     load=work/'load';load.mkdir(exist_ok=True)
     if not command('load-driver',[tools/'driver','--input',terminal,'--entry',result['function'],
                    '--btf',args.btf,'--published-contracts','--out',load/'load.bc']):return result
@@ -315,6 +315,8 @@ def prepare(args,rows):
         '--percpu-bounds-pass',compiler/'percpu-bounds.so','--compiled-imports',tools/'compiled-imports',
         '--register-entry',tools/'register-entry-tested','--jobs',str(args.jobs),
         '--discard-intermediates','--work',args.work/'entry','--out',args.out/'entry']
+    instruction_pass=tools/'kop-bindings.so'
+    if instruction_pass.is_file():command+=['--koperation-pass',instruction_pass]
     inline=native_inline_input(args)
     if inline is not None:command+=['--native-inline-ir',inline]
     registry=getattr(args,'native_registry',None)

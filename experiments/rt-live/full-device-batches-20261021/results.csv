@@ -1,0 +1,37 @@
+check,value,unit,evidence
+write_full,emitted,prepared_for_guest_admission,results/rt-full-device-batches-20261021-01/current-functions.json.gz
+mmap_zero_private_success,emitted,prepared_for_guest_admission,results/rt-full-device-batches-20261021-01/current-functions.json.gz
+command_0_link,2,active_bindings,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_verified_exports,2,independent_component;resident_credential_bindings_preserved,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+full_and_zero_device_cases,64,per_execution;21_checks;write_pwrite_writev_ENOSPC;zero_reads;zero_file_position;closed_write_EBADF;private_and_shared_zero_mappings;fork_COW_and_shared_visibility;mapping_survives_fd_close,results/rt-full-device-batches-20261021-01/guest-checked/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-full-device-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-full-device-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-full-device-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-full-device-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+mmap_zero_private_success_actual_calls,128,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+write_full_actual_calls,384,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_mmap_zero_private_success_calls,64,actual_parent_entry_calls;includes_workload_output,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_write_full_calls,192,actual_parent_entry_calls;includes_workload_output,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_mmap_zero_private_success_calls,64,actual_parent_entry_calls;includes_workload_output,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_write_full_calls,192,actual_parent_entry_calls;includes_workload_output,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+mmap_zero_private_success_verifier,20,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+write_full_verifier,13,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-full-device-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-full-device-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-full-device-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-full-device-batches-20261021-01/guest-checked/compiled/version.gz
+named_kvm_boots,2,one_native_and_one_compiled_boot,results/rt-full-device-batches-20261021-01/guest-checked/differential.json.gz
+write_full_independent_source_verifier,12,processed_instructions;original_configured_C;admitted,results/rt-full-device-batches-20261021-01/pipeline/independent-verified.json.gz
+mmap_zero_private_success_independent_source_verifier,20,processed_instructions;original_configured_C;admitted,results/rt-full-device-batches-20261021-01/pipeline/independent-verified.json.gz
+independent_source_kvm_boots,1,explicit_two_function_cut;one_C_TU,results/rt-full-device-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+all_recorded_kvm_boots,3,boots;source_admission_plus_separate_native_and_compiled_named_arms,results/rt-full-device-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+initial_entry_1_stop,1,old_plugin_missing_required_pass;source_admission_succeeded;no_named_publication_credit,results/rt-full-device-batches-20261021-01/pipeline/entry/1/image-instruction-bindings.log.gz
+initial_entry_2_stop,1,old_plugin_missing_required_pass;source_admission_succeeded;no_named_publication_credit,results/rt-full-device-batches-20261021-01/pipeline/entry/2/image-instruction-bindings.log.gz
+source_handoff_host_regressions,3,passed;runtime_toolkit_instruction_pass_forwarded,results/rt-full-device-batches-20261021-01/host-source-handoff-command.json.gz
+command_result_collisions_preserved,2,separate_compressed_records;no_receipt_overwrite,results/rt-full-device-batches-20261021-01/archive-collisions.json.gz

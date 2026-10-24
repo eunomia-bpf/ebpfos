@@ -2,9 +2,28 @@
 import json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
+from types import SimpleNamespace
 from runtime import source
 
 class SourceHandoff(unittest.TestCase):
+ def test_prepare_uses_the_runtime_toolkits_instruction_pass(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);tools=root/'runtime-tools';compiler=root/'compiler-tools'
+   tools.mkdir();compiler.mkdir();(tools/'kop-bindings.so').write_bytes(b'current runtime pass')
+   (compiler/'kop-bindings.so').write_bytes(b'older compiler pass')
+   body=root/'body.bc';body.write_bytes(b'borrowed body')
+   args=SimpleNamespace(work=root/'work',out=root/'out',runtime_tools=tools,compiler_tools=compiler,
+       runtime_source=root/'framework',btf=root/'vmlinux',native_set=root/'native.def',jobs=1)
+   args.work.mkdir();args.out.mkdir();commands=[]
+   def execute(receipt,command):
+    commands.append(list(map(str,command)))
+    source.packed(args.out/'entry/functions.json.gz',[])
+   rows=[dict(id=1,function='constant_callback',terminal=str(body),fields=str(root/'fields'),
+              verdict=dict(admitted=True,load_verification='admitted'))]
+   with patch.object(source,'execute',side_effect=execute):source.prepare(args,rows)
+   command=commands[0]
+   self.assertEqual(command[command.index('--koperation-pass')+1],str(tools/'kop-bindings.so'))
+
  def test_explicit_runtime_request_forwards_the_entire_refused_catalog(self):
   with tempfile.TemporaryDirectory()as temporary:
    root=Path(temporary);out=root/'source';manifest=root/'names.json'
