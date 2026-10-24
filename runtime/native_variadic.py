@@ -52,10 +52,18 @@ def export_interfaces(*, profiles, registry, catalog, base, source, work, out,
     if not isinstance(rows, list):
         raise ValueError('variadic profiles must be an array')
     groups = defaultdict(list)
+    from runtime.imports import records,REGISTRATIONS
+    existing={parts[0] for _,kind,parts in records(Path(registry).read_text())
+              if kind in REGISTRATIONS or kind=='NATIVE_ALIAS'}
+    retained=[]
     for row in rows:
         if row.get('reason') == '' and isinstance(row.get('callee'), str):
             name=row['callee'].removeprefix('__ebpfos_direct_varargs_')
-            if functions is None or name in functions:groups[name].append(row)
+            if functions is None or name in functions:
+                key=row.get('source','')+'.literal-format'
+                if key in existing or '__ebpfos_direct_varargs_'+key in existing:
+                    retained.append(row)
+                else:groups[name].append(row)
     work.mkdir(parents=True, exist_ok=True)
     if register_prototypes:
         if image is None:raise ValueError('native prototype metadata needs its image')
@@ -104,7 +112,8 @@ def export_interfaces(*, profiles, registry, catalog, base, source, work, out,
     combined = work/'native-set.def'
     combined.write_text(Path(registry).read_text().rstrip()+'\n'+''.join(fragments))
     (out/'variadic-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(
-        dict(units=reports, refusals=refusals, copied_canonical_inputs=False)).encode()))
+        dict(units=reports, refusals=refusals, retained_profiles=retained,
+             copied_canonical_inputs=False)).encode()))
     return combined, [name+'='+target for name, target in current.items()]
 
 

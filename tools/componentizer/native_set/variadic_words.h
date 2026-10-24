@@ -207,4 +207,28 @@ inline VariadicWords recoverVariadicWords(llvm::CallInst &call, unsigned maximum
   }
   return describeVariadicWords(std::move(result), std::move(values), maximum);
 }
+// A source select between two complete immutable literals is a finite call
+// choice. The noundef format promise makes observing its condition safe; an
+// unknown arm, interior pointer or mismatched argument profile stays refused.
+inline llvm::SmallVector<VariadicWords,2> finiteVariadicWords(const VariadicWords &words) {
+  using namespace llvm;
+  if(words.reason!="format is not a literal C string" || !words.fixed || words.arguments.empty() ||
+      !words.call->paramHasAttr(words.fixed-1,Attribute::NoUndef))return {};
+  auto *choice=dyn_cast<SelectInst>(words.arguments[words.fixed-1]);
+  if(!choice || isa<UndefValue>(choice->getCondition()))return {};
+  SmallVector<VariadicWords,2> result;
+  for(Value *value:{choice->getTrueValue(),choice->getFalseValue()}) {
+    int64_t offset=0;
+    auto *global=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(
+        value,offset,words.call->getModule()->getDataLayout()));
+    auto *data=global && global->hasInitializer()?dyn_cast<ConstantDataArray>(global->getInitializer()):nullptr;
+    StringRef format;
+    if(!global || !global->isConstant() || !global->hasDefinitiveInitializer() ||
+        !global->hasGlobalUnnamedAddr() || offset || !data || !data->isCString() ||
+        !getConstantStringInfo(value,format) || !variadicFormatMatches(format,words.profile))return {};
+    auto arm=words;arm.arguments[words.fixed-1]=value;arm.format=format.str();arm.reason.clear();
+    result.push_back(std::move(arm));
+  }
+  return result;
+}
 } // namespace ebpfos::native_set

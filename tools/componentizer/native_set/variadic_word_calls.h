@@ -45,19 +45,11 @@ inline llvm::DIType *variadicStringType(llvm::DITypeRefArray types, unsigned fix
 // This restores values already present in a compiler-generated frame. The
 // ordinary NativeSet importer still checks the matching image prototype and
 // every resulting outgoing call. No registered helper means no rewrite.
-inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
+inline llvm::CallInst *bindVariadicWordCall(llvm::Module &module,const List &list,
+    llvm::DIBuilder &debug,const VariadicWords &words,bool emit=true) {
   using namespace llvm;
-  SmallVector<CallInst *> calls;
-  for (Function &function : module) for (BasicBlock &block : function)
-    for (Instruction &instruction : block) if (auto *call = dyn_cast<CallInst>(&instruction))
-      if (auto *callee = call->getCalledFunction(); callee &&
-          (callee->hasFnAttribute("ebpfos.varargs") || callee->isVarArg()))
-        calls.push_back(call);
-  DIBuilder debug(module, true); unsigned changed = 0;
-  auto *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
-  for (CallInst *call : calls) {
-    auto words = recoverVariadicWords(*call, 6);
-    if (!words.reason.empty()) continue;
+  auto *call=words.call;
+  auto *word=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
     std::string source = variadicWordSource(words);
     // Source lowering can keep the original spelling when no escaped native
     // body needs a private clone. Both forms carry the same source-value ABI.
@@ -86,8 +78,8 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
       if (!literal) mapping = list.sources.end();
     } else literal = false;
     if (mapping == list.sources.end()) { mapping = list.sources.find(source); literal = false; }
-    if (mapping == list.sources.end() || !list.entries.count(mapping->second)) continue;
-    if (!literal && words.arguments.size() > 5) continue;
+    if (mapping == list.sources.end() || !list.entries.count(mapping->second)) return nullptr;
+    if (!literal && words.arguments.size() > 5) return nullptr;
     auto *old = call->getCalledFunction();
     auto *abi = old->getMetadata("ebpfos.source.value-abi");
     auto *signature = abi && abi->getNumOperands() == 1 ?
@@ -95,9 +87,9 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
     auto *scope = old->getSubprogram();
     if (!signature && old->isVarArg() && scope) signature = scope->getType();
     auto types = signature ? signature->getTypeArray() : DITypeRefArray();
-    if (!scope || types.size() != words.fixed + 2 || types[types.size()-1]) continue;
+    if (!scope || types.size() != words.fixed + 2 || types[types.size()-1]) return nullptr;
     auto *string = variadicStringType(types, words.fixed);
-    if (words.profile.find('s') != std::string::npos && !string) continue;
+    if (words.profile.find('s') != std::string::npos && !string) return nullptr;
     SmallVector<Type *> parameters; SmallVector<Metadata *> descriptions{types[0]};
     SmallVector<AttributeSet> attributes;
     bool supported = true;
@@ -115,11 +107,12 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
         attributes.push_back(AttributeSet());
       }
     }
-    if (!supported) continue;
+    if (!supported) return nullptr;
     auto *type = FunctionType::get(call->getType(), parameters, false);
     const auto &native = mapping->second;
     auto *helper = module.getFunction(native);
-    if (helper && (helper->getFunctionType() != type || !helper->isDeclaration())) continue;
+    if (helper && (helper->getFunctionType() != type || !helper->isDeclaration())) return nullptr;
+    if (!emit) return call;
     if (!helper) {
       helper = Function::Create(type, GlobalValue::ExternalLinkage, native, module);
       auto *description = debug.createSubroutineType(debug.getOrCreateTypeArray(descriptions));
@@ -144,9 +137,53 @@ inline unsigned bindVariadicWordCalls(llvm::Module &module, const List &list) {
         call->getAttributes().getRetAttrs(), attributes));
     // Preserve source call annotations other than the obsolete packet ABI.
     next->copyMetadata(*call); next->takeName(call);
-    call->replaceAllUsesWith(next); call->eraseFromParent(); ++changed;
+    call->replaceAllUsesWith(next); call->eraseFromParent();
     if (old->isDeclaration() && old->use_empty()) old->eraseFromParent();
+  return next;
+}
+inline unsigned bindVariadicWordCalls(llvm::Module &module,const List &list) {
+  using namespace llvm;
+  SmallVector<CallInst *,8> calls;
+  for(Function &function:module)for(BasicBlock &block:function)
+    for(Instruction &instruction:block)if(auto *call=dyn_cast<CallInst>(&instruction))
+      if(auto *callee=call->getCalledFunction();callee &&
+          (callee->hasFnAttribute("ebpfos.varargs") || callee->isVarArg()))calls.push_back(call);
+  DIBuilder debug(module,true);unsigned changed=0;
+  for(CallInst *call:calls) {
+    auto words=recoverVariadicWords(*call,6);
+    if(words.reason.empty()) {changed+=bindVariadicWordCall(module,list,debug,words)!=nullptr;continue;}
+    auto arms=finiteVariadicWords(words);
+    if(arms.size()!=2 || !bindVariadicWordCall(module,list,debug,arms[0],false) ||
+        !bindVariadicWordCall(module,list,debug,arms[1],false))continue;
+    auto *choice=cast<SelectInst>(words.arguments[words.fixed-1]);
+    auto *block=call->getParent();auto *function=block->getParent();
+    auto *continuation=block->splitBasicBlock(call->getIterator(),"format.continue");
+    block->getTerminator()->eraseFromParent();
+    auto *yes=BasicBlock::Create(module.getContext(),"format.true",function,continuation);
+    auto *no=BasicBlock::Create(module.getContext(),"format.false",function,continuation);
+    // A select can carry an indeterminate scalar without branching on it.
+    // Freeze only this scalar choice so lowering introduces no stronger UB;
+    // the two validated source literals and all pointer contracts stay exact.
+    IRBuilder<> control(block);
+    auto *condition=control.CreateFreeze(choice->getCondition(),"format.condition");
+    BranchInst::Create(yes,no,condition,block);
+    PHINode *result=call->getType()->isVoidTy()?nullptr:
+        PHINode::Create(call->getType(),2,"format.result",call);
+    for(unsigned i=0;i<2;++i) {
+      auto *path=i?no:yes;
+      auto *copy=cast<CallInst>(call->clone());copy->insertInto(path,path->end());
+      arms[i].call=copy;
+      auto *next=bindVariadicWordCall(module,list,debug,arms[i]);
+      assert(next && "finite format preflight must remain valid");
+      if(result)result->addIncoming(next,path);
+      BranchInst::Create(continuation,path);
+    }
+    auto *original=call->getCalledFunction();
+    if(result)call->replaceAllUsesWith(result);
+    call->eraseFromParent();
+    if(original->isDeclaration() && original->use_empty())original->eraseFromParent();
+    ++changed;
   }
-  debug.finalize(); return changed;
+  debug.finalize();return changed;
 }
 } // namespace ebpfos::native_set

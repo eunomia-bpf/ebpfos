@@ -9,6 +9,22 @@ from runtime.native_variadic import inventory_interfaces, export_interfaces
 
 
 class NativeVariadic(unittest.TestCase):
+    def test_registered_literal_profiles_keep_their_existing_providers(self):
+        with tempfile.TemporaryDirectory()as temp:
+            root=Path(temp);out=root/'out';out.mkdir()
+            registry=root/'base.def';registry.write_text(
+                'NATIVE_FUNCTION("__ebpfos_direct_varargs_format.native_words_1_w_hash.literal-format", entry, KF_DESTRUCTIVE)\n')
+            profiles=root/'profiles.json';profiles.write_text(json.dumps([dict(
+                callee='format',source='format.native_words_1_w_hash',reason='')]))
+            def run(*args):self.fail('an existing checked provider needs no new export')
+            with patch('runtime.native_variadic.build_tool',return_value=Path('exporter')):
+                native,replacements=export_interfaces(profiles=profiles,registry=registry,
+                    catalog=root/'unused',base=root,source=root,work=root/'work',out=out,
+                    helper=root,replacements=[],run=run)
+            self.assertEqual(native.read_text().strip(),registry.read_text().strip())
+            self.assertFalse(replacements)
+            report=json.load(gzip.open(out/'variadic-interfaces.json.gz','rt'))
+            self.assertEqual(len(report['retained_profiles']),1)
     def test_same_terminal_basename_keeps_distinct_roots_and_refused_profiles(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);replay=root/'replay';work=root/'work';out=root/'out'

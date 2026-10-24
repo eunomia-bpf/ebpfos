@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import resource
+import re
 
 
 def main():
@@ -362,11 +363,67 @@ int main(void) {
             assert rows['targets'][0]['status']=='refused',rows
             assert not fragment.read_text()
     controls += 6
+    choice_source=args.out/'choice.c'
+    choice_source.write_text(r"""
+typedef unsigned long long word;
+extern word collect(const char *, ...);
+word entry_choice(word x) { const char *f=(x&1)?"%llu":"%llx"; return collect(f,x); }
+word entry_unknown(const char *f,word x) { return collect((x&1)?f:"%llx",x); }
+word entry_bad(word x) { return collect((x&1)?"%llu":"%s",x); }
+""")
+    choice=args.out/'choice.bc';choice_profiles=args.out/'choice-profiles.json'
+    run('choice-source',['clang-18','-O1','-g','-fno-pie','-emit-llvm','-c',choice_source,'-o',choice])
+    run('choice-inventory',[args.tool,'inventory-module',choice,choice_profiles])
+    choices=json.loads(choice_profiles.read_text())
+    assert len([r for r in choices if r.get('finite_format_choice')])==2,choices
+    assert not any(r.get('finite_format_choice')for r in choices if r['caller']!='entry_choice')
+    choice_body=args.out/'choice-body.bc';choice_def=args.out/'choice.def';choice_report=args.out/'choice.json'
+    run('choice-export',[args.tool,'export-all-literal',body,choice_profiles,bulk_registry,
+        choice_body,choice_def,choice_report])
+    choice_registry=args.out/'choice-registry.def';choice_registry.write_text(choice_def.read_text())
+    rewritten_choice=args.out/'choice-rewritten.bc'
+    assert run('choice-rewrite',[args.tool,'rewrite',choice,choice_registry,rewritten_choice]).strip()=='1'
+    text=run('choice-dis',['llvm-dis-18',rewritten_choice,'-o','-'])
+    assert 'format.true:'in text and 'format.false:'in text
+    without_promise=args.out/'choice-no-promise.ll';without_promise.write_text(
+        run('choice-original-dis',['llvm-dis-18',choice,'-o','-']).replace('noundef',''))
+    assert run('choice-no-promise',[args.tool,'rewrite',without_promise,choice_registry,
+        args.out/'choice-no-promise.bc']).strip()=='0'
+    partial=args.out/'choice-partial.def';lines=choice_def.read_text().splitlines()
+    partial.write_text('\n'.join(lines[:1])+'\n')
+    assert run('choice-partial',[args.tool,'rewrite',choice,partial,args.out/'choice-partial.bc']).strip()=='0'
+    poisoned=args.out/'choice-poison.ll'
+    poisoned.write_text(re.sub(r'select i1 [^,]+,','select i1 poison,',
+        run('choice-poison-source',['llvm-dis-18',choice,'-o','-']),count=1))
+    assert run('choice-poison',[args.tool,'rewrite',poisoned,choice_registry,
+        args.out/'choice-poison.bc']).strip()=='0'
+    gp_choice=args.out/'choice-gp.bc';gp_rewritten=args.out/'choice-gp-rewritten.bc'
+    run('choice-gp-prepare',[args.tool,'prepare',choice,gp_choice])
+    assert run('choice-gp-rewrite',[args.tool,'rewrite',gp_choice,choice_registry,gp_rewritten]).strip()=='1'
+    choice_driver=args.out/'choice-driver.c';choice_driver.write_text(r"""
+#include <stdio.h>
+typedef unsigned long long word;
+word entry_choice(word),read_sink(void);
+int main(void) {for(unsigned i=0;i<4096;i++){word x=(word)i*0x9e3779b97f4a7c15ULL;
+ word result=entry_choice(x),state=read_sink();
+ printf("%u %llu %llu\n",i,result,state);}return 0;}
+""")
+    outputs=[]
+    for label,caller,provider in [('original',choice,body),('candidate',rewritten_choice,choice_body),
+                                  ('gp-candidate',gp_rewritten,choice_body)]:
+        joined=args.out/('choice-'+label+'.bc');exe=args.out/('choice-'+label)
+        selected=args.out/('choice-'+label+'-caller.bc')
+        run('choice-select-'+label,['llvm-extract-18',r'--rglob=\.str.*','--func=entry_choice',caller,'-o',selected])
+        run('choice-link-'+label,['llvm-link-18',selected,provider,'-o',joined])
+        run('choice-exe-'+label,['clang-18','-O2','-no-pie','-static',choice_driver,joined,'-o',exe])
+        outputs.append(run('choice-run-'+label,[exe]))
+    assert outputs[0]==outputs[1]==outputs[2]
+    controls += 6
     result = dict(profiles=8, host_comparisons=8192, return_and_store_differences=0,
                   direct_sites=10, direct_host_comparisons=12288,
                   bulk_sites=10, bulk_repeat_changes=0, bulk_original_bodies_equal=True,
                   refusal_controls=controls, mismatch_controls=8,
-                  sized_prefix_exports=1,sized_prefix_refusals=5,KVM=False)
+                  sized_prefix_exports=1,sized_prefix_refusals=5,finite_format_comparisons=8192,KVM=False)
     (args.out / 'result.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
 

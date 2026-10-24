@@ -1,0 +1,14 @@
+{
+  "raw": "results/p-change-finite-formats-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "tool": "python3 -m runtime.native_variadic inventory/export --classification CLASSIFICATION",
+  "scope": "100 fixes;156 source cuts;same final types.so and image in both arms",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "native_registry": "results/p-change-finite-formats-20261024/export/native-set.def",
+  "matched_before": "results/p-change-finite-formats-20261024/before-final/replay",
+  "matched_after": "results/p-change-finite-formats-20261024/after-final/replay",
+  "image_sha256": "e89d7a9fea17251b797f51804b935e2b65b88782fc42790597fbf816647afe32",
+  "compiler": "retained LLVM18.1.3 ELF;-mcpu=v4;rebuilt types.so from frozen headers plus finite-format lowering",
+  "scratch": "/var/tmp/ebpfos-p/change-finite-formats-20261024",
+  "scratch_cap_bytes": 42949672960
+}

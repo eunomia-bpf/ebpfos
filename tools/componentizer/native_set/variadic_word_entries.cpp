@@ -232,11 +232,16 @@ int main(int argc, char **argv) {
           auto *callee = call->getCalledFunction();
           if (!callee || (!callee->hasFnAttribute("ebpfos.varargs") && !callee->isVarArg())) continue;
           auto words = recoverVariadicWords(*call, StringRef(argv[1]) == "inventory" ? 5 : 6);
+          auto append=[&](const VariadicWords &words,bool finite) {
           rows.push_back(json::Object{{"unit", path.filename().string()}, {"caller", function.getName().str()}, {"callee", callee->getName().str()},
               {"profile", words.profile}, {"fixed", words.fixed},
               {"dynamic_strings", words.dynamicStrings},
               {"arguments", unsigned(words.arguments.size())}, {"format", words.format}, {"reason", words.reason},
-              {"source", words.reason.empty() ? variadicWordSource(words) : ""}});
+              {"source", words.reason.empty() ? variadicWordSource(words) : ""},
+              {"finite_format_choice",finite}});
+          };
+          append(words,false);
+          for(auto &arm:finiteVariadicWords(words))append(arm,true);
         }
     };
     if (StringRef(argv[1]) == "inventory-module") inspect(argv[2]);
