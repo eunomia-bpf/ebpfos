@@ -350,10 +350,10 @@ int main(int argc, char **argv) {
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
   std::error_code ec = sys::fs::create_directories(Out);
   if (Prepare) {
-    if(!PreserveSourceBodies) {
-      unsigned count=ebpfos::specializeFiniteRecursion(*source);
-      errs()<<"FINITE_RECURSION_SPECIALIZATIONS calls="<<count<<'\n';
-    }
+    // Same-prototype control-flow simplification preserves the source ABI.
+    // Run it before scalar packets hide the literal recursive arguments.
+    unsigned count=ebpfos::specializeFiniteRecursion(*source);
+    errs()<<"FINITE_RECURSION_SPECIALIZATIONS calls="<<count<<'\n';
     x86_effects::analyzeCpuStorage(*source);
     errs()<<"SOURCE_CALLABLE_REGISTERS functions="
           <<ebpfos::retainSourceCallableRegisters(*source)<<'\n';
@@ -419,13 +419,16 @@ int main(int argc, char **argv) {
     // still need a separately compiled/verified provider at the import boundary.
     SmallVector<Function *, 16> bodies{&root};
     SmallPtrSet<Function *, 16> seen{&root};
-    if (DirectCallClosure)
-      for (size_t n = 0; n < bodies.size(); ++n) {
+    // A terminating recursion copy is part of this compiler product, not an
+    // unavailable Linux import. Keep its real body even for one-root units.
+    for (size_t n = 0; n < bodies.size(); ++n) {
         materializeBody(*bodies[n]);
         for (Instruction &instruction : instructions(*bodies[n]))
           if (auto *call = dyn_cast<CallBase>(&instruction))
             if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
-              if (!callee->isDeclaration() && !callee->isIntrinsic() && seen.insert(callee).second)
+              if (!callee->isDeclaration() && !callee->isIntrinsic() &&
+                  (DirectCallClosure || callee->hasFnAttribute(ebpfos::FiniteRecursionBody)) &&
+                  seen.insert(callee).second)
                 bodies.push_back(callee);
       }
     ValueToValueMapTy mapping; References references(*unit);

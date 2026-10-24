@@ -9,6 +9,7 @@
 #include <vector>
 
 namespace ebpfos {
+inline constexpr llvm::StringLiteral FiniteRecursionBody = "ebpfos.finite.recursion.body";
 // A recursive call with literal arguments can select a nonrecursive part of
 // the same source body. Clone and constant-fold that body, accepting the copy
 // only when its available call closure has no path back to the original.
@@ -97,6 +98,7 @@ inline unsigned specializeFiniteRecursion(llvm::Module &module) {
         revised->replaceLinkageName(MDString::get(module.getContext(),copy->getName()));
         rebaseDebugSubprogram(*copy,revised);normalizeDebugLinkage(*copy);
       }
+      if(copy)copy->addFnAttr(FiniteRecursionBody);
       copies.emplace(std::move(key),copy);
     }
     if(!copy)continue;
