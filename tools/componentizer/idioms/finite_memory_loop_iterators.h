@@ -7,6 +7,7 @@
 #include "source_call_field_writes.h"
 #include "../native_import_names.h"
 #include "affine_read_loop_states.h"
+#include "affine_read_loop_control.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/DIBuilder.h"
@@ -75,7 +76,7 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
     case Intrinsic::smin:case Intrinsic::smax:case Intrinsic::umin:case Intrinsic::umax:
     case Intrinsic::cttz:case Intrinsic::ctlz:case Intrinsic::ctpop:case Intrinsic::bswap:
     case Intrinsic::fshl:case Intrinsic::fshr:
-    case Intrinsic::bpf_passthrough:return true;
+    case Intrinsic::abs:case Intrinsic::bpf_passthrough:return true;
     default:return false;
     }
   };
@@ -170,8 +171,10 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
   active.insert(&owner);
   for (BasicBlock *block:loop.blocks())for (Instruction &instruction:*block)
     if (!inspect(instruction,arguments))return std::nullopt;
-  if(cells.empty())
+  if(cells.empty()) {
     if(auto period=affineReadLoopStateBits(loop))bits=std::min(bits,*period);
+    if(auto period=affineReadLoopControlBits(loop))bits=std::min(bits,*period);
+  }
   // With no writes, the carried state alone is complete. The same argument
   // applies to several integer or pointer PHIs, not just one modular counter.
   return bits ? std::optional<unsigned>(bits) : std::nullopt;
