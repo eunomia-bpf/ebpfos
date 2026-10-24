@@ -6,10 +6,12 @@ Per-export compatibility still uses source_effects.cpp's control-flow report.
 """
 import argparse
 import collections
+import contextlib
 import csv
 import fcntl
 import hashlib
 import inspect
+import io
 import json
 import os
 from pathlib import Path
@@ -18,7 +20,8 @@ import subprocess
 import tempfile
 
 FORMAT = 1
-MAX_CACHE_BYTES = 50_000_000_000
+MAX_CACHE_BYTES = 40_000_000_000
+DEFAULT_CACHE_BYTES = 12_000_000_000
 COLUMNS = ['kind', 'function', 'instruction', 'btf_id', 'type', 'field', 'offset', 'bytes',
            'minimum', 'maximum', 'value_kind', 'property', 'callee', 'operation',
            'source', 'read_promotion', 'detail']
@@ -55,15 +58,63 @@ def tsv(path):
         yield from csv.DictReader(stream, delimiter='\t')
 
 
-def install_cache(source, target, limit):
-    # Serialize only the short publication, never the source analysis. Refuse
-    # growth at capacity; saved result hardlinks remain independent of a cache.
+def make_room(directory, limit, replacing=None, extra=0):
+    """Called under budget.lock; remove oldest retained CSVs first."""
+    if not 0 < limit <= MAX_CACHE_BYTES or extra > limit:
+        raise ValueError('source-effects cache capacity exceeded; no compiler or verifier rejection')
+    entries = [(path.stat(), path) for path in directory.glob('*.csv') if path != replacing]
+    used = sum(stat.st_size for stat, _ in entries) + extra
+    for stat, path in sorted(entries, key=lambda item: (item[0].st_mtime_ns, item[1].name)):
+        if used <= limit:
+            break
+        path.unlink()
+        used -= stat.st_size
+
+
+def cached_image(target, limit):
+    """Return an open snapshot; later cache eviction cannot invalidate it."""
     with (target.parent / 'budget.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        used = sum(path.stat().st_size for path in target.parent.glob('*.csv') if path != target)
-        if used + source.stat().st_size > limit:
-            raise ValueError('source-effects cache capacity reached; no compiler or verifier rejection')
+        if not target.exists():
+            make_room(target.parent, limit)
+            return None
+        size = target.stat().st_size
+        if size > limit:
+            make_room(target.parent, limit)
+            raise ValueError('source-effects image exceeds cache capacity; no source analysis run')
+        make_room(target.parent, limit, replacing=target, extra=size)
+        os.utime(target, None)
+        return target.open('rb')
+
+
+def install_cache(source, target, limit):
+    # Only publication holds the lock. Open the complete inode before
+    # releasing it: another producer may immediately evict or replace its name.
+    with (target.parent / 'budget.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        make_room(target.parent, limit, replacing=target, extra=source.stat().st_size)
         os.replace(source, target)
+        os.utime(target, None)
+        return target.open('rb')
+
+
+def publish_image(snapshot, output):
+    """Copy a stable snapshot outside the cache without holding its lock."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=output.parent, prefix=output.name + '.', suffix='.tmp', delete=False) as stream:
+            temporary = Path(stream.name)
+            try:
+                os.fchmod(stream.fileno(), os.fstat(snapshot.fileno()).st_mode & 0o777)
+            except io.UnsupportedOperation:
+                pass  # In-memory diagnostic readers have no file mode.
+            snapshot.seek(0)
+            shutil.copyfileobj(snapshot, stream)
+        os.replace(temporary, output)
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
 
 
 def assemble(stage, destination):
@@ -107,7 +158,7 @@ def assemble(stage, destination):
 
 def summarize(image, output, frontier=None):
     counts, functions, protocols, hints, reads = collections.Counter(), set(), collections.Counter(), set(), []
-    with image.open() as stream:
+    with image.open() if isinstance(image, Path) else contextlib.nullcontext(image) as stream:
         for row in csv.DictReader(stream):
             counts[row['kind']] += 1
             if row['kind'] == 'function':
@@ -143,16 +194,22 @@ def summarize(image, output, frontier=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('input', 'btf', 'field-reader', 'protocol-reader', 'cache', 'output'):
+    for name in ('input', 'btf', 'field-reader', 'protocol-reader', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--cache', type=Path,
+                        default=Path(os.environ.get('EBPFOS_EFFECTS_CACHE', '/var/tmp/ebpfos-effects-cache')) / 'images')
     parser.add_argument('--summary', type=Path)
     parser.add_argument('--frontier', type=Path, help='retained verifier-stop CSV, for source associations only')
     parser.add_argument('--retain-work', type=Path, help='retain analyzer tables on a cache miss for migration checks')
-    parser.add_argument('--cache-bytes', type=int, default=MAX_CACHE_BYTES,
-                        help='maximum retained CSV bytes, at most 50 GB')
+    parser.add_argument('--cache-bytes', type=int, default=DEFAULT_CACHE_BYTES,
+                        help='maximum retained CSV bytes, at most 40 GB; default 12 GB leaves work space')
     args = parser.parse_args()
     if not 0 < args.cache_bytes <= MAX_CACHE_BYTES:
-        parser.error('--cache-bytes must be positive and at most 50000000000')
+        parser.error('--cache-bytes must be positive and at most 40000000000')
+    for name in ('output', 'summary'):
+        destination = getattr(args, name)
+        if destination and destination.resolve().is_relative_to(args.cache.resolve()):
+            parser.error('--' + name + ' must be outside the regenerable cache')
     # A content key catches the observed stale-header/tool problems without
     # trusting path names or file mtimes. The executable includes its headers.
     assembler = hashlib.sha256(inspect.getsource(assemble).encode()).hexdigest()
@@ -161,10 +218,9 @@ def main():
         protocol_reader=digest(args.protocol_reader),
         libraries=libraries([args.field_reader, args.protocol_reader])), sort_keys=True).encode()).hexdigest()
     args.cache.mkdir(parents=True, exist_ok=True)
-    if sum(path.stat().st_size for path in args.cache.glob('*.csv')) > args.cache_bytes:
-        raise ValueError('source-effects cache already exceeds its capacity; no source analysis run')
     cached = args.cache / (key + '.csv')
-    hit = cached.exists()
+    snapshot = cached_image(cached, args.cache_bytes)
+    hit = snapshot is not None
     if not hit:
         with tempfile.TemporaryDirectory(prefix=key + '-', dir=args.cache) as temporary:
             stage = Path(temporary)
@@ -186,16 +242,11 @@ def main():
                         shutil.copyfile(path, args.retain_work / path.name)
             # Readers see a complete CSV; concurrent identical producers do
             # not expose a truncated cache file or need to wait on one another.
-            install_cache(assembled, cached, args.cache_bytes)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    if args.output.absolute() != cached.absolute():
-        temporary = args.output.with_name(args.output.name + '.' + str(os.getpid()) + '.tmp')
-        try:
-            os.link(cached, temporary)
-        except OSError:
-            shutil.copyfile(cached, temporary)
-        os.replace(temporary, args.output)
-    counts = summarize(cached, args.summary, args.frontier) if args.summary else {}
+            snapshot = install_cache(assembled, cached, args.cache_bytes)
+    with snapshot:
+        publish_image(snapshot, args.output)
+        snapshot.seek(0)
+        counts = summarize(io.TextIOWrapper(snapshot, encoding='utf-8', newline=''), args.summary, args.frontier) if args.summary else {}
     print(json.dumps(dict(cache_hit=hit, image_csv=str(cached.resolve()), **counts)))
 
 

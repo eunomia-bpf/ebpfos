@@ -1,0 +1,33 @@
+{
+  "raw": "results/u-effects-cache-20261024",
+  "image_summary": "results/u-protocol-uses-20261024/hint-summary.csv",
+  "image_summary_scope": "retained 20,965-function image and verifier frontier; cache policy only; no new image analysis or verifier/link run",
+  "suites": [
+    {"name": "shared_image_and_cache", "path": "results/u-effects-cache-20261024/controls-finished/controls.csv", "format": "passed", "expected": 37},
+    {"name": "every_recorded_writer", "path": "results/u-effects-cache-20261024/hints/controls.csv", "format": "passed", "expected": 40}
+  ],
+  "identical_outputs": [
+    {"name": "fixture_source_csv", "old": "results/u-effects-cache-20261024/before-effects.csv", "new": "results/u-effects-cache-20261024/controls-finished/effects.csv"},
+    {"name": "fixture_summary", "old": "results/u-effects-cache-20261024/before-summary.csv", "new": "results/u-effects-cache-20261024/controls-finished/summary.csv"},
+    {"name": "every_writer_control_outcomes", "old": "results/u-local-effects-20261024/hints/controls.csv", "new": "results/u-effects-cache-20261024/hints/controls.csv"},
+    {"name": "every_writer_atomic-add-checks.csv", "old": "results/u-local-effects-20261024/hints/atomic-add-checks.csv", "new": "results/u-effects-cache-20261024/hints/atomic-add-checks.csv"},
+    {"name": "every_writer_bad-initializer-checks.csv", "old": "results/u-local-effects-20261024/hints/bad-initializer-checks.csv", "new": "results/u-effects-cache-20261024/hints/bad-initializer-checks.csv"},
+    {"name": "every_writer_bad-second-writer-checks.csv", "old": "results/u-local-effects-20261024/hints/bad-second-writer-checks.csv", "new": "results/u-effects-cache-20261024/hints/bad-second-writer-checks.csv"},
+    {"name": "every_writer_bulk-checks.csv", "old": "results/u-local-effects-20261024/hints/bulk-checks.csv", "new": "results/u-effects-cache-20261024/hints/bulk-checks.csv"},
+    {"name": "every_writer_bulk-copy-checks.csv", "old": "results/u-local-effects-20261024/hints/bulk-copy-checks.csv", "new": "results/u-effects-cache-20261024/hints/bulk-copy-checks.csv"},
+    {"name": "every_writer_compare-exchange-checks.csv", "old": "results/u-local-effects-20261024/hints/compare-exchange-checks.csv", "new": "results/u-effects-cache-20261024/hints/compare-exchange-checks.csv"},
+    {"name": "every_writer_duplicate-assembly-checks.csv", "old": "results/u-local-effects-20261024/hints/duplicate-assembly-checks.csv", "new": "results/u-effects-cache-20261024/hints/duplicate-assembly-checks.csv"},
+    {"name": "every_writer_missing-width-checks.csv", "old": "results/u-local-effects-20261024/hints/missing-width-checks.csv", "new": "results/u-effects-cache-20261024/hints/missing-width-checks.csv"},
+    {"name": "every_writer_narrow-checks.csv", "old": "results/u-local-effects-20261024/hints/narrow-checks.csv", "new": "results/u-effects-cache-20261024/hints/narrow-checks.csv"},
+    {"name": "every_writer_null-checks.csv", "old": "results/u-local-effects-20261024/hints/null-checks.csv", "new": "results/u-effects-cache-20261024/hints/null-checks.csv"},
+    {"name": "every_writer_opaque-writer-checks.csv", "old": "results/u-local-effects-20261024/hints/opaque-writer-checks.csv", "new": "results/u-effects-cache-20261024/hints/opaque-writer-checks.csv"},
+    {"name": "every_writer_original-checks.csv", "old": "results/u-local-effects-20261024/hints/original-checks.csv", "new": "results/u-effects-cache-20261024/hints/original-checks.csv"},
+    {"name": "every_writer_partial-write-checks.csv", "old": "results/u-local-effects-20261024/hints/partial-write-checks.csv", "new": "results/u-effects-cache-20261024/hints/partial-write-checks.csv"},
+    {"name": "every_writer_pointer-checks.csv", "old": "results/u-local-effects-20261024/hints/pointer-checks.csv", "new": "results/u-effects-cache-20261024/hints/pointer-checks.csv"},
+    {"name": "every_writer_second-writer-checks.csv", "old": "results/u-local-effects-20261024/hints/second-writer-checks.csv", "new": "results/u-effects-cache-20261024/hints/second-writer-checks.csv"},
+    {"name": "every_writer_unknown-value-checks.csv", "old": "results/u-local-effects-20261024/hints/unknown-value-checks.csv", "new": "results/u-effects-cache-20261024/hints/unknown-value-checks.csv"}
+  ],
+  "reuse": [
+    {"source": "experiments/u-imports/shared-effects-20261024/config.json", "status": "prior private-analysis consolidation and four retired scripts unchanged; no new retirement"}
+  ]
+}
