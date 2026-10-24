@@ -89,8 +89,8 @@ conditional; XADD's delta and return are not its new word. Known destinations
 retain phase/value obligations, while unsupported spans stay unresolved.
 The [fixed byte-effect controls](../../experiments/u-imports/byte-effects-20261024/analysis.md)
 retain both copy endpoints, exact extent, fill expression, alignment and volatility.
-Only spans inside resolved source objects compare; unions, loaded pointers and
-variable extents remain unknown. Equality supplies no field-read or lifetime fact.
+Only spans inside resolved source objects compare; at that step, unions, loaded
+pointers and variable extents remained unknown. Equality supplies no field-read or lifetime fact.
 The [storage-wrapper correction](../../experiments/u-imports/byte-storage-20261024/analysis.md)
 follows typedefs and qualifiers for their represented object's extent; their own
 debug size can be zero. The full declared type still participates in comparison.
@@ -114,6 +114,13 @@ requires one complete source declaration and a matching fixed allocation size.
 Every local byte or scalar access must fit it; fragments, ambiguous bindings,
 unions and variable extents still refuse. Recording the complete local access
 and copy graph supplies no field-read, stored-pointer lifetime or loop-bound fact.
+
+The [loaded-record comparison](../../experiments/u-imports/loaded-effects-20261024/analysis.md)
+follows only whole pointer cells identified by the owning source declaration and
+compares each accessed pointee's complete layout separately. Otherwise an unused
+field's name or signedness can change while the recorded IR effects stay equal.
+Pointer merges, erased addresses, arrays and overlapping members remain unresolved;
+the declared pointee extent supplies no live allocation, NULL or lifetime proof.
 The [stack-writer census](../../experiments/u-imports/stack-effects-20261024/analysis.md) retains named constructor writes after matching the local declaration, physical allocation and native BTF. A cast to another record layout still names the declared object’s fields. Each recovered store keeps its construction phase and the old unknown writer; source observations add no compiler write authority. Recheck the same old proposals before regenerating bounds, so newly observed values cannot hide earlier counterexamples behind wider proposals. The [bulk-write follow-up](../../experiments/u-imports/bulk-stack-effects-20261024/analysis.md) adds 7,371 writes with the same obligations and newly refutes three non-NULL proposals; zero-filled local pointers are writers even when the later shared copy remains unresolved.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.

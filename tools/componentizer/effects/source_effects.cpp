@@ -94,8 +94,8 @@ static std::string sourceType(DIType *type, SmallPtrSetImpl<DIType *> &active) {
 }
 
 
-// Pointer fields describe an address, not the storage of every object reachable
-// from it. Shared mode refuses dereferences through loaded pointers below.
+// Pointer fields describe an address, not every reachable object's layout.
+// Shared mode separately records any source pointee layout actually accessed.
 static std::string sharedType(DIType *type, SmallPtrSetImpl<DIType *> &active,
                               bool followPointer = true) {
   if (!type) return "void";
@@ -110,7 +110,7 @@ static std::string sharedType(DIType *type, SmallPtrSetImpl<DIType *> &active,
     auto *base = derived->getBaseType();
     if (derived->getTag() == dwarf::DW_TAG_pointer_type && !followPointer) {
       // Preserve qualifiers and nominal pointee identity, including forward
-      // declarations. No memory access may follow this opaque pointer field.
+      // declarations. A memory access must separately resolve its source layout.
       key += "(pointee";
       while (base) {
         key += ":" + std::to_string(base->getTag()) + ":" + base->getName().str();
@@ -179,6 +179,7 @@ struct Reader {
   DenseMap<const BasicBlock *, unsigned> blocks;
   DenseMap<const Instruction *, unsigned> positions;
   SmallPtrSet<const Value *, 32> resolving;
+  std::map<std::string, std::string> loadedStorage;
 
   explicit Reader(Module &m) : module(m) {}
 
@@ -212,6 +213,82 @@ struct Reader {
     return *types.begin();
   }
 
+  // Match one whole declared pointer cell. A cast/GEP layout cannot substitute
+  // for the declaration of its owning object. Arrays, unions and overlapping
+  // members need their own source model and remain unresolved here.
+  DIDerivedType *pointerField(DIType *type, uint64_t offset, uint64_t width,
+                              SmallPtrSetImpl<DIType *> &active) {
+    type = storageType(type);
+    if (!type || type->isForwardDecl() || !type->getSizeInBits() ||
+        offset > type->getSizeInBits() || width > type->getSizeInBits() - offset ||
+        !active.insert(type).second) return nullptr;
+    DIDerivedType *result = nullptr;
+    if (auto *pointer = dyn_cast<DIDerivedType>(type);
+        pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type) {
+      if (!offset && width == pointer->getSizeInBits() &&
+          !pointer->getDWARFAddressSpace().value_or(0) && pointer->getAnnotations().empty()) result = pointer;
+    } else if (auto *record = dyn_cast<DICompositeType>(type);
+               record && record->getTag() == dwarf::DW_TAG_structure_type &&
+               record->getAnnotations().empty()) {
+      unsigned overlaps = 0;
+      for (auto *element : record->getElements()) {
+        auto *member = dyn_cast<DIDerivedType>(element);
+        if (!member || member->getTag() != dwarf::DW_TAG_member) continue;
+        auto *field = storageType(member->getBaseType());
+        uint64_t start = member->getOffsetInBits(), size = member->getSizeInBits();
+        if (!size && field) size = field->getSizeInBits();
+        if (start > type->getSizeInBits() || size > type->getSizeInBits() - start) {
+          result = nullptr;overlaps = 2;break;
+        }
+        if (start >= offset + width || start + size <= offset) continue;
+        ++overlaps;
+        if (member->isBitField() || !member->getAnnotations().empty() || offset < start ||
+            width > size || offset - start > size - width) continue;
+        result = pointerField(member->getBaseType(), offset - start, width, active);
+      }
+      if (overlaps != 1) result = nullptr;
+    }
+    active.erase(type);
+    return result;
+  }
+
+  // Resolve only acyclic loads from exact source pointer fields. This describes
+  // effects; it proves neither a live/non-NULL pointer nor permission to access it.
+  DIType *loadedRecord(const LoadInst &load, SmallPtrSetImpl<const LoadInst *> &active) {
+    if (!load.getType()->isPointerTy() || load.getType()->getPointerAddressSpace() ||
+        load.getPointerAddressSpace() || !active.insert(&load).second) return nullptr;
+    int64_t offset = 0;
+    const Value *base = GetPointerBaseWithConstantOffset(load.getPointerOperand(), offset, module.getDataLayout());
+    DIType *object = nullptr;
+    if (auto *argument = dyn_cast<Argument>(base)) {
+      auto *debug = argument->getParent()->getSubprogram();
+      if (debug && debug->getType() && debug->getType()->getTypeArray().size() > argument->getArgNo() + 1) {
+        auto *pointer = dyn_cast_or_null<DIDerivedType>(storageType(debug->getType()->getTypeArray()[argument->getArgNo() + 1]));
+        if (pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type) object = pointer->getBaseType();
+      }
+    } else if (auto *global = dyn_cast<GlobalVariable>(base)) {
+      SmallVector<DIGlobalVariableExpression *, 1> debug;
+      global->getDebugInfo(debug);
+      if (debug.size() == 1 && !debug[0]->getExpression()->getNumElements())
+        object = debug[0]->getVariable()->getType();
+    } else if (auto *allocation = dyn_cast<AllocaInst>(base)) object = localStorage(*allocation);
+    else if (auto *previous = dyn_cast<LoadInst>(base)) object = loadedRecord(*previous, active);
+    DIType *result = nullptr;
+    if (object && offset >= 0 && uint64_t(offset) <= UINT64_MAX / 8) {
+      SmallPtrSet<DIType *, 16> path;
+      auto *field = pointerField(object, uint64_t(offset) * 8,
+          module.getDataLayout().getTypeStoreSizeInBits(load.getType()).getFixedValue(), path);
+      auto *pointee = field ? storageType(field->getBaseType()) : nullptr;
+      if (pointee && pointee->getTag() == dwarf::DW_TAG_structure_type && !pointee->isForwardDecl() &&
+          pointee->getSizeInBits() && cast<DICompositeType>(pointee)->getAnnotations().empty()) {
+        SmallPtrSet<DIType *, 16> types;
+        if (!StringRef(sharedType(field->getBaseType(), types)).contains("unresolved")) result = field->getBaseType();
+      }
+    }
+    active.erase(&load);
+    return result;
+  }
+
   void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false) {
     if (!SharedState) return;
     int64_t offset = 0;
@@ -233,6 +310,14 @@ struct Reader {
       // The source object and fixed allocation must cover every local access,
       // including scalar accesses. This supplies no shared-object permission.
       bounded = true;
+    } else if (auto *load = dyn_cast<LoadInst>(base)) {
+      SmallPtrSet<const LoadInst *, 16> active;
+      type = loadedRecord(*load, active);
+      if (!type) { unknown("unresolved_shared_memory_base");return; }
+      bounded = true;
+      SmallPtrSet<DIType *, 16> types;
+      std::string function = load->getFunction()->getName() == Root ? "$entry" : load->getFunction()->getName().str();
+      loadedStorage[function + ":" + value(load)] = sharedType(type, types);
     } else {
       unknown("unresolved_shared_memory_base");return;
     }
@@ -782,12 +867,18 @@ struct Reader {
       bodies[SharedState && entry.first == function.getName() ? "$entry" : entry.first] = std::move(entry.second);
     json::Array unresolved;
     for (const auto &error : errors) unresolved.push_back(error);
-    return json::Object{{"format", 1}, {"function", SharedState ? StringRef("$entry") : function.getName()},
+    json::Object result{{"format", 1}, {"function", SharedState ? StringRef("$entry") : function.getName()},
         {"comparison", SharedState ? "shared-state" : "complete-source"},
         {"primitive_contracts", LinuxPrimitives ? "stock-linux" : "none"},
         {"target", module.getTargetTriple()}, {"data_layout", module.getDataLayoutStr()},
         {"complete", errors.empty()}, {"unresolved", std::move(unresolved)},
         {"definitions", std::move(bodies)}};
+    if (!loadedStorage.empty()) {
+      json::Object layouts;
+      for (auto &entry : loadedStorage) layouts[entry.first] = entry.second;
+      result["loaded_record_storage"] = std::move(layouts);
+    }
+    return result;
   }
 };
 

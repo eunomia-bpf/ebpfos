@@ -316,9 +316,10 @@ def main():
                           detail='only unresolved_shared_byte_extent may disappear; remaining unknowns retained'),
                      dict(kind='migration', item='reclassified_missing_storage', count=reclassified,
                           detail='wrapper resolves to absent storage; still unresolved and refused')])
-    if config.get('source_storage_migration'):
-        record = config['source_storage_migration']
+    if config.get('source_storage_migration') or config.get('loaded_storage_migration'):
+        record = config.get('loaded_storage_migration') or config['source_storage_migration']
         removed, added, complete = collections.Counter(), collections.Counter(), collections.Counter()
+        layouts = versions = retained = 0
         with Path(record['pairs']).open() as stream:
             pairs = list(csv.DictReader(stream))
         for pair in pairs:
@@ -330,6 +331,20 @@ def main():
                     effects.append(effect)
                     complete[side] += bool(effect['complete'])
                 before_effect, after_effect = effects
+                if config.get('loaded_storage_migration'):
+                    before_shape, after_shape = [dict(effect) for effect in effects]
+                    for shape in (before_shape, after_shape):
+                        shape.pop('complete')
+                        shape.pop('unresolved')
+                    assert 'loaded_record_storage' not in before_shape
+                    storage = after_shape.pop('loaded_record_storage', {})
+                    assert before_shape == after_shape, ('existing source effects changed', pair['index'], version)
+                    assert set(before_effect['unresolved']) - set(after_effect['unresolved']) <= {'unresolved_shared_memory_base'}
+                    assert set(after_effect['unresolved']) - set(before_effect['unresolved']) <= {
+                        'unresolved_shared_byte_extent', 'union_or_negative_storage_access'}
+                    retained += 1
+                    layouts += len(storage)
+                    versions += bool(storage)
                 removed.update(set(before_effect['unresolved']) - set(after_effect['unresolved']))
                 added.update(set(after_effect['unresolved']) - set(before_effect['unresolved']))
         rows.extend(dict(kind='source_storage_migration', item=side + '_complete_version_reports', count=count)
@@ -340,6 +355,11 @@ def main():
         rows.extend(dict(kind='source_error_added', item=reason, count=count,
                          detail='explicit unresolved local source, union or extent obligation')
                     for reason, count in sorted(added.items()))
+        if config.get('loaded_storage_migration'):
+            rows.extend(dict(kind='loaded_storage_migration', item=name, count=count) for name, count in [
+                ('unchanged_source_version_events_and_signatures', retained),
+                ('source_versions_with_loaded_record_layouts', versions),
+                ('loaded_record_layout_bindings', layouts)])
     for record in config.get('identical_outputs', []):
         assert same(Path(record['old']), Path(record['new'])), record['name']
         rows.append(dict(kind='migration', item=record['name'], count=1,

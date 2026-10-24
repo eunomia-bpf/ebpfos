@@ -28,7 +28,7 @@ def main():
  'wide-enumerator':(SOURCE.replace('DONE=7','DONE=0x100000000ULL'),False,True),
  'changed-store':(SOURCE.replace('s->value=n','s->value=31'),False,True),
  'changed-field':(SOURCE.replace('s->value=n','s->phase=n'),False,True),
- 'loaded-pointer':(SOURCE.replace('unsigned value;','unsigned value; struct state *next;').replace('s->value=n','s->next->value=n'),False,False),
+ 'loaded-pointer':(SOURCE.replace('unsigned value;','unsigned value; struct state *next;').replace('s->value=n','s->next->value=n'),False,True),
  'opaque-call':(SOURCE.replace('s->value=n','extern void opaque(void); opaque(); s->value=n'),False,False),
  }
  reports={};rows=[]
