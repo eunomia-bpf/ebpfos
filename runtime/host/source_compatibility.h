@@ -31,7 +31,36 @@ public:
   return object && object->getInteger("format")==1 && object->getBoolean("complete").value_or(false) &&
    object->getString("comparison")=="shared-state" && object->getString("function")=="$entry";
  }
- void baseline(Member member){resident[member.function].push_back({std::move(member.effects),{}});}
+ void baseline(Member member){
+  auto &entries=resident[member.function];
+  if(!entries.empty()){
+   auto &old=entries.front().effects;
+   if(old!=member.effects &&
+      (!ebpfos::effects::compare(old,member.effects).getBoolean("allowed").value_or(false) ||
+       !ebpfos::effects::compare(member.effects,old).getBoolean("allowed").value_or(false)))
+    throw std::runtime_error("running global source contract differs");
+   return;
+  }
+  entries.push_back({std::move(member.effects),{}});
+ }
+ llvm::json::Value snapshot()const{
+  llvm::json::Array rows;
+  for(auto &function:resident)for(auto &entry:function.second)
+   rows.push_back(llvm::json::Object{{"function",function.first},{"owner",entry.owner},{"effects",entry.effects}});
+  return rows;
+ }
+ void restore(const llvm::json::Value &value){
+  auto *rows=value.getAsArray();if(!rows)throw std::runtime_error("invalid source registry contracts");
+  decltype(resident) restored;
+  for(auto &row:*rows){auto *entry=row.getAsObject();
+   if(!entry || !entry->getString("function") || !entry->getString("owner") || !entry->get("effects"))
+    throw std::runtime_error("invalid source registry contract");
+   auto name=entry->getString("function")->str(),owner=entry->getString("owner")->str();
+   if(restored[name].empty()&&!owner.empty())throw std::runtime_error("source registry lost global contract");
+   restored[name].push_back({*entry->get("effects"),owner});
+  }
+  resident=std::move(restored);
+ }
  int check(const std::vector<Member> &members,std::string &reason,unsigned &compared,Domain domain=Domain::Function)const{
   compared=0;std::set<std::string> functions;bool narrowed=false,extended=false;
   if(members.empty()){reason="empty_batch";return -EINVAL;}

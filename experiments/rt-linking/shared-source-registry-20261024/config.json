@@ -1,0 +1,13 @@
+{
+  "command": "python3 tools/rt.py object-link --mode native-comparison --plan overlap-0.json --followup-plan overlap-1.json --followup-plan overlap-2.json --sdk SDK --libbpf LIBBPF --image IMAGE --effects-reader READER --work WORK --out OUT --file native-workload=WORKLOAD --file rt_file_versions.ko=MODULE",
+  "plans": "retained raw input-overlap-{0,1,2}.json.gz; same source-built module and actual Linux IR as source-contract-retirement-20261024",
+  "kernel": "6aa9c6b585c978e4110d4b7b2010947a51b036a7",
+  "registry": "/run/rt-object-contracts",
+  "raw": "results/rt-shared-contracts-20261024-01",
+  "native": "native-current",
+  "verified_regression": "mixed-current",
+  "controls": "controls-final; 11 original + 7 shared registry controls",
+  "report": "python3 -m runtime.measurement RAW RAW/controls-final results/rt-file-direct-fault-20261024-01 --kind shared-sources --out OUT",
+  "scratch_cap_gib": 40,
+  "scope": "trusted object-linker controllers in one runtime mount namespace; unchanged source-effects checker"
+}

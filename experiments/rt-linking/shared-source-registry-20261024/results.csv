@@ -1,0 +1,18 @@
+metric,value,unit,scope
+independent_controllers,4,processes,one overlapping pair and two later controllers in the same KVM boot
+initial_source_comparisons,1,versions,one global baseline; live code contracts survive controller exit
+overlapping_source_comparisons,2,versions,one global baseline; live code contracts survive controller exit
+after_controller_exit_source_comparisons,3,versions,one global baseline; live code contracts survive controller exit
+after_module_unload_source_comparisons,1,versions,one global baseline; live code contracts survive controller exit
+retired_source_contracts,3,contracts,original module BTF ID absent after ordinary successful module unload
+distinct_same_named_owners,2,owners,two independent controllers use the name same without overwriting leases
+incompatible_shared_write_refusals,2,batches,real null_lseek source changes file.f_pos from 0 to 17; zero publication
+unload_with_held_object,-11,errno,kernel module lease remains owned by the opened file
+native_file_calls,14300000,calls,actual null_lseek; held private return7 and independent same-source return0
+overlapping_timing_intervals,1,observations,second controller file-call interval lies inside the held version interval; no speed claim
+registry_controls,18,controls,"source-derived ranges, independent-process conflicts, 16 concurrent publications, owner death and corrupt state"
+concurrent_host_publications,16,publications,all contracts and leases survive serialized check/publication; host control only
+dead_lock_owner_recoveries,1,recoveries,"standard robust process-shared mutex; host control, not kernel-code rollback"
+verified_mixed_regression_calls,8800022,calls,"new KVM; native global update, two verified private versions and independent fault rollback"
+verified_regression_supervisor_revocations,0,calls,faulting file revokes in its changed body; healthy peer and global update persist
+changed_kernel_code,0,changes,same 6aa9c6b58 image; CONFIG_FILE_LOCKING disabled; robust mutex uses existing futex support

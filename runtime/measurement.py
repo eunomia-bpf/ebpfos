@@ -751,7 +751,7 @@ def report_source_retirement(verified,native,controls,prior,out):
    if command['op']=='close_view':closed.add(active.pop(command['name']))
    if label=='native' and command.get('argv',[None,None])[1:2]==['unload'] and not reply['errno']:unloaded+=1
    for lease in reply['retired_source_views']:
-    owner=lease['owner'];assert owner in closed and owner not in retired and lease['contracts']==1 and lease['code_kind']==kind
+    owner=lease['owner'];assert owner.rsplit(':',1)[-1] in closed and owner not in retired and lease['contracts']==1 and lease['code_kind']==kind
     if label=='native':assert unloaded>0
     retired.add(owner)
   assert len(retired)==3
@@ -834,10 +834,11 @@ def report_global_file(raw,protected,out):
 
 def report_mixed_file_rollback(raw,prior,out):
  """A private guard fault preserves the global entry and a co-running view."""
- admission=report_object_link(raw/'run',out);assert admission['verified_publications']==2 and admission['refused_batches']==0
- boot=raw/'run/object-link'
+ run=raw/'run' if (raw/'run').exists() else raw
+ admission=report_object_link(run,out);assert admission['verified_publications']==2 and admission['refused_batches']==0
+ boot=run/'object-link'
  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
- commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ commands=[json.loads(line) for line in gzip.decompress((run/'prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
  assert all(c['op']!='revoke' for c in commands) and not any(r.get('binding_revoked') for r in replies)
  private={r['name']:r for r in replies if r['op']=='prepare'};assert [private[n]['compared_versions'] for n in ['fault','peer']]==[1,2]
  records=[]
@@ -889,6 +890,59 @@ def report_mixed_file_rollback(raw,prior,out):
  add('total_file_calls',total,'calls','actual seek/write counts, including post-write seek observations')
  table(out,'results',records,['metric','value','unit','scope','seek_result','seek_after','write_result','write_errno','elapsed_ns'])
  return dict(file_calls=total,private_verified=2,global_native=1,peer_writes=3500000,fault_ns=int(fault['end_ns'])-int(fault['begin_ns']),supervisor_revocations=0)
+
+def report_shared_sources(raw,controls,prior,out):
+ """Independent object controllers share contracts until code disappears."""
+ boot=raw/'native-current/object-link';records=[]
+ def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ def read(path):return json.loads(gzip.decompress(path.read_bytes()))
+ sessions=[]
+ for folder in ['', 'concurrent/', 'session-1/', 'session-2/']:
+  if folder!='concurrent/':assert int(gzip.decompress((boot/(folder+'controller.rc.gz')).read_bytes()))==0
+  sessions.append([json.loads(line) for line in gzip.decompress((boot/(folder+'object-session.jsonl.gz')).read_bytes()).decode().splitlines()])
+  assert all(r['errno']==(-91 if r.get('name')=='bad' else 0) for r in sessions[-1])
+ accepted=[[r for r in session if r['op']=='prepare' and not r['errno']] for session in sessions]
+ assert all(len(r)==1 for r in accepted)
+ assert [r[0]['compared_versions'] for r in accepted]==[1,2,3,1]
+ assert all(not r[0]['replacement_verified'] and r[0]['kernel_publications']==1 for r in accepted)
+ for session in sessions[1:3]:
+  bad=[r for r in session if r['op']=='prepare' and r['errno']];assert len(bad)==1 and bad[0]['errno']==-91 and bad[0]['kernel_publications']==0
+ retired=[entry for reply in sessions[-1] for entry in reply['retired_source_views']]
+ assert len(retired)==3 and len({r['owner'] for r in retired})==3
+ assert all(r['contracts']==1 and r['code_kind']=='module_btf' for r in retired)
+ for index,count in [(1,2),(2,3)]:
+  state=read(boot/('registry-before-'+str(index)+'.json.gz'))
+  assert len(state['leases'])==count and len(state['contracts'])==count+1
+  assert sum(not r['owner'] for r in state['contracts'])==1
+  assert len({r['owner'] for r in state['leases']})==count
+ samples={name:rows(boot/(name+'.csv.gz')) for name in ['held','concurrent/second','second','third']};calls=0
+ for name,values in samples.items():
+  expected=7 if name in ['held','third'] else 0
+  assert len(values)==(80 if name=='held' else 21)
+  assert all(int(r['sample'])==i and int(r['version'])==expected and r['errors']=='0' and int(r['end_ns'])>int(r['begin_ns']) and r['calls']=='100000' for i,r in enumerate(values))
+  calls+=sum(int(r['calls']) for r in values)
+ assert int(samples['held'][0]['begin_ns'])<int(samples['concurrent/second'][0]['begin_ns'])<int(samples['concurrent/second'][-1]['end_ns'])<int(samples['held'][-1]['end_ns'])
+ assert rows(boot/'pinned.csv.gz')[0]['module_error']=='-11'
+ for name in ['unload-original','unload-third']:assert rows(boot/(name+'.csv.gz'))[0]['module_error']=='0'
+ tests=list(csv.DictReader((controls/'results.csv').open()));shared=list(csv.DictReader((controls/'shared-results.csv').open()))
+ assert len(tests)==11 and len(shared)==7 and all(r['passed']=='1' for r in tests+shared)
+ add('independent_controllers',4,'processes','one overlapping pair and two later controllers in the same KVM boot')
+ for name,count in zip(['initial','overlapping','after_controller_exit','after_module_unload'],[1,2,3,1]):add(name+'_source_comparisons',count,'versions','one global baseline; live code contracts survive controller exit')
+ add('retired_source_contracts',3,'contracts','original module BTF ID absent after ordinary successful module unload')
+ add('distinct_same_named_owners',2,'owners','two independent controllers use the name same without overwriting leases')
+ add('incompatible_shared_write_refusals',2,'batches','real null_lseek source changes file.f_pos from 0 to 17; zero publication')
+ add('unload_with_held_object',-11,'errno','kernel module lease remains owned by the opened file')
+ add('native_file_calls',calls,'calls','actual null_lseek; held private return7 and independent same-source return0')
+ add('overlapping_timing_intervals',1,'observations','second controller file-call interval lies inside the held version interval; no speed claim')
+ add('registry_controls',len(tests)+len(shared),'controls','source-derived ranges, independent-process conflicts, 16 concurrent publications, owner death and corrupt state')
+ add('concurrent_host_publications',16,'publications','all contracts and leases survive serialized check/publication; host control only')
+ add('dead_lock_owner_recoveries',1,'recoveries','standard robust process-shared mutex; host control, not kernel-code rollback')
+ regression=report_mixed_file_rollback(raw/'mixed-current',prior,raw/'mixed-measurement')
+ add('verified_mixed_regression_calls',regression['file_calls'],'calls','new KVM; native global update, two verified private versions and independent fault rollback')
+ add('verified_regression_supervisor_revocations',regression['supervisor_revocations'],'calls','faulting file revokes in its changed body; healthy peer and global update persist')
+ add('changed_kernel_code',0,'changes','same 6aa9c6b58 image; CONFIG_FILE_LOCKING disabled; robust mutex uses existing futex support')
+ table(out,'results',records,['metric','value','unit','scope'])
+ return dict(controllers=4,native_calls=calls,verified_regression_calls=regression['file_calls'],controls=18)
 
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
@@ -1150,7 +1204,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='shared-sources':
+  if len(a.raw)!=3:p.error('shared-sources requires cross-controller KVM root, registry controls and retained direct-rejection root')
+  print(json.dumps(report_shared_sources(*a.raw,a.out)));return
  if a.kind=='mixed-file-rollback':
   if len(a.raw)!=2:p.error('mixed-file-rollback requires execution and retained direct-rejection root')
   print(json.dumps(report_mixed_file_rollback(*a.raw,a.out)));return

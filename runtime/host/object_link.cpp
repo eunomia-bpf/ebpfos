@@ -22,6 +22,7 @@
 #include "../../experiments/rt-live/workload_processes.h"
 #include "workload.h"
 #include "source_compatibility.h"
+#include "source_registry.h"
 #include "native_btf.h"
 #include "../include/object_views.h"
 #include "native_policy.h"
@@ -114,7 +115,7 @@ int main(int argc,char **argv){
   for(unsigned id=1;id<btf__type_cnt(types);++id){auto *type=btf__type_by_id(types,id);if(btf_kind(type)==BTF_KIND_FUNC)ids[btf__name_by_offset(types,type->name_off)].push_back(id);}
   auto function_id=[&](const std::string &name){if(ids[name].size()!=1)throw std::runtime_error("missing or ambiguous native function: "+name);return ids[name][0];};
   std::map<std::string,int> views;std::map<std::string,std::unique_ptr<ObjectJob>> jobs;
-  struct SourceLease {std::string owner,name,kind;std::set<unsigned> ids;};
+  using SourceLease=RtSourceLease;
   std::map<std::string,SourceLease> view_code;
   std::vector<SourceLease> source_leases;
   auto alive=[](const SourceLease &lease){
@@ -141,14 +142,19 @@ int main(int argc,char **argv){
    std::map<std::string,std::unique_ptr<ObjectJob>> &jobs;std::vector<int> &leases;ObjectPolicy &policy;
    ~Cleanup(){policy.select(-1);for(auto &job:jobs)job.second->finish();for(int fd:leases)close(fd);}
   } cleanup{jobs,leases,policy};
+  const std::string output_path=getenv("RT_OBJECT_OUTPUT")?getenv("RT_OBJECT_OUTPUT"):"/output";
+  const auto session_owner=std::to_string(getpid())+":"+std::to_string(now_ns())+":";
   std::ifstream input(argv[2]);if(!input)throw std::runtime_error("open object session");
-  std::ofstream output("/output/object-session.jsonl");std::string line;unsigned index=0;
+  std::ofstream output(output_path+"/object-session.jsonl");if(!output)throw std::runtime_error("open session output");std::string line;unsigned index=0;
   while(std::getline(input,line)){
    if(line.empty())continue;++index;
    auto parsed=llvm::json::parse(line);if(!parsed){llvm::consumeError(parsed.takeError());throw std::runtime_error("invalid session JSON");}
    auto *command=parsed->getAsObject();if(!command)throw std::runtime_error("session command is not an object");
    auto op=string(*command,"op");llvm::json::Object result{{"step",index},{"op",op},{"errno",0}};
-   auto retired=collect_sources();
+   RtSharedSourceRegistry shared;shared.load(compatibility,source_leases);
+   auto retired=collect_sources();shared.save(compatibility,source_leases);
+   const bool publication=op=="baseline"||op=="prepare"||op=="prepare_global";
+   if(!publication)shared.unlock();
    int error=0;
    if(op=="baseline"){
     auto name=string(*command,"function");compatibility.baseline({name,RtSourceCompatibility::read(string(*command,"effects"))});
@@ -212,12 +218,12 @@ int main(int argc,char **argv){
       if(!member->get("program"))bpf_program__set_type(program,BPF_PROG_TYPE_SOCKET_FILTER);
       bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
       error=bpf_object__load(object);
-      std::ofstream("/output/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<log.data();
+      std::ofstream(output_path+"/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<log.data();
       if(error){error=error<0?error:-errno;break;}
       loaded.emplace(key,LoadedObject{object,program,log.data()});
       }
       auto &candidate=loaded.at(key);auto *program=candidate.program;auto *object=candidate.object;
-      std::ofstream("/output/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<candidate.log;
+      std::ofstream(output_path+"/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<candidate.log;
       bpf_prog_info info{};unsigned length=sizeof(info);
       if(bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&length)){error=-errno;break;}
       // Retain the loaded ABI as well as the input ELF. libbpf can sanitize
@@ -225,7 +231,7 @@ int main(int argc,char **argv){
       auto *actual=btf__load_from_kernel_by_id(info.btf_id);
       if(actual&&!libbpf_get_error(actual)){
        unsigned bytes=0;auto *data=btf__raw_data(actual,&bytes);
-       std::ofstream receipt("/output/callback-"+std::to_string(index)+"-"+std::to_string(request.count)+".btf",std::ios::binary);
+       std::ofstream receipt(output_path+"/callback-"+std::to_string(index)+"-"+std::to_string(request.count)+".btf",std::ios::binary);
        receipt.write(static_cast<const char *>(data),bytes);btf__free(actual);
       }
       if(request.count && request.program_type!=info.type){error=-EPROTOTYPE;break;}
@@ -240,7 +246,7 @@ int main(int argc,char **argv){
     if(error && source_allowed)reason="replacement_load_refused";
     if(!error){error=policy.call(request);if(!error){
      views[name]=request.descriptor;leases.push_back(request.descriptor);
-     SourceLease lease{std::to_string(index),name,verified_comparison ? "program" : "module_btf",{}};
+     SourceLease lease{session_owner+std::to_string(index),name,verified_comparison ? "program" : "module_btf",{}};
      for(auto &id:program_ids)lease.ids.insert(unsigned(*id.getAsInteger()));
      if(native_comparison && module_descriptor>=0){
       bpf_btf_info info{};unsigned length=sizeof(info);
@@ -290,7 +296,7 @@ int main(int argc,char **argv){
      if(!error){
       bpf_btf_info info{};unsigned length=sizeof(info);
       if(bpf_obj_get_info_by_fd(module_fd,&info,&length) || !info.id)throw std::runtime_error("query global module BTF");
-      auto owner=std::to_string(index);compatibility.published(std::move(effects),owner);
+      auto owner=session_owner+std::to_string(index);compatibility.published(std::move(effects),owner);
       source_leases.push_back({owner,name,"module_btf",{info.id}});
       result["kernel_publications"]=1;result["descriptor"]=prepared->request.descriptor;
       global=std::move(prepared);
@@ -330,7 +336,9 @@ int main(int argc,char **argv){
     if(view_code[name].kind=="program"){
      result["programs_alive"]=int64_t(count);result["programs"]=int64_t(view_code[name].ids.size());
     }
+    shared.lock();shared.load(compatibility,source_leases);
     auto later=collect_sources();for(auto &entry:later)retired.push_back(std::move(entry));
+    shared.save(compatibility,source_leases);shared.unlock();
    }else if(op=="spawn"){
     auto id=string(*command,"id");auto view=command->getString("view");
     if(jobs.count(id)||(view&&!views.count(view->str())))throw std::runtime_error("invalid workload or view name");
@@ -350,6 +358,7 @@ int main(int argc,char **argv){
      result["rollback_scope"]="future_object_dispatch; old callbacks and shared writes are retained";
     }
    }else throw std::runtime_error("unknown object session operation");
+   if(publication){shared.save(compatibility,source_leases);shared.unlock();}
    result["step"]=index;result["errno"]=error;result["mode"]=mode;
    result["retired_source_views"]=std::move(retired);
    result["changed_function_verification"]=false;result["guard_fault_rollback"]=false;

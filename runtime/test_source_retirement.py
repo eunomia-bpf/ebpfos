@@ -6,11 +6,12 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['reader','work','out']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--shared',action='store_true',help='also check persistence, independent processes and serialized publications')
  a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  w=a.work.resolve();out=a.out.resolve();w.mkdir();out.mkdir(parents=True)
  root=Path(__file__).resolve().parents[1];commands=[]
  include=w/'include'
- for name in ['runtime/host/source_compatibility.h','tools/componentizer/effects/contract.h']:
+ for name in ['runtime/host/source_compatibility.h','runtime/host/source_registry.h','tools/componentizer/effects/contract.h']:
   path=include/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,path)
   (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
  def run(argv):
@@ -62,11 +63,62 @@ int main(int argc,char **argv){
 }
 ''')
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--ldflags','--system-libs','--libs','support'],text=True))
- run(['clang++-18','-O2','-std=c++17','-I'+str(include),'-I/usr/lib/llvm-18/include',harness,*flags,'-o',w/'retirement'])
+ run(['clang++-18','-O2','-pthread','-std=c++17','-I'+str(include),'-I/usr/lib/llvm-18/include',harness,*flags,'-o',w/'retirement'])
  result=run([w/'retirement',*inputs]);(out/'results.csv').write_text(result)
+ if a.shared:
+  shared=w/'shared.cpp';shared.write_text(r'''
+#include "runtime/host/source_registry.h"
+#include <cassert>
+#include <sys/wait.h>
+#include <iostream>
+int main(int argc,char **argv){
+ assert(argc==6);using R=RtSourceCompatibility;
+ auto old=R::read(argv[1]),narrow=R::read(argv[2]),middle=R::read(argv[3]);
+ std::string directory=argv[5];std::cout<<"case,passed,compared_versions,removed_contracts\n";
+ {RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
+  r.baseline({"first",old});r.published({{"first",narrow}},"first-controller");leases.push_back({"first-controller","same-name","program",{41}});shared.save(r,leases);}
+ pid_t child=fork();assert(child>=0);
+ if(!child){RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
+  r.baseline({"first",old});std::string reason;unsigned count=0;
+  assert(r.check({{"first",middle}},reason,count)==-EPROTOTYPE&&count==2);
+  assert(leases.size()==1&&leases[0].ids==std::set<unsigned>{41});_exit(0);}
+ int status;assert(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ std::cout<<"independent-controller-refuses-resident-conflict,1,2,0\n";
+ {RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
+  r.baseline({"first",old});std::string reason;unsigned count;
+  assert(r.check({{"first",middle}},reason,count)==-EPROTOTYPE&&count==2);
+  std::cout<<"repeated-baseline-retains-resident,1,2,0\n";
+  bool refused=false;try{r.baseline({"first",narrow});}catch(const std::exception &){refused=true;}assert(refused);
+  std::cout<<"different-global-baseline-refused,1,0,0\n";
+  assert(r.retire("first-controller")==1);leases.clear();shared.save(r,leases);}
+ {RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
+  std::string reason;unsigned count;assert(!r.check({{"first",middle}},reason,count)&&count==1);
+  std::cout<<"retired-contract-absent-in-next-controller,1,1,1\n";}
+ std::vector<pid_t> children;
+ for(unsigned i=0;i<16;++i){auto pid=fork();assert(pid>=0);if(!pid){
+   RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
+   std::string reason;unsigned count;assert(!r.check({{"first",narrow}},reason,count));
+   auto owner="publisher-"+std::to_string(i);r.published({{"first",narrow}},owner);leases.push_back({owner,"same-name","program",{i+100}});shared.save(r,leases);_exit(0);
+  }children.push_back(pid);}
+ for(auto pid:children)assert(waitpid(pid,&status,0)==pid&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ child=fork();assert(child>=0);
+ if(!child){RtSharedSourceRegistry shared(directory);_exit(0);}
+ assert(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ {RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
+  std::string reason;unsigned count;assert(!r.check({{"first",narrow}},reason,count)&&count==17&&leases.size()==16);
+  assert(r.check({{"first",middle}},reason,count)==-EPROTOTYPE&&count==2);
+  std::cout<<"sixteen-concurrent-publications-preserved,1,17,0\n";
+  std::cout<<"dead-mutex-owner-recovers-retained-contracts,1,17,0\n";
+  std::ofstream(directory+"/state.json")<<"{";
+  bool refused=false;try{shared.load(r,leases);}catch(const std::exception &){refused=true;}assert(refused);
+  std::cout<<"corrupt-registry-refuses,1,0,0\n";}
+}
+''')
+  run(['clang++-18','-O2','-pthread','-std=c++17','-I'+str(include),'-I/usr/lib/llvm-18/include',shared,*flags,'-o',w/'shared'])
+  shared_result=run([w/'shared',*inputs,w/'registry']);(out/'shared-results.csv').write_text(shared_result)
  for path in w.iterdir():
   if path.suffix in ['.c','.bc','.cpp','.json']:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
- print(json.dumps(dict(controls=len(list(csv.DictReader(result.splitlines()))),kvm_runs=0)))
+ print(json.dumps(dict(controls=len(list(csv.DictReader(result.splitlines()))),shared_controls=7 if a.shared else 0,kvm_runs=0)))
 
 
 if __name__=='__main__':main()
