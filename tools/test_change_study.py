@@ -60,6 +60,49 @@ class ReplayTest(unittest.TestCase):
             self.assertEqual((study.source/'unit.c').read_text(),text(9))
 
 
+class HistoricalJoinTest(unittest.TestCase):
+    def fixture(self, root):
+        config = root/'config.json'
+        config.write_text(json.dumps(dict(kernel_build=str(root/'sdk/image'), history=str(root/'history'))))
+        report = root/'report'; report.mkdir()
+        original = dict(commit='stable-fix', patch_application='refused', native_compiled='0',
+                        compiled='0', direct_admitted='0', checks_admitted='0')
+        with (report/'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=original); writer.writeheader(); writer.writerow(original)
+        context = root/'context'; (context/'direct/verify/kvm').mkdir(parents=True)
+        def packed(path, value): path.write_bytes(gzip.compress(json.dumps(value).encode()))
+        packed(context/'frontends.json.gz', [dict(commit='stable-fix', footprint_complete=True,
+            functions=[dict(function='value', path='unit.c', versions=dict(new=dict(compiled=True)),
+                            effects=dict(complete=True, allowed=False))])])
+        packed(context/'direct/verified.json.gz', [dict(version='stable-fix', module='unit.c',
+            function='value', id=1, ready=True, verdict=dict(stock_verifier_attempted=True, admitted=True))])
+        packed(context/'abandoned.json.gz', dict(kvm_runs=0))
+        serial = context/'direct/verify/kvm/one.serial.gz'
+        serial.write_bytes(gzip.compress((json.dumps(dict(argv=['qemu-system-x86_64', '-enable-kvm'], rc=0))+'\nWK_COMPLETE\n').encode()))
+        study = Study(SimpleNamespace(config=config, work=root/'work', out=root/'out',
+                       report=report, historical_context=context))
+        return study, original, serial
+
+    def test_archived_admission_never_becomes_an_image_admission(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            study, original, _ = self.fixture(Path(temporary))
+            study.import_historical()
+            with (study.args.report/'results.csv').open() as stream: row = next(csv.DictReader(stream))
+            self.assertEqual({key: row[key] for key in original}, original)
+            self.assertEqual(row['historical_context_admitted'], '1')
+            audit = json.loads(gzip.decompress((study.out/'historical-context.json.gz').read_bytes()))
+            self.assertEqual(audit['completed_kvm_boots'], 1)
+            self.assertEqual(audit['original_abandonment']['kvm_runs'], 0)
+            self.assertEqual(audit['new_kvm_boots'], 0)
+
+    def test_verifier_metadata_without_a_completed_guest_refuses_the_join(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            study, _, serial = self.fixture(Path(temporary)); serial.unlink()
+            before = (study.args.report/'results.csv').read_bytes()
+            with self.assertRaisesRegex(ValueError, 'no completed KVM transcript'): study.import_historical()
+            self.assertEqual((study.args.report/'results.csv').read_bytes(), before)
+
+
 class EffectsJoinTest(unittest.TestCase):
     def fixture(self, root):
         report = root / 'report';report.mkdir()

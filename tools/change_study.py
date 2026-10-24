@@ -142,6 +142,87 @@ class Study:
         packed(self.out / 'completed.json.gz', dict(totals, kvm_runs=0))
         return totals
 
+    def import_historical(self):
+        """Keep archived historical TUs separate from exact image patch replays."""
+        context = self.args.historical_context.resolve()
+        historical = {row['commit']: row for row in read(context/'frontends.json.gz')}
+        with (self.args.report/'results.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        if set(historical) != {row['commit'] for row in rows}:
+            raise ValueError('historical and image studies contain different commits')
+        results = {(row['version'], row['module'], row['function']): row
+                   for row in read(context/'direct/verified.json.gz')}
+        transcripts = []
+        for path in sorted((context/'direct/verify/kvm').glob('*.serial.gz')):
+            with gzip.open(path, 'rt') as stream:
+                command = json.loads(stream.readline())
+                complete = any(line.strip() == 'WK_COMPLETE' for line in stream)
+            transcripts.append(dict(path=str(path), returncode=command['rc'], complete=complete,
+                                    kvm='-enable-kvm' in command['argv']))
+        completed = sum(row['complete'] and row['kvm'] for row in transcripts)
+        totals = dict(functions=0, native_compiled=0, bpf_emitted=0, verifier_attempted=0,
+                      admitted=0, effects_complete=0, effects_allowed=0)
+        unapplied = dict(totals, commits=0, footprints_complete=0)
+        for row in rows:
+            old = historical[row['commit']]
+            counts = {key: 0 for key in totals}
+            for function in old['functions']:
+                result = results[(row['commit'], function['path'], function['function'])]
+                verdict = result.get('verdict', {})
+                emitted = bool(result.get('ready'))
+                for path in (context/'direct/compile'/str(result['id'])).glob('*.gz'):
+                    try:
+                        with gzip.open(path, 'rb') as stream: command = json.loads(stream.readline())
+                    except (ValueError, EOFError): continue
+                    emitted |= command.get('rc') == 0 and '-filetype=obj' in command.get('argv', [])
+                counts['functions'] += 1
+                counts['native_compiled'] += bool(function['versions']['new']['compiled'])
+                counts['bpf_emitted'] += emitted
+                counts['verifier_attempted'] += bool(verdict.get('stock_verifier_attempted'))
+                counts['admitted'] += bool(verdict.get('admitted'))
+                counts['effects_complete'] += bool(function['effects'].get('complete'))
+                counts['effects_allowed'] += bool(function['effects'].get('allowed'))
+            for key, value in counts.items():
+                row['historical_context_'+key] = value
+                totals[key] += value
+            row.update(historical_context_footprint_complete=old['footprint_complete'],
+                       historical_context_image_functions_changed=len(old['functions']) if old['footprint_complete'] else 'unknown',
+                       historical_context_function_names=';'.join(function['function'] for function in old['functions']),
+                       historical_context_raw=str(context/row['commit']))
+            if row['patch_application'] == 'refused':
+                unapplied['commits'] += 1
+                unapplied['footprints_complete'] += bool(old['footprint_complete'])
+                for key, value in counts.items(): unapplied[key] += value
+        if totals['verifier_attempted'] and not completed:
+            raise ValueError('historical verifier verdicts have no completed KVM transcript')
+        with (self.args.report/'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+            writer.writeheader(); writer.writerows(rows)
+        packed(self.out/'historical-context.json.gz', dict(totals=totals, unapplied=unapplied,
+            completed_kvm_boots=completed, transcripts=transcripts, new_kvm_boots=0,
+            original_abandonment=read(context/'abandoned.json.gz')))
+        sums = {key: sum(int(row.get(key) or 0) for row in rows) for key in
+                ['native_compiled', 'compiled', 'direct_admitted', 'checks_admitted',
+                 'effects_replay_complete', 'effects_replay_allowed', 'effects_replay_tested',
+                 'effects_complete', 'effects_allowed']}
+        replayed = sum(row['patch_application'] != 'refused' for row in rows)
+        effects = (f"Last U replay completes {sums['effects_replay_complete']}/{sums['effects_replay_tested']} source pairs and accepts {sums['effects_replay_allowed']}"
+                   if sums['effects_replay_tested'] else
+                   f"Source effects complete {sums['effects_complete']} pairs and accept {sums['effects_allowed']}")
+        (self.args.report/'analysis.md').write_text(
+            f"The {len(rows)}-fix study retains {replayed} exact image patch replays and {len(rows)-replayed} application refusals: {sums['native_compiled']} native-source IR compilations, "
+            f"{sums['compiled']} BPF emissions, {sums['direct_admitted']} direct admission and {sums['checks_admitted']} checked gains. "
+            f"{effects}; source-callee/provider replays add no admissions. "
+            f"Archived historical TUs with image headers have {totals['native_compiled']} native-source compilations, {totals['bpf_emitted']} BPF emissions, "
+            f"{totals['verifier_attempted']} verifier attempts and {totals['admitted']} admissions in {completed} earlier KVM boot. "
+            f"Among the {unapplied['commits']} unapplied fixes, {unapplied['native_compiled']}/{unapplied['functions']} historical targets compile and {unapplied['admitted']} admit; "
+            f"only {unapplied['footprints_complete']} historical footprints are complete. These contexts remain separate; historical bodies do not count as image fix admissions. "
+            "The earlier zero-guest statement was wrong; no new guest runs for this join. Headers/inlining and process deployment remain open. "
+            "Guest subprogram cap 2,048; upstream 256 untested. "
+            f"Raw {self.out.relative_to(ROOT) if self.out.is_relative_to(ROOT) else self.out}/ and "
+            f"{context.relative_to(ROOT) if context.is_relative_to(ROOT) else context}/; [CSV](results.csv).\n")
+        return totals
+
     def git(self, *args):
         return subprocess.check_output(['git', '-C', self.history, *args], env=self.environment)
 
@@ -387,6 +468,8 @@ class Study:
         return rows
 
     def run(self):
+        if getattr(self.args, 'historical_context', None):
+            return self.import_historical()
         if getattr(self.args, 'effects_results', None):
             if not self.args.retained_run:raise ValueError('--effects-results requires --retained-run')
             return self.import_effects()
@@ -448,6 +531,9 @@ class Study:
                     follow.out = self.out / 'provider-wave-2'
                     follow.provider_refusals = [*follow.provider_refusals, attempts]
                     Study(follow).run()
+        if self.config.get('historical_context'):
+            self.args.historical_context = Path(self.config['historical_context'])
+            self.import_historical()
 
     def retained_callees(self):
         """Retry captured source TUs with the shared component-closure path."""
@@ -692,7 +778,7 @@ class Study:
             "Two KVM boots use unchanged limits (inherited subprogram cap 2,048; upstream 256 unmeasured). "
             "Compiler binaries and shared-tool sources are recorded separately; no deployment/rollback is claimed. "
             f"Raw `{self.out.relative_to(ROOT)}/`; initial context diagnostics at "
-            "`results/wk-change-study-historical-context-20261024/` launched no guest. [CSV](results.csv).\n")
+            "`results/wk-change-study-historical-context-20261024/` are a separate source context. [CSV](results.csv).\n")
         packed(self.out / 'summary.json.gz', dict(commits=len(rows),replayed_commits=replayed,
             patch_application_refusals=len(rows)-replayed,applied_without_body_match=zero_bodies,
             image_function_instances=total, **sums))
@@ -706,6 +792,7 @@ def main():
     parser.add_argument('--rediscover', action='store_true', help='repeat pinned intake without using saved selection metadata')
     parser.add_argument('--retained-run', type=Path, help='replay retained configured TUs with real source callees')
     parser.add_argument('--effects-results', type=Path, help="join U's shared replay of the retained source pairs")
+    parser.add_argument('--historical-context', type=Path, help='join archived historical-TU results without changing exact image-replay counts')
     parser.add_argument('--provider-refusals', type=Path, action='append', default=[],
                         help='add one finite wave of real configured-source providers; check changed roots only')
     parser.add_argument('--functions', help='optional comma-separated diagnostic subset of retained changed functions')

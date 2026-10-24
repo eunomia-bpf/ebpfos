@@ -21,7 +21,13 @@
   "rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json",
   "callee_replay": true,
   "provider_functions": [
-    "regex_match_full", "eprobe_dyn_event_match", "__trace_probe_log_err",
-    "trace_probe_match_command_args", "traceprobe_expand_meta_args", "bpf_bprintf_prepare"
-  ]
+    "regex_match_full",
+    "eprobe_dyn_event_match",
+    "__trace_probe_log_err",
+    "trace_probe_match_command_args",
+    "traceprobe_expand_meta_args",
+    "bpf_bprintf_prepare"
+  ],
+  "historical_context": "results/wk-change-study-historical-context-20261024",
+  "historical_join": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --historical-context results/wk-change-study-historical-context-20261024"
 }
