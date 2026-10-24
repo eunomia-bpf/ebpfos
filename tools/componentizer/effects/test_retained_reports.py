@@ -10,7 +10,7 @@ import subprocess
 import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from tools.componentizer.effects.report import audit_function_addresses
+from tools.componentizer.effects.report import audit_function_addresses, audit_qualified_pointers
 from tools.componentizer.effects.contract import compare
 
 
@@ -18,6 +18,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('config','reader','before-reader','host','full-host','out'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--migration',choices=['function-addresses','qualified-pointers'],default='function-addresses')
     args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     commands,rows=[],[]
     def run(label,argv,data=None):
@@ -33,8 +34,11 @@ def main():
             target=work/(side+'.json')
             run(str(index)+'-'+side,[reader.resolve(),'--input',source,'--function',query['function'],*query['flags'],'--output',target])
             effects[side]=json.loads(target.read_text())
-        before,after=effects['before'],effects['after'];audit_function_addresses(before,after)
-        if 'address_taken_function'not in before['unresolved']:
+        before,after=effects['before'],effects['after']
+        if args.migration=='qualified-pointers':audit_qualified_pointers(before,after)
+        else:audit_function_addresses(before,after)
+        unrelated = not after.get('source_type_qualifiers') if args.migration=='qualified-pointers' else 'address_taken_function'not in before['unresolved']
+        if unrelated:
             assert before==after,(index,'unrelated report changed')
         host=args.host if '--shared-state'in query['flags']else args.full_host
         actual=json.loads(run(str(index)+'-host',[host.resolve()],json.dumps(dict(old=after,new=after))))

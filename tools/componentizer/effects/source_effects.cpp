@@ -254,6 +254,11 @@ struct Reader {
   std::map<std::string, json::Object> globalStorage;
   std::map<std::string, json::Object> overlappingStorage;
   std::map<std::string, json::Object> functionAddresses;
+  std::map<std::string, json::Object> qualifiedStorage;
+  std::map<DIType *, json::Object> qualifierTypes;
+  SmallPtrSet<DIType *,32> inspectedQualifierTypes;
+  std::set<std::pair<std::string,DIType *>> qualifierQueries;
+  std::map<std::string,bool> qualifierPresence;
   std::set<Function *> addressedFunctions;
   SmallPtrSet<const StoreInst *, 32> overlappingWrites;
   json::Array missingMemory;
@@ -376,13 +381,14 @@ struct Reader {
     std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
     auto inserted = declaredStorage.emplace(function+":"+value(pointer), description);
     if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
+    retainQualifiers(function+":"+value(pointer)+":storage",type);
     return true;
   }
 
   // Retain storage type flags and annotations as well as all union members.
   // Pointer targets are nominal here; their fields require a separate access.
   void overlapTypes(DIType *type, const std::string &path, json::Array &details,
-                    SmallPtrSetImpl<DIType *> &active, bool nominal = false) {
+                    SmallPtrSetImpl<DIType *> &active, bool nominal = false, bool followPointers = false) {
     if (!type) return;
     json::Object part{{"path",path},{"tag",unsigned(type->getTag())},{"name",type->getName()},
         {"bits",type->getSizeInBits()},{"alignment",type->getAlignInBits()},
@@ -400,18 +406,68 @@ struct Reader {
     details.push_back(std::move(part));
     if (auto *derived = dyn_cast<DIDerivedType>(type)) {
       bool pointer = derived->getTag() == dwarf::DW_TAG_pointer_type;
-      overlapTypes(derived->getBaseType(),path+"/base",details,active,nominal || pointer);
+      overlapTypes(derived->getBaseType(),path+"/base",details,active,nominal || (pointer && !followPointers),followPointers);
     } else if (!nominal) if (auto *record = dyn_cast<DICompositeType>(type)) {
       unsigned index = 0;
       for (auto *element : record->getElements()) {
         if (auto *member = dyn_cast<DIType>(element))
-          overlapTypes(member,path+"/"+std::to_string(index),details,active);
+          overlapTypes(member,path+"/"+std::to_string(index),details,active,false,followPointers);
         ++index;
       }
       if (record->getTag() == dwarf::DW_TAG_array_type)
-        overlapTypes(record->getBaseType(),path+"/element",details,active);
+        overlapTypes(record->getBaseType(),path+"/element",details,active,false,followPointers);
     }
     active.erase(type);
+  }
+
+  // A source tag describes the pointer's domain/protocol, not its lifetime.
+  // Keep every tag and surrounding declaration in the comparison, including
+  // tags on unused fields of an accessed source object. No tag grants an
+  // index, non-NULL, RCU read-side or ordinary-pointer fact to the compiler.
+  void retainQualifiers(const std::string &key, DIType *type) {
+    if (!qualifierQueries.emplace(key,type).second) return;
+    if (inspectedQualifierTypes.insert(type).second) {
+      json::Array details;SmallPtrSet<DIType *,16> active;
+      overlapTypes(type,"",details,active,false,!SharedState);
+      bool tagged = false;
+      for (const auto &part : details) tagged |= part.getAsObject()->get("annotations") != nullptr;
+      if (tagged) qualifierTypes[type] = json::Object{{"source",storageLayout(type)},{"details",std::move(details)}};
+    }
+    auto description = qualifierTypes.find(type);
+    bool present = description != qualifierTypes.end();
+    auto previousPresence = qualifierPresence.emplace(key,present);
+    if (!previousPresence.second && previousPresence.first->second != present)
+      unknown("ambiguous_source_pointer_qualifiers");
+    if (description == qualifierTypes.end()) {
+      if (qualifiedStorage.count(key)) unknown("ambiguous_source_pointer_qualifiers");
+      return;
+    }
+    json::Object binding(description->second);
+    auto prior = qualifiedStorage.find(key);
+    if (prior != qualifiedStorage.end() && json::Value(json::Object(prior->second)) != json::Value(json::Object(binding)))
+      unknown("ambiguous_source_pointer_qualifiers");
+    qualifiedStorage[key] = std::move(binding);
+  }
+
+  DIType *sourcePointee(const Value *address, DIType *type) {
+    auto *pointer = dyn_cast_or_null<DIDerivedType>(storageType(type));
+    if (!pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type ||
+        pointer->getDWARFAddressSpace().value_or(0)) return nullptr;
+    auto *annotations = dyn_cast_or_null<MDNode>(pointer->getRawAnnotations());
+    if (pointer->getRawAnnotations() && !annotations) {
+      unknown("unsupported_source_pointer_qualifier");return nullptr;
+    }
+    if (annotations) for (const auto &annotation : annotations->operands()) {
+      auto *node = dyn_cast_or_null<MDTuple>(annotation.get());
+      auto *kind = node && node->getNumOperands()==2 ? dyn_cast_or_null<MDString>(node->getOperand(0)) : nullptr;
+      auto *name = kind ? dyn_cast_or_null<MDString>(node->getOperand(1)) : nullptr;
+      if (!kind || kind->getString() != "btf_type_tag" || !name || name->getString().empty()) {
+        unknown("unsupported_source_pointer_qualifier");return nullptr;
+      }
+    }
+    std::string function = memorySite->getFunction()->getName()==Root ? "$entry" : memorySite->getFunction()->getName().str();
+    retainQualifiers(function+":"+value(address)+":pointee",type);
+    return pointer->getBaseType();
   }
 
   bool bindOverlappingStorage(const Value *base, DIType *type, int64_t offset, uint64_t bytes) {
@@ -585,11 +641,7 @@ struct Reader {
     }
     DIType *result = nullptr;
     bool mayDeclare = true;
-    auto pointee = [](DIType *type) -> DIType * {
-      auto *p = dyn_cast_or_null<DIDerivedType>(storageType(type));
-      return p && p->getTag() == dwarf::DW_TAG_pointer_type && !p->getDWARFAddressSpace().value_or(0) &&
-          p->getAnnotations().empty() ? p->getBaseType() : nullptr;
-    };
+    auto pointee = [&](DIType *type) { return sourcePointee(pointer,type); };
     if (auto *argument = dyn_cast<Argument>(pointer)) {
       auto *debug = argument->getParent()->getSubprogram();
       if (debug && debug->getType() && debug->getType()->getTypeArray().size() > argument->getArgNo()+1)
@@ -923,6 +975,8 @@ struct Reader {
     // full identity in the contract layout, but use the represented storage
     // type for byte extents and overlapping-union checks.
     DIType *declared = type;
+    std::string scope = memorySite->getFunction()->getName()==Root ? "$entry" : memorySite->getFunction()->getName().str();
+    retainQualifiers(scope+":"+value(base)+":storage",declared);
     type = storageType(type);
     if (!type) { unknown("memory_without_source_storage");return; }
     // Byte operations require a complete, fixed source object and an exact
@@ -1510,6 +1564,8 @@ struct Reader {
     auto *debug = function.getSubprogram();
     if (!debug || !debug->getType()) unknown("function_without_source_type:" + function.getName());
     else for (DIType *type : debug->getType()->getTypeArray()) {
+      std::string scope = function.getName()==Root ? "$entry" : function.getName().str();
+      retainQualifiers(scope+":signature:"+std::to_string(signature.size()),type);
       SmallPtrSet<DIType *, 16> active;
       auto description = layout(type, active);
       if (StringRef(description).contains("unresolved")) unknown("incomplete_source_layout");
@@ -1755,6 +1811,11 @@ struct Reader {
       json::Object targets;
       for (auto &entry : functionAddresses) targets[entry.first] = std::move(entry.second);
       result["function_addresses"] = std::move(targets);
+    }
+    if (!qualifiedStorage.empty()) {
+      json::Object declarations;
+      for (auto &entry : qualifiedStorage) declarations[entry.first] = std::move(entry.second);
+      result["source_type_qualifiers"] = std::move(declarations);
     }
     return result;
   }

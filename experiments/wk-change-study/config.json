@@ -49,7 +49,7 @@
     "source_btf": ".build/wk-link-image/image/vmlinux"
   },
   "binding_source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
-  "effects_rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-update-20261024T215651Z/study --effects-only --effects-config results/u-global-declarations-20261024/frontend/pairs.json --effects-reader results/u-function-addresses-20261024/reader.gz --effects-host results/u-function-addresses-20261024/host.gz",
+  "effects_rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-update-20261024T233124Z/study --effects-only --effects-config results/u-global-declarations-20261024/frontend/pairs.json --effects-reader results/u-qualified-pointers-20261024/reader.gz --effects-host results/u-qualified-pointers-20261024/host.gz",
   "native_inline_ir": "/workspaces/repository/.build/wk-link-image/image/kernel/ebpfos/native_inline.o",
   "binding_retain_unbound_callees": true
 }

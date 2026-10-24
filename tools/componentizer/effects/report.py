@@ -60,6 +60,52 @@ def audit_function_addresses(before, after):
     assert not before['complete'] or after['complete'], 'completeness regression'
 
 
+def audit_qualified_pointers(before, after):
+    """Audit the same IR; qualifier retention never normalizes admission."""
+    assert without_range_proofs(before['definitions']) == without_range_proofs(after['definitions']), 'source graph changed'
+    for name, body in before['definitions'].items():
+        for old, new in zip(body['blocks'], after['definitions'][name]['blocks']):
+            for a, b in zip(old['events'],new['events']):
+                if a.get('kind')=='write':
+                    assert not b.get('range_independent') or a.get('range_independent'), 'new numeric proof'
+    assert set(before['unresolved'])-set(after['unresolved']) <= {
+        'unresolved_shared_memory_base','memory_without_source_storage'}, 'unrelated refusal removed'
+    for key, value in before.items():
+        if key in ('definitions','unresolved','complete'):continue
+        assert key in after,('source metadata removed',key)
+        if isinstance(value,dict):
+            for name, item in value.items():assert after[key].get(name)==item,('source binding changed',key,name)
+        else:assert value==after[key],('source header changed',key)
+    assert not before['complete'] or after['complete'],'completeness regression'
+
+
+def qualified_pointer_migration(record):
+    rows=memory_classification(record);counts=collections.Counter()
+    pairs=list(csv.DictReader(Path(record['pairs']).open()))
+    for pair in pairs:
+        complete={side:[] for side in ('before','after')}
+        for version in ('old','new'):
+            effects=[]
+            for side in ('before','after'):
+                with opened(Path(record[side])/(pair['index']+'-'+version+'-effects.json'))as stream:effect=json.load(stream)
+                effects.append(effect);complete[side].append(effect['complete'])
+            before,after=effects;audit_qualified_pointers(before,after);counts['source_reports_audited']+=1
+            counts['qualifier_bindings']+=len(after.get('source_type_qualifiers',{}))
+            counts['new_complete_reports']+=not before['complete'] and after['complete']
+            for binding in after.get('source_type_qualifiers',{}).values():
+                for part in binding['details']:
+                    for annotation in part.get('annotations',[]):
+                        if isinstance(annotation,list) and len(annotation)==2 and annotation[0]=='btf_type_tag':
+                            counts['retained_tag:'+annotation[1]]+=1
+            for name,body in before['definitions'].items():
+                for old,new in zip(body['blocks'],after['definitions'][name]['blocks']):
+                    for a,b in zip(old['events'],new['events']):
+                        counts['numeric_proofs_disabled']+=bool(a.get('range_independent') and not b.get('range_independent'))
+        for side,values in complete.items():counts[side+'_complete_pairs']+=all(values)
+    rows.extend(dict(kind='qualified_pointer_migration',item=key,count=value)for key,value in sorted(counts.items()))
+    return rows
+
+
 def function_address_migration(record):
     rows=memory_classification(dict(record,diagnostics='memory'))
     counts=collections.Counter();pairs=list(csv.DictReader(Path(record['pairs']).open()))
@@ -732,6 +778,8 @@ def main():
         rows.extend(union_migration(config['union_migration']))
     if config.get('function_address_migration'):
         rows.extend(function_address_migration(config['function_address_migration']))
+    if config.get('qualified_pointer_migration'):
+        rows.extend(qualified_pointer_migration(config['qualified_pointer_migration']))
     if config.get('address_classification'):
         rows.extend(address_classification(config['address_classification']))
     if config.get('array_inventory'):
