@@ -44,8 +44,18 @@ def compiler_command(recipe):
     return result
 
 
-def objtool_command(recipe, obj):
+def objtool_command(recipe, obj, build=None):
     tail = recipe_commands(recipe)[1:]
+    if not tail and build is not None:
+        # LTO/IBT Kbuild defers objtool until the complete native module is
+        # linked. Its retained vmlinux command records that same delay.
+        # Processing each extracted object early would create duplicate ORC
+        # sections when ordinary Kbuild processes the final module.
+        link = Path(build)/'.vmlinux.o.cmd'
+        deferred = recipe_commands(link)[1:] if link.is_file() else []
+        if (len(deferred) == 1 and Path(deferred[0][0]).name == 'objtool'
+                and '--link' in deferred[0] and deferred[0][-1] == 'vmlinux.o'):
+            return None
     if len(tail) != 1 or Path(tail[0][0]).name != 'objtool' or not tail[0][-1].endswith('.o'):
         raise ValueError('native source modules currently require a saved objtool command')
     words = tail[0][:-1]
@@ -102,7 +112,12 @@ def main(arguments=None):
         # Reuse the saved configuration's objtool options for this module object.
         obj = out/(prefix+'.o')
         run(prefix+'-object', [*command, '-Wno-unused-command-line-argument', '-fno-lto', '-c', final, '-o', obj])
-        run(prefix+'-objtool', objtool_command(a.recipe.resolve(), obj))
+        objtool = objtool_command(a.recipe.resolve(), obj, build)
+        if objtool:
+            run(prefix+'-objtool', objtool)
+        else:
+            (out/(prefix+'-objtool-deferred.json')).write_text(json.dumps(dict(
+                stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
         objects.append(obj.name); receipts.append(json.loads(receipt.read_text()))
     (out/'bootstrap.c').write_text('#include <linux/module.h>\nstatic int __init start(void){return 0;}\nstatic void __exit finish(void){}\nmodule_init(start);module_exit(finish);MODULE_LICENSE("GPL");\n')
     (out/'Makefile').write_text('obj-m += '+a.module+'.o\n'+a.module+'-y := '+' '.join(objects)+' bootstrap.o\n')

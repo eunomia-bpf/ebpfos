@@ -437,8 +437,90 @@ def report_object_retirement(raw,out,regression=None):
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
 
+def report_native_objects(raw,out,verified=None,journal=None):
+ """Read native module bindings, real file calls, ownership and paired prices."""
+ admission=report_object_link(raw/'run',out)
+ if admission['mode']!='native-comparison' or admission['native_publications']!=2 or admission['refused_batches']!=2:
+  raise ValueError('unexpected native object admissions')
+ boot=raw/'run/object-link'
+ def read(name):return gzip.decompress((boot/(name+'.gz')).read_bytes()).decode()
+ replies=[json.loads(line) for line in read('object-session.jsonl').splitlines()]
+ prepared={row['name']:row for row in replies if row['op']=='prepare'}
+ if prepared['write']['reason']!='source_effects_differ' or prepared['abi']['reason']!='shared_state_effects_equal':
+  raise ValueError('native object write/ABI refusal was not observed at its intended stage')
+ if any(prepared[name].get('module')!='rt_file_versions' for name in prepared):
+  raise ValueError('native object did not use the source module')
+ pinned=list(csv.DictReader(io.StringIO(read('pinned.csv'))));unloaded=list(csv.DictReader(io.StringIO(read('unload.csv'))))
+ if pinned!=[dict(module_error='-11',attempts='1')] or len(unloaded)!=1 or unloaded[0]['module_error']!='0':
+  raise ValueError('native module was not pinned through the last object')
+ module=[line.split() for line in read('modules-before.txt').splitlines() if line.startswith('rt_file_versions ')]
+ if len(module)!=1:raise ValueError('native module allocation record missing')
+ records=[]
+ def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ add('native_views_published',2,'views','source effects checked; no replacement verifier proof')
+ add('added_write_refusals',1,'batches','source contract differs; zero kernel publications')
+ add('wrong_ABI_refusals',1,'batches','source-equal negative control; actual module prototype refuses')
+ add('module_allocation',int(module[0][1]),'bytes','proc/modules; all four native bodies and module code/data; excludes BTF')
+ symbols=gzip.decompress((raw/'native-symbols.log.gz').read_bytes()).decode().splitlines()[1:]
+ bodies={fields[3]:int(fields[1],16) for line in symbols if len(fields:=line.split())==4 and fields[2]=='T' and fields[3].startswith('rt_file_versions_v')}
+ if len(bodies)!=4:raise ValueError('native source body extent missing')
+ add('native_body_extents',sum(bodies.values()),'bytes','ELF symbol sizes of all four supplied versions; no code-copy baseline')
+ add('module_unload_while_object_live',-11,'errno','controller views closed; worker cleared its task selection')
+ add('module_unload_after_last_close',0,'errno','final object release drops native module leases')
+ def samples(name,expected,number=21):
+  rows_in=[{key:int(value) for key,value in row.items()} for row in csv.DictReader(io.StringIO(read(name)))]
+  if len(rows_in)!=number or any(row['version']!=expected or row['sample']!=i or row['calls']!=100000 or row['errors'] or row['end_ns']<=row['begin_ns'] for i,row in enumerate(rows_in)):
+   raise ValueError('native file differential or timing failed: '+name)
+  return rows_in
+ held=samples('held.csv',7,80);after=samples('after.csv',0)
+ rounds=sorted(int(match[1]) for path in boot.glob('global-*.csv.gz') if (match:=re.fullmatch(r'global-(\d+)\.csv\.gz',path.name)))
+ if len(rounds)<2 or rounds!=list(range(len(rounds))):raise ValueError('native paired price rounds missing')
+ total=sum(row['calls'] for row in held+after);ratios=[]
+ for round_id in rounds:
+  native=samples('global-'+str(round_id)+'.csv',0);private=samples('same-'+str(round_id)+'.csv',0)
+  total+=sum(row['calls'] for row in native+private)
+  if round_id==0:
+   for group in [native,private]:
+    if group[0]['begin_ns']>=held[-1]['end_ns'] or group[-1]['end_ns']<=held[0]['begin_ns']:
+     raise ValueError('private object calls did not overlap the peer groups')
+  median=lambda group:statistics.median((row['end_ns']-row['begin_ns'])/row['calls'] for row in group[1:])
+  n=median(native);v=median(private);ratios.append(v/n)
+  records.append(dict(scope='same-source file syscall; first sample excluded; alternating order',round=round_id,metric='paired_call_price',unit='ns/call',native_ns=n,private_ns=v,ratio=v/n,calls=sum(row['calls'] for row in native+private),errors=0))
+ add('matching_file_calls',total,'calls','includes warmups, concurrent private version and native after unload')
+ add('private_to_native_paired_ratio_median',statistics.median(ratios),'ratio','paired rounds are observations, not an application benefit')
+ add('private_to_native_paired_ratio_min',min(ratios),'ratio','same-source native object versus original global entry')
+ add('private_to_native_paired_ratio_max',max(ratios),'ratio','same-source native object versus original global entry')
+ if verified is not None:
+  report_object_retirement(verified,verified/'native-regression-extract')
+  add('verified_object_regression_calls',524288,'calls','BPF callback admission, queued work, binding revocation and code release')
+ if journal is not None:
+  j=journal/'native-link'
+  def jr(name):return gzip.decompress((j/(name+'.gz')).read_bytes()).decode()
+  if jr('controller.rc').strip()!='0' or any(jr(name).strip()!='tsc' for name in ['clock-before','clock-after']):
+   raise ValueError('native journal regression failed')
+  entries=list(csv.DictReader(io.StringIO(jr('entry-bytes.csv'))))
+  transactions=list(csv.DictReader(io.StringIO(jr('transactions.csv'))))
+  switches=[row for row in transactions if row['step'].startswith('switch-')]
+  if len(switches)!=8 or any(row['result']!='0' for row in switches) or len(entries)!=9 or any(row['matched']!='1' for row in entries):
+   raise ValueError('native journal module target/restoration failed')
+  calls=0
+  for window in range(9):
+   rows_in=list(csv.DictReader(io.StringIO(jr('workload'+str(window)+'.stdout'))))
+   expected=7 if window%4==2 else 0
+   if len(rows_in)!=21 or any(int(row['version'])!=expected or int(row['errors']) for row in rows_in):
+    raise ValueError('native journal source callback differential failed')
+   calls+=sum(int(row['calls']) for row in rows_in)
+  add('native_journal_regression_switches',len(switches),'switches','shared module symbol resolver; two complete native journal rounds')
+  add('native_journal_regression_calls',calls,'calls','real global null_lseek source versions and restored Linux entry')
+ fields=['scope','round','metric','value','unit','native_ns','private_ns','ratio','calls','errors']
+ table(out,'results',records,fields)
+ return dict(native_calls=total,paired_ratio_median=statistics.median(ratios),replacement_verification=False)
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects'],default='named');a=p.parse_args()
+ if a.kind=='native-objects':
+  if not 1<=len(a.raw)<=3:p.error('native-objects requires native objects, optional verified regression, optional journal regression')
+  print(json.dumps(report_native_objects(a.raw[0],a.out,*a.raw[1:])));return
  if a.kind=='object-retirement':
   if len(a.raw) not in [1,2]:p.error('object-retirement requires one raw directory and an optional original-object regression')
   print(json.dumps(report_object_retirement(a.raw[0],a.out,a.raw[1] if len(a.raw)==2 else None)));return

@@ -65,15 +65,45 @@ int main(int argc,char **argv) {
    }else if(isa<GlobalAlias>(value)||isa<GlobalIFunc>(value))return fail("alias import needs its original source binding");
    else if(auto *user=dyn_cast<User>(value))for(auto &operand:user->operands())queue.push_back(operand);
   }
-  // Discard only translation-unit export records, never executable assembly,
-  // storage or binding definitions. Decode the assembler with LLVM MC first.
+  // Function versions do not repeat a translation unit's boot initcall.
+  // Recognize its actual four-byte PC-relative record and require both its
+  // target and every defined symbol to be absent from the selected closure.
+  // Other assembly storage and executable definitions remain refusals.
+  unsigned initcallRecords=0;
   if(!module->getModuleInlineAsm().empty()){
    auto assembled=asm_lifter::assembleTemplate(module->getModuleInlineAsm());
    if(!assembled)return fail("module assembly cannot be decoded: "+toString(assembled.takeError()));
+   std::set<uint64_t> initcallSections;
    for(auto section:assembled->getBinary()->sections()){
     auto name=section.getName();if(!name)return fail(toString(name.takeError()));
     object::ELFSectionRef elf(section);
-    if((elf.getFlags()&ELF::SHF_ALLOC)&&section.getSize()&&(*name!=".export_symbol"||section.isText()))
+    if(name->starts_with(".initcall")&&!section.isText()&&section.getSize()==4&&
+       elf.getType()==ELF::SHT_PROGBITS){
+     auto contents=section.getContents();if(!contents)return fail(toString(contents.takeError()));
+     std::vector<object::RelocationRef> relocations;
+     for(auto carrier:assembled->getBinary()->sections()){
+      object::ELFSectionRef relocationSection(carrier);
+      if(relocationSection.getType()!=ELF::SHT_REL&&relocationSection.getType()!=ELF::SHT_RELA)continue;
+      auto relocated=carrier.getRelocatedSection();if(!relocated)return fail(toString(relocated.takeError()));
+      if(*relocated!=assembled->getBinary()->section_end()&&(*relocated)->getIndex()==section.getIndex())
+       for(auto relocation:carrier.relocations())relocations.push_back(relocation);
+     }
+     auto relocation=relocations.begin();
+     bool valid=*contents==StringRef("\0\0\0\0",4)&&relocation!=relocations.end();
+     if(valid){
+      auto symbol=relocation->getSymbol();valid=relocation->getOffset()==0&&relocation->getType()==ELF::R_X86_64_PC32&&symbol!=assembled->getBinary()->symbol_end();
+      if(valid){
+       auto target=symbol->getName();if(!target)return fail(toString(target.takeError()));
+       auto *function=module->getFunction(*target);
+       auto addend=object::ELFRelocationRef(*relocation).getAddend();if(!addend)return fail(toString(addend.takeError()));
+       valid=*addend==0&&function&&!function->isDeclaration()&&function->getSection()==".init.text"&&!seen.count(function);
+      }
+      ++relocation;valid&=relocation==relocations.end();
+     }
+     if(valid){initcallSections.insert(section.getIndex());++initcallRecords;}
+    }
+    if((elf.getFlags()&ELF::SHF_ALLOC)&&section.getSize()&&
+       (*name!=".export_symbol"||section.isText())&&!initcallSections.count(section.getIndex()))
      return fail("module assembly needs retained code/storage: "+*name);
    }
    for(auto symbol:assembled->getBinary()->symbols()){
@@ -82,7 +112,11 @@ int main(int argc,char **argv) {
     auto section=symbol.getSection();if(!section)return fail(toString(section.takeError()));
     if(*section==assembled->getBinary()->section_end())return fail("module assembly defines an unbound alias");
     auto name=(*section)->getName();if(!name)return fail(toString(name.takeError()));
-    if(*name!=".export_symbol")return fail("module assembly defines a non-export symbol");
+    if(*name!=".export_symbol"){
+     if(!initcallSections.count((*section)->getIndex()))return fail("module assembly defines a non-export symbol");
+     auto symbolName=symbol.getName();if(!symbolName)return fail(toString(symbolName.takeError()));
+     if(auto *value=module->getNamedValue(*symbolName))if(seen.count(value))return fail("selected body uses its initcall record");
+    }
    }
   }
   ValueToValueMapTy map;auto extracted=CloneModule(*module,map,[&](const GlobalValue *value){return definitions.count(value);});
@@ -90,6 +124,7 @@ int main(int argc,char **argv) {
   // Body-local asm and its exception tables remain in the selected bodies;
   // unresolved imports still go through ordinary modpost.
   report["source_translation_unit_asm_bytes"]=int64_t(extracted->getModuleInlineAsm().size());
+  report["source_translation_unit_initcall_records"]=initcallRecords;
   extracted->setModuleInlineAsm("");
   for(auto &global:extracted->globals())if(global.isDeclaration()){
    global.setLinkage(GlobalValue::ExternalLinkage);global.setVisibility(GlobalValue::DefaultVisibility);

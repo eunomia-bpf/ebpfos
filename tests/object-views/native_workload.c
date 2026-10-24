@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <sched.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/syscall.h>
+#include <time.h>
+#include <unistd.h>
+#include "runtime/include/object_selection.h"
+#ifndef RT_OBJECT_MANAGER_PATH
+#define RT_OBJECT_MANAGER_PATH "/manager.o"
+#endif
+static uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC_RAW,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
+int main(int argc,char **argv)
+{
+ if(argc<2)return 2;
+ if(!strcmp(argv[1],"release")){
+  int fd=open("/output/release-native",O_CREAT|O_WRONLY,0600);if(fd<0)return 3;close(fd);return 0;
+ }
+ if(!strcmp(argv[1],"pinned")||!strcmp(argv[1],"unload")){
+  int pinned=!strcmp(argv[1],"pinned");
+  for(unsigned attempt=0;attempt<5000;++attempt){
+   errno=0;int rc=syscall(SYS_delete_module,"rt_file_versions",O_NONBLOCK);int error=rc?-errno:0;
+   if(pinned||!error){printf("module_error,attempts\n%d,%u\n",error,attempt+1);return pinned?error!=-EWOULDBLOCK:0;}
+   if(error!=-EWOULDBLOCK)return 4;usleep(1000);
+  }return 5;
+ }
+ int hold=!strcmp(argv[1],"hold");long expected=hold?7:strtol(argv[1],NULL,10);
+ int fd=open("/dev/zero",O_RDONLY);if(fd<0)return 6;
+ if(rt_object_view_select(RT_OBJECT_MANAGER_PATH,-1))return 7;
+ cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(hold?2:1,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 8;
+ if(hold){const char *ready=getenv("RT_WORKLOAD_READY_FD");if(!ready)return 9;int channel=atoi(ready);int64_t pid=getpid();if(write(channel,&pid,sizeof(pid))!=sizeof(pid))return 10;close(channel);}
+ puts("version,sample,calls,begin_ns,end_ns,errors");
+ unsigned samples=hold?80:21,calls=100000;
+ for(unsigned sample=0;sample<samples;++sample){
+  unsigned errors=0;uint64_t begin=now();
+  for(unsigned i=0;i<calls;++i)errors+=lseek(fd,0,SEEK_SET)!=expected;
+  uint64_t end=now();printf("%ld,%u,%u,%llu,%llu,%u\n",expected,sample,calls,(unsigned long long)begin,(unsigned long long)end,errors);
+  if(errors)return 11;
+ }
+ fflush(stdout);
+ if(hold){unsigned attempt;for(attempt=0;attempt<30000&&access("/output/release-native",F_OK);++attempt)usleep(1000);if(attempt==30000)return 12;}
+ long final=lseek(fd,0,SEEK_SET);close(fd);return final!=expected;
+}

@@ -22,6 +22,7 @@
 #include "../../experiments/rt-live/workload_processes.h"
 #include "workload.h"
 #include "source_compatibility.h"
+#include "native_btf.h"
 #include "../include/object_views.h"
 
 struct ObjectPolicy {
@@ -37,7 +38,7 @@ struct ObjectPolicy {
   unsigned key=0;if(bpf_map_update_elem(map,&key,&request,BPF_ANY))return -errno;
   LIBBPF_OPTS(bpf_test_run_opts,run);if(bpf_prog_test_run_opts(program,&run))return -errno;
   if(run.retval)return -EIO;if(bpf_map_lookup_elem(map,&key,&request))return -errno;
-  if((request.operation==0||request.operation==2)&&!request.result)++publications;
+  if((request.operation==0||request.operation==2||request.operation==4)&&!request.result)++publications;
   return request.result;
  }
  int select(int fd){rt_object_request request{};request.operation=1;request.descriptor=fd;return call(request);}
@@ -141,6 +142,23 @@ int main(int argc,char **argv){
     }else{
     auto *bindings=command->getArray("bindings");if(!bindings||bindings->size()>RT_OBJECT_CAPACITY)throw std::runtime_error("invalid native batch size");
     std::vector<RtSourceCompatibility::Member> effects;rt_object_request request{};request.descriptor=-1;request.generation=index;
+    btf *target_types=types;int module_descriptor=-1;
+    struct ModuleTypes {btf *&types;btf *base;int &fd;~ModuleTypes(){if(types!=base)btf__free(types);if(fd>=0)close(fd);}} module_types{target_types,types,module_descriptor};
+    if(auto module=command->getString("module")){
+     if(!native_comparison)throw std::runtime_error("module targets require native-comparison mode");
+     target_types=rt_module_btf(module->str(),types,module_descriptor);
+     request.operation=4;request.native_btf=module_descriptor;
+     result["module"]=*module;
+    }
+    auto replacement_id=[&](const std::string &name){
+     if(target_types==types)return function_id(name);
+     unsigned found=0;
+     for(unsigned id=btf__type_cnt(types);id<btf__type_cnt(target_types);++id){auto *type=btf__type_by_id(target_types,id);
+      if(btf_kind(type)==BTF_KIND_FUNC&&name==btf__name_by_offset(target_types,type->name_off)){
+       if(found)throw std::runtime_error("ambiguous module function: "+name);found=id;
+      }}
+     if(!found)throw std::runtime_error("missing module function: "+name);return found;
+    };
     std::vector<bpf_object *> candidates;llvm::json::Array program_ids;
     struct LoadedObject {bpf_object *object; bpf_program *program;std::string log;};
     std::map<std::string,LoadedObject> loaded;
@@ -148,7 +166,7 @@ int main(int argc,char **argv){
     if(verified_comparison)request.operation=2;
     for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
      auto native=string(*member,"function");
-     if(native_comparison){auto replacement=string(*member,"replacement");request.sources[request.count++]={function_id(native),function_id(replacement)};}
+     if(native_comparison){auto replacement=string(*member,"replacement");request.sources[request.count++]={function_id(native),replacement_id(replacement)};}
      else{
       auto path=string(*member,"object");
       if(!loaded.count(path)){

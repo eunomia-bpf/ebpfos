@@ -4,6 +4,7 @@
 #include <bpf/bpf_helpers.h>
 #include "../include/object_views.h"
 extern int bpf_ebpfos_function_view_open_native(const struct rt_object_source *, __u32 sources__sz, __u64 generation) __ksym;
+extern int bpf_ebpfos_function_view_open_native_btf(const struct rt_object_source *, __u32 sources__sz, __u64 generation, __u32 descriptor) __ksym;
 extern int bpf_ebpfos_object_view_select(int descriptor) __ksym;
 extern int bpf_ebpfos_object_view_revoke(__u32 descriptor) __ksym;
 extern int bpf_ebpfos_function_view_open_pure(const struct rt_verified_object_source *, __u32 sources__sz, __u64 generation, __u32 program_type) __ksym;
@@ -19,6 +20,10 @@ SEC("syscall") int manage_objects(void *context)
   if(result>=0){r->descriptor=result;result=0;}
  }else if(r->operation==1)result=bpf_ebpfos_object_view_select(r->descriptor);
  else if(r->operation==3)result=bpf_ebpfos_object_view_revoke(r->descriptor);
+ else if(r->operation==4 && r->count && r->count<=RT_OBJECT_CAPACITY){
+  result=bpf_ebpfos_function_view_open_native_btf(r->sources,r->count*sizeof(r->sources[0]),r->generation,r->native_btf);
+  if(result>=0){r->descriptor=result;result=0;}
+ }
  else if(r->operation==2 && r->count && r->count<=RT_OBJECT_CAPACITY){
   result=bpf_ebpfos_function_view_open_pure(r->verified,r->count*sizeof(r->verified[0]),r->generation,BPF_PROG_TYPE_SOCKET_FILTER);
   if(result>=0){r->descriptor=result;result=0;}

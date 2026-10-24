@@ -27,6 +27,7 @@
 #include "../../experiments/rt-live/workload_processes.h"
 #include "workload.h"
 #include "../include/native_entries.h"
+#include "native_btf.h"
 struct Policy {
  bpf_object *object=nullptr;int program=-1,map=-1;rt_native_request request{};
  explicit Policy(const char *path){
@@ -81,22 +82,6 @@ static std::vector<std::string> names(const char *path,Policy &policy,btf *types
  policy.request.count=selected.size();policy.request.descriptor=-1;
  return selected;
 }
-static btf *module_btf(const std::string &module,btf *base,int &descriptor){
- __u32 id=0;
- while(!bpf_btf_get_next_id(id,&id)){
-  int fd=bpf_btf_get_fd_by_id(id);if(fd<0)continue;
-  char name[256]{};bpf_btf_info info{};__u32 size=sizeof(info);
-  info.name=(__u64)(uintptr_t)name;info.name_len=sizeof(name);
-  int error=bpf_obj_get_info_by_fd(fd,&info,&size);
-  if(!error&&info.kernel_btf&&module==name){
-   auto *types=btf__load_from_kernel_by_id_split(id,base);
-   if(libbpf_get_error(types)){close(fd);throw std::runtime_error("read module BTF: "+module);}
-   descriptor=fd;return types;
-  }
-  close(fd);
- }
- throw std::runtime_error("kernel module BTF unavailable: "+module);
-}
 struct NativeWorkloads {
  RtLinkWorkload jobs;
  ~NativeWorkloads(){std::ofstream("/tmp/rt-native-stop");jobs.finish();}
@@ -115,7 +100,7 @@ int main(int argc,char **argv){
    if(error)throw std::runtime_error("load source version module: "+std::to_string(errno));
    auto slash=path.find_last_of('/');initial_module=path.substr(slash==std::string::npos?0:slash+1);
    if(initial_module.size()<4||initial_module.substr(initial_module.size()-3)!=".ko")throw std::runtime_error("module filename");
-   initial_module.resize(initial_module.size()-3);initial_types=module_btf(initial_module,types,initial_fd);
+   initial_module.resize(initial_module.size()-3);initial_types=rt_module_btf(initial_module,types,initial_fd);
   }
   Policy policy(argv[1]);auto selected=names(argv[2],policy,types,initial_types);
   // A containing unit cannot be published through the legacy mixed path.
@@ -228,7 +213,7 @@ int main(int argc,char **argv){
     if(loaded)throw std::runtime_error("load native module: "+std::to_string(errno));
     auto slash=module.find_last_of('/');std::string modname=module.substr(slash==std::string::npos?0:slash+1);
     if(modname.size()>3&&modname.substr(modname.size()-3)==".ko")modname.resize(modname.size()-3);
-    int module_fd=-1;auto *module_types=module_btf(modname,types,module_fd);
+    int module_fd=-1;auto *module_types=rt_module_btf(modname,types,module_fd);
     if(libbpf_get_error(module_types))throw std::runtime_error("load module BTF: "+modname);
     auto ordered=names(manifest.c_str(),policy,types,module_types);
     if(ordered!=selected)throw std::runtime_error("generation changed source unit");

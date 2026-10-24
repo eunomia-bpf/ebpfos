@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from runtime.native_build import compiler_command
+from runtime.native_build import compiler_command, objtool_command
 
 
 class NativeSource(unittest.TestCase):
@@ -77,10 +77,56 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode, 0, q.stderr)
         self.assertNotIn('module asm', ir)
 
+    def test_unreferenced_boot_initcall_is_not_repeated(self):
+        q, ir = self.extract(r'''
+__attribute__((section(".init.text"),used)) int boot(void){return 0;}
+asm(".section .initcall5.init,\"a\"; init_record: .long boot - .; .previous");
+int entry(int x){return x+1;}
+''')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('module asm',ir)
+        self.assertNotIn('define dso_local i32 @boot',ir)
+
+    def test_initcall_record_referenced_by_selected_code_refuses(self):
+        q, _ = self.extract(r'''
+__attribute__((section(".init.text"),used)) int boot(void){return 0;}
+asm(".section .initcall5.init,\"a\"; init_record: .long boot - .; .previous");
+extern volatile int init_record;
+int entry(int x){return x+init_record;}
+''')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'uses its initcall record',q.stderr)
+
+    def test_arbitrary_storage_cannot_masquerade_as_boot_record(self):
+        q, _ = self.extract(r'asm(".section .initcall5.init,\"a\"; init_record: .long 17; .previous"); int entry(int x){return x+1;}')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'needs retained code/storage',q.stderr)
+
+    def test_boot_record_cannot_hide_selected_function_dependency(self):
+        q, _ = self.extract(r'''
+__attribute__((section(".init.text"),used,noinline)) int boot(int x){return x+1;}
+asm(".section .initcall5.init,\"a\"; init_record: .long boot - .; .previous");
+int entry(int x){return boot(x);}
+''')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'needs retained code/storage',q.stderr)
+
     def test_recipe_stops_before_objtool(self):
         recipe = self.root/'cmd'
         recipe.write_text('savedcmd_x.o := clang-18 -Ipath -DVALUE=\'"a b"\' -Wp,-MMD,x.d -pg -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
         self.assertEqual(compiler_command(recipe), ['clang-18', '-Ipath', '-DVALUE="a b"'])
+
+    def test_delayed_objtool_requires_saved_final_link_recipe(self):
+        recipe = self.root/'cmd'
+        recipe.write_text('savedcmd_x.o := clang-18 -flto -c -o x.o /source/x.c\n')
+        with self.assertRaisesRegex(ValueError, 'saved objtool'):
+            objtool_command(recipe, 'version.o', self.root)
+        (self.root/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld.lld-18 -r -o vmlinux.o x.o ; ./tools/objtool/objtool --orc --ibt --link vmlinux.o\n')
+        self.assertIsNone(objtool_command(recipe, 'version.o', self.root))
+        # An ordinary early invocation must still run on the supplied object.
+        recipe.write_text('savedcmd_x.o := clang-18 -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
+        self.assertEqual(objtool_command(recipe, 'version.o', self.root),
+                         ['./objtool', '--orc', '--module', 'version.o'])
 
 
 if __name__ == '__main__':

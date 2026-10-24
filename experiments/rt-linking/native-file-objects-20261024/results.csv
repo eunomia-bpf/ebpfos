@@ -1,0 +1,25 @@
+scope,round,metric,value,unit,native_ns,private_ns,ratio,calls,errors
+source effects checked; no replacement verifier proof,,native_views_published,2,views,,,,,
+source contract differs; zero kernel publications,,added_write_refusals,1,batches,,,,,
+source-equal negative control; actual module prototype refuses,,wrong_ABI_refusals,1,batches,,,,,
+proc/modules; all four native bodies and module code/data; excludes BTF,,module_allocation,12288,bytes,,,,,
+ELF symbol sizes of all four supplied versions; no code-copy baseline,,native_body_extents,58,bytes,,,,,
+controller views closed; worker cleared its task selection,,module_unload_while_object_live,-11,errno,,,,,
+final object release drops native module leases,,module_unload_after_last_close,0,errno,,,,,
+same-source file syscall; first sample excluded; alternating order,0,paired_call_price,,ns/call,59.6281,62.298495,1.044784170550462,4200000,0
+same-source file syscall; first sample excluded; alternating order,1,paired_call_price,,ns/call,61.65809,62.043745,1.00625473478014,4200000,0
+same-source file syscall; first sample excluded; alternating order,2,paired_call_price,,ns/call,62.816405,59.52054,0.9475317793178389,4200000,0
+same-source file syscall; first sample excluded; alternating order,3,paired_call_price,,ns/call,72.90356,61.292175,0.8407295199301653,4200000,0
+same-source file syscall; first sample excluded; alternating order,4,paired_call_price,,ns/call,66.95464,67.18049500000001,1.0033732538924862,4200000,0
+same-source file syscall; first sample excluded; alternating order,5,paired_call_price,,ns/call,64.554295,64.86475,1.0048092075050932,4200000,0
+same-source file syscall; first sample excluded; alternating order,6,paired_call_price,,ns/call,62.122595000000004,70.41306,1.1334532950531122,4200000,0
+same-source file syscall; first sample excluded; alternating order,7,paired_call_price,,ns/call,66.892245,66.688935,0.9969606342259854,4200000,0
+same-source file syscall; first sample excluded; alternating order,8,paired_call_price,,ns/call,67.1823,65.45431500000001,0.974279162815206,4200000,0
+same-source file syscall; first sample excluded; alternating order,9,paired_call_price,,ns/call,66.70958999999999,63.494225,0.9518005582105963,4200000,0
+"includes warmups, concurrent private version and native after unload",,matching_file_calls,52100000,calls,,,,,
+"paired rounds are observations, not an application benefit",,private_to_native_paired_ratio_median,1.0001669440592358,ratio,,,,,
+same-source native object versus original global entry,,private_to_native_paired_ratio_min,0.8407295199301653,ratio,,,,,
+same-source native object versus original global entry,,private_to_native_paired_ratio_max,1.1334532950531122,ratio,,,,,
+"BPF callback admission, queued work, binding revocation and code release",,verified_object_regression_calls,524288,calls,,,,,
+shared module symbol resolver; two complete native journal rounds,,native_journal_regression_switches,8,switches,,,,,
+real global null_lseek source versions and restored Linux entry,,native_journal_regression_calls,18900000,calls,,,,,
