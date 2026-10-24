@@ -22,7 +22,7 @@ def main():
  for path in ['kernel/ebpfos/function_entries.c','kernel/ebpfos/function_entry_slots.h','include/uapi/linux/ebpfos.h']:
   content=(ROOT/'kernel'/path).read_bytes();(source/path).write_bytes(content)
   (r/(path.replace('/','-')+'.gz')).write_bytes(gzip.compress(content))
- run('fixture-generate',['python3',PARENT/'fixture.py','--count',a.count,'--out',w/'fixture'])
+ run('fixture-generate',['python3',ROOT/'tests/native-source/journal_fixture.py','--count',a.count,'--out',w/'fixture'])
  (source/'kernel/ebpfos/rt_native_fixture.c').write_bytes((w/'fixture/fixture.c').read_bytes())
  makefile=source/'kernel/ebpfos/Makefile';text=makefile.read_text();addition='\nobj-y += rt_native_fixture.o\nCFLAGS_rt_native_fixture.o += -fcf-protection=branch\n'
  if addition not in text:makefile.write_text(text+addition)

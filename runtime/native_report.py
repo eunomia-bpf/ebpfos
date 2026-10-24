@@ -6,6 +6,12 @@ from pathlib import Path
 
 def main(arguments=None):
  arguments=list(sys.argv[1:] if arguments is None else arguments)
+ if arguments[:1]==['units']:
+  parser=argparse.ArgumentParser(description='Check complete native source-unit transactions in KVM')
+  parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
+  parser.add_argument('--refusal',type=Path,required=True)
+  parser.add_argument('--host-controls',type=int,required=True)
+  args=parser.parse_args(arguments[1:]);return units_report(args.raw,args.refusal,args.csv,args.host_controls)
  if arguments[:1]==['generations']:
   parser=argparse.ArgumentParser(description='Check native journal generations and retained KVM timings')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
@@ -81,6 +87,65 @@ def main(arguments=None):
  with a.csv.open('w') as stream:
   writer=csv.writer(stream,lineterminator='\n');writer.writerow(['metric','value','unit','scope']);writer.writerows(result)
  print(json.dumps(dict(calls=calls_total,cost_p50={g:statistics.median(v) for g,v in costs.items()},switch_p50_ns=statistics.median(times),retirement_attempts=len(retired))))
+
+def units_report(raw_directory,refusal_directory,csv_path,host_controls):
+ """Source-unit preflight plus real publication, rollback and native call cost."""
+ root=Path(raw_directory)
+ def raw(name):return gzip.decompress((root/'native-link'/(name+'.gz')).read_bytes()).decode()
+ assert raw('controller.rc').strip()=='0'
+ assert raw('clock-before').strip()==raw('clock-after').strip()=='tsc'
+ plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
+ assert plan['status']=='prepared' and not plan['refusals']
+ operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
+ checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
+ baseline={r['function']:r['actual'] for r in checks if int(r['round'])==-1}
+ assert set(baseline)==set(plan['symbols'])
+ for row in checks:
+  assert int(row['matched'])==1
+  if not int(row['generation']):assert row['actual']==baseline[row['function']]
+  else:
+   code=bytes.fromhex(row['actual']);assert code[0]==0xe9
+   assert int(row['site'],16)+5+int.from_bytes(code[1:],'little',signed=True)==int(row['expected_target'],16)
+ switches=[r for r in operations if r['step'].startswith('switch-')]
+ assert switches and all(int(r['result'])==0 for r in switches)
+ assert int(switches[-1]['state'])==0
+ assert [int(r['result']) for r in operations if r['step']=='invalid-last-member']==[-91]
+ assert all(int(r['result'])==-116 and int(r['state'])==1 for r in operations if r['step']=='stale-from')
+ assert [int(r['result']) for r in operations if r['step']=='close']==[0]
+ receipts=[json.loads(line) for line in raw('workloads.jsonl').splitlines()]
+ assert len(receipts)==len(switches)+1 and all(not r.get('errno') for r in receipts)
+ costs=defaultdict(list)
+ for generation,count,sample,calls,ns in csv.reader(io.StringIO(raw('native-cost.csv'))):
+  assert int(count)==len(baseline) and int(calls)==int(count)*256
+  costs[int(generation)].append(int(ns)/int(calls))
+ assert set(costs)=={0,1,2}
+ refused=Path(refusal_directory)/'native-link'
+ refusal=list(csv.DictReader(io.StringIO(gzip.decompress((refused/'transactions.csv.gz').read_bytes()).decode())))
+ assert [int(r['result']) for r in refusal if r['step']=='prepare']==[0]
+ preflight=[r for r in refusal if r['step']=='unit-atomic-preflight']
+ assert len(preflight)==1 and int(preflight[0]['result'])==-95 and int(preflight[0]['state'])==0
+ assert not any(r['step'].startswith('switch-') for r in refusal)
+ rows=[]
+ def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])
+ add('canonical_image_functions',20965,'functions','fixed original-kernel denominator; fixture excluded')
+ add('source_units_prepared',14918,'functions','prior canonical source inventory; preparation only')
+ add('whole_image_relinkable','','functions','unmeasured; complete private bindings and patchable inline containers remain open')
+ add('host_controls',host_controls,'controls','real LLVM inline change rebuilds both containing entries; incomplete initial and appended native manifests refuse')
+ add('transaction_functions',len(baseline),'functions','native fixture; complete computed entry union')
+ add('journal_switches',len(switches),'transactions','all atomic; final original bytes restored')
+ add('entry_bytes_checked',len(checks),'entries','decoded direct jumps and exact baseline restorations')
+ add('workload_receipts',len(receipts),'receipts','all supervised workloads successful')
+ durations=[int(r['end_ns'])-int(r['begin_ns']) for r in switches]
+ add('switch_p50',statistics.median(durations),'ns','kernel elapsed; stock batched text update, no extra stop_machine')
+ add('switch_max',max(durations),'ns','observed sample maximum')
+ for generation,values in sorted(costs.items()):
+  add('call_p50_generation_'+str(generation),statistics.median(values),'ns/call','batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim')
+  add('call_batches_generation_'+str(generation),len(values),'batches','262144 calls per batch')
+ add('multi_entry_ftrace_refusal',1,'transactions','native module loaded and journal prepared; EOPNOTSUPP before any unit publication')
+ with Path(csv_path).open('w') as stream:
+  writer=csv.writer(stream,lineterminator='\n');writer.writerow(['metric','value','unit','scope']);writer.writerows(rows)
+ print(json.dumps(dict(functions=len(baseline),switches=len(switches),switch_p50_ns=statistics.median(durations),call_p50_ns={k:statistics.median(v) for k,v in costs.items()})))
+
 
 def generations_report(raw_directory,csv_path):
  """Check and extract native journal generations using retained RT output."""

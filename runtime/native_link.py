@@ -19,6 +19,8 @@ def main(arguments=None):
     parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
     parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
     parser.add_argument('--rounds', type=int, default=4)
+    parser.add_argument('--units', type=Path, help='Require the complete computed source unit before loading native code')
+    parser.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
     parser.add_argument('--mode', choices=['protected','native-comparison'], default='protected',
                         help='native-comparison is a trusted-code diagnostic; native bodies have no changed-function verifier guarantee')
     args = parser.parse_args(arguments)
@@ -26,12 +28,35 @@ def main(arguments=None):
         parser.error('native replacement bodies have no verifier proof; use verified process binding, or --mode native-comparison for diagnostics')
     if args.rounds < 1:
         parser.error('positive switch rounds required')
-    args.work.mkdir(parents=True, exist_ok=True)
-    args.out.mkdir(parents=True, exist_ok=True)
-    work, out = args.work.resolve(), args.out.resolve()
+    if bool(args.units) != bool(args.functions):
+        parser.error('--units and --functions must be supplied together')
     rows = [line for line in args.manifest.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')]
     if not rows:
         parser.error('empty native manifest')
+    plan = None
+    if args.units:
+        from runtime.link_units import selection, check_manifest
+        plan = selection(args.units, args.functions)
+        check_manifest(plan, rows)
+        if args.generations:
+            for line in args.generations.read_text().splitlines():
+                if line.strip() and not line.lstrip().startswith('#'):
+                    fields = line.split()
+                    if len(fields) != 2:
+                        raise ValueError('module generation needs module and manifest paths')
+                    manifest = Path(fields[1])
+                    if manifest.is_absolute():
+                        manifest = manifest.relative_to('/')
+                    candidates = dict(item.split('=', 1) for item in args.file)
+                    if str(manifest) not in candidates:
+                        raise ValueError('source unit generation manifest needs a --file mapping: '+str(manifest))
+                    check_manifest(plan, Path(candidates[str(manifest)]).read_text().splitlines())
+    args.work.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
+    work, out = args.work.resolve(), args.out.resolve()
+    if plan:
+        from runtime.link_units import write
+        write(out/'unit.json.gz', plan)
     def run(label, command):
         command = list(map(str, command))
         result = subprocess.run(command, capture_output=True)

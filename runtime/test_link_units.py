@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from runtime.link_units import transaction, units
+from runtime.link_units import transaction, units, selection, check_manifest, write
 
 
 class LinkUnits(unittest.TestCase):
@@ -71,6 +71,77 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
         plan = transaction(units(inventory), ['helper', 'other'])
         self.assertEqual(plan['symbols'], [])
         self.assertEqual(plan['refusals'], [dict(function='helper', symbol='second', reason='missing_entry')])
+
+    def test_native_manifest_cannot_omit_an_inline_container(self):
+        plan = transaction(self.prepared, ['helper'])
+        with self.assertRaisesRegex(ValueError, 'second'):
+            check_manifest(plan, ['first new_first other_first'])
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            check_manifest(plan, ['first new_first other_first'] * 2)
+        with self.assertRaisesRegex(ValueError, 'extra'):
+            check_manifest(plan, ['first a b', 'second c d', 'other e f'])
+        check_manifest(plan, ['second c d', 'first a b'])
+
+    def test_changed_inline_body_rebuilds_both_native_entries(self):
+        tool = os.environ['RT_NATIVE_VERSION_EXTRACTOR']
+        write(self.root/'units.json.gz', self.prepared)
+        (self.root/'changed.txt').write_text('# source change\nhelper\n')
+        plan = selection(self.root/'units.json.gz', self.root/'changed.txt')
+        (self.root/'roots.txt').write_text('\n'.join(plan['symbols'])+'\n')
+        source = (self.root/'source.c').read_text().replace('(x*17)^73', '(x*19)^73')
+        (self.root/'changed.c').write_text(source)
+        subprocess.run(['clang-18', '-g', '-O2', '-Xclang', '-disable-llvm-passes',
+                        '-emit-llvm', '-c', self.root/'changed.c', '-o', self.root/'changed.bc'], check=True)
+        subprocess.run([tool, 'prepare', self.root/'changed.bc', self.root/'roots.txt',
+                        'changed', self.root/'prepared.bc', self.root/'prepare.json'], check=True)
+        subprocess.run(['opt-18', '-passes=default<O2>', self.root/'prepared.bc',
+                        '-o', self.root/'optimized.bc'], check=True)
+        subprocess.run([tool, 'extract', self.root/'optimized.bc', self.root/'roots.txt',
+                        'changed', self.root/'extracted.bc', self.root/'extracted.json'], check=True)
+        entries = json.loads((self.root/'extracted.json').read_text())['entries']
+        self.assertEqual([r['source'] for r in entries], ['first', 'second'])
+        driver = self.root/'changed-driver.c'
+        driver.write_text('long changed_0(long); long changed_1(long);\n'
+                          'int main(void){for(long x=-100;x<100;++x){long h=(x*19)^73;'
+                          'if(changed_0(x)!=h+9||changed_1(x)!=h-9)return 1;}return 0;}\n')
+        subprocess.run(['clang-18', '-O2', self.root/'extracted.bc', driver,
+                        '-o', self.root/'changed-test'], check=True)
+        subprocess.run([self.root/'changed-test'], check=True)
+
+    def test_native_link_refuses_incomplete_unit_before_build_or_load(self):
+        from runtime.native_link import main
+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
+            root = Path(directory)
+            write(root/'units.json.gz', self.prepared)
+            (root/'changed').write_text('helper\n')
+            (root/'manifest').write_text('first a b\n')
+            args = ['--mode', 'native-comparison', '--units', str(root/'units.json.gz'),
+                    '--functions', str(root/'changed'), '--manifest', str(root/'manifest')]
+            for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'workload']:
+                args += ['--'+name, str(root/name)]
+            with self.assertRaisesRegex(ValueError, 'second'):
+                main(args)
+            self.assertFalse((root/'work').exists())
+            self.assertFalse((root/'out').exists())
+
+    def test_appended_native_manifest_must_keep_all_inline_containers(self):
+        from runtime.native_link import main
+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
+            root = Path(directory)
+            write(root/'units.json.gz', self.prepared)
+            (root/'changed').write_text('helper\n')
+            (root/'manifest').write_text('first a b\nsecond c d\n')
+            (root/'later').write_text('first e f\n')
+            (root/'generations').write_text('/later.ko /later.tsv\n')
+            args = ['--mode', 'native-comparison', '--units', str(root/'units.json.gz'),
+                    '--functions', str(root/'changed'), '--manifest', str(root/'manifest'),
+                    '--generations', str(root/'generations'), '--file', 'later.tsv='+str(root/'later')]
+            for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'workload']:
+                args += ['--'+name, str(root/name)]
+            with self.assertRaisesRegex(ValueError, 'second'):
+                main(args)
+            self.assertFalse((root/'work').exists())
+            self.assertFalse((root/'out').exists())
 
     def test_same_static_name_in_different_files_stays_separate(self):
         modules = []

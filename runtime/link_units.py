@@ -69,6 +69,36 @@ def transaction(prepared, names):
                 refusals=refused, status='blocked' if refused else 'prepared')
 
 
+def selection(units_path, functions_path):
+    """Expand an explicit source change before compiling or loading its unit."""
+    names = [line.strip() for line in Path(functions_path).read_text().splitlines()
+             if line.strip() and not line.lstrip().startswith('#')]
+    if not names:
+        raise ValueError('empty source function selection')
+    plan = transaction(read(units_path), names)
+    if plan['refusals']:
+        raise ValueError('source link unit refused: ' + json.dumps(plan['refusals']))
+    return plan
+
+
+def check_manifest(plan, lines):
+    """A native generation must supply every containing entry exactly once."""
+    symbols = []
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        fields = line.split()
+        if len(fields) != 3:
+            raise ValueError('native manifest needs three names per row')
+        symbols.append(fields[0])
+    if len(symbols) != len(set(symbols)):
+        raise ValueError('duplicate source entry in native manifest')
+    missing = sorted(set(plan['symbols']) - set(symbols))
+    extra = sorted(set(symbols) - set(plan['symbols']))
+    if missing or extra:
+        raise ValueError('incomplete source link unit: ' + json.dumps(dict(missing=missing, extra=extra)))
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reader', type=Path, required=True)

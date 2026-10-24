@@ -54,8 +54,12 @@ def objtool_command(recipe, obj):
 
 def main(arguments=None):
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ['build', 'source-tree', 'recipe', 'roots', 'extractor', 'out']:
+    for name in ['build', 'source-tree', 'recipe', 'extractor', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
+    roots = p.add_mutually_exclusive_group(required=True)
+    roots.add_argument('--roots', type=Path)
+    roots.add_argument('--units', type=Path, help='Computed source link units; expand changed functions into all containing native entries')
+    p.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
     p.add_argument('--source', type=Path, action='append', required=True,
                    help='One changed translation unit per version, in journal order')
     p.add_argument('--module', default='rt_source_versions')
@@ -63,7 +67,18 @@ def main(arguments=None):
     a = p.parse_args(arguments)
     if not a.module.isidentifier() or len(a.source) < 1:
         p.error('C module name and at least one source version required')
+    if bool(a.units) != bool(a.functions):
+        p.error('--units and --functions must be supplied together')
+    plan = None
+    if a.units:
+        from runtime.link_units import selection
+        plan = selection(a.units, a.functions)
     out = a.out.resolve(); out.mkdir(parents=True, exist_ok=True)
+    if plan:
+        from runtime.link_units import write
+        write(out/'unit.json.gz', plan)
+        a.roots = out/'unit-roots.txt'
+        a.roots.write_text(''.join(name+'\n' for name in plan['symbols']))
     build = a.build.resolve(); source_tree = a.source_tree.resolve()
     command = compiler_command(a.recipe.resolve())
     (out/(a.module+'.ko')).unlink(missing_ok=True)

@@ -1,0 +1,18 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed original-kernel denominator; fixture excluded
+source_units_prepared,14918,functions,prior canonical source inventory; preparation only
+whole_image_relinkable,,functions,unmeasured; complete private bindings and patchable inline containers remain open
+host_controls,20,controls,real LLVM inline change rebuilds both containing entries; incomplete initial and appended native manifests refuse
+transaction_functions,1024,functions,native fixture; complete computed entry union
+journal_switches,48,transactions,all atomic; final original bytes restored
+entry_bytes_checked,50176,entries,decoded direct jumps and exact baseline restorations
+workload_receipts,49,receipts,all supervised workloads successful
+switch_p50,1290918.0,ns,"kernel elapsed; stock batched text update, no extra stop_machine"
+switch_max,1588518,ns,observed sample maximum
+call_p50_generation_0,11.995124816894531,ns/call,batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+call_batches_generation_0,208,batches,262144 calls per batch
+call_p50_generation_1,13.418376922607422,ns/call,batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+call_batches_generation_1,384,batches,262144 calls per batch
+call_p50_generation_2,13.467493057250977,ns/call,batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+call_batches_generation_2,192,batches,262144 calls per batch
+multi_entry_ftrace_refusal,1,transactions,native module loaded and journal prepared; EOPNOTSUPP before any unit publication

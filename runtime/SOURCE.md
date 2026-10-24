@@ -7,6 +7,14 @@ RT's named link service. It shares the existing compiler passes, writer-table
 analysis, entry preparation, KVM transport and native differential workload.
 There is no additional linker or per-function runner.
 
+For trusted native versions, `native-build --units units.json.gz --functions
+changed.txt` expands each source change into all computed containing entries;
+it replaces `--roots`. Pass the same two options to `native-link` to require
+every entry in the initial and appended manifests before loading code.
+Multi-entry source modules require atomic publication; legacy ftrace units
+refuse before switching. The inventory still records preparation, with private
+ABIs, imports and missing patch sites as remaining linking limits.
+
 Configured unmodified C sources can use the same command. A row supplies
 `source: "/configured/source/fs/read_write.c"`, `source_build` (the matching
 Kbuild directory), and `source_command: "fs/.read_write.o.cmd"`; pass

@@ -117,8 +117,10 @@ int main(int argc,char **argv){
    if(initial_module.size()<4||initial_module.substr(initial_module.size()-3)!=".ko")throw std::runtime_error("module filename");
    initial_module.resize(initial_module.size()-3);initial_types=module_btf(initial_module,types,initial_fd);
   }
-  Policy policy(argv[1]);auto selected=names(argv[2],policy,types,initial_types);policy.request.atomic=source_module?0:1;
-  if(source_module&&selected.size()!=1)throw std::runtime_error("initial module mode currently supports one entry; atomic ftrace sets remain open");
+  Policy policy(argv[1]);auto selected=names(argv[2],policy,types,initial_types);
+  // A containing unit cannot be published through the legacy mixed path.
+  // Single ftrace entries retain the existing native-comparison operation.
+  policy.request.atomic=source_module&&selected.size()==1?0:1;
   policy.request.btf_fd=initial_fd;
   unsigned open_operation=source_module?6:0;
   std::ofstream log("/output/transactions.csv");log<<"step,count,from,to,result,state,begin_ns,end_ns,clock_begin_ns,clock_end_ns,extra_stop_machine\n";
@@ -130,6 +132,11 @@ int main(int argc,char **argv){
   if(bad>=0||policy.request.descriptor>=0)throw std::runtime_error("partial native preparation");
   policy.request.entries[policy.request.count-1]=last;
   int error=policy.call(open_operation);record("prepare",error);if(error)throw std::runtime_error("native preparation refused");
+  if(source_module&&selected.size()>1){
+   policy.request.from=0;policy.request.to=0;
+   int atomic=policy.call(1);record("unit-atomic-preflight",atomic);
+   if(atomic)throw std::runtime_error("source unit requires atomic entry publication");
+  }
   if(initial_fd>=0){close(initial_fd);initial_fd=-1;}
   // Optional independently owned setup (e.g. a diagnostic workload entry).
   // It is outside the measured transaction and retains its own journal.
