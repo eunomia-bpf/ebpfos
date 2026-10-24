@@ -1992,3 +1992,14 @@ compiler refresh completion-selected checkpoint,generated_support_functions,595,
 compiler refresh completion-selected checkpoint,new_verifier_verdicts,0,,,results/wk-compiler-checkpoint-20261024-01
 compiler refresh completion-selected checkpoint,new_call_prices,0,,,results/wk-compiler-checkpoint-20261024-01
 compiler refresh completion-selected checkpoint,local_Git_controls_passed,14,,,results/wk-compiler-checkpoint-20261024-01
+stable TTY process trial,BPF_versions_compiled,2,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,complete_load_admissions,2,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,entries_emitted,2,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,task_publication_refusals,2,V,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,process_versions_installed,0,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,native_TTY_pairs,18,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,native_mismatches,0,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,KVM_attempts,6,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,new_call_prices,0,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,new_agent_decisions,0,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01
+stable TTY process trial,new_credit_ns,0,,tty_termios_encode_baud_rate,results/wk-stable-tty-process-20261024-01

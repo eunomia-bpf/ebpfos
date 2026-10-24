@@ -1,0 +1,52 @@
+kind,attempt,version,metric,value,stage,detail,owner,repeats,syscall_errors,observed_input,observed_ispeed,observed_ospeed,wall_ns,cpu_ns,source
+compiler,1,before,ready,0,source-intake,error: unable to load plugin '/workspaces/repository/.build/rt-signature-20261019-01/functional-provider-class/source-interfaces-frontends/source-declarations.so': '/workspaces/repository/.build/rt-signature-20261019-01/functional-provider-class/source-interfaces-frontends/source-declarations.so: cannot open shared object file: No such file or directory',,,,,,,,,results/wk-stable-tty-intake-20261024-01
+compiler,1,fixed,ready,0,source-intake,error: unable to load plugin '/workspaces/repository/.build/rt-signature-20261019-01/functional-provider-class/source-interfaces-frontends/source-declarations.so': '/workspaces/repository/.build/rt-signature-20261019-01/functional-provider-class/source-interfaces-frontends/source-declarations.so: cannot open shared object file: No such file or directory',,,,,,,,,results/wk-stable-tty-intake-20261024-01
+runner,1,,returncode,0,,,,,,,,,,,results/wk-stable-tty-intake-20261024-01
+compiler,2,before,ready,0,native-boundary,LLVM ERROR: cannot read native set: /workspaces/repository/.build/rt-credential-framework-image-20261020-01/source/include/linux/ebpfos_native_set.def,,,,,,,,,results/wk-stable-tty-intake-20261024-02
+compiler,2,fixed,ready,0,native-boundary,LLVM ERROR: cannot read native set: /workspaces/repository/.build/rt-credential-framework-image-20261020-01/source/include/linux/ebpfos_native_set.def,,,,,,,,,results/wk-stable-tty-intake-20261024-02
+runner,2,,returncode,0,,,,,,,,,,,results/wk-stable-tty-intake-20261024-02
+compiler,3,before,ready,1,ready,,,,,,,,,,results/wk-stable-tty-intake-20261024-03
+compiler,3,fixed,ready,1,ready,,,,,,,,,,results/wk-stable-tty-intake-20261024-03
+runner,3,,returncode,1,,,,,,,,,,,results/wk-stable-tty-intake-20261024-03
+runner,4,,returncode,0,,,,,,,,,,,results/wk-stable-tty-intake-20261024-04
+body,,before,complete_load_admitted,1,,instruction slots=549,,,,,,,,,results/wk-stable-tty-intake-20261024-03
+body,,fixed,complete_load_admitted,1,,instruction slots=549,,,,,,,,,results/wk-stable-tty-intake-20261024-03
+entry,,before,emitted,1,,,,,,,,,,,results/wk-stable-tty-intake-20261024-04
+entry,,fixed,emitted,1,,,,,,,,,,,results/wk-stable-tty-intake-20261024-04
+publication,1,before,errno,-2,cold_link,task_entry_unavailable,V,,,,,,,,results/wk-stable-tty-process-20261024-01
+publication,2,fixed,errno,-2,cold_link,task_entry_unavailable,V,,,,,,,,results/wk-stable-tty-process-20261024-01
+runner,,,returncode,1,,,,,,,,,,,results/wk-stable-tty-process-20261024-01
+runner,1,,native_control_returncode,1,,guest incomplete; process CPU clock unavailable in configuration,,,,,,,,,results/wk-stable-tty-process-native-20261024-01
+runner,2,,native_control_returncode,1,,guest completed; helper omitted /tmp required by output export,,,,,,,,,results/wk-stable-tty-process-native-20261024-02
+native_case,,old,input_encoding_mismatches,0,,output=13; input=13,,1,0,13,9600,9600,1024042,1023000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=13; input=14,,1,0,13,9600,9600,133822,133000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=13; input=15,,1,0,13,9600,9600,143763,143000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=14; input=13,,1,0,14,19200,19200,134193,133000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=14; input=14,,1,0,14,19200,19200,131283,130000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=14; input=15,,1,0,14,19200,19200,131163,131000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=15; input=13,,1,0,15,38400,38400,131933,132000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=15; input=14,,1,0,15,38400,38400,198064,198000,results/wk-stable-tty-process-native-20261024-03
+native_case,,old,input_encoding_mismatches,0,,output=15; input=15,,1,0,15,38400,38400,990,1000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=13; input=13,,1,0,13,9600,9600,185934,185000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=13; input=14,,1,0,13,9600,9600,155274,155000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=13; input=15,,1,0,13,9600,9600,130652,130000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=14; input=13,,1,0,14,19200,19200,130283,130000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=14; input=14,,1,0,14,19200,19200,142803,142000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=14; input=15,,1,0,14,19200,19200,130993,131000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=15; input=13,,1,0,15,38400,38400,161753,161000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=15; input=14,,1,0,15,38400,38400,130003,129000,results/wk-stable-tty-process-native-20261024-03
+native_case,,fixed,input_encoding_mismatches,0,,output=15; input=15,,1,0,15,38400,38400,129402,129000,results/wk-stable-tty-process-native-20261024-03
+runner,,,returncode,0,,,,,,,,,,,results/wk-stable-tty-process-native-20261024-03
+host_control,,,local_Git_tests_passed,15,,,,,,,,,,,results/wk-stable-tty-intake-20261024-02
+guest,,,completion_marker,1,,image=/var/tmp/rt-credential-write-source-batches-20261022-01/final-image/arch/x86/boot/bzImage,,,,,,,,,results/wk-stable-tty-intake-20261024-03/pipeline/verify/kvm/named-source-list.serial.gz
+guest,,,completion_marker,1,,image=d372d37c32b38f76b45afe3c6d9854e97cb3f6953a52c6c9a1e5efae01279525,,,,,,,,,results/wk-stable-tty-process-20261024-01/guests/native-serial.log.gz
+guest,,,completion_marker,1,,image=d372d37c32b38f76b45afe3c6d9854e97cb3f6953a52c6c9a1e5efae01279525,,,,,,,,,results/wk-stable-tty-process-20261024-01/guests/compiled-serial.log.gz
+guest,,,completion_marker,0,,image=d372d37c32b38f76b45afe3c6d9854e97cb3f6953a52c6c9a1e5efae01279525,,,,,,,,,results/wk-stable-tty-process-native-20261024-01/native-serial.log.gz
+guest,,,completion_marker,1,,image=d372d37c32b38f76b45afe3c6d9854e97cb3f6953a52c6c9a1e5efae01279525,,,,,,,,,results/wk-stable-tty-process-native-20261024-02/native-serial.log.gz
+guest,,,completion_marker,1,,image=d372d37c32b38f76b45afe3c6d9854e97cb3f6953a52c6c9a1e5efae01279525,,,,,,,,,results/wk-stable-tty-process-native-20261024-03/native-serial.log.gz
+scope,,,new_call_prices,0,,,,,,,,,,,results/wk-stable-tty-process-20261024-01
+scope,,,new_agent_decisions,0,,,,,,,,,,,results/wk-stable-tty-process-20261024-01
+scope,,,new_credit_ns,0,,,,,,,,,,,results/wk-stable-tty-process-20261024-01
+scope,,,process_versions_installed,0,,,,,,,,,,,results/wk-stable-tty-process-20261024-01
+scope,,,KVM_attempts,6,,,,,,,,,,,results/wk-stable-tty-process-20261024-01
+scope,,,livepatch_measured,0,,,,,,,,,,,results/wk-stable-tty-process-20261024-01

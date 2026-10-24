@@ -98,6 +98,27 @@ class PublicationGitTests(unittest.TestCase):
             self.assertEqual(self.git(root, 'show', commit+':evidence.csv'), b'count\n1\n')
             self.assertEqual((root/'upstream').read_text(), 'other lane\n')
 
+    def test_unchanged_flush_pulls_before_push_and_preserves_foreign_work(self):
+        with tempfile.TemporaryDirectory(prefix='wk-pull-unchanged-') as directory:
+            root = self.repository(directory)
+            path = publication.state_path(root)
+            path.parent.mkdir(parents=True)
+            state = dict(last=0, notes=[], paths={
+                'evidence.csv': publication.digest((root/'evidence.csv').read_bytes())})
+            publication.save(path, state)
+            (root/'foreign').write_text('foreign work\n')
+            calls = []
+            original = publication.git
+            def recorded(root, *args):
+                calls.append(args)
+                return original(root, *args)
+            with patch.object(publication, 'git', side_effect=recorded):
+                self.assertTrue(publication._flush(root, path, state, time.time()))
+            self.assertLess(next(i for i, args in enumerate(calls) if args[0] == 'pull'),
+                            next(i for i, args in enumerate(calls) if args[0] == 'push'))
+            self.assertEqual((root/'foreign').read_text(), 'foreign work\n')
+            self.assertEqual(json.loads(path.read_text())['paths'], {})
+
     def test_stale_idle_lock_removed_but_fresh_or_live_git_preserved(self):
         with tempfile.TemporaryDirectory(prefix='wk-stale-index-') as directory:
             root = Path(directory)

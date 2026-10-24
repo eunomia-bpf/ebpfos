@@ -201,15 +201,13 @@ def _flush(root, path, state, now, completed_run=None):
         save(path, state)
         _push(root, path, state, now)
     else:
-        git(root, 'push', 'origin', 'main')
-        if not published(root, paths):
-            raise RuntimeError('WK selected evidence has not been pushed')
-        state['paths'] = {}
-        state['notes'] = []
         # A completed no-change flush also holds the shared mutation interval.
         # Otherwise unchanged reporters stage/push again on every watch tick.
+        state['committed'] = dict(commit=git(root, 'rev-parse', 'HEAD').decode().strip(),
+                                  paths=dict(paths), notes=list(state.get('notes', [])))
         state['last'] = now
         save(path, state)
+        _push(root, path, state, now)
     return True
 
 
