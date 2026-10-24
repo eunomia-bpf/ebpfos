@@ -1,0 +1,1027 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3236,3236,,measurement-summary.json
+baseline_refresh,closure_complete,3236,3236,,
+whole_image,named,3403,3403,,measurement-summary.json
+baseline_refresh,named,3403,3403,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions",
+candidate_scope,,,,"An isolated C++ writable-record proof candidate accepts a dynamic memory length only when existing LLVM value, guard and induction ranges establish a nonnegative maximum. Original memory operations and guards stay unchanged. No proof changes in either census; candidate never installed.",
+census,retained_writer_formal,505,505,Read-only C++ LLVM analysis; zero changed writable-record proofs,
+retained_writer_formal,ebpfos_binding_alloc_bpf,0,0,unit=10010;argument=3;extent=1032;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_admission_consume_bundle_locked.bounded.step,1,1,unit=10016;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_admission_burn_set_locked.bounded.step,1,1,unit=10017;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_executor_root_bundle_release.bounded.step,1,1,unit=10031;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_executor_root_lease_try_begin_slot,1,1,unit=10037;argument=2;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_executor_root_lease_try_begin_slot_rcu,1,1,unit=10038;argument=2;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_component_entry_model,0,0,unit=10050;argument=2;extent=27;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_step_calls_native.bounded.step,1,1,unit=10071;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_function_route_ioctl,0,0,unit=10103;argument=0;extent=112;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_kprog_register.bounded.step,1,1,unit=10278;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_kop_bit64_emit_x86.bounded.step,1,1,unit=10297;argument=3;extent=72;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,perf_swevent_overflow.bounded.step,1,1,unit=10395;argument=4;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_inc_not_zero,1,1,unit=10533;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,perf_addr_filter_vma_adjust,1,1,unit=10572;argument=1;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,perf_event_header__init_id,1,1,unit=10576;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,perf_prepare_header,1,1,unit=10577;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_setup_data_paddr.bounded.step,1,1,unit=1080;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_setup_data_size.bounded.step,1,1,unit=1082;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,boot_params_data_read.bounded.step,1,1,unit=1083;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__e820__range_add,1,1,unit=1092;argument=0;extent=2624;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_e820__mapped_any.bounded.step,1,1,unit=1097;argument=4;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,e820__register_nvs_regions.bounded.step,1,1,unit=1099;argument=0;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,e820_search_gap.bounded.step,1,1,unit=1112;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,force_page_cache_ra.bounded.step,1,1,unit=11134;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,page_cache_ra_order,0,0,unit=11136;argument=1;extent=32;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,file_ra_state_init,1,1,unit=11143;argument=0;extent=32;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,append_e820_table.bounded.step,1,1,unit=1115;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,e820__memblock_setup.bounded.step,1,1,unit=1127;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,inactive_is_low.bounded.step,1,1,unit=11321;argument=1;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,shmem_getattr,0,0,unit=11404;argument=2;extent=192;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,shmem_statfs,1,1,unit=11435;argument=1;extent=120;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,folio_pte_batch.bounded.step,1,1,unit=11499;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,drain_zonestat,1,1,unit=11528;argument=1;extent=11;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,page_alloc_init_late.bounded.step,1,1,unit=11614;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pcpu_block_update,1,1,unit=11679;argument=0;extent=32;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pcpu_next_md_free_region.bounded.step,1,1,unit=11681;argument=3;extent=72;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pcpu_next_fit_region.bounded.step,1,1,unit=11695;argument=3;extent=96;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kfree_sensitive.bounded.step,1,1,unit=11806;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,si_meminfo,1,1,unit=11818;argument=0;extent=112;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,si_mem_available.bounded.step,1,1,unit=11819;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,follow_pfn_pte,1,1,unit=11875;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,text_poke_memcpy.bounded.step,1,1,unit=1191;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,text_poke_memset.bounded.step,1,1,unit=1193;argument=3;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kref_put,0,0,unit=11938;argument=0;extent=4;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pmd_install,0,0,unit=11951;argument=1;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,insert_page_into_pte_locked,1,1,unit=11959;argument=1;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,map_anon_folio_pte_nopf,0,0,unit=11990;argument=1;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__pte_alloc_kernel,1,1,unit=11999;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,mprotect_folio_pte_batch.bounded.step,1,1,unit=12126;argument=4;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,p4d_clear_bad,0,0,unit=12171;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pud_clear_bad,0,0,unit=12172;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pmd_clear_bad,0,0,unit=12173;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hw_breakpoint_arch_parse,1,1,unit=1222;argument=2;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pcpu_free_vm_areas.bounded.step,1,1,unit=12355;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vma_modify_flags,1,1,unit=12382;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,split_page.bounded.step,1,1,unit=12417;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__zone_watermark_ok.bounded.step,1,1,unit=12428;argument=1;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,___free_pages.bounded.step,1,1,unit=12450;argument=3;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__free_pages_core.bounded.step,1,1,unit=12488;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,setup_per_cpu_pageset.bounded.step,1,1,unit=12510;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,page_alloc_cpu_online.bounded.step,1,1,unit=12513;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,page_alloc_cpu_dead.bounded.step,1,1,unit=12514;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,page_frag_cache_drain,1,1,unit=12525;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__page_frag_alloc_align,1,1,unit=12527;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__page_frag_cache_refill,1,1,unit=12528;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kvfree_sensitive.bounded.step,1,1,unit=12634;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,dma_pool_free.bounded.step,1,1,unit=12697;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,memory_present.bounded.step,1,1,unit=12711;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vmemmap_p4d_populate,0,0,unit=12720;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,build_open_flags,1,1,unit=12772;argument=1;extent=20;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,mach_get_cmos_time,1,1,unit=1280;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,arch_dup_task_struct.bounded.step,1,1,unit=1291;argument=2;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,generic_fillattr,0,0,unit=12986;argument=2;extent=192;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fill_mg_cmtime,0,0,unit=12987;argument=0;extent=192;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,generic_fill_statx_attr,1,1,unit=12994;argument=0;extent=192;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,generic_fill_statx_atomic_writes,1,1,unit=12995;argument=0;extent=192;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vfs_statx_path,0,0,unit=13001;argument=2;extent=192;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,legitimize_links.bounded.step,1,1,unit=13122;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,poll_select_set_timeout,1,1,unit=13295;argument=0;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__file_ref_put_badval,1,1,unit=13573;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kern_unmount_array.bounded.step,1,1,unit=13656;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jhash.14808.bounded.step,1,1,unit=13858;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,simple_statfs,1,1,unit=13880;argument=0;extent=120;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,simple_getattr,0,0,unit=13899;argument=2;extent=192;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,memory_read_from_buffer.bounded.step,1,1,unit=13920;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,xfeature_get_offset.bounded.step,1,1,unit=1394;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,paranoid_xstate_size_valid.bounded.step,1,1,unit=1398;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vfs_statfs,0,0,unit=14222;argument=1;extent=120;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vfs_get_fsid,1,1,unit=14224;argument=1;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_inc_not_zero.15179,1,1,unit=14258;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fs_param_is_file_or_string,1,1,unit=14290;argument=3;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fs_param_is_fd,1,1,unit=14291;argument=3;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fs_param_is_enum,1,1,unit=14292;argument=2;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fs_param_is_bool,1,1,unit=14293;argument=3;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vfs_dedupe_file_range,0,0,unit=14339;argument=1;extent=24;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_inc_not_zero.15343,1,1,unit=14359;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pidfs_getattr,0,0,unit=14369;argument=2;extent=192;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,anon_inode_getattr,0,0,unit=14413;argument=2;extent=192;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,total_mapping_size.bounded.step,1,1,unit=14431;argument=2;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,maximum_alignment.bounded.step,1,1,unit=14432;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,smap_gather_stats,0,0,unit=14461;argument=1;extent=176;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,smaps_page_accumulate,1,1,unit=14465;argument=0;extent=176;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,make_uffd_wp_pte,1,1,unit=14481;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,proc_root_getattr,0,0,unit=14518;argument=2;extent=192;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,proc_task_getattr,0,0,unit=14594;argument=2;extent=192;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,name_to_int.bounded.step,1,1,unit=14703;argument=1;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,proc_sys_getattr,0,0,unit=14757;argument=2;extent=192;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kernfs_statfs,1,1,unit=14775;argument=0;extent=120;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_vfs_caps_from_disk,1,1,unit=15062;argument=1;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,lockref_put_or_lock,0,0,unit=15077;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,lockref_get_not_zero,0,0,unit=15079;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,lockref_get_not_dead,0,0,unit=15080;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,lockref_get,0,0,unit=15081;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,prandom_u32_state,1,1,unit=15101;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,prandom_bytes_state.bounded.step,1,1,unit=15103;argument=3;extent=72;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bitmap_to_arr32.bounded.step,1,1,unit=15113;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bitmap_from_arr32.bounded.step,1,1,unit=15116;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_xor.bounded.step,1,1,unit=15123;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_weighted_xor.bounded.step,1,1,unit=15124;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_weighted_or.bounded.step,1,1,unit=15125;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_weight_andnot.bounded.step,1,1,unit=15126;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_weight_and.bounded.step,1,1,unit=15127;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_subset.bounded.step,1,1,unit=15128;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_shift_right.bounded.step,1,1,unit=15129;argument=4;extent=136;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_shift_left.bounded.step,1,1,unit=15130;argument=4;extent=96;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_set.bounded.step,1,1,unit=15131;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_replace.bounded.step,1,1,unit=15132;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_or_equal.bounded.step,1,1,unit=15133;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_or.bounded.step,1,1,unit=15134;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_intersects.bounded.step,1,1,unit=15135;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_equal.bounded.step,1,1,unit=15136;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_complement.bounded.step,1,1,unit=15137;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_clear.bounded.step,1,1,unit=15138;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_andnot.bounded.step,1,1,unit=15139;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bitmap_and.bounded.step,1,1,unit=15140;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sg_init_table.bounded.step,0,0,unit=15155;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sg_init_table.bounded.step,1,1,unit=15155;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__uuid_parse.bounded.step,1,1,unit=15172;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uuid_is_valid.bounded.step,1,1,unit=15173;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uuid_gen,0,0,unit=15174;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,guid_gen,0,0,unit=15176;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vulnerable_to_rfds.bounded.step,1,1,unit=1519;argument=1;extent=80;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vulnerable_to_its.bounded.step,1,1,unit=1520;argument=1;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,iov_iter_extract_bvec_pages.bounded.step,1,1,unit=15204;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_next_bit.bounded.step,1,1,unit=15239;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_next_zero_bit.bounded.step,1,1,unit=15240;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_next_or_bit.bounded.step,1,1,unit=15241;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_next_andnot_bit.bounded.step,1,1,unit=15242;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_next_and_bit.bounded.step,1,1,unit=15243;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_last_bit.bounded.step,1,1,unit=15244;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_first_zero_bit.bounded.step,1,1,unit=15245;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_first_bit.bounded.step,1,1,unit=15246;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_first_andnot_bit.bounded.step,1,1,unit=15247;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_first_and_bit.bounded.step,1,1,unit=15248;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_find_first_and_and_bit.bounded.step,1,1,unit=15249;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jhash.16363.bounded.step,1,1,unit=15319;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,rhashtable_jhash2.bounded.step,1,1,unit=15320;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__do_once_sleepable_done,1,1,unit=15328;argument=1;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_warn_saturate,1,1,unit=15331;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_dec_and_mutex_lock,1,1,unit=15334;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_dec_and_lock_irqsave,1,1,unit=15335;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_dec_and_lock,1,1,unit=15336;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,rcuref_put_slowpath,1,1,unit=15337;argument=0;extent=4;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,rcuref_get_slowpath,1,1,unit=15338;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__genradix_iter_peek_prev,1,1,unit=15351;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__genradix_iter_peek,1,1,unit=15352;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,memcpy_and_pad.bounded.step,1,1,unit=15373;argument=2;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hex2bin.bounded.step,1,1,unit=15387;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,gcd.bounded.step,1,1,unit=15416;argument=2;extent=80;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,int_sqrt.bounded.step,1,1,unit=15422;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,reciprocal_value_adv.bounded.step,1,1,unit=15423;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,crc32c.bounded.step,1,1,unit=15425;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,crc32_le.bounded.step,1,1,unit=15426;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,crc32_be.bounded.step,1,1,unit=15427;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,blake2s_update,0,0,unit=15428;argument=0;extent=120;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,blake2s_final,0,0,unit=15432;argument=0;extent=120;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,chacha_permute.bounded.step,1,1,unit=15436;argument=2;extent=152;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,chacha_block_generic,1,1,unit=15437;argument=0;extent=64;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha256_blocks_generic,1,1,unit=15439;argument=0;extent=32;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha256_init,1,1,unit=15440;argument=0;extent=104;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__sha256_final.bounded.step,0,0,unit=15445;argument=0;extent=104;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__sha256_final.bounded.step,1,1,unit=15445;argument=3;extent=88;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha256_final.bounded.step,0,0,unit=15446;argument=0;extent=104;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha256_final.bounded.step,1,1,unit=15446;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha224_init,1,1,unit=15448;argument=0;extent=104;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha224_final.bounded.step,0,0,unit=15449;argument=0;extent=104;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sha224_final.bounded.step,1,1,unit=15449;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__hmac_sha256_preparekey,0,0,unit=15452;argument=0;extent=32;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__hmac_sha256_preparekey,0,0,unit=15452;argument=1;extent=32;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__hmac_sha256_final.bounded.step,0,0,unit=15453;argument=0;extent=136;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__hmac_sha256_final.bounded.step,1,1,unit=15453;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hmac_sha256_init_usingrawkey,0,0,unit=15455;argument=0;extent=136;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hmac_sha256_final,0,0,unit=15456;argument=0;extent=136;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hmac_sha224_init_usingrawkey,0,0,unit=15460;argument=0;extent=136;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hmac_sha224_final,0,0,unit=15461;argument=0;extent=136;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__hmac_sha256_init,1,1,unit=15474;argument=0;extent=136;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,xxh64_update,0,0,unit=15525;argument=0;extent=80;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,xxh64_reset,1,1,unit=15526;argument=0;extent=80;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,HUF_fillDTableX2ForWeight,0,0,unit=15573;argument=0;extent=4;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_getFrameHeader_advanced,1,1,unit=15617;argument=0;extent=48;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_readSkippableFrame.bounded.step,1,1,unit=15620;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_loadDEntropy,0,0,unit=15634;argument=0;extent=27292;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_getcBlockSize,1,1,unit=15675;argument=1;extent=12;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_buildFSETable,0,0,unit=15678;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_buildFSETable_body_bmi2,0,0,unit=15679;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ZSTD_buildSeqTable,0,0,unit=15681;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,index_update.bounded.step,1,1,unit=15723;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,dict_repeat.bounded.step,1,1,unit=15729;argument=3;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,lzma_len,0,0,unit=15730;argument=1;extent=1028;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,percpu_counter_destroy_many.bounded.step,1,1,unit=15740;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,collect_syscall,1,1,unit=15751;argument=1;extent=72;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__group_cpus_evenly,0,0,unit=15758;argument=2;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__group_cpus_evenly,0,0,unit=15758;argument=3;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,alloc_groups_to_nodes,0,0,unit=15759;argument=2;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,memset_io.bounded.step,1,1,unit=15812;argument=3;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vgacon_invert_region.bounded.step,1,1,unit=15861;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_os_stall.bounded.step,1,1,unit=15931;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_processor_evaluate_cst,0,0,unit=16220;argument=2;extent=592;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_duplicate_processor_id.bounded.step,1,1,unit=16227;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,processor_validated_ids_update.bounded.step,1,1,unit=16237;argument=1;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,delete_gpe_attr_array.bounded.step,1,1,unit=16339;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_hw_disable_gpe_block.bounded.step,1,1,unit=16734;argument=3;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_hw_clear_gpe_block.bounded.step,1,1,unit=16735;argument=3;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_hw_enable_runtime_gpe_block.bounded.step,1,1,unit=16736;argument=3;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_hw_enable_wakeup_gpe_block.bounded.step,1,1,unit=16740;argument=3;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_hw_validate_io_block.bounded.step,1,1,unit=16760;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_ns_check_package_elements.bounded.step,1,1,unit=16827;argument=3;extent=112;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,topology_get_primary_thread.bounded.step,1,1,unit=1683;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_rs_set_address_common,0,0,unit=16918;argument=0;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_rs_convert_resource_to_aml,0,0,unit=16929;argument=0;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_rs_set_resource_length,1,1,unit=16933;argument=1;extent=56;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_rs_set_resource_header,1,1,unit=16934;argument=2;extent=56;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_rs_set_resource_source,0,0,unit=16936;argument=0;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_ut_check_and_repair_ascii.bounded.step,1,1,unit=17020;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_ut_generate_checksum.bounded.step,1,1,unit=17024;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_ut_verify_cdat_checksum,0,0,unit=17025;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_ut_checksum.bounded.step,1,1,unit=17026;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_fan_get_fst,1,1,unit=17217;argument=1;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_aggregate_choices,1,1,unit=17340;argument=1;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_remove_hidden_choices,1,1,unit=17344;argument=1;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cppc_get_perf_ctrs,1,1,unit=17399;argument=1;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cppc_get_perf_caps,1,1,unit=17400;argument=1;extent=32;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cppc_get_perf,1,1,unit=17401;argument=1;extent=20;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,intel_find_matching_signature.bounded.step,1,1,unit=1744;argument=2;extent=72;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,load_ucode_intel_bsp,1,1,unit=1753;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pnpacpi_parse_dma_option.bounded.step,1,1,unit=17552;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,tty_driver_kref_put.bounded.step,1,1,unit=17574;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,tty_termios_copy_hw,1,1,unit=17689;argument=0;extent=44;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,user_termio_to_kernel_termios,1,1,unit=17700;argument=0;extent=44;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,tty_termios_encode_baud_rate.bounded.step,1,1,unit=17799;argument=3;extent=104;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,set_selection_kernel,1,1,unit=17877;argument=0;extent=10;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,handle_diacr.bounded.step,1,1,unit=17917;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,put_queue_utf8.bounded.step,1,1,unit=17918;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kbd_rate,1,1,unit=17941;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,con_driver_unregister_callback.bounded.step,1,1,unit=17985;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vc_init.bounded.step,1,1,unit=18009;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,update_user_maps.bounded.step,1,1,unit=18091;argument=0;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,conv_uni_to_8bit.bounded.step,1,1,unit=18099;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,console_map_init.bounded.step,1,1,unit=18100;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uart_unregister_driver.bounded.step,1,1,unit=18110;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uart_sanitize_serial_rs485,1,1,unit=18121;argument=1;extent=32;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uart_sanitize_serial_rs485_delays,1,1,unit=18122;argument=1;extent=32;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uart_get_icount,1,1,unit=18152;argument=1;extent=80;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,uart_get_baud_rate,0,0,unit=18172;argument=1;extent=44;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,serial8250_register_ports.bounded.step,1,1,unit=18251;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,serial8250_remove.bounded.step,1,1,unit=18255;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_parse_int_src_ovr,0,0,unit=1830;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,serial8250_fifo_wait_for_lsr_thre.bounded.step,1,1,unit=18339;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,crng_fast_key_erasure,1,1,unit=18392;argument=0;extent=64;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__device_link_del,0,0,unit=18464;argument=0;extent=4;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,acpi_parse_mp_wake,0,0,unit=1856;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,platform_unregister_drivers.bounded.step,1,1,unit=18770;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,platform_device_del.bounded.step,1,1,unit=18796;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,platform_add_devices.bounded.step,1,1,unit=18806;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,input_default_getkeycode,1,1,unit=19281;argument=0;extent=40;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,input_mt_report_pointer_emulation.bounded.step,1,1,unit=19348;argument=2;extent=80;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,touchscreen_set_mt_pos,1,1,unit=19380;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,touchscreen_parse_properties,1,1,unit=19382;argument=2;extent=12;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,touch_overlay_process_contact,1,1,unit=19385;argument=2;extent=4;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,synaptics_query_hardware,1,1,unit=19486;argument=1;extent=56;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,synaptics_init_ps2,1,1,unit=19487;argument=1;extent=56;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,synaptics_capability,1,1,unit=19507;argument=1;extent=56;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,synaptics_resolution,1,1,unit=19508;argument=1;extent=56;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,rtc_time64_to_tm,1,1,unit=19621;argument=1;extent=36;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,mc146818_get_time,0,0,unit=19625;argument=0;extent=36;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,power_supply_temp2resist_simple.bounded.step,1,1,unit=19636;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,power_supply_ocv2cap_simple.bounded.step,1,1,unit=19659;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,replace_intsrc_all,0,0,unit=1968;argument=0;extent=44;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,check_irq_src,0,0,unit=1969;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_MP_intsrc_index.bounded.step,1,1,unit=1972;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpuidle_find_deepest_state.bounded.step,1,1,unit=20186;argument=2;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,find_deepest_state.bounded.step,1,1,unit=20189;argument=2;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpuidle_poll_time.bounded.step,1,1,unit=20198;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,store_state_disable,1,1,unit=20224;argument=1;extent=48;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpuidle_remove_device_sysfs.bounded.step,1,1,unit=20235;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hid_concatenate_last_usage_page.bounded.step,1,1,unit=20283;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hid_scan_main.bounded.step,1,1,unit=20286;argument=2;extent=104;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hiddev_free,0,0,unit=20318;argument=0;extent=4;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hidinput_getkeycode,0,0,unit=20341;argument=1;extent=40;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hid_map_usage_clear,1,1,unit=20343;argument=1;extent=28;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hid_map_usage,1,1,unit=20344;argument=1;extent=28;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hidinput_calc_abs_res.bounded.step,1,1,unit=20345;argument=2;extent=80;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hidinput_handle_scroll,1,1,unit=20350;argument=0;extent=28;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpumask_local_spread.bounded.step,1,1,unit=20418;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,copy_bytes.bounded.step,1,1,unit=20445;argument=3;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,dst_setup.bounded.step,1,1,unit=20579;argument=3;extent=96;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,objpool_fini_percpu_slots.bounded.step,1,1,unit=20644;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,memcmp.bounded.step,1,1,unit=20723;argument=2;extent=112;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,strncmp.bounded.step,1,1,unit=20731;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,strncasecmp.bounded.step,1,1,unit=20734;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,minmax_running_min,1,1,unit=20830;argument=0;extent=24;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,minmax_subwin_update,1,1,unit=20831;argument=0;extent=24;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,minmax_running_max,1,1,unit=20832;argument=0;extent=24;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cmdline_find_option_bool.bounded.step,1,1,unit=20872;argument=1;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,copy_mc_to_kernel.bounded.step,1,1,unit=20874;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,lapic_update_legacy_vectors.bounded.step,1,1,unit=2115;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,move_iter.bounded.step,1,1,unit=21423;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,restore_ioapic_entries.bounded.step,1,1,unit=2172;argument=0;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,save_ioapic_entries.bounded.step,1,1,unit=2175;argument=0;extent=80;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,find_irq_entry.bounded.step,1,1,unit=2186;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,arch_early_ioapic_init.bounded.step,1,1,unit=2192;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,clear_IO_APIC.bounded.step,1,1,unit=2195;argument=0;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,mask_ioapic_entries.bounded.step,1,1,unit=2199;argument=0;extent=72;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,find_isa_irq_pin.bounded.step,1,1,unit=2220;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,find_isa_irq_apic.bounded.step,1,1,unit=2221;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,mp_ioapic_registered.bounded.step,1,1,unit=2243;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hpet_disable.bounded.step,1,1,unit=2296;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pfn_range_is_mapped.bounded.step,1,1,unit=2357;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,split_mem_range,0,0,unit=2359;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,save_mr,0,0,unit=2360;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,adjust_range_page_size_mask.bounded.step,0,0,unit=2361;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,adjust_range_page_size_mask.bounded.step,1,1,unit=2361;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fill_pud,1,1,unit=2385;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fill_pmd,1,1,unit=2387;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,fill_pte,1,1,unit=2388;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,phys_pte_init,0,0,unit=2403;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,vmemmap_set_pmd,1,1,unit=2413;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ptep_set_access_flags,1,1,unit=2488;argument=2;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pud_set_huge,1,1,unit=2497;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pmd_set_huge,1,1,unit=2498;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pud_clear_huge,1,1,unit=2499;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pmd_clear_huge,1,1,unit=2500;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pmd_free_pte_page,1,1,unit=2502;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,alloc_pmd_page,1,1,unit=2561;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,unmap_pmd_range,1,1,unit=2563;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__unmap_pmd_range,1,1,unit=2564;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__unmap_pmd_range,1,1,unit=2564;argument=1;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,alloc_pte_page,1,1,unit=2566;argument=0;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pagerange_is_ram_callback,1,1,unit=2627;argument=2;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jit_fill_hole.bounded.step,1,1,unit=2645;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,restore_regs.bounded.step,1,1,unit=2656;argument=3;extent=96;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,detect_insn_reg_usage.bounded.step,1,1,unit=2670;argument=3;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,amd_pmu_lbr_hw_config.bounded.step,1,1,unit=286;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,refcount_inc.3570,1,1,unit=2935;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sigprocmask,1,1,unit=3161;argument=2;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,set_current_blocked,1,1,unit=3240;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,do_sigpending,1,1,unit=3244;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,do_prlimit,1,1,unit=3321;argument=1;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jhash.bounded.step,1,1,unit=3385;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pid_table_root_set_ownership,1,1,unit=3560;argument=1;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,pid_table_root_set_ownership,1,1,unit=3560;argument=2;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,parameqn.bounded.step,1,1,unit=3649;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_kthread_comm.bounded.step,1,1,unit=3700;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,intel_pmu_check_extra_regs,0,0,unit=392;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,add_range,0,0,unit=4064;argument=0;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,add_range_with_merge,0,0,unit=4065;argument=0;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,subtract_range,0,0,unit=4066;argument=0;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,clean_sort_range,0,0,unit=4067;argument=0;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sort_range,0,0,unit=4069;argument=0;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,set_groups,0,0,unit=4104;argument=1;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,groups_sort,0,0,unit=4108;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,task_rq_unlock,1,1,unit=4329;argument=2;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__intel_shared_reg_get_constraints,1,1,unit=446;argument=2;extent=24;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,intel_pebs_isolation_quirk.bounded.step,1,1,unit=448;argument=0;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,intel_check_pebs_isolation.bounded.step,1,1,unit=449;argument=0;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cputime_adjust,0,0,unit=4538;argument=1;extent=24;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,task_rq_unlock.4934,1,1,unit=4544;argument=2;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,balance_rt,1,1,unit=4592;argument=1;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpudl_find,0,0,unit=4620;argument=1;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,balance_dl,1,1,unit=4639;argument=1;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,init_dl_bw,1,1,unit=4691;argument=0;extent=24;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__getparam_dl,1,1,unit=4706;argument=0;extent=56;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_params,1,1,unit=4732;argument=0;extent=56;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpupri_find.bounded.step,1,1,unit=4893;argument=0;extent=8;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,cpupri_find.bounded.step,1,1,unit=4893;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_raw_write_unlock_bh,1,1,unit=5031;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,_raw_spin_unlock_bh,1,1,unit=5041;argument=0;extent=4;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,queued_write_lock_slowpath,0,0,unit=5097;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kmsg_dump_rewind,1,1,unit=5178;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kmsg_dump_get_line,1,1,unit=5181;argument=0;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,kmsg_dump_get_buffer,1,1,unit=5182;argument=0;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,desc_read,1,1,unit=5289;argument=0;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,data_alloc,1,1,unit=5290;argument=2;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,prb_init,0,0,unit=5308;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,irq_free_descs.bounded.step,1,1,unit=5315;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,intel_pmu_pebs_late_setup.bounded.step,1,1,unit=539;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,of_phandle_args_to_fwspec.bounded.step,1,1,unit=5520;argument=4;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,irq_domain_associate_many.bounded.step,1,1,unit=5558;argument=4;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,start_poll_synchronize_rcu_full,1,1,unit=5826;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,start_poll_synchronize_rcu_expedited_full,1,1,unit=5827;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_state_synchronize_rcu_full,1,1,unit=5856;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_completed_synchronize_rcu_full,1,1,unit=5858;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,dma_direct_map_sg,0,0,unit=6094;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,x86_perf_get_lbr,1,1,unit=618;argument=0;extent=20;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,filter_irq_stacks.bounded.step,1,1,unit=6191;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,set_normalized_timespec64,1,1,unit=6196;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jiffies_to_timespec64,1,1,unit=6206;argument=1;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_timespec64,1,1,unit=6211;argument=0;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__get_old_timespec32,1,1,unit=6213;argument=0;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ktime_get_coarse_real_ts64,1,1,unit=6417;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ktime_get_clock_ts64,1,1,unit=6418;argument=1;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,getboottime64,1,1,unit=6421;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,adjust_historical_crosststamp,1,1,unit=6423;argument=4;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ktime_get_coarse_real_ts64_mg,1,1,unit=6450;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ntp_adjtimex,1,1,unit=6463;argument=1;extent=208;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,current_clocksource_store.bounded.step,1,1,unit=6487;argument=4;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,sysfs_get_uname.bounded.step,1,1,unit=6499;argument=3;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,time64_to_tm,1,1,unit=6521;argument=2;extent=40;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,get_boottime_timespec,1,1,unit=6552;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,futex_unqueue_multiple.bounded.step,1,1,unit=6692;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ftrace_check_record,1,1,unit=6837;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,clear_bss.bounded.step,1,1,unit=720;argument=0;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,close_pipe_on_cpu.bounded.step,1,1,unit=7274;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,init_events.bounded.step,1,1,unit=7432;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,filter_parse_regex.bounded.step,1,1,unit=7812;argument=4;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,process_preds,1,1,unit=7822;argument=3;extent=8;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_uprobe_unregister.bounded.step,1,1,unit=8034;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,trace_probe_cleanup.bounded.step,1,1,unit=8194;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_remove_insns.bounded.step,1,1,unit=8333;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_jit_fill_hole_with_zero.bounded.step,1,1,unit=8347;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bpf_free_used_btfs.bounded.step,1,1,unit=8380;argument=2;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_check_timed_may_goto,1,1,unit=8391;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,btf_record_free.bounded.step,1,1,unit=8440;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_raw_tp_link_fill_link_info,1,1,unit=8478;argument=1;extent=64;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_tracing_link_fill_link_info,1,1,unit=8482;argument=0;extent=64;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_prog_get_stats,1,1,unit=8487;argument=0;extent=24;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bpf_prog_put_rcu.bounded.step,1,1,unit=8505;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_obj_unpin_uptrs.bounded.step,1,1,unit=8510;argument=2;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,copy_map_value.bounded.step,1,1,unit=8513;argument=3;extent=160;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,convert_pseudo_ld_imm64.bounded.step,1,1,unit=8641;argument=1;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,linked_regs_pack.bounded.step,1,1,unit=8678;argument=1;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,release_reference_nomark.bounded.step,1,1,unit=8687;argument=2;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__collect_linked_regs,0,0,unit=8693;argument=0;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_copy_from_user_str.bounded.step,1,1,unit=8850;argument=4;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_dynptr_clone,1,1,unit=8853;argument=0;extent=16;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_dynptr_file_discard,0,0,unit=8855;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_bits_next,0,0,unit=8865;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_rbtree_remove,0,0,unit=8890;argument=0;extent=16;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_rbtree_remove,0,0,unit=8890;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,__bpf_list_del,0,0,unit=8949;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_file_fetch_bytes.bounded.step,1,1,unit=8950;argument=4;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,tnum_sbin.bounded.step,1,1,unit=9033;argument=4;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,arg_track_join,1,1,unit=9090;argument=1;extent=10;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_num_destroy,1,1,unit=9099;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_num_new,1,1,unit=9100;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_num_next,0,0,unit=9101;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_map_fill_link_info,1,1,unit=9130;argument=1;extent=64;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_task_new,0,0,unit=9139;argument=0;extent=24;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_task_next,0,0,unit=9140;argument=0;extent=24;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_task_vma_new,0,0,unit=9142;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_fill_link_info,1,1,unit=9150;argument=0;extent=64;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jhash.9748.bounded.step,1,1,unit=9193;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,htab_free_elems.bounded.step,1,1,unit=9239;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_fd_array_map_clear.bounded.step,1,1,unit=9319;argument=2;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_ebpfos_map_external_put_rcu.bounded.step,1,1,unit=9359;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,jhash.9831.bounded.step,1,1,unit=9374;argument=3;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_insn_array_init.bounded.step,1,1,unit=9414;argument=2;extent=72;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_insn_array_ready.bounded.step,1,1,unit=9415;argument=1;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_insn_array_adjust.bounded.step,1,1,unit=9417;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_insn_array_adjust_after_remove.bounded.step,1,1,unit=9418;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_local_storage_map_alloc,0,0,unit=9447;argument=0;extent=136;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_opt_remove_dead_code.bounded.step,1,1,unit=9474;argument=1;extent=88;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,add_kfunc_in_insns.bounded.step,1,1,unit=9478;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,adjust_jmp_off.bounded.step,1,1,unit=9479;argument=3;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,compute_scc_callchain.bounded.step,0,0,unit=9502;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,compute_scc_callchain.bounded.step,1,1,unit=9502;argument=2;extent=64;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,check_ids.bounded.step,0,0,unit=9511;argument=2;extent=4808;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,check_ids.bounded.step,1,1,unit=9511;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,check_scalar_ids,0,0,unit=9514;argument=2;extent=4808;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,btf_struct_metas_free.bounded.step,1,1,unit=9584;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,btf_repeat_fields.bounded.step,1,1,unit=9631;argument=1;extent=120;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,hash_cands.bounded.step,1,1,unit=9736;argument=2;extent=56;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,check_timeout,1,1,unit=9806;argument=2;extent=32;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,apply_range_clear_cb,1,1,unit=9827;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,stack_map_get_build_id_offset,0,0,unit=9872;argument=0;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,stack_map_get_next_key.bounded.step,1,1,unit=9884;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_map_struct_ops_info_fill,1,1,unit=9913;argument=0;extent=104;required=0;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_struct_ops_map_free_ksyms.bounded.step,1,1,unit=9926;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_struct_ops_map_free_image.bounded.step,1,1,unit=9927;argument=1;extent=32;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_struct_ops_map_dissoc_progs.bounded.step,1,1,unit=9928;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_struct_ops_map_put_progs.bounded.step,1,1,unit=9929;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_struct_ops_map_add_ksyms.bounded.step,1,1,unit=9930;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_acquire,1,1,unit=9932;argument=0;extent=16;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_and,1,1,unit=9933;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_clear,1,1,unit=9936;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_copy,1,1,unit=9938;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_full.bounded.step,1,1,unit=9945;argument=1;extent=48;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_or,1,1,unit=9947;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_populate.bounded.step,1,1,unit=9948;argument=3;extent=40;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_setall,1,1,unit=9952;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_cpumask_xor,1,1,unit=9958;argument=0;extent=16;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_kmem_cache_new,1,1,unit=9981;argument=0;extent=8;required=1;retained_extent=1,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,bpf_iter_kmem_cache_next,0,0,unit=9982;argument=0;extent=8;required=1;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_prog_identity_put,0,0,unit=9992;argument=0;extent=1032;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+retained_writer_formal,ebpfos_binding_put.bounded.step,1,1,unit=9994;argument=1;extent=24;required=0;retained_extent=0,census-?.tsv;candidate-census-?.tsv
+census,source_writer_formal,257,257,Read-only C++ LLVM analysis; zero changed writable-record proofs,
+source_writer_formal,HUF_fillDTableX2ForWeight,0,0,unit=source;argument=0;extent=4;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ZSTD_buildFSETable,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ZSTD_buildFSETable_body_bmi2,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ZSTD_buildSeqTable,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ZSTD_getFrameHeader_advanced,1,1,unit=source;argument=0;extent=48;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ZSTD_getcBlockSize,1,1,unit=source;argument=2;extent=12;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ZSTD_loadDEntropy,0,0,unit=source;argument=0;extent=27292;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__bpf_list_del,0,0,unit=source;argument=0;extent=16;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__collect_linked_regs,0,0,unit=source;argument=0;extent=24;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__device_link_del,0,0,unit=source;argument=0;extent=4;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__do_once_sleepable_done,1,1,unit=source;argument=1;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__e820__range_add,1,1,unit=source;argument=0;extent=2624;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__file_ref_put_badval,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__genradix_iter_peek,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__genradix_iter_peek_prev,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__get_old_timespec32,1,1,unit=source;argument=0;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__getparam_dl,1,1,unit=source;argument=1;extent=56;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__group_cpus_evenly,0,0,unit=source;argument=4;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__group_cpus_evenly,0,0,unit=source;argument=5;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__hmac_sha256_init,1,1,unit=source;argument=0;extent=136;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__hmac_sha256_preparekey,0,0,unit=source;argument=0;extent=32;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__hmac_sha256_preparekey,0,0,unit=source;argument=1;extent=32;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,__intel_shared_reg_get_constraints,1,1,unit=source;argument=2;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__page_frag_alloc_align,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__page_frag_cache_refill,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__pte_alloc_kernel,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__unmap_pmd_range,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,__unmap_pmd_range,1,1,unit=source;argument=1;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,_aggregate_choices,1,1,unit=source;argument=1;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,_raw_spin_unlock_bh,1,1,unit=source;argument=0;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,_raw_write_unlock_bh,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,_remove_hidden_choices,1,1,unit=source;argument=1;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_fan_get_fst,1,1,unit=source;argument=1;extent=24;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_parse_int_src_ovr,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_parse_mp_wake,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_processor_evaluate_cst,0,0,unit=source;argument=2;extent=592;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_rs_convert_resource_to_aml,0,0,unit=source;argument=1;extent=56;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_rs_set_address_common,0,0,unit=source;argument=0;extent=56;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_rs_set_resource_header,1,1,unit=source;argument=2;extent=56;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_rs_set_resource_length,1,1,unit=source;argument=1;extent=56;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_rs_set_resource_source,0,0,unit=source;argument=0;extent=56;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,acpi_ut_verify_cdat_checksum,0,0,unit=source;argument=0;extent=16;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,add_range,0,0,unit=source;argument=0;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,add_range_with_merge,0,0,unit=source;argument=0;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,adjust_historical_crosststamp,1,1,unit=source;argument=4;extent=24;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,alloc_groups_to_nodes,0,0,unit=source;argument=2;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,alloc_pmd_page,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,alloc_pte_page,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,anon_inode_getattr,0,0,unit=source;argument=2;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,apply_range_clear_cb,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,arg_track_join,1,1,unit=source;argument=4;extent=10;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,balance_dl,1,1,unit=source;argument=2;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,balance_rt,1,1,unit=source;argument=2;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,blake2s_final,0,0,unit=source;argument=0;extent=120;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,blake2s_update,0,0,unit=source;argument=0;extent=120;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_check_timed_may_goto,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_acquire,0,0,unit=source;argument=0;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_and,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_clear,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_copy,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_or,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_setall,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_cpumask_xor,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_dynptr_clone,1,1,unit=source;argument=1;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_dynptr_file_discard,0,0,unit=source;argument=0;extent=16;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_bits_next,0,0,unit=source;argument=0;extent=16;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_fill_link_info,1,1,unit=source;argument=1;extent=64;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_kmem_cache_new,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_kmem_cache_next,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_map_fill_link_info,1,1,unit=source;argument=1;extent=64;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_num_destroy,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_num_new,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_num_next,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_task_new,0,0,unit=source;argument=0;extent=24;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_task_next,0,0,unit=source;argument=0;extent=24;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_iter_task_vma_new,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_local_storage_map_alloc,0,0,unit=source;argument=1;extent=136;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_map_struct_ops_info_fill,1,1,unit=source;argument=0;extent=104;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_prog_get_stats,1,1,unit=source;argument=1;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_raw_tp_link_fill_link_info,1,1,unit=source;argument=1;extent=64;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_rbtree_remove,0,0,unit=source;argument=0;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_rbtree_remove,0,0,unit=source;argument=1;extent=32;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,bpf_tracing_link_fill_link_info,1,1,unit=source;argument=1;extent=64;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,build_open_flags,1,1,unit=source;argument=1;extent=20;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,chacha_block_generic,1,1,unit=source;argument=0;extent=64;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,check_irq_src,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,check_scalar_ids,0,0,unit=source;argument=2;extent=4808;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,check_timeout,1,1,unit=source;argument=2;extent=32;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,clean_sort_range,0,0,unit=source;argument=0;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,collect_syscall,1,1,unit=source;argument=1;extent=72;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,cppc_get_perf,1,1,unit=source;argument=1;extent=20;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,cppc_get_perf_caps,1,1,unit=source;argument=1;extent=32;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,cppc_get_perf_ctrs,1,1,unit=source;argument=1;extent=24;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,cpudl_find,0,0,unit=source;argument=2;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,cputime_adjust,0,0,unit=source;argument=1;extent=24;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,crng_fast_key_erasure,1,1,unit=source;argument=0;extent=64;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,data_alloc,1,1,unit=source;argument=2;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,desc_read,1,1,unit=source;argument=2;extent=24;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,dma_direct_map_sg,0,0,unit=source;argument=1;extent=32;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,do_prlimit,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,do_sigpending,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,drain_zonestat,1,1,unit=source;argument=1;extent=11;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ebpfos_binding_alloc_bpf,0,0,unit=source;argument=3;extent=1032;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ebpfos_component_entry_model,0,0,unit=source;argument=2;extent=27;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ebpfos_executor_root_lease_try_begin_slot,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ebpfos_executor_root_lease_try_begin_slot_rcu,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ebpfos_function_route_ioctl,0,0,unit=source;argument=0;extent=112;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ebpfos_prog_identity_put,0,0,unit=source;argument=0;extent=1032;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,file_ra_state_init,1,1,unit=source;argument=0;extent=32;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fill_mg_cmtime,0,0,unit=source;argument=0;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,fill_pmd,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fill_pte,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fill_pud,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,follow_pfn_pte,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fs_param_is_bool,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fs_param_is_enum,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fs_param_is_fd,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,fs_param_is_file_or_string,1,1,unit=source;argument=3;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ftrace_check_record,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,generic_fill_statx_atomic_writes,1,1,unit=source;argument=0;extent=192;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,generic_fill_statx_attr,1,1,unit=source;argument=1;extent=192;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,generic_fillattr,0,0,unit=source;argument=3;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,get_boottime_timespec,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,get_completed_synchronize_rcu_full,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,get_params,1,1,unit=source;argument=1;extent=56;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,get_state_synchronize_rcu_full,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,get_timespec64,1,1,unit=source;argument=0;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,get_vfs_caps_from_disk,1,1,unit=source;argument=2;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,getboottime64,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,guid_gen,0,0,unit=source;argument=0;extent=16;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,hid_map_usage,1,1,unit=source;argument=1;extent=28;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,hid_map_usage_clear,1,1,unit=source;argument=1;extent=28;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,hiddev_free,0,0,unit=source;argument=0;extent=4;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,hidinput_getkeycode,1,1,unit=source;argument=1;extent=40;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,hidinput_handle_scroll,1,1,unit=source;argument=0;extent=28;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,hmac_sha224_init_usingrawkey,0,0,unit=source;argument=0;extent=136;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,hmac_sha256_init_usingrawkey,0,0,unit=source;argument=0;extent=136;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,hw_breakpoint_arch_parse,1,1,unit=source;argument=2;extent=24;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,init_dl_bw,1,1,unit=source;argument=0;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,input_default_getkeycode,1,1,unit=source;argument=1;extent=40;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,insert_page_into_pte_locked,1,1,unit=source;argument=1;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,intel_pmu_check_extra_regs,0,0,unit=source;argument=0;extent=32;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,jiffies_to_timespec64,1,1,unit=source;argument=1;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,kbd_rate,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,kernfs_statfs,1,1,unit=source;argument=1;extent=120;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,kmsg_dump_get_buffer,1,1,unit=source;argument=0;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,kmsg_dump_get_line,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,kmsg_dump_rewind,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,kref_put,0,0,unit=source;argument=0;extent=4;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,ktime_get_clock_ts64,1,1,unit=source;argument=1;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ktime_get_coarse_real_ts64,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ktime_get_coarse_real_ts64_mg,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,load_ucode_intel_bsp,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,lockref_get,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,lockref_get_not_dead,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,lockref_get_not_zero,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,lockref_put_or_lock,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,lzma_len,0,0,unit=source;argument=1;extent=1028;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,mach_get_cmos_time,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,make_uffd_wp_pte,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,map_anon_folio_pte_nopf,0,0,unit=source;argument=1;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,mc146818_get_time,0,0,unit=source;argument=0;extent=36;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,minmax_running_max,1,1,unit=source;argument=0;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,minmax_running_min,1,1,unit=source;argument=0;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,minmax_subwin_update,1,1,unit=source;argument=0;extent=24;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ntp_adjtimex,1,1,unit=source;argument=1;extent=208;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,p4d_clear_bad,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,page_cache_ra_order,0,0,unit=source;argument=1;extent=32;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,page_frag_cache_drain,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pagerange_is_ram_callback,1,1,unit=source;argument=2;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pcpu_block_update,1,1,unit=source;argument=0;extent=32;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,perf_addr_filter_vma_adjust,1,1,unit=source;argument=2;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,perf_event_header__init_id,1,1,unit=source;argument=0;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,perf_prepare_header,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,phys_pte_init,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,pid_table_root_set_ownership,1,1,unit=source;argument=1;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pid_table_root_set_ownership,1,1,unit=source;argument=2;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pidfs_getattr,0,0,unit=source;argument=2;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,pmd_clear_bad,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,pmd_clear_huge,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pmd_free_pte_page,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pmd_install,0,0,unit=source;argument=1;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,pmd_set_huge,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,poll_select_set_timeout,1,1,unit=source;argument=0;extent=16;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,prandom_u32_state,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,prb_init,0,0,unit=source;argument=3;extent=24;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,proc_root_getattr,0,0,unit=source;argument=2;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,proc_sys_getattr,0,0,unit=source;argument=2;extent=192;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,proc_task_getattr,0,0,unit=source;argument=2;extent=192;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,process_preds,1,1,unit=source;argument=3;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,ptep_set_access_flags,1,1,unit=source;argument=2;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pud_clear_bad,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,pud_clear_huge,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,pud_set_huge,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,queued_write_lock_slowpath,0,0,unit=source;argument=0;extent=8;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,rcuref_get_slowpath,1,1,unit=source;argument=0;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,rcuref_put_slowpath,0,0,unit=source;argument=0;extent=4;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_dec_and_lock,0,0,unit=source;argument=0;extent=4;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_dec_and_lock_irqsave,0,0,unit=source;argument=0;extent=4;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_dec_and_mutex_lock,0,0,unit=source;argument=0;extent=4;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_inc.3570,0,0,unit=source;argument=0;extent=4;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_inc_not_zero,0,0,unit=source;argument=0;extent=4;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_inc_not_zero.15179,0,0,unit=source;argument=0;extent=4;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_inc_not_zero.15343,0,0,unit=source;argument=0;extent=4;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,refcount_warn_saturate,1,1,unit=source;argument=0;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,replace_intsrc_all,0,0,unit=source;argument=0;extent=44;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,rtc_time64_to_tm,1,1,unit=source;argument=1;extent=36;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,save_mr,0,0,unit=source;argument=0;extent=24;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,set_current_blocked,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,set_groups,0,0,unit=source;argument=1;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,set_normalized_timespec64,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,set_selection_kernel,1,1,unit=source;argument=0;extent=10;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,sha224_init,1,1,unit=source;argument=0;extent=104;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,sha256_blocks_generic,1,1,unit=source;argument=0;extent=32;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,sha256_init,1,1,unit=source;argument=0;extent=104;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,shmem_getattr,0,0,unit=source;argument=2;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,shmem_statfs,1,1,unit=source;argument=1;extent=120;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,si_meminfo,1,1,unit=source;argument=0;extent=112;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,sigprocmask,1,1,unit=source;argument=2;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,simple_getattr,0,0,unit=source;argument=2;extent=192;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,simple_statfs,1,1,unit=source;argument=1;extent=120;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,smap_gather_stats,0,0,unit=source;argument=1;extent=176;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,smaps_page_accumulate,1,1,unit=source;argument=0;extent=176;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,split_mem_range,0,0,unit=source;argument=0;extent=24;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,stack_map_get_build_id_offset,0,0,unit=source;argument=0;extent=32;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,start_poll_synchronize_rcu_expedited_full,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,start_poll_synchronize_rcu_full,1,1,unit=source;argument=0;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,store_state_disable,1,1,unit=source;argument=1;extent=48;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,subtract_range,0,0,unit=source;argument=0;extent=16;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,synaptics_capability,1,1,unit=source;argument=1;extent=56;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,synaptics_init_ps2,1,1,unit=source;argument=1;extent=56;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,synaptics_query_hardware,1,1,unit=source;argument=1;extent=56;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,synaptics_resolution,1,1,unit=source;argument=1;extent=56;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,task_rq_unlock,1,1,unit=source;argument=2;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,task_rq_unlock.4934,1,1,unit=source;argument=2;extent=16;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,time64_to_tm,1,1,unit=source;argument=2;extent=40;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,touch_overlay_process_contact,1,1,unit=source;argument=2;extent=4;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,touchscreen_parse_properties,1,1,unit=source;argument=2;extent=12;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,touchscreen_set_mt_pos,1,1,unit=source;argument=0;extent=4;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,tty_termios_copy_hw,1,1,unit=source;argument=0;extent=44;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,uart_get_baud_rate,0,0,unit=source;argument=1;extent=44;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,uart_get_icount,1,1,unit=source;argument=1;extent=80;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,uart_sanitize_serial_rs485,1,1,unit=source;argument=1;extent=32;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,uart_sanitize_serial_rs485_delays,1,1,unit=source;argument=1;extent=32;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,unmap_pmd_range,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,user_termio_to_kernel_termios,1,1,unit=source;argument=0;extent=44;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,uuid_gen,0,0,unit=source;argument=0;extent=16;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,vfs_dedupe_file_range,0,0,unit=source;argument=1;extent=24;required=1;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,vfs_get_fsid,1,1,unit=source;argument=1;extent=8;required=0;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,vfs_statfs,0,0,unit=source;argument=1;extent=120;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,vfs_statx_path,0,0,unit=source;argument=2;extent=192;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,vma_modify_flags,1,1,unit=source;argument=5;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,vmemmap_p4d_populate,0,0,unit=source;argument=0;extent=8;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+source_writer_formal,vmemmap_set_pmd,1,1,unit=source;argument=0;extent=8;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,x86_perf_get_lbr,1,1,unit=source;argument=0;extent=20;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,xxh64_reset,1,1,unit=source;argument=0;extent=80;required=1;retained_extent=1,source-before.tsv;source-after.tsv
+source_writer_formal,xxh64_update,0,0,unit=source;argument=0;extent=80;required=0;retained_extent=0,source-before.tsv;source-after.tsv
+census,retained_units_read,,15341,,
+source_census_scope,,,,491 distinct numeric writer-body names selected from the retained bank; 257 writer-formal observations in the original-source preparation image. This sample is not a census of every original-source formal.,
+canonical_source_identity,xxh64_digest,,same definition,"Extracted canonical linked-ir.bc definition agrees with the source preparation definition; LLVM instruction comparison, not execution.",source-identity.json
+canonical_source_identity,xxh64_reset,,same definition,"Extracted canonical linked-ir.bc definition agrees with the source preparation definition; LLVM instruction comparison, not execution.",source-identity.json
+canonical_source_identity,xxh64_update,,same definition,"Extracted canonical linked-ir.bc definition agrees with the source preparation definition; LLVM instruction comparison, not execution.",source-identity.json
+original_source_recompile,xxh64_update,,compiled,Delivered compiler and ordinary canonical pipeline; no argument annotation erased,fresh-summary.json;fresh/xxh64_update
+original_source_recompile,xxh64_reset,,compiled,Delivered compiler and ordinary canonical pipeline; no argument annotation erased,fresh-summary.json;fresh/xxh64_reset
+original_source_recompile,xxh64_digest,,compiled,Delivered compiler and ordinary canonical pipeline; no argument annotation erased,fresh-summary.json;fresh/xxh64_digest
+paired_root_before,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs,,component unit duplicate state needs binding: init_task,id=90,before/verdicts.json
+paired_root_before,populate_rootfs,,component unit duplicate state needs binding: init_task,id=91,before/verdicts.json
+paired_root_before,do_populate_rootfs,,component unit duplicate state needs binding: delayed_fput_list,id=92,before/verdicts.json
+paired_root_before,xxh64_update,,no terminating verifier diagnostic (last instruction: memory store),id=15525,before/verdicts.json
+paired_root_before,xxh64_reset,,admitted,id=15526,before/verdicts.json
+paired_root_before,xxh64_digest,,admitted,id=15527,before/verdicts.json
+paired_root_before,zstd_decompress_using_ddict,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [363] section: -2,id=15565,before/verdicts.json
+paired_root_before,zstd_decompress_stream,,libbpf: failed to find BTF for extern 'ZSTD_decompressStream' [114] section: -2,id=15566,before/verdicts.json
+paired_root_before,zstd_decompress_dctx,,libbpf: failed to find BTF for extern 'ZSTD_getDDict' [104] section: -2,id=15567,before/verdicts.json
+paired_root_before,ZSTD_decompress_usingDict,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [345] section: -2,id=15628,before/verdicts.json
+paired_root_before,ZSTD_decompressDCtx,,libbpf: failed to find BTF for extern 'ZSTD_getDDict' [192] section: -2,id=15635,before/verdicts.json
+paired_root_before,ZSTD_decompress_usingDDict,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [378] section: -2,id=15637,before/verdicts.json
+paired_root_before,ZSTD_decompressContinue,,libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [132] section: -2,id=15641,before/verdicts.json
+paired_root_before,ZSTD_decompressContinueStream,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [221] section: -2,id=15673,before/verdicts.json
+paired_root_before,ZSTD_decompressStream_simpleArgs,,libbpf: failed to find BTF for extern 'ZSTD_decompressStream' [200] section: -2,id=15674,before/verdicts.json
+paired_root_before,decompress_method,,libbpf: failed to find BTF for extern 'gunzip': -2,id=20425,before/verdicts.json
+fresh_kvm_loads,before,,11,Other verdicts reused only for identical complete ELF and field authority,verify.log
+paired_first_stop_before,component_link,,3,,
+paired_first_stop_before,no_diagnostic_store,,1,,
+paired_first_stop_before,admitted,,2,,
+paired_first_stop_before,unresolved_symbol,,10,,
+program_loads,before,,2,,
+paired_root_after,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs,,component unit duplicate state needs binding: init_task,id=90,after/verdicts.json
+paired_root_after,populate_rootfs,,component unit duplicate state needs binding: init_task,id=91,after/verdicts.json
+paired_root_after,do_populate_rootfs,,component unit duplicate state needs binding: delayed_fput_list,id=92,after/verdicts.json
+paired_root_after,xxh64_update,,no terminating verifier diagnostic (last instruction: memory store),id=15525,after/verdicts.json
+paired_root_after,xxh64_reset,,admitted,id=15526,after/verdicts.json
+paired_root_after,xxh64_digest,,admitted,id=15527,after/verdicts.json
+paired_root_after,zstd_decompress_using_ddict,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [363] section: -2,id=15565,after/verdicts.json
+paired_root_after,zstd_decompress_stream,,libbpf: failed to find BTF for extern 'ZSTD_decompressStream' [114] section: -2,id=15566,after/verdicts.json
+paired_root_after,zstd_decompress_dctx,,libbpf: failed to find BTF for extern 'ZSTD_getDDict' [104] section: -2,id=15567,after/verdicts.json
+paired_root_after,ZSTD_decompress_usingDict,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [345] section: -2,id=15628,after/verdicts.json
+paired_root_after,ZSTD_decompressDCtx,,libbpf: failed to find BTF for extern 'ZSTD_getDDict' [192] section: -2,id=15635,after/verdicts.json
+paired_root_after,ZSTD_decompress_usingDDict,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [378] section: -2,id=15637,after/verdicts.json
+paired_root_after,ZSTD_decompressContinue,,libbpf: failed to find BTF for extern 'ZSTD_decompressBlock_internal' [132] section: -2,id=15641,after/verdicts.json
+paired_root_after,ZSTD_decompressContinueStream,,libbpf: failed to find BTF for extern 'ZSTD_DCtx_selectFrameDDict' [221] section: -2,id=15673,after/verdicts.json
+paired_root_after,ZSTD_decompressStream_simpleArgs,,libbpf: failed to find BTF for extern 'ZSTD_decompressStream' [200] section: -2,id=15674,after/verdicts.json
+paired_root_after,decompress_method,,libbpf: failed to find BTF for extern 'gunzip': -2,id=20425,after/verdicts.json
+fresh_kvm_loads,after,,8,Other verdicts reused only for identical complete ELF and field authority,verify.log
+paired_first_stop_after,component_link,,3,,
+paired_first_stop_after,no_diagnostic_store,,1,,
+paired_first_stop_after,admitted,,2,,
+paired_first_stop_after,unresolved_symbol,,10,,
+program_loads,after,,2,,
+paired_relinks,,,16,All compiled roots reaching the three recompiled units; 25 total reaching roots. Thirteen loadable objects and three link refusals per arm.,
+source_text_identity,15525,,True,[],code-identity.json
+source_text_identity,15526,,True,[],code-identity.json
+source_text_identity,15527,,True,[],code-identity.json
+source_text_identity,15565,,True,[],code-identity.json
+source_text_identity,15566,,True,[],code-identity.json
+source_text_identity,15567,,True,[],code-identity.json
+source_text_identity,15628,,True,[],code-identity.json
+source_text_identity,15635,,True,[],code-identity.json
+source_text_identity,15637,,True,[],code-identity.json
+source_text_identity,15641,,True,[],code-identity.json
+source_text_identity,15673,,True,[],code-identity.json
+source_text_identity,15674,,True,[],code-identity.json
+source_text_identity,20425,,True,[],code-identity.json
+evidence_delta,baseline_body_gains,,0,,
+evidence_delta,baseline_body_losses,,0,,
+evidence_delta,baseline_closure_gains,,0,,
+evidence_delta,baseline_closure_losses,,0,,
+evidence_delta,body_gains,,0,,
+evidence_delta,body_losses,,0,,
+evidence_delta,closure_gains,,0,,
+evidence_delta,closure_losses,,0,,
+closed_source_frontier,R invalid mem access 'scalar',,165,,refusal-scope.json
+closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,158,,refusal-scope.json
+closed_source_frontier,infinite loop detected at insn N,,106,,refusal-scope.json
+closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,75,,refusal-scope.json
+closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,73,,refusal-scope.json
+closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,71,,refusal-scope.json
+closed_source_frontier,The sequence of N jumps is too complex.,,65,,refusal-scope.json
+closed_source_frontier,R invalid mem access 'mem_or_null',,59,,refusal-scope.json
+closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,refusal-scope.json
+closed_source_frontier,R type=scalar expected=fp,,32,,refusal-scope.json
+closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,refusal-scope.json
+closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,refusal-scope.json
+closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,19,,refusal-scope.json
+closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,refusal-scope.json
+closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,refusal-scope.json
+closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,17,,refusal-scope.json
+closed_source_frontier,libbpf: failed to find BTF for extern 'init_top_pgt' [N] section: -N,,12,,refusal-scope.json
+closed_source_frontier,"invalid access to map value, value_size=N off=N size=N",,12,,refusal-scope.json
+closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,refusal-scope.json
+closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,refusal-scope.json
+typed_pointer_refusal,collect_events,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,collect_event,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,intel_commit_scheduling,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pt_event_addr_filters_sync,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pt_buffer_reset_offsets,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pt_buffer_reset_markers,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,topo_set_ids,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,cpu_topology_fixup_amd,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,set_worker_dying,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,wq_update_node_max_active,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,ns_tree_node_del,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,get_push_task,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rq_offline_rt,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,dequeue_pushable_task,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,enqueue_pushable_task,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,enqueue_pushable_dl_task,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,get_next_freq,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rate_limit_us_store,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__prepare_to_swait,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__mutex_remove_waiter,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,prb_init,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,irq_chip_redirect_set_affinity,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,irq_fixup_move_pending,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_cblist_enqueue,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_segcblist_enqueue,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_segcblist_entrain,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_segcblist_extract_done_cbs,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_segcblist_extract_pend_cbs,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_segcblist_insert_done_cbs,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rcu_segcblist_merge,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__remove_hrtimer,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,alarmtimer_enqueue,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__futex_queue,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__futex_wake_mark,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__add_hash_entry,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,ftrace_rec_iter_next,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_set_head_page,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_update_meta_page,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_iter_reset,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_inc_iter,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_iter_head_event,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_advance_iter,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,tracer_tracing_on,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,tracer_tracing_off,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,trace_seq_puts,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,trace_seq_putmem_hex,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,trace_seq_putmem,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,trace_seq_putc,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,ftrace_traceoff,,not_checked,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,ftrace_traceon,,not_checked,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,traceoff_trigger,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,traceon_trigger,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,dynevent_cmd_init,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,bpf_clear_singular_ids,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,adjust_btf_func,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,release_reference_state,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,invalidate_dynptr,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mark_btf_func_reg_size,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,scrub_special_slot,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mark_reg_stack_read,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,bpf_insn_successors,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,bpf_live_stack_query_init,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__bpf_lru_list_rotate,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__bpf_lru_node_move,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,bpf_selem_link_storage_nolock,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,bpf_opt_hard_wire_dead_code_branches,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,bpf_remove_fastcall_spills_fills,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,btf_check_sorted,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,env_stack_push,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,btf_field_iter_next,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,perf_event_set_state,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,perf_event_groups_insert,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,exclusive_event_init,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,perf_swevent_del,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,perf_output_copy,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,snapshot_page,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,free_area_init_core,,rejected,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pcpu_chunk_relocate,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pcpu_chunk_populated,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pcpu_chunk_depopulated,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pcpu_init_md_blocks,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,vma_interval_tree_augment_rotate,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__anon_vma_interval_tree_augment_rotate,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,free_vmap_area_rb_augment_cb_rotate,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insert_vmap_area,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,memblock_remove_region,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__rcu_free_sheaf_prepare,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mnt_add_to_ns,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mnt_set_mountpoint,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,make_visible,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,attach_mnt,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,transfer_propagation,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pagemap_scan_test_walk,,not_checked,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pagemap_scan_output,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,devpts_reconfigure,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__kfifo_in_r,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__kfifo_in,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__kfifo_dma_in_finish_r,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rhashtable_walk_peek,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,__rhashtable_walk_find_next,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rhashtable_walk_next,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,inflate_fast,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,zlib_updatewindow,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,zlib_inflateIncomp,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,xz_dec_lzma2_run,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,lzma_main,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,xz_dec_bcj_run,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,acpi_rs_get_resource_source,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,tty_standard_install,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,tty_init_termios,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,tty_port_link_device,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,tty_port_install,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,pty_remove,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,uart_install,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,klist_children_get,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,klist_devices_get,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,input_default_setkeycode,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,input_mt_get_slot_by_key,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,input_mt_assign_slots,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,move_trip_to_sorted_list,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,thermal_zone_set_trip_hyst,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,amd_pstate_update_min_max_limit,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,hid_concatenate_last_usage_page,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_wr_walk_index,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_ascend,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,multi_src_setup,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,cp_dst_to_slots,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,push_data_sib,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_wr_walk_descend,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_empty_area_rev,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_skip_node,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_prev_setup,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_prev_slot,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_prev_node,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_walk,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_next_setup,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_next_slot,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_next_node,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_find_rev_setup,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_find_range,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,mas_find,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,plist_add,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,rb_erase_linked,,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,seq_buf_puts,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,seq_buf_putc,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,seq_buf_putmem,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,timerqueue_linked_add,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,timerqueue_del,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,timerqueue_add,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_is_nop,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_prefixes,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_opcode,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_modrm,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_sib,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_displacement,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_immediate,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_get_length,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+typed_pointer_refusal,insn_decode,,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",refusal-scope.json
+interpretation,,,,"157 of 158 map-value/typed-pointer refusals have no checked own body. Do not count these test-entry refusals as checked body rejections or turn a byte buffer into a typed object. Scalar provenance, real typed inputs, write/lifetime contracts and retry progress remain open.",
+validation_scope,,,,"Admission only. No new compiler rule installed, native/eBPF execution, differential test or semantic proof claimed.",
+coverage_kernel,Linux 7.1.8 #10,,,Canonical image retains legacy MAX_SUBPROGS=2048 versus upstream 256. No budget changed; upstream-stock admission remains open.,
+publication,,,blocked,Existing empty .git/index.lock; not removed. One separate analysis commit/push queued.,
