@@ -661,14 +661,15 @@ def report_file_loop_fault(raw,direct,binding,controls,out):
  table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
  return dict(result,direct_rejected=True,old_binding_refused=True,compiler_guard_fault_rollback='supervised effect-free callback only')
 
-def report_file_direct_fault(raw,direct,controls,out):
+def report_file_direct_fault(raw,direct,controls,out,source_retirement=False):
  """Handled application failures must recover before any supervisor action."""
  admission=report_object_link(raw/'run',out);boot=raw/'run/object-link'
  def read(name):return gzip.decompress((boot/(name+'.gz')).read_bytes()).decode()
  commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
  replies=[json.loads(line) for line in read('object-session.jsonl').splitlines()]
  trials=[(c,r) for c,r in zip(commands,replies) if c.get('argv',[None,None])[1:2]==['handled']]
- assert admission['verified_publications']==len(trials)==2 and admission['refused_batches']==2
+ assert len(trials)==2 and admission['refused_batches']==2
+ assert admission['verified_publications']==2+int(source_retirement)
  assert all(c['op']!='revoke' for c in commands) and not any(r.get('binding_revoked') for r in replies)
  records=[]
  def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
@@ -697,7 +698,7 @@ def report_file_direct_fault(raw,direct,controls,out):
  assert all(r['phase']=='after' and r['result']=='1' and r['errno']=='0' for r in held)
  peers=list(csv.DictReader(io.StringIO(read('peer.csv'))));assert peers and all(r['exit_status']=='0' and r['probe_result']=='1' and r['probe_errno']=='0' for r in peers)
  assert int(peers[0]['begin_ns'])<int(held[0]['begin_ns']) and int(peers[-1]['end_ns'])>int(held[-1]['end_ns'])
- status=[r for r in replies if r['op']=='status'];assert [r['programs_alive'] for r in status]==[1,0]
+ status=[r for r in replies if r['op']=='status'];assert [r['programs_alive'] for r in status]==([1,0,0] if source_retirement else [1,0])
  denied=list(csv.DictReader(io.StringIO(read('denied.csv'))));assert denied==[dict(load_errno='-13',sys_boot_removed='1')]
  assert 'destructive kfunc calls require CAP_SYS_BOOT' in read('denied-verifier.log')
  old=direct/'run/object-link';rows=[json.loads(line) for line in gzip.decompress((old/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
@@ -726,6 +727,54 @@ def report_file_direct_fault(raw,direct,controls,out):
  add('stock_verifier_instruction_limit',1000000,'instructions','unchanged')
  table(out,'results',records)
  return dict(handled_faults=2,same_file_recoveries=2,peer_jobs=len(peers),supervisor_revocations=0,scope_controls=48,context_controls=10)
+
+def report_source_retirement(verified,native,controls,prior,out):
+ """Code disappearance, rather than descriptor close, releases source contracts."""
+ fault=report_file_direct_fault(verified,prior/'direct',prior,out,source_retirement=True)
+ records=table_rows(out,'results')
+ def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ for row in records:
+  if row['metric'].endswith('_controls'):row['scope']+='; retained previous compiler controls, not rerun'
+ admission=report_object_link(native/'run',out)
+ assert admission['mode']=='native-comparison' and admission['native_publications']==3 and admission['refused_batches']==2
+ for label,raw,kind,counts in [('verified',verified,'program',[1,0,0]),('native',native,'module_btf',[1,0,1,0])]:
+  boot=raw/'run/object-link'
+  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  accepted=[r for r in replies if r['op']=='prepare' and not r['errno']]
+  assert len(accepted)==3 and [r['compared_versions'] for r in accepted]==[1,2,1]
+  status=[r for r in replies if r['op']=='status'];assert [r['code_units_alive'] for r in status]==counts
+  assert all(r['code_kind']==kind for r in status)
+  active={};closed=set();retired=set();unloaded=0
+  for command,reply in zip(commands,replies):
+   if command['op']=='prepare' and not reply['errno']:active[reply['name']]=str(reply['step'])
+   if command['op']=='close_view':closed.add(active.pop(command['name']))
+   if label=='native' and command.get('argv',[None,None])[1:2]==['unload'] and not reply['errno']:unloaded+=1
+   for lease in reply['retired_source_views']:
+    owner=lease['owner'];assert owner in closed and owner not in retired and lease['contracts']==1 and lease['code_kind']==kind
+    if label=='native':assert unloaded>0
+    retired.add(owner)
+  assert len(retired)==3
+  if label=='native':
+   assert accepted[1]['name']==accepted[2]['name']=='seven' and accepted[1]['step']!=accepted[2]['step']
+   assert all(not r['replacement_verified'] and not r['program_ids'] for r in accepted)
+  add(label+'_retired_contracts',len(retired),'contracts','only after kernel code lifetime witness disappears; globals retained')
+  add(label+'_comparisons_with_held_code',accepted[1]['compared_versions'],'versions','global baseline and co-running private version')
+  add(label+'_comparisons_after_code_release',accepted[2]['compared_versions'],'versions','global baseline remains; stale private contracts removed')
+ native_boot=native/'run/object-link';timed=0
+ for path in [native_boot/'held.csv.gz',native_boot/'after.csv.gz',native_boot/'reloaded.csv.gz',*sorted(native_boot.glob('global-*.csv.gz')),*sorted(native_boot.glob('same-*.csv.gz'))]:
+  samples=rows(path);assert len(samples)==(80 if path.name=='held.csv.gz' else 21)
+  expected=7 if path.name in ['held.csv.gz','reloaded.csv.gz'] else 0
+  assert all(int(r['sample'])==i and int(r['version'])==expected and r['errors']=='0' and int(r['end_ns'])>int(r['begin_ns']) and r['calls']=='100000' for i,r in enumerate(samples))
+  timed+=sum(int(r['calls']) for r in samples)
+ assert rows(native_boot/'pinned.csv.gz')[0]['module_error']=='-11'
+ assert all(rows(native_boot/name)[0]['module_error']=='0' for name in ['unload.csv.gz','reloaded-unload.csv.gz'])
+ tests=list(csv.DictReader((controls/'results.csv').open()));assert len(tests)==11 and all(r['passed']=='1' for r in tests)
+ add('registry_controls',len(tests),'controls','real shared-reader ranges; resident conflicts, whole batches, globals, overlapping owners and untracked native code')
+ add('native_timed_calls',timed,'calls','Linux null_lseek on actual files; includes held and reloaded module versions')
+ add('native_module_reloads',1,'reloads','same view name; new lifetime owner; no BPF replacement admission')
+ table(out,'results',records)
+ return dict(verified_contracts_retired=3,native_contracts_retired=3,native_timed_calls=timed,registry_controls=11,**fault)
 
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
@@ -987,7 +1036,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='source-retirement':
+  if len(a.raw)!=4:p.error('source-retirement requires verified/native trials, registry controls and prior compiler controls root')
+  print(json.dumps(report_source_retirement(*a.raw,a.out)));return
  if a.kind=='file-direct-fault':
   if len(a.raw)!=3:p.error('file-direct-fault requires trials, direct rejection and controls root')
   print(json.dumps(report_file_direct_fault(*a.raw,a.out)));return

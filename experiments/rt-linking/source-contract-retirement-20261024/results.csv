@@ -1,0 +1,34 @@
+metric,value,unit,scope
+source_write_refused,-91,errno,added file field write; shared U source-effects comparison; zero publication
+missing_program_refused,-2,errno,no replacement program; zero publication
+guarded_application_failure_ns,250880584,ns,loop_dd_0
+application_retry_ns,3406992,ns,loop_dd_0
+concurrent_selected_opens,437824,opens,loop_dd_0; same revoked view; final writes global
+guarded_application_failure_ns,251326092,ns,loop_gzip_0
+application_retry_ns,290962913,ns,loop_gzip_0
+concurrent_selected_opens,83680,opens,loop_gzip_0; same revoked view; final writes global
+unguarded_loop_refused,-22,errno,stock infinite-loop rejection before compiler check; zero publication
+task_scope_controls,16,controls,"effect-free failure exits; no source memory/calls; ordinary modes preserved; retained previous compiler controls, not rerun"
+callback_scope_controls,16,controls,"effect-free failure exits; no source memory/calls; ordinary modes preserved; retained previous compiler controls, not rerun"
+file_scope_controls,16,controls,"effect-free failure exits; no source memory/calls; ordinary modes preserved; retained previous compiler controls, not rerun"
+native_context_controls,10,controls,"exact resolved core address or retained far BTF ID; other calls refused; retained previous compiler controls, not rerun"
+verifier_processed,28,instructions,loop_dd_0
+verifier_processed,28,instructions,loop_gzip_0
+verifier_processed,28,instructions,after-drain
+handled_faults_recovered,2,files,same null file and its peer-held reference; no supervisor revocation
+other_operations_table_recovered,1,tables,dd holds zero file before the null-file fault; gzip races zero-table creation/removal
+global_peer_jobs,116,jobs,native dd; fixed 32 MiB; successful exits
+supervisor_revocations,0,calls,outer jobs return success despite handled child failures
+program_id_after_view_close,1,program,held file retains code after fault and controller close
+program_id_after_last_file_close,0,program,ID absence after peer drains; no physical page reclamation claim
+destructive_load_refused,-13,errno,CAP_SYS_BOOT removed only during load; no publication
+stock_verifier_instruction_limit,1000000,instructions,unchanged
+verified_retired_contracts,3,contracts,only after kernel code lifetime witness disappears; globals retained
+verified_comparisons_with_held_code,2,versions,global baseline and co-running private version
+verified_comparisons_after_code_release,1,versions,global baseline remains; stale private contracts removed
+native_retired_contracts,3,contracts,only after kernel code lifetime witness disappears; globals retained
+native_comparisons_with_held_code,2,versions,global baseline and co-running private version
+native_comparisons_after_code_release,1,versions,global baseline remains; stale private contracts removed
+registry_controls,11,controls,"real shared-reader ranges; resident conflicts, whole batches, globals, overlapping owners and untracked native code"
+native_timed_calls,20600000,calls,Linux null_lseek on actual files; includes held and reloaded module versions
+native_module_reloads,1,reloads,same view name; new lifetime owner; no BPF replacement admission

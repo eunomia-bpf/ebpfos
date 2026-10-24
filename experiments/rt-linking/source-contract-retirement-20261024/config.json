@@ -1,0 +1,16 @@
+{
+  "verified": "python3 tools/rt.py file-trials --backend verified --loop-fault --file-revoke --source-retirement --repeats 1",
+  "native": "python3 tools/rt.py check-native-objects --source-retirement --rounds 2",
+  "kernel": "6aa9c6b585c978e4110d4b7b2010947a51b036a7",
+  "sdk_and_build": ".build/wk-link-image/{source,image}",
+  "prior": "results/rt-file-direct-fault-20261024-01",
+  "raw": "results/rt-source-retirement-20261024-01",
+  "readers": {
+    "kvm": "kvm-effects-reader.gz (retained U reader)",
+    "host": "host-effects-reader.gz (frozen current U source; uncommitted changes retained)"
+  },
+  "controls": "python3 runtime/test_source_retirement.py --reader READER --work WORK --out OUT",
+  "report": "python3 -m runtime.measurement RAW/verified RAW/native RAW/controls-current PRIOR --kind source-retirement --out OUT",
+  "scratch_cap_gib": 40,
+  "scope": "session registry; code lease disappearance; core native contracts remain conservative"
+}

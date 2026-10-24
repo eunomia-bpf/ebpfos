@@ -112,7 +112,27 @@ int main(int argc,char **argv){
   for(unsigned id=1;id<btf__type_cnt(types);++id){auto *type=btf__type_by_id(types,id);if(btf_kind(type)==BTF_KIND_FUNC)ids[btf__name_by_offset(types,type->name_off)].push_back(id);}
   auto function_id=[&](const std::string &name){if(ids[name].size()!=1)throw std::runtime_error("missing or ambiguous native function: "+name);return ids[name][0];};
   std::map<std::string,int> views;std::map<std::string,std::unique_ptr<ObjectJob>> jobs;
-  std::map<std::string,std::set<unsigned>> view_programs;
+  struct SourceLease {std::string owner,name,kind;std::set<unsigned> ids;};
+  std::map<std::string,SourceLease> view_code;
+  std::vector<SourceLease> source_leases;
+  auto alive=[](const SourceLease &lease){
+   unsigned count=0;
+   for(auto id:lease.ids){
+    int fd=lease.kind=="program" ? bpf_prog_get_fd_by_id(id) : bpf_btf_get_fd_by_id(id);
+    if(fd>=0){++count;close(fd);}else if(errno!=ENOENT)throw std::runtime_error("query object code lease");
+   }
+   return count;
+  };
+  auto collect_sources=[&](){
+   llvm::json::Array retired;
+   for(auto it=source_leases.begin();it!=source_leases.end();){
+    if(alive(*it)){++it;continue;}
+    auto removed=compatibility.retire(it->owner);
+    retired.push_back(llvm::json::Object{{"name",it->name},{"owner",it->owner},{"code_kind",it->kind},{"contracts",removed}});
+    it=source_leases.erase(it);
+   }
+   return retired;
+  };
   // Hold all leases until the session's process trees have fully drained.
   std::vector<int> leases;
   struct Cleanup {
@@ -126,6 +146,7 @@ int main(int argc,char **argv){
    auto parsed=llvm::json::parse(line);if(!parsed){llvm::consumeError(parsed.takeError());throw std::runtime_error("invalid session JSON");}
    auto *command=parsed->getAsObject();if(!command)throw std::runtime_error("session command is not an object");
    auto op=string(*command,"op");llvm::json::Object result{{"step",index},{"op",op},{"errno",0}};
+   auto retired=collect_sources();
    int error=0;
    if(op=="baseline"){
     auto name=string(*command,"function");compatibility.baseline({name,RtSourceCompatibility::read(string(*command,"effects"))});
@@ -215,8 +236,20 @@ int main(int argc,char **argv){
      }
     }
     if(error && source_allowed)reason="replacement_load_refused";
-    if(!error){error=policy.call(request);if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);compatibility.published(std::move(effects));
-     for(auto &id:program_ids)view_programs[name].insert(unsigned(*id.getAsInteger()));}}
+    if(!error){error=policy.call(request);if(!error){
+     views[name]=request.descriptor;leases.push_back(request.descriptor);
+     SourceLease lease{std::to_string(index),name,verified_comparison ? "program" : "module_btf",{}};
+     for(auto &id:program_ids)lease.ids.insert(unsigned(*id.getAsInteger()));
+     if(native_comparison && module_descriptor>=0){
+      bpf_btf_info info{};unsigned length=sizeof(info);
+      if(bpf_obj_get_info_by_fd(module_descriptor,&info,&length) || !info.id)throw std::runtime_error("query published native module BTF");
+      lease.ids.insert(info.id);
+     }
+     // Core native bodies have no disappearing code witness. Keep their
+     // contracts conservatively, without requiring BPF verification to link.
+     compatibility.published(std::move(effects),lease.ids.empty() ? "" : lease.owner);
+     if(!lease.ids.empty()){view_code[name]=lease;source_leases.push_back(std::move(lease));}
+    }}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
     result["replacement_verified"]=verified_comparison&&!error;
@@ -232,13 +265,16 @@ int main(int argc,char **argv){
     if(close(found->second))error=-errno;else{leases.erase(lease);views.erase(found);}
     result["name"]=name;result["controller_lease_closed"]=!error;
    }else if(op=="status"){
-    auto name=string(*command,"name");if(!view_programs.count(name))throw std::runtime_error("unknown verified view");
+    auto name=string(*command,"name");if(!view_code.count(name))throw std::runtime_error("object view has no code lifetime witness");
     auto remaining=command->getInteger("release_wait_ms").value_or(0);if(remaining<0||remaining>10000)throw std::runtime_error("invalid release wait");
-    unsigned alive;
-    do{alive=0;for(auto id:view_programs[name]){
-     int fd=bpf_prog_get_fd_by_id(id);if(fd>=0){++alive;close(fd);}else if(errno!=ENOENT)throw std::runtime_error("query object program");
-    }if(!alive||remaining==0)break;usleep(1000);--remaining;}while(true);
-    result["name"]=name;result["programs_alive"]=int64_t(alive);result["programs"]=int64_t(view_programs[name].size());
+    unsigned count;
+    do{count=alive(view_code[name]);if(!count||remaining==0)break;usleep(1000);--remaining;}while(true);
+    result["name"]=name;result["code_kind"]=view_code[name].kind;
+    result["code_units_alive"]=int64_t(count);result["code_units"]=int64_t(view_code[name].ids.size());
+    if(view_code[name].kind=="program"){
+     result["programs_alive"]=int64_t(count);result["programs"]=int64_t(view_code[name].ids.size());
+    }
+    auto later=collect_sources();for(auto &entry:later)retired.push_back(std::move(entry));
    }else if(op=="spawn"){
     auto id=string(*command,"id");auto view=command->getString("view");
     if(jobs.count(id)||(view&&!views.count(view->str())))throw std::runtime_error("invalid workload or view name");
@@ -259,6 +295,7 @@ int main(int argc,char **argv){
     }
    }else throw std::runtime_error("unknown object session operation");
    result["step"]=index;result["errno"]=error;result["mode"]=mode;
+   result["retired_source_views"]=std::move(retired);
    result["changed_function_verification"]=false;result["guard_fault_rollback"]=false;
    output<<llvm::formatv("{0}",llvm::json::Value(std::move(result))).str()<<'\n';output.flush();
    if(error!=command->getInteger("expect_errno").value_or(0))throw std::runtime_error("unexpected result at step "+std::to_string(index));

@@ -18,6 +18,7 @@ def main():
  p.add_argument('--direct-run',type=Path,help='retained direct stock rejection required before inserting checks')
  p.add_argument('--effects-reader',type=Path,help='retained U source-effects executable')
  p.add_argument('--file-revoke',action='store_true',help='revoke from the live file argument before the checked callback returns')
+ p.add_argument('--source-retirement',action='store_true',help='prepare again after all old object code leases disappear')
  p.add_argument('--image-btf',type=Path,help='actual image ELF; needed for new compiler failure operations')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  reader_args=['--effects-reader',str(a.effects_reader.resolve())] if a.effects_reader else []
@@ -30,6 +31,7 @@ def main():
  if not 1<=a.repeats<=8:p.error('one to eight repeats required')
  if a.loop_fault and a.backend!='verified':p.error('loop faults require stock verified callbacks')
  if a.file_revoke and (not a.loop_fault or a.fault_stage!='trials'):p.error('--file-revoke requires --loop-fault trials')
+ if a.source_retirement and not a.file_revoke:p.error('--source-retirement requires --file-revoke')
  source=a.kernel_source.resolve()/'drivers/char/mem.c';original=source.read_text();recipe=a.kernel_build.resolve()/'drivers/char/.mem.o.cmd'
  before='static ssize_t write_null(struct file *file, const char __user *buf,\n\t\t\t  size_t count, loff_t *ppos)\n{\n\treturn count;\n}'
  if original.count(before)!=1:raise ValueError('Linux write_null source definition changed')
@@ -106,6 +108,8 @@ def main():
  commands += [dict(op='exec',argv=['/file-app','stop']),dict(op='join',id='peer')]
  if a.backend=='native':commands.append(dict(op='exec',argv=['/file-app','unload'],stdout='/output/unload.csv'))
  else:commands.append(dict(op='status',name=tag,release_wait_ms=5000))
+ if a.source_retirement:
+  commands += [prepare('after-drain',1),dict(op='close_view',name='after-drain'),dict(op='status',name='after-drain',release_wait_ms=5000)]
  plan=w/'session.json';plan.write_text(json.dumps(dict(commands=commands),indent=2)+'\n')
  files=['--file','rt_file_errors.ko='+str(module_work/'rt_file_errors.ko')] if a.backend=='native' else []
  if a.file_revoke:files+=['--file','fault-object.o='+objects[1]['object']]

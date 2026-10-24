@@ -10,6 +10,8 @@ def main():
  for name in ['sdk','kernel-source','kernel-build','image','libbpf','work','out']:
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--pahole',default='pahole');p.add_argument('--rounds',type=int,default=10)
+ p.add_argument('--source-retirement',action='store_true',help='reload native code after its old source contracts retire')
+ p.add_argument('--effects-reader',type=Path,help='retained shared U source-effects executable')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def run(label,argv,cwd=None):
   argv=list(map(str,argv));q=subprocess.run(argv,cwd=cwd,capture_output=True)
@@ -48,9 +50,16 @@ def main():
    command=dict(op='exec',argv=['/native-workload','0'],stdout='/output/'+label+'-'+str(round_id)+'.csv')
    if label=='same':command['view']='same'
    commands.append(command)
- commands += [dict(op='close_view',name='same'),dict(op='close_view',name='seven'),dict(op='exec',argv=['/native-workload','pinned'],stdout='/output/pinned.csv'),dict(op='exec',argv=['/native-workload','release']),dict(op='join',id='held'),dict(op='exec',argv=['/native-workload','unload'],stdout='/output/unload.csv'),dict(op='exec',argv=['/native-workload','0'],stdout='/output/after.csv')]
+ commands += [dict(op='close_view',name='same'),dict(op='close_view',name='seven')]
+ if a.source_retirement:commands.append(dict(op='status',name='seven'))
+ commands += [dict(op='exec',argv=['/native-workload','pinned'],stdout='/output/pinned.csv'),dict(op='exec',argv=['/native-workload','release']),dict(op='join',id='held'),dict(op='exec',argv=['/native-workload','unload'],stdout='/output/unload.csv'),dict(op='exec',argv=['/native-workload','0'],stdout='/output/after.csv')]
+ if a.source_retirement:
+  commands += [dict(op='status',name='seven',release_wait_ms=5000),dict(op='exec',argv=['/bin/busybox','insmod','/rt_file_versions.ko']),
+   dict(op='prepare',name='seven',module='rt_file_versions',bindings=[dict(function='null_lseek',replacement=versions[1]['entries'][0]['target'],source_function='null_lseek',source=str(effects[1]))]),
+   dict(op='exec',view='seven',argv=['/native-workload','7'],stdout='/output/reloaded.csv'),dict(op='close_view',name='seven'),
+   dict(op='status',name='seven'),dict(op='exec',argv=['/native-workload','unload'],stdout='/output/reloaded-unload.csv'),dict(op='status',name='seven',release_wait_ms=5000)]
  plan=w/'session.json';plan.write_text(json.dumps(dict(commands=commands),indent=2)+'\n')
- run('object-link',[sys.executable,ROOT/'tools/rt.py','object-link','--mode','native-comparison','--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--work',w/'link','--out',out/'run','--file','native-workload='+str(w/'native-workload'),'--file','rt_file_versions.ko='+str(module_work/'rt_file_versions.ko')])
+ run('object-link',[sys.executable,ROOT/'tools/rt.py','object-link','--mode','native-comparison','--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--work',w/'link','--out',out/'run','--file','native-workload='+str(w/'native-workload'),'--file','rt_file_versions.ko='+str(module_work/'rt_file_versions.ko'),*(['--effects-reader',a.effects_reader.resolve()] if a.effects_reader else [])])
 
 
 if __name__=='__main__':main()
