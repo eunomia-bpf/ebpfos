@@ -53,7 +53,7 @@ def main():
         'pointee-size': (SOURCE.replace('value, other', 'value, other, extra'), False, True),
         'pointee-order': (SOURCE.replace('value, other', 'other, value'), False, True),
         'volatile-access': (SOURCE.replace('s->next->value=n', '*(volatile unsigned long *)&s->next->value=n'), False, True),
-        'atomic-pointer': (SOURCE.replace('s->next->value=n', '__atomic_load_n(&s->next,0)->value=n'), False, False),
+        'atomic-pointer': (SOURCE.replace('s->next->value=n', '__atomic_load_n(&s->next,0)->value=n'), False, True),
         'typed-atomic-load': (SOURCE, False, True),
         'unknown-call': (SOURCE.replace('return 1;', 'extern void opaque(void); opaque(); return 1;'), False, False),
         'integer-cast': (SOURCE.replace('s->next->value=n', '((struct leaf *)(unsigned long)n)->value=n'), False, False),
@@ -136,7 +136,9 @@ def main():
         assert own['allowed'] == self_host['allowed'] == complete, (name, own, self_host)
         if complete:
             assert any(key in current for key in ('loaded_record_storage', 'record_choice_storage', 'source_pointer_storage')) and not before['complete'], name
-            assert set(before['unresolved']) == {'unresolved_shared_memory_base'}, (name, before['unresolved'])
+            prior_errors = {'unresolved_shared_memory_base'}
+            if name == 'atomic-pointer':prior_errors.add('erased_pointer_address')
+            assert set(before['unresolved']) == prior_errors, (name, before['unresolved'])
         if name in ('pointee-field-name', 'pointee-field-type'):
             assert original['definitions'] == current['definitions'], name
             assert any(d['path'].startswith('/loaded_record_storage/') for d in result['differences']), name

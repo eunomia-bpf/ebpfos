@@ -140,7 +140,7 @@ def global_storage_migration(record):
 
 
 def record_storage_migration(record):
-    """Audit fixed-array source layouts against the same captured IR."""
+    """Audit added source storage against the same captured IR."""
     with Path(record['pairs']).open() as stream:
         pairs = list(csv.DictReader(stream))
     counts = collections.Counter()
@@ -152,6 +152,8 @@ def record_storage_migration(record):
                 with opened(Path(record[side]) / (pair['index']+'-'+version+'-effects.json')) as stream:
                     effects.append(json.load(stream))
             before, after = effects
+            if record.get('exact_definitions'):
+                assert before['definitions'] == after['definitions'], ('source graph changed',pair['index'],version)
             added = 0
             for key in ('loaded_record_storage', 'record_choice_storage', 'source_pointer_storage'):
                 old, new = [effect.pop(key, {}) for effect in effects]
@@ -172,7 +174,7 @@ def record_storage_migration(record):
                 rows.append(dict(kind='array_original_self_comparison', item=pair['function'], count=int(current),
                     detail='before_complete='+str(int(prior))+'; added_source_layouts='+str(added)+
                            '; unresolved='+'|'.join(sorted(new_errors))+'; no admission/link credit'))
-    rows.extend(dict(kind='array_storage_migration', item=record['name']+':'+name, count=count)
+    rows.extend(dict(kind=record.get('kind','array_storage_migration'), item=record['name']+':'+name, count=count)
                 for name, count in sorted(counts.items()))
     return rows
 
@@ -246,6 +248,8 @@ def memory_classification(record):
                         diagnostics = json.load(stream)
                 for access in diagnostics:
                     category = access['base_kind'] if diagnostic == 'memory' else access.get('classification', 'opaque')
+                    if diagnostic == 'memory' and access.get('erased_input_kind'):
+                        category += ':conversion_from_'+access['erased_input_kind']
                     key = ('root:' if access['function'] == pair['function'] else 'callee:')+category
                     sites[key] += 1
                     owners[key].add((pair['commit'], pair['function']))

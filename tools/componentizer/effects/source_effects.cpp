@@ -257,6 +257,7 @@ struct Reader {
   std::set<std::pair<const Function *, const Value *>> seenAddresses;
   const Instruction *memorySite = nullptr;
   SmallPtrSet<const Value *, 32> invalidSourceAddresses;
+  SmallPtrSet<const Value *, 32> resolvingPointerCells;
   std::map<std::pair<std::string, unsigned>, std::optional<ebpfos::AssemblyMemoryEffects>> assemblyCache;
 
   explicit Reader(Module &m) : module(m) {}
@@ -269,9 +270,26 @@ struct Reader {
     pointer->printAsOperand(a, true);base->printAsOperand(b, true);
     if (memorySite) memorySite->print(c);
     auto *instruction = dyn_cast<Instruction>(base);
+    const Value *erased = nullptr;
+    SmallPtrSet<const Value *, 32> seen;
+    // Diagnostic traversal is structural only; it must not add type bindings
+    // or change unresolved obligations while explaining an address.
+    erasedAddress(pointer, seen, &erased, false);
+    std::string cast, inputKind;
+    if (erased) {
+      raw_string_ostream out(cast);erased->print(out);
+      auto *op = dyn_cast<Operator>(erased);
+      const Value *input = op ? op->getOperand(0) : nullptr;
+      auto *call = dyn_cast_or_null<CallBase>(input);
+      auto *operation = dyn_cast_or_null<Instruction>(input);
+      inputKind = call && call->isInlineAsm() ? "inline_assembly" :
+          operation ? operation->getOpcodeName() : isa_and_nonnull<ConstantInt>(input) ? "integer_constant" :
+          isa_and_nonnull<Argument>(input) ? "integer_argument" : "other";
+    }
     missingMemory.push_back(json::Object{{"function", memorySite ? memorySite->getFunction()->getName() : ""},
         {"instruction", operation}, {"pointer", address}, {"base", origin},
-        {"base_kind", instruction ? instruction->getOpcodeName() : "other"}, {"bytes", bytes}});
+        {"base_kind", instruction ? instruction->getOpcodeName() : "other"}, {"bytes", bytes},
+        {"erased_origin",cast},{"erased_input_kind",inputKind}});
   }
 
   // Constant data can supply a written value through a load or callee. Its
@@ -327,6 +345,32 @@ struct Reader {
 
   std::string layout(DIType *type, SmallPtrSetImpl<DIType *> &active) {
     return SharedState ? sharedType(type, active) : sourceType(type, active);
+  }
+
+  std::string storageLayout(DIType *type) {
+    SmallPtrSet<DIType *, 16> types;
+    auto description = sharedType(type, types);
+    auto *cell = dyn_cast_or_null<DIDerivedType>(storageType(type));
+    // A pointer cell has its own complete layout even when its target is
+    // forward-declared. Keep all previously known target layouts; fall back
+    // to the nominal target only when it has no complete source description.
+    if (StringRef(description).contains("unresolved") && cell &&
+        cell->getTag() == dwarf::DW_TAG_pointer_type &&
+        !cell->getDWARFAddressSpace().value_or(0) && cell->getAnnotations().empty()) {
+      types.clear();description = sharedType(type, types, false);
+    }
+    return description;
+  }
+
+  bool bindSourceStorage(const Value *pointer, DIType *type) {
+    auto *storage = storageType(type);
+    if (!storage || !storage->getSizeInBits() || storage->isForwardDecl()) return false;
+    auto description = storageLayout(type);
+    if (StringRef(description).contains("unresolved")) return false;
+    std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
+    auto inserted = declaredStorage.emplace(function+":"+value(pointer), description);
+    if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
+    return true;
   }
 
   // A complete dbg.value binds a C pointer declaration to this exact SSA
@@ -402,26 +446,67 @@ struct Reader {
 
   // A declaration cannot supply storage for an integer-derived address,
   // including one forwarded through pointer choices or a direct helper.
-  bool erasedAddress(const Value *pointer, SmallPtrSetImpl<const Value *> &seen) {
+  // A whole source pointer cell loaded as an integer is still that cell;
+  // recover its declared pointee, never a live object or a numeric bound.
+  DIType *integerPointerCell(const Operator &conversion) {
+    const auto &data = module.getDataLayout();
+    if (conversion.getOpcode() != Instruction::IntToPtr || !conversion.getType()->isPointerTy() ||
+        conversion.getType()->getPointerAddressSpace() || data.isNonIntegralPointerType(conversion.getType()) ||
+        !conversion.getOperand(0)->getType()->isIntegerTy(data.getPointerSizeInBits(0)) ||
+        !resolvingPointerCells.insert(&conversion).second) return nullptr;
+    const Value *address = nullptr;
+    if (auto *load = dyn_cast<LoadInst>(conversion.getOperand(0))) {
+      if (!load->getPointerAddressSpace()) address = load->getPointerOperand();
+    } else if (auto *call = dyn_cast<CallBase>(conversion.getOperand(0)); call && call->isInlineAsm()) {
+      auto &assembly = *const_cast<CallBase *>(call);
+      auto *effects = decodedAssembly(assembly);
+      if (effects && effects->pointerRead && !effects->writes && !effects->unknownWrites &&
+          effects->pointerRead->access.bytes * 8 == data.getPointerSizeInBits(0))
+        address = ebpfos::assemblyPointerReadAddress(assembly, *effects);
+    }
+    DIType *result = nullptr;
+    if (address) {
+      // Queries across a helper's return path use that helper's declarations,
+      // rather than binding its argument ordinals in the caller's scope.
+      const Instruction *saved = memorySite;
+      if (auto *site = dyn_cast<Instruction>(&conversion)) memorySite = site;
+      SmallPtrSet<const Value *, 32> active;
+      auto *cell = sourceAddress(address, active);
+      auto *pointer = dyn_cast_or_null<DIDerivedType>(storageType(cell));
+      if (pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type &&
+          pointer->getSizeInBits() == data.getPointerSizeInBits(0) &&
+          !pointer->getDWARFAddressSpace().value_or(0) && pointer->getAnnotations().empty())
+        result = pointer->getBaseType();
+      memorySite = saved;
+    }
+    resolvingPointerCells.erase(&conversion);
+    return result;
+  }
+
+  bool erasedAddress(const Value *pointer, SmallPtrSetImpl<const Value *> &seen,
+                     const Value **origin = nullptr, bool resolveCells = true) {
     if (!seen.insert(pointer).second) return false;
     if (auto *op = dyn_cast<Operator>(pointer)) {
-      if (op->getOpcode() == Instruction::IntToPtr || op->getOpcode() == Instruction::AddrSpaceCast) return true;
-      if (op->getOpcode() == Instruction::BitCast) return erasedAddress(op->getOperand(0), seen);
+      if (op->getOpcode() == Instruction::IntToPtr || op->getOpcode() == Instruction::AddrSpaceCast) {
+        if (resolveCells && op->getOpcode() == Instruction::IntToPtr && integerPointerCell(*op)) return false;
+        if (origin) *origin=pointer;return true;
+      }
+      if (op->getOpcode() == Instruction::BitCast) return erasedAddress(op->getOperand(0), seen, origin, resolveCells);
     }
-    if (auto *gep = dyn_cast<GEPOperator>(pointer)) return erasedAddress(gep->getPointerOperand(), seen);
+    if (auto *gep = dyn_cast<GEPOperator>(pointer)) return erasedAddress(gep->getPointerOperand(), seen, origin, resolveCells);
     if (auto *merge = dyn_cast<PHINode>(pointer)) {
-      for (const Value *arm : merge->incoming_values()) if (erasedAddress(arm, seen)) return true;
+      for (const Value *arm : merge->incoming_values()) if (erasedAddress(arm, seen, origin, resolveCells)) return true;
     } else if (auto *choice = dyn_cast<SelectInst>(pointer))
-      return erasedAddress(choice->getTrueValue(), seen) || erasedAddress(choice->getFalseValue(), seen);
+      return erasedAddress(choice->getTrueValue(), seen, origin, resolveCells) || erasedAddress(choice->getFalseValue(), seen, origin, resolveCells);
     else if (auto *call = dyn_cast<CallBase>(pointer)) {
       // Without a return-dependency proof, conservatively retain any erased
       // pointer argument as well as conversions in the helper's return path.
       for (const Value *argument : call->args())
-        if (argument->getType()->isPointerTy() && erasedAddress(argument, seen)) return true;
+        if (argument->getType()->isPointerTy() && erasedAddress(argument, seen, origin, resolveCells)) return true;
       if (auto *target = call->getCalledFunction(); target && !target->isDeclaration())
         for (const auto &block : *target)
           if (auto *exit = dyn_cast<ReturnInst>(block.getTerminator()); exit && exit->getReturnValue())
-            if (erasedAddress(exit->getReturnValue(), seen)) return true;
+            if (erasedAddress(exit->getReturnValue(), seen, origin, resolveCells)) return true;
     }
     return false;
   }
@@ -463,57 +548,80 @@ struct Reader {
     } else if (auto *call = dyn_cast<CallBase>(pointer)) {
       if (auto *target = call->getCalledFunction()) if (auto *debug = target->getSubprogram())
         if (debug->getType() && debug->getType()->getTypeArray().size()) result = pointee(debug->getType()->getTypeArray()[0]);
-    } else if (auto *gep = dyn_cast<GEPOperator>(pointer)) {
-      DIType *current = sourceAddress(gep->getPointerOperand(), active);
-      Type *physical = gep->getSourceElementType();
+    } else if (auto *op = dyn_cast<Operator>(pointer); op && op->getOpcode() == Instruction::IntToPtr) {
+      result = integerPointerCell(*op);
+      if (!result) mayDeclare = false;
+    } else if (isa<GEPOperator>(pointer)) {
+      // Clang can split a multidimensional subscript across several GEPs.
+      // Carry the existing source dimensions through the complete chain;
+      // a partial array view is not a new C declaration or an inferred bound.
+      SmallVector<const GEPOperator *, 8> path;
+      const auto *last = cast<GEPOperator>(pointer);
+      path.push_back(last);
+      const Value *root = last->getPointerOperand();
+      DIType *current = sourceAddress(root, active);
+      // Stop at the nearest complete source view, including a genuine local
+      // declaration for a flexible-array element. Flatten only missing views.
+      while (!current) {
+        const auto *part = dyn_cast<GEPOperator>(root);
+        if (!part) break;
+        path.push_back(part);root = part->getPointerOperand();
+        current = sourceAddress(root, active);
+      }
       unsigned dimension = 0;
-      bool valid = true, first = true;
-      for (auto &index : gep->indices()) {
-        auto *storage = storageType(current);
-        if (!storage || !physical->isSized() || module.getDataLayout().getTypeAllocSizeInBits(physical).isScalable() ||
-            (!dimension && storage->getSizeInBits() != module.getDataLayout().getTypeAllocSizeInBits(physical).getFixedValue())) {
-          valid = false;break;
-        }
-        if (first) { first = false;continue; }
-        if (auto *record = dyn_cast<StructType>(physical)) {
-          auto *field = dyn_cast<ConstantInt>(index);
-          if (!field || field->getValue().getActiveBits() > 32 || field->getZExtValue() >= record->getNumElements()) { valid = false;break; }
-          unsigned number = unsigned(field->getZExtValue());
-          auto *element = record->getElementType(number);
-          if (!element->isSized() || module.getDataLayout().getTypeAllocSizeInBits(element).isScalable()) { valid = false;break; }
-          current = sourceMember(current, module.getDataLayout().getStructLayout(record)->getElementOffsetInBits(number),
-              module.getDataLayout().getTypeAllocSizeInBits(element).getFixedValue());
-          physical = element;
-        } else if (auto *array = dyn_cast<ArrayType>(physical)) {
-          auto *source = dyn_cast<DICompositeType>(storage);
-          SmallVector<uint64_t, 4> dimensions;
-          if (!source || source->getTag() != dwarf::DW_TAG_array_type || !arrayShape(*source, dimensions) ||
-              dimension >= dimensions.size() || dimensions[dimension] != array->getNumElements()) { valid = false;break; }
-          if (auto *number = dyn_cast<ConstantInt>(index); number &&
-              (number->isNegative() || number->getValue().getActiveBits() > 64 || number->getZExtValue() >= dimensions[dimension])) {
+      bool valid = true;
+      for (const auto *part : reverse(path)) {
+        Type *physical = part->getSourceElementType();
+        bool first = true;
+        for (auto &index : part->indices()) {
+          auto *storage = storageType(current);
+          uint64_t bits = storage ? storage->getSizeInBits() : 0;
+          if (dimension) {
+            auto *source = dyn_cast_or_null<DICompositeType>(storage);
+            SmallVector<uint64_t, 4> dimensions;
+            if (!source || source->getTag() != dwarf::DW_TAG_array_type || !arrayShape(*source, dimensions) ||
+                dimension >= dimensions.size()) { valid = false;break; }
+            for (unsigned n = 0; n < dimension; ++n) bits /= dimensions[n];
+          }
+          if (!storage || !physical->isSized() || module.getDataLayout().getTypeAllocSizeInBits(physical).isScalable() ||
+              bits != module.getDataLayout().getTypeAllocSizeInBits(physical).getFixedValue()) {
             valid = false;break;
           }
-          physical = array->getElementType();
-          if (++dimension == dimensions.size()) { current = source->getBaseType();dimension = 0; }
-        } else { valid = false;break; }
+          if (first) { first = false;continue; }
+          if (auto *record = dyn_cast<StructType>(physical)) {
+            auto *field = dyn_cast<ConstantInt>(index);
+            if (!field || field->getValue().getActiveBits() > 32 || field->getZExtValue() >= record->getNumElements()) { valid = false;break; }
+            unsigned number = unsigned(field->getZExtValue());
+            auto *element = record->getElementType(number);
+            if (!element->isSized() || module.getDataLayout().getTypeAllocSizeInBits(element).isScalable()) { valid = false;break; }
+            current = sourceMember(current, module.getDataLayout().getStructLayout(record)->getElementOffsetInBits(number),
+                module.getDataLayout().getTypeAllocSizeInBits(element).getFixedValue());
+            physical = element;
+          } else if (auto *array = dyn_cast<ArrayType>(physical)) {
+            auto *source = dyn_cast<DICompositeType>(storage);
+            SmallVector<uint64_t, 4> dimensions;
+            if (!source || source->getTag() != dwarf::DW_TAG_array_type || !arrayShape(*source, dimensions) ||
+                dimension >= dimensions.size() || dimensions[dimension] != array->getNumElements()) { valid = false;break; }
+            if (auto *number = dyn_cast<ConstantInt>(index); number &&
+                (number->isNegative() || number->getValue().getActiveBits() > 64 || number->getZExtValue() >= dimensions[dimension])) {
+              valid = false;break;
+            }
+            physical = array->getElementType();
+            if (++dimension == dimensions.size()) { current = source->getBaseType();dimension = 0; }
+          } else { valid = false;break; }
+        }
+        if (!valid) break;
+        // Preserve every previously recorded complete intermediate view.
+        // Partial multidimensional views carry dimensions without inventing
+        // a new source type; the final cell still needs a complete layout.
+        if (!dimension && part != pointer) bindSourceStorage(part, current);
       }
       if (valid && !dimension) result = current;
-      else if (current || invalidSourceAddresses.count(gep->getPointerOperand())) mayDeclare = false;
+      else if (current || invalidSourceAddresses.count(root)) mayDeclare = false;
     }
     if (!result && mayDeclare) result = declaredPointer(pointer);
     if (!mayDeclare) invalidSourceAddresses.insert(pointer);
-    auto *storage = storageType(result);
-    if (!storage || !storage->getSizeInBits() || storage->isForwardDecl()) result = nullptr;
-    if (result) {
-      SmallPtrSet<DIType *, 16> types;
-      auto description = sharedType(result, types);
-      if (StringRef(description).contains("unresolved")) result = nullptr;
-      else {
-        std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
-        auto inserted = declaredStorage.emplace(function+":"+value(pointer), description);
-        if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
-      }
-    }
+    if (!bindSourceStorage(pointer, result)) result = nullptr;
     active.erase(pointer);
     return result;
   }
@@ -744,9 +852,8 @@ struct Reader {
         return;
       }
       bounded = true;
-      SmallPtrSet<DIType *, 16> types;
       std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
-      auto description = sharedType(type, types);
+      auto description = storageLayout(type);
       auto inserted = declaredStorage.emplace(function+":"+value(base), description);
       if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
     }
@@ -856,19 +963,24 @@ struct Reader {
   // MC supplies the complete memory footprint. Retain the original machine
   // operation, constraints, inputs and ordering exactly: an equal footprint
   // alone cannot justify changing a locked operation, flag result or value.
-  json::Object assemblyEffect(CallBase &call, std::string &classification) {
-    auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
-    if (!assembly) return {};
-    classification = "unsupported_stream_or_constraints";
+  const ebpfos::AssemblyMemoryEffects *decodedAssembly(CallBase &call) {
     unsigned exits = 0;
     auto expanded = ebpfos::assemblyMemoryEffectsSource(call, &exits);
-    if (!expanded) return {};
+    if (!expanded) return nullptr;
     auto key = std::make_pair(*expanded, exits);
     auto found = assemblyCache.find(key);
     if (found == assemblyCache.end())
       found = assemblyCache.emplace(key, ebpfos::assemblyMemoryEffectsFromSource(*expanded, exits)).first;
-    if (!found->second) return {};
-    const auto &effects = *found->second;
+    return found->second ? &*found->second : nullptr;
+  }
+
+  json::Object assemblyEffect(CallBase &call, std::string &classification) {
+    auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
+    if (!assembly) return {};
+    classification = "unsupported_stream_or_constraints";
+    auto *decoded = decodedAssembly(call);
+    if (!decoded) return {};
+    const auto &effects = *decoded;
     classification = "unresolved_memory_footprint";
     if (effects.unknownWrites) return {};
     asm_lifter::InlineBindings bindings;
