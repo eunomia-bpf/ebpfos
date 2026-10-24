@@ -105,5 +105,38 @@ int main(int argc,char **argv) {
   assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
   checks+=4;btf__free(n);btf__free(c);
  }
+ // Mixed record/scalar inputs retain each scalar's C width, including its
+ // normal x86 32-bit narrow-argument extension. Record words stay 64-bit.
+ for(unsigned bytes:{1u,2u,4u,8u})for(bool sign:{false,true})for(unsigned mode=0;mode<13;++mode) {
+  auto *n=btf__new_empty(),*c=btf__new_empty();
+  int nw=btf__add_int(n,"word",8,0),cw=btf__add_int(c,"word",8,0);
+  auto enumeration=[&](btf *types,const char *name,unsigned size) {
+   int id=size==8?btf__add_enum64(types,name,size,sign):btf__add_enum(types,name,size);
+   assert(id>0);
+   assert((size==8?btf__add_enum64_value(types,"zero",0):btf__add_enum_value(types,"zero",0))==0);
+   return id;
+  };
+  int narrow=mode==11?enumeration(n,"scalar_enum",bytes):btf__add_int(n,"scalar",bytes,sign?BTF_INT_SIGNED:0);
+  if(mode==1)narrow=btf__add_const(n,narrow);
+  if(mode==2)narrow=btf__add_type_tag(n,"unsupported",narrow);
+  if(mode==6)narrow=btf__add_int(n,"boolean",1,BTF_INT_BOOL);
+  if(mode==7)narrow=btf__add_float(n,"floating",8);
+  if(mode==8)narrow=btf__add_ptr(n,nw);
+  int record=btf__add_struct(n,"record",16);btf__add_field(n,"lo",nw,0,0);btf__add_field(n,"hi",nw,64,0);
+  int np=btf__add_func_proto(n,nw);btf__add_func_param(n,"a",record);btf__add_func_param(n,"b",narrow);
+  int nf=btf__add_func(n,"entry",BTF_FUNC_GLOBAL,np);
+  if(mode==3)btf__add_decl_tag(n,"arg:range:3",nf,1);
+  unsigned actual=mode==4?(bytes==4?8:4):bytes;
+  int cs=mode==12?enumeration(c,"compiled_enum",actual):btf__add_int(c,"scalar",actual,sign?BTF_INT_SIGNED:0);
+  if(mode==10)cs=btf__add_const(c,cs);
+  int cp=btf__add_func_proto(c,cw);btf__add_func_param(c,"lo",mode==5?cs:cw);btf__add_func_param(c,"hi",cw);btf__add_func_param(c,"b",cs);
+  int cf=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,cp);
+  if(mode==9)btf__add_decl_tag(c,"arg:range:3",cf,2);
+  bool expected=mode==0 || mode==11 || mode==12 || (mode==5 && bytes==8);
+  assert(ebpfos::component_link::scalarRecordInputs(n,nf,c,cf)==expected);
+  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf),false)==expected);
+  assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
+  checks+=3;btf__free(n);btf__free(c);
+ }
  std::printf("scalar-record ABI: %u host checks;host/kernel parity and unchanged IR;reordered projections refuse\n",checks);
 }

@@ -35,6 +35,15 @@ inline bool scalarRecordWordType(const btf_type *type) {
     ((btf_is_int(type) && btf_int_bits(type)==64 && !btf_int_offset(type) &&
       !(btf_int_encoding(type)&BTF_INT_BOOL)) || btf_is_enum64(type));
 }
+// An ordinary scalar occupies one argument register at its own C width.
+// Record projections remain complete 64-bit words; booleans have a separate
+// i1/byte convention and are intentionally excluded from this family.
+inline unsigned scalarRecordScalarBits(const btf_type *t) {
+  if(!t || (t->size!=1 && t->size!=2 && t->size!=4 && t->size!=8))return 0;
+  if(btf_is_int(t))return btf_int_bits(t)==t->size*8 && !btf_int_offset(t) &&
+      !(btf_int_encoding(t)&BTF_INT_BOOL)?t->size*8:0;
+  return btf_is_enum(t)||btf_is_enum64(t)?t->size*8:0;
+}
 // A native two-register result contains exactly two scalar words. No field
 // carries an address capability or an additional declaration contract.
 inline bool nativeResult2Type(const btf *types,unsigned id) {
@@ -126,7 +135,7 @@ inline bool scalarRecordWords(const btf *types,unsigned function,
   for(unsigned i=0;i<btf_vlen(proto);++i) {
     auto id=btf_params(proto)[i].type;auto *type=scalarRecordType(types,id);
     if(scalarRecordTypeTags(types,id))return false;
-    if(scalarRecordWordType(type))words.push_back({i,0,false});
+    if(scalarRecordScalarBits(type))words.push_back({i,0,false});
     else {
       if(!type || !btf_is_struct(type) || (type->size!=8 && type->size!=16) ||
           btf_vlen(type)!=type->size/8)return false;
@@ -149,9 +158,13 @@ inline bool scalarRecordInputs(const btf *native,unsigned ni,const btf *compiled
   auto *fn=btf__type_by_id(compiled,ci);
   auto *proto=fn && btf_is_func(fn)?btf__type_by_id(compiled,fn->type):nullptr;
   if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=words.size())return false;
-  for(unsigned i=0;i<words.size();++i)
+  auto *nativeProto=btf__type_by_id(native,btf__type_by_id(native,ni)->type);
+  for(unsigned i=0;i<words.size();++i) {
+    unsigned bits=words[i].record?64:scalarRecordScalarBits(scalarRecordType(native,
+        btf_params(nativeProto)[words[i].parameter].type));
     if(scalarRecordTypeTags(compiled,btf_params(proto)[i].type) ||
-        !scalarRecordWordType(scalarRecordType(compiled,btf_params(proto)[i].type)))return false;
+        scalarRecordScalarBits(scalarRecordType(compiled,btf_params(proto)[i].type))!=bits)return false;
+  }
   return true;
 }
 }

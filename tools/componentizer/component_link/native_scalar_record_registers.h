@@ -32,8 +32,10 @@ inline bool nativeScalarRecordRegisters(llvm::Function &function,
          function.getReturnType()->isIntegerTy(1))))return false;
   for(auto &arg:function.args()) {
     auto word=words[arg.getArgNo()];
-    if(!arg.getType()->isIntegerTy(64))return false;
     auto &parameter=btf_params(proto)[word.parameter];
+    unsigned bits=word.record?64:ebpfos::component_link::scalarRecordScalarBits(
+        ebpfos::component_link::scalarRecordType(types.image.data,parameter.type));
+    if(!bits || !arg.getType()->isIntegerTy(bits))return false;
     StringRef name=btf__name_by_offset(types.image.data,parameter.name_off);bool projection=false;
     if(name.empty())return false;
     // Later assignments can reuse a source variable's name. Only its initial
