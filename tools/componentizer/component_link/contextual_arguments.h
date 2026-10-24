@@ -111,6 +111,22 @@ inline bool hasRequiredObjectArguments(llvm::Function &function) {
   for(Argument &argument:function.args()) {
     unsigned index=argument.getArgNo();
     if(!function.getAttributes().hasParamAttr(index,"ebpfos.typed.object"))continue;
+    // A NULL-observing typed writer still needs its actual caller state
+    // after other parameters become byte-memory interfaces. Source contracts
+    // and public/exported interfaces keep their existing checks below.
+    bool observesNull=false;
+    for(User *user:argument.users())if(auto *compare=dyn_cast<ICmpInst>(user))
+      observesNull|=compare->isEquality() &&
+          (isa<ConstantPointerNull>(compare->getOperand(0)) ||
+           isa<ConstantPointerNull>(compare->getOperand(1)));
+    if(observesNull)for(Instruction &instruction:instructions(function)) {
+      Value *address=nullptr;
+      if(auto *store=dyn_cast<StoreInst>(&instruction))address=store->getPointerOperand();
+      else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))address=atomic->getPointerOperand();
+      else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))address=atomic->getPointerOperand();
+      else if(auto *memory=dyn_cast<MemIntrinsic>(&instruction))address=memory->getRawDest();
+      if(address && getUnderlyingObject(address)==&argument)return true;
+    }
     auto extent=function.getAttributes().getParamAttr(index,"ebpfos.record.writer.extent");
     uint64_t bytes=0;
     if(!extent.isStringAttribute() || extent.getValueAsString().getAsInteger(10,bytes) || !bytes)continue;

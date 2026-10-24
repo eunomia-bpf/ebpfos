@@ -394,7 +394,9 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
       // stores. The writable slot does not consume an incoming reference or
       // establish a type/lifetime for any subsequent pointer interpretation.
       bool copiedSlot = store && !store->isAtomic() && scalar->isPointerTy() &&
-          writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan) &&
+          writerPointerSlots(range,value,bytes.getFixedValue(),layout,
+              [&](uint64_t at,uint64_t width) {return pointerSpan(at,width) ||
+                  (numericRepresentationSpan && numericRepresentationSpan(at,width));}) &&
           (loadedPointerRepresentation(*store->getValueOperand()) ||
            checkedReadAddressRepresentation(*store->getValueOperand()) ||
            argumentPointerRepresentation(*store->getValueOperand()) ||

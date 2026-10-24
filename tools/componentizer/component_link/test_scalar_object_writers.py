@@ -77,6 +77,14 @@ N word const_numeric_read(struct protected_node *p,word x) {word y=p->next!=0;p-
 struct rcu_node {struct node __attribute__((btf_type_tag("rcu"))) *next;word value;};
 N word rcu_numeric_read(struct rcu_node *p,word x) {word y=p->next!=0;p->value=x;return y;}
 N word copy_loaded_pointer(struct node *p,word x) {struct node *q=p->next;*(struct node *volatile *)&p->next=q;p->value=x;return q!=0;}
+N word copied_choice(struct node *p,word x) {struct node *q=x?p->next:0;*(struct node *volatile *)&p->next=q;p->value=x;return q!=0;}
+N word copied_constant_choice(struct node *p,word x) {struct node *q=x?p->next:(void*)1;*(struct node *volatile *)&p->next=q;p->value=x;return q!=0;}
+N word copied_escape(struct node *p,word x) {struct node *q=p->next;*(struct node *volatile *)&p->next=q;consume(q);return x;}
+N word copied_pointee_write(struct node *p,word x) {struct node *q=p->next;*(struct node *volatile *)&p->next=q;q->value=x;return x;}
+N word copied_atomic_origin(struct node *p,word x) {struct node *q=__atomic_load_n(&p->next,__ATOMIC_RELAXED);*(struct node *volatile *)&p->next=q;return x;}
+N word copied_atomic_store(struct node *p,word x) {struct node *q=p->next;__atomic_store_n(&p->next,q,__ATOMIC_RELAXED);return x;}
+N word copied_partial(struct node *p,word x) {struct node *q=p->next;*(unsigned*)&p->next=(word)q;p->value=x;return x;}
+N word copied_owned_slot(struct tagged_node *p,word x) {struct node *q=p->next;*(struct node *volatile *)&p->next=q;return x;}
 N word self_link(struct node *p,word x) {p->next=p;p->value=x;return x;}
 N word self_scalar_target(struct node *p,word x) {p->next=(void *)&p->value;return x;}
 N word self_pointer_target(struct node *p,word x) {p->next=(void *)&p->next;return x;}
@@ -177,7 +185,7 @@ N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 '''
 (a.out/'source.c').write_text(source)
 run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
-text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','already_required_numeric','explicit_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read','atomic_read_clear','dereference_clear','pointee_write','pointee_atomic','escaping_read_clear','rebuild_read_clear','optional_read_clear','owned_numeric_read','const_numeric_read','rcu_numeric_read','copy_loaded_pointer','typed_numeric_caller','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear','loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}
+text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','already_required_numeric','explicit_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read','atomic_read_clear','dereference_clear','pointee_write','pointee_atomic','escaping_read_clear','rebuild_read_clear','optional_read_clear','owned_numeric_read','const_numeric_read','rcu_numeric_read','copy_loaded_pointer','copied_choice','copied_constant_choice','copied_escape','copied_pointee_write','copied_atomic_origin','copied_atomic_store','copied_partial','copied_owned_slot','typed_numeric_caller','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear','loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}
 self_selected={'self_link','self_scalar_target','self_pointer_target','self_volatile','self_address_bits','self_nested'}
 names+=sorted(self_selected|{'self_indexed','self_external','self_one_past','self_partial','self_owned','self_const','self_atomic','self_dereference','self_escape','self_optional','self_conditional'})
 literal_selected={'sentinel','literal_choice','literal_read_choice','literal_phi','literal_integer','literal_nested','literal_volatile'}
@@ -219,7 +227,8 @@ for arm,linker in [('before',a.before),('after',a.after)]:
  for n in names:cmd+=['--entry',n]
  log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M))
  expected=selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved|{'already_required','already_required_numeric'}
- if arm=='after':expected|={'dereference_clear','self_dereference','literal_deref'}
+ expected|={'dereference_clear','self_dereference','literal_deref'}
+ if arm=='after':expected|={'copy_loaded_pointer','empty_live','literal_loaded','self_external','copied_choice'}
  assert reports[arm]==expected,(arm,reports[arm]^expected)
  texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
  # LLVM compares actual instruction operands, blocks, flags and attributes;
@@ -239,5 +248,5 @@ cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--m
 for n in names:cmd+=['--entry',n]
 assert 'scalar_object_writer 'not in run('again',cmd)
 run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),new_checked_read_profiles=3,existing_profiles=len(reports['before']),after_profiles=len(reports['after']),excluded_profiles=len(names)-len(reports['after']),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+summary=dict(controls=len(names),new_address_copy_profiles=5,existing_profiles=len(reports['before']),after_profiles=len(reports['after']),excluded_profiles=len(names)-len(reports['after']),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
