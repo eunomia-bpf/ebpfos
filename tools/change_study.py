@@ -37,6 +37,46 @@ def read(path):
     return json.loads(gzip.decompress(Path(path).read_bytes()))
 
 
+def changed_sources(footprint, hunks, version):
+    def touched(begin, end):
+        return any(length and begin <= start+length-1 and end >= start
+                   for hunk in hunks for start,length in [hunk[version]])
+    expansions = [use['expansion'] for use in footprint.get('main_file_macro_uses', [])
+                  if touched(use['definition_begin'],use['definition_end'])]
+    return {f['function'] for f in footprint['functions'] if touched(f['begin'],f['end']) or
+            any(f['begin'] <= line <= f['end'] for line in expansions)}
+
+
+def source_targets(changed, member, footprint, inventory):
+    """Join Clang declarations to V's observed native-copy/source inventory."""
+    targets = set(changed) & set(member['image_functions']);dependencies={};external=set()
+    if not inventory:return targets,dependencies,external
+    functions=inventory['functions']
+    roots={row['function']:row for row in functions if row.get('origin','llvm_definition')=='llvm_definition'}
+    owners={}
+    for name,row in roots.items():
+        for symbol in row['native_definitions']:owners.setdefault(symbol,set()).add(name)
+    for name in changed:
+        spans=[f for f in footprint['functions'] if f['function']==name]
+        declarations=[row for row in functions if row['source_name']==name and
+            row['file'].endswith('/'+member['path']) and any(f['begin']<=row['line']<=f['end'] for f in spans)]
+        copies={owner for row in declarations for symbol in row['native_copies'] for owner in owners.get(symbol,set())}
+        for owner in copies:
+            if owner in member['image_functions']:targets.add(owner)
+            else:external.add(owner)
+        if copies-{name}:dependencies[name]=sorted(copies)
+    return targets,dependencies,external
+
+
+def footprint_note(candidate):
+    if candidate.get('functions'):return ''
+    unmapped=candidate.get('unmapped_source_functions',[])
+    if unmapped:return 'No observed image owner for changed C declarations: '+','.join(unmapped)
+    if any(path.endswith('.S')for path in candidate.get('other_paths',[])):
+        return 'No changed configured C definition; assembly and headers also change'
+    return 'No changed configured C definition matched'
+
+
 def study_analysis(rows, report, raw):
     totals = lambda key:sum(int(row.get(key, 0) or 0) for row in rows)
     counts = {}
@@ -49,12 +89,15 @@ def study_analysis(rows, report, raw):
         f"Last U replay completes {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs and accepts {totals('effects_replay_allowed')}. ")
     if counts:
         unreached = sum(not int(row['direct_extern_binding_failures']) and not int(row['direct_verifier_attempted']) for row in rows)
+        labels={'patch_application':'patch refusals','compiler:types':'typing/call-resolution failures',
+            'compiler:codegen':'code-generation failures','compiler:kernel-globals':'shared-storage failures',
+            'source_footprint':'unresolved body footprints','load_preparation':'load-preparation failures'}
+        detail=', '.join(str(count)+' '+labels.get(stage,stage) for stage,count in counts.items()
+            if stage!='extern_binding' and not stage.startswith('verifier_'))
         text += (f"{counts.get('extern_binding', 0)} fixes contain extern-binding failures. Of the other "
             f"{len(rows)-counts.get('extern_binding', 0)}, {unreached} never reach the verifier: "
-            f"{counts.get('patch_application', 0)} patch refusals, {counts.get('compiler:types', 0)} typing/call-resolution failures, "
-            f"{counts.get('compiler:codegen', 0)} code-generation failures and {counts.get('source_footprint', 0)} unresolved body footprints; "
-            f"{counts.get('verifier_refused', 0)} reach it and refuse. "
-            "The admitted getter has refused siblings, so its fix remains in the extern group. ")
+            f"{detail}; {counts.get('verifier_refused', 0)} reach it and refuse. "
+            "The getter remains the only admitted member of its three-function fix. ")
     if any('native_version_built' in row for row in rows):
         text += (f"The earlier native diagnostic built {totals('native_version_built')}/{totals('native_version_tested')} modules; "
             f"{totals('native_version_loaded')} load and {totals('native_version_unloaded')} unload in the canonical KVM guest. "
@@ -78,6 +121,7 @@ class Study:
         self.history = Path(self.config['history']).resolve()
         self.tools = self.work / 'tools'
         self.tools.mkdir(exist_ok=True)
+        self.source_units=read(self.config['source_units']) if self.config.get('source_units') else None
 
     def command(self, label, argv, *, cwd=ROOT, env=None, timeout=300, check=True):
         argv = list(map(str, argv))
@@ -322,20 +366,30 @@ class Study:
 
     def toolkit(self):
         choice = self.out / 'toolkit.json.gz'
-        if choice.exists():return read(choice)
+        if choice.exists():
+            kit=read(choice)
+            if self.config.get('function_spans'):self.build_function_spans(Path(kit['source']))
+            return kit
         from tools.whole_image.entry_tools import build
         kit = build(self.work / 'framework', self.out / 'framework',
                     Path(self.config['compiler_tools']).resolve(), min(4, self.args.jobs),
                     source_root=self.config.get('tool_source_root'), source_revision=self.config.get('source_revision'))
         framework = Path(kit['source'])
         self.command('native-frontends', ['sh', framework / 'tools/componentizer/native_set/build-native-contexts.sh', self.tools], timeout=1200)
+        self.build_function_spans(framework)
+        self.command('effects-build', ['sh', framework / 'tools/componentizer/effects/build.sh', self.tools / 'source-effects'])
+        packed(choice, kit)
+        return kit
+
+    def build_function_spans(self,framework):
+        if self.config.get('function_spans'):
+            replacement=Path(self.config['function_spans']).resolve()
+            shutil.copyfile(replacement,framework/'tools/componentizer/changes/function_spans.cpp')
+            (self.out/'function-spans-override.cpp.gz').write_bytes(gzip.compress(replacement.read_bytes()))
         flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core'], text=True))
         self.command('spans-build', ['clang++-18', '-O1', '-shared', '-fPIC', *flags, '-std=c++17',
             framework / 'tools/componentizer/changes/function_spans.cpp',
             '/usr/lib/llvm-18/lib/libclang-cpp.so.18.1', '-Wl,-z,defs', '-o', self.tools / 'function-spans.so'])
-        self.command('effects-build', ['sh', framework / 'tools/componentizer/effects/build.sh', self.tools / 'source-effects'])
-        packed(choice, kit)
-        return kit
 
     def frontend(self, candidate):
         from runtime.native_build import compiler_command
@@ -358,6 +412,7 @@ class Study:
             directory = self.work / 'sources' / commit / str(index)
             directory.mkdir(parents=True, exist_ok=True)
             versions = {}
+            footprints = {}
             for version, revision in [('old', candidate['parent']), ('new', commit)]:
                 source = directory / (version + '.c')
                 actual = replay[version] / member['path']
@@ -373,12 +428,12 @@ class Study:
                     '-emit-llvm', '-c', self.source / member['path'], '-o', initial]
                 built = self.command(prefix + '/' + version + '-frontend', command, cwd=self.build,
                     env=dict(self.environment, EBPFOS_FUNCTION_SPANS=str(spans)), check=False)
-                footprint = json.loads(spans.read_text()) if spans.exists() else dict(parse_errors=True, functions=[])
+                try:footprint=json.loads(spans.read_text())
+                except (OSError,json.JSONDecodeError):footprint=dict(parse_errors=True,functions=[])
+                footprints[version]=footprint
                 packed(self.out / prefix / (version + '-spans.json.gz'), footprint)
                 result['footprint_complete'] &= not footprint['parse_errors']
-                changed = {f['function'] for f in footprint['functions'] if any(
-                    length and f['begin'] <= start + length - 1 and f['end'] >= start
-                    for hunk in replay['hunks'][member['path']] for start, length in [hunk[version]])}
+                changed = changed_sources(footprint,replay['hunks'][member['path']],version)
                 if not built.returncode:
                     promoted = self.command(prefix + '/' + version + '-promote',
                         ['opt-18', '-passes=sroa,mem2reg,simplifycfg', initial, '-o', ir], check=False)
@@ -395,11 +450,27 @@ class Study:
                 if ir.exists():(self.out / prefix / (version + '-input.bc.gz')).write_bytes(gzip.compress(ir.read_bytes()))
                 initial.unlink(missing_ok=True)
             changed = set(versions['old']['changed']) | set(versions['new']['changed'])
-            names = changed & set(member['image_functions'])
+            image_version='old' if replay['mode']=='forward' else 'new'
+            names,dependencies,external=source_targets(changed,member,footprints[image_version],self.source_units)
+            unmapped=changed-set(member['image_functions'])-set(dependencies)
+            if unmapped:
+                result.setdefault('unmapped_source_functions',[]).extend(sorted(unmapped))
+                result['footprint_complete']=False
+            if dependencies:
+                result.setdefault('source_dependencies',{}).update(dependencies)
+                # Native/IR provenance supplies observed copies, not complete
+                # source dependency coverage or a live-frame safety proof.
+                result['footprint_complete']=False
+            if external:
+                result.setdefault('external_source_dependents',[]).extend(sorted(external))
+                result['footprint_complete']=False
             if not all(v['spans_complete'] for v in versions.values()):names |= set(member['seeds'])
             for name in sorted(names):
-                result['functions'].append(dict(function=name, path=member['path'], recipe=member['recipe'],
-                    versions=versions, footprint_complete=all(v['spans_complete'] for v in versions.values())))
+                function=dict(function=name,path=member['path'],recipe=member['recipe'],versions=versions,
+                    footprint_complete=all(v['spans_complete'] for v in versions.values()) and not dependencies and not external)
+                if not versions['new']['spans_complete']:
+                    function['source_error']='configured source footprint unavailable after Clang analysis failure'
+                result['functions'].append(function)
         packed(self.out / commit / 'frontend.json.gz', result)
         print('frontends', commit[:12], len(result['functions']), flush=True)
         return result
@@ -476,19 +547,22 @@ class Study:
         packed(self.out / commit / 'effects' / (function + '-comparison.json.gz'), verdict)
         return dict(verdict, complete=all(v['complete'] for v in effects.values()))
 
-    def admission(self, manifest, mode, kit):
-        framework = Path(kit['source'])
+    def admission(self, manifest, mode, kit, compile_mode=None):
+        framework = Path(self.config.get('runtime_source',kit['source']))
         out, work = self.out / mode, self.work / mode
         out.mkdir(exist_ok=True)
         path = out / 'manifest.json.gz'
         packed(path, manifest)
         argv = [sys.executable, framework / 'tools/rt.py', 'source', '--manifest', path,
-            '--compiler-tools', self.config['compiler_tools'], '--runtime-tools', kit['tools'],
-            '--btf', self.build / 'vmlinux', '--image', self.build / 'arch/x86/boot/bzImage',
-            '--native-set', self.source / 'include/linux/ebpfos_native_set.def',
+            '--compiler-tools', self.config['compiler_tools'], '--runtime-tools', self.config.get('runtime_tools',kit['tools']),
+            '--btf', self.config.get('verification_btf',self.build/'vmlinux'),
+            '--image', self.config.get('verification_image',self.build/'arch/x86/boot/bzImage'),
+            '--native-set', self.config.get('native_set',self.source/'include/linux/ebpfos_native_set.def'),
             '--source-plugin', self.tools / 'source-boundaries.so', '--source-tree', self.source,
             '--work', work, '--out', out, '--jobs', self.args.jobs,
-            '--compile-mode', mode, '--through', 'verify']
+            '--compile-mode', compile_mode or mode, '--through', 'verify']
+        for field in ['source_btf','native_registry']:
+            if self.config.get(field):argv+=['--'+field.replace('_','-'),self.config[field]]
         self.command(mode + '/pipeline', argv, timeout=12 * 3600, check=False)
         result = out / 'verified.json.gz'
         if not result.exists():raise RuntimeError(mode + ' pipeline incomplete; no missing verdict is inferred')
@@ -537,10 +611,17 @@ class Study:
                     **({'source_error':row['source_error']}if row.get('source_error')else{})))
         packed(self.out / 'frontends.json.gz', frontends)
         if self.args.through == 'frontend':return
-        direct = self.admission(manifest, 'direct', kit)
-        admitted = {str(r['id']) for r in direct if r.get('verdict', {}).get('admitted')}
-        retry = [r for r in manifest if str(r['id']) not in admitted]
-        checked = self.admission(retry, 'checked', kit) if retry else []
+        if self.config.get('checked_policy')=='verifier_refusals':
+            final=self.admission(manifest,'direct',kit,compile_mode='auto')
+            path=self.out/'direct/direct-verified.json.gz'
+            direct=read(path)if path.exists()else final
+            path=self.out/'direct/checked-retry/verified.json.gz'
+            checked=read(path)if path.exists()else[]
+        else:
+            direct = self.admission(manifest, 'direct', kit)
+            admitted = {str(r['id']) for r in direct if r.get('verdict', {}).get('admitted')}
+            retry = [r for r in manifest if str(r['id']) not in admitted]
+            checked = self.admission(retry, 'checked', kit) if retry else []
         packed(self.out / 'study-verdicts.json.gz', dict(direct=direct, checked=checked))
         self.report(frontends, direct, checked)
         if self.config.get('callee_replay', False):
@@ -611,8 +692,9 @@ class Study:
             elif not int(row['native_compiled']):stage, owner = 'source_compilation', 'WK'
             elif not int(row['compiled']):
                 stage = 'compiler:'+','.join(sorted(stages)); owner = 'P'
-            elif int(row['direct_verifier_attempted']):
-                stage = 'verifier_admitted' if int(row['direct_admitted']) else 'verifier_refused'; owner = 'P'
+            elif int(row['checks_admitted']):stage,owner='verifier_admitted_with_checks','P'
+            elif int(row['direct_admitted']):stage,owner='verifier_admitted','P'
+            elif int(row['direct_verifier_attempted']):stage,owner='verifier_refused','P'
             else:stage, owner = 'load_preparation', 'P'
             row.update(stopping_stage=stage, stopping_owner=owner,
                        compiler_stages=json.dumps(stages, separators=(',', ':')),
@@ -851,6 +933,10 @@ class Study:
                 branch=candidate['branch'], upstream=candidate['upstream'],
                 subject=candidate['message'], **counts, patch_application=candidate['applicability'],c_body_footprint_complete=candidate['footprint_complete'],
                 image_functions_changed=len(candidate['functions'])if candidate['footprint_complete']else'unknown',
+                source_dependencies=json.dumps(candidate.get('source_dependencies',{}),separators=(',',':')),
+                external_source_dependents=json.dumps(candidate.get('external_source_dependents',[]),separators=(',',':')),
+                unmapped_source_functions=json.dumps(candidate.get('unmapped_source_functions',[]),separators=(',',':')),
+                source_footprint_note=footprint_note(candidate),
                 header_files=len(candidate['header_changes']), functions=';'.join(r['function'] for r in candidate['functions']),
                 raw=str(self.out / candidate['commit'])))
         with gzip.open(self.out / 'per-function.jsonl.gz', 'wt') as stream:

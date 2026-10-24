@@ -37,5 +37,13 @@ class ReplayUpdateTest(unittest.TestCase):
         new=row('one',1,0)
         self.assertEqual(merge([old],[new],'revision','raw')[0]['delta_effects_complete'],0)
 
+    def test_explicit_footprint_refresh_allows_added_targets_but_never_drops_a_failure(self):
+        old=row('one',1,0);new=dict(old,functions=old['functions']+';new')
+        result=merge([old],[new],'revision','raw',True)[0]
+        self.assertEqual(result['source_functions_added'],'new')
+        self.assertEqual(result['footprint_refresh'],1)
+        with self.assertRaisesRegex(ValueError,'source cut'):
+            merge([new],[old],'revision','raw',True)
+
 
 if __name__=='__main__':unittest.main()

@@ -59,6 +59,16 @@ class ReplayTest(unittest.TestCase):
             self.assertIn('does not apply',row['functions'][0]['source_error'])
             self.assertEqual((study.source/'unit.c').read_text(),text(9))
 
+    def test_failed_source_analysis_does_not_offer_a_guessed_changed_body(self):
+        with tempfile.TemporaryDirectory()as directory:
+            study,candidate,_=self.fixture(Path(directory),1)
+            candidate['members'][0].update(recipe='unit.cmd',image_functions=['value'])
+            (study.build/'unit.cmd').write_text('cmd_unit := clang-18 -invalid-study-option -c -o unit.o '+str(study.source/'unit.c')+'\n')
+            result=study.frontend(candidate);function=result['functions'][0]
+            self.assertFalse(function['versions']['new']['compiled'])
+            self.assertFalse(function['footprint_complete'])
+            self.assertIn('source footprint unavailable',function['source_error'])
+
 
 class StoppingStagesTest(unittest.TestCase):
     def test_admitted_sibling_does_not_remove_a_fix_from_the_extern_group(self):
@@ -69,21 +79,24 @@ class StoppingStagesTest(unittest.TestCase):
                          direct_admitted=1, checks_admitted=0),
                     dict(commit='macro', direct_extern_binding_failures=0, patch_application='forward',
                          functions_evaluated=0, native_compiled=0, compiled=0, direct_verifier_attempted=0,
-                         direct_admitted=0, checks_admitted=0)]
+                         direct_admitted=0, checks_admitted=0),
+                    dict(commit='checked',direct_extern_binding_failures=0,patch_application='forward',
+                         functions_evaluated=1,native_compiled=1,compiled=1,direct_verifier_attempted=1,
+                         direct_admitted=0,checks_admitted=1)]
             with (report/'results.csv').open('w') as stream:
                 writer=csv.DictWriter(stream,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
             (prior/'per-function.jsonl.gz').write_bytes(gzip.compress(b''))
             study=Study.__new__(Study);study.args=SimpleNamespace(retained_run=prior,report=report);study.out=root
             study.classify_stages()
             with (report/'results.csv').open() as stream:revised=list(csv.DictReader(stream))
-            self.assertEqual([row['stopping_stage'] for row in revised], ['extern_binding','source_footprint'])
+            self.assertEqual([row['stopping_stage'] for row in revised], ['extern_binding','source_footprint','verifier_admitted_with_checks'])
             self.assertEqual(revised[0]['direct_admitted'],'1')
             self.assertEqual(revised[0]['binding_failed'],'1')
             self.assertEqual(revised[0]['verifier_reached'],'1')
             self.assertEqual(revised[0]['unreached_without_binding'],'0')
             self.assertEqual(revised[1]['unreached_without_binding'],'1')
             summary=json.loads(gzip.decompress((root/'stopping-stages.json.gz').read_bytes()))
-            self.assertEqual(sum(summary['partition'].values()),2)
+            self.assertEqual(sum(summary['partition'].values()),3)
 
 
 class HistoricalJoinTest(unittest.TestCase):
