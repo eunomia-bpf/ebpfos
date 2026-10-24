@@ -80,30 +80,32 @@ def footprint_note(candidate):
 
 def study_analysis(rows, report, raw):
     totals = lambda key:sum(int(row.get(key, 0) or 0) for row in rows)
+    reached = sum(bool(int(row.get('direct_verifier_attempted', 0))) for row in rows)
+    binding = sum(bool(int(row.get('direct_extern_binding_failures', 0))) for row in rows)
+    overlap = sum(bool(int(row.get('direct_verifier_attempted', 0))) and
+                  bool(int(row.get('direct_extern_binding_failures', 0))) for row in rows)
+    early = [row for row in rows if not int(row.get('direct_verifier_attempted', 0)) and
+             not int(row.get('direct_extern_binding_failures', 0))]
     counts = {}
-    for row in rows:
-        stage = row.get('stopping_stage')
-        if stage:counts[stage] = counts.get(stage, 0)+1
-    text = (f"The {len(rows)} stable fixes retain {sum(row['patch_application'] != 'refused' for row in rows)} exact image patch replays: "
-        f"{totals('native_compiled')} source-IR compilations, {totals('compiled')} BPF emissions, "
-        f"{totals('direct_admitted')} direct function admission and {totals('checks_admitted')} checked gains. "
-        f"Last U replay completes {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs and accepts {totals('effects_replay_allowed')}. ")
-    if counts:
-        unreached = sum(not int(row['direct_extern_binding_failures']) and not int(row['direct_verifier_attempted']) for row in rows)
-        labels={'patch_application':'patch refusals','compiler:types':'typing/call-resolution failures',
-            'compiler:codegen':'code-generation failures','compiler:kernel-globals':'shared-storage failures',
-            'source_footprint':'unresolved body footprints','load_preparation':'load-preparation failures'}
-        detail=', '.join(str(count)+' '+labels.get(stage,stage) for stage,count in counts.items()
-            if stage!='extern_binding' and not stage.startswith('verifier_'))
-        text += (f"{counts.get('extern_binding', 0)} fixes contain extern-binding failures. Of the other "
-            f"{len(rows)-counts.get('extern_binding', 0)}, {unreached} never reach the verifier: "
-            f"{detail}; {counts.get('verifier_refused', 0)} reach it and refuse. "
-            "The getter remains the only admitted member of its three-function fix. ")
-    if any('native_version_built' in row for row in rows):
-        text += (f"The earlier native diagnostic built {totals('native_version_built')}/{totals('native_version_tested')} modules; "
-            f"{totals('native_version_loaded')} load and {totals('native_version_unloaded')} unload in the canonical KVM guest. "
-            "These changed bodies are not called or published; process-specific stable-fix deployment remains open. ")
-    text += ("Historical-TU diagnostics remain separate; their earlier zero-guest claim was corrected. "
+    for row in early:
+        stage = row.get('stopping_stage', 'unclassified')
+        counts[stage] = counts.get(stage, 0)+1
+    labels = {'patch_application':'patch application', 'compiler:types':'typing/calls',
+        'compiler:codegen':'code generation', 'compiler:kernel-globals':'shared storage',
+        'compiler:native-boundary':'native ABI boundaries',
+        'source_footprint':'source discovery', 'load_preparation':'load preparation',
+        'source_compilation':'source compilation'}
+    detail = ', '.join(f"{labels.get(stage,stage)} {count}" for stage,count in sorted(counts.items()))
+    emitted = sum(int(row.get('direct_emitted', row.get('compiled',0))or 0)for row in rows)
+    ready = sum(int(row.get('final_ready', row.get('compiled',0))or 0)for row in rows)
+    text = (f"The {len(rows)} stable fixes retain {totals('functions_evaluated')} function targets, "
+        f"{totals('native_compiled')} source pairs, {emitted} direct BPF emissions and {ready} final ready products: "
+        f"{reached} fixes reach verification, {binding} contain binding failures ({overlap} overlap), "
+        f"and {len(early)} reach neither stage ({detail}). "
+        f"Function admissions are {totals('direct_admitted')} direct plus {totals('checks_admitted')} with checks. "
+        f"Effects complete {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs "
+        f"and accept {totals('effects_replay_allowed')}. "
+        "Admission does not establish changed-body execution, process-scoped publication or measured benefit; those remain separate trials. "
         "Guest subprogram cap 2,048; upstream 256 untested. "
         f"Raw `{raw.relative_to(ROOT) if raw.is_relative_to(ROOT) else raw}/`; [CSV](results.csv).\n")
     (report/'analysis.md').write_text(text)
@@ -572,6 +574,9 @@ class Study:
             '--compile-mode', compile_mode or mode, '--through', 'verify']
         for field in ['source_btf','native_registry','native_inline_ir']:
             if self.config.get(field):argv+=['--'+field.replace('_','-'),self.config[field]]
+        if any(Path(row['source']).suffix!='.c'for row in manifest if not row.get('source_error')):
+            argv+=['--extract-source-ir']
+        if self.config.get('binding_retain_unbound_callees'):argv+=['--retain-unbound-callees']
         self.command(mode + '/pipeline', argv, timeout=12 * 3600, check=False)
         result = out / 'verified.json.gz'
         if not result.exists():raise RuntimeError(mode + ' pipeline incomplete; no missing verdict is inferred')
@@ -699,7 +704,7 @@ class Study:
             elif row['patch_application'] == 'refused':stage, owner = 'patch_application', 'WK'
             elif not int(row['functions_evaluated']):stage, owner = 'source_footprint', 'WK'
             elif not int(row['native_compiled']):stage, owner = 'source_compilation', 'WK'
-            elif not int(row['compiled']):
+            elif not int(row['compiled']) and not int(row['direct_verifier_attempted']):
                 stage = 'compiler:'+','.join(sorted(stages)); owner = 'P'
             elif int(row['checks_admitted']):stage,owner='verifier_admitted_with_checks','P'
             elif int(row['direct_admitted']):stage,owner='verifier_admitted','P'

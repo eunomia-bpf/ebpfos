@@ -9,7 +9,7 @@ import csv
 import io
 from unittest.mock import patch
 from pathlib import Path
-from tools.change_study_update import merge, effects_pairs, replace_unchanged, merge_effect_replay, collect
+from tools.change_study_update import merge, effects_pairs, replace_unchanged, merge_effect_replay, collect, replay_state
 
 
 def row(commit, compiled, admitted):
@@ -20,6 +20,42 @@ def row(commit, compiled, admitted):
 
 
 class ReplayUpdateTest(unittest.TestCase):
+    def test_checked_compile_failure_retains_direct_emission_and_verifier_reach(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);out=root/'results/run';report=root/'report';study=out/'study';binding=study/'direct'
+            for path in [out,report,study,binding]:path.mkdir(parents=True,exist_ok=True)
+            item=dict(row('one',1,0),effects_complete='0',effects_unresolved='0',both_direct='0',both_checks='0')
+            stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(item));writer.writeheader();writer.writerow(item);data=stream.getvalue().encode()
+            (report/'results.csv').write_bytes(data)
+            for name,value in [('before.csv.gz',data),('fresh.csv.gz',data)]:(out/name).write_bytes(gzip.compress(value))
+            (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(revision='revision',source_run=str(study),guard_shared_benchmark=True)).encode()))
+            instance=dict(commit='one',function=dict(id=1,function='function-one',versions=dict(new=dict(compiled=False)),effects={}))
+            (study/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(instance)+'\n').encode()))
+            direct=dict(id=1,function='function-one',version='one',ready=True,verdict=dict(stock_verifier_attempted=True,admitted=False))
+            final=dict(direct,ready=False,checked_retry=True,direct_verdict=direct['verdict'],verdict=dict(own_body_verdict='not_compiled'))
+            for name,value in [('verified.json.gz',[final]),('direct-verified.json.gz',[direct])]:
+                (binding/name).write_bytes(gzip.compress(json.dumps(value).encode()))
+            with patch('tools.change_study_update.ROOT',root),patch('tools.change_study_update.Study.classify_stages'):
+                collect(out,report)
+            with (report/'results.csv').open()as stream:actual=next(csv.DictReader(stream))
+            self.assertEqual(actual['direct_emitted'],'1');self.assertEqual(actual['final_ready'],'0')
+            self.assertEqual(actual['compiled'],'0');self.assertEqual(actual['direct_verifier_attempted'],'1')
+
+    def test_new_worker_replaces_stale_state_but_old_completion_cannot_replace_new_worker(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);report=root/'experiments/wk-change-study';old=root/'results/old';new=root/'results/new'
+            with patch('tools.change_study_update.ROOT',root):
+                replay_state(old,root/'old-work',report,phase='running',started_at=1,pid=10)
+                replay_state(new,root/'new-work',report,phase='running',started_at=2,pid=20)
+                replay_state(old,root/'old-work',report,phase='completed',returncode=0)
+                path=root/'.build/wk-change-update-current.json';state=json.loads(path.read_text())
+                self.assertEqual(state['pid'],20);self.assertEqual(state['phase'],'running')
+                replay_state(new,root/'new-work',report,phase='completed',returncode=0)
+                self.assertEqual(json.loads(path.read_text())['returncode'],0)
+                before=path.read_bytes()
+                replay_state(old,root/'old-work',root/'private-report',phase='running',started_at=3)
+                self.assertEqual(path.read_bytes(),before)
+
     def test_binding_join_keeps_the_byte_baseline_for_the_concurrent_update_guard(self):
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);out=root/'results/run';report=root/'report';study=out/'study';binding=out/'binding'
@@ -91,6 +127,8 @@ class ReplayUpdateTest(unittest.TestCase):
         self.assertEqual(by_commit['two']['delta_compiled'],1)
         self.assertEqual(by_commit['two']['delta_direct_admitted'],1)
         self.assertEqual(by_commit['one']['delta_direct_admitted'],0)
+        self.assertEqual(by_commit['one']['previous_admission_compiled'],'1')
+        self.assertEqual(by_commit['two']['previous_admission_compiled'],'0')
 
     def test_missing_fix_refuses_to_replace_the_benchmark(self):
         with self.assertRaisesRegex(ValueError,'cohort'):

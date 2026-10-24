@@ -17,6 +17,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tarfile
+import time
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,6 +171,11 @@ def merge(previous, fresh, revision, raw, refresh_footprints=False):
             raise ValueError('replay changed the source cut: '+row['commit']+' functions')
         combined = dict(before, **row, compiler_revision=revision, effects_revision=revision,
                         latest_replay_raw=str(raw), previous_replay_raw=before.get('binding_replay_raw') or before.get('latest_replay_raw', before.get('raw', '')))
+        for field in ['compiled','direct_admitted','checks_admitted','direct_verifier_attempted',
+                      'checks_verifier_attempted','direct_extern_binding_failures','checks_extern_binding_failures',
+                      'stopping_stage','direct_emitted','final_ready']:
+            combined['previous_admission_'+field]=before.get(field,'')
+        combined['previous_admission_raw']=combined['previous_replay_raw']
         combined.update(source_functions_added=';'.join(sorted(new_names-old_names)),
                         footprint_refresh=int(refresh_footprints))
         for field in ['compiled', 'direct_admitted', 'checks_admitted', 'direct_verifier_attempted',
@@ -193,9 +199,11 @@ def collect(out, report):
         for row in combined:row['source_footprint_note']=footprint_note(frontends[row['commit']])
     with gzip.open(replay/'per-function.jsonl.gz','rt') as stream:instances=[json.loads(line) for line in stream]
     classified=replay
-    if inputs.get('binding_results'):
+    binding_path=inputs.get('binding_results')
+    if not binding_path and (replay/'direct/verified.json.gz').exists():binding_path=str(replay/'direct')
+    if binding_path:
         from tools.change_study_bindings import join_benchmark
-        binding=Path(inputs['binding_results']);results=read(binding/'verified.json.gz')
+        binding=Path(binding_path);results=read(binding/'verified.json.gz')
         combined=join_benchmark(combined,results,binding)
         direct_path=binding/'direct-verified.json.gz'
         direct=read(direct_path)if direct_path.exists()else results
@@ -211,6 +219,8 @@ def collect(out, report):
         before={row['commit']:row for row in previous}
         for row in combined:
             old=before[row['commit']]
+            row['direct_emitted']=sum(bool(item.get('ready'))for item in direct.values()if item.get('version')==row['commit'])
+            row['final_ready']=sum(bool(item.get('ready'))for item in results if item.get('version')==row['commit'])
             for field in ['compiled','direct_admitted','checks_admitted','direct_verifier_attempted','direct_extern_binding_failures']:
                 row['delta_'+field]=int(row[field])-int(old[field])
             if inputs.get('compiler_identity'):row['compiler_revision']=inputs['compiler_identity']
@@ -248,6 +258,18 @@ def refresh_status(report):
     (ROOT/'experiments/wk-whole-kernel/STATUS.md').write_text(headline()+'\n\n'+paragraph+'\n')
 
 
+def replay_state(out, work, report, **values):
+    """Track this detached worker without replacing another active replay."""
+    if report.resolve()!=ROOT/'experiments/wk-change-study':return
+    current=ROOT/'.build/wk-change-update-current.json'
+    state=json.loads(current.read_text())if current.exists()else{}
+    if values.get('started_at') is None and (ROOT/state.get('raw','')).resolve()!=out:return
+    if values.get('started_at') is not None:state={}
+    state.update(raw=str(out.relative_to(ROOT)),scratch=str(work),**values)
+    current.parent.mkdir(parents=True,exist_ok=True)
+    current.write_text(json.dumps(state,indent=2)+'\n')
+
+
 def supervise(a,work,out,report):
     arguments=[value for value in sys.argv[1:]if value not in ['--detach','--supervise-worker']]
     for flag,value in [('--work',work),('--out',out),('--report',report)]:
@@ -256,16 +278,15 @@ def supervise(a,work,out,report):
     if a.detach:
         child=subprocess.Popen([*argv,'--supervise-worker'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
         packed(out/'launch.json.gz',dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid,raw=str(out))));return
+    replay_state(out,work,report,pid=os.getpid(),phase='running',started_at=time.time(),
+        revision=a.revision,auto_queue_on_success=a.queue_on_success)
     with gzip.open(out/'supervisor.log.gz','wb')as log:
         child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        replay_state(out,work,report,child_pid=child.pid)
         shutil.copyfileobj(child.stdout,log);child.wait()
     packed(out/'exit.json.gz',dict(argv=argv,returncode=child.returncode))
-    current=ROOT/'.build/wk-change-update-current.json'
-    if current.exists():
-        state=json.loads(current.read_text())
-        if (ROOT/state.get('raw','')).resolve()==out:
-            state.update(phase='completed; publication pending'if not child.returncode else'replay stopped; raw retained',returncode=child.returncode)
-            current.write_text(json.dumps(state,indent=2)+'\n')
+    replay_state(out,work,report,phase='completed; publication pending'if not child.returncode else'replay stopped; raw retained',
+        returncode=child.returncode,completed_at=time.time())
     if not child.returncode and a.queue_on_success and not a.prepare_only:
         refresh_status(report)
         sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))

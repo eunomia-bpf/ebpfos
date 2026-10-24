@@ -82,21 +82,28 @@ class StoppingStagesTest(unittest.TestCase):
                          direct_admitted=0, checks_admitted=0),
                     dict(commit='checked',direct_extern_binding_failures=0,patch_application='forward',
                          functions_evaluated=1,native_compiled=1,compiled=1,direct_verifier_attempted=1,
-                         direct_admitted=0,checks_admitted=1)]
+                         direct_admitted=0,checks_admitted=1),
+                    dict(commit='retry-failed',direct_extern_binding_failures=0,patch_application='forward',
+                         functions_evaluated=1,native_compiled=1,compiled=0,direct_verifier_attempted=1,
+                         direct_admitted=0,checks_admitted=0)]
             with (report/'results.csv').open('w') as stream:
                 writer=csv.DictWriter(stream,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
             (prior/'per-function.jsonl.gz').write_bytes(gzip.compress(b''))
             study=Study.__new__(Study);study.args=SimpleNamespace(retained_run=prior,report=report);study.out=root
             study.classify_stages()
             with (report/'results.csv').open() as stream:revised=list(csv.DictReader(stream))
-            self.assertEqual([row['stopping_stage'] for row in revised], ['extern_binding','source_footprint','verifier_admitted_with_checks'])
+            self.assertEqual([row['stopping_stage'] for row in revised], ['extern_binding','source_footprint','verifier_admitted_with_checks','verifier_refused'])
             self.assertEqual(revised[0]['direct_admitted'],'1')
             self.assertEqual(revised[0]['binding_failed'],'1')
             self.assertEqual(revised[0]['verifier_reached'],'1')
             self.assertEqual(revised[0]['unreached_without_binding'],'0')
             self.assertEqual(revised[1]['unreached_without_binding'],'1')
             summary=json.loads(gzip.decompress((root/'stopping-stages.json.gz').read_bytes()))
-            self.assertEqual(sum(summary['partition'].values()),3)
+            self.assertEqual(sum(summary['partition'].values()),4)
+            analysis=(report/'analysis.md').read_text()
+            self.assertIn('3 fixes reach verification, 1 contain binding failures (1 overlap)',analysis)
+            self.assertIn('1 reach neither stage (source discovery 1)',analysis)
+            self.assertEqual(len(analysis.strip().split('\n\n')),1)
 
 
 class HistoricalJoinTest(unittest.TestCase):
