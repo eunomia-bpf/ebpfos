@@ -28,6 +28,60 @@ def without_range_proofs(value):
     return value
 
 
+def audit_function_addresses(before, after):
+    """Compare retained IR across readers, never normalize link admission."""
+    targets = after.get('function_addresses', {})
+    def prior(item):
+        if isinstance(item, str):
+            for name in targets:item = item.replace('function('+name+')', 'unknown(address_taken_function)')
+            return item
+        if isinstance(item, list):return [prior(part) for part in item]
+        if isinstance(item, dict):return {prior(key):prior(part) for key, part in item.items()}
+        return item
+    for name, body in before['definitions'].items():
+        current = json.loads(json.dumps(after['definitions'][name]))
+        if name == '$entry':
+            # An escaped entry's result is now observable as a callback result.
+            for old, new in zip(body['blocks'], current['blocks']):
+                if 'return' not in old:new.pop('return', None)
+        assert without_range_proofs(body) == prior(without_range_proofs(current)), ('original source graph changed', name)
+        for old, new in zip(body['blocks'], after['definitions'][name]['blocks']):
+            for a, b in zip(old['events'], new['events']):
+                if a.get('kind') == 'write':
+                    assert not b.get('range_independent') or a.get('range_independent'), 'new numeric proof'
+    assert set(before['unresolved'])-set(after['unresolved']) <= {'address_taken_function'}
+    for key, value in before.items():
+        if key in ('definitions','unresolved','complete'):continue
+        assert key in after, ('source metadata removed',key)
+        if isinstance(value, dict):
+            normalized = prior(after[key])
+            for name, item in value.items():assert normalized.get(name) == item, ('source binding changed',key,name)
+        else:assert value == after[key], ('source header changed',key)
+    assert not before['complete'] or after['complete'], 'completeness regression'
+
+
+def function_address_migration(record):
+    rows=memory_classification(dict(record,diagnostics='memory'))
+    counts=collections.Counter();pairs=list(csv.DictReader(Path(record['pairs']).open()))
+    for pair in pairs:
+        reports={side:[] for side in ('before','after')}
+        for version in ('old','new'):
+            for side in reports:
+                with opened(Path(record[side])/(pair['index']+'-'+version+'-effects.json'))as stream:reports[side].append(json.load(stream))
+            before,after=reports['before'][-1],reports['after'][-1]
+            audit_function_addresses(before,after);counts['source_reports_audited']+=1
+            counts['function_address_bindings']+=len(after.get('function_addresses',{}))
+            counts['added_source_bodies']+=len(set(after['definitions'])-set(before['definitions']))
+        old_missing=any('address_taken_function'in effect['unresolved']for effect in reports['before'])
+        external=any(any(error.startswith('address_taken_external:')for error in effect['unresolved'])for effect in reports['after'])
+        counts['address_pairs_before']+=old_missing
+        counts['address_pairs_with_unavailable_targets']+=external
+        counts['address_pairs_all_targets_available']+=old_missing and not external
+        for side in reports:counts[side+'_complete_pairs']+=all(effect['complete']for effect in reports[side])
+    rows.extend(dict(kind='function_address_migration',item=key,count=value)for key,value in sorted(counts.items()))
+    return rows
+
+
 def prior_address_expressions(value, conversions):
     """Audit captured IR across readers; never normalize link admission.
 
@@ -676,6 +730,8 @@ def main():
         rows.extend(declaration_classification(config['declaration_classification']))
     if config.get('union_migration'):
         rows.extend(union_migration(config['union_migration']))
+    if config.get('function_address_migration'):
+        rows.extend(function_address_migration(config['function_address_migration']))
     if config.get('address_classification'):
         rows.extend(address_classification(config['address_classification']))
     if config.get('array_inventory'):

@@ -68,7 +68,7 @@ def main():
         ('integer-memory-indexed', 'integer-memory-indexed', MEMORY.replace('p->value=1;', 'p[n&3].value=1;'), False, False),
         ('integer-memory-helper', 'integer-memory-helper', MEMORY.replace('int entry(', '__attribute__((noinline)) static struct item *address(unsigned long n){return (struct item *)n;}\nint entry(').replace('p=(struct item *)n', 'p=address(n)'), False, False),
         ('integer-memory-forwarded', 'integer-memory-forwarded', MEMORY.replace('int entry(', '__attribute__((noinline)) static struct item *forward(struct item *p){return p;}\nint entry(').replace('p=(struct item *)n', 'p=forward((struct item *)n)'), False, False),
-        ('function-address', 'function-address', ADDRESS.replace('int entry(', 'void callee(void){}\nint entry(').replace('(unsigned long)p;', '(unsigned long)&callee;'), False, False),
+        ('function-address', 'function-address', ADDRESS.replace('int entry(', 'void callee(void){}\nint entry(').replace('(unsigned long)p;', '(unsigned long)&callee;'), True, True),
         ('other-address-space', 'other-address-space', SOURCE.replace('(void *)(n|1UL)', '(void *)((__attribute__((address_space(1))) void *)n)'), False, False),
         ('undefined-address', 'undefined-address', SOURCE.replace('s->pointer=(void *)(n|1UL)', 'void *uninitialized;s->pointer=uninitialized'), False, False),
     ]

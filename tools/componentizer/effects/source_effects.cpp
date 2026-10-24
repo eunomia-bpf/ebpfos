@@ -253,6 +253,8 @@ struct Reader {
   std::map<std::string, std::string> declaredStorage;
   std::map<std::string, json::Object> globalStorage;
   std::map<std::string, json::Object> overlappingStorage;
+  std::map<std::string, json::Object> functionAddresses;
+  std::set<Function *> addressedFunctions;
   SmallPtrSet<const StoreInst *, 32> overlappingWrites;
   json::Array missingMemory;
   json::Array unionSites;
@@ -338,7 +340,7 @@ struct Reader {
         if (!seen.insert(operand).second) continue;
         if (auto *referenced = dyn_cast<GlobalVariable>(operand)) pending.push_back(referenced);
         else if (isa<GlobalAlias>(operand) || isa<GlobalIFunc>(operand)) unknown("unresolved_global_alias");
-        else if (isa<Function>(operand)) unknown("address_taken_function");
+        else if (auto *target = dyn_cast<Function>(operand)) functionAddress(*target);
         else if (isa<BlockAddress>(operand)) unknown("block_address");
         else if (isa<UndefValue>(operand) || isa<PoisonValue>(operand)) unknown("undefined_global_initializer");
         else for (const auto &child : operand->operands())
@@ -1110,6 +1112,43 @@ struct Reader {
     return result;
   }
 
+  // Taking an address is not a call. Retain the actual target and its ABI,
+  // then read available source bodies after the current graph is finished.
+  // This permits cyclic address references without inventing indirect-call
+  // targets or treating a callback's effects as empty. Declarations still
+  // require the unavailable implementation before this contract is complete.
+  std::string functionAddress(const Function &function) {
+    auto name = function.getName().str();
+    if (!functionAddresses.count(name)) {
+      functionAddresses[name] = json::Object{{"signature", irType(function.getFunctionType())},
+          {"attributes", attributes(function.getAttributes())},
+          {"calling_convention", unsigned(function.getCallingConv())},
+          {"address_space", function.getAddressSpace()}, {"linkage", unsigned(function.getLinkage())},
+          {"visibility", unsigned(function.getVisibility())}, {"section", function.getSection()},
+          {"alignment", function.getAlign().valueOrOne().value()},
+          {"unnamed_address", unsigned(function.getUnnamedAddr())},
+          {"dso_local", function.isDSOLocal()}};
+      if (auto *debug = function.getSubprogram(); debug && debug->getRawAnnotations()) {
+        SmallVector<const Metadata *, 8> active;
+        functionAddresses[name]["source_annotations"] = primitiveMetadata(debug->getRawAnnotations(), active);
+      }
+      SmallVector<StringRef, 32> names;module.getContext().getMDKindNames(names);
+      SmallVector<std::pair<unsigned, MDNode *>, 8> attachments;function.getAllMetadata(attachments);
+      json::Object metadata;
+      for (auto &attachment : attachments) if (attachment.first != LLVMContext::MD_dbg) {
+        SmallVector<const Metadata *, 8> active;
+        metadata[names[attachment.first]] = primitiveMetadata(attachment.second, active);
+      }
+      if (!metadata.empty()) functionAddresses[name]["metadata"] = std::move(metadata);
+      if (function.hasPersonalityFn()) functionAddresses[name]["personality"] = value(function.getPersonalityFn());
+      if (function.hasPrefixData()) functionAddresses[name]["prefix"] = value(function.getPrefixData());
+      if (function.hasPrologueData()) functionAddresses[name]["prologue"] = value(function.getPrologueData());
+      if (function.isDeclaration()) unknown("address_taken_external:" + name);
+      else addressedFunctions.insert(const_cast<Function *>(&function));
+    }
+    return "function(" + name + ")";
+  }
+
   std::string aggregate(const Value *v, Type *type, SmallVectorImpl<unsigned> &indices) {
     if (!type->isAggregateType()) {
       Value *element = FindInsertedValue(const_cast<Value *>(v), indices);
@@ -1131,7 +1170,7 @@ struct Reader {
   std::string resolve(const Value *v) {
     if (auto *a = dyn_cast<Argument>(v)) return "arg" + std::to_string(a->getArgNo());
     if (isa<GlobalAlias>(v) || isa<GlobalIFunc>(v)) return unknown("unresolved_global_alias");
-    if (isa<Function>(v)) return unknown("address_taken_function");
+    if (auto *function = dyn_cast<Function>(v)) return functionAddress(*function);
     if (auto *g = dyn_cast<GlobalVariable>(v)) {
       bindGlobal(*g);
       if (g->isThreadLocal()) return unknown("thread_local_storage");
@@ -1426,7 +1465,7 @@ struct Reader {
   // verifier obligations. Do not apply this to helpers (their result may
   // feed a caller's effects), pointer computations, or effectful loops.
   bool effectFreeIntegerEntry(Function &function) {
-    if (!SharedState || function.getName() != Root ||
+    if (!SharedState || function.getName() != Root || function.hasAddressTaken() ||
         !function.getReturnType()->isIntegerTy()) return false;
     for (auto &instruction : instructions(function)) {
       if (isa<DbgInfoIntrinsic>(instruction)) continue;
@@ -1616,7 +1655,7 @@ struct Reader {
         node["cases"] = std::move(cases);
       } else if (auto *returned = dyn_cast<ReturnInst>(terminator)) {
         if (const Value *result = returned->getReturnValue()) {
-          if (!SharedState || function.getName() != Root || !result->getType()->isIntegerTy() ||
+          if (!SharedState || function.getName() != Root || function.hasAddressTaken() || !result->getType()->isIntegerTy() ||
               isa<UndefValue>(result) || isa<PoisonValue>(result)) node["return"] = value(result);
         }
       } else if (!isa<UnreachableInst>(terminator))
@@ -1640,9 +1679,19 @@ struct Reader {
 
   json::Object report(Function &function) {
     scan(function);
+    for (;;) {
+      Function *pending = nullptr;
+      for (auto *target : addressedFunctions) if (!finished.count(target)) { pending = target;break; }
+      if (!pending) break;
+      scan(*pending);
+    }
     // A callee's store may feed a read in its caller after it returns. Keep
     // its value expression exact in that context, including through loops.
     std::set<Function *> dependent;
+    // Escaped callbacks can run after other effects or have their results
+    // observed by callers outside this graph. No local read-independence
+    // proof establishes a numeric write envelope for that environment.
+    if (!functionAddresses.empty()) dependent.insert(finished.begin(), finished.end());
     bool changed = true;
     while (changed) {
       changed = false;
@@ -1701,6 +1750,11 @@ struct Reader {
       json::Object globals;
       for (auto &entry : globalStorage) globals[entry.first] = std::move(entry.second);
       result["global_storage"] = std::move(globals);
+    }
+    if (!functionAddresses.empty()) {
+      json::Object targets;
+      for (auto &entry : functionAddresses) targets[entry.first] = std::move(entry.second);
+      result["function_addresses"] = std::move(targets);
     }
     return result;
   }
