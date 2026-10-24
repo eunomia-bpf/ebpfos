@@ -1,6 +1,10 @@
 """Controls for replaying one fixed benchmark without losing prior evidence."""
 import unittest
-from tools.change_study_update import merge
+import gzip
+import json
+import tempfile
+from pathlib import Path
+from tools.change_study_update import merge, effects_pairs, replace_unchanged, merge_effect_replay
 
 
 def row(commit, compiled, admitted):
@@ -11,6 +15,39 @@ def row(commit, compiled, admitted):
 
 
 class ReplayUpdateTest(unittest.TestCase):
+    def test_effects_join_preserves_new_u_metadata_and_refuses_new_compiler_results(self):
+        def table(values):
+            import csv,io
+            stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(values));writer.writeheader();writer.writerow(values);return stream.getvalue().encode()
+        old=dict(row('one',1,0),effects_replay_raw='old')
+        current=dict(old,effects_replay_raw='U update',effects_memory_note='new U class')
+        after=dict(old,effects_complete='2',effects_replay_raw='full current source replay')
+        import csv,io
+        result=next(csv.DictReader(io.StringIO(merge_effect_replay(table(current),table(old),table(after)).decode())))
+        self.assertEqual(result['effects_memory_note'],'new U class');self.assertEqual(result['effects_complete'],'2')
+        current['direct_admitted']='1'
+        with self.assertRaisesRegex(RuntimeError,'compiler/source'):
+            merge_effect_replay(table(current),table(old),table(after))
+
+    def test_concurrent_binding_update_is_not_overwritten_by_an_old_replay(self):
+        with tempfile.TemporaryDirectory()as directory:
+            path=Path(directory)/'results.csv';path.write_bytes(b'new P results\n')
+            with self.assertRaisesRegex(RuntimeError,'changed during replay'):
+                replace_unchanged(path,b'old P results\n',b'completed older run\n')
+            self.assertEqual(path.read_bytes(),b'new P results\n')
+
+    def test_effects_pairs_use_retained_exact_ir_after_build_scratch_retirement(self):
+        with tempfile.TemporaryDirectory()as directory:
+            prior=Path(directory);base=prior/'commit'/'group';base.mkdir(parents=True)
+            for version in ['old','new']:(base/(version+'-input.bc.gz')).write_bytes(gzip.compress(version.encode()))
+            item=dict(commit='commit',function=dict(function='inline_owner',versions={v:dict(compiled=True,ir='/retired/scratch/group/'+v+'.bc')for v in ['old','new']}))
+            with gzip.open(prior/'per-function.jsonl.gz','wt')as stream:stream.write(json.dumps(item)+'\n')
+            pairs=effects_pairs(prior)
+            self.assertEqual(pairs[0]['function'],'inline_owner')
+            self.assertEqual(Path(pairs[0]['new']['ir']),base/'new-input.bc.gz')
+            (base/'old-input.bc.gz').unlink()
+            with self.assertRaises(FileNotFoundError):effects_pairs(prior)
+
     def test_reordered_replay_preserves_native_and_historical_evidence_and_reports_delta(self):
         old=[dict(row('one',1,0),native_version_loaded='1',historical_context_admitted='2'),
              dict(row('two',0,0),native_version_loaded='0',historical_context_admitted='0')]

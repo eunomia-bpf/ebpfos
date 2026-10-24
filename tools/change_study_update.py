@@ -7,6 +7,7 @@ U's effects comparison. This freezes its tools and merges into the one CSV.
 import argparse
 import csv
 import gzip
+import hashlib
 import importlib.util
 import io
 import json
@@ -22,6 +23,122 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.change_study import Study, packed, read, footprint_note
 from tools.whole_image.scratch_space import allocated, CAP_BYTES, RESERVE_BYTES
+
+
+def replace_unchanged(path, before, after):
+    """Do not replace a concurrent P/U benchmark update with an older replay."""
+    if path.read_bytes()not in (before,after):
+        raise RuntimeError('shared benchmark changed during replay; completed raw retained for a fresh join')
+    path.write_bytes(after)
+
+
+def merge_effect_replay(current,before,after):
+    """Rebase an effects-only join over U metadata, never over new compilation."""
+    tables=[list(csv.DictReader(io.StringIO(data.decode())))for data in [current,before,after]]
+    current_rows,old,new=[{row['commit']:row for row in table}for table in tables]
+    if current_rows.keys()!=old.keys()or new.keys()!=old.keys():raise ValueError('effects replay changed the pinned commit cohort')
+    def effect_field(key):return key.startswith(('effects_','delta_effects_'))or key in ['both_direct','both_checks']
+    rows=[]
+    for row in tables[0]:
+        key=row['commit']
+        if any(row.get(field)!=value for field,value in old[key].items()if not effect_field(field)):
+            raise RuntimeError('compiler/source benchmark changed during effects replay; recheck the current source pairs')
+        row=dict(row,**{field:value for field,value in new[key].items()if effect_field(field)})
+        for field in ['complete','allowed']:row['delta_effects_'+field]=int(row['effects_'+field])-int(current_rows[key]['effects_'+field])
+        rows.append(row)
+    output=io.StringIO();writer=csv.DictWriter(output,fieldnames=list(dict.fromkeys(k for row in rows for k in row)),lineterminator='\n');writer.writeheader();writer.writerows(rows)
+    return output.getvalue().encode()
+
+
+def effects_pairs(prior):
+    """Use the exact current source bodies, including newly found inline copies."""
+    pairs=[]
+    with gzip.open(prior/'per-function.jsonl.gz','rt')as stream:
+        for line in stream:
+            item=json.loads(line);function=item['function']
+            if not function.get('versions',{}).get('new',{}).get('compiled'):continue
+            pair=dict(commit=item['commit'],function=function['function'])
+            for version in ['old','new']:
+                group=Path(function['versions'][version]['ir']).parent.name
+                source=prior/item['commit']/group/(version+'-input.bc.gz')
+                if not source.is_file():raise FileNotFoundError(source)
+                pair[version]=dict(ir=str(source.resolve()))
+            pairs.append(pair)
+    return pairs
+
+
+def collect_effects(out,report):
+    inputs=read(out/'inputs.json.gz');before=gzip.decompress((out/'before.csv.gz').read_bytes())
+    after=gzip.decompress((out/'after.csv.gz').read_bytes())
+    target=report/'results.csv';current=target.read_bytes()
+    if current!=after:
+        if target.resolve().is_relative_to(ROOT):
+            changed=subprocess.check_output(['git','diff','HEAD','--name-only','--',str(target.resolve().relative_to(ROOT))],cwd=ROOT)
+            if changed:raise RuntimeError('shared benchmark has uncommitted edits; completed effects replay retained for --collect-only')
+        after=merge_effect_replay(current,before,after)
+    replace_unchanged(target,current,after)
+    (report/'analysis.md').write_bytes(gzip.decompress((out/'analysis.md.gz').read_bytes()))
+    packed(out/'collected.json.gz',dict(reader_sha256=inputs['reader_sha256'],kvm_runs=0,
+        report=str(report.resolve()),table_sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
+
+
+def replay_effects(a,work,out,report):
+    if allocated()>=CAP_BYTES-RESERVE_BYTES:raise RuntimeError('WK scratch reserve reached')
+    (work/'tmp').mkdir();os.environ['TMPDIR']=str(work/'tmp');os.environ['EBPFOS_EFFECTS_CACHE']=str(work/'effects-cache')
+    before=(report/'results.csv').read_bytes();(out/'before.csv.gz').write_bytes(gzip.compress(before))
+    private=work/'report';private.mkdir()
+    (private/'results.csv').write_bytes(before);(private/'analysis.md').write_text('[CSV](results.csv).\n')
+    pairs=effects_pairs(a.retained_run.resolve());config=work/'pairs.json'
+    config.write_text(json.dumps(dict(pairs=pairs)))
+    identities={}
+    for name,source in [('reader',a.effects_reader),('host',a.effects_host)]:
+        data=source.read_bytes();data=gzip.decompress(data)if source.suffix=='.gz'else data
+        (out/(name+'.gz')).write_bytes(gzip.compress(data));target=work/name;target.write_bytes(data);target.chmod(0o755)
+        identities[name+'_sha256']=hashlib.sha256(data).hexdigest()
+    packed(out/'inputs.json.gz',dict(mode='effects_only',source_run=str(a.retained_run.resolve()),pairs=len(pairs),
+        reader_source=str(a.effects_reader.resolve()),host_source=str(a.effects_host.resolve()),kvm_runs=0,**identities))
+    framework=work/'source'
+    with tarfile.open(out/'effects-orchestration.tar.gz','w:gz')as archive:
+        for name in ['replay.py','contract.py','contract.cpp','contract.h']:
+            relative=Path('tools/componentizer/effects')/name;target=framework/relative
+            target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/relative,target);archive.add(target,arcname=str(relative))
+        for relative in ['tools/__init__.py','tools/componentizer/__init__.py','tools/componentizer/effects/__init__.py']:
+            target=framework/relative;target.write_bytes(b'');archive.add(target,arcname=relative)
+    replay=work/'replay'
+    argv=[sys.executable,framework/'tools/componentizer/effects/replay.py','--config',config,'--reader',work/'reader','--host',work/'host','--out',replay,'--memory-diagnostics']
+    with gzip.open(out/'progress.log.gz','wb')as log:
+        process=subprocess.Popen(list(map(str,argv)),cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        shutil.copyfileobj(process.stdout,log);process.wait()
+    if process.returncode:raise subprocess.CalledProcessError(process.returncode,argv)
+    # The shared reader writes temporary IR/JSON in its output directory.
+    # Keep those on node scratch and retain only completed compressed output.
+    destination=out/'replay';destination.mkdir()
+    for source in replay.rglob('*'):
+        if not source.is_file():continue
+        target=destination/source.relative_to(replay);target.parent.mkdir(parents=True,exist_ok=True)
+        if source.suffix in ['.gz','.csv']:shutil.copyfile(source,target)
+        else:target.with_name(target.name+'.gz').write_bytes(gzip.compress(source.read_bytes()))
+    study=Study.__new__(Study);study.args=argparse.Namespace(retained_run=a.retained_run, effects_results=destination,report=private);study.out=out
+    study.import_effects()
+    rows=list(csv.DictReader((private/'results.csv').open()));previous={r['commit']:r for r in csv.DictReader(io.StringIO(before.decode()))}
+    for row in rows:
+        for field in ['complete','allowed','unresolved']:
+            row['effects_'+field]=row['effects_replay_'+field]
+        for field in ['both_direct','both_checks']:row[field]=row['effects_replay_'+field]
+        row['effects_revision']='reader-sha256:'+identities['reader_sha256']
+        row['delta_effects_complete']=int(row['effects_complete'])-int(previous[row['commit']]['effects_complete'])
+        row['delta_effects_allowed']=int(row['effects_allowed'])-int(previous[row['commit']]['effects_allowed'])
+    output=io.StringIO();writer=csv.DictWriter(output,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
+    (out/'after.csv.gz').write_bytes(gzip.compress(output.getvalue().encode()))
+    totals={key:sum(int(row.get(key)or 0)for row in rows)for key in ['effects_replay_tested','effects_complete','effects_allowed','delta_effects_complete','delta_effects_allowed','compiled','direct_admitted','checks_admitted','verifier_reached','binding_failed','unreached_without_binding']}
+    note=(f"U's retained effects reader rechecks all {totals['effects_replay_tested']} exact source pairs in the current 100-fix benchmark: "
+        f"{totals['effects_complete']} complete ({totals['delta_effects_complete']:+d}), {totals['effects_allowed']} accepted ({totals['delta_effects_allowed']:+d}). "
+        f"Compiler and verifier results are preserved: {totals['compiled']} BPF emissions, {totals['direct_admitted']} direct and {totals['checks_admitted']} checked function admissions; "
+        f"{totals['verifier_reached']} fixes reach the verifier, {totals['binding_failed']} have binding failures and {totals['unreached_without_binding']} have neither flag. "
+        "This source-effects replay runs no guest and publishes no changed body; its reader and host binaries and exact IR are retained. "
+        f"Raw `{out.relative_to(ROOT)}/`; [CSV](results.csv).\n")
+    (out/'analysis.md.gz').write_bytes(gzip.compress(note.encode()));packed(out/'delta.json.gz',dict(totals,kvm_runs=0))
+    if not a.prepare_only:collect_effects(out,report)
 
 
 def restore_verification(snapshot,work):
@@ -60,7 +177,10 @@ def merge(previous, fresh, revision, raw, refresh_footprints=False):
 
 
 def collect(out, report):
-    inputs=read(out/'inputs.json.gz');revision=inputs['revision'];replay=Path(inputs.get('source_run',out/'study'))
+    inputs=read(out/'inputs.json.gz')
+    if inputs.get('mode')=='effects_only':return collect_effects(out,report)
+    revision=inputs['revision'];replay=Path(inputs.get('source_run',out/'study'))
+    before=gzip.decompress((out/'before.csv.gz').read_bytes())
     with gzip.open(out/'before.csv.gz','rt') as stream:previous=list(csv.DictReader(stream))
     with gzip.open(out/'fresh.csv.gz','rt') as stream:fresh=list(csv.DictReader(stream))
     combined=merge(previous,fresh,revision,str(out.relative_to(ROOT)),inputs.get('refresh_footprints',False))
@@ -103,12 +223,17 @@ def collect(out, report):
             effects_replay_both_direct=row['both_direct'],effects_replay_both_checks=row['both_checks'],
             effects_replay_reasons=json.dumps(reasons,separators=(',',':')),effects_replay_raw=str(replay.relative_to(ROOT)))
     fields=list(dict.fromkeys(key for row in combined for key in row))
-    with (report/'results.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(combined)
+    output=io.StringIO();writer=csv.DictWriter(output,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(combined)
+    if inputs.get('guard_shared_benchmark'):
+        last=out/'after.csv.gz'
+        if last.exists()and(report/'results.csv').read_bytes()==gzip.decompress(last.read_bytes()):before=gzip.decompress(last.read_bytes())
+        replace_unchanged(report/'results.csv',before,output.getvalue().encode())
+    else:(report/'results.csv').write_text(output.getvalue())
     study=Study.__new__(Study);study.args=argparse.Namespace(retained_run=classified,report=report);study.out=out
     study.classify_stages()
     packed(out/'delta.json.gz',dict(revision=revision,commits=len(combined),
         delta={key:sum(int(row[key]) for row in combined) for key in fields if key.startswith('delta_')}))
+    (out/'after.csv.gz').write_bytes(gzip.compress((report/'results.csv').read_bytes()))
 
 
 def main():
@@ -119,16 +244,23 @@ def main():
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--collect-only',action='store_true',help='rebuild the one CSV from completed compressed replay output')
     p.add_argument('--refresh-footprints',action='store_true',help='allow newly discovered image functions; never remove old targets')
+    p.add_argument('--effects-only',action='store_true',help='recheck exact retained source IR with U tools; preserve compilation and KVM results')
+    p.add_argument('--effects-reader',type=Path)
+    p.add_argument('--effects-host',type=Path)
+    p.add_argument('--prepare-only',action='store_true',help='retain a completed effects replay for --collect-only without changing the shared benchmark')
     for name in ['work', 'out', 'report']:p.add_argument('--'+name, type=Path)
     a = p.parse_args()
     if not 1 <= a.jobs <= 64:p.error('jobs must be between 1 and 64')
     if a.collect_only and not a.out:p.error('--collect-only requires --out')
+    if a.effects_only and not(a.effects_reader and a.effects_host):p.error('--effects-only requires --effects-reader and --effects-host')
+    if a.prepare_only and not a.effects_only:p.error('--prepare-only requires --effects-only')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     work = (a.work or Path('/var/tmp/ebpfos-wk')/('change-update-'+stamp)).resolve()
     out = (a.out or ROOT/'results'/('wk-change-update-'+stamp)).resolve()
     report = (a.report or a.config.resolve().parent).resolve()
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
     if a.collect_only:return collect(out,report)
+    if a.effects_only:return replay_effects(a,work,out,report)
     (out/'before.csv.gz').write_bytes(gzip.compress((report/'results.csv').read_bytes()))
     (out/'update-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
     if allocated() >= CAP_BYTES-RESERVE_BYTES:raise RuntimeError('WK scratch reserve reached')
@@ -151,7 +283,7 @@ def main():
     (snapshot/'kernel').mkdir()
     with tarfile.open(fileobj=io.BytesIO(headers)) as archive:archive.extractall(snapshot/'kernel', filter='data')
     packed(out/'inputs.json.gz', dict(revision=revision, kernel_headers=kernel_revision,
-        config=config, retained_run=str(prior),canonical_inputs_copied=0,refresh_footprints=a.refresh_footprints))
+        config=config, retained_run=str(prior),canonical_inputs_copied=0,refresh_footprints=a.refresh_footprints,guard_shared_benchmark=True))
     library = Path(config['kernel_build']).resolve().parent/'source/tools/lib/bpf/libbpf.a'
     os.environ['EBPFOS_LIBBPF_ARCHIVE']=str(library)
     sys.path.insert(0, str(snapshot/'experiments/wk-whole-kernel'))

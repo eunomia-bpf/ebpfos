@@ -561,7 +561,7 @@ class Study:
             '--source-plugin', self.tools / 'source-boundaries.so', '--source-tree', self.source,
             '--work', work, '--out', out, '--jobs', self.args.jobs,
             '--compile-mode', compile_mode or mode, '--through', 'verify']
-        for field in ['source_btf','native_registry']:
+        for field in ['source_btf','native_registry','native_inline_ir']:
             if self.config.get(field):argv+=['--'+field.replace('_','-'),self.config[field]]
         self.command(mode + '/pipeline', argv, timeout=12 * 3600, check=False)
         result = out / 'verified.json.gz'
