@@ -193,7 +193,7 @@ class EffectsJoinTest(unittest.TestCase):
             report=study.args.report/'results.csv';before=report.read_bytes()
             artifact=study.args.retained_run/'second-fix/0/new-input.bc.gz'
             artifact.write_bytes(gzip.compress(b'another version'))
-            with self.assertRaisesRegex(ValueError,'different source IR'):study.import_effects()
+            with self.assertRaisesRegex(ValueError,'different (?:executable )?source IR'):study.import_effects()
             self.assertEqual(report.read_bytes(),before)
 
 

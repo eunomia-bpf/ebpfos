@@ -74,10 +74,13 @@ def collect_effects(out,report):
     if current!=after:
         if target.resolve().is_relative_to(ROOT):
             changed=subprocess.check_output(['git','diff','HEAD','--name-only','--',str(target.resolve().relative_to(ROOT))],cwd=ROOT)
-            if changed:raise RuntimeError('shared benchmark has uncommitted edits; completed effects replay retained for --collect-only')
+            producer=Path(inputs['source_run']).parent/'after.csv.gz'
+            owned=producer.exists()and gzip.decompress(producer.read_bytes())==current
+            if changed and not owned:raise RuntimeError('shared benchmark has uncommitted edits; completed effects replay retained for --collect-only')
         after=merge_effect_replay(current,before,after)
     replace_unchanged(target,current,after)
     (report/'analysis.md').write_bytes(gzip.decompress((out/'analysis.md.gz').read_bytes()))
+    refresh_status(report)
     packed(out/'collected.json.gz',dict(reader_sha256=inputs['reader_sha256'],kvm_runs=0,
         report=str(report.resolve()),table_sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
 
@@ -181,7 +184,7 @@ def collect(out, report):
     inputs=read(out/'inputs.json.gz')
     if inputs.get('mode')=='effects_only':return collect_effects(out,report)
     revision=inputs['revision'];replay=Path(inputs.get('source_run',out/'study'))
-    before=gzip.decompress((out/'before.csv.gz').read_bytes())
+    baseline_bytes=gzip.decompress((out/'before.csv.gz').read_bytes())
     with gzip.open(out/'before.csv.gz','rt') as stream:previous=list(csv.DictReader(stream))
     with gzip.open(out/'fresh.csv.gz','rt') as stream:fresh=list(csv.DictReader(stream))
     combined=merge(previous,fresh,revision,str(out.relative_to(ROOT)),inputs.get('refresh_footprints',False))
@@ -227,14 +230,49 @@ def collect(out, report):
     output=io.StringIO();writer=csv.DictWriter(output,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(combined)
     if inputs.get('guard_shared_benchmark'):
         last=out/'after.csv.gz'
-        if last.exists()and(report/'results.csv').read_bytes()==gzip.decompress(last.read_bytes()):before=gzip.decompress(last.read_bytes())
-        replace_unchanged(report/'results.csv',before,output.getvalue().encode())
+        if last.exists()and(report/'results.csv').read_bytes()==gzip.decompress(last.read_bytes()):baseline_bytes=gzip.decompress(last.read_bytes())
+        replace_unchanged(report/'results.csv',baseline_bytes,output.getvalue().encode())
     else:(report/'results.csv').write_text(output.getvalue())
     study=Study.__new__(Study);study.args=argparse.Namespace(retained_run=classified,report=report);study.out=out
     study.classify_stages()
     packed(out/'delta.json.gz',dict(revision=revision,commits=len(combined),
         delta={key:sum(int(row[key]) for row in combined) for key in fields if key.startswith('delta_')}))
     (out/'after.csv.gz').write_bytes(gzip.compress((report/'results.csv').read_bytes()))
+    refresh_status(report)
+
+
+def refresh_status(report):
+    if report.resolve()!=ROOT/'experiments/wk-change-study':return
+    from tools.whole_image.link_headline import headline
+    paragraph=(report/'analysis.md').read_text().strip().replace('[CSV](results.csv)','[CSV](../wk-change-study/results.csv)')
+    (ROOT/'experiments/wk-whole-kernel/STATUS.md').write_text(headline()+'\n\n'+paragraph+'\n')
+
+
+def supervise(a,work,out,report):
+    arguments=[value for value in sys.argv[1:]if value not in ['--detach','--supervise-worker']]
+    for flag,value in [('--work',work),('--out',out),('--report',report)]:
+        if flag not in arguments:arguments += [flag,str(value)]
+    argv=[sys.executable,str(Path(__file__).resolve()),*arguments]
+    if a.detach:
+        child=subprocess.Popen([*argv,'--supervise-worker'],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+        packed(out/'launch.json.gz',dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid,raw=str(out))));return
+    with gzip.open(out/'supervisor.log.gz','wb')as log:
+        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        shutil.copyfileobj(child.stdout,log);child.wait()
+    packed(out/'exit.json.gz',dict(argv=argv,returncode=child.returncode))
+    current=ROOT/'.build/wk-change-update-current.json'
+    if current.exists():
+        state=json.loads(current.read_text())
+        if (ROOT/state.get('raw','')).resolve()==out:
+            state.update(phase='completed; publication pending'if not child.returncode else'replay stopped; raw retained',returncode=child.returncode)
+            current.write_text(json.dumps(state,indent=2)+'\n')
+    if not child.returncode and a.queue_on_success and not a.prepare_only:
+        refresh_status(report)
+        sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+        from publication import submit
+        paths=[report/'results.csv',report/'analysis.md',a.config.resolve()]
+        if report.resolve()==ROOT/'experiments/wk-change-study':paths.append(ROOT/'experiments/wk-whole-kernel/STATUS.md')
+        submit(ROOT,[str(path.resolve().relative_to(ROOT))for path in paths],note='WK: publish the completed stable-fix replay')
 
 
 def main():
@@ -250,6 +288,9 @@ def main():
     p.add_argument('--effects-config',type=Path,help='source pairs with retained declaration metadata and code/data comparison records')
     p.add_argument('--effects-host',type=Path)
     p.add_argument('--prepare-only',action='store_true',help='retain a completed effects replay for --collect-only without changing the shared benchmark')
+    p.add_argument('--detach',action='store_true',help='keep the shared replay and compressed logging alive after the caller exits')
+    p.add_argument('--queue-on-success',action='store_true',help='queue the completed report and headline under the WK publication interval')
+    p.add_argument('--supervise-worker',action='store_true',help=argparse.SUPPRESS)
     for name in ['work', 'out', 'report']:p.add_argument('--'+name, type=Path)
     a = p.parse_args()
     if not 1 <= a.jobs <= 64:p.error('jobs must be between 1 and 64')
@@ -261,6 +302,7 @@ def main():
     out = (a.out or ROOT/'results'/('wk-change-update-'+stamp)).resolve()
     report = (a.report or a.config.resolve().parent).resolve()
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
+    if a.detach or a.supervise_worker:return supervise(a,work,out,report)
     if a.collect_only:return collect(out,report)
     if a.effects_only:return replay_effects(a,work,out,report)
     (out/'before.csv.gz').write_bytes(gzip.compress((report/'results.csv').read_bytes()))
@@ -278,6 +320,11 @@ def main():
     data = subprocess.check_output(['git', 'archive', revision, *names], cwd=ROOT)
     (out/'tool-source.tar.gz').write_bytes(gzip.compress(data))
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:archive.extractall(snapshot, filter='data')
+    # Freeze the producer too: P may edit the shared intake while this run builds.
+    producer=(ROOT/'tools/change_study.py').read_bytes()
+    (snapshot/'tools/change_study.py').write_bytes(producer)
+    (snapshot/'tools/__init__.py').touch()
+    (out/'study-orchestration.py.gz').write_bytes(gzip.compress(producer))
     kernel_revision = subprocess.check_output(['git', 'rev-parse', revision+':kernel'], cwd=ROOT, text=True).strip()
     headers = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'archive', kernel_revision,
         'tools/include', 'tools/lib', 'tools/arch', 'kernel/ebpfos', 'include', 'arch/x86/include'])
@@ -285,7 +332,8 @@ def main():
     (snapshot/'kernel').mkdir()
     with tarfile.open(fileobj=io.BytesIO(headers)) as archive:archive.extractall(snapshot/'kernel', filter='data')
     packed(out/'inputs.json.gz', dict(revision=revision, kernel_headers=kernel_revision,
-        config=config, retained_run=str(prior),canonical_inputs_copied=0,refresh_footprints=a.refresh_footprints,guard_shared_benchmark=True))
+        config=config, retained_run=str(prior),canonical_inputs_copied=0,refresh_footprints=a.refresh_footprints,guard_shared_benchmark=True,
+        source_orchestration_sha256=hashlib.sha256(producer).hexdigest()))
     library = Path(config['kernel_build']).resolve().parent/'source/tools/lib/bpf/libbpf.a'
     os.environ['EBPFOS_LIBBPF_ARCHIVE']=str(library)
     sys.path.insert(0, str(snapshot/'experiments/wk-whole-kernel'))
@@ -320,10 +368,11 @@ def main():
     replay = out/'study';replay.mkdir()
     (replay/'selected.json.gz').write_bytes((prior/'selected.json.gz').read_bytes())
     private_report = work/'report';private_report.mkdir()
-    argv = [sys.executable, ROOT/'tools/change_study.py', '--config', replay_config_path, '--work', work/'study',
+    argv = [sys.executable, snapshot/'tools/change_study.py', '--config', replay_config_path, '--work', work/'study',
             '--out', replay, '--report', private_report, '--jobs', str(a.jobs)]
     with gzip.open(out/'study-progress.log.gz', 'wb') as log:
-        process = subprocess.Popen(list(map(str,argv)), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        process = subprocess.Popen(list(map(str,argv)), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            env=dict(os.environ,EBPFOS_STUDY_ROOT=str(ROOT)))
         for line in process.stdout:log.write(line);log.flush();sys.stdout.buffer.write(line);sys.stdout.buffer.flush()
         process.wait()
     if process.returncode:raise subprocess.CalledProcessError(process.returncode, argv)

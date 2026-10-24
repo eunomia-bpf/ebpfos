@@ -3,8 +3,13 @@ import unittest
 import gzip
 import json
 import tempfile
+import subprocess
+import time
+import csv
+import io
+from unittest.mock import patch
 from pathlib import Path
-from tools.change_study_update import merge, effects_pairs, replace_unchanged, merge_effect_replay
+from tools.change_study_update import merge, effects_pairs, replace_unchanged, merge_effect_replay, collect
 
 
 def row(commit, compiled, admitted):
@@ -15,6 +20,33 @@ def row(commit, compiled, admitted):
 
 
 class ReplayUpdateTest(unittest.TestCase):
+    def test_binding_join_keeps_the_byte_baseline_for_the_concurrent_update_guard(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);out=root/'results/run';report=root/'report';study=out/'study';binding=out/'binding'
+            for path in [out,report,study,binding]:path.mkdir(parents=True,exist_ok=True)
+            item=dict(row('one',0,0),effects_complete='0',effects_unresolved='0',both_direct='0',both_checks='0')
+            stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(item));writer.writeheader();writer.writerow(item);data=stream.getvalue().encode()
+            (report/'results.csv').write_bytes(data)
+            for name,value in [('before.csv.gz',data),('fresh.csv.gz',data)]:(out/name).write_bytes(gzip.compress(value))
+            (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(revision='revision',source_run=str(study),binding_results=str(binding),guard_shared_benchmark=True)).encode()))
+            instance=dict(commit='one',function=dict(id=1,function='function-one',versions=dict(new=dict(compiled=False)),effects={}))
+            (study/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(instance)+'\n').encode()))
+            (binding/'verified.json.gz').write_bytes(gzip.compress(json.dumps([dict(id=1,function='function-one',ready=False,verdict={})]).encode()))
+            with patch('tools.change_study_update.ROOT',root),patch('tools.change_study_bindings.join_benchmark',side_effect=lambda rows,*args:rows),patch('tools.change_study_update.Study.classify_stages'):
+                collect(out,report)
+            with(report/'results.csv').open()as stream:self.assertEqual(next(csv.DictReader(stream))['compiled'],'0')
+
+    def test_detached_failure_retains_a_compressed_trace_and_real_exit_status(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);out=root/'out'
+            process=subprocess.run(['python3','tools/change_study_update.py','--config',str(root/'config.json'),'--retained-run',str(root/'source'),'--out',str(out),'--work',str(root/'work'),'--report',str(root/'report'),'--jobs','1','--collect-only','--detach'],capture_output=True,text=True)
+            self.assertEqual(process.returncode,0,process.stderr)
+            deadline=time.monotonic()+10
+            while not(out/'exit.json.gz').exists()and time.monotonic()<deadline:time.sleep(.05)
+            receipt=json.loads(gzip.decompress((out/'exit.json.gz').read_bytes()))
+            self.assertNotEqual(receipt['returncode'],0)
+            self.assertIn('FileNotFoundError',gzip.decompress((out/'supervisor.log.gz').read_bytes()).decode())
+
     def test_effects_join_preserves_new_u_metadata_and_refuses_new_compiler_results(self):
         def table(values):
             import csv,io

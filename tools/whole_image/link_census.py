@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One whole-image compiler/link census now, then one every twelve hours."""
-import argparse,fcntl,gzip,json,os,re,select,signal,subprocess,sys,threading,time
+import argparse,csv,fcntl,gzip,json,os,re,select,signal,subprocess,sys,threading,time
 from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=ROOT/'experiments/wk-whole-kernel';CODE=Path(__file__).resolve().parent
@@ -39,7 +39,8 @@ def execute(argv,raw,label,state):
     argv=list(map(str,argv));start=time.time();packed(raw/(label+'-command.json.gz'),dict(argv=argv,started_at=start))
     with gzip.open(raw/(label+'.log.gz'),'wb')as log:
         temporary=scratch_root/'tmp';temporary.mkdir(parents=True,exist_ok=True)
-        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,env=dict(os.environ,TMPDIR=str(temporary),EBPFOS_WK_CACHE_POLICY='terminal',EBPFOS_WK_SCRATCH_ROOT=str(scratch_root)))
+        pythonpath=str(ROOT)+(os.pathsep+os.environ['PYTHONPATH']if os.environ.get('PYTHONPATH')else'')
+        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,env=dict(os.environ,PYTHONPATH=pythonpath,TMPDIR=str(temporary),EBPFOS_WK_CACHE_POLICY='terminal',EBPFOS_WK_SCRATCH_ROOT=str(scratch_root)))
         child_started(state,child.pid,argv)
         progress=SourceProgress(state)if label.startswith('source')else None
         checked=0
@@ -84,9 +85,12 @@ def entries(args,state):
     state.update(phase='completed'if not code else'entry controller failed; raw retained',returncode=code,completed_at=time.time(),next_run_at=state['started_at']+args.interval_seconds);save(state);packed(raw/'census-exit.json.gz',state)
     return state
 def recover(args):
-    state=json.loads(STATE.read_text());pid=state['child_pid'];raw=ROOT/state['raw']
+    state=json.loads(STATE.read_text());raw=ROOT/state['raw']
     if 'image_build'in state:args.kernel_build=Path(state['image_build'])
     if active(state['pid']):raise RuntimeError('recorded supervisor is still running')
+    if state.get('returncode')==0 and state.get('next_run_at')and not state.get('child_running'):
+        state.update(pid=os.getpid(),phase='waiting for next scheduled census');save(state);return state
+    pid=state['child_pid']
     # Preserve the existing worker's pipe before it next prints. The old
     # supervisor owned the read endpoint; opening this fd restores a reader.
     fd=os.open(f'/proc/{pid}/fd/1',os.O_RDONLY|os.O_NONBLOCK)if active(pid)else None
@@ -150,10 +154,15 @@ def recover(args):
         state.update(phase='generated source inputs incomplete; checkpoint retained',returncode=2);save(state);return state
     packed(raw/'source-recovery.json.gz',dict(exit_status='unavailable: orphaned worker',complete_results=True,canonical_inputs_copied=0))
     return entries(args,state)
+def pending_report(args,state,out):
+    with(HERE/'link-census/current.csv').open()as stream:prior=next(csv.DictReader(stream))
+    count=int(prior['verified_ebpf_running']);date=prior['census_date']
+    (out/'analysis.md').write_text(f"The current-compiler whole-image link census is running over all 20,965 canonical source functions. Compilation and stock admission precede shared entry preparation and real KVM link/restore checks; pending functions do not count as new links. The last published count remains {count:,} ({date}); V's native relinkability is unmeasured. Image: `{args.kernel_build}`; limits unchanged. Raw: `{state['raw']}/`. One supervisor runs every {args.interval_seconds/3600:g} hours; canonical inputs are borrowed in place. [CSV](results.csv).\n")
+    (out/'results.csv').write_text(f'metric,value\ntotal_originals,20965\ncompiled,pending\nverified_linked,pending\nprior_verified_linked,{count}\nprior_census_date,{date}\nnative_relinkable,unmeasured\ncanonical_inputs_copied,0\n')
+
 def cycle(args):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ');raw=ROOT/'results'/('wk-link-census-'+stamp);raw.mkdir();out=HERE/'link-census'/stamp;out.mkdir();state=dict(pid=os.getpid(),started_at=time.time(),raw=str(raw.relative_to(ROOT)),report=str(out.relative_to(ROOT)),phase='current compiler whole-image source census',total=20965,interval_seconds=args.interval_seconds,compiler_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),image_build=str(args.kernel_build.resolve()),canonical_inputs_copied=0,cache_policy='terminal',external_scratch_bytes=0);save(state);packed(raw/'launch.json.gz',state)
-    (out/'analysis.md').write_text(f"The current-compiler whole-image link census is running over all 20,965 canonical source functions. Compilation and stock admission precede the shared entry compiler and real KVM link/restore checks; no pending function counts as a new link. The last published verified-link count remains 3,707 (2026-10-19); V's whole-image native relinkability remains unmeasured. Actual image: `{args.kernel_build}`; limits unchanged. Raw: `{state['raw']}/`. One supervisor serializes complete runs every {args.interval_seconds/3600:g} hours; canonical IR, BTF and images are borrowed in place. [CSV](results.csv).\n")
-    (out/'results.csv').write_text('metric,value\ntotal_originals,20965\ncompiled,pending\nverified_linked,pending\nprior_verified_linked,3707\nprior_census_date,2026-10-19\nnative_relinkable,unmeasured\ncanonical_inputs_copied,0\n')
+    pending_report(args,state,out)
     source=[sys.executable,HERE/'run.py','--kernel-build',args.kernel_build,'--jobs',args.jobs,'--load-jobs',args.jobs,'--guest-jobs',args.guest_jobs,'--batch-size',32,'--retain-build']
     code=execute(source,raw,'source',state)
     if code:state.update(phase='source controller failed; raw retained',returncode=code);save(state);return state

@@ -49,6 +49,28 @@ class CompletedFailure(unittest.TestCase):
 
 
 class Progress(unittest.TestCase):
+    def test_direct_child_script_can_import_shared_tools_without_inherited_pythonpath(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);script=root/'child.py';script.write_text('from tools.whole_image.scratch_space import CAP_BYTES\nprint(CAP_BYTES)\n')
+            with patch.object(census,'STATE',root/'state.json'),patch.dict(os.environ,{'PYTHONPATH':''}),patch('tools.whole_image.scratch_space.allocated',return_value=0):
+                code=census.execute([sys.executable,script],root,'source-import-control',{})
+            self.assertEqual(code,0)
+
+    def test_completed_supervisor_resumes_the_schedule_without_replaying_old_entries(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);state=dict(pid=9999,child_pid=8888,raw='retained',returncode=0,child_running=False,next_run_at=123456)
+            (root/'state.json').write_text(json.dumps(state))
+            with patch.object(census,'STATE',root/'state.json'),patch.object(census,'active',return_value=False),patch.object(census,'entries')as entries:
+                result=census.recover(SimpleNamespace())
+            self.assertEqual(result['next_run_at'],123456);self.assertEqual(result['phase'],'waiting for next scheduled census');entries.assert_not_called()
+
+    def test_pending_report_uses_the_latest_completed_count(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);(root/'link-census').mkdir();out=root/'next';out.mkdir()
+            (root/'link-census/current.csv').write_text('verified_ebpf_running,census_date\n1465,2026-10-24\n')
+            with patch.object(census,'HERE',root):census.pending_report(SimpleNamespace(kernel_build='borrowed',interval_seconds=43200),dict(raw='results/next'),out)
+            self.assertIn('1,465 (2026-10-24)',(out/'analysis.md').read_text());self.assertIn('prior_verified_linked,1465',(out/'results.csv').read_text());self.assertNotIn('3707',(out/'results.csv').read_text())
+
     def test_split_lines_and_final_line_preserve_the_link_headline(self):
         state = dict(verified_linked=3707)
         progress = census.SourceProgress(state)

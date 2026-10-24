@@ -18,7 +18,7 @@
     }
   ],
   "repository": "https://github.com/gregkh/linux.git",
-  "rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --revision HEAD --refresh-footprints --jobs 16",
+  "rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --revision HEAD --refresh-footprints --jobs 16 --detach --queue-on-success",
   "callee_replay": true,
   "provider_functions": [
     "regex_match_full",
