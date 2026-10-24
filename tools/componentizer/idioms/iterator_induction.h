@@ -94,6 +94,11 @@ struct NumericIteratorInductions : llvm::PassInfoMixin<NumericIteratorInductions
           for(User *user:value->users()) {
             if(auto *gep=dyn_cast<GetElementPtrInst>(user);gep&&gep->hasAllZeroIndices()) {pending.push_back(gep);continue;}
             if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back(cast);continue;}
+            // Lifetime annotations observe no iterator bytes and do not
+            // advance, initialize or expose the opaque numeric iterator.
+            if(auto *intrinsic=dyn_cast<IntrinsicInst>(user);intrinsic&&
+                (isa<DbgInfoIntrinsic>(intrinsic)||intrinsic->getIntrinsicID()==Intrinsic::lifetime_start||
+                 intrinsic->getIntrinsicID()==Intrinsic::lifetime_end))continue;
             auto *call=dyn_cast<CallInst>(user);auto *callee=call?call->getCalledFunction():nullptr;
             if(!callee||call->arg_empty()||call->getArgOperand(0)->stripPointerCasts()!=object||
                 !callee->isDeclaration()||callee->getSection()!=".ksyms") {valid=false;break;}

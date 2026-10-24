@@ -59,7 +59,9 @@ int main() {
     for(Instruction &instruction:instructions(*module->getFunction("owner")))
       if(auto *call=dyn_cast<CallBase>(&instruction);call && call->getCalledFunction() &&
           call->getCalledFunction()->getName()=="bpf_iter_num_new")++initializers;
-    unsigned expected=variant==1 ? 0 : variant==0 || variant==5 ? 12 : 6;
+    // Ordinary loop effects are checked directly; the enclosing function
+    // need not promise nosync for unrelated effects outside the loop.
+    unsigned expected=variant==0 || variant==1 || variant==5 ? 12 : 6;
     bool passed=!verifyModule(*module,&errs()) && initializers==expected &&
         (expected ? !preserved.areAllPreserved() : preserved.areAllPreserved() && before==after);
     // Independent or nested proved loops retain separate lifetimes. A sibling

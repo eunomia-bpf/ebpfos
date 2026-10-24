@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Express compiler-proven constant loop counts with an independent scalar IV.
 #include "checked_loop_backedges.h"
+#include "../component_link/decreasing_source_loops.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -172,6 +173,12 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         passes.addPass(ebpfos::CheckedLoopBackedges()); return true;
       }
       if (name=="ebpfos-source-loop-iterators") {
+        // Preserve the complete outer source transition before leaf counters
+        // introduce iterator calls and remove source progress metadata.
+        passes.addPass(ebpfos::FiniteMemoryLoopIterators(true,
+            [](Loop &loop,DominatorTree &dominance) {
+              return component_link::decreasingSourceLoopBits(loop,dominance).has_value();
+            }));
         passes.addPass(ebpfos::SourceLoopIterators()); return true;
       }
       if (name=="ebpfos-finite-loop-calls") {

@@ -13,7 +13,9 @@
 #include "llvm/IR/PassManager.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "llvm/Transforms/Utils/LoopUtils.h"
+#include <functional>
 #include <set>
+#include <utility>
 
 namespace ebpfos {
 // Finite ordinary source effects with a mustprogress loop. This is not a
@@ -173,6 +175,11 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
 }
 
 struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators> {
+  bool nestedOnly;
+  std::function<bool(llvm::Loop &,llvm::DominatorTree &)> preferSourceCount;
+  explicit FiniteMemoryLoopIterators(bool nestedOnly=false,
+      std::function<bool(llvm::Loop &,llvm::DominatorTree &)> preferSourceCount={})
+      :nestedOnly(nestedOnly),preferSourceCount(std::move(preferSourceCount)) {}
   static bool lower(llvm::Function &source,llvm::Loop &loop,unsigned bits,
                     llvm::DominatorTree &dominance,llvm::LoopInfo &loops,
                     unsigned digitBits=23,const LoopBackedgeExit *originalExit=nullptr) {
@@ -250,6 +257,11 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       builder.CreateCall(initialize,{object(builder,digit),builder.getInt32(0),builder.getInt32(1u<<width)});
     };
     IRBuilder<> entry(preheader->getTerminator());entry.SetCurrentDebugLocation(location);
+    // This compiler-private frame is live from initialization until every
+    // digit is destroyed. Sequential source loops can reuse its stack bytes;
+    // enclosing/child frames retain their overlapping lifetimes.
+    auto *storageBytes=entry.getInt64(uint64_t(digits)*8);
+    entry.CreateLifetimeStart(storage,storageBytes);
     for(unsigned digit=0;digit<digits;++digit)initializeDigit(entry,digit);
     SmallVector<std::pair<BasicBlock *,BasicBlock *>,4> exits;loop.getExitEdges(exits);
     std::set<std::pair<BasicBlock *,BasicBlock *>> cleaned;
@@ -259,10 +271,12 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       IRBuilder<> builder(cleanup->getTerminator());
       builder.SetCurrentDebugLocation(location);
       for(unsigned digit=digits;digit-->0;)builder.CreateCall(destroy,{object(builder,digit)});
+      builder.CreateLifetimeEnd(storage,storageBytes);
     }
     for(BasicBlock *block:loop.blocks())if(auto *ret=dyn_cast<ReturnInst>(block->getTerminator())) {
       IRBuilder<> builder(ret);builder.SetCurrentDebugLocation(location);
       for(unsigned digit=digits;digit-->0;)builder.CreateCall(destroy,{object(builder,digit)});
+      builder.CreateLifetimeEnd(storage,storageBytes);
     }
     auto *resume=BasicBlock::Create(context,"loop.resume",&source,header);
     IRBuilder<> resumeBuilder(resume);resumeBuilder.CreateBr(header);
@@ -289,6 +303,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
         // Keep the source's outside cleanup on the statically impossible
         // exhaustion edge too; do not introduce an early function return
         // that could erase an outstanding verifier resource obligation.
+        empty.CreateLifetimeEnd(storage,storageBytes);
         empty.CreateBr(sourceExit);
         for(auto [phi,value]:exhaustedValues)phi->addIncoming(value,exhausted);
       }
@@ -320,6 +335,11 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       Plan plan{&function,{}};unsigned digits=0;
       for(Loop *loop:sourceLoops) {
+        if(nestedOnly && loop->getSubLoops().empty())continue;
+        // Preserve an existing source recurrence instead of introducing a
+        // larger full-state counter before that recurrence's normal lowering.
+        if(preferSourceCount && preferSourceCount(*loop,
+            functions.getResult<DominatorTreeAnalysis>(function)))continue;
         if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
         // Keep the established single-loop periodic representation exact.
         // In a multi-loop function, plan all unbounded source loops before
@@ -352,7 +372,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
-// Express each large proved leaf loop with the existing inline numeric
+// Express each proved source loop with the existing inline numeric
 // iterators. Separate loops retain separate lifetimes; nested source loops
 // keep their original pointer SSA and exits. Already represented loops stay
 // intact, so repeated compilation cannot add another iterator layer.
@@ -371,7 +391,6 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
       auto &loops=functions.getResult<LoopAnalysis>(function);
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       for(Loop *loop:loops.getLoopsInPreorder()) {
-        if(!loop->getSubLoops().empty())continue;
         bool represented=false;
         for(BasicBlock *block:loop->blocks())for(Instruction &instruction:*block)
           if(auto *call=dyn_cast<CallBase>(&instruction))

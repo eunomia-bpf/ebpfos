@@ -49,7 +49,7 @@ exit: ret i32 %wide
   auto loops=info.getLoopsInPreorder();if(loops.size()!=2)return 3;
   auto outer=ebpfos::finiteMemoryLoopStateBits(*loops[0]);
   auto inner=ebpfos::finiteMemoryLoopStateBits(*loops[1]);
-  bool outerExpected=variant==0 || variant==5,innerExpected=variant==0 || variant==2 || variant==5;
+  bool outerExpected=variant==0 || variant==4 || variant==5,innerExpected=variant==0 || variant==2 || variant==4 || variant==5;
   if(variant==5 && (!outer || !inner || *outer!=48 || *inner!=48))return 4;
   if(bool(outer)!=outerExpected || bool(inner)!=innerExpected)return 4;
   LoopAnalysisManager la;FunctionAnalysisManager fa;CGSCCAnalysisManager ca;
@@ -61,7 +61,7 @@ exit: ret i32 %wide
   unsigned allocations=0;
   for(Instruction &i:instructions(*fn))
    if(auto *a=dyn_cast<AllocaInst>(&i);a && a->getName().starts_with("loop.iterators"))++allocations;
-  unsigned expected=variant==0 || variant==5 ? 2 : variant==2 ? 1 : 0;
+  unsigned expected=variant==0 || variant==4 || variant==5 ? 2 : variant==2 ? 1 : 0;
   if(allocations!=expected)return 6;
   std::cout<<"case="<<variant<<" outer="<<bool(outer)<<" inner="<<bool(inner)
            <<" iterator_allocations="<<allocations<<'\n';
