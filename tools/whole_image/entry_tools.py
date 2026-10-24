@@ -3,13 +3,14 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip,json,os,shlex,shutil,subprocess,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-def build(work,out,compiler,jobs=4,selected_tools=None):
+def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_revision=None):
+    root=Path(source_root).resolve()if source_root is not None else ROOT
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True);source=work/'source';source.mkdir(exist_ok=True);tools=work/'tools';tools.mkdir(exist_ok=True)
-    paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/ownership','tools/whole_image','runtime','experiments/rt-live','experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=ROOT,text=True).splitlines()
+    paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/ownership','tools/whole_image','runtime','experiments/rt-live','experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=root,text=True).splitlines()
     selected=[p for p in paths if Path(p).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]+['tools/rt.py','tools/kvm_guest.py']
     with tarfile.open(out/'source.tar.gz','w:gz')as archive:
         for name in selected:
-            p=source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p);archive.add(p,arcname=name,recursive=False)
+            p=source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p);archive.add(p,arcname=name,recursive=False)
     flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','all'],text=True))
     def command(item):
         name,unit,plugin=item;args=['clang++-18','-O2',*flags,'-std=c++17','-fexceptions','-I'+str(source/'kernel/tools/lib'),'-I'+str(source/'kernel/tools/include')]
@@ -22,7 +23,7 @@ def build(work,out,compiler,jobs=4,selected_tools=None):
     for name,target in [('driver','driver'),('field-tool','field-tool'),('storage.so','kernel-globals.so'),('publication.so','types.so'),('null.so','null-checks.so'),('bounds.so','global-bounds.so'),('percpu.so','percpu-bounds.so'),('linker','linker')]:
         link=tools/name
         if not link.exists():link.symlink_to(compiler.resolve()/target)
-    data=dict(work=str(work.resolve()),source=str(source.resolve()),tools=str(tools.resolve()),compiler_tools=str(compiler.resolve()),selected_tools=[item[0]for item in tasks],tool_source_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
+    data=dict(work=str(work.resolve()),source=str(source.resolve()),tools=str(tools.resolve()),compiler_tools=str(compiler.resolve()),selected_tools=[item[0]for item in tasks],tool_source_revision=source_revision or subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip())
     (out/'tools.json.gz').write_bytes(gzip.compress(json.dumps(data).encode()));return data
 if __name__=='__main__':
     import argparse

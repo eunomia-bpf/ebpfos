@@ -78,6 +78,10 @@ class StoppingStagesTest(unittest.TestCase):
             with (report/'results.csv').open() as stream:revised=list(csv.DictReader(stream))
             self.assertEqual([row['stopping_stage'] for row in revised], ['extern_binding','source_footprint'])
             self.assertEqual(revised[0]['direct_admitted'],'1')
+            self.assertEqual(revised[0]['binding_failed'],'1')
+            self.assertEqual(revised[0]['verifier_reached'],'1')
+            self.assertEqual(revised[0]['unreached_without_binding'],'0')
+            self.assertEqual(revised[1]['unreached_without_binding'],'1')
             summary=json.loads(gzip.decompress((root/'stopping-stages.json.gz').read_bytes()))
             self.assertEqual(sum(summary['partition'].values()),2)
 

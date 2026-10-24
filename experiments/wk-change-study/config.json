@@ -18,7 +18,7 @@
     }
   ],
   "repository": "https://github.com/gregkh/linux.git",
-  "rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json",
+  "rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --revision HEAD --jobs 16",
   "callee_replay": true,
   "provider_functions": [
     "regex_match_full",
@@ -32,5 +32,6 @@
   "historical_join": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --historical-context results/wk-change-study-historical-context-20261024",
   "native_versions": true,
   "native_rerun": "python3 tools/native_change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024",
-  "stage_rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --classify-stages"
+  "stage_rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --classify-stages",
+  "initial_intake": "python3 tools/change_study.py --config experiments/wk-change-study/config.json"
 }

@@ -45,16 +45,18 @@ def study_analysis(rows, report, raw):
         if stage:counts[stage] = counts.get(stage, 0)+1
     text = (f"The {len(rows)} stable fixes retain {sum(row['patch_application'] != 'refused' for row in rows)} exact image patch replays: "
         f"{totals('native_compiled')} source-IR compilations, {totals('compiled')} BPF emissions, "
-        f"{totals('direct_admitted')} direct admission and {totals('checks_admitted')} checked gains. "
+        f"{totals('direct_admitted')} direct function admission and {totals('checks_admitted')} checked gains. "
         f"Last U replay completes {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs and accepts {totals('effects_replay_allowed')}. ")
     if counts:
-        text += (f"{counts.get('extern_binding', 0)} fixes contain extern-binding failures; the remaining "
-            f"{len(rows)-counts.get('extern_binding', 0)} split into {counts.get('patch_application', 0)} patch refusals, "
-            f"{counts.get('compiler:types', 0)} typing/call-resolution failures, {counts.get('compiler:codegen', 0)} code-generation failures, "
-            f"{counts.get('source_footprint', 0)} unresolved body footprints and {counts.get('verifier_refused', 0)} verifier refusals. "
+        unreached = sum(not int(row['direct_extern_binding_failures']) and not int(row['direct_verifier_attempted']) for row in rows)
+        text += (f"{counts.get('extern_binding', 0)} fixes contain extern-binding failures. Of the other "
+            f"{len(rows)-counts.get('extern_binding', 0)}, {unreached} never reach the verifier: "
+            f"{counts.get('patch_application', 0)} patch refusals, {counts.get('compiler:types', 0)} typing/call-resolution failures, "
+            f"{counts.get('compiler:codegen', 0)} code-generation failures and {counts.get('source_footprint', 0)} unresolved body footprints; "
+            f"{counts.get('verifier_refused', 0)} reach it and refuse. "
             "The admitted getter has refused siblings, so its fix remains in the extern group. ")
     if any('native_version_built' in row for row in rows):
-        text += (f"Native version generation builds {totals('native_version_built')}/{totals('native_version_tested')} modules; "
+        text += (f"The earlier native diagnostic built {totals('native_version_built')}/{totals('native_version_tested')} modules; "
             f"{totals('native_version_loaded')} load and {totals('native_version_unloaded')} unload in the canonical KVM guest. "
             "These changed bodies are not called or published; process-specific stable-fix deployment remains open. ")
     text += ("Historical-TU diagnostics remain separate; their earlier zero-guest claim was corrected. "
@@ -323,7 +325,8 @@ class Study:
         if choice.exists():return read(choice)
         from tools.whole_image.entry_tools import build
         kit = build(self.work / 'framework', self.out / 'framework',
-                    Path(self.config['compiler_tools']).resolve(), min(4, self.args.jobs))
+                    Path(self.config['compiler_tools']).resolve(), min(4, self.args.jobs),
+                    source_root=self.config.get('tool_source_root'), source_revision=self.config.get('source_revision'))
         framework = Path(kit['source'])
         self.command('native-frontends', ['sh', framework / 'tools/componentizer/native_set/build-native-contexts.sh', self.tools], timeout=1200)
         flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core'], text=True))
@@ -580,7 +583,9 @@ class Study:
         path = self.args.report/'results.csv'
         with path.open() as stream:
             reader = csv.DictReader(stream); fields = list(reader.fieldnames); rows = list(reader)
-        additions = ['stopping_stage', 'stopping_owner', 'compiler_stages', 'stopping_examples']
+        additions = ['stopping_stage', 'stopping_owner', 'compiler_stages', 'stopping_examples',
+                     'binding_failed', 'verifier_reached', 'unreached_without_binding',
+                     'effects_replayed', 'effects_unresolved_fix']
         fields.extend(field for field in additions if field not in fields)
         counts = {}
         for row in rows:
@@ -611,7 +616,13 @@ class Study:
             else:stage, owner = 'load_preparation', 'P'
             row.update(stopping_stage=stage, stopping_owner=owner,
                        compiler_stages=json.dumps(stages, separators=(',', ':')),
-                       stopping_examples=json.dumps(examples[:3], separators=(',', ':')))
+                       stopping_examples=json.dumps(examples[:3], separators=(',', ':')),
+                       binding_failed=int(bool(int(row['direct_extern_binding_failures']))),
+                       verifier_reached=int(bool(int(row['direct_verifier_attempted']))),
+                       unreached_without_binding=int(not int(row['direct_extern_binding_failures']) and
+                                                     not int(row['direct_verifier_attempted'])),
+                       effects_replayed=int(bool(int(row.get('effects_replay_tested',row['native_compiled'])))),
+                       effects_unresolved_fix=int(bool(int(row.get('effects_replay_unresolved',row.get('effects_unresolved',0))))))
             counts[stage] = counts.get(stage, 0)+1
         with path.open('w') as stream:
             writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n');writer.writeheader();writer.writerows(rows)
