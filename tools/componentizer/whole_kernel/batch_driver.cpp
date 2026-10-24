@@ -844,7 +844,15 @@ int main(int argc, char **argv) {
         errs()<<"cannot inline diagnostic caller\n";return 1;
       }
     }
-  } else if (appendLoadEntry(m,c,Entry,Btf,""))return 1;
+  } else {
+    if(PublishedContracts) {
+      ebpfos::BTF image(Btf.c_str());
+      if(auto *query=m->getFunction(Entry))
+        if(component_link::protectNativeReadQuery(*query,image))
+          errs()<<"NATIVE_QUERY_RCU "<<Entry<<'\n';
+    }
+    if (appendLoadEntry(m,c,Entry,Btf,""))return 1;
+  }
   ModuleAnalysisManager analyses;
   GlobalDCEPass().run(*m, analyses);
   StripDeadDebugInfoPass().run(*m, analyses);

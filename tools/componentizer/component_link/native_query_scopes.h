@@ -10,26 +10,33 @@
 
 namespace component_link {
 // A bare OS entry has no BPF runner supplying an implicit RCU interval.
-// Give a scalar, nonblocking pointer/current-task access its own interval.
+// Give a nonblocking pointer/current-task access its own interval.
 // This adds ordinary stock kfunc calls, no pointer facts: the verifier still checks every load,
 // derived lifetime, branch, write authority and release. Plain integer stores
 // add no blocking call or pointer-typed escape; ptrtoint remains excluded.
 // A constant-size, nonvolatile memset likewise adds only byte stores. Its
 // bounds and field authority remain the ordinary verifier's obligations.
 // Calls with unknown effects,
-// pointer stores, atomic/volatile accesses and pointer results remain unchanged.
+// pointer stores, ordinary atomic accesses, volatile stores and pointer results remain
+// unchanged. Registered atomic32/64 KOperations are single CPU instructions;
+// their scalar writes cannot block and still require verifier write authority.
 inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &image) {
  using namespace llvm;
  auto &module=*function.getParent();
- if(function.isDeclaration() || !function.getReturnType()->isIntegerTy() ||
+ if(function.isDeclaration() ||
+    !(function.getReturnType()->isIntegerTy() || function.getReturnType()->isVoidTy()) ||
     function.hasFnAttribute("ebpfos.native.query.rcu"))return false;
  unsigned current=koperation_data::descriptorId(module,"current_task");
  unsigned terminal=koperation_data::descriptorId(module,"ud2_terminal");
+ unsigned atomic32=koperation_data::descriptorId(module,"atomic32");
+ unsigned atomic64=koperation_data::descriptorId(module,"atomic64");
  bool reads=false,needsScope=false;SmallVector<Instruction *,8> exits;
  for(Instruction &instruction:instructions(function)) {
   if(isa<DbgInfoIntrinsic>(instruction))continue;
   if(auto *load=dyn_cast<LoadInst>(&instruction)) {
-   if(!load->isSimple())return false;
+   // READ_ONCE remains a volatile load; an RCU interval neither folds the
+   // access nor changes its ordering. It adds no blocking operation.
+   if(load->isAtomic())return false;
    reads=true;needsScope|=load->getType()->isPointerTy();continue;
   }
   if(auto *store=dyn_cast<StoreInst>(&instruction)) {
@@ -48,6 +55,8 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
     auto *id=marker && marker->getNumOperands()==1 ? mdconst::dyn_extract<ConstantInt>(marker->getOperand(0)):nullptr;
     if(!id || !id->getZExtValue())return false;
     if(current && id->equalsInt(current) && call->arg_empty() && !call->doesNotReturn()) {needsScope=true;continue;}
+    if(((atomic32 && id->equalsInt(atomic32)) ||
+        (atomic64 && id->equalsInt(atomic64))) && !call->doesNotReturn())continue;
     if(terminal && id->equalsInt(terminal) && call->doesNotReturn() && call->arg_empty()) {
      exits.push_back(call);continue;
     }

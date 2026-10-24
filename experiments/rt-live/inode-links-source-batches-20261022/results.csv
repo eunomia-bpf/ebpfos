@@ -1,0 +1,58 @@
+check,value,unit,evidence
+drop_nlink_initial_refusal,pointer store: destination is not writable,stock_verifier;superblock_write_outside_RCU,results/rt-inode-links-source-batches-20261022-01/functions.json.gz
+clear_nlink_initial_refusal,pointer store: destination is not writable,stock_verifier;superblock_write_outside_RCU,results/rt-inode-links-source-batches-20261022-01/functions.json.gz
+set_nlink_initial_refusal,pointer store: destination is not writable,stock_verifier;superblock_write_outside_RCU,results/rt-inode-links-source-batches-20261022-01/functions.json.gz
+inc_nlink_initial_refusal,pointer store: destination is not writable,stock_verifier;superblock_write_outside_RCU,results/rt-inode-links-source-batches-20261022-01/functions.json.gz
+intermediate_READ_ONCE_refusal,3,three_admitted;inc_nlink_remains_outside_RCU_until_volatile_load_is_recognized,results/rt-inode-links-source-batches-20261022-01/scoped-functions.json.gz
+compiler_scope_controls,40,accept_nonblocking_integer_or_void_bodies;retain_READ_ONCE;reject_atomic_loads_volatile_stores_pointer_escapes_and_unknown_effects,results/rt-inode-links-source-batches-20261022-01/read-once-scoped-test-command.json.gz
+drop_nlink_single_source_scope,1,stock_RCU_acquire_and_all_return_terminal_releases,results/rt-inode-links-source-batches-20261022-01/read-once-pipeline/compile/1/load-driver.json.gz
+clear_nlink_single_source_scope,1,stock_RCU_acquire_and_all_return_terminal_releases,results/rt-inode-links-source-batches-20261022-01/read-once-pipeline/compile/2/load-driver.json.gz
+set_nlink_single_source_scope,1,stock_RCU_acquire_and_all_return_terminal_releases,results/rt-inode-links-source-batches-20261022-01/read-once-pipeline/compile/3/load-driver.json.gz
+inc_nlink_single_source_scope,1,stock_RCU_acquire_and_all_return_terminal_releases,results/rt-inode-links-source-batches-20261022-01/read-once-pipeline/compile/4/load-driver.json.gz
+drop_nlink_source_readback,0,unchanged_compiled_source_bytes;READ_ONCE_not_folded;scope_added_by_load_driver,results/rt-inode-links-source-batches-20261022-01/scope-readback.json.gz
+clear_nlink_source_readback,0,unchanged_compiled_source_bytes;READ_ONCE_not_folded;scope_added_by_load_driver,results/rt-inode-links-source-batches-20261022-01/scope-readback.json.gz
+set_nlink_source_readback,0,unchanged_compiled_source_bytes;READ_ONCE_not_folded;scope_added_by_load_driver,results/rt-inode-links-source-batches-20261022-01/scope-readback.json.gz
+inc_nlink_source_readback,1,unchanged_compiled_source_bytes;READ_ONCE_not_folded;scope_added_by_load_driver,results/rt-inode-links-source-batches-20261022-01/scope-readback.json.gz
+command_0_link,2,active_bindings,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_2_link,6,active_bindings,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_7_rollback,6,active_bindings,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+inode_link_cases,64,per_execution;33_checks;hardlink_counts_1_2_3_2_1_0;rename_preserves_alias;held_unlinked_bytes;directory_counts_2_3_2;directory_hardlink_EPERM;cleanup,results/rt-inode-links-source-batches-20261022-01/guest-callers/native/console.csv.gz
+console_first,64,separate_native_matching_cases;new_helpers_unobserved,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/console-first.csv.gz
+process_terminal_first,192,separate_native_matching_cases,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases;new_helpers_unobserved,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/console-restored.csv.gz
+process_terminal_restored,192,separate_native_matching_cases,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+clear_nlink_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+drop_nlink_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+inc_nlink_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+set_nlink_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,6,all_published_descriptors_closed;rollback_restores_exact_bindings,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_outputs;not_new_helper_execution,results/rt-inode-links-source-batches-20261022-01/guest-callers/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-inode-links-source-batches-20261022-01/guest-callers/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/version.gz
+clear_nlink_named_verifier,47,processed_instructions;unchanged_1000000_limit,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/candidate7.verifier.gz
+drop_nlink_named_verifier,48,processed_instructions;unchanged_1000000_limit,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/candidate5.verifier.gz
+inc_nlink_named_verifier,51,processed_instructions;unchanged_1000000_limit,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/candidate11.verifier.gz
+set_nlink_named_verifier,69,processed_instructions;unchanged_1000000_limit,results/rt-inode-links-source-batches-20261022-01/guest-callers/compiled/session-0/candidate9.verifier.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-inode-links-source-batches-20261022-01/read-once-pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-inode-links-source-batches-20261022-01/pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-inode-links-source-batches-20261022-01/scoped-pipeline/verify/kvm/named-source-list.serial.gz
+generated_client_bytes_relocated,57605696,finished_generated_controllers_only;byte_mode_checked_atomic_symlinks;no_raw_or_canonical_inputs_moved,results/rt-inode-links-source-batches-20261022-01/generated-client-relocations.json.gz
+generated_client_relocation_round_1,8,57622184bytes;initial_free_MB=31;file-position-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_2,2,14412416bytes;initial_free_MB=17;pid-query-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_3,4,28824832bytes;initial_free_MB=15;job-control-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_4,10,72007120bytes;initial_free_MB=54;tick-value-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_5,8,57605696bytes;initial_free_MB=39;owned-file-source-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_6,4,28802848bytes;initial_free_MB=45;pty-flag-source-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_7,10,72007120bytes;initial_free_MB=None;surviving-group-live-views-20261021;guest_boots_completed_host_export_disk_full_then_fresh_rerun,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_8,8,57605696bytes;initial_free_MB=52;mapping-policy-source-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_9,8,57605696bytes;initial_free_MB=None;group-membership-source-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_10,8,57605696bytes;initial_free_MB=None;credential-context-source-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_11,8,57611192bytes;initial_free_MB=None;file-table-source-batches-20261021;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+generated_client_relocation_round_12,8,57605696bytes;initial_free_MB=62;inode-links-source-batches-20261022;byte_mode_checked_atomic_symlinks_keep_build_paths;raw_and_canonical_inputs_retained,results/rt-inode-links-source-batches-20261022-01/relocation-history.json.gz
+all_recorded_kvm_boots,5,source_guest_plus_separate_native_compiled_pair,results/rt-inode-links-source-batches-20261022-01/pipeline/verify/kvm/named-source-list.serial.gz
+initial_local_tool_collision,1,repair_orchestration_fixed_before_scoped_guest;preserve_built_test_and_link_only_missing_tools,results/rt-inode-links-source-batches-20261022-01/repair-initial-error.txt.gz
+new_published_exports,4,original_C_inode_link_writers;ordinary_call_cost_and_benefit_unmeasured,results/rt-inode-links-source-batches-20261022-01/read-once-functions.json.gz
