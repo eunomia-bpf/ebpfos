@@ -20,7 +20,7 @@ restore the image's declaration list before measuring callers. The corrected
 Both attempts remain compressed in `results/p-remaining-bindings-bulk-20261014/`;
 the preliminary arm receives no causal credit or admission claim.
 
-A sound rule can advance a function past its current failure while another cause still prevents admission. Report advancement and admission separately; unchanged totals alone do not justify withholding that rule. A probe with no applicable compiler change or changed first failure remains diagnostic evidence.
+A sound rule can advance a function past its current failure while another cause still prevents admission. Report advancement and admission separately; unchanged totals alone do not justify withholding that rule. A probe with no applicable compiler change or changed first failure remains diagnostic evidence. The [post-link inlining trial](../../experiments/p-asm-files/inferred-object-calls-20261021/analysis.md) also checks the newly combined BPF stack frame; its introduced code-generation failure keeps the candidate isolated.
 
 The [SC incoming-span follow-up/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
 traces all 62 actual pointer inputs in the same complete 20-body per-CPU scope.
