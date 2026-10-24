@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 #include "../idioms/field_authority.h"
+#include "verifier_successes.h"
 struct FieldLoad {
   const btf *types = nullptr;
   ebpfos_field_authority *authority = nullptr;
@@ -29,7 +30,7 @@ static constexpr size_t InitialLogBytes = 8 * 1024 * 1024;
 // within the ordinary work budget. Retain their named global-body verdicts.
 static constexpr size_t MaxLogBytes = 256 * 1024 * 1024;
 static constexpr size_t MaxQuietLogBytes = 256 * 1024 * 1024;
-static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
+static int load_once(int argc, char **argv, size_t log_bytes, bool &retry, VerifierSuccesses &successes,
                      unsigned log_level = 2) {
   if (argc != 3 && argc != 4) return 2;
   std::vector<char> buffer(log_bytes);
@@ -97,6 +98,7 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
     }
   }
   size_t used = strnlen(buffer.data(), buffer.size());
+  successes.collect(std::string_view(buffer.data(),used));
   bool full = used >= buffer.size() - 1;
   retry = rc == -ENOSPC && !strcmp(stage, "load") && full;
   std::string prefix = argv[2];
@@ -110,8 +112,9 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
   if (!row) return 3;
   fprintf(row, "{\"rc\":%d,\"errno\":%d,\"stage\":\"%s\",\"load_instructions\":%u,\"global_functions\":%u,"
       "\"verifier_log_capacity\":%zu,\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s,"
-      "\"verifier_log_level\":%u}\n",
+      "\"verifier_log_level\":%u,",
       rc, saved, stage, count, globals, buffer.size(), used, full ? "true" : "false", log_level);
+  successes.writeJson(row);fputs("}\n",row);
   fclose(row);
   if (object && !libbpf_get_error(object)) bpf_object__close(object);
   if (handler >= 0) libbpf_unregister_prog_handler(handler);
@@ -119,9 +122,10 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
   return 0; // A recorded rejection is a completed measurement.
 }
 int main(int argc, char **argv) {
+  VerifierSuccesses successes;
   for (size_t bytes = InitialLogBytes;; bytes *= 2) {
     bool retry = false;
-    int result = load_once(argc, argv, bytes, retry);
+    int result = load_once(argc, argv, bytes, retry, successes);
     if (result || !retry) return result;
     if (bytes >= MaxLogBytes) {
       // All verbose attempts remain saved. Level 1 can discard earlier
@@ -130,7 +134,7 @@ int main(int argc, char **argv) {
       // A failing analysis can fill level 1 too. Keep each incomplete
       // diagnostic and retry with more storage, without changing work limits.
       for (size_t quiet = InitialLogBytes;; quiet *= 2) {
-        result = load_once(argc, argv, quiet, retry, 1);
+        result = load_once(argc, argv, quiet, retry, successes, 1);
         if (result || !retry || quiet >= MaxQuietLogBytes) return result;
       }
     }

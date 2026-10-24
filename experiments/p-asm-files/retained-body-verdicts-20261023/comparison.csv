@@ -1,0 +1,11 @@
+kind,item,before,after,delta,detail
+whole_image,admitted_original_bodies,3406,3408,2,
+whole_image,complete_original_closures,3237,3239,2,
+whole_image,compiled_original_units,15341,15341,0,20965 original image functions; no object or source body changed
+retained_KVM_body_success,hidinput_getkeycode,0,1,1,"{""id"":20341,""program_load_rc"":0,""final_log_level"":1,""source_attempt"":""level 2, 67108864-byte rolling log, rc=-28 ENOSPC"",""explicit_named_success"":{""function"":""hidinput_getkeycode"",""raw_function"":""__wk_btf_686964696e7075745f6765746b6579636f6465"",""subprogram"":1,""verdict"":""admitted"",""retained_log_retry"":true}}"
+retained_KVM_body_success,hidinput_locate_usage,0,1,1,"{""id"":20346,""program_load_rc"":0,""final_log_level"":1,""source_attempt"":""level 2, 67108864-byte rolling log, rc=-28 ENOSPC"",""explicit_named_success"":{""function"":""hidinput_locate_usage"",""raw_function"":""__wk_btf_686964696e7075745f6c6f636174655f7573616765"",""subprogram"":1,""verdict"":""admitted"",""retained_log_retry"":true}}"
+controls,C++_parser,,passed,,VERIFIER_SUCCESSES_PASS exact=1 assumed=0 malformed=3 deduplicated=1 reset=1
+controls,Python_attribution,,passed,,RETAINED_BODY_VERDICTS_PASS positives=2 negative=1 stale_cleared=1 load_failure_preserved=1
+controls,product_loader_build,,passed,,static C++ libbpf loader builds; original limits and final load verdict unchanged
+new_work,KVM_loads,0,0,0,existing completed same-ELF KVM attempts replayed through the C++ collector; no new execution or Linux compilation claim
+kernel,identity,,Linux 7.1.8 #10,,existing MAX_SUBPROGS=2048 versus upstream 256 and approved typed-store/global-contract extensions; no verifier changes

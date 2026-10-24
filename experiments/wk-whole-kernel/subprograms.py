@@ -50,12 +50,20 @@ def own_verdict(row, raw, failure_parser, classifier):
         row['load_verifier_note'] = row['load_verifier_message']
         row['load_verifier_message'] = ''
     checks = verdicts(raw, row['rc'] != 0, failure_parser)
+    # The loader keeps explicit successes across its same-ELF logging retries.
+    # Preserve the final syscall failure and diagnostics independently.
+    retained = {int(m[1]): dict(function=source_name(m[2]), raw_function=m[2],
+                subprogram=int(m[1]), verdict='admitted', retained_log_retry=True)
+                for line in row.get('retained_global_successes', ())
+                for m in SUCCESS.finditer(line)}
+    checks = [c for c in checks if c['subprogram'] not in retained] + list(retained.values())
     row['subprogram_verdicts'] = checks
     rejected = next((c for c in checks if c['verdict'] == 'rejected'), None)
     row['failed_subprogram'] = (rejected['function'] or rejected['raw_function']) if rejected else None
     own = next((c for c in checks if c['function'] == row['function']), None)
     row['own_body_verdict'] = own['verdict'] if own else 'not_checked'
     row['admitted'] = bool(own and own['verdict'] == 'admitted')
+    if row['admitted']: row['global_root_verified'] = True
     if row['admitted']:
         row.update(verification='admitted', verifier_class=None, verifier_message='', verifier_instruction=None)
     elif own and own['verdict'] == 'rejected':

@@ -1293,8 +1293,10 @@ def global_root_verified(raw, name):
 
 
 def apply_verdict(row, measured, raw, libbpf):
+    row.pop('retained_global_successes', None)
     row.update(measured)
-    row['global_root_verified'] = global_root_verified(raw, row['function'])
+    evidence = raw + '\n' + '\n'.join(row.get('retained_global_successes', ()))
+    row['global_root_verified'] = global_root_verified(evidence, row['function'])
     row['admitted'] = row['rc'] == 0 and row['global_root_verified']
     program_rejected = bool(re.search(r"prog.*(?:BPF program load failed|failed to load|BPF_PROG_LOAD)", libbpf, re.I))
     row['stock_verifier_attempted'] = program_rejected or row['rc'] == 0
