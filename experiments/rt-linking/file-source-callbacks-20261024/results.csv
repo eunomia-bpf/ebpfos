@@ -1,0 +1,84 @@
+arm,metric,value,unit,scope,app,errno,elapsed_ns
+public,application_result,0,exit status,baseline_dd,dd,0,4924827
+public,application_result,0,exit status,baseline_gzip,gzip,0,392203219
+public,application_result,1,exit status,eio_dd_0,dd,5,1481379
+public,application_result,0,exit status,recovered_eio_dd_0,dd,0,3447597
+public,object_binding_revocation,2000,ns,eio_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,eio_dd_1,dd,5,767645
+public,application_result,0,exit status,recovered_eio_dd_1,dd,0,3498479
+public,object_binding_revocation,1740,ns,eio_dd_1; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,eio_gzip_0,gzip,5,4506327
+public,application_result,0,exit status,recovered_eio_gzip_0,gzip,0,289683380
+public,object_binding_revocation,2070,ns,eio_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,eio_gzip_1,gzip,5,2132212
+public,application_result,0,exit status,recovered_eio_gzip_1,gzip,0,313298500
+public,object_binding_revocation,5921,ns,eio_gzip_1; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,enospc_dd_0,dd,28,850356
+public,application_result,0,exit status,recovered_enospc_dd_0,dd,0,3406717
+public,object_binding_revocation,1870,ns,enospc_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,enospc_dd_1,dd,28,685533
+public,application_result,0,exit status,recovered_enospc_dd_1,dd,0,3391746
+public,object_binding_revocation,2450,ns,enospc_dd_1; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,enospc_gzip_0,gzip,28,3170002
+public,application_result,0,exit status,recovered_enospc_gzip_0,gzip,0,293448452
+public,object_binding_revocation,1760,ns,enospc_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+public,application_result,1,exit status,enospc_gzip_1,gzip,28,1083431
+public,application_result,0,exit status,recovered_enospc_gzip_1,gzip,0,290150908
+public,object_binding_revocation,1880,ns,enospc_gzip_1; controller bracket; future object dispatch; retains old callbacks,,,
+public,verified_object_views_published,8,views,LLVM-compiled Linux write_null; stock callback admission and shared effects checked,,,
+public,verified_program_retired_after_last_file,1,program,retained while global peer holds the exact file; absent after peer closes,,,
+public,shared_field_write_refused,1,binding,file.f_flags write exceeds original source effects; no publication,,,
+public,application_faults_observed,8,runs,real BusyBox dd and gzip; EIO and ENOSPC,,,
+public,same_open_file_recovered,8,files,global peer retains each exact object across automatic trial revocation,,,
+public,application_retries_succeeded,8,runs,fresh global objects after trial revocation,,,
+public,global_peer_successful_jobs,243,jobs,unselected dd; fixed 32 MiB input per successful exit,,,
+public,global_peer_requested_bytes,8153726976,bytes,requested input of successful fixed-count jobs; not direct byte instrumentation,,,
+public,global_peer_interval,2308783916,ns,first begin to last end; includes idle and protocol time,,,
+public,replacement_callback_verified,1,admission tier,stock BPF verification of changed callback; protected guard-fault path remains incomplete,,,
+public,changed_function_verification,0,protected paths,protected mode remains disabled; callback admission is recorded separately,,,
+public,compiler_guard_fault_rollback,0,proofs,application exit triggers revocation; no compiler guard fault,,,
+current,application_result,0,exit status,baseline_dd,dd,0,5579272
+current,application_result,0,exit status,baseline_gzip,gzip,0,309981689
+current,application_result,1,exit status,eio_dd_0,dd,5,1073490
+current,application_result,0,exit status,recovered_eio_dd_0,dd,0,3487243
+current,object_binding_revocation,5230,ns,eio_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,eio_dd_1,dd,5,629751
+current,application_result,0,exit status,recovered_eio_dd_1,dd,0,3381921
+current,object_binding_revocation,2840,ns,eio_dd_1; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,eio_gzip_0,gzip,5,2482455
+current,application_result,0,exit status,recovered_eio_gzip_0,gzip,0,295926722
+current,object_binding_revocation,1880,ns,eio_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,eio_gzip_1,gzip,5,2720970
+current,application_result,0,exit status,recovered_eio_gzip_1,gzip,0,296133196
+current,object_binding_revocation,7471,ns,eio_gzip_1; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,enospc_dd_0,dd,28,761634
+current,application_result,0,exit status,recovered_enospc_dd_0,dd,0,3553654
+current,object_binding_revocation,3280,ns,enospc_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,enospc_dd_1,dd,28,673682
+current,application_result,0,exit status,recovered_enospc_dd_1,dd,0,3407472
+current,object_binding_revocation,1980,ns,enospc_dd_1; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,enospc_gzip_0,gzip,28,2295981
+current,application_result,0,exit status,recovered_enospc_gzip_0,gzip,0,292991320
+current,object_binding_revocation,4410,ns,enospc_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+current,application_result,1,exit status,enospc_gzip_1,gzip,28,2560877
+current,application_result,0,exit status,recovered_enospc_gzip_1,gzip,0,292033403
+current,object_binding_revocation,4270,ns,enospc_gzip_1; controller bracket; future object dispatch; retains old callbacks,,,
+current,verified_object_views_published,8,views,LLVM-compiled Linux write_null; stock callback admission and shared effects checked,,,
+current,verified_program_retired_after_last_file,1,program,retained while global peer holds the exact file; absent after peer closes,,,
+current,shared_field_write_refused,1,binding,file.f_flags write exceeds original source effects; no publication,,,
+current,application_faults_observed,8,runs,real BusyBox dd and gzip; EIO and ENOSPC,,,
+current,same_open_file_recovered,8,files,global peer retains each exact object across automatic trial revocation,,,
+current,application_retries_succeeded,8,runs,fresh global objects after trial revocation,,,
+current,global_peer_successful_jobs,201,jobs,unselected dd; fixed 32 MiB input per successful exit,,,
+current,global_peer_requested_bytes,6744440832,bytes,requested input of successful fixed-count jobs; not direct byte instrumentation,,,
+current,global_peer_interval,2274348581,ns,first begin to last end; includes idle and protocol time,,,
+current,replacement_callback_verified,1,admission tier,stock BPF verification of changed callback; protected guard-fault path remains incomplete,,,
+current,changed_function_verification,0,protected paths,protected mode remains disabled; callback admission is recorded separately,,,
+current,compiler_guard_fault_rollback,0,proofs,application exit triggers revocation; no compiler guard fault,,,
+controls,unchanged_callback_bytecode,16,bytes,same EIO callback before and after public ELF visibility,,,
+controls,hidden_export_publications,0,views,loaded BTF was static; independent-global native contract refused,,,
+controls,native_file_regression_calls,18500000,calls,same updated controller; retained native module and original kernel image,,,
+controls,pure_object_context_closure,16,host comparisons,actual kernel closure implementation; no scheduler admission claim,,,
+controls,native_context_closure,20,host comparisons,actual kernel closure implementation; no scheduler admission claim,,,
+controls,native_RCU_graph_path_comparisons,375000,host comparisons,actual kernel closure implementation; no scheduler admission claim,,,
+controls,runtime_controls,29,tests,"application evidence, refusal tiers, retirement and native linking",,,

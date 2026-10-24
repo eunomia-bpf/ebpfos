@@ -55,4 +55,30 @@ class FileTrialReport(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'actual I/O error'):self.report()
 
 
+ def verified(self):
+  self.admission.update(mode='verified-comparison',native_publications=0,verified_publications=1,refused_batches=2)
+  self.replies[1].update(program_ids=[],kernel_publications=0)
+  self.commands.append(dict(op='prepare',expect_errno=-2))
+  self.replies.append(dict(reason='replacement_load_refused',kernel_publications=0))
+  for alive in [1,0]:
+   self.commands.append(dict(op='status'))
+   self.replies.append(dict(op='status',name='fault',programs_alive=alive,programs=1))
+  for row in self.replies:row.setdefault('op','exec')
+
+ def test_verified_application_evidence(self):
+  self.verified();self.assertTrue(self.report()['replacement_verified'])
+
+ def test_verifier_program_retired_while_file_open_refuses(self):
+  self.verified();self.replies[-2]['programs_alive']=0
+  with self.assertRaisesRegex(ValueError,'last open file'):self.report()
+
+ def test_verifier_program_leaked_after_file_close_refuses(self):
+  self.verified();self.replies[-1]['programs_alive']=1
+  with self.assertRaisesRegex(ValueError,'last open file'):self.report()
+
+ def test_incompatible_source_loaded_before_check_refuses(self):
+  self.verified();self.replies[1]['program_ids']=[7]
+  with self.assertRaisesRegex(ValueError,'callback loading'):self.report()
+
+
 if __name__=='__main__':unittest.main()

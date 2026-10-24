@@ -108,6 +108,30 @@ int main()
  functions[3].insnsi[0] = { .code = BPF_JMP | BPF_CALL, .src_reg = BPF_PSEUDO_CALL, .off = 2 }; check(false);
  visits[4].rcu_call_unprotected = false; check(true);
  aux[1].requires_rcu = true; check(false);
+ // Pure object callbacks use the same closure, with every helper/kfunc
+ // forbidden. Unreachable load-only functions cannot add a context duty.
+ unsigned pure_checks=0;
+ auto pure=[&](bool expected){assert(entry_context_pure(&functions[0],200)==expected);++pure_checks;};
+ for(unsigned i=0;i<4;++i){functions[i].len=0;aux[i].requires_rcu=false;}
+ aux[0].requires_rcu=true;functions[0].len=1;
+ functions[0].insnsi[0]={.code=BPF_JMP|BPF_CALL,.imm=12};pure(true);
+ aux[3].priv_stack_ptr=&aux[3];pure(true);
+ functions[1].len=1;
+ functions[1].insnsi[0]={.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_CALL,.off=2};pure(true);
+ aux[2].requires_rcu=true;pure(false);aux[2].requires_rcu=false;
+ aux[2].priv_stack_ptr=&aux[2];pure(false);aux[2].priv_stack_ptr=nullptr;
+ functions[2].jited=false;pure(false);functions[2].jited=true;
+ aux[2].exception_cb=true;pure(false);aux[2].exception_cb=false;
+ for(unsigned type:{0u,unsigned(BPF_PSEUDO_KFUNC_CALL),unsigned(BPF_PSEUDO_KOP_CALL)}){
+  functions[2].len=1;functions[2].insnsi[0]={.code=BPF_JMP|BPF_CALL,.src_reg=__u8(type)};pure(false);
+ }
+ functions[2].len=0;functions[1].insnsi[0].off=4;pure(false);
+ functions[1].insnsi[0]={.code=BPF_LD|BPF_DW|BPF_IMM,.src_reg=BPF_PSEUDO_FUNC,.off=3};pure(false);
+ aux[3].priv_stack_ptr=nullptr;pure(true);
+ functions[1].insnsi[0]={.code=BPF_JMP|BPF_TAIL_CALL};pure(false);
+ functions[1].len=0;aux[1].requires_rcu=true;pure(false);aux[1].requires_rcu=false;
+ pure(true);
+ std::cout << "pure object context closure: " << pure_checks << " controls passed\n";
  // Exhaust all three-node graphs: missing evidence, safe/unsafe direct
  // edges and address edges. A path oracle independently visits only edges
  // that do not discharge the incoming requirement, including cyclic graphs.

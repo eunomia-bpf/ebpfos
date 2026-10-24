@@ -9,6 +9,7 @@
 #include "../component_link/unreachable_exits.h"
 #include "../component_link/code_address_arguments.h"
 #include "../component_link/native_query_scopes.h"
+#include "../component_link/unused_native_tail.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
@@ -35,6 +36,9 @@ using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry"), Btf("btf");
 static cl::opt<std::string> EntryList("entry-list");
+static cl::opt<std::string> EntrySection("entry-section", cl::init("syscall"));
+static cl::opt<bool> ZeroUnusedInputs("zero-unused-inputs", cl::init(false));
+static cl::opt<bool> NativeExportNames("native-export-names", cl::init(false));
 static cl::opt<bool> PublishedContracts("published-contracts", cl::init(false));
 static cl::opt<bool> Inspect("inspect", cl::init(false));
 static cl::opt<bool> Names("source-names", cl::init(false));
@@ -495,7 +499,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   }
   auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(c), {PointerType::get(c, 0)}, false),
       GlobalValue::ExternalLinkage, "__wk_load_test"+suffix, *m);
-  entry->setSection("syscall");
+  entry->setSection(EntrySection);
   // Keep the measurement call reachable even when the original export is
   // pure/void and the test caller does not observe its result. Only this test
   // entry skips optimization; the compiled Linux bodies still receive O2.
@@ -520,6 +524,17 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
+    // An unused user address still has its native address-space contract.
+    // A diagnostic kernel buffer cannot satisfy it. NULL needs no invented
+    // object or lifetime; ordinary call checking still enforces nullable
+    // versus nonnull/trusted declarations on the unchanged global prototype.
+    // Unobserved scalar formals also need no diagnostic map. The global body
+    // still receives its independent, prototype-wide verifier check.
+    if (ZeroUnusedInputs && (type->isPointerTy() || type->isIntegerTy()) &&
+        component_link::unusedNativeArgument(arg) && !arg.hasNonNullAttr()) {
+      args.push_back(Constant::getNullValue(type));
+      continue;
+    }
     if(auto found=storageInputs.find(&arg);found!=storageInputs.end()) {
       auto &storage=found->second.storage;
       auto *global=m->getNamedGlobal(storage.name);
@@ -825,7 +840,7 @@ int main(int argc, char **argv) {
     // independent global contract. This root is load-only, never a call path.
     auto *root=Function::Create(FunctionType::get(Type::getInt32Ty(c),{PointerType::get(c,0)},false),
         GlobalValue::ExternalLinkage,"__wk_load_component",*m);
-    root->setSection("syscall");root->addFnAttr(Attribute::NoInline);root->addFnAttr(Attribute::OptimizeNone);
+    root->setSection(EntrySection);root->addFnAttr(Attribute::NoInline);root->addFnAttr(Attribute::OptimizeNone);
     IRBuilder<> builder(BasicBlock::Create(c,"entry",root));SmallVector<CallInst *,16> calls;
     for(auto *caller:callers)calls.push_back(builder.CreateCall(caller,{root->getArg(0)}));
     builder.CreateRet(builder.getInt32(0));
@@ -858,7 +873,12 @@ int main(int argc, char **argv) {
   StripDeadDebugInfoPass().run(*m, analyses);
   if(unsigned exits=component_link::materializeUnreachableExits(*m))
     errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
-  wk::nameBtfFunctions(*m);
+  if (!NativeExportNames) wk::nameBtfFunctions(*m);
+  else for (Function &function : *m)
+    if (!function.isDeclaration() && !function.hasLocalLinkage())
+      // libbpf intentionally turns STV_HIDDEN subprograms into static BTF
+      // functions. Native exports require independent global verification.
+      function.setVisibility(GlobalValue::DefaultVisibility);
   if (verifyModule(*m, &errs())) return 1;
   std::error_code ec; raw_fd_ostream out(Out, ec);
   if (ec) return 1;

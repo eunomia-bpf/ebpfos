@@ -161,44 +161,60 @@ int main(int argc,char **argv){
     };
     std::vector<bpf_object *> candidates;llvm::json::Array program_ids;
     struct LoadedObject {bpf_object *object; bpf_program *program;std::string log;};
-    std::map<std::string,LoadedObject> loaded;
+    std::map<std::pair<std::string,std::string>,LoadedObject> loaded;
     struct CandidateCleanup {std::vector<bpf_object *> &objects;~CandidateCleanup(){for(auto *object:objects)bpf_object__close(object);}} candidate_cleanup{candidates};
-    if(verified_comparison)request.operation=2;
     for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
+     auto *extension=member->get("effects_extension");
+     effects.push_back({string(*member,"function"),RtSourceCompatibility::read(string(*member,"effects")),
+         extension ? *extension : llvm::json::Value(nullptr)});
+    }
+    std::string reason;unsigned compared=0,before=policy.publications;
+    error=compatibility.check(effects,reason,compared);
+    bool source_allowed=!error;
+    if(verified_comparison)request.operation=2;
+    for(auto &binding:*bindings){if(error)break;auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
      auto native=string(*member,"function");
      if(native_comparison){auto replacement=string(*member,"replacement");request.sources[request.count++]={function_id(native),replacement_id(replacement)};}
      else{
       auto path=string(*member,"object");
-      if(!loaded.count(path)){
+      auto entry=member->getString("program").value_or("entry").str();
+      auto key=std::make_pair(path,entry);
+      if(!loaded.count(key)){
       std::vector<char> log(16<<20);
       LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_buf=log.data(),.kernel_log_size=log.size(),.kernel_log_level=1);
       auto *object=bpf_object__open_file(path.c_str(),&options);
       if(libbpf_get_error(object)){error=-EINVAL;break;}candidates.push_back(object);
-      auto *program=bpf_object__find_program_by_name(object,"entry");
+      auto *program=bpf_object__find_program_by_name(object,entry.c_str());
       if(!program){error=-ENOENT;break;}
-      bpf_program__set_type(program,BPF_PROG_TYPE_SOCKET_FILTER);
+      if(!member->get("program"))bpf_program__set_type(program,BPF_PROG_TYPE_SOCKET_FILTER);
       bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
       error=bpf_object__load(object);
       std::ofstream("/output/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<log.data();
       if(error){error=error<0?error:-errno;break;}
-      loaded.emplace(path,LoadedObject{object,program,log.data()});
+      loaded.emplace(key,LoadedObject{object,program,log.data()});
       }
-      auto &candidate=loaded.at(path);auto *program=candidate.program;auto *object=candidate.object;
+      auto &candidate=loaded.at(key);auto *program=candidate.program;auto *object=candidate.object;
       std::ofstream("/output/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<candidate.log;
       bpf_prog_info info{};unsigned length=sizeof(info);
       if(bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&length)){error=-errno;break;}
+      // Retain the loaded ABI as well as the input ELF. libbpf can sanitize
+      // BTF for probed kernel capabilities before loading it.
+      auto *actual=btf__load_from_kernel_by_id(info.btf_id);
+      if(actual&&!libbpf_get_error(actual)){
+       unsigned bytes=0;auto *data=btf__raw_data(actual,&bytes);
+       std::ofstream receipt("/output/callback-"+std::to_string(index)+"-"+std::to_string(request.count)+".btf",std::ios::binary);
+       receipt.write(static_cast<const char *>(data),bytes);btf__free(actual);
+      }
+      if(request.count && request.program_type!=info.type){error=-EPROTOTYPE;break;}
+      request.program_type=info.type;
       program_ids.push_back(int64_t(info.id));
-      auto id=btf__find_by_name_kind(bpf_object__btf(object),native.c_str(),BTF_KIND_FUNC);
+      auto compiled=member->getString("compiled_function").value_or(native);
+      auto id=btf__find_by_name_kind(bpf_object__btf(object),compiled.str().c_str(),BTF_KIND_FUNC);
       if(id<=0){error=-ENOENT;break;}
       request.verified[request.count++]={unsigned(bpf_program__fd(program)),function_id(native),unsigned(id)};
      }
-     auto *extension=member->get("effects_extension");
-     effects.push_back({native,RtSourceCompatibility::read(string(*member,"effects")),
-         extension ? *extension : llvm::json::Value(nullptr)});
     }
-    std::string reason;unsigned compared=0,before=policy.publications;
-    if(!error)error=compatibility.check(effects,reason,compared);
-    else reason="replacement_load_refused";
+    if(error && source_allowed)reason="replacement_load_refused";
     if(!error){error=policy.call(request);if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);compatibility.published(std::move(effects));
      for(auto &id:program_ids)view_programs[name].insert(unsigned(*id.getAsInteger()));}}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;

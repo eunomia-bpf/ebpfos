@@ -16,6 +16,28 @@ def compile_units(*,build,recipe,units,work,out,run):
  return sources,effects
 
 
+def compile_callbacks(*,effects,root,driver,btf,work,out,run):
+ """Use LLVM extraction and the shared load driver; stock admission is later.
+
+ This direct LLVM path retains the declared C ABI. Unsupported instructions,
+ imports and pointer contracts must still pass code generation and the kernel.
+ The load driver's diagnostic buffers confer no native pointer authority.
+ """
+ objects=[]
+ for index,source in enumerate(effects):
+  prefix=work/('callback-'+str(index));selected=prefix.with_suffix('.root.bc')
+  optimized=prefix.with_suffix('.optimized.bc');load=prefix.with_suffix('.load.bc');obj=prefix.with_suffix('.o')
+  run(prefix.name+'-extract',['llvm-extract-18','--func='+root,source,'-o',selected])
+  run(prefix.name+'-optimize',['opt-18','-passes=default<O2>',selected,'-o',optimized])
+  run(prefix.name+'-driver',[driver,'--input',optimized,'--entry',root,'--entry-section','raw_tp/rt_callback_load','--zero-unused-inputs','--native-export-names','--btf',btf,'--out',load])
+  names=run(prefix.name+'-names',[driver,'--input',load,'--source-names','--out','/dev/null'])
+  compiled=dict(line.split('\t') for line in names.decode().splitlines())[root]
+  run(prefix.name+'-object',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',load,'-o',obj])
+  for path in [selected,optimized,load,obj]:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+  objects.append(dict(object=str(obj),program='__wk_load_test',compiled_function=compiled))
+ return objects
+
+
 def build_versions(*,source_tree,build,recipe,root,module,units,work,out,run,pahole):
  sources,effects=compile_units(build=build,recipe=recipe,units=units,work=work,out=out,run=run)
  extractor=work/'native-version';run('native-tool',['sh',ROOT/'tools/componentizer/component_link/build-native-version.sh',extractor])

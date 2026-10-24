@@ -524,9 +524,11 @@ def report_file_trials(raw,out,regression=None):
  commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
  replies=[json.loads(line) for line in read('object-session.jsonl').splitlines()]
  trials=[(command,reply) for command,reply in zip(commands,replies) if command.get('rollback_on_failure')]
- if not trials or admission['native_publications']!=len(trials) or admission['refused_batches']!=1:
+ verified=admission['mode']=='verified-comparison'
+ publications=admission['verified_publications'] if verified else admission['native_publications']
+ if not trials or publications!=len(trials) or admission['refused_batches']!=(2 if verified else 1):
   raise ValueError('file application trial admissions incomplete')
- if admission['mode']!='native-comparison':raise ValueError('file application trial trust tier changed')
+ if admission['mode'] not in ['native-comparison','verified-comparison']:raise ValueError('file application trial trust tier changed')
  peer_request=next(command for command in commands if command.get('id')=='peer' and command['op']=='spawn')
  if 'view' in peer_request:raise ValueError('peer must use the global binding')
  probes=list(csv.DictReader(io.StringIO(read('held-probes.csv'))))
@@ -570,10 +572,23 @@ def report_file_trials(raw,out,regression=None):
  if '8192+0 records out' not in read('peer.stderr'):raise ValueError('last peer job did not finish')
  if int(peer[0]['begin_ns'])>=min(int(row['begin_ns']) for row in failed) or int(peer[-1]['end_ns'])<=max(int(row['end_ns']) for row in failed):
   raise ValueError('global peer did not span the application trials')
- for name,expected in [('pinned',-11),('unload',0)]:
-  if list(csv.DictReader(io.StringIO(read(name+'.csv'))))!=[dict(module_errno=str(expected))]:
-   raise ValueError('module ownership failed: '+name)
- add('native_object_views_published',len(trials),'views','trusted native source-built write_null; shared effects checked')
+ if verified:
+  statuses=[reply for reply in replies if reply['op']=='status']
+  last=trials[-1][0]['view']
+  if [(row.get('name'),row.get('programs_alive'),row.get('programs')) for row in statuses]!=[(last,1,1),(last,0,1)]:
+   raise ValueError('verified callback lease did not follow the last open file')
+  if bad[0].get('program_ids') or bad[0].get('kernel_publications')!=0:
+   raise ValueError('incompatible source reached callback loading or publication')
+  missing=[reply for command,reply in zip(commands,replies) if command['op']=='prepare' and command.get('expect_errno')==-2]
+  if len(missing)!=1 or missing[0].get('reason')!='replacement_load_refused' or missing[0].get('kernel_publications')!=0:
+   raise ValueError('missing callback program was not refused')
+  add('verified_object_views_published',len(trials),'views','LLVM-compiled Linux write_null; stock callback admission and shared effects checked')
+  add('verified_program_retired_after_last_file',1,'program','retained while global peer holds the exact file; absent after peer closes')
+ else:
+  for name,expected in [('pinned',-11),('unload',0)]:
+   if list(csv.DictReader(io.StringIO(read(name+'.csv'))))!=[dict(module_errno=str(expected))]:
+    raise ValueError('module ownership failed: '+name)
+  add('native_object_views_published',len(trials),'views','trusted native source-built write_null; shared effects checked')
  add('shared_field_write_refused',1,'binding','file.f_flags write exceeds original source effects; no publication')
  add('application_faults_observed',len(failed),'runs','real BusyBox dd and gzip; EIO and ENOSPC')
  add('same_open_file_recovered',len(failed),'files','global peer retains each exact object across automatic trial revocation')
@@ -581,13 +596,14 @@ def report_file_trials(raw,out,regression=None):
  add('global_peer_successful_jobs',len(peer),'jobs','unselected dd; fixed 32 MiB input per successful exit')
  add('global_peer_requested_bytes',sum(int(row['requested_bytes']) for row in peer),'bytes','requested input of successful fixed-count jobs; not direct byte instrumentation')
  add('global_peer_interval',int(peer[-1]['end_ns'])-int(peer[0]['begin_ns']),'ns','first begin to last end; includes idle and protocol time')
- add('changed_function_verification',0,'proofs','trusted native comparison; protected guarantee remains incomplete')
+ add('replacement_callback_verified',int(verified),'admission tier','stock BPF verification of changed callback; protected guard-fault path remains incomplete' if verified else 'trusted native comparison')
+ add('changed_function_verification',0,'protected paths','protected mode remains disabled; callback admission is recorded separately')
  add('compiler_guard_fault_rollback',0,'proofs','application exit triggers revocation; no compiler guard fault')
  if regression is not None:
   baseline=report_native_objects(regression,regression/'file-trial-extract')
   add('native_file_regression_calls',baseline['native_calls'],'calls','existing null_lseek views, source refusals and module ownership')
  table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
- return dict(application_faults=len(failed),same_file_recoveries=len(failed),peer_jobs=len(peer),changed_function_verification=False)
+ return dict(application_faults=len(failed),same_file_recoveries=len(failed),peer_jobs=len(peer),replacement_verified=verified,changed_function_verification=False)
 
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
@@ -683,8 +699,47 @@ def report_scheduler_enums(raw,out):
  return dict(source_complete_before=totals['before'],source_complete_after=totals['after'],compatible_policy_source_changes=1,native_file_calls=native['native_calls'],scheduler_publications=0)
 
 
+def report_file_source_trials(raw,out):
+ records=[];faults=peers=0
+ for arm in ['public','current']:
+  result=report_file_trials(raw/arm,raw/arm/'extract')
+  if result['application_faults']!=8 or not result['replacement_verified']:
+   raise ValueError('source-compiled callback trials incomplete')
+  faults+=result['application_faults'];peers+=result['peer_jobs']
+  for row in csv.DictReader((raw/arm/'extract/results.csv').open()):records.append(dict(arm=arm,**row))
+  boot=raw/arm/'run/object-link'
+  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  for reply in replies:
+   if reply['op']=='prepare' and not reply['errno']:
+    text=gzip.decompress((boot/('verifier-'+str(reply['step'])+'-0.log.gz')).read_bytes()).decode()
+    if "('write_null') is safe for any args that match its prototype" not in text:
+     raise ValueError('independent callback verification missing')
+ visibility=json.loads(gzip.decompress((raw/'visibility.json.gz').read_bytes()))
+ if [row['visibility'] for row in visibility]!=['HIDDEN','DEFAULT'] or visibility[0]['body_bytes']!=visibility[1]['body_bytes']:
+  raise ValueError('visibility correction changed callback bytecode')
+ def add(metric,value,unit,scope,arm='controls'):records.append(dict(arm=arm,metric=metric,value=value,unit=unit,scope=scope))
+ add('unchanged_callback_bytecode',len(bytes.fromhex(visibility[0]['body_bytes'])),'bytes','same EIO callback before and after public ELF visibility')
+ old=json.loads(gzip.decompress((raw/'loaded-abi-check.json.gz').read_bytes()))
+ if old['entries'] or old['refused'][0]['status']!='emitted_native_contract_function':raise ValueError('loaded hidden ABI refusal missing')
+ add('hidden_export_publications',0,'views','loaded BTF was static; independent-global native contract refused')
+ native=report_native_objects(raw/'native-final',raw/'native-final/extract')
+ add('native_file_regression_calls',native['native_calls'],'calls','same updated controller; retained native module and original kernel image')
+ controls=gzip.decompress((raw/'context-controls.log.gz').read_bytes()).decode()
+ for label,count in [('pure object context closure',16),('native context closure',20),('native RCU graph path comparisons',375000)]:
+  if not re.search(re.escape(label)+': '+str(count)+r'\b',controls):raise ValueError('cold closure controls incomplete')
+  add(label.replace(' ','_'),count,'host comparisons','actual kernel closure implementation; no scheduler admission claim')
+ runtime=gzip.decompress((raw/'runtime-controls-final.log.gz').read_bytes()).decode()
+ if not re.search(r'Ran 29 tests\b',runtime) or '\nOK\n' not in runtime:raise ValueError('runtime controls incomplete')
+ add('runtime_controls',29,'tests','application evidence, refusal tiers, retirement and native linking')
+ out.mkdir(parents=True,exist_ok=True);table(out,'results',records,['arm','metric','value','unit','scope','app','errno','elapsed_ns'])
+ return dict(application_faults=faults,same_file_recoveries=faults,global_peer_jobs=peers,verified_callback_views=16,native_control_calls=native['native_calls'],scheduler_publications=0)
+
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','scheduler-effects','scheduler-enums'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums'],default='named');a=p.parse_args()
+ if a.kind=='file-source-trials':
+  if len(a.raw)!=1:p.error('file-source-trials requires the paired kernel runs and native control')
+  print(json.dumps(report_file_source_trials(a.raw[0],a.out)));return
  if a.kind=='scheduler-enums':
   if len(a.raw)!=1:p.error('scheduler-enums requires one completed paired source and KVM control run')
   print(json.dumps(report_scheduler_enums(a.raw[0],a.out)));return

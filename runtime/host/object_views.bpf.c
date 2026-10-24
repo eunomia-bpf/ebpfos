@@ -25,7 +25,7 @@ SEC("syscall") int manage_objects(void *context)
   if(result>=0){r->descriptor=result;result=0;}
  }
  else if(r->operation==2 && r->count && r->count<=RT_OBJECT_CAPACITY){
-  result=bpf_ebpfos_function_view_open_pure(r->verified,r->count*sizeof(r->verified[0]),r->generation,BPF_PROG_TYPE_SOCKET_FILTER);
+  result=bpf_ebpfos_function_view_open_pure(r->verified,r->count*sizeof(r->verified[0]),r->generation,r->program_type);
   if(result>=0){r->descriptor=result;result=0;}
  }
  r->result=result;return 0;

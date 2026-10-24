@@ -1,0 +1,16 @@
+{
+  "command": "python3 tools/rt.py file-trials --backend verified --driver DRIVER",
+  "function": "drivers/char/mem.c:write_null",
+  "variants": [
+    "return -EIO",
+    "return -ENOSPC",
+    "added file.f_flags write; refused"
+  ],
+  "kernels": [
+    "96ae9e877",
+    "10de02582"
+  ],
+  "raw": "results/rt-file-verified-20261024-01",
+  "report": "python3 -m runtime.measurement results/rt-file-verified-20261024-01 --kind file-source-trials --out EXTRACT",
+  "scratch_cap_gib": 40
+}
