@@ -39,6 +39,7 @@ def main():
  'rcu-unbalanced':('rt_protocol_unbalanced',BODY.replace(' rcu_read_unlock();\n',''),True,False),
  'reference-removed':('rt_protocol_reference',BODY.replace('get_file(file);\n','').replace(' fput(file);\n',''),True,False),
  'reference-unbalanced':('rt_protocol_leak',BODY.replace(' fput(file);\n',''),True,False),
+ 'guard-skips-protocol':('rt_protocol_guard',BODY.replace('get_file(file);','if (!offset) return -1; get_file(file);'),True,False),
  'unknown-call':('rt_protocol_unknown',BODY.replace(' file->f_pos = 0;',' extern void opaque(struct file *); opaque(file);\n file->f_pos = 0;'),False,False),
  'assembly':('rt_protocol_assembly',BODY.replace(' file->f_pos = 0;',' asm volatile("" ::: "memory");\n file->f_pos = 0;'),False,False),
  'noop-baseline':('noop_llseek','return file->f_pos;',True,True),

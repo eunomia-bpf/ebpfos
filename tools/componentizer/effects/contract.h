@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/raw_ostream.h"
 #include <algorithm>
 #include <cstdint>
 #include <map>
 #include <set>
 #include <string>
+#include <vector>
 
 namespace ebpfos::effects {
 struct WriteRange {unsigned bits;uint64_t minimum,maximum;};
@@ -85,10 +87,108 @@ struct ContractComparison {
     } else difference(path,old,candidate);
   }
 };
-// Only ordinary store values may be abstracted. Destinations, object/argument
-// identities, layouts, read dependencies, calls, atomics, CFG and protocol
-// order remain exact. This checks source effect envelopes, not algorithms,
-// memory safety, termination or runtime fault rollback.
+
+// A guard may skip an entire ordinary update. Every terminating path must
+// retain the original sequence or perform no memory effects. Refuse loops,
+// partial updates, volatile/atomic accesses and any call or protocol event.
+// This compares source effects only; it proves neither the guard's intent nor
+// memory safety or termination of the executable replacement.
+inline bool guardedUpdate(const llvm::json::Value &old,const llvm::json::Value &candidate,
+                          ContractComparison &check) {
+  using namespace llvm;
+  auto *a=old.getAsObject(),*b=candidate.getAsObject();
+  auto *ad=a->getObject("definitions"),*bd=b->getObject("definitions");
+  if(!ad || !bd || ad->size()!=1 || bd->size()!=1)return false;
+  auto *af=ad->getObject("$entry"),*bf=bd->getObject("$entry");
+  if(!af || !bf)return false;
+  auto *ab=af->getArray("blocks"),*bb=bf->getArray("blocks");
+  if(!ab || !bb || ab->size()!=1 || bb->size()<2)return false;
+  auto *original=(*ab)[0].getAsObject();
+  if(!original || original->getString("terminator")!="ret" || original->get("return"))return false;
+  auto *originalSuccessors=original->getArray("successors"),*events=original->getArray("events");
+  if(!originalSuccessors || !originalSuccessors->empty() || !events || events->empty())return false;
+  auto ordinary=[](const json::Value &value) {
+    auto *event=value.getAsObject();if(!event || event->getBoolean("volatile")!=false)return false;
+    auto kind=event->getString("kind");
+    if(kind=="byte_operation")return true;
+    return (kind=="read" || kind=="write") &&
+        event->getString("order").value_or("").starts_with("0:scope=");
+  };
+  for(auto &event:*events)if(!ordinary(event))return false;
+  json::Object ah=*a,bh=*b,afh=*af,bfh=*bf;
+  ah.erase("definitions");bh.erase("definitions");afh.erase("blocks");bfh.erase("blocks");
+  check.compare(json::Value(std::move(ah)),json::Value(std::move(bh)));
+  check.compare(json::Value(std::move(afh)),json::Value(std::move(bfh)),"/definitions/$entry");
+  if(!check.differences.empty())return false;
+  std::vector<std::vector<unsigned>> successors(bb->size());
+  std::vector<unsigned> incoming(bb->size());
+  std::vector<const json::Array *> blockEvents;
+  for(unsigned i=0;i<bb->size();++i) {
+    auto *block=(*bb)[i].getAsObject();if(!block || block->get("return"))return false;
+    for(auto &entry:*block)
+      if(entry.first!="events" && entry.first!="successors" && entry.first!="terminator" && entry.first!="condition")return false;
+    auto *body=block->getArray("events"),*edges=block->getArray("successors");
+    if(!body || !edges)return false;
+    blockEvents.push_back(body);
+    auto terminator=block->getString("terminator");
+    if(terminator=="ret") {
+      if(!edges->empty() || block->get("condition"))return false;
+    } else if(terminator=="br") {
+      if(edges->size()!=1 && edges->size()!=2)return false;
+      if((edges->size()==2)!=bool(block->getString("condition")))return false;
+    } else return false;
+    // Integer merges used only by the discarded integer entry return are
+    // irrelevant to shared effects. A reference from an effect or a guard
+    // remains exact and is refused by this deliberately small rule.
+    if(auto condition=block->getString("condition"))
+      if(condition->contains("scalar-merge("))return false;
+    for(auto &event:*body) {
+      auto *object=event.getAsObject();if(!object)return false;
+      if(object->getString("kind")=="scalar_merge")continue;
+      if(!ordinary(event))return false;
+      std::string text;raw_string_ostream serialized(text);serialized<<event;
+      if(StringRef(serialized.str()).contains("scalar-merge("))return false;
+    }
+    for(auto &edge:*edges) {
+      auto next=edge.getAsInteger();if(!next || *next<0 || uint64_t(*next)>=bb->size())return false;
+      successors[i].push_back(*next);++incoming[*next];
+    }
+  }
+  if(incoming[0])return false;
+  std::vector<unsigned> ready;
+  for(unsigned i=0;i<incoming.size();++i)if(!incoming[i])ready.push_back(i);
+  if(ready.size()!=1 || ready[0]!=0)return false;
+  std::vector<std::set<unsigned>> states(bb->size());states[0].insert(0);
+  bool skipped=false,retained=false;
+  for(unsigned head=0;head<ready.size();++head) {
+    unsigned block=ready[head];if(states[block].empty())return false;
+    for(unsigned state:states[block]) {
+      for(auto &event:*blockEvents[block]) {
+        if(event.getAsObject()->getString("kind")=="scalar_merge")continue;
+        if(state>=events->size())return false;
+        ContractComparison pair;pair.shared=true;pair.extensions=check.extensions;
+        pair.compare((*events)[state],event,"/definitions/$entry/blocks/0/events/"+std::to_string(state));
+        if(!pair.differences.empty())return false;
+        check.checked+=pair.checked;check.extended|=pair.extended;
+        ++state;
+      }
+      if(successors[block].empty()) {
+        if(state==0)skipped=true;
+        else if(state==events->size())retained=true;
+        else return false;
+      } else for(unsigned next:successors[block])states[next].insert(state);
+    }
+    for(unsigned next:successors[block])if(!--incoming[next])ready.push_back(next);
+  }
+  if(ready.size()!=bb->size() || !skipped || !retained)return false;
+  check.contained=true;
+  return true;
+}
+
+// Ordinary store values may narrow; a guard may skip a complete ordinary
+// update as above. Object identities, layouts, read dependencies, calls,
+// atomics and protocol order remain exact. This is no algorithm, memory
+// safety, termination or runtime rollback proof.
 inline llvm::json::Object compare(const llvm::json::Value &old,const llvm::json::Value &candidate,
                                  const llvm::json::Value &extensions=nullptr) {
   using namespace llvm;
@@ -107,9 +207,17 @@ inline llvm::json::Object compare(const llvm::json::Value &old,const llvm::json:
   if(!check.shared && !check.extensions.empty())return refuse("extension_requires_shared_state");
   check.compare(old,candidate);
   bool allowed=check.differences.empty();
+  bool guarded=false;
+  if(!allowed && check.shared) {
+    ContractComparison envelope;envelope.shared=true;envelope.extensions=check.extensions;
+    if(guardedUpdate(old,candidate,envelope)) {
+      check=std::move(envelope);allowed=guarded=true;
+    }
+  }
   StringRef reason=!allowed ? "source_effects_differ" : check.extended ? "source_effects_extended" :
       check.contained ? "source_effects_within_contract" : "source_effects_equal";
   return json::Object{{"allowed",allowed},{"reason",reason},{"differences",std::move(check.differences)},
-      {"checked_write_ranges",check.checked},{"extension_used",allowed && check.extended}};
+      {"checked_write_ranges",check.checked},{"extension_used",allowed && check.extended},
+      {"guarded_update",guarded}};
 }
 } // namespace ebpfos::effects

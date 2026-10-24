@@ -569,3 +569,7 @@ Coordinator decision, 2026-10-24: guarantee the change, not the whole kernel.
 2026-10-24, U commit subjects:
 
 > Start every commit subject with "U: " (your last two commits had no prefix).
+
+2026-10-24, scratch placement correction:
+
+> Scratch rule (2026-10-24): caches and scratch go in /var/tmp on the node disk (regenerable, lost on pod restart), never on /workspaces, which has little room. Cap each lane at 40 GB there, remove oldest first, and delete step scratch when the step ends. A 430 GB scratch cache once filled node will and evicted this workspace.

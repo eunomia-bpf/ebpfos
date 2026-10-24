@@ -105,7 +105,8 @@ def main():
         'negative-offset': (SOURCE.replace('s->bytes+8', 's->bytes-1'), False, False),
         'outside-object': (SOURCE.replace('s->bytes+8', 's->bytes+144'), False, False),
         'dynamic-offset': (SOURCE.replace('s->bytes+8', 's->bytes+n'), False, False),
-        'conditional-copy': (SOURCE.replace(' __builtin_memcpy', ' if(n) __builtin_memcpy'), False, True),
+        'conditional-copy': (SOURCE.replace(' __builtin_memcpy', ' if(n) __builtin_memcpy'), True, True),
+        'conditional-copy-changed-size': (SOURCE.replace(' __builtin_memcpy', ' if(n) __builtin_memcpy').replace(',32)', ',16)'), False, True),
         'additional-fill': (SOURCE.replace('return 1;', '__builtin_memset(s->bytes+64,0,8); return 1;'), False, True),
         'erased-storage-extent': (SOURCE.replace('struct state *s, struct state *t', 'unsigned char *s, unsigned char *t')
                                  .replace('s->bytes+8', 's+8').replace('t->bytes+16', 't+16'), False, False),

@@ -246,6 +246,8 @@ def main():
                                      detail='expected=' + r['expected'] + '; host=' + r['host'] +
                                      '; checked_writes=' + r['checked_write_ranges'] +
                                      '; extension_used=' + r['extension_used'] + '; compared=' + r['compared']))
+                    if r.get('guarded_update'):
+                        rows[-1]['detail'] += '; guarded_update=' + r['guarded_update']
                     if r.get('commit'):
                         rows[-1]['detail'] += ('; upstream=' + r['commit'] + '; function=' + r['source_function'] +
                                                '; baseline_allowed=' + r['baseline_allowed'] +
@@ -255,6 +257,9 @@ def main():
                             rows[-1]['detail'] += ('; self_allowed=' + r['self_old'] + '/' + r['self_new'] +
                                                    '; reason=' + r['reason'])
                 rows.append(dict(kind='controls', item='RT_host_preflights', count=sum(r['host'] != '' for r in controls)))
+                if any(r.get('guarded_update') for r in controls):
+                    rows.append(dict(kind='controls', item='guarded_update_containments',
+                                     count=sum(r.get('guarded_update') == '1' for r in controls)))
                 if any('self_old' in r for r in controls):
                     rows.append(dict(kind='controls', item='RT_host_self_preflights',
                                      count=2 * sum('self_old' in r for r in controls)))

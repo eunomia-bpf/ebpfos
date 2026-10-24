@@ -19,7 +19,7 @@ def checker():
             for block in iter(lambda: stream.read(1 << 20), b''):
                 key.update(block)
     key.update(json.dumps(flags).encode())
-    build = HERE.parents[2] / '.build/effects-contract'
+    build = Path(os.environ.get('EBPFOS_EFFECTS_CACHE', '/var/tmp/ebpfos-effects-cache')) / 'contract'
     build.mkdir(parents=True, exist_ok=True)
     binary = build / key.hexdigest()
     if not binary.exists():

@@ -71,7 +71,8 @@ def main():
         (out / (name + '-comparison.json')).write_text(json.dumps(dict(tool=verdict, host=actual), indent=2))
         rows.append(dict(case=name, expected=int(expected), tool=int(expected_tool), host=int(actual['allowed']),
                          checked_write_ranges=verdict.get('checked_write_ranges', 0),
-                         extension_used=int(verdict.get('extension_used', False)), compared=actual['compared'], kvm_runs=0))
+                         extension_used=int(verdict.get('extension_used', False)), compared=actual['compared'], kvm_runs=0,
+                         guarded_update=int(verdict.get('guarded_update', False))))
     check('equal', old, True)
     narrow = source('narrow', SOURCE.replace('x&7', 'x&3'))
     check('narrow', narrow, True)
@@ -259,6 +260,55 @@ void entry(struct state *p,unsigned long n) {
     pointer_report = source('pointer-loop-unknown', pointer_loop, promote=True)
     assert not pointer_report['complete'] and 'unsupported_scalar_merge' in pointer_report['unresolved']
     check('pointer-loop-stays-unknown', pointer_report, False, original=pointer_report)
+    guard_code = '''struct state {unsigned long value, other;};
+int entry(struct state *p,struct state *q,unsigned long x) {
+ p->value=x&7; p->other=3; return 0;
+}'''
+    guard_old = source('guard-old', guard_code, promote=True)
+    guard_prefix = guard_code.replace(' p->value=', ' if(!x) return -1;\n p->value=', 1)
+    guard_extension = dict(format=1, write_ranges=[dict(path='/definitions/$entry/blocks/0/events/0',
+                                                       bits=64, minimum='0', maximum='15')])
+    for name, code, expected, declaration in [
+        ('guard-complete-update', guard_prefix, True, None),
+        ('guard-narrow-update', guard_prefix.replace('x&7', 'x&3'), True, None),
+        ('guard-null-before-update', guard_prefix.replace('if(!x)', 'if(!p)'), True, None),
+        ('guard-two-before-update', guard_prefix.replace('if(!x) return -1;', 'if(!x) return -1; if(x>20) return -2;'), True, None),
+        ('guard-wider-refused', guard_prefix.replace('x&7', 'x&15'), False, None),
+        ('guard-wider-declared', guard_prefix.replace('x&7', 'x&15'), True, guard_extension),
+        ('guard-different-field', guard_prefix.replace('p->value=', 'q->value='), False, guard_extension),
+        ('guard-missing-write', guard_prefix.replace('p->other=3;', ''), False, None),
+        ('guard-new-write', guard_prefix.replace('p->other=3;', 'p->other=3; q->other=1;'), False, None),
+        ('guard-reordered-writes', guard_prefix.replace('p->value=x&7; p->other=3;', 'p->other=3; p->value=x&7;'), False, None),
+        ('guard-partial-update', guard_code.replace('p->other=3;', 'if(!x) return -1; p->other=3;'), False, None),
+        ('guard-field-read', guard_prefix.replace('if(!x)', 'if(p->other)'), False, None),
+        ('guard-new-volatile', guard_prefix.replace('p->value=x&7;', '*(volatile unsigned long *)&p->value=x&7;'), False, None),
+        ('guard-new-atomic', guard_prefix.replace('p->value=x&7;', '__atomic_store_n(&p->value,x&7,3);'), False, None),
+        ('guard-loop', guard_prefix.replace('p->value=x&7;', 'while(x) {p->value=x&7; --x;}'), False, None),
+        ('guard-new-call', guard_prefix.replace('p->value=x&7;', 'extern void opaque(void); opaque(); p->value=x&7;'), False, None),
+    ]:
+        candidate = source(name, code, promote=True)
+        check(name, candidate, expected, declaration, original=guard_old)
+        if expected:
+            assert compare(guard_old, candidate, declaration).get('guarded_update'), name
+    guarded = reports['guard-complete-update']
+    check('guard-all-resident-versions', guarded, False, resident=[reports['guard-narrow-update']], original=guard_old)
+    check('guard-keeps-complete-source-strict', source('guard-complete-new', guard_prefix, shared=False, promote=True),
+          False, original=source('guard-complete-old', guard_code, shared=False, promote=True))
+    for name, instruction in [('atomic', '__atomic_store_n(&p->value,x&7,3);'),
+                               ('volatile', '*(volatile unsigned long *)&p->value=x&7;')]:
+        code = guard_code.replace('p->value=x&7;', instruction)
+        original = source('guard-' + name + '-old', code, promote=True)
+        candidate = source('guard-' + name + '-new', code.replace(' '+instruction, ' if(!x) return -1; '+instruction), promote=True)
+        check('guard-never-skips-' + name, candidate, False, original=original)
+    for name, expected in [('guard-complete-update', True), ('guard-partial-update', False)]:
+        destination = out / (name + '-runtime')
+        run(name + '-runtime', [sys.executable, ROOT / 'tools/rt.py', 'compatibility', '--old', out / 'guard-old.bc',
+            '--new', out / (name + '.bc'), '--reader', args.reader.resolve(), '--shared-state', '--function', 'entry',
+            '--out', destination], expected_rc=0 if expected else 1)
+        receipt = json.loads((destination / 'comparison.json').read_text())
+        assert receipt['allowed'] == expected
+        rows.append(dict(case=name+'-runtime', expected=int(expected), tool=int(receipt['allowed']), host='',
+                         checked_write_ranges=0, extension_used=0, compared=1, kvm_runs=0))
     with (out / 'controls.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader()

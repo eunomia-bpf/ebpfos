@@ -25,7 +25,7 @@ def main():
  'undefined-entry-result':(SOURCE.replace('return 1;', 'unsigned long y; return y;'),False),
  'helper-result':(('__attribute__((noinline)) static unsigned long helper(unsigned long x){return x+1;}\n'+SOURCE).replace('s->value = x;', 's->value = helper(x);'),False),
  'shared-value':(SOURCE.replace('s->value = x;', 's->value = x+1;'),False),
- 'write-guard':(SOURCE.replace('s->value = x;', 'if (x) s->value = x;'),False),
+ 'write-guard':(SOURCE.replace('s->value = x;', 'if (x) s->value = x;'),True),
  'unresolved-return-call':(SOURCE.replace('return 1;', 'extern unsigned long opaque(void); return opaque();'),False),
  'union-write':(SOURCE.replace('s->value = x;', 's->u.left = x;'),False),
  'union-read':(SOURCE.replace('s->value = x;', 's->value = s->u.right;'),False),
