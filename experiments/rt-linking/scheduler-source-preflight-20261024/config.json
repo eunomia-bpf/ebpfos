@@ -1,0 +1,13 @@
+{
+  "command": "python3 tools/rt.py scheduler-effects",
+  "function": "kernel/sched/fair.c:yield_task_fair",
+  "cases": [
+    "original body",
+    "return early with at most two runnable tasks",
+    "added task flags write"
+  ],
+  "source_base": "96ae9e877286e93040891fa64905b3668ff28319",
+  "readers": "frozen shared reader before/after the RT bare-assumption fix; concurrent reader edits excluded",
+  "raw": "results/rt-scheduler-yield-20261024-01",
+  "report": "python3 -m runtime.measurement --kind scheduler-effects results/rt-scheduler-yield-20261024-01 --out EXTRACT"
+}

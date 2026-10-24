@@ -5,7 +5,7 @@ from runtime.pipeline import ROOT
 from runtime.native_build import compiler_command
 
 
-def build_versions(*,source_tree,build,recipe,root,module,units,work,out,run,pahole):
+def compile_units(*,build,recipe,units,work,out,run):
  sources=[];effects=[]
  for name,text in units:
   source=work/(name+'.c');source.write_text(text);sources.append(source)
@@ -13,6 +13,11 @@ def build_versions(*,source_tree,build,recipe,root,module,units,work,out,run,pah
   run(name+'-source',[*compiler_command(recipe),'-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',source,'-o',frontend],cwd=build)
   run(name+'-source-locals',['opt-18','-passes=sroa,mem2reg,simplifycfg',frontend,'-o',effect])
   for path in [source,frontend,effect]:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+ return sources,effects
+
+
+def build_versions(*,source_tree,build,recipe,root,module,units,work,out,run,pahole):
+ sources,effects=compile_units(build=build,recipe=recipe,units=units,work=work,out=out,run=run)
  extractor=work/'native-version';run('native-tool',['sh',ROOT/'tools/componentizer/component_link/build-native-version.sh',extractor])
  roots=work/'roots.txt';roots.write_text(root+'\n');module_work=work/'versions'
  run('native-build',[sys.executable,ROOT/'tools/rt.py','native-build','--build',build,'--source-tree',source_tree,'--recipe',recipe,'--extractor',extractor,'--out',module_work,'--roots',roots,'--module',module,'--pahole',pahole,*[word for path in sources for word in ['--source',path]]])

@@ -589,8 +589,54 @@ def report_file_trials(raw,out,regression=None):
  table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
  return dict(application_faults=len(failed),same_file_recoveries=len(failed),peer_jobs=len(peer),changed_function_verification=False)
 
+def report_scheduler_effects(raw,out):
+ """Retain scheduler refusals and isolate the one assumption-reader change."""
+ from runtime.compatibility import compare
+ source=raw/'source-rt';records=[];counts={}
+ def add(metric,value,unit,**details):records.append(dict(metric=metric,value=value,unit=unit,**details))
+ baseline=json.loads(gzip.decompress((source/'original.after.json.gz').read_bytes()))
+ for case in ['original','two','write']:
+  phases={phase:json.loads(gzip.decompress((source/(case+'.'+phase+'.json.gz')).read_bytes())) for phase in ['before','after']}
+  before,after=phases['before'],phases['after'];old=set(before['unresolved']);new=set(after['unresolved'])
+  if 'unmodeled_memory_intrinsic:llvm.assume' not in old or new!=old-{'unmodeled_memory_intrinsic:llvm.assume'}:
+   raise ValueError('scheduler migration changed another unresolved effect: '+case)
+  clean=lambda value:{key:item for key,item in value.items() if key not in ['complete','unresolved']}
+  if clean(before)!=clean(after):raise ValueError('scheduler migration changed recorded effects: '+case)
+  verdict=compare(baseline,after)
+  if before['complete'] or after['complete'] or verdict['allowed'] or verdict['reason']!='unresolved_source_effects':
+   raise ValueError('unresolved scheduler source was admitted: '+case)
+  for phase,contract in phases.items():
+   add('unresolved_classes',len(contract['unresolved']),'classes',case=case,phase=phase,scope='frozen reader pair; source preflight only')
+   for reason in contract['unresolved']:add('unresolved_source_class',1,'class',case=case,phase=phase,reason=reason)
+  add('source_preflight_allowed',0,'binding',case=case,reason=verdict['reason'],scope='no native scheduler body built or executed')
+  add('recorded_effects_unchanged',1,'comparison',case=case,scope='same IR; exact recorded calls, fields, protocols and assumptions')
+  counts[case]=len(new)
+ controls=list(csv.DictReader((raw/'controls-rt/results.csv').open()))
+ expected={'original','return-only','changed-assumption','removed-assumption','changed-store','extra-store','unknown-call','bundled'}
+ if {row['case'] for row in controls}!=expected or len(controls)!=len(expected) or any(row['unchanged_events']!='1' or int(row['allowed'])!=(row['case'] in ['original','return-only']) for row in controls):
+  raise ValueError('assumption controls incomplete')
+ for row in controls:add('assumption_control_passed',1,'control',case=row['case'],reason=row['reason'],allowed=row['allowed'],complete=row['complete'])
+ regression=report_native_objects(raw/'native-final',raw/'native-extract')
+ add('native_file_regression_calls',regression['native_calls'],'calls',scope='separate real KVM; existing file objects, source refusals and module leases')
+ contracts=list(csv.DictReader((raw/'contract-controls/controls.csv').open()))
+ if not contracts or any(row['expected']!=row['tool'] or (row['host'] and row['host']!=row['expected']) for row in contracts):
+  raise ValueError('existing source contract controls failed')
+ add('existing_source_contract_controls',len(contracts),'controls',scope='host source comparisons; no verifier credit')
+ tests=gzip.decompress((raw/'host-checks.log.gz').read_bytes()).decode()
+ match=re.search(r'Ran (\d+) tests.*?\nOK\s*$',tests,re.S)
+ if not match:raise ValueError('runtime host controls failed')
+ add('runtime_host_controls',int(match[1]),'controls')
+ add('scheduler_versions_published',0,'versions',scope='preflight remains refused; no scheduler binding or performance claim')
+ out.mkdir(parents=True,exist_ok=True)
+ table(out,'results',records,['metric','value','unit','case','phase','reason','allowed','complete','scope'])
+ return dict(scheduler_admissions=0,remaining_unknown_classes=counts['original'],assumption_controls=len(controls),native_file_calls=regression['native_calls'])
+
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','scheduler-effects'],default='named');a=p.parse_args()
+ if a.kind=='scheduler-effects':
+  if len(a.raw)!=1:p.error('scheduler-effects requires one completed shared source/regression run')
+  print(json.dumps(report_scheduler_effects(a.raw[0],a.out)));return
  if a.kind=='file-trials':
   if len(a.raw) not in [1,2]:p.error('file-trials requires application trials and an optional native-object regression')
   print(json.dumps(report_file_trials(a.raw[0],a.out,a.raw[1] if len(a.raw)==2 else None)));return

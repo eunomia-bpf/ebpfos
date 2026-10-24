@@ -666,7 +666,12 @@ struct Reader {
               if (target->isDeclaration()) unknown("unresolved_external:" + target->getName());
               else scan(*target);
             } else if (call->mayReadOrWriteMemory() && !isa<MemIntrinsic>(call)) {
-              unknown("unmodeled_memory_intrinsic:" + target->getName());
+              // A bare llvm.assume has no source memory access. Its IR memory
+              // marker prevents optimizer motion. Keep the complete call and
+              // condition above; it grants no new store range or guard proof.
+              // Operand bundles still require their own source model.
+              if (target->getIntrinsicID() != Intrinsic::assume || call->hasOperandBundles())
+                unknown("unmodeled_memory_intrinsic:" + target->getName());
             }
           }
         } else if (instruction.mayReadOrWriteMemory()) unknown("unmodeled_memory_instruction");

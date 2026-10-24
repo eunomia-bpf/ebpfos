@@ -44,6 +44,8 @@ includes the explicit modpost failure row as well as measured guest results.
 [Design P1/P4](../design.md) owns product architecture and source semantics.
 This is a native test-carrier fact, not a new product bootstrap mechanism.
 
+The [scheduler-source file regression/CSV](../../experiments/rt-linking/scheduler-source-preflight-20261024/analysis.md) hit a missing build input rather than an unavailable thunk: a bzImage-only tree had vmlinux.symvers but no Module.symvers or scripts/module.lds. Normal modules_prepare supplies the linker script, and KBUILD_EXTRA_SYMBOLS can supply the actual generated vmlinux export table. Keep modpost enabled; missing generated inputs and genuinely unexported dependencies require different repairs. The initial failures and successful KVM module run are retained.
+
 ## Notice it early
 
 Notice this before launching a guest: complete the actual module link and
