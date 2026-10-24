@@ -8,8 +8,9 @@
 #include <unistd.h>
 
 /* Cold test-workload ownership, not a kernel-stack quiescence primitive.
- * Enable before forking the workload. The controller must have no unrelated
- * children. Reparented descendants retain the controller's program references
+ * Enable before forking the workload. Each draining owner must have no
+ * unrelated children; independent supervisors must be reaped separately before
+ * this drain. Reparented descendants retain the controller's program references
  * until waitpid reports ECHILD. Detached process groups are still children;
  * on cancellation they must terminate independently or the enclosing guest
  * times out without a successful retirement receipt. */

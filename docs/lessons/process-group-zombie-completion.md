@@ -36,3 +36,5 @@ Retain PID state, executable and parent together with waitpid status before diag
 ## Related lessons
 
 [workload oracle boundaries](workload-oracle-boundaries.md), [unnecessary admission gates](unnecessary-admission-gates.md).
+
+The October21 [RT complete process-view request](../../experiments/rt-live/complete-process-views-20261021/analysis.md) first preserves both selected versions but refuses a synchronous probe with EBUSY while an application owns the service's background tree. Sharing that owner's `waitpid(-1)` drain would steal unrelated descendants. A separate subreaper now owns the synchronous tree, closes copied controller descriptors except explicit view exports, and is waited for by PID; the background channel and uncertain-offer leases remain with their original owner. Real host descendants and KVM probes check the separation. The initial host receipt checker also refused this valid overlap; its corrected accounting preserves the background job and leases until their own join. Both failed report runs remain separate from the final native comparisons.

@@ -3,14 +3,58 @@
 #define RT_LINK_WORKLOAD_H
 #include <poll.h>
 #include <time.h>
+#include <dirent.h>
+#include <algorithm>
+#include <llvm/Support/FormatVariadic.h>
 #include "../include/view_channel.h"
-// One owned process tree at a time: drain uses waitpid(-1), so another exec
-// must not steal its children. Task view changes affect only this service;
-// the running tree retains the immutable view inherited at fork.
+// Each subreaper owns one process tree. A synchronous command alongside a
+// background tree gets its own supervisor, so its drain cannot reap that tree.
+// Task views remain inherited kernel references, independent of these helpers.
 class RtLinkWorkload {
  pid_t child=0;std::string output,directory,expected;bool compare_output=false;
  int view_channel=-1,view_ack=-1;unsigned offered_views=0;
  std::vector<int> offer_pins;
+ llvm::json::Object isolated_exec(const llvm::json::Object &command,const std::string &where,const std::vector<int> *views){
+  auto failure=[](int error){return llvm::json::Object{{"op","exec"},{"errno",error},{"children_drained",false}};};
+  int reply[2];if(pipe2(reply,O_CLOEXEC))return failure(-errno);
+  pid_t supervisor=fork();
+  if(!supervisor){
+   ::close(reply[0]);
+   // Do not duplicate the background channel, program leases, or controller
+   // transports into this owner. Explicitly exported views are the exception.
+   DIR *fds=opendir("/proc/self/fd");if(!fds)_exit(126);
+   while(auto *entry=readdir(fds)){
+    char *end=nullptr;long fd=strtol(entry->d_name,&end,10);
+    if(!end||*end||fd<=2||fd==dirfd(fds)||fd==reply[1])continue;
+    if(views&&std::find(views->begin(),views->end(),fd)!=views->end())continue;
+    ::close(fd);
+   }
+   closedir(fds);
+   RtLinkWorkload owned;auto result=owned.start(command,where,false,views);
+   if(!result.get("pid"))result["children_drained"]=true;
+   auto bytes=llvm::formatv("{0}",llvm::json::Value(std::move(result))).str();
+   size_t sent=0;while(sent<bytes.size()){
+    ssize_t count=write(reply[1],bytes.data()+sent,bytes.size()-sent);
+    if(count<0&&errno==EINTR)continue;
+    if(count<=0)_exit(125);sent+=count;
+   }
+   ::close(reply[1]);_exit(0);
+  }
+  int error=errno;::close(reply[1]);
+  if(supervisor<0){::close(reply[0]);return failure(-error);}
+  std::string bytes;char buffer[4096];ssize_t count;
+  while((count=read(reply[0],buffer,sizeof(buffer)))!=0){
+   if(count<0){if(errno==EINTR)continue;break;}bytes.append(buffer,count);
+  }
+  error=count<0?errno:0;::close(reply[0]);int status=0;pid_t waited;
+  do{waited=waitpid(supervisor,&status,0);}while(waited<0&&errno==EINTR);
+  if(error)return failure(-error);
+  if(waited!=supervisor||!WIFEXITED(status)||WEXITSTATUS(status))return failure(-ECHILD);
+  auto parsed=llvm::json::parse(bytes);
+  if(!parsed){llvm::consumeError(parsed.takeError());return failure(-EPROTO);}
+  auto *object=parsed->getAsObject();if(!object)return failure(-EPROTO);
+  auto result=std::move(*object);result["supervisor_pid"]=int64_t(supervisor);return result;
+ }
  llvm::json::Object reap(const std::string &op,bool terminate=false){
   if(!child)return llvm::json::Object{{"op",op},{"errno",-ENOENT}};
   if(terminate)kill(-child,SIGKILL);
@@ -75,7 +119,7 @@ public:
  llvm::json::Object start(const llvm::json::Object &command,const std::string &where,bool background,const std::vector<int> *views=nullptr){
   std::string op=background?"spawn":"exec";
   auto failure=[&](int error){return llvm::json::Object{{"op",op},{"errno",error}};};
-  if(active())return failure(-EBUSY);
+  if(active())return background?failure(-EBUSY):isolated_exec(command,where,views);
   if(!offer_pins.empty())return failure(-EOWNERDEAD);
   if(command.get("inherit_views")&&!views)return failure(-EINVAL);
   if(command.get("view_channel")&&(!command.getBoolean("view_channel")||!views||!background))return failure(-EINVAL);

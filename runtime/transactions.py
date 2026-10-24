@@ -24,6 +24,13 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   if reply.get('op')!=command['op']or reply.get('errno')!=expected:
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
+  isolated_exec=op=='exec'and job is not None and reply.get('errno')!=-16
+  if isolated_exec:
+   supervisor=reply.get('supervisor_pid');pid=reply.get('pid')
+   if (type(supervisor)is not int or supervisor<=0 or supervisor==job
+       or (pid is not None and (type(pid)is not int or pid<=0 or pid in [job,supervisor]))
+       or (not reply.get('errno')and pid is None)or reply.get('children_drained')is not True):
+    raise RuntimeError('exec overlapped owned background process tree without a drained supervisor')
   if op in ['retire','commit']and scope!='task':
    if reply.get('errno')!=-95:raise RuntimeError('retirement/commit allowed outside task scope')
    continue
@@ -47,7 +54,9 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   if 'retained_offer_leases'in reply:
    count=reply['retained_offer_leases']
    if type(count)is not int or count<0:raise RuntimeError('invalid retained offer lease count')
-   if op=='offer_view':
+   if isolated_exec:
+    if count or reply.get('released_offer_leases')!=0:raise RuntimeError('isolated exec changed background source leases')
+   elif op=='offer_view':
     before_leases=offer_leases or 0
     if not before_leases<=count<=before_leases+1:raise RuntimeError('offer lost an unacknowledged source lease')
     position=command.get('history')
@@ -58,7 +67,7 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    elif op in ['join','exec','spawn']and reply.get('children_drained')is True:
     if count or reply.get('released_offer_leases')!=(offer_leases or 0):raise RuntimeError('drained workload did not release source leases')
    elif offer_leases is not None and count!=offer_leases:raise RuntimeError('source lease changed before workload drain')
-   offer_leases=count
+   if not isolated_exec:offer_leases=count
   elif offer_leases is not None and op in ['offer_view','join','job_status']and reply.get('pid'):
    raise RuntimeError('missing offer lease receipt')
   if op=='offer_view':
@@ -98,7 +107,6 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     elif job!=reply.get('pid')or not isinstance(reply.get('running'),bool):raise RuntimeError('invalid background workload status')
    continue
   if op=='exec':
-   if job is not None and reply.get('errno')!=-16:raise RuntimeError('exec overlapped owned background process tree')
    if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')
    if 'expected_stdout'in command and reply.get('pid') and reply.get('children_drained')is True:

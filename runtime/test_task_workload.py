@@ -36,11 +36,13 @@ int main(int argc,char **argv){RtLinkWorkload work;std::string line;
  def ready(self,tail):return ['python3','-c',"import os,struct,time;fd=int(os.environ['RT_WORKLOAD_READY_FD']);os.write(fd,struct.pack('q',os.getpid()));os.close(fd);"+tail]
  def close(self,p):
   p.stdin.close();self.assertEqual(p.wait(timeout=5),0,p.stderr.read());p.stdout.close();p.stderr.close()
- def test_one_tree_cannot_be_stolen_by_exec_or_spawn(self):
+ def test_exec_has_separate_owner_and_second_spawn_is_refused(self):
   p,r=self.start();first=self.command(p,op='spawn',argv=self.ready("time.sleep(.1);print('done')"),stdout=str(r/'job'),ready=True)
   self.assertEqual(first['errno'],0);self.assertFalse(first['children_drained'])
   self.assertTrue(self.command(p,op='job_status')['running'])
-  for op in ['exec','spawn']:self.assertEqual(self.command(p,op=op,argv=['true'],stdout=str(r/'job'))['errno'],-16)
+  done=self.command(p,op='exec',argv=['true'],stdout=str(r/'foreground'))
+  self.assertEqual(done['errno'],0);self.assertTrue(done['children_drained']);self.assertNotEqual(done['supervisor_pid'],first['pid'])
+  self.assertEqual(self.command(p,op='spawn',argv=['true'],stdout=str(r/'other'))['errno'],-16)
   joined=self.command(p,op='join');self.assertEqual(joined['errno'],0);self.assertEqual(joined['pid'],first['pid']);self.assertTrue(joined['children_drained'])
   self.assertEqual((r/'job').read_text(),'done\n');self.assertEqual(self.command(p,op='join')['errno'],-2);self.close(p)
  def test_no_ready_ack_is_a_drained_failure(self):
@@ -90,6 +92,16 @@ class BackgroundReceipts(unittest.TestCase):
   c=[dict(op='spawn',expect_errno=-71)];r=[dict(op='spawn',errno=-71,pid=123,children_drained=False)];self.assertRaisesRegex(RuntimeError,'undrained',self.check,c,r)
  def test_global_background_refuses(self):self.check([dict(op='spawn',expect_errno=-95)],[dict(op='spawn',errno=-95)],scope='global')
  def test_global_background_cannot_start(self):self.assertRaisesRegex(RuntimeError,'outside task',self.check,[dict(op='spawn')],[dict(op='spawn',errno=0)],'global')
+ def isolated(self):
+  c,r=self.pair();c.insert(1,dict(op='exec'));r.insert(1,dict(op='exec',errno=0,pid=125,supervisor_pid=124,children_drained=True,released_offer_leases=0,retained_offer_leases=0));return c,r
+ def test_isolated_exec_preserves_owned_job(self):c,r=self.isolated();self.check(c,r)
+ def test_exec_requires_separate_drained_owner(self):
+  for update in [dict(supervisor_pid=None),dict(supervisor_pid=123),dict(pid=123),dict(pid=124),dict(children_drained=False)]:
+   c,r=self.isolated();r[1].update(update)
+   self.assertRaisesRegex(RuntimeError,'without a drained supervisor',self.check,c,r)
+ def test_isolated_exec_does_not_release_background_offer_lease(self):
+  c,r=self.isolated();r[0]['retained_offer_leases']=1;r[2].update(retained_offer_leases=0,released_offer_leases=1);self.check(c,r)
+  r[1]['released_offer_leases']=1;self.assertRaisesRegex(RuntimeError,'changed background source leases',self.check,c,r)
 
 
 class TaskBirthVersions(unittest.TestCase):
