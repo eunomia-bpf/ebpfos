@@ -1,0 +1,33 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"adl_get_hybrid_cpu_type; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,adl_get_hybrid_cpu_type source expressions; every containing entry rebuilt automatically
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,184,cases,independent arithmetic oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,259516.0,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,124252.5,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,250300.0,ns,same 1 Linux entries; alternating control order
+adl_get_hybrid_cpu_type_call_p50_generation_0,1.515533447265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+adl_get_hybrid_cpu_type_call_p50_generation_1,2.1214752197265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+adl_get_hybrid_cpu_type_call_p50_generation_2,2.1214752197265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+adl_get_hybrid_cpu_type_call_p50_generation_3,2.1215438842773438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+adl_get_hybrid_cpu_type_call_p50_generation_4,2.1214752197265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+adl_get_hybrid_cpu_type_call_p50_generation_5,2.1214752197265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+adl_get_hybrid_cpu_type_unmodified_native_reference,1.5153884887695312,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_large_fixture_transaction_functions,1024,functions,separate earlier 1024-entry fixture: native fixture; complete computed entry union
+prior_large_fixture_journal_switches,48,transactions,separate earlier 1024-entry fixture: all atomic; final original bytes restored
+prior_large_fixture_switch_p50,1290918.0,ns,"separate earlier 1024-entry fixture: kernel elapsed; stock batched text update, no extra stop_machine"
+prior_large_fixture_switch_max,1588518,ns,separate earlier 1024-entry fixture: observed sample maximum
+prior_large_fixture_call_p50_generation_0,11.995124816894531,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_1,13.418376922607422,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_2,13.467493057250977,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+cumulative_computed_source_unit_originals,7,functions,current private entry plus earlier LCM/logarithm and parser units; fixed denominator 20965
+focused_host_controls,39,controls,real LLVM extraction/source units/native mode/image support; includes7 new ABI and static-call controls
+prior_report_metrics_reproduced,98,metrics,"27 LCM,28 parser and43 multi-source metric/value/unit triples unchanged"
+source_static_call_sections_omitted,5,sections,one unrelated executable static-call section per complete source generation; selected references still refuse
+protected_changed_function_admissions,0,functions,trusted native comparison; parameterized static entries and private imports remain refused

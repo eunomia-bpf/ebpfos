@@ -11,8 +11,12 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  parser.add_argument('--oracle',choices=['lcm','cmdline','math'],default='lcm')
-  args=parser.parse_args(arguments[1:]);return linux_units_report(args.raw,args.csv,args.large_csv,args.task_csv,oracle=args.oracle)
+  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant'],default='lcm')
+  parser.add_argument('--constant-function');parser.add_argument('--constant-base',type=int)
+  args=parser.parse_args(arguments[1:])
+  if args.oracle=='constant' and (not args.constant_function or args.constant_base is None):parser.error('constant oracle needs --constant-function and --constant-base')
+  return linux_units_report(args.raw,args.csv,args.large_csv,args.task_csv,oracle=args.oracle,
+   constant=dict(function=args.constant_function,base=args.constant_base) if args.oracle=='constant' else None)
  if arguments[:1]==['units']:
   parser=argparse.ArgumentParser(description='Check complete native source-unit transactions in KVM')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
@@ -110,7 +114,7 @@ def cmdline_expected(index,generation):
   if word.startswith('colour='):length,buffer=len(word)-7,word[7:14]
  return boolean,length,buffer
 
-def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,oracle='lcm'):
+def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,oracle='lcm',constant=None):
  root=Path(raw_directory)
  def raw(name):return gzip.decompress((root/'native-link'/(name+'.gz')).read_bytes()).decode()
  assert raw('controller.rc').strip()=='0'
@@ -118,11 +122,13 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline','math']
+ assert oracle in ['lcm','cmdline','math','constant']
  cmdline=oracle=='cmdline'
  math_units=oracle=='math'
+ constant_unit=oracle=='constant'
  source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
  symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
+ if constant_unit:source_names=symbols=[constant['function']]
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
   units=json.loads(gzip.decompress((root.parent/'units/units.json.gz').read_bytes()))
@@ -136,7 +142,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   else:
    code=bytes.fromhex(row['actual']);assert code[0]==0xe9
    assert int(row['site'],16)+5+int.from_bytes(code[1:],'little',signed=True)==int(row['expected_target'],16)
- assert [int(r['result']) for r in operations if r['step']=='unit-atomic-preflight']==[0]
+ assert [int(r['result']) for r in operations if r['step']=='unit-atomic-preflight']==([0] if len(symbols)>1 else [])
  appended=[int(r['result']) for r in operations if r['step'].startswith('append-')]
  assert appended==[3,4,5]
  switches=[r for r in operations if r['step'].startswith(('switch-','generation-','scale-module','restore-before'))]
@@ -155,6 +161,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   value=(shift<<24)+generation
   return value,((value*646456993)>>31)+generation
  def batch_expected(name,generation):
+  if constant_unit:return constant['base']+generation
   if cmdline:return cmdline_expected(2,generation)[name=='cmdline_find_option']
   if name in ['intlog2','intlog10']:return log_expected(3,generation)[name=='intlog10']
   return 24+generation
@@ -168,18 +175,23 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='constant':
+    assert constant_unit
+    index,actual=map(int,fields[1:]);assert 0<=index<8 and actual==constant['base']+generation
+    cases+=1
    elif fields[0]=='log':
     assert math_units
     shift,actual,decimal=map(int,fields[1:]);assert 0<=shift<32
     assert (actual,decimal)==log_expected(shift,generation)
     cases+=1
    else:
-    assert fields[0]=='cost' and fields[1] in symbols
+    name=symbols[0] if constant_unit and fields[1]=='entry' else fields[1]
+    assert fields[0]=='cost' and name in symbols
     sample,count,ns,total=map(int,fields[2:])
-    expected=batch_expected(fields[1],generation)
+    expected=batch_expected(name,generation)
     assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
-    costs[(fields[1],generation)].append(ns/count);observed+=1;calls+=count
-  assert observed==(64 if math_units else 32)
+    costs[(name,generation)].append(ns/count);observed+=1;calls+=count
+  assert observed==(16 if constant_unit else 64 if math_units else 32)
  assert set(generations)=={0,1,2,3,4,5}
  native=root.parent/'native/native-source'
  def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
@@ -194,17 +206,22 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='constant':
+   assert constant_unit
+   index,actual=map(int,fields[1:]);assert 0<=index<8 and actual==constant['base']
+   native_cases+=1
   elif fields[0]=='log':
    assert math_units
    shift,actual,decimal=map(int,fields[1:]);assert 0<=shift<32
    assert (actual,decimal)==log_expected(shift,0)
    native_cases+=1
   else:
-   assert fields[0]=='cost' and fields[1] in symbols
+   name=symbols[0] if constant_unit and fields[1]=='entry' else fields[1]
+   assert fields[0]=='cost' and name in symbols
    sample,count,ns,total=map(int,fields[2:])
-   expected=batch_expected(fields[1],0)
+   expected=batch_expected(name,0)
    assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
-   references[fields[1]].append(ns/count)
+   references[name].append(ns/count)
  assert native_cases==(11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in symbols)
  rows=[]
  def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])

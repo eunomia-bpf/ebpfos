@@ -13,11 +13,27 @@ static unsigned int (*volatile call_log10)(u32)=intlog10;
 
 /* The source declares both functions const. Volatile pointers keep actual
  * calls in the measured loops instead of hoisting one pure call out of each. */
+#ifdef RT_UNIT_CONSTANT
+static unsigned long entry_address;
+module_param(entry_address,ulong,0400);
+static unsigned int (*volatile call_entry)(void);
+#else
 static unsigned long (*volatile call_lcm)(unsigned long,unsigned long)=lcm;
 static unsigned long (*volatile call_nonzero)(unsigned long,unsigned long)=lcm_not_zero;
+#endif
 
 static int show(struct seq_file *file, void *unused)
 {
+#ifdef RT_UNIT_CONSTANT
+ unsigned int i,sample;
+ for (i=0;i<8;++i)seq_printf(file,"constant,%u,%u\n",i,call_entry());
+ for (sample=0;sample<16;++sample) {
+  unsigned long sum=0;unsigned int call;u64 begin=ktime_get_ns(),elapsed;
+  for (call=0;call<65536;++call)sum+=call_entry();
+  elapsed=ktime_get_ns()-begin;
+  seq_printf(file,"cost,entry,%u,65536,%llu,%lu\n",sample,elapsed,sum);
+ }
+#else
  static const unsigned long inputs[][2] = {
   {0,0},{0,9},{9,0},{6,8},{21,14},{1000,64},{17,19},{65535,51}
  };
@@ -52,9 +68,16 @@ static int show(struct seq_file *file, void *unused)
   seq_printf(file,"cost,intlog10,%u,65536,%llu,%lu\n",sample,elapsed,sum);
 #endif
  }
+#endif
  return 0;
 }
 static int start(void)
-{return proc_create_single("rt_native_unit",0400,NULL,show)?0:-ENOMEM;}
+{
+#ifdef RT_UNIT_CONSTANT
+ if(!entry_address)return -EINVAL;
+ call_entry=(void *)entry_address;
+#endif
+ return proc_create_single("rt_native_unit",0400,NULL,show)?0:-ENOMEM;
+}
 static void finish(void) {remove_proc_entry("rt_native_unit",NULL);}
 module_init(start);module_exit(finish);MODULE_LICENSE("GPL");

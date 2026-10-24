@@ -142,8 +142,12 @@ def main(arguments=None):
         for part, (source, recipe) in enumerate(inputs):
             label = prefix+('_tu'+str(part+1) if a.version else '')
             command = compiler_command(recipe)
+            # A changed C file may live outside its original source directory.
+            # Preserve quoted includes of unchanged sibling/parent headers.
+            original_source = Path(recipe_commands(recipe)[0][-1])
+            quote_directory = (build/original_source).parent
             frontend, prepared, optimized, extracted, final = [out/(label+suffix) for suffix in ['.source.bc', '.prepared.bc', '.optimized.bc', '.extracted.bc', '.bc']]
-            run(label+'-frontend', [*command, '-fno-lto', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', source, '-o', frontend])
+            run(label+'-frontend', [*command, '-iquote', quote_directory, '-fno-lto', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', source, '-o', frontend])
             operation = '-part' if a.version else ''
             run(label+'-prepare', [a.extractor.resolve(), 'prepare'+operation, frontend, a.roots.resolve(), prefix, prepared, out/(label+'.prepare.json')])
             run(label+'-optimize', ['opt-18', '-passes=default<O2>', prepared, '-o', optimized])

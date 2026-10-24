@@ -94,6 +94,28 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode, 0)
         self.assertIn(b'external, fixed C ABI', q.stderr)
 
+    def test_private_no_argument_entry_keeps_the_source_return_type(self):
+        q, ir = self.extract('enum kind { FIRST=32, SECOND=64 }; static __attribute__((used)) enum kind entry(void){return SECOND+1;}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertRegex(ir, r'define dso_local (?:noundef )?i32 @version_0\(\)')
+        self.assertNotIn('define internal', ir)
+        self.assertIn('ret i32 65', ir)
+
+    def test_private_pointer_result_still_refuses(self):
+        q, _ = self.extract('static __attribute__((used)) const char *entry(void){return "kept";}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
+    def test_private_wide_result_still_refuses(self):
+        q, _ = self.extract('static __attribute__((used)) __int128 entry(void){return 17;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
+    def test_unused_source_parameter_does_not_become_a_no_argument_entry(self):
+        q, _ = self.extract('static __attribute__((used)) int entry(int unused){return 17;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
     def test_missing_entry_refused(self):
         q, _ = self.extract('int other(int x){return x+1;}')
         self.assertNotEqual(q.returncode, 0)
@@ -109,6 +131,21 @@ class NativeSource(unittest.TestCase):
         q, _ = self.extract('asm(".text; .globl hidden; hidden: ret"); int entry(int x){return x+1;}')
         self.assertNotEqual(q.returncode, 0)
         self.assertIn(b'module assembly needs retained code/storage', q.stderr)
+
+    def test_unreferenced_static_call_text_is_not_repeated(self):
+        q, ir = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){return x+1;}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertNotIn('module asm', ir)
+
+    def test_referenced_static_call_text_still_refuses(self):
+        q, _ = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); extern int hidden(int); int entry(int x){return hidden(x);}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'static-call trampoline', q.stderr)
+
+    def test_body_asm_does_not_hide_a_static_call_reference(self):
+        q, _ = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("call hidden");return x;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'needs retained code/storage', q.stderr)
 
     def test_module_export_record_can_be_removed(self):
         q, ir = self.extract(r'asm(".section \".export_symbol\",\"a\"; .quad entry; .previous"); int entry(int x){return x+1;}')

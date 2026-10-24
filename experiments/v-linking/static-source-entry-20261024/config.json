@@ -1,0 +1,33 @@
+{
+  "functions": [
+    "adl_get_hybrid_cpu_type"
+  ],
+  "translation_unit": "arch/x86/events/intel/core.c",
+  "before": "return INTEL_CPU_TYPE_CORE;",
+  "after": "return INTEL_CPU_TYPE_CORE + {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "constant",
+  "constant": {
+    "function": "adl_get_hybrid_cpu_type",
+    "base": 64
+  },
+  "defines": [
+    "RT_UNIT_CONSTANT",
+    "RT_UNIT_BASE=64"
+  ],
+  "probe_symbols": {
+    "entry_address": "adl_get_hybrid_cpu_type"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-static-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "static no-argument integer source entry; trusted native comparison; parameterized static entries still refuse"
+}

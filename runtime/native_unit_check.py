@@ -137,7 +137,7 @@ def main(arguments=None):
         str(config.get('timeout_seconds',180)), *files])
     if a.csv:
         from runtime.native_report import linux_units_report
-        linux_units_report(out/'run', a.csv, oracle=config.get('oracle', 'lcm'))
+        linux_units_report(out/'run', a.csv, oracle=config.get('oracle', 'lcm'),constant=config.get('constant'))
 
 
 if __name__ == '__main__':
