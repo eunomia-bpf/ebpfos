@@ -1,0 +1,84 @@
+check,value,unit,evidence
+cap_task_fix_setuid,emitted,original_C_prepared_for_named_verification,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz
+may_setgroups,native,libbpf: failed to find BTF for extern '__SCT__tp_func_cap_capable': -2,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz
+ns_capable_setid,native,libbpf: failed to find BTF for extern '_printk' [110] section: -2,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz
+cap_capable,native,libbpf: failed to find BTF for extern '__SCT__tp_func_cap_capable': -2,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz
+cap_capget,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in cap_capget at line 2150552739,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz
+cap_capset,native,libbpf: failed to find BTF for extern '__SCT__tp_func_cap_capable': -2,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz
+ns_capable_setid_source_join,0,original_C_composition;later_trace_or_printing_refusal_retained,results/rt-capability-source-batches-20261021-01/pipeline/source-providers/attempts.json.gz
+may_setgroups_source_join,0,original_C_composition;later_trace_or_printing_refusal_retained,results/rt-capability-source-batches-20261021-01/pipeline/source-providers/attempts.json.gz
+scope_read,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_branch,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_terminal,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_store,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_store-branch,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_store-terminal,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_pointer-store,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_atomic-store,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_volatile-store,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_store-unknown-call,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_store-pointer-escape,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_atomic,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_volatile,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_pointer-result,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_pointer-escape,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_unknown-call,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_blocking-call,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_unknown-asm,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_unknown-kop,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_source-rcu,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_pure,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_plain-scalar-read,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_plain-scalar-store,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_unmatched-exit,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_current-task,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset-terminal,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset-volatile,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset-dynamic,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset-address-space,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset-external,0,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+scope_memset-zero,1,host_compiler_control;not_kernel_execution,results/rt-capability-source-batches-20261021-01/scoped-test-command.json.gz
+same_pre_entry_input,1,same_generated_input_bytes;fill_retained;one_acquire_ten_exit_releases_added,results/rt-capability-source-batches-20261021-01/scope-readback.json.gz
+guest-callers_command_0_link,2,active_bindings,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_2_link,2,active_bindings,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_6_unlink,0,active_bindings,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_7_rollback,2,active_bindings,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_11_unlink,0,active_bindings,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_writer_publication,-95,cold_link:execution_context,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_capability_cases,64,32_cases_each_with_22_or_23_checks;capget_guards_and_version_error;effective_UID_drop_restore;permitted_capability_retention;keepcaps_full_UID_drop;allowed_or_denied_restore;final_cleared_sets_cannot_elevate;child_reaping,results/rt-capability-source-batches-20261021-01/guest-callers/native/console.csv.gz
+guest-callers_console_first,64,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/console-first.csv.gz
+guest-callers_process_terminal_first,192,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/maps-first.csv.gz
+guest-callers_console_restored,64,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/console-restored.csv.gz
+guest-callers_process_terminal_restored,192,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/maps-restored.csv.gz
+guest-callers___x64_sys_geteuid_actual_calls,771,observed_compiled_entries,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers___x64_sys_getuid_actual_calls,771,observed_compiled_entries,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_closed_descriptors,2,all_owned_descriptors;no_unowned_close,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/link-journal.csv.gz
+guest-callers_native_comparisons,7,separate_native_matching_outputs;initial_writer_unpublished,results/rt-capability-source-batches-20261021-01/guest-callers/differential.json.gz
+guest-callers_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-capability-source-batches-20261021-01/guest-callers/native/version.gz
+guest-callers_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/version.gz
+guest-callers_writer_named_verifier,139,processed_instructions;unchanged_1000000_limit;context_check_still_required,results/rt-capability-source-batches-20261021-01/guest-callers/compiled/session-0/candidate5.verifier.gz
+guest-scoped_command_0_link,2,active_bindings,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_2_link,3,active_bindings,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_6_unlink,0,active_bindings,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_7_rollback,3,active_bindings,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_11_unlink,0,active_bindings,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_writer_publication,0,current_image_verified:linked,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_capability_cases,64,32_cases_each_with_22_or_23_checks;capget_guards_and_version_error;effective_UID_drop_restore;permitted_capability_retention;keepcaps_full_UID_drop;allowed_or_denied_restore;final_cleared_sets_cannot_elevate;child_reaping,results/rt-capability-source-batches-20261021-01/guest-scoped/native/console.csv.gz
+guest-scoped_console_first,64,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/console-first.csv.gz
+guest-scoped_process_terminal_first,192,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/maps-first.csv.gz
+guest-scoped_console_restored,64,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/console-restored.csv.gz
+guest-scoped_process_terminal_restored,192,separate_native_matching_cases,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/maps-restored.csv.gz
+guest-scoped___x64_sys_geteuid_actual_calls,771,observed_compiled_entries,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped___x64_sys_getuid_actual_calls,771,observed_compiled_entries,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped_cap_task_fix_setuid_actual_calls,452,observed_compiled_entries,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+writer_child_entries,448,128_child_PIDs;64_each_execute_3_or_4_entries;four_additional_control_entries_retained,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts-pid.csv.gz
+guest-scoped_closed_descriptors,3,all_owned_descriptors;no_unowned_close,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/link-journal.csv.gz
+guest-scoped_native_comparisons,7,separate_native_matching_outputs;initial_writer_unpublished,results/rt-capability-source-batches-20261021-01/guest-scoped/differential.json.gz
+guest-scoped_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-capability-source-batches-20261021-01/guest-scoped/native/version.gz
+guest-scoped_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/version.gz
+guest-scoped_writer_named_verifier,165,processed_instructions;unchanged_1000000_limit;context_check_still_required,results/rt-capability-source-batches-20261021-01/guest-scoped/compiled/session-0/candidate5.verifier.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-capability-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-capability-source-batches-20261021-01/pipeline/source-providers/verify/kvm/named-source-list.serial.gz
+all_recorded_kvm_boots,6,two_source_guests_plus_initial_and_repaired_native_compiled_pairs,results/rt-capability-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+new_published_exports,1,original_C_credential_writer;actual_calls_witnessed;individual_call_cost_unmeasured,results/rt-capability-source-batches-20261021-01/scoped-functions.json.gz

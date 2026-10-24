@@ -14,6 +14,8 @@ namespace component_link {
 // This adds ordinary stock kfunc calls, no pointer facts: the verifier still checks every load,
 // derived lifetime, branch, write authority and release. Plain integer stores
 // add no blocking call or pointer-typed escape; ptrtoint remains excluded.
+// A constant-size, nonvolatile memset likewise adds only byte stores. Its
+// bounds and field authority remain the ordinary verifier's obligations.
 // Calls with unknown effects,
 // pointer stores, atomic/volatile accesses and pointer results remain unchanged.
 inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &image) {
@@ -50,6 +52,11 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
      exits.push_back(call);continue;
     }
     return false;
+   }
+   if(auto *fill=dyn_cast<MemSetInst>(call)) {
+    if(fill->isVolatile() || !isa<ConstantInt>(fill->getLength()) ||
+       fill->getDestAddressSpace())return false;
+    continue;
    }
    auto *callee=call->getCalledFunction();
    if(!callee || !callee->isIntrinsic() || call->mayHaveSideEffects() || !call->doesNotAccessMemory())return false;
