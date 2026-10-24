@@ -2,7 +2,9 @@
 import csv
 import io
 import os
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
 def evaluation_caption():
@@ -20,7 +22,7 @@ def evaluation_caption():
 
 
 def running_in_place():
-    from link_headline import headline
+    from tools.whole_image.link_headline import headline
     return headline() + '\n\n'
 
 

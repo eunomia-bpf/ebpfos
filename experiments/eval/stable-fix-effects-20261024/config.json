@@ -1,0 +1,1 @@
+{"pairs":[{"function":"read_zero","commit":"ab04de8ec235ab03573e7ef33b21c357ba248b5f","old":{"ir":"/var/tmp/wk-native-zero-suite-20261024-02/preflight/before.bc","function":"wk_before_read_zero"},"new":{"ir":"/var/tmp/wk-native-zero-suite-20261024-02/preflight/fixed.bc","function":"wk_fixed_read_zero"}}]}

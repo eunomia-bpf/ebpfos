@@ -2,7 +2,10 @@
 import csv,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-import link_headline,closed_status
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'experiments/wk-whole-kernel'))
+from tools.whole_image import link_headline
+import closed_status
 class HeadlineTest(unittest.TestCase):
  def test_trials_and_prepared_native_units_cannot_change_image_counts(self):
   with tempfile.TemporaryDirectory()as directory:
@@ -10,7 +13,7 @@ class HeadlineTest(unittest.TestCase):
    expected='Whole image: 3707/20,965 functions running in place as verified eBPF (census 2026-10-19); unmeasured/20,965 relinkable with native versions (V)'
    self.assertEqual(link_headline.headline(root),expected)
    summary=dict(raw='results/wk-diagnostic',compiled=20965,admitted=19000,closure_complete=18000)
-   with patch('link_headline.headline',return_value=expected),patch('closed_status.evaluation_caption',return_value='native trial unchanged'):
+   with patch('tools.whole_image.link_headline.headline',return_value=expected),patch('closed_status.evaluation_caption',return_value='native trial unchanged'):
     self.assertEqual(closed_status.page(summary,{}).splitlines()[0],expected)
    (root/'V.csv').write_text('metric,value\nsource_prepared,14918\nwhole_image_relinkable,23\n');self.assertTrue(link_headline.headline(root).endswith('23/20,965 relinkable with native versions (V)'))
 if __name__=='__main__':unittest.main()

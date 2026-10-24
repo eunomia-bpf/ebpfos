@@ -3,7 +3,8 @@
 import argparse,collections,csv,gzip,hashlib,io,json,os,shutil,subprocess,sys,time
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[2];HERE=ROOT/'experiments/wk-whole-kernel';CODE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(ROOT))
 def read(path):
     data=Path(path).read_bytes();return json.loads(gzip.decompress(data)if str(path).endswith('.gz')else data)
@@ -91,24 +92,47 @@ def finish(args,source_rows,prepared,outcomes):
         name=original['function'];entry=by_prepared.get(name);actual=by_runtime.get(name);linked=bool(actual and str(actual['linked'])=='1')
         stage='linked'if linked else actual.get('stage')if actual else entry.get('stage')if entry else original.get('compiler_stage','source')
         reason='linked'if linked else actual.get('reason','')if actual else entry.get('reason','')if entry else original.get('compiler_message','not compiled')
-        rows.append(dict(id=original['id'],function=name,compiled=original['compiled'],source_admitted=original.get('admitted',False),source_instructions=original.get('instructions'),entry_instructions=(entry or{}).get('instructions'),idiom_candidates=original.get('idiom_candidates',[]),entry_prepared=bool(entry and entry['status']=='emitted'),linked=linked,stage=stage,reason=reason,category=(actual or{}).get('category',stage),source_verifier_message=original.get('verifier_message'),source_verifier_instruction=original.get('verifier_instruction'),source_verifier_class=original.get('verifier_class'),verifier_message=(actual or{}).get('verifier_message'),verifier_instruction=(actual or{}).get('verifier_instruction'),verifier_class=(actual or{}).get('verifier_class')))
+        rows.append(dict(id=original['id'],function=name,compiled=original['compiled'],source_admitted=original.get('admitted',False),source_closure_complete=original.get('closure_complete',False),source_instructions=original.get('instructions'),entry_instructions=(entry or{}).get('instructions'),idiom_candidates=original.get('idiom_candidates',[]),idiom_annotation_status=original.get('idiom_annotation_status','available'if'idiom_candidates'in original else'unavailable'),entry_prepared=bool(entry and entry['status']=='emitted'),linked=linked,stage=stage,reason=reason,category='uncompiled_callee'if'missing_compiled_dependency'in str(reason)else(actual or{}).get('category',stage),source_verifier_message=original.get('verifier_message'),source_verifier_instruction=original.get('verifier_instruction'),source_verifier_class=original.get('verifier_class'),verifier_message=(actual or{}).get('verifier_message'),verifier_instruction=(actual or{}).get('verifier_instruction'),verifier_class=(actual or{}).get('verifier_class')))
     with gzip.open(args.out/'per-function.jsonl.gz','wt')as stream:
         for row in rows:stream.write(json.dumps(row)+'\n')
-    counts=dict(total=len(rows),compiled=sum(r['compiled']for r in rows),source_admitted=sum(r['source_admitted']for r in rows),entry_prepared=sum(r['entry_prepared']for r in rows),verified_linked=sum(r['linked']for r in rows),runtime_unmeasured=sum(r['stage']=='runtime_incomplete'for r in rows),diagnostic=args.diagnostic)
+    counts=dict(total=len(rows),compiled=sum(r['compiled']for r in rows),source_admitted=sum(r['source_admitted']for r in rows),source_closure_complete=sum(r['source_closure_complete']for r in rows),entry_prepared=sum(r['entry_prepared']for r in rows),verified_linked=sum(r['linked']for r in rows),runtime_unmeasured=sum(r['stage']=='runtime_incomplete'for r in rows),diagnostic=args.diagnostic)
+    if not args.diagnostic:
+        previous=next(csv.DictReader((HERE/'link-census/current.csv').open()));path=ROOT/previous['source']
+        if path.exists():
+            if path.suffix=='.gz':
+                with gzip.open(path,'rt')as stream:prior={r['function']for line in stream if(r:=json.loads(line)).get('linked')}
+            else:
+                with path.open()as stream:prior={r['function']for r in csv.DictReader(stream)}
+            current={r['function']for r in rows if r['linked']};gained=sorted(current-prior);lost=sorted(prior-current)
+            counts.update(prior_verified_linked=len(prior),linked_gained=len(gained),linked_lost=len(lost),linked_net=len(gained)-len(lost))
+            packed(args.out/'delta.json.gz',dict(previous=previous,gained=gained,lost=lost,scope='coverage difference; compiler attribution requires matched image and recipe'))
+        else:counts['linked_delta']='unavailable: prior per-function results missing'
     packed(args.out/'summary.json.gz',counts);args.report.mkdir(parents=True,exist_ok=True)
-    clusters=collections.defaultdict(list)
-    for row in rows:
-        if not row['linked']:clusters[row['category']or row['stage']].append(row['function'])
+    # Reuse the source census's cause normalization, owner assignment and M2
+    # crossings rather than creating another experiment-specific classifier.
+    from report import failure_clusters
+    failures=[]
+    for original,row in zip(source_rows,rows):
+        combined=dict(original,admitted=row['linked'],idiom_candidates=row['idiom_candidates'],idiom_annotation_status=row['idiom_annotation_status'])
+        if original['compiled']and not row['linked']:
+            combined.update(dependency_status='',verification='link_failure',verifier_class='linked_'+str(row['stage']),
+                preparation_cause=str(row['category']or row['stage'])+': '+str(row['reason']))
+        failures.append(combined)
+    clusters=failure_clusters(failures)
+    packed(args.out/'clusters.json.gz',clusters)
     with(args.report/'results.csv').open('w')as stream:
-        writer=csv.writer(stream,lineterminator='\n');writer.writerow(['kind','metric','value','examples','source'])
-        for metric,value in counts.items():writer.writerow(['count',metric,value,'',str(args.out/'per-function.jsonl.gz')])
-        for cause,names in sorted(clusters.items(),key=lambda x:(-len(x[1]),x[0]))[:20]:writer.writerow(['cause',cause,len(names),'; '.join(names[:3]),str(args.out/'per-function.jsonl.gz')])
-    (args.report/'analysis.md').write_text(f"The {'diagnostic'if args.diagnostic else'whole-image'} current-compiler link run retains {counts['total']:,} source results: {counts['compiled']:,} compiled, {counts['source_admitted']:,} source-admitted, {counts['entry_prepared']:,} entries prepared and {counts['verified_linked']:,} verified bindings checked in real KVM. The shared named service verifies loads, actual entry bytes, native-equal workload windows and complete restoration; incomplete cuts are split and retried, never credited. Callees remain actual compiled providers; no native-import fallback is supplied. This is a union of checked cuts, not simultaneous whole-image residency or a positive call witness for every function. Raw `{args.out}/per-function.jsonl.gz` retains each compiler, preparation or runtime stop. {'The diagnostic does not change the headline.'if args.diagnostic else'The new census replaces the previous dated headline.'if not counts['runtime_unmeasured']else'Incomplete runtime measurements keep the previous dated headline.'} [CSV](results.csv).\n")
+        writer=csv.writer(stream,lineterminator='\n');writer.writerow(['kind','metric','value','owner','examples','idioms','source'])
+        for metric,value in counts.items():writer.writerow(['count',metric,value,'','','',str(args.out/'per-function.jsonl.gz')])
+        for cluster in clusters[:20]:
+            writer.writerow(['cause',cluster['cause'],cluster['functions'],cluster['owner'],'; '.join(cluster['examples']),'',str(args.out/'clusters.json.gz')])
+            for crossing in cluster['idiom_breakdown']:
+                writer.writerow(['idiom',cluster['cause'],crossing['functions'],cluster['owner'],'','; '.join(crossing['idioms']),str(args.out/'clusters.json.gz')])
+    (args.report/'analysis.md').write_text(f"The {'diagnostic'if args.diagnostic else'whole-image'} current-compiler link run retains {counts['total']:,} source results: {counts['compiled']:,} compiled, {counts['source_admitted']:,} source-admitted ({counts['source_closure_complete']:,} source closures complete), {counts['entry_prepared']:,} entries prepared and {counts['verified_linked']:,} verified bindings checked in real KVM. The shared named service verifies loads, actual entry bytes, native-equal workload windows and complete restoration; incomplete cuts are split and retried, never credited. Callees remain actual compiled providers; no native-import fallback is supplied. This is a union of checked cuts, not simultaneous whole-image residency or a positive call witness for every function. Coverage deltas against the previous dated census do not establish compiler causality across different images or recipes. Raw `{args.out}/per-function.jsonl.gz` retains each compiler, preparation or runtime stop. {'The diagnostic does not change the headline.'if args.diagnostic else'The new census replaces the previous dated headline.'if not counts['runtime_unmeasured']else'Incomplete runtime measurements keep the previous dated headline.'} [CSV](results.csv).\n")
     if not args.diagnostic and not counts['runtime_unmeasured']:
         assert len(rows)==20965
         current=HERE/'link-census/current.csv';prior=list(csv.DictReader(current.open()))[0];prior.update(census_date=time.strftime('%Y-%m-%d',time.gmtime()),verified_ebpf_running=str(counts['verified_linked']),source=str(args.out/'per-function.jsonl.gz'),scope='fresh verified-link union across checked KVM cuts; no per-function hit claim')
         with current.open('w')as stream:writer=csv.DictWriter(stream,fieldnames=list(prior),lineterminator='\n');writer.writeheader();writer.writerow(prior)
-        from link_headline import headline
+        from tools.whole_image.link_headline import headline
         status=HERE/'STATUS.md';lines=status.read_text().splitlines();lines[0]=headline();status.write_text('\n'.join(lines)+'\n')
         from publication import submit
         submit(ROOT,[str(p.relative_to(ROOT))for p in [current,status,args.report/'analysis.md',args.report/'results.csv']],note='Complete current-compiler whole-image verified-link census; retain real per-function failures and checked-cut scope')
@@ -129,7 +153,7 @@ def main():
         choice=a.out.parent/'entry-tools-selected.json.gz'
         if choice.exists():kit=read(choice)
         else:
-            from entry_tools import build
+            from tools.whole_image.entry_tools import build
             compiler=ROOT/'.build/wk-whole-kernel'/a.source_run.name.removeprefix('wk-');kit=build(a.work/'entry-tools',a.out/'entry-tools',compiler,min(4,a.jobs))
     tools=Path(kit['tools']);a.framework=Path(kit['source']);packed(a.out/'entry-tools.json.gz',kit)
     with gzip.open(a.source_run/'per-function.jsonl.gz','rt')as stream:originals=[json.loads(line)for line in stream]

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 def build(work,out,compiler,jobs=4):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True);source=work/'source';source.mkdir(exist_ok=True);tools=work/'tools';tools.mkdir(exist_ok=True)
-    paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/ownership','runtime','experiments/rt-live','experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=ROOT,text=True).splitlines()
+    paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/ownership','tools/whole_image','runtime','experiments/rt-live','experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=ROOT,text=True).splitlines()
     selected=[p for p in paths if Path(p).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]+['tools/rt.py','tools/kvm_guest.py']
     with tarfile.open(out/'source.tar.gz','w:gz')as archive:
         for name in selected:

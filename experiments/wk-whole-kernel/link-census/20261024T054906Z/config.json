@@ -1,0 +1,1 @@
+{"command":["python3","tools/whole_image/link_census.py","--detach","--jobs","16","--guest-jobs","4"],"recover":["python3","tools/whole_image/link_census.py","--resume","--detach","--jobs","16","--guest-jobs","4"]}
