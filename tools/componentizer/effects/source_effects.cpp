@@ -163,7 +163,7 @@ struct Reader {
     return SharedState ? sharedType(type, active) : sourceType(type, active);
   }
 
-  void memory(const Value *pointer, Type *access) {
+  void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false) {
     if (!SharedState) return;
     int64_t offset = 0;
     const Value *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
@@ -183,9 +183,48 @@ struct Reader {
       unknown("unresolved_shared_memory_base");return;
     }
     if (!type) { unknown("memory_without_source_storage");return; }
+    // Byte operations require a complete, fixed source object and an exact
+    // footprint within it. This is an effects check, not a pointer lifetime
+    // or memory-safety proof and not permission to promote a field read.
+    if (bounded && (offset < 0 || !bytes || bytes > uint64_t(INT64_MAX / 8) ||
+        uint64_t(offset) > type->getSizeInBits() / 8 ||
+        bytes > type->getSizeInBits() / 8 - uint64_t(offset) ||
+        uint64_t(offset) > uint64_t(INT64_MAX / 8) ||
+        bytes > uint64_t(INT64_MAX / 8) - uint64_t(offset))) {
+      unknown("unresolved_shared_byte_extent");return;
+    }
     SmallPtrSet<DIType *, 16> active;
-    if (offset < 0 || uint64_t(offset) > uint64_t(INT64_MAX / 8) || touchesUnion(type, offset * 8, module.getDataLayout().getTypeStoreSize(access).getFixedValue() * 8, active))
+    if (offset < 0 || uint64_t(offset) > uint64_t(INT64_MAX / 8) || touchesUnion(type, offset * 8, bytes * 8, active))
       unknown("union_or_negative_storage_access");
+  }
+
+  void memory(const Value *pointer, Type *access) {
+    memoryBytes(pointer, module.getDataLayout().getTypeStoreSize(access).getFixedValue());
+  }
+
+  json::Object byteOperation(MemIntrinsic &operation) {
+    auto *length = dyn_cast<ConstantInt>(operation.getLength());
+    if (!length || length->getValue().getActiveBits() > 63 || !length->getZExtValue()) {
+      unknown("unresolved_shared_byte_extent");return json::Object{{"kind", "unresolved_byte_operation"}};
+    }
+    uint64_t bytes = length->getZExtValue();
+    memoryBytes(operation.getDest(), bytes, true);
+    json::Object event{{"kind", "byte_operation"},
+        {"operation", operation.getCalledFunction()->getName()},
+        {"destination", value(operation.getDest())}, {"bytes", std::to_string(bytes)},
+        {"destination_alignment", operation.getDestAlign() ? operation.getDestAlign()->value() : 0},
+        {"volatile", operation.isVolatile()},
+        {"signature", irType(operation.getFunctionType())},
+        {"calling_convention", unsigned(operation.getCallingConv())},
+        {"attributes", attributes(operation.getAttributes())}};
+    if (auto *copy = dyn_cast<MemTransferInst>(&operation)) {
+      memoryBytes(copy->getSource(), bytes, true);
+      event["source"] = value(copy->getSource());
+      event["source_alignment"] = copy->getSourceAlign() ? copy->getSourceAlign()->value() : 0;
+    } else if (auto *fill = dyn_cast<MemSetInst>(&operation)) {
+      event["fill"] = value(fill->getValue());
+    } else unknown("unsupported_shared_byte_operation");
+    return event;
   }
 
   std::string unknown(const Twine &reason) {
@@ -591,9 +630,9 @@ struct Reader {
           if (isa<DbgInfoIntrinsic>(call) || (target && target->isIntrinsic() &&
               (target->getIntrinsicID() == Intrinsic::lifetime_start ||
                target->getIntrinsicID() == Intrinsic::lifetime_end))) continue;
-          if (SharedState && isa<MemIntrinsic>(call)) unknown("unresolved_shared_memory_intrinsic");
           if (call->hasOperandBundles()) unknown("unmodeled_call_operand_bundle");
-          if (target) event = primitive(*call, *target);
+          if (SharedState && isa<MemIntrinsic>(call)) event = byteOperation(*cast<MemIntrinsic>(call));
+          else if (target) event = primitive(*call, *target);
           if (!event.empty()) {
             // The library operation includes effects on its lock, RCU state
             // or reference counter, including any conditional final release.

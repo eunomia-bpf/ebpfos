@@ -1,0 +1,71 @@
+{
+  "raw": "results/u-byte-effects-20261024",
+  "image_summary": "results/u-atomic-writers-20261024/hint-summary.csv",
+  "image_summary_scope": "unchanged cached 20,965-function image; retained verifier frontier; no new read facts or admission/link run",
+  "byte_contract_cohort": "results/u-byte-effects-20261024/image-controls/controls.csv",
+  "identical_outputs": [
+    {
+      "name": "whole_image_protocol_inventory",
+      "old": "results/u-state-history-20261024/protocols.csv",
+      "new": "results/u-byte-effects-20261024/protocols.csv"
+    }
+  ],
+  "suites": [
+    {
+      "name": "byte_effects_and_RT",
+      "path": "results/u-byte-effects-20261024/byte-controls/controls.csv",
+      "format": "passed",
+      "expected": 36
+    },
+    {
+      "name": "original_bulk_operation_leaves",
+      "path": "results/u-byte-effects-20261024/image-controls/controls.csv",
+      "format": "passed_source_cohort",
+      "expected": 66
+    },
+    {
+      "name": "effect_containment",
+      "path": "results/u-byte-effects-20261024/contracts/controls.csv",
+      "format": "effect_contract",
+      "expected": 69
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-byte-effects-20261024/complete/results.csv",
+      "format": "host_control",
+      "expected": 23
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-byte-effects-20261024/storage/controls.csv",
+      "format": "rows",
+      "expected": 17
+    },
+    {
+      "name": "linux_lock_RCU_reference",
+      "path": "results/u-byte-effects-20261024/linux-fixed/controls.csv",
+      "format": "rows",
+      "expected": 24
+    },
+    {
+      "name": "every_write_hints",
+      "path": "results/u-byte-effects-20261024/hint-controls/controls.csv",
+      "format": "passed",
+      "expected": 40
+    }
+  ],
+  "reuse": [
+    {
+      "source": "tools/componentizer/effects/source_effects.cpp",
+      "status": "shared per-export source contracts used by RT; exact byte effects only; no new field authority"
+    },
+    {
+      "source": "results/u-atomic-writers-20261024/effects.csv",
+      "status": "single cached image CSV reused for cohort selection and field hints; field analyzer unchanged; protocol inventory byte-identical"
+    },
+    {
+      "source": "experiments/u-imports/shared-effects-20261024/config.json",
+      "status": "earlier private-analysis retirements retained; no private source parser added"
+    }
+  ]
+}

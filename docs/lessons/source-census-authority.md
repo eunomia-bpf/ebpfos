@@ -87,6 +87,10 @@ The [atomic writer inventory](../../experiments/u-imports/atomic-field-writers-2
 reuses strict complete-instruction MC footprints. CMPXCHG's desired operand is
 conditional; XADD's delta and return are not its new word. Known destinations
 retain phase/value obligations, while unsupported spans stay unresolved.
+The [fixed byte-effect controls](../../experiments/u-imports/byte-effects-20261024/analysis.md)
+retain both copy endpoints, exact extent, fill expression, alignment and volatility.
+Only spans inside resolved source objects compare; unions, loaded pointers and
+variable extents remain unknown. Equality supplies no field-read or lifetime fact.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

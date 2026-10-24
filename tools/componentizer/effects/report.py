@@ -125,6 +125,28 @@ def main():
         rows.append(dict(kind='migration', item='retained_source_rows', count=count,
                          detail='all earlier cells identical; scalar write widths appended'))
         rows.append(dict(kind='migration', item='scalar_writes_with_width', count=widths))
+    if config.get('byte_contract_cohort'):
+        controls = Path(config['byte_contract_cohort'])
+        with controls.open() as stream:
+            cohort = [row for row in csv.DictReader(stream) if row.get('function')]
+        assert cohort and all(row['passed'] == '1' and row['kvm_runs'] == '0' and
+                              row['self_allowed'] == row['complete'] for row in cohort)
+        before = sum(int(row['baseline_complete']) for row in cohort)
+        after = sum(int(row['complete']) for row in cohort)
+        assert all(int(row['baseline_complete']) <= int(row['complete']) for row in cohort)
+        for row in cohort:
+            with opened(controls.parent / (row['case'] + '.json')) as stream:
+                effect = json.load(stream)
+            assert effect['complete'] == bool(int(row['complete']))
+            operations = sum(event['kind'] == 'byte_operation' for definition in effect['definitions'].values()
+                             for block in definition['blocks'] for event in block['events'])
+            rows.append(dict(kind='source_contract_cohort', item=row['function'], count=row['complete'],
+                detail='baseline_complete=' + row['baseline_complete'] + '; byte_operations=' + str(operations) +
+                       '; unresolved=' + '|'.join(effect['unresolved']) +
+                       '; self-comparison only; no admission/link credit'))
+        rows.extend(dict(kind='source_contract_cohort', item=name, count=count) for name, count in
+                    [('selected_original_leaves', len(cohort)), ('complete_before', before),
+                     ('complete_after', after), ('newly_complete', after - before)])
     for record in config.get('identical_outputs', []):
         assert same(Path(record['old']), Path(record['new'])), record['name']
         rows.append(dict(kind='migration', item=record['name'], count=1,
@@ -147,7 +169,9 @@ def main():
             if suite['format'] == 'host_control':
                 controls = [r for r in controls if r.get('kind') == 'host_control']
                 assert all(r['expected'] == r['actual'] for r in controls)
-            elif suite['format'] == 'passed':
+            elif suite['format'] in ('passed', 'passed_source_cohort'):
+                if suite['format'] == 'passed_source_cohort':
+                    controls = [row for row in controls if row.get('function')]
                 assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
             elif suite['format'] == 'effect_contract':
                 assert all(r['expected'] == r['tool'] and r['host'] in ('', r['tool']) and r['kvm_runs'] == '0' for r in controls)
