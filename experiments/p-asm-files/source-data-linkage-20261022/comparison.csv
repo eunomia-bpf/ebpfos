@@ -1,0 +1,178 @@
+kind,name,before,after,detail,evidence
+whole_image,closure_complete,3248,3264,Original denominator 20965; no losses,measurement-summary.json
+whole_image,named,3388,3403,Original denominator 20965; no losses,measurement-summary.json
+whole_image,compiled_originals,15341,15341,62 paired source recompilations; same prepared source image,compile-summary.json
+scope,paired_roots,71,71,Includes all structurally closed parents of changed source units,plan.json
+scope,fresh_KVM_loads,33,34,3 exact prior loads reused before; 36 exact loads reused after; ELF and field-authority receipts match,verify.log
+scope,ready_load_objects,36,70,All 34 selected duplicate-state refusals leave that barrier,before/preparation.json; after/preparation.json
+scope,duplicate_state_originals,171,137,Selected 34 structurally closed roots contain 62 source functions; open closures remain open,duplicate-closed-roots.json; after-image-state.json
+compiler,LLVM,18.1.3,18.1.3,Extraction marks split source definitions weak_odr; component linker preserves their binding and compares mapped types and initializers,build-units-command.json; build-linker-command.json
+verifier,coverage_kernel,Linux 7.1.8 #10,Linux 7.1.8 #10,Legacy MAX_SUBPROGS 2048 versus upstream 256; newer argument tags absent. No kernel/verifier/budget change; full upstream-stock admission remains open.,graph-canonical/serial.log
+execution,oracle and BPF guests,Linux 7.1.8 #10 native,Linux 7.1.8 #6 eBPF,"Separate guests; canonical SYSCALL TEST_RUN is unavailable, so canonical eBPF receipt is load only",graph-native/serial.log; graph-l1/serial.log; graph-summary.json
+source_unit,__bitmap_weight,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-__bitmap_weight.json
+source_unit,__copy_xstate_to_uabi_buf,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-__copy_xstate_to_uabi_buf.json
+source_unit,__cpa_addr,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-__cpa_addr.json
+source_unit,__cpa_flush_tlb,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-__cpa_flush_tlb.json
+source_unit,__execute_only_pkey,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-__execute_only_pkey.json
+source_unit,__raw_xsave_addr,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-__raw_xsave_addr.json
+source_unit,acpi_rs_set_resource_header,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-acpi_rs_set_resource_header.json
+source_unit,acpi_rs_set_resource_length,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-acpi_rs_set_resource_length.json
+source_unit,adjust_zone_range_for_zone_movable,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-adjust_zone_range_for_zone_movable.json
+source_unit,arch_set_user_pkey_access,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-arch_set_user_pkey_access.json
+source_unit,arl_h_latency_data,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-arl_h_latency_data.json
+source_unit,calc_global_load,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-calc_global_load.json
+source_unit,cmt_latency_data,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-cmt_latency_data.json
+source_unit,collect_event,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-collect_event.json
+source_unit,collect_events,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-collect_events.json
+source_unit,compare_xstate_offsets,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-compare_xstate_offsets.json
+source_unit,copy_xstate_to_uabi_buf,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-copy_xstate_to_uabi_buf.json
+source_unit,cpu_map_shared_cache,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-cpu_map_shared_cache.json
+source_unit,do_kernel_range_flush,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-do_kernel_range_flush.json
+source_unit,do_timer,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-do_timer.json
+source_unit,flush_tlb_one_kernel,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-flush_tlb_one_kernel.json
+source_unit,flush_tlb_one_user,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-flush_tlb_one_user.json
+source_unit,free_area_init_core,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-free_area_init_core.json
+source_unit,get_nr_dirty_inodes,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-get_nr_dirty_inodes.json
+source_unit,get_nr_inodes,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-get_nr_inodes.json
+source_unit,get_xsave_addr,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-get_xsave_addr.json
+source_unit,init_currently_empty_zone,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-init_currently_empty_zone.json
+source_unit,intel_check_pebs_isolation,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-intel_check_pebs_isolation.json
+source_unit,intel_pebs_isolation_quirk,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-intel_pebs_isolation_quirk.json
+source_unit,is_free_buddy_page,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-is_free_buddy_page.json
+source_unit,kernel_page_present,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-kernel_page_present.json
+source_unit,last_level_cache_is_shared,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-last_level_cache_is_shared.json
+source_unit,last_level_cache_is_valid,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-last_level_cache_is_valid.json
+source_unit,lnl_latency_data,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-lnl_latency_data.json
+source_unit,lookup_address_in_pgd_attr,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-lookup_address_in_pgd_attr.json
+source_unit,match_smt,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-match_smt.json
+source_unit,need_active_balance,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-need_active_balance.json
+source_unit,ns_tree_from_type,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-ns_tree_from_type.json
+source_unit,ns_tree_lookup_rcu,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-ns_tree_lookup_rcu.json
+source_unit,per_cpu_ptr_to_phys,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-per_cpu_ptr_to_phys.json
+source_unit,pgdat_init_internals,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-pgdat_init_internals.json
+source_unit,sched_use_asym_prio,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-sched_use_asym_prio.json
+source_unit,set_cpu_sibling_map,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-set_cpu_sibling_map.json
+source_unit,set_ps_flags,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-set_ps_flags.json
+source_unit,setup_xstate_cache,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-setup_xstate_cache.json
+source_unit,smp_prepare_cpus_common,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-smp_prepare_cpus_common.json
+source_unit,snapshot_page,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-snapshot_page.json
+source_unit,spurious_kernel_fault,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-spurious_kernel_fault.json
+source_unit,spurious_kernel_fault_check,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-spurious_kernel_fault_check.json
+source_unit,stable_page_flags,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-stable_page_flags.json
+source_unit,topo_set_ids,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-topo_set_ids.json
+source_unit,topology_get_logical_id,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-topology_get_logical_id.json
+source_unit,vma_fs_can_writeback,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-vma_fs_can_writeback.json
+source_unit,vma_set_page_prot,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-vma_set_page_prot.json
+source_unit,vma_wants_writenotify,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-vma_wants_writenotify.json
+source_unit,vmalloc_to_page,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-vmalloc_to_page.json
+source_unit,vmalloc_to_pfn,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-vmalloc_to_pfn.json
+source_unit,x86_match_cpu,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-x86_match_cpu.json
+source_unit,x86_match_min_microcode_rev,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-x86_match_min_microcode_rev.json
+source_unit,xfeature_get_offset,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-xfeature_get_offset.json
+source_unit,xstate_calculate_size,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-xstate_calculate_size.json
+source_unit,zone_spanned_pages_in_node,compiled,compiled,Same source function; only extraction data linkage and compatible definition coalescing differ,compile-zone_spanned_pages_in_node.json
+paired_entry,collect_events,component unit duplicate state needs binding: perf_is_hybrid,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",before_rc=None; after_rc=-13; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,collect_event,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",before_rc=-13; after_rc=-13,before/verdicts.json; after/verdicts.json
+paired_entry,intel_pebs_isolation_quirk,component unit duplicate state needs binding: x86_pmu,math between map_value pointer and register with unbounded min value is not allowed,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,intel_check_pebs_isolation,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed,before_rc=-22; after_rc=-22,before/verdicts.json; after/verdicts.json
+paired_entry,cmt_latency_data,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,lnl_latency_data,component unit duplicate state needs binding: pebs_data_source,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,arl_h_latency_data,component unit duplicate state needs binding: pebs_data_source,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,setup_xstate_cache,component unit duplicate state needs binding: xstate_offsets,libbpf: failed to find BTF for extern '__sort_r' [27] section: -2,before_rc=None; after_rc=-2; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,xfeature_get_offset,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,xstate_calculate_size,component unit duplicate state needs binding: xstate_offsets,The sequence of 8193 jumps is too complex.,before_rc=None; after_rc=-7; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,compare_xstate_offsets,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,get_xsave_addr,component unit duplicate state needs binding: boot_cpu_data,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,__raw_xsave_addr,component unit duplicate state needs binding: boot_cpu_data,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,arch_set_user_pkey_access,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,__copy_xstate_to_uabi_buf,component unit duplicate state needs binding: boot_cpu_data,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,copy_xstate_to_uabi_buf,component unit duplicate state needs binding: boot_cpu_data,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,topo_set_ids,component unit duplicate state needs binding: x86_topo_system,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",before_rc=None; after_rc=-13; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,x86_match_min_microcode_rev,component unit duplicate state needs binding: boot_cpu_data,"invalid access to memory, mem_size=0 off=0 size=24",before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,x86_match_cpu,"invalid access to map value, value_size=336 off=8232 size=8","invalid access to map value, value_size=336 off=8232 size=8",before_rc=-13; after_rc=-13,before/verdicts.json; after/verdicts.json
+paired_entry,topology_get_logical_id,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,topology_unit_count,"R7 unbounded memory access, make sure to bounds check any such access","R7 unbounded memory access, make sure to bounds check any such access",before_rc=-13; after_rc=-13,before/verdicts.json; after/verdicts.json
+paired_entry,set_cpu_sibling_map,component unit duplicate state needs binding: __per_cpu_offset,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,match_smt,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,smp_prepare_cpus_common,component unit duplicate state needs binding: __per_cpu_offset,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,spurious_kernel_fault,component unit duplicate state needs binding: boot_cpu_data,libbpf: failed to find BTF for extern 'init_top_pgt' [125] section: -2,before_rc=None; after_rc=-2; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,spurious_kernel_fault_check,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,flush_tlb_one_user,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,do_kernel_range_flush,component unit duplicate state needs binding: boot_cpu_data,infinite loop detected at insn 28,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,flush_tlb_one_kernel,component unit duplicate state needs binding: boot_cpu_data,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,lookup_address_in_pgd_attr,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,__cpa_flush_tlb,component unit duplicate state needs binding: boot_cpu_data,The sequence of 8193 jumps is too complex.,before_rc=None; after_rc=-7; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,__cpa_addr,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,lookup_address,libbpf: failed to find BTF for extern 'init_top_pgt' [127] section: -2,libbpf: failed to find BTF for extern 'init_top_pgt' [127] section: -2,before_rc=-2; after_rc=-2,before/verdicts.json; after/verdicts.json
+paired_entry,lookup_address_in_pgd,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,kernel_page_present,component unit duplicate state needs binding: page_offset_base,libbpf: failed to find BTF for extern 'init_top_pgt' [153] section: -2,before_rc=None; after_rc=-2; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,__execute_only_pkey,component unit duplicate state needs binding: boot_cpu_data,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,__arch_override_mprotect_pkey,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,ns_tree_lookup_rcu,component unit duplicate state needs binding: time_ns_tree,infinite loop detected at insn 36,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,sched_use_asym_prio,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,need_active_balance,component unit duplicate state needs binding: __per_cpu_offset,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,calc_global_load,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,do_timer,component unit duplicate state needs binding: jiffies_64,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,snapshot_page,component unit duplicate state needs binding: vmemmap_base,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",before_rc=None; after_rc=-13; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,set_ps_flags,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,init_currently_empty_zone,R1 invalid mem access 'trusted_ptr_or_null_',R1 invalid mem access 'trusted_ptr_or_null_',before_rc=-13; after_rc=-13,before/verdicts.json; after/verdicts.json
+paired_entry,calculate_node_totalpages,preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,preserve_ksym_import bpf_iter_num_destroy bpf_iter_num_destroy___ebpfos_link_import,before_rc=None; after_rc=None,before/verdicts.json; after/verdicts.json
+paired_entry,free_area_init_core,component unit duplicate state needs binding: contig_page_data,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",before_rc=None; after_rc=-13; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,pgdat_init_internals,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,zone_spanned_pages_in_node,component unit duplicate state needs binding: arch_zone_highest_possible_pfn,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,adjust_zone_range_for_zone_movable,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,per_cpu_ptr_to_phys,component unit duplicate state needs binding: boot_cpu_data,libbpf: failed to find BTF for extern '__per_cpu_start' [24] section: -2,before_rc=None; after_rc=-2; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,check_vma_flags,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,vma_set_page_prot,component unit duplicate state needs binding: __supported_pte_mask,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,vmalloc_to_page,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,libbpf: failed to find BTF for extern 'init_top_pgt' [123] section: -2,before_rc=-2; after_rc=-2,before/verdicts.json; after/verdicts.json
+paired_entry,vmalloc_to_pfn,component unit duplicate state needs binding: vmemmap_base,libbpf: failed to find BTF for extern 'init_top_pgt' [124] section: -2,before_rc=None; after_rc=-2; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,vma_needs_dirty_tracking,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,vma_fs_can_writeback,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,vma_wants_writenotify,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,is_free_buddy_page,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,get_nr_inodes,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,get_nr_dirty_inodes,component unit duplicate state needs binding: __cpu_possible_mask,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,stable_page_flags,component unit duplicate state needs binding: vmemmap_base,math between mem pointer and register with unbounded min value is not allowed,before_rc=None; after_rc=-22; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,bitmap_remap,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","R1 pointer arithmetic on mem_or_null prohibited, null-check it first",before_rc=-13; after_rc=-13,before/verdicts.json; after/verdicts.json
+paired_entry,__bitmap_weight,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,bitmap_bitremap,not checked after __find_nth_bit rejected,not checked after __find_nth_bit rejected,before_rc=-7; after_rc=-7,before/verdicts.json; after/verdicts.json
+paired_entry,acpi_rs_set_resource_length,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,acpi_rs_set_resource_header,component unit duplicate state needs binding: acpi_gbl_lowest_stack_pointer,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,cpu_map_shared_cache,component unit duplicate state needs binding: __per_cpu_offset,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,last_level_cache_is_valid,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+paired_entry,last_level_cache_is_shared,component unit duplicate state needs binding: __per_cpu_offset,admitted,before_rc=None; after_rc=0; selected duplicate-state root,before/verdicts.json; after/verdicts.json
+paired_entry,ns_tree_from_type,admitted,admitted,before_rc=0; after_rc=0,before/verdicts.json; after/verdicts.json
+closure_gain,__arch_override_mprotect_pkey,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,__execute_only_pkey,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,__raw_xsave_addr,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,acpi_rs_set_resource_header,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,arl_h_latency_data,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,cpu_map_shared_cache,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,do_timer,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,flush_tlb_one_kernel,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,get_nr_dirty_inodes,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,get_xsave_addr,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,intel_pebs_isolation_quirk,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,last_level_cache_is_shared,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,lnl_latency_data,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,need_active_balance,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,vma_set_page_prot,incomplete,complete,No original function removed from denominator,measurement-summary.json
+closure_gain,zone_spanned_pages_in_node,incomplete,complete,No original function removed from denominator,measurement-summary.json
+compiler_control,one source definition,,pass,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,shared mutations and self/interior identities,,4096 host pairs,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,initializer,,refused,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,offset,,refused,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,symbol,,refused,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,layout,,refused,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,strong,,refused,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+compiler_control,mixed,,refused,"Single source allocation and mutations; self/interior addresses; conflicting types, initializers, GEP offsets, symbols and strong definitions",host-controls/summary.json
+host_differential,existing helper/private-identity controls,,2049,Independent strong mutable definitions remain refused; default mode unchanged,legacy-helper-controls.log
+KVM_differential,do_timer canonical,,0,rc=0; load only,graph-summary.json
+KVM_differential,do_timer l1,,4096,rc=0; unmodified do_timer and calc_global_load; all 64 fixture bytes equal to separate native run,graph-summary.json
+KVM_scope,controlled original state,,48 bytes,"jiffies_64, calc_load_update, calc_load_tasks, avenrun; observe entire 64-byte fixture. Timestamp wrap neighborhoods, missed update intervals, active counts and tick increments. This is direct function execution, not a boot or interrupt test.",execution/do_timer/schema.json; execution/do_timer/requests
+native_alias,jiffies / jiffies_64,ffffffff81a07a40 / ffffffff81a07a40,5d6180 / 5d6180,Actual canonical linker alias retained by native oracle --defsym; no native body rewrite,native-data-alias.txt; native-oracle-alias.txt
+native_IR_identity,do_timer,canonical original,unchanged,llvm-diff succeeds for both original function bodies,execution/do_timer/native-unchanged-do_timer.log
+native_IR_identity,calc_global_load,canonical original,unchanged,llvm-diff succeeds for both original function bodies,execution/do_timer/native-unchanged-calc_global_load.log
+integration,installed source extraction,62 frozen units,62 identical units,Installed tools replay all host controls and emit byte-identical selected kernel units,installed-host-controls/summary.json; installed-extract-comparison.json
+integration,installed do_timer link,frozen bitcode,identical bitcode,Same KVM-tested module,installed-link-comparison.json
+publication,commit and push,,blocked,"Existing .git/index.lock inode 2360920, timestamp 2026-10-21 10:14:32 UTC; never removed or bypassed",publication.log

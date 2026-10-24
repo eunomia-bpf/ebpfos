@@ -753,8 +753,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       if (previous && global.isConstant() != previous->isConstant()) {
         errs() << "component unit data type mismatch: " << global.getName() << '\n'; return nullptr;
       }
+      bool sharedDefinition=previous &&
+          (global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage()) &&
+          (previous->hasWeakODRLinkage() || previous->hasLinkOnceODRLinkage());
       if (previous && global.hasInitializer() && previous->hasInitializer() &&
-          (!global.isConstant() || MapValue(global.getInitializer(), constantNames,
+          ((!global.isConstant() && !sharedDefinition) || MapValue(global.getInitializer(), constantNames,
               RF_IgnoreMissingLocals, &constantTypes) != previous->getInitializer())) {
         errs() << "component unit duplicate state needs binding: " << global.getName() << '\n'; return nullptr;
       }
@@ -766,7 +769,8 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         global.setLinkage(global.hasInitializer() && global.isConstant()
           ? (global.getSection() == "license" ? GlobalValue::WeakODRLinkage
                                               : GlobalValue::LinkOnceODRLinkage)
-          : GlobalValue::ExternalLinkage);
+          : (global.hasInitializer() && (global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage())
+              ? GlobalValue::WeakODRLinkage : GlobalValue::ExternalLinkage));
     }
     if (verifyModule(*unit, &errs())) return nullptr;
     if (!result) result = std::move(unit);

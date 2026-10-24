@@ -198,7 +198,13 @@ public:
       // Mutable Linux state has users in other compilation units. Privatizing
       // it makes O2 fold reads to initial values and remove writes entirely.
       // This is an isolated measurement unit, not the whole kernel's users.
-      copy->setLinkage(GlobalValue::ExternalLinkage);
+      // These products split one linked source definition. Preserve that
+      // one-definition binding in LLVM linkage while keeping external users:
+      // mutable state must neither be privatized nor cloned at component link.
+      // Unresolved/replaceable definitions retain their ordinary linkage.
+      copy->setLinkage(g->hasUniqueInitializer() || g->hasWeakODRLinkage() ||
+          g->hasLinkOnceODRLinkage() ? GlobalValue::WeakODRLinkage :
+          GlobalValue::ExternalLinkage);
       // Declarations also carry source storage contracts (for example an
       // exposed per-CPU template). Keep them for the same remapping as data
       // initializers; copyAttributesFrom does not copy global metadata.
