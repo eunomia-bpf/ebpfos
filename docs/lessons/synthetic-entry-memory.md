@@ -57,7 +57,7 @@ byte-map caller, before body validation. Replacing the map with a local typed
 allocation cannot repair that real-object obligation. Compressed raw:
 `results/v-type-regression-causes-20261013/`; no production or verifier change.
 
-The source body and its input authority are separate parts of the checked program. A fake entry can hide source-valid memory facts or supply private storage that the real caller does not use. An outer allocation also cannot establish the authority of a loaded nested pointer.
+The source body and its input authority are separate parts of the checked program. A fake entry can hide source-valid memory facts or supply private storage that the real caller does not use. An outer allocation also cannot establish the authority of a loaded nested pointer. The [RT original-C file-state batch](../../experiments/rt-live/owned-file-source-batches-20261021/analysis.md) restores declared input layouts, yet independent `simple_open` validation still loads `inode.i_private` from bounded memory as a scalar and refuses its typed `file.private_data` store after 26 instructions. Matching source layout supplies no stored-pointer capability; the runtime preserves this refusal in both complete and partial publication requests.
 
 The [October18 published-interface replay/CSVs](../../experiments/wk-whole-kernel/published-contract-replay/analysis.md)
 keeps each final source body unchanged across two modes of the same driver.
