@@ -17,7 +17,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from runtime.imports import records,REGISTRATIONS,ordinary_call_abi,prepare_imports
+from runtime.imports import records,REGISTRATIONS,ordinary_call_abi,prepare_imports,call_abi_detail
 
 
 def read(path):
@@ -52,10 +52,7 @@ def classify(rows,prototypes,catalog,native_symbols):
         signature=proto.get('abi_signature','-')
         detail=reason
         if reason=='native_abi_adapter_required':
-            if '0'in proto.get('arg_type_ids','').split(','):detail='variadic'
-            elif '('in signature and len(signature.split('(',1)[1].rstrip(')').split(','))>5:
-                detail='argument_register_overflow'
-            else:detail='record_or_other_abi'
+            detail=call_abi_detail(proto)
         result.append(dict(id=row['id'],commit=row.get('version',''),function=row['function'],
             missing_symbol=name,classification=reason,abi_signature=signature,abi_detail=detail,
             diagnostic=row.get('direct_verdict',row.get('verdict',{}))['verifier_message']))

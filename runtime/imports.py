@@ -115,6 +115,16 @@ def ordinary_call_abi(row):
  args=match[2].split(', ')if match[2]else[]
  return len(args)<=5 and all(v in {'ptr','i1','i8','i16','i32','i64'}for v in args)
 
+def call_abi_detail(row):
+ """Classify the actual native prototype, including unsupported C values."""
+ if row.get('status')not in {'abi_shape','unsupported_abi'}:return None
+ if ordinary_call_abi(row):return 'ordinary'
+ if '0'in row.get('arg_type_ids','').split(','):return 'variadic'
+ signature=row.get('abi_signature','')
+ if '('in signature and len(signature.split('(',1)[1].rstrip(')').split(','))>5:
+  return 'argument_register_overflow'
+ return 'record_or_other_abi'
+
 def probe_call_abis(probe,image,names,receipt):
  command=[str(probe),str(image),*sorted(names)]
  result=subprocess.run(command,capture_output=True,text=True)

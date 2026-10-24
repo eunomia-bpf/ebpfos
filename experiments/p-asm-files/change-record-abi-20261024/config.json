@@ -1,0 +1,14 @@
+{
+  "raw": "results/p-change-records-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "classification": "results/p-change-strings-20261024/remaining/classification.json.gz",
+  "tool": "python3 -m runtime.native_abi --classification CLASSIFICATION --objects RECEIPTS --function-probe PROBE",
+  "abi_class": "record_or_other_abi",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "native_registry": "results/p-change-records-20261024/full-export/native-set.def",
+  "image_sha256": "1ad13454ec3f5ce03e73c1bf01959d83b055aca5970363fa807ccad4d5db3f08",
+  "compiler": "retained LLVM18.1.3 ELF;-mcpu=v4;compiler-tools.tar.gz",
+  "scope": "100 stable fixes;156 source cuts;paired same compiler and final image",
+  "scratch": "/var/tmp/ebpfos-p/change-records-20261024",
+  "scratch_cap_bytes": 42949672960
+}

@@ -7,6 +7,35 @@ from collections import defaultdict
 from pathlib import Path
 
 
+def requested_functions(*, functions=None, classification=None, abi_detail=None):
+    """Select the largest ABI class from the shared binding classifier."""
+    if functions is not None:
+        return sorted(set(Path(functions).read_text().split())), None
+    data = Path(classification).read_bytes()
+    rows = json.loads(gzip.decompress(data) if str(classification).endswith('.gz') else data)
+    if not isinstance(rows, list):raise ValueError('binding classification must be an array')
+    rows = [row for row in rows if row['classification'] == 'native_abi_adapter_required']
+    if not rows:return [], None
+    if abi_detail is None:
+        from collections import Counter
+        counts = Counter(row['abi_detail'] for row in rows)
+        abi_detail = min(counts, key=lambda detail: (-counts[detail], detail))
+    return sorted({row['missing_symbol'] for row in rows if row['abi_detail'] == abi_detail}), abi_detail
+
+
+def referenced_functions(*, receipts, registry, catalog, image, probe, detail, out, run):
+    """Include later imports of the same ABI class, hidden by the first refusal."""
+    from runtime.imports import compiled_imports, probe_call_abis, call_abi_detail
+    symbols = run('native-abi-image-symbols', ['llvm-nm-18', '--defined-only',
+                  '--format=posix', image]).decode()
+    functions = {parts[0] for line in symbols.splitlines()
+                 if len(parts := line.split()) >= 2 and parts[1] in {'t','T','w','W'}}
+    wanted, _ = compiled_imports(receipts, Path(registry).read_text(),
+        Path(catalog).read_text(), out, functions)
+    prototypes = probe_call_abis(probe, image, wanted, out/'referenced-abis.json.gz') if wanted else {}
+    return sorted(name for name, row in prototypes.items() if call_abi_detail(row) == detail)
+
+
 def original_contracts(*, functions, catalog, image, registrar, work, run):
     """Select source contracts without reversing an existing ABI projection.
 
@@ -266,7 +295,15 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ['functions', 'catalog', 'registry', 'image', 'registrar', 'base',
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--functions', type=Path)
+    selection.add_argument('--classification', type=Path,
+                           help='shared binding classification; default to its largest ABI class')
+    parser.add_argument('--abi-detail', help='select this ABI detail instead of the largest class')
+    parser.add_argument('--objects', type=Path, action='append', default=[],
+                        help='retained object receipts; include later imports of the selected ABI class')
+    parser.add_argument('--function-probe', type=Path, help='shared BTF prototype reader for --objects')
+    for name in ['catalog', 'registry', 'image', 'registrar', 'base',
                  'source', 'work', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--replace', action='append', default=[],
@@ -284,13 +321,21 @@ def main():
             stderr=result.stderr.decode(errors='replace'))).encode()))
         result.check_returncode()
         return result.stdout
-    catalog, refusals = original_contracts(functions=args.functions.read_text().split(),
+    functions, detail = requested_functions(functions=args.functions,
+        classification=args.classification, abi_detail=args.abi_detail)
+    if args.objects:
+        if not args.function_probe or not detail:parser.error('--objects needs --classification and --function-probe')
+        functions = sorted(set(functions) | set(referenced_functions(receipts=args.objects,
+            registry=args.registry, catalog=args.catalog, image=args.image,
+            probe=args.function_probe, detail=detail, out=args.out, run=run)))
+    catalog, refusals = original_contracts(functions=functions,
         catalog=args.catalog, image=args.image, registrar=args.registrar, work=args.work, run=run)
     helper = Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
     registry, replacements = export_interfaces(catalog=catalog, registry=args.registry,
         base=args.base, source=args.source, work=args.work, out=args.out, helper=helper,
         replacements=args.replace, run=run)
-    result = dict(native_set=str(registry), replacements=replacements, refusals=refusals)
+    result = dict(native_set=str(registry), replacements=replacements, refusals=refusals,
+                  functions=functions, abi_detail=detail)
     (args.out/'selection.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
     print(json.dumps(result))
 

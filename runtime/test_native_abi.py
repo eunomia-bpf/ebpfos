@@ -1,10 +1,22 @@
 """Real ELF imports compose native C interfaces without losing old contracts."""
 import gzip,json,subprocess,tempfile,unittest
 from pathlib import Path
-from runtime.native_abi import export_interfaces,export_scalar_imports,original_contracts
+from runtime.native_abi import export_interfaces,export_scalar_imports,original_contracts,requested_functions
 
 
 class NativeInterfaces(unittest.TestCase):
+ def test_classified_selection_counts_instances_and_keeps_missing_entries_separate(self):
+  with tempfile.TemporaryDirectory() as directory:
+   path=Path(directory)/'classes.json.gz'
+   rows=[dict(classification='native_abi_adapter_required',abi_detail=detail,missing_symbol=name)
+         for detail,name in [('record','value'),('record','value'),('record','pair'),('variadic','format')]]
+   rows += [dict(classification='native_symbol_absent',missing_symbol='missing')]*4
+   path.write_bytes(gzip.compress(json.dumps(rows).encode()))
+   self.assertEqual(requested_functions(classification=path),(['pair','value'],'record'))
+   self.assertEqual(requested_functions(classification=path,abi_detail='variadic'),(['format'],'variadic'))
+   names=Path(directory)/'names';names.write_text('second\nfirst\nsecond\n')
+   self.assertEqual(requested_functions(functions=names),(['first','second'],None))
+
  def test_original_contract_selection_preserves_flags_and_refuses_reverse_projection(self):
   with tempfile.TemporaryDirectory() as directory:
    root=Path(directory);catalog=root/'catalog.def'
