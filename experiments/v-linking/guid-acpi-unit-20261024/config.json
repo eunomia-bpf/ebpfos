@@ -1,0 +1,41 @@
+{
+  "functions": [
+    "guid_parse"
+  ],
+  "translation_units": [
+    {
+      "translation_unit": "lib/uuid.c",
+      "before": "return __uuid_parse(uuid, u->b, guid_index);",
+      "after": "return __uuid_parse(uuid, u->b, guid_index) + {value};"
+    },
+    {
+      "translation_unit": "drivers/acpi/bus.c",
+      "edits": []
+    }
+  ],
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "guid",
+  "probe_source": "guid_probe.c",
+  "workload_source": "guid_workload.c",
+  "baseline_probe_defines": [
+    "RT_GUID_PUBLIC_BASELINE"
+  ],
+  "probe_symbols": {
+    "entry_address": "guid_parse",
+    "osc_address": "acpi_run_osc",
+    "handshake_address": "acpi_osc_handshake"
+  },
+  "build_refusals": true,
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-guid-unit-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native three-entry/two-source unit; full C ABI in prepared image; original baseline public entries only",
+  "scratch_cap_bytes": 40000000000
+}

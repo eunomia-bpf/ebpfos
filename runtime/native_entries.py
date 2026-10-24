@@ -6,6 +6,30 @@ import subprocess
 from pathlib import Path
 
 
+def source_entry_tool(work, helper, run):
+    """Use the reservation reader to retain original C ABIs before native IPO."""
+    work.mkdir(parents=True, exist_ok=True)
+    flags = shlex.split(subprocess.check_output(
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
+    tool = work/'reserve-entry-slots'
+    run('source-entry-abi-tool', ['clang++-18', '-O1', *flags, '-std=c++17',
+        '-fexceptions', helper/'reserve_entry_slots.cpp', '-o', tool])
+    return tool
+
+
+def compile_source_entries(command, names, tool, work, label, run, cwd):
+    """Keep the configured Clang frontend and optimize after taking addresses."""
+    work.mkdir(parents=True, exist_ok=True)
+    command = list(command)
+    target = command[command.index('-o')+1]
+    raw, prepared = work/'source.bc', work/'prepared.bc'
+    selected = work/'functions'; selected.write_text('\n'.join(names)+'\n')
+    command[command.index('-o')+1] = raw
+    run(label+'-frontend', [*command, '-emit-llvm', '-Xclang', '-disable-llvm-passes'], cwd=cwd)
+    run(label+'-source-abi', [tool, '--prepare-source', raw, selected, prepared], cwd=cwd)
+    run(label, ['opt-18', '-passes=default<O2>', prepared, '-o', target], cwd=cwd)
+
+
 def reservation_sources(functions, base, source, entry_report=None):
     from runtime.source_names import source_manifest
     names = [name.strip() for name in Path(functions).read_text().splitlines()

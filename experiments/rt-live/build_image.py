@@ -206,6 +206,14 @@ def main():
  # Do not replace them again with objects compiled against the source default.
  objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
  replacements=[];extras=[path.resolve() for path in a.native_object];builds=[]
+ source_entries={}
+ if entry_rows:
+  from runtime.native_entries import source_entry_tool,compile_source_entries
+  for row in entry_rows:
+   if not row.get('source_error'):
+    stem=str(source_member(row).with_suffix(''))
+    source_entries.setdefault(stem,[]).append(row['function'])
+  abi_tool=source_entry_tool(w/'source-entry-abi',ROOT/'tools/componentizer/native_set',run)
  for stem in sorted(objects):
   suffix=str(base/(stem+'.o'))
   count=sum(s.endswith(suffix)for s in members)
@@ -215,12 +223,19 @@ def main():
   args=support_command(base,source,original_source,stem,target)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
   completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
+  # Re-derive source entry ABIs on resume; an older optimized object may have
+  # already lost a formal, even though its entry-padding build succeeded.
+  if stem in source_entries:completed=False
   if refreshed and (refreshed['all_objects'] or stem in refreshed['units']):completed=False
-  if not a.resume or not completed:builds.append((label,args))
+  if not a.resume or not completed:builds.append((stem,label,args))
   if count or auxiliary:replacements.append(suffix+'='+str(target))
   else:extras.append(target)
  with ThreadPoolExecutor(max_workers=max(1,a.jobs)) as pool:
-  futures=[pool.submit(run,label,args,cwd=base) for label,args in builds]
+  def compile_native(stem,label,args):
+   if stem in source_entries:
+    return compile_source_entries(args,source_entries[stem],abi_tool,w/'source-entry-abi'/stem,label,run,base)
+   return run(label,args,cwd=base)
+  futures=[pool.submit(compile_native,stem,label,args) for stem,label,args in builds]
   for future in futures:future.result()
  # Helpers invoke sibling programs and include headers across componentizer
  # subdirectories. Preserve that relative tree,including dynamically selected

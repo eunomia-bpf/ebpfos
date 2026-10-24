@@ -54,9 +54,20 @@ def main(arguments=None):
     (probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\nccflags-y += '+' '.join(defines)+'\n')
     run('probe-module', ['make', '-s', '-C', source, 'O='+str(build), 'LLVM=-18',
         'PAHOLE='+str(a.pahole.resolve()), 'M='+str(probe), 'modules'])
+    baseline_probe = probe/'rt_unit_probe.ko'
+    if config.get('baseline_probe_defines'):
+        # An original private entry may use a specialized ABI. Its prepared
+        # image restores C; keep the separate original probe's calls explicit.
+        original_probe = w/'baseline-probe'; original_probe.mkdir()
+        (original_probe/'probe.c').write_bytes((probe/'probe.c').read_bytes())
+        extra = ['-D'+name for name in config['baseline_probe_defines']]
+        (original_probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\nccflags-y += '+' '.join(defines+extra)+'\n')
+        run('baseline-probe-module', ['make', '-s', '-C', source, 'O='+str(build), 'LLVM=-18',
+            'PAHOLE='+str(a.pahole.resolve()), 'M='+str(original_probe), 'modules'])
+        baseline_probe = original_probe/'rt_unit_probe.ko'
     run('workload', ['cc', '-static', '-O2', *defines, fixtures/config.get('workload_source', 'unit_workload.c'), '-o', w/'unit-workload',*config.get('workload_libraries',[])])
     from runtime.pipeline import guest
-    baseline_files = {'rt_unit_probe.ko': probe/'rt_unit_probe.ko',
+    baseline_files = {'rt_unit_probe.ko': baseline_probe,
                       'unit-workload': w/'unit-workload', 'unit-launch.sh': fixtures/'unit_workload.sh'}
     if config.get('probe_symbols'):
         (w/'probe-symbols').write_text(''.join(parameter+' '+symbol+'\n'

@@ -14,10 +14,38 @@
 #include "llvm/Transforms/Utils/FunctionComparator.h"
 #include <fstream>
 #include <set>
+#include "native_alias.h"
 using namespace llvm;
 int main(int argc,char **argv) {
+  if(argc==5 && StringRef(argv[1])=="--prepare-source") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if(!module){error.print(argv[0],errs());return 3;}
+    std::ifstream names(argv[3]);if(!names)return 2;
+    std::set<std::string> unique;SmallPtrSet<Function *,32> pinned;SmallVector<GlobalValue *,32> addresses;json::Array rows;std::string name;
+    while(names>>name){
+      if(!unique.insert(name).second)return 2;
+      auto *function=module->getFunction(name);
+      if(!function)if(auto *alias=module->getNamedAlias(name))function=ebpfos::native_set::nativeAliasTarget(*alias);
+      if(!function||function->isDeclaration()){
+        errs()<<"source entry needs its original definition: "<<name<<'\n';return 4;
+      }
+      if(pinned.insert(function).second)addresses.push_back(function);
+      rows.push_back(json::Object{{"function",name},{"parameters",int64_t(function->arg_size())},
+        {"private",function->hasLocalLinkage()}});
+    }
+    if(!names.eof()||addresses.empty())return 2;
+    // Like Linux's __used: retain the actual source function's address before
+    // IPO can specialize private formals or change its calling convention.
+    // Keep local linkage and allow inlining; unrelated same-named statics in
+    // other translation units must not become duplicate external definitions.
+    appendToCompilerUsed(*module,addresses);
+    if(verifyModule(*module,&errs()))return 4;
+    std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 5;WriteBitcodeToFile(*module,output);
+    outs()<<json::Value(json::Object{{"source_entries",std::move(rows)},{"pinned",int64_t(addresses.size())}})<<'\n';return 0;
+  }
   if(argc!=4 && !(argc==6 && StringRef(argv[3])=="--entry-report")) {
-    errs()<<"usage: reserve-entry-slots NATIVE_IR FUNCTIONS_FILE [--entry-report REPORT.json] OUTPUT_IR\n";return 2;
+    errs()<<"usage: reserve-entry-slots NATIVE_IR FUNCTIONS_FILE [--entry-report REPORT.json] OUTPUT_IR\n"
+             "       reserve-entry-slots --prepare-source SOURCE_IR FUNCTIONS_FILE OUTPUT_IR\n";return 2;
   }
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 3;}
@@ -50,7 +78,9 @@ int main(int argc,char **argv) {
   }
   unsigned conventions=0,callSites=0;std::set<Function *> changedBodies;
   for(const auto &name:unique) {
-    auto *function=module->getFunction(name);json::Object row{{"function",name}};
+    auto *function=module->getFunction(name);
+    if(!function)function=ebpfos::native_set::materializeNativeAlias(*module,name);
+    json::Object row{{"function",name}};
     if(!function){row["status"]="native_symbol_absent";rows.push_back(std::move(row));continue;}
     auto attributes=function->getAttributes();
     auto text=[](Attribute attribute){return attribute.isStringAttribute()?attribute.getValueAsString().str():std::string();};

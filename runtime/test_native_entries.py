@@ -11,6 +11,93 @@ from runtime.native_entries import aggregate_members, source_member, reserve_arc
 
 
 class EntryArchives(unittest.TestCase):
+    def test_source_addresses_retain_private_formals_before_optimization(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'source.c').write_text('static __attribute__((noinline)) int private(int x,int revision){return x+revision;}int first(int x){return private(x,1);}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-c',root/'source.c','-o',root/'old.bc')
+            old=run('llvm-dis-18',root/'old.bc','-o','-').stdout.decode()
+            self.assertIn('fastcc',next(line for line in old.splitlines() if line.startswith('define internal')))
+            (root/'functions').write_text('private\n')
+            run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'source.c','-o',root/'raw.bc')
+            q=run(tool,'--prepare-source',root/'raw.bc',root/'functions',root/'prepared.bc')
+            self.assertEqual(json.loads(q.stdout)['source_entries'],[dict(function='private',parameters=2,private=True)])
+            run('opt-18','-passes=default<O2>',root/'prepared.bc','-o',root/'optimized.bc')
+            ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode()
+            line=next(line for line in ir.splitlines() if line.startswith('define internal'))
+            self.assertNotIn('fastcc',line);self.assertIn('i32 noundef %1',line)
+            run(tool,root/'optimized.bc',root/'functions',root/'reserved.bc')
+            (root/'main.c').write_text('extern void **ebpfos_native_entry_functions;int first(int);int main(void){int(*f)(int,int)=ebpfos_native_entry_functions[0];return first(3)!=4||f(3,7)!=10;}')
+            run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
+
+    def test_source_entry_pin_does_not_externalize_equal_static_names(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('private\n');modules=[]
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            for number in [1,2]:
+                source=root/(str(number)+'.c');source.write_text('static int private(int x,int revision){return x+revision;}int first'+str(number)+'(int x){return private(x,'+str(number)+');}')
+                raw=source.with_suffix('.bc');prepared=source.with_suffix('.prepared.bc')
+                run('clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes','-c',source,'-o',raw)
+                run(tool,'--prepare-source',raw,root/'functions',prepared);modules.append(prepared)
+            run('llvm-link-18',*modules,'-o',root/'linked.bc');run('opt-18','-passes=default<O2>',root/'linked.bc','-o',root/'optimized.bc')
+            ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode()
+            functions=[line for line in ir.splitlines() if line.startswith('define internal')]
+            self.assertEqual(len(functions),2);self.assertTrue(all('fastcc' not in line for line in functions))
+            (root/'main.c').write_text('int first1(int),first2(int);int main(void){return first1(7)!=8||first2(7)!=9;}')
+            run('clang-18',root/'optimized.bc',root/'main.c','-o',root/'check');run(root/'check')
+
+    def test_source_entry_pin_keeps_variadic_source_type(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('private\n')
+            (root/'source.c').write_text('#include <stdarg.h>\nstatic int private(int n,...){va_list args;va_start(args,n);int value=va_arg(args,int);va_end(args);return n+value;}int first(int x){return private(x,7);}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'source.c','-o',root/'raw.bc')
+            run(tool,'--prepare-source',root/'raw.bc',root/'functions',root/'prepared.bc')
+            run('opt-18','-passes=default<O2>',root/'prepared.bc','-o',root/'optimized.bc')
+            ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode()
+            line=next(line for line in ir.splitlines() if line.startswith('define internal'))
+            self.assertIn('...',line);self.assertNotIn('fastcc',line)
+            (root/'main.c').write_text('int first(int);int main(void){return first(2)!=9;}')
+            run('clang-18',root/'optimized.bc',root/'main.c','-o',root/'check');run(root/'check')
+
+    def test_retained_c_alias_is_reserved_at_its_original_body(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('public_alias\n')
+            (root/'source.c').write_text('static int private(int x,int revision){return x+revision;}extern typeof(private) public_alias __attribute__((alias("private")));int first(int x){return private(x,1);}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'source.c','-o',root/'raw.bc')
+            run(tool,'--prepare-source',root/'raw.bc',root/'functions',root/'prepared.bc')
+            run('opt-18','-passes=default<O2>',root/'prepared.bc','-o',root/'optimized.bc')
+            ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode();self.assertIn('@public_alias =',ir)
+            receipt=json.loads(run(tool,root/'optimized.bc',root/'functions',root/'reserved.bc').stdout)
+            self.assertEqual(receipt['reserved'],1);self.assertEqual(receipt['functions'][0]['status'],'reserved')
+            (root/'main.c').write_text('extern void **ebpfos_native_entry_functions;int public_alias(int,int),first(int);int main(void){int(*f)(int,int)=ebpfos_native_entry_functions[0];return f!=public_alias||f(3,7)!=10||first(3)!=4;}')
+            run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
+
+    def test_source_entry_pin_preserves_an_explicit_calling_convention(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('private\n')
+            (root/'source.c').write_text('static __attribute__((preserve_most,noinline)) int private(int x,int revision){return x+revision;}int first(int x){return private(x,7);}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'source.c','-o',root/'raw.bc')
+            run(tool,'--prepare-source',root/'raw.bc',root/'functions',root/'prepared.bc')
+            run('opt-18','-passes=default<O2>',root/'prepared.bc','-o',root/'optimized.bc')
+            ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode()
+            line=next(line for line in ir.splitlines() if line.startswith('define internal'))
+            self.assertIn('preserve_mostcc',line);self.assertIn('i32 noundef %1',line)
+            (root/'main.c').write_text('int first(int);int main(void){return first(2)!=9;}')
+            run('clang-18',root/'optimized.bc',root/'main.c','-o',root/'check');run(root/'check')
     def test_report_includes_secondary_sites_and_keeps_explicit_reservations(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

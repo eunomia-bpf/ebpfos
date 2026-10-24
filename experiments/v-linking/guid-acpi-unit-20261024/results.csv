@@ -1,0 +1,45 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 3-entry cut
+native_originals_relinked,3,functions,"acpi_osc_handshake, acpi_run_osc, guid_parse; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,guid_parse source expressions; every containing entry rebuilt automatically
+inline_caller_checks,368,calls,public acpi_run_osc and full-C-ABI private acpi_osc_handshake execute changed parser through their own generation
+original_baseline_entries,2,entries,only public original C ABIs; original private handshake is specialized; all three entries tested in prepared-image generation0
+translation_units_per_generation,2,translation units,lib/uuid.c and drivers/acpi/bus.c; complete computed source unit
+native_build_refusals,2,refusals,omitted translation unit and duplicate translation unit; no module or manifest published
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,360,entries,direct JMP targets and exact original restorations
+behavior_cases,552,cases,"independent GUID bytes, unchanged UUID parser and both ACPI inline callers oracle covers all original entries and all generations"
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,284376.0,ns,3 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,124818.0,ns,same 3 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,259415.0,ns,same 3 Linux entries; alternating control order
+guid_parse_call_p50_generation_0,128.77047729492188,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+guid_parse_call_p50_generation_1,128.93153381347656,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+guid_parse_call_p50_generation_2,128.29035186767578,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+guid_parse_call_p50_generation_3,128.1385955810547,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+guid_parse_call_p50_generation_4,128.75918579101562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+guid_parse_call_p50_generation_5,128.24388122558594,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+guid_parse_unmodified_native_reference,119.62308502197266,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cumulative_source_unit_originals_executed,20,functions,17 preceding distinct originals plus guid_parse and both original ACPI inline callers
+source_units_prepared,14918,functions,prior canonical20965 inventory; preparation only
+source_entry_addresses_retained,5,functions,three selected entries plus two original helper aliases; source frontend before optimization
+private_original_retained_parameters,4,parameters,original acpi_osc_handshake physical fastcc ABI; separate original probe omits that private call
+private_prepared_parameters,5,parameters,source C ABI retained before optimization; final DWARF revision argument in RDX
+private_probe_revision,1,revision,original source caller context; absent-method and input-validation paths only
+generation_local_caller_references,10,callsites,both ACPI module bodies bind own-generation GUID root across five source versions
+host_controls,129,tests,five new source-retention/alias controls over124 preceding tests
+prior_linux_metrics_unchanged,296,metrics,thirteen retained reports; parser replay only
+stock_module_exports_preserved,4447,symbols,stock Module.symvers contained in rebuilt image exports
+image_module_exports,4450,symbols,adds GUID index and two original private helper aliases
+protected_changed_function_admissions,0,functions,global trusted-native comparison; no verifier/effects/process fault guarantee
+prior_large_fixture_transaction_functions,20965,functions,prior separate KVM: native fixture; one entry journal
+prior_large_fixture_retirement_p50,90645195,ns,prior separate KVM: native ioctl elapsed when used; RCU and stack checks included
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,prior separate KVM: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,prior separate KVM: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_call_p50_generation_0,16.66402467654424,ns/call,prior separate KVM: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_3,21.933650950989744,ns/call,prior separate KVM: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_4,21.78189802945385,ns/call,prior separate KVM: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_5,22.099650272776056,ns/call,prior separate KVM: amortized batch mean; indirect caller loop included
