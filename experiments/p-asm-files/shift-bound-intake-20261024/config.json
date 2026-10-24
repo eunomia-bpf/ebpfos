@@ -1,0 +1,17 @@
+{
+  "raw": "results/p-checked-history-20261024",
+  "compile_mode": "auto",
+  "source_intake": "--extract-source-ir",
+  "whole_image_denominator": 20965,
+  "stable_pair": {
+    "function": "tty_termios_encode_baud_rate",
+    "upstream": "fada18c48d774b9e837928ecdce6a5d5fdd11ee7",
+    "stable": "49c90d012ab47625e0b41a1d8d49b3ce1ca8a5a7",
+    "before": "remove only CIBAUD clearing from the current source"
+  },
+  "history_commits": [
+    "30493cc9dddb68066dcc4878015660fdaa8e0965",
+    "3f3295709edea6268ff1609855f498035286af73"
+  ],
+  "fixture_tool": "tools/componentizer/test_shift_threshold_bounds.py"
+}

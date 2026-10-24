@@ -1,0 +1,30 @@
+kind,item,before,after,note
+whole_image,new_verified_original_names,0,0,"20,965 original-name denominator; no full recount"
+whole_image,new_bound_original_names,0,0,Two TTY entry objects prepared; no selected-process activation
+scope,historical_entry_check_names,709,709,Historical class not replayed: older P scratch-backed raw paths are absent
+scope,historical_int_sqrt_versions,2,2,Real upstream algorithm changes; these are not additional stable-fix commits
+scope,WK_stable_fix_source_pairs,1,1,TTY input-speed encoding; before reverses only CIBAUD clearing
+compiler,shift_threshold_positive_controls,,19,"Header, shifted-value latch and rotated incoming-value tests; widths 8 and 64"
+compiler,unsafe_patterns_refused,,4,"Signed comparisons, arithmetic shifts, zero shifts and non-strict zero threshold"
+compiler,host_return_effect_pairs,,852454,Final exhaustive run; zero-valued final iterations increment the result
+compiler,legacy_halving_controls,,8,80 matching host boundary results
+source_pipeline,host_tests_passed,,29,"IR grouping, compressed source, missing definitions/artifacts, source modes and retry selection"
+KVM_fixture,successful_complete_loads,1,1,"Before and after source-bound exposure; L1-enabled Linux 7.1.8, unchanged verifier limits"
+KVM_fixture,native_BPF_return_and_state_pairs,196608,196608,Native userspace C oracle in KVM; not original Linux int_sqrt execution
+KVM_fixture,mismatches,0,0,All mode/input/limit/result fields compared
+historical_int_sqrt,static_iterator_initialization_calls_2013,1,1,New proof also recovers the two-bit-shift bound
+historical_int_sqrt,static_iterator_initialization_calls_2018,7,2,Four iterator cells become two; no source-completion cap
+historical_int_sqrt,complete_baseline_loads_admitted,0,,"Both original lowerings reject after 1,000,001 processed instructions"
+historical_int_sqrt,checked_recompiles_after_real_refusal,,2,Actual auto retries compiled; final checked verdicts interrupted and unmeasured
+historical_int_sqrt,revised_complete_load_verdicts,,unmeasured,The mixed candidate batch was interrupted; no admission inferred
+TTY_before,complete_load_admitted,,1,Full translation-unit source through --extract-source-ir
+TTY_before,load_instructions,,149,Direct mode; original source proof first
+TTY_before,checked_retry,,0,No fallback checks needed
+TTY_fixed,complete_load_admitted,,1,Full translation-unit source through --extract-source-ir
+TTY_fixed,load_instructions,,149,Direct mode; original source proof first
+TTY_fixed,checked_retry,,0,No fallback checks needed
+TTY_before,entry_status,,emitted,Matching-image tool rebuild repaired missing scratch dependencies
+TTY_fixed,entry_status,,emitted,Matching-image tool rebuild repaired missing scratch dependencies
+cost,inserted_check_per_call_nanoseconds,,not_measured,The real stable-fix pair admits directly; no original-body timing or fault rollback claim
+identity,compiler,,LLVM 18.1.3,C++ compiler pass and normal BPF backend; no project verifier
+identity,guest,,L1-enabled Linux 7.1.8,No upstream-stock-kernel or new verifier-semantics claim

@@ -36,6 +36,9 @@ def prepare_sources(args,rows):
     per-root compilation still checks every import against the image BTF.
     Bitcode manifests keep their existing behavior.
     """
+    if getattr(args,'extract_source_ir',False):
+        from runtime.source_ir import extract_sources
+        rows=extract_sources(args,rows)
     from tools.componentizer.native_set.compile_original_unit import preserve_source
     groups={};scopes=args.source_scopes.resolve()if args.source_scopes else None
     for row in rows:
@@ -401,6 +404,8 @@ def main():
                         help='Refresh saved source/include paths to this tree; keep the configured build headers')
     parser.add_argument('--source-plugin',type=Path,
                         help='native source-boundary plugin for configured C manifests')
+    parser.add_argument('--extract-source-ir',action='store_true',
+                        help='extract named functions from translation-unit bitcode with the shared source extractor before lowering; retain the input IR')
     parser.add_argument('--native-inline-ir',type=Path,
                         help='real retained inline definitions for both lowering and entry preparation')
     parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU callees and link current-image verified providers from this cut, then verify complete graphs')
