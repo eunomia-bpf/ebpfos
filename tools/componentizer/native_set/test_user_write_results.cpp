@@ -143,6 +143,59 @@ int main(int argc,char **argv) {
  for (StringRef variant:{"aggregate-ordinary","aggregate-nested","aggregate-select","aggregate-phi","aggregate-freeze","aggregate-disjoint","aggregate-overwrite"})projected(4,variant,true);
  for (StringRef variant:{"aggregate-escape","aggregate-wide-status","aggregate-pointer-status"})projected(4,variant,false);
  for (StringRef variant:{"ordinary","unbound-stack","nocheck","wrong-width","pointer-status","wide-status"}) projected(4,variant,false);
+ // Original inline-asm tuples may merge before either field is extracted.
+ // The status leaf remains a low-word scalar; the stack leaf retains its
+ // separate checked identity. Whole-tuple escapes still observe upper bits.
+ for (StringRef variant:{"phi","select","freeze","nested","escape","wide","pointer"}) {
+  Module module("raw-user-status-transport",context);
+  module.setDataLayout("e-m:e-p:64:64-i64:64-n8:16:32:64-S128");
+  auto *pointer=PointerType::get(context,0);
+  auto *tuple=StructType::get(context,{pointer,Type::getInt64Ty(context)});
+  auto *function=Function::Create(FunctionType::get(Type::getInt32Ty(context),
+      {pointer,Type::getInt32Ty(context)},false),GlobalValue::ExternalLinkage,"caller",module);
+  IRBuilder<> b(BasicBlock::Create(context,"entry",function));
+  auto *reg=MetadataAsValue::get(context,MDNode::get(context,MDString::get(context,"rsp")));
+  auto *read=Intrinsic::getDeclaration(&module,Intrinsic::read_register,{b.getInt64Ty()});
+  auto *write=Intrinsic::getDeclaration(&module,Intrinsic::write_register,{b.getInt64Ty()});
+  Value *stack=b.CreateCall(read,{reg});
+  auto *signature=FunctionType::get(tuple,{pointer,b.getInt32Ty(),b.getInt64Ty(),b.getInt64Ty()},false);
+  std::string assemblyText="call __put_user_";assemblyText.push_back('$');assemblyText+="{4:c}";
+  auto *assembly=InlineAsm::get(signature,assemblyText,
+      "={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}",true);
+  auto *call=b.CreateCall(assembly,{function->getArg(0),function->getArg(1),b.getInt64(4),stack});
+  Value *transport=call;
+  if (variant=="phi") {
+   auto *left=BasicBlock::Create(context,"left",function),*right=BasicBlock::Create(context,"right",function),*join=BasicBlock::Create(context,"join",function);
+   b.CreateCondBr(b.CreateICmpEQ(function->getArg(1),b.getInt32(0)),left,right);
+   b.SetInsertPoint(left);b.CreateBr(join);b.SetInsertPoint(right);b.CreateBr(join);b.SetInsertPoint(join);
+   auto *phi=b.CreatePHI(tuple,2);phi->addIncoming(call,left);phi->addIncoming(call,right);transport=phi;
+  }
+  if (variant=="select") {
+   Value *other=b.CreateInsertValue(PoisonValue::get(tuple),ConstantPointerNull::get(pointer),0);
+   other=b.CreateInsertValue(other,stack,1);
+   transport=b.CreateSelect(b.CreateICmpEQ(function->getArg(1),b.getInt32(0)),transport,other);
+  }
+  if (variant=="freeze")transport=b.CreateFreeze(transport);
+  if (variant=="nested") {
+   auto *outer=StructType::get(context,{b.getInt64Ty(),tuple});
+   transport=b.CreateExtractValue(b.CreateInsertValue(PoisonValue::get(outer),transport,1),1);
+  }
+  if (variant=="escape")b.CreateStore(transport,b.CreateAlloca(tuple));
+  Value *status=b.CreateExtractValue(transport,0),*sp=b.CreateExtractValue(transport,1);
+  b.CreateCall(write,{reg,sp});Value *integer=b.CreatePtrToInt(status,b.getInt64Ty());
+  if (variant=="wide")b.CreateICmpEQ(integer,b.getInt64(1ull<<40));
+  if (variant=="pointer")b.CreateLoad(b.getInt32Ty(),status);
+  b.CreateRet(b.CreateTrunc(integer,b.getInt32Ty()));
+  List list;list.sources["ebpfos_native_put_user_4"]="ebpfos_native_put_user_4";
+  unsigned bound=bindUserWriteResults(module,list);
+  bool expected=variant!="escape"&&variant!="wide"&&variant!="pointer";
+  if (bool(bound)!=expected||verifyModule(module,&errs())) {
+   errs()<<"raw tuple control failed: "<<variant<<" bound="<<bound<<"\n";std::abort();
+  }
+  if (expected)for (auto &i:instructions(function))
+   if (auto *c=dyn_cast<CallInst>(&i))assert(c->getIntrinsicID()!=Intrinsic::write_register);
+  ++controls;
+ }
  // One optional executable family diagnostic. Upper status bits vary while
  // the source only observes its defined low word through nested SSA tuples.
  // These host callees model the register/C surfaces, not Linux native bodies.

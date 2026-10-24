@@ -12,7 +12,7 @@
 namespace ebpfos::native_set {
 // The register macro exposes a C int through a tied pointer constraint.
 // Accept only observations of those defined low 32 bits, including SSA joins.
-inline bool status32Consumers(llvm::Value &status) {
+inline bool status32Consumers(llvm::Value &status,std::vector<unsigned> initialPath={}) {
  using namespace llvm;
  SmallPtrSet<Value *,16> visited;
  std::function<bool(Value *)> integerUses=[&](Value *value) {
@@ -85,16 +85,13 @@ inline bool status32Consumers(llvm::Value &status) {
   }
   return true;
  };
- return uses(&status,{});
+ return uses(&status,std::move(initialPath));
 }
 inline bool registerStatus32(llvm::CallInst &call) {
- using namespace llvm;
- for (User *use:call.users()) {
-  auto *field=dyn_cast<ExtractValueInst>(use);
-  if (!field || field->getNumIndices()!=1 || field->getIndices()[0]>1) return false;
-  if (field->getIndices()[0]==0 && !status32Consumers(*field)) return false;
- }
- return true;
+ // A raw macro result can pass through tuple PHIs/selects before extraction.
+ // Track just its status field through the same checked SSA transport used
+ // for projected calls. The stack field keeps its independent identity proof.
+ return status32Consumers(call,{0});
 }
 inline unsigned bindUserReadResults(llvm::Module &module,const List &list) {
  using namespace llvm;
