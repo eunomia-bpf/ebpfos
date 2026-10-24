@@ -15,6 +15,7 @@ class RtTaskLinkService {
  rt_task_view_owner owner=RT_TASK_VIEW_OWNER_INITIALIZER;RtLinkWorkload workload;
  std::vector<Saved> history;RtObserver observer;bool observing=false;unsigned serial=0;
  std::ofstream journal,selection_times;
+ const bool revocable = getenv("RT_TASK_REVOCABLE") && std::string(getenv("RT_TASK_REVOCABLE"))=="1";
  unsigned version(size_t position)const{
   unsigned value=0;for(size_t i=0;i<=position;++i)
    value+=candidates[i].native_id==candidates[position].native_id;
@@ -50,7 +51,7 @@ class RtTaskLinkService {
   }
   auto candidate=rt_function_candidate(*row,native,LoadContext::syscall,output+"/candidate"+std::to_string(++serial));
   if(candidate.result){int rc=candidate.result;bool failed=candidate.program.rc;close(candidate.program);return refused(failed?rt_candidate_load_reason(rc):"entry_check","program_load",rc);}
-  rt_task_request r{};r.operation=1;r.count=1;r.generation=serial;r.sources[0]={unsigned(candidate.program.fd),unsigned(candidate.native_id),unsigned(candidate.compiled_id)};
+  rt_task_request r{};r.operation=revocable?4:1;r.count=1;r.generation=serial;r.sources[0]={unsigned(candidate.program.fd),unsigned(candidate.native_id),unsigned(candidate.compiled_id)};
   int fd=request_view(r,"prepare-"+name);if(fd<0){close(candidate.program);return refused(reason(fd),"cold_link",fd);}::close(fd);
   position=candidates.size();candidates.push_back(candidate);
   bpf_prog_info info{};unsigned bytes=sizeof(info);
@@ -60,7 +61,7 @@ class RtTaskLinkService {
  }
  int publish(const Selection &next,bpf_object *control){
   if(next.size()>RT_TASK_EXPORTS)return -E2BIG;
-  rt_task_request r{};r.operation=1;r.count=next.size();r.generation=++serial;unsigned slot=0;
+  rt_task_request r{};r.operation=revocable?4:1;r.count=next.size();r.generation=++serial;unsigned slot=0;
   for(auto &[name,index]:next){auto &c=candidates.at(index);r.sources[slot++]={unsigned(c.program.fd),unsigned(c.native_id),unsigned(c.compiled_id)};}
   int fd=next.empty()?-1:request_view(r,"compose");if(!next.empty()&&fd<0)return fd;
   // Arm the existing caller-owned journal before selection; a lost reply keeps

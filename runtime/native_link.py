@@ -19,7 +19,11 @@ def main(arguments=None):
     parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
     parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
     parser.add_argument('--rounds', type=int, default=4)
+    parser.add_argument('--mode', choices=['protected','native-comparison'], default='protected',
+                        help='native-comparison is a trusted-code diagnostic; native bodies have no changed-function verifier guarantee')
     args = parser.parse_args(arguments)
+    if args.mode == 'protected':
+        parser.error('native replacement bodies have no verifier proof; use verified process binding, or --mode native-comparison for diagnostics')
     if args.rounds < 1:
         parser.error('positive switch rounds required')
     args.work.mkdir(parents=True, exist_ok=True)
@@ -75,7 +79,7 @@ def main(arguments=None):
     if rc:
         raise RuntimeError('native link controller failed: '+str(rc)+'; retain raw output')
     print(json.dumps(dict(native_functions=len(rows), switch_rounds=args.rounds,
-                          trust='trusted native modules and image code' if args.generations or args.initial_module else 'image-resident native code', admission_required=False)))
+                          mode=args.mode, changed_function_verification=False, trust='trusted native modules and image code' if args.generations or args.initial_module else 'image-resident native code', admission_required=False)))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,80 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; whole-image relinkability remains unmeasured
+whole_image_relinkable,,functions,unchanged code remains trusted native; no whole-image execution claim
+revocable_Linux_entries,1,functions,one actual syscall entry; directly verified diagnostic replacement
+stock_verified_replacement_versions,3,versions,constant-return body; explicit revocation body; synchronous callback body
+compiler_inserted_guard_versions,0,versions,fault operation called explicitly in this diagnostic; compiler integration pending
+source_effect_admission,0,guarantees,shared U effects tool owns analysis; not a full changed-code admission here
+selected_revocable_calls,1500001,calls,successful changed calls plus one fault; no invocation policy on success
+unselected_native_calls,100000000,calls,separate RT process overlaps changed execution and fault interval
+benchmark_calls,109000000,calls,all actual batch calls; excludes four fault/refusal calls
+automatic_task_revocations,1,operations,unprivileged child returns ERANGE; next syscall uses native original without a control request
+ordinary_view_revocation_refusals,2,operations,EOPNOTSUPP propagated by diagnostic body; binding stays selected
+callback_graph_refusals,1,batches,complete revocable selection refuses before publication; ordinary callback binding executes
+retired_program_ids,2,programs,controller FDs close while faulted child retains a frame; IDs disappear after return and grace/stack audit
+post_join_lifetime_polls,42,polls,bounded cold read; no forced reference drop
+held_module_probe_after_begin,7347750,ns,probe during the native helper uninterruptible 1500ms hold
+held_module_unload_errno,-11,errno,real EWOULDBLOCK within faulted invocation after controller retirement
+module_unload_attempts,2,attempts,all attempts retained; final ordinary delete_module succeeds
+shared_write_undo,0,guarantees,binding revocation does not undo shared writes already performed
+call_median_native_separate,52.95185,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_native_separate,15,batches,actual retained batch timings
+call_median_native_before,59.6917,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_native_before,15,batches,actual retained batch timings
+call_median_changed,55.88883,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_changed,15,batches,actual retained batch timings
+call_median_native_during,53.03596,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_native_during,15,batches,actual retained batch timings
+call_median_native_after,53.19816,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_native_after,15,batches,actual retained batch timings
+call_median_unselected_peer,53.2543835,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_unselected_peer,100,batches,actual retained batch timings
+call_median_ordinary_callback,68.24739,ns/call,median of batch syscall+loop means; no per-call observer
+call_batches_ordinary_callback,15,batches,actual retained batch timings
+native_regression_canonical_image_functions,20965,functions,separate native-comparison fixture: fixed canonical image; previous source-unit report
+native_regression_source_units_prepared,14918,functions,separate native-comparison fixture: preparation only; not runtime relinkability
+native_regression_whole_image_relinkable,,functions,separate native-comparison fixture: unmeasured; fixture functions excluded
+native_regression_transaction_functions,1024,functions,separate native-comparison fixture: native fixture; one entry journal
+native_regression_module_generations,8,generations,separate native-comparison fixture: ordinary finit_module; trusted native code
+native_regression_journal_generations,10,generations,separate native-comparison fixture: immutable logical IDs; initial two plus modules
+native_regression_module_unloads,8,modules,separate native-comparison fixture: delete_module succeeds only after retirement
+native_regression_pinned_unload_refusals,8,refusals,separate native-comparison fixture: prepared journal owns module references
+native_regression_active_retirement_refusal,1,refusals,separate native-comparison fixture: EBUSY; no code or journal change
+native_regression_sleeping_retirement_refusal,1,refusals,separate native-comparison fixture: stack refusal after RCU grace periods; held module frame
+native_regression_sleeping_retirement_errno,-98,errno,separate native-comparison fixture: specific retiring frame
+native_regression_retired_generation_refusals,8,refusals,separate native-comparison fixture: ESTALE after unload
+native_regression_invalid_module_final_member,1,refusals,separate native-comparison fixture: EPROTOTYPE; no ID consumed; no partial append
+native_regression_module_base_btf_refusal,1,refusals,separate native-comparison fixture: no ID consumed; no text or journal change
+native_regression_partial_module_unit_refusal,1,refusals,separate native-comparison fixture: no ID consumed; no text or journal change
+native_regression_retirement_attempts,8,attempts,separate native-comparison fixture: includes refused attempts; never hides retries
+native_regression_retirement_p50,103669716.5,ns,separate native-comparison fixture: native ioctl elapsed when used; RCU and stack checks included
+native_regression_entry_bytes_checked,121856,entries,separate native-comparison fixture: independently decoded JMP or exact original bytes
+native_regression_workload_receipts,23,receipts,separate native-comparison fixture: RT supervised processes; all errno zero
+native_regression_switch_samples_without_extra_stop_machine,48,transactions,separate native-comparison fixture: same 1024 entries; alternating control order
+native_regression_switch_p50_without_extra_stop_machine,1546814.0,ns,separate native-comparison fixture: kernel elapsed; includes text patch CPU synchronization
+native_regression_switch_p99_without_extra_stop_machine,2670928,ns,separate native-comparison fixture: kernel elapsed; includes text patch CPU synchronization
+native_regression_switch_samples_with_extra_stop_machine,48,transactions,separate native-comparison fixture: same 1024 entries; alternating control order
+native_regression_switch_p50_with_extra_stop_machine,3547478.0,ns,separate native-comparison fixture: kernel elapsed; includes text patch CPU synchronization
+native_regression_switch_p99_with_extra_stop_machine,13098297,ns,separate native-comparison fixture: kernel elapsed; includes text patch CPU synchronization
+native_regression_call_batches_generation_0,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_0,12.071531295776367,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_1,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_1,13.619949340820312,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_2,16,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_2,15.021957397460938,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_3,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_3,13.470046997070312,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_4,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_4,15.350410461425781,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_5,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_5,13.584835052490234,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_6,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_6,14.276910781860352,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_7,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_7,13.78646469116211,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_8,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_8,13.520956039428711,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_9,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_9,13.746200561523438,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included
+native_regression_call_batches_generation_10,32,batches,separate native-comparison fixture: 262144 calls per batch; no per-call observer
+native_regression_call_p50_generation_10,13.53581428527832,ns/call,separate native-comparison fixture: amortized batch mean; indirect caller loop included

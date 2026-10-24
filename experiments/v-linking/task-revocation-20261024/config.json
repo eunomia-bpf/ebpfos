@@ -1,0 +1,14 @@
+{
+  "entrypoint": "tools/rt.py check-task-revocation",
+  "scope": "verified diagnostic task views; not complete changed-code admission",
+  "sdk": "kernel",
+  "kernel_source": "/var/tmp/v-native-generations-20261024/source",
+  "kernel_build": "/var/tmp/v-native-generations-20261024/build",
+  "image": "/var/tmp/v-native-generations-20261024/build/arch/x86/boot/bzImage",
+  "libbpf": ".build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a",
+  "pahole": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "work": "/var/tmp/v-task-revoke-20261024/check11",
+  "out": "results/v-task-revocation-20261024/run11",
+  "bulk": "results/v-task-revocation-20261024/bulk",
+  "results_csv": "experiments/v-linking/task-revocation-20261024/results.csv"
+}

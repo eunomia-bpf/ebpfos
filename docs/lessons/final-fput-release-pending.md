@@ -69,3 +69,5 @@ resident program. The fixed pause-before-return differential observes zero
 wrong versions; layout rollback also reattaches within that same invocation.
 This changes link publication, not final file/program reclamation or verifier
 semantics. Raw counterexample and fixed runs are named in that analysis.
+
+The [revocable task views/CSV](../../experiments/v-linking/task-revocation-20261024/analysis.md) deliberately drops controller view/program descriptors while an unprivileged child has revoked its binding and is still inside the old BPF graph. File release alone cannot free that graph: revocable views queue the same RCU-tasks and reliable stack audit as entry journals. Retained program IDs and a real EWOULDBLOCK module unload are observed inside the faulted invocation; after it returns, both IDs become ENOENT and the module unloads. Callback-address graphs refuse this mode until a separate owner can hold their lifetime. This restores future task bindings; it does not undo already-performed shared writes.

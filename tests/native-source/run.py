@@ -28,7 +28,7 @@ def main():
  for value in config['values']:command+=['--source',w/('source'+str(value))/Path(config['translation_unit']).name]
  run('source-module',command)
  run('workload-build',['cc','-static','-O2',HERE/'workload.c','-o',w/'source-workload'])
- run('source-kvm',['python3',ROOT/'tools/rt.py','native-link','--manifest',w/'modules/functions.tsv',
+ run('source-kvm',['python3',ROOT/'tools/rt.py','native-link','--mode','native-comparison','--manifest',w/'modules/functions.tsv',
   '--initial-module',w/'modules/rt_source_versions.ko','--sdk',ROOT/'kernel',
   '--libbpf',ROOT/'.build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a',
   '--image',k/'build/arch/x86/boot/bzImage','--work',w/'run','--out',out/'run',
