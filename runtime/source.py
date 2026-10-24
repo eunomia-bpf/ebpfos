@@ -4,7 +4,7 @@
 All transformations, admission, entry preparation and switching use the existing
 compiler/runtime tools. This orchestrator never extracts a whole-image batch.
 """
-import argparse,csv,gzip,hashlib,importlib.util,json,os,shutil,subprocess,sys
+import argparse,copy,csv,gzip,hashlib,importlib.util,json,os,shutil,subprocess,sys
 from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
@@ -195,7 +195,8 @@ def compile_input(wk,args,row,source,digest):
     mode=getattr(args,'compile_mode',None)
     tools=args.compiler_tools.resolve()
     planned=checked_stages(wk.stages(tools,source,work),mode,row['function'])
-    if mode is not None:result.update(compile_mode=mode,checked_functions=[row['function']]if mode=='checked'else[])
+    if mode is not None:result.update(compile_mode='direct'if mode=='auto'else mode,
+        requested_compile_mode=mode,checked_functions=[row['function']]if mode=='checked'else[])
     units=getattr(wk,'NATIVE_UNITS',None)
     members=set(row.get('source_component_imports',[]))
     if members and not hasattr(units,'components'):
@@ -291,7 +292,31 @@ def verify(wk,args,rows):
             continue
         value=results[row['load_index']];verdict=dict(function=row['function'])
         wk.apply_verdict(verdict,value,value['verifier_log'],value['libbpf_log']);row['verdict']=verdict
-    return rows
+    return retry_checked(wk,args,rows)
+
+def retry_checked(wk,args,rows):
+    """One checked recompile after direct verifier rejection; retain both arms."""
+    if getattr(args,'compile_mode',None)!='auto':return rows
+    from runtime.source_checks import needs_checked_retry,retry_source
+    candidates=[row for row in rows if needs_checked_retry(row)]
+    if not candidates:return rows
+    packed(args.out/'direct-verified.json.gz',rows)
+    retry=copy.copy(args);retry.compile_mode='checked'
+    retry.work=args.work/'checked-retry';retry.out=args.out/'checked-retry'
+    retry.work.mkdir(parents=True,exist_ok=True);retry.out.mkdir(parents=True,exist_ok=True)
+    from runtime.source_completion import native_text_tool
+    retry.native_text_tool=native_text_tool(args.runtime_tools,args.work,args.out)
+    with ThreadPoolExecutor(max_workers=args.jobs)as pool:
+        compiled=list(pool.map(lambda row:compile_one(wk,retry,retry_source(row)),candidates))
+    packed(retry.out/'compiled.json.gz',compiled)
+    checked=verify(wk,retry,compiled)
+    originals={str(row['id']):row for row in candidates}
+    for row in checked:
+        row.update(checked_retry=True,requested_compile_mode='auto',
+                   direct_verdict=originals[str(row['id'])]['verdict'])
+    packed(retry.out/'verified.json.gz',checked)
+    replacements={str(row['id']):row for row in checked}
+    return [replacements.get(str(row['id']),row)for row in rows]
 
 def execute(receipt,command):
     command=list(map(str,command));p=subprocess.run(command,capture_output=True,cwd=ROOT)
@@ -388,8 +413,8 @@ def main():
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--memory-mib',type=int,default=4096)
     parser.add_argument('--bpf-cpu',default='v4')
-    parser.add_argument('--compile-mode',choices=['direct','checked'],default='direct',
-                        help='direct: source proofs without fallback checks (default); checked: existing NULL, bounds and loop checks in each requested function only; both require ordinary verifier admission')
+    parser.add_argument('--compile-mode',choices=['direct','checked','auto'],default='direct',
+                        help='direct: source proofs without fallback checks (default); checked: existing NULL, bounds and loop checks in each requested function only; auto: direct first, then one checked retry after verifier refusal; all require ordinary verifier admission')
     parser.add_argument('--sample-size',type=int,default=0,choices=range(0,17),
                         help='removable entry-count sample; per-call timing remains separate')
     parser.add_argument('--through',choices=['compile','verify','prepare','run'],default='run')

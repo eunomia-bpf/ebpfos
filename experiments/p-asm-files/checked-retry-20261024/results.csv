@@ -1,0 +1,16 @@
+case,version,metric,value,note
+host,,tests_passed,46,retry selection; source-only reconstruction; failed compile; same-name versions; both verdicts retained
+tty_termios_encode_baud_rate,fixed,compiled,1,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,fixed,direct_complete_load_admitted,1,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,fixed,checked_retry,0,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,fixed,inserted_fallback_checks,0,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,before,compiled,1,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,before,direct_complete_load_admitted,1,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,before,checked_retry,0,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+tty_termios_encode_baud_rate,before,inserted_fallback_checks,0,KVM; historical CIBAUD-clearing fix; before reverses only that statement
+scope,,real_stable_fixes,1,"WK retained trial, not the full planned 100-commit study"
+scope,,real_changed_function_names,1,
+scope,,whole_image_new_admitted_names,0,
+scope,,whole_image_new_in_place_names,0,
+scope,,checked_retry_KVM,not_exercised,both real versions admit directly; prior checked-body KVM controls are separate
+scope,,per_call_cost,not_measured,no fallback checks required; no runtime binding or effect-containment claim

@@ -134,3 +134,5 @@ The actual failed compile is retained;`_license` permits the layout-only ELF
 control. It creates no admission or kernel execution gain.
 
 The [October20 live catalogue control](../../experiments/rt-live/live-catalog-batches-20261020/analysis.md) repeats the `license` symbol/section collision before BPF assembly. Renaming only the fixture global to `_license` preserves GPL metadata. The failed build remains in `results/rt-live-catalog-batches-20261020-01/`; the later admitted wrong-prototype control is a separate attempt, rejected by the existing entry type check before publication.
+
+The October24 [checked-compile controls](../../experiments/p-asm-files/checked-compile-20261024/analysis.md) hit the same collision before a guest ran. Use `_license` for the C symbol and `license` for the section; retain the failed code-generation log under `results/p-checked-compile-20261024/scope-license-failure/`. The corrected fixture then reached the independently reported terminal-operation execution refusal.
