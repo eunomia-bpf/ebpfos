@@ -25,15 +25,35 @@ def main():
                         help='compare storage effects and helper returns while allowing integer entry return changes')
     parser.add_argument('--linux-primitives', action='store_true',
                         help='assume stock Linux lock, RCU read-side and file-reference primitive contracts')
-    parser.add_argument('--old', type=Path, action='append', required=True,
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--plan', type=Path,
+                        help='complete functions list and per-function old/new source IR; supports separate translation units')
+    inputs.add_argument('--old', type=Path, action='append',
                         help='source IR of a co-running version; repeat for every version')
-    for name in ['new', 'reader', 'out']:
+    parser.add_argument('--new', type=Path)
+    for name in ['reader', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
-    parser.add_argument('--function', action='append', required=True,
+    parser.add_argument('--function', action='append',
                         help='export being rebound; repeat for the complete proposed batch')
     parser.add_argument('--extensions', type=Path,
                         help='JSON mapping export names to declared existing-store range extensions')
     args = parser.parse_args()
+    if args.plan:
+        if args.new or args.function or args.extensions:
+            parser.error('--plan supplies its functions, sources and extensions')
+        from runtime.compatibility_batch import SourceBatches
+        batches = SourceBatches(args.reader, args.out, shared=args.shared_state,
+                                linux_primitives=args.linux_primitives)
+        data = args.plan.read_bytes()
+        if args.plan.suffix == '.gz':
+            data = gzip.decompress(data)
+        result = batches.check(json.loads(data), base=args.plan.resolve().parent)
+        print(json.dumps(dict(allowed=result['allowed'], functions=len(result['functions']), output=str(args.out))))
+        if not result['allowed']:
+            raise SystemExit(1)
+        return
+    if not args.new or not args.function:
+        parser.error('--old requires --new and --function')
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     outcomes = []
