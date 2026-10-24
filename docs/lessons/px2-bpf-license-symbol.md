@@ -15,6 +15,8 @@ The recorded failure or scope limit shows why a BPF section name can collide wit
 
 ## What happened
 
+The [October22 short-loop execution/CSV](../../experiments/p-asm-files/short-source-loops-20261022/analysis.md) also reconstructs a test wrapper without its GPL declaration and with the socket section after normal caller compilation. The corrected wrapper restores the existing syscall-program/GPL convention, using the distinct __fixture_license symbol; both original Linux functions then load and pass 8,192 separate native/eBPF KVM comparisons. The refused preliminary packages remain raw diagnostic evidence, not verifier-body regressions or completed comparisons.
+
 The [October 20 pointer-result fixture/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) repeats the duplicate `license` symbol before code generation. Naming the variable `fixture_license` preserves GPL metadata. The native oracle keeps its original section; a host LLVM tool selects the BPF syscall section only after ordinary linking, avoiding the earlier libc-section collision. The failed preparation remains in `results/p-pointer-results-20261020/fixture-license-failure.log`; it contributes no execution verdict.
 
 The [October 11 KOperation reader control/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)

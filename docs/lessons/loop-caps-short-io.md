@@ -61,6 +61,8 @@ The October14 [complete read-loop regression check/CSV](../../experiments/u-impo
 
 ## What happened
 
+The [October22 short-source-loop report/CSV](../../experiments/p-asm-files/short-source-loops-20261022/analysis.md) finds finite loops with 3–510 proved backedges left below an 8,192-backedge representation cutoff. Removing that selection cutoff reuses the existing LLVM ScalarEvolution bound and iterator lowering, preserving source exits and effects; unknown and zero-backedge loops remain unchanged. Twelve paired relinks gain two complete closures without losses, and 8,192 separate native/eBPF KVM comparisons of the original Linux functions match returns and all controlled bytes. Neither an object size nor a verifier budget supplies these loop bounds.
+
 The October13 [two-core bitmap check/CSV](../../experiments/u-imports/core-loop-progress-20261013.md)
 uses source progress together with a complete modular-state proof, rather
 than a chosen scan size. An odd w-bit counter repeats after2^w states;

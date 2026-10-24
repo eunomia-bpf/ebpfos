@@ -377,10 +377,11 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
         if(!loopBackedgeExit(*loop,functions.getResult<DominatorTreeAnalysis>(function)))continue;
         auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
         if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
-            maximum->getAPInt().ult(8192))continue;
+            maximum->getAPInt().isZero())continue;
         // The bound is a source ScalarEvolution proof. Representation choice
-        // changes neither that bound nor a verifier limit; short and unproved
-        // loops retain their existing representation.
+        // changes neither that bound nor a verifier limit. Branch-rich short
+        // loops also need explicit progress; zero-backedge and unproved loops
+        // retain their existing representation.
         plans.push_back({&function,loop->getHeader(),maximum->getAPInt().getActiveBits()});
       }
     }
