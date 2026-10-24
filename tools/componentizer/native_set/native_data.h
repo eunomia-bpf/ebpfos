@@ -6,8 +6,10 @@
 #include <llvm/IR/Module.h>
 #include <llvm/BinaryFormat/Dwarf.h>
 #include <llvm/ADT/SmallVector.h>
+#include <llvm/ADT/SmallString.h>
 #include <optional>
 #include <set>
+#include <map>
 #include <string>
 namespace ebpfos::native_set {
 inline llvm::DIGlobalVariable *nativeDataSource(llvm::GlobalVariable &global) {
@@ -46,6 +48,22 @@ inline std::optional<std::string> nativeDataType(llvm::DIType *source,llvm::Type
  if(!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
     record->getElements().empty() || (record->getFlags()&DINode::FlagVector))return {};
  auto bytes=layout.getTypeAllocSize(physical);if(bytes.isScalable() || record->getSizeInBits()!=bytes.getFixedValue()*8)return {};
+ if(record->getTag()==dwarf::DW_TAG_enumeration_type){
+  auto underlying=nativeDataType(record->getBaseType(),physical,layout,active);if(!underlying)return {};
+  std::map<std::string,std::string> constants;
+  for(auto *element:record->getElements()){
+   auto *value=dyn_cast<DIEnumerator>(element);if(!value || value->getName().empty())return {};
+   SmallString<40> number;value->getValue().toString(number,10,!value->isUnsigned());
+   std::string description=std::to_string(value->getValue().getBitWidth())+":"+
+    (value->isUnsigned()?"u":"s")+number.str().str();
+   if(!constants.emplace(value->getName().str(),description).second)return {};
+  }
+  auto named=[](StringRef name){return std::to_string(name.size())+":"+name.str();};
+  std::string result="e"+named(record->getName())+":"+
+   std::to_string(bool(record->getFlags()&DINode::FlagEnumClass))+"("+*underlying+"){";
+  for(auto &[name,value]:constants)result+=named(name)+"="+value+";";
+  return result+"}";
+ }
  if(record->getTag()==dwarf::DW_TAG_array_type){
   std::string result;
   for(auto *element:record->getElements()){

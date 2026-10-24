@@ -125,6 +125,71 @@ class NativeSource(unittest.TestCase):
         imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
         return source,native,imports
 
+    def enum_fixture(self):
+        source='enum mode { OFF=-1, HOLD=0, ON=1, ALSO_ON=1 }; static enum mode shared=HOLD; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(int x){shared=x;return shared+7;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_enum_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.enum_fixture()
+        q,ir=self.extract(source.replace('return shared+7;','return shared+8;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(1)!=9||read_shared()!=1)return 1;set_shared(-1);if(read_shared()!=-1)return 2;return entry(-1)!=6||version_0(0)!=8||read_shared()!=0;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_enum_import_allows_reordered_explicit_constants(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('OFF=-1, HOLD=0, ON=1, ALSO_ON=1','ALSO_ON=1, ON=1, HOLD=0, OFF=-1'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_enum_import_refuses_changed_values(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('ON=1,','ON=2,'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_renamed_constant(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('ALSO_ON','OTHER_ON'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_removed_constant(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace(', ALSO_ON=1',''),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_changed_tag(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('enum mode','enum different'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_changed_width(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('enum mode {','enum __attribute__((packed)) mode {'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_plain_integer_substitution(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('static enum mode shared','static int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_array_in_record_shares_original_storage(self):
+        source='enum mode { OFF=-1, ON=1 }; struct record { enum mode cells[2]; }; static struct record shared={{OFF,ON}}; void set_shared(int x){shared.cells[0]=x;} int read_shared(void){return shared.cells[1];} int entry(int x){shared.cells[1]=x;return shared.cells[0]+shared.cells[1]+7;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source.replace('+7;','+8;'),native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(0)!=7||read_shared()!=0)return 1;set_shared(1);return version_0(-1)!=8||read_shared()!=-1||entry(1)!=9;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_wide_enum_import_checks_untruncated_constants(self):
+        source,_,imports=self.enum_fixture();source=source.replace('ALSO_ON=1','HIGH=1099511627776ULL')
+        native=self.native_reference(source)
+        q,_=self.extract(source,native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('1099511627776ULL','1099511627777ULL'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
     def test_native_array_import_keeps_original_reads_and_writes(self):
         source,native,imports=self.array_fixture()
         q,ir=self.extract(source.replace('return shared[1][x];','return shared[1][x]+1;'),native=native,imports=imports)

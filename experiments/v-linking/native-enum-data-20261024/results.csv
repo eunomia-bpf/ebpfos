@@ -1,0 +1,40 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"proc_dostring; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,_proc_do_string source expressions; every containing entry rebuilt automatically
+inline_only_source_units_relinked,1,source units,original _proc_do_string has no emitted entry; containing proc_dostring switches automatically
+original_enum_state_checks,276,cases,real sysctl write modes and original enum observations; independent uname sees original stored hostname
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,736,cases,independent sysctl-string/shared-enum and uname oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,548131.0,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,507725.0,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,4081837.0,ns,same 1 Linux entries; alternating control order
+proc_dostring_call_p50_generation_0,15.179969787597656,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+proc_dostring_call_p50_generation_1,15.477157592773438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+proc_dostring_call_p50_generation_2,15.615310668945312,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+proc_dostring_call_p50_generation_3,15.176925659179688,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+proc_dostring_call_p50_generation_4,15.205459594726562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+proc_dostring_call_p50_generation_5,15.070640563964844,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+proc_dostring_unmodified_native_reference,16.462425231933594,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cumulative_source_unit_originals_executed,16,functions,15 previous distinct Linux originals plus proc_dostring; inline helper is not an extra original
+source_units_prepared,14918,functions,prior canonical20965 source-unit inventory; preparation only
+protected_changed_function_admissions,0,functions,trusted global native source versions; no verifier/effects/selected-process guarantee
+host_controls,117,tests,fresh compiler tools; 11 additional enum export/binding controls over106 preceding controls
+prior_linux_metrics_unchanged,255,metrics,"eleven retained Linux source-unit runs; report replay only, no duplicate execution credit"
+enum_object_size,4,bytes,original sysctl_writes_mode integer representation; exact signed type and named enumerators retained
+original_warning_once_per_boot,1,warnings,unchanged private helper keeps its original once state across all native generations
+stock_module_exports_preserved,4447,symbols,actual original Module.symvers is contained in new vmlinux.symvers
+image_module_exports,4449,symbols,adds only original enum and private helper aliases
+prior_large_fixture_transaction_functions,20965,functions,prior separate KVM run: native fixture; one entry journal
+prior_large_fixture_retirement_p50,90645195,ns,prior separate KVM run: native ioctl elapsed when used; RCU and stack checks included
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,prior separate KVM run: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,prior separate KVM run: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_call_p50_generation_0,16.66402467654424,ns/call,prior separate KVM run: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_3,21.933650950989744,ns/call,prior separate KVM run: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_4,21.78189802945385,ns/call,prior separate KVM run: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_5,22.099650272776056,ns/call,prior separate KVM run: amortized batch mean; indirect caller loop included

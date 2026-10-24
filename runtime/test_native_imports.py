@@ -37,6 +37,15 @@ class PublicExports(unittest.TestCase):
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)
         self.assertFalse((self.root/'wrapper.c').exists())
 
+    def test_private_enum_export_uses_original_allocation(self):
+        q=self.export('enum mode { OFF=-1, ON=1 };static enum mode shared=ON;void set(int x){shared=x;}int entry(void){return shared;}','',imports='shared\n')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'report.json').read_text())['imports'],[dict(variable='shared',alias='__ebpfos_native_import_shared')])
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('enum mode { OFF=-1, ON=1 };extern enum mode __ebpfos_native_import_shared;int entry(void);int main(void){if(entry()!=ON)return 1;__ebpfos_native_import_shared=OFF;return entry()!=OFF;}')
+        q=subprocess.run(['clang-18','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
+
     def test_external_declaration_cannot_supply_storage(self):
         q=self.export('extern int shared;int entry(void){return shared;}','shared\n')
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)

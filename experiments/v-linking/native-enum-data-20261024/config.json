@@ -1,0 +1,32 @@
+{
+  "functions": [
+    "_proc_do_string"
+  ],
+  "translation_unit": "kernel/sysctl.c",
+  "before": "\t\t*lenp = len;\n\t\t*ppos += len;\n\t}\n\treturn 0;\n}\n\nstatic void warn_sysctl_write",
+  "after": "\t\t*lenp = len;\n\t\t*ppos += len;\n\t\tif (len) buffer[0] += {value};\n\t}}\n\treturn 0;\n}}\n\nstatic void warn_sysctl_write",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "string",
+  "probe_source": "string_probe.c",
+  "workload_source": "string_workload.c",
+  "probe_symbols": {
+    "entry_address": "proc_dostring",
+    "state_address": "sysctl_writes_strict"
+  },
+  "linked_probe_symbols": {
+    "entry_address": "proc_dostring",
+    "state_address": "__ebpfos_native_import_sysctl_writes_strict"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-enum-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native comparison; original enum storage, native private helper and real sysctl string writes",
+  "scratch_cap_bytes": 40000000000
+}
