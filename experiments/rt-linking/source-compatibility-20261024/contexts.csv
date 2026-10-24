@@ -1,0 +1,11 @@
+context,required_binding,constraint,implemented
+syscall_or_synchronous_fault,executing address space text view,data stays shared,0
+kernel_thread_without_mm,baseline init_mm text,must leave a borrowed custom text view before executing worker code,0
+explicit_kthread_use_mm,explicitly attached address space text view,restore baseline on kthread_unuse_mm,0
+hard_interrupt_or_NMI,interrupted kernel text view,interrupt entry does not select a version by inspecting the target process,0
+inline_softirq,current executing address space text view,ksoftirqd instead uses its worker binding,0
+workqueue_or_ksoftirqd,worker baseline unless it explicitly attaches an mm,the submitting process does not implicitly select worker text,0
+synchronous_work_for_other_process,executor text view,a target PID or remote mm lookup does not select text,0
+fork_new_mm,inherit the parent text view,private page-table paths and code leases must be retained,0
+exec_new_mm,baseline text until explicitly bound,no inherited hidden per-call selection,0
+CLONE_VM_or_shared_mm_groups,one text binding for the whole shared mm,refuse requests for conflicting bindings within one address space,0
