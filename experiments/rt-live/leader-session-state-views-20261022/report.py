@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Check retained component versions through group joins and new sessions after executable replacement."""
+import argparse,csv,gzip,json,re,sys
+from collections import defaultdict,Counter
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.pipeline import check_plan
+p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-leader-session-state-views-20261022-01'));p.add_argument('--out',type=Path,default=Path(__file__).with_name('results.csv'));a=p.parse_args();r=a.raw;rows=[]
+def read(n):return gzip.decompress((r/n).read_bytes()).decode(errors='replace')
+def value(n):return json.loads(read(n))
+def table(n):return list(csv.DictReader(read(n).splitlines()))
+def add(k,v,u,n):rows.append((k,v,u,str(r/n)))
+root='explicit-groups/';check_plan(value(root+'plan.json.gz'),r/'explicit-groups')
+state={'__x64_sys_umask','__x64_sys_personality'};outputs={'__x64_sys_getresuid','__x64_sys_getresgid','__x64_sys_getgroups'};getters={'__x64_sys_getuid','__x64_sys_geteuid','__x64_sys_getgid','__x64_sys_getegid'};cpu={'__x64_sys_getcpu'};bundle=state|outputs|cpu;active=bundle|getters
+name=root+'compiled/session-0/commands.jsonl.gz';physical_commands=[json.loads(v)for v in read(name).splitlines()];assert len(physical_commands)==24 and all(v['errno']==0 for v in physical_commands)
+transition=physical_commands[7];assert transition['op']=='exec'and transition['children_drained']and transition['wait_status']==0
+commands=physical_commands[:7]+physical_commands[8:];assert len(commands)==23
+session_name=root+'compiled/sessions.csv.gz';assert read(session_name)==read(root+'native/sessions.csv.gz');assert table(session_name)==[dict(groups='2',sessions='2',checked_join_and_setsid='1',views_reselected='0',errors='0')]
+add('group_session_transition',2,'leaders_join_parent_group_then_create_distinct_sessions_without_new_view_selection',session_name)
+for index,wanted in [(0,bundle),(1,bundle),(5,bundle|cpu),(9,active),(15,set()),(16,active),(19,set()),(21,set()),(22,set())]:assert set(commands[index]['active'])==wanted;add('command_'+str(index+(1 if index>=7 else 0))+'_'+commands[index]['op'],len(wanted),'active_bindings',name)
+for index,functions in [(0,bundle),(1,bundle),(5,cpu),(9,getters)]:
+ assert not commands[index]['partial']and {v['function']for v in commands[index]['functions']}==functions
+ assert all(v['applied']and v['errno']==0 and v['stage']=='current_image_verified'for v in commands[index]['functions'])
+assert commands[9]['bindings']==commands[16]['bindings'];add('exact_binding_rollback',10,'same_candidates_and_versions',name)
+for v in commands[5]['bindings']:assert v['version']==(3 if v['function']in cpu else 2)
+spawn=commands[2];assert spawn['ready']and [v['history']for v in spawn['inherited_views']]==[1,2]
+for version,v in enumerate(spawn['inherited_views'],1):assert {x['function']for x in v['bindings']}==bundle and all(x['version']==version for x in v['bindings'])
+for index in [4,8,12]:assert commands[index]['running']and commands[index]['pid']==spawn['pid']
+for index in [3,6,7,10,11,13,17]:assert commands[index]['children_drained']and commands[index]['wait_status']==0
+assert commands[14]['children_drained']and commands[14]['wait_status']==0
+name=root+'compiled/first.csv.gz';assert read(name)==read(root+'native/probe.csv.gz');assert table(name)==[dict(cases='64',groups='2',shared_directory_description='1',resume_cookie_preserved='1',shared_filesystem_context='1',parent_state_preserved='1',errors='0')]
+workers={}
+for slot in range(2):
+ name=root+f'compiled/group-{slot}.csv.gz';assert read(name)==read(root+f'native/group-{slot}.csv.gz');fixed=table(name);assert len(fixed)==64
+ cpus=sorted({int(v['selected_CPU'])for v in fixed});assert len(cpus)==2
+ assert fixed==[dict(case=str(i),checks=str(57+5*slot),errors='0',shared_inode='1',shared_position='1',resume_cookie='1',duplicate_position='1',shared_mask='1',private_personality='1',private_credentials='1',shared_output_pages='1',selected_CPU=str(cpus[(i+slot)&1]),observed_CPU=str(cpus[(i+slot)&1]),node='0')for i in range(64)]
+ add('group_'+str(slot)+'_fixed_rounds',64,str(57+5*slot)+'_checks;two_alternating_CPUs;shared_CPU_node_UID_GID_group_outputs;private_credentials;fault_store_order;directory_mask',name)
+ live=table(root+f'compiled/live-{slot}.csv.gz');assert len(live)==1;workers[slot]={k:int(v)for k,v in live[0].items()};v=workers[slot];assert v['slot']==slot and v['errors']==0 and v['pid']==v['pgrp']and v['iterations']>0 and v['leader_exec']==1 and v['shared_fs_after_exec']==1 and v['explicit_fs_split']==1 and v['manager_cleanup']==0 and v['session_move']==1 and v['final_session']==v['pid']and v['initial_session']!=v['pid']and v['parent_group']!=v['pid']
+ native=table(root+f'native/live-{slot}.csv.gz');assert len(native)==1 and int(native[0]['iterations'])>0 and native[0]['pid']==native[0]['pgrp']and native[0]['errors']=='0'and all(native[0][key]=='1'for key in ['leader_exec','shared_fs_after_exec','explicit_fs_split'])and native[0]['manager_cleanup']=='0'and native[0]['session_move']=='1'and native[0]['final_session']==native[0]['pid']and native[0]['initial_session']!=native[0]['pid']
+ assert [v['CPU_A'],v['CPU_B']]==cpus and v['visits_A']+v['visits_B']==64+v['iterations']and abs(v['visits_A']-v['visits_B'])<=1 and min(v['visits_A'],v['visits_B'])>32
+ add('group_'+str(slot)+'_CPU_A',v['CPU_A'],'selected_and_observed_CPU;alternating_fixed_and_live_rounds',name)
+ add('group_'+str(slot)+'_CPU_B',v['CPU_B'],'selected_and_observed_CPU;alternating_fixed_and_live_rounds',name)
+ for label in ['A','B']:add('group_'+str(slot)+'_visits_'+label,v['visits_'+label],'completed_affinity_changes_with_two_CPU_queries_and_shared_output_checks',root+f'compiled/live-{slot}.csv.gz')
+ add('group_'+str(slot)+'_iterations',v['iterations'],'completed_CPU_migration_shared_state_and_private_credential_checks;effective_UID_nonzero_until_cleanup',root+f'compiled/live-{slot}.csv.gz')
+assert workers[0]['parent_group']==workers[1]['parent_group']==spawn['pid']
+assert workers[0]['initial_session']==workers[1]['initial_session']and workers[0]['parent_group']==workers[1]['parent_group']and workers[0]['final_session']!=workers[1]['final_session']
+snapshots={label:{int(v['slot']):{k:int(x)for k,x in v.items()}for v in table(root+'compiled/'+file+'.csv.gz')}for label,file in [('before','before'),('replaced','replaced-progress'),('after','after')]}
+progress=0
+for start,end in [('before','replaced'),('replaced','after')]:
+ total=0
+ for slot,live in workers.items():
+  before=snapshots[start][slot];after=snapshots[end][slot];assert live['begin_ns']<=before['read_ns']<after['read_ns']<=live['end_ns']and 0<before['iterations']<after['iterations']<=live['iterations'];delta=after['iterations']-before['iterations'];total+=delta
+  add('group_'+str(slot)+'_'+start+'_to_'+end,delta,'completed_shared_state_iterations;not_call_cost_or_switch_latency',root+'compiled/'+('replaced-progress'if end=='replaced'else'after')+'.csv.gz')
+ progress+=total
+add('live_publication_progress',progress,'sum_of_group_progress_across_CPU_output_and_UID_getter_batches',root+'compiled/after.csv.gz')
+for phase in ['replaced','getters','restored']:
+ name=root+f'compiled/{phase}.csv.gz';assert read(name)==read(root+'native/console.csv.gz');assert table(name)==[dict(case=str(i),checks='32',errors='0',CPU_affinity='1',node_zero='1',optional_outputs='1',fault_order='1',alias='1',ignored_argument='1')for i in range(64)]
+ add('CPU_output_'+phase,64,'32_checks;15_CPU_calls_each;4_UID_GID_getters;affinity_optional_outputs_alias_guard_readonly_out_of_range_and_cross_page_faults;second_store_after_first_fault;ignored_argument',name)
+name=root+'compiled/release.csv.gz';assert read(name)==read(root+'native/release.csv.gz');assert table(name)==[dict(case=str(i),checks='2',errors='0')for i in range(64)]
+name=root+'compiled/session-0/call-counts-pid.csv.gz';by_pid=defaultdict(lambda:defaultdict(int));labels=Counter()
+# The inherited observer uses a real-UID diagnostic key. Its generic CSV omits
+# that word, so one process/version can have several rows across setresuid.
+for v in table(name):
+ key=(v['function'],int(v['version']));pid=int(v['pid']);assert int(v['tgid'])==pid;by_pid[pid][key]+=int(v['calls']);labels[(pid,key)]+=1
+add('UID_split_extra_PID_rows',sum(n-1 for n in labels.values()),'summed_by_function_version_TGID_TID;UID_is_not_present_in_this_generic_CSV',name)
+parents={int(v['pid']):int(v['parent'])for v in table(root+'compiled/session-0/process-parents.csv.gz')}
+for slot,live in workers.items():
+ version=slot+1;pid=live['pid'];n=64;iterations=live['iterations'];assert parents[pid]==spawn['pid']
+ expected={('__x64_sys_umask',version):130+(3-slot)*iterations,('__x64_sys_personality',version):65+iterations,('__x64_sys_getresuid',version):2*iterations,('__x64_sys_getresgid',version):iterations,('__x64_sys_getgroups',version):iterations,('__x64_sys_getcpu',version):2*iterations};assert dict(by_pid[pid])==expected
+ descendants=table(root+f'compiled/descendants-{slot}.csv.gz');assert len(descendants)==n
+ child_ids=set()
+ for round,row in enumerate(descendants):
+  child=int(row['pid']);assert child not in child_ids and child not in [v['pid']for v in workers.values()];child_ids.add(child)
+  assert int(row['round'])==round and int(row['pgrp'])==pid and int(row['selected_CPU'])==live['CPU_A'if(round+slot)%2==0 else'CPU_B']and row['child_checks']=='18'and row['pre_exec_checks']=='10'and row['exec_completed']=='1'and int(row['saved_UID'])==10001+100*slot and int(row['saved_GID'])==20001+100*slot and row['errors']=='0'
+  assert parents[child]==pid
+  expected={(f,version):4 if f=='__x64_sys_getresuid'else 3 if f=='__x64_sys_getresgid'else 2 if f=='__x64_sys_getcpu'else 1 for f in bundle};assert dict(by_pid[child])==expected
+ native=table(root+f'native/descendants-{slot}.csv.gz');native_live=table(root+f'native/live-{slot}.csv.gz')[0];assert len(native)==64
+ assert all(int(v['round'])==i and v['child_checks']=='18'and v['pre_exec_checks']=='10'and v['exec_completed']=='1'and int(v['saved_UID'])==10001+100*slot and int(v['saved_GID'])==20001+100*slot and v['errors']=='0'and v['pgrp']==native_live['pid']for i,v in enumerate(native))
+ add('group_'+str(slot)+'_saved_UID_after_exec',10001+100*slot,'saved_UID_was_zero_before_exec;equals_effective_UID_after_exec;parent_retains_saved_zero',root+f'compiled/descendants-{slot}.csv.gz')
+ add('group_'+str(slot)+'_saved_GID_after_exec',20001+100*slot,'saved_GID_was_zero_before_exec;equals_effective_GID_after_exec;parent_retains_saved_zero',root+f'compiled/descendants-{slot}.csv.gz')
+ add('group_'+str(slot)+'_failed_exec_attempts',2*n,'EINVAL_for_invalid_execveat_flags_and_ENOENT_for_missing_path;credential_and_version_preservation',root+f'compiled/descendants-{slot}.csv.gz')
+ add('group_'+str(slot)+'_descriptor_execs',n,'AT_EMPTY_PATH_with_O_PATH_CLOEXEC_ELF_fd;executable_fd_closes_and_shared_output_fd_survives',root+f'compiled/descendants-{slot}.csv.gz')
+ add('group_'+str(slot)+'_inherited_children',n,'each_child_survives_two_failed_execs_and_executes_by_FD;exact_six_entry_version_before_and_after;12_compiled_calls',root+f'compiled/descendants-{slot}.csv.gz')
+ add('group_'+str(slot)+'_leader_exec',1,'same_PID_PGRP_retains_selected_version;all_manager_FDs_CLOEXEC;normal_exit_without_manager_cleanup',root+f'compiled/live-{slot}.csv.gz')
+ add('group_'+str(slot)+'_initial_session',live['initial_session'],'observed_session_before_join_and_setsid',root+f'compiled/live-{slot}.csv.gz')
+ add('group_'+str(slot)+'_parent_group',live['parent_group'],'observed_join_target_in_original_session',root+f'compiled/live-{slot}.csv.gz')
+ add('group_'+str(slot)+'_final_session',live['final_session'],'equals_same_leader_PID_and_PGRP_after_setsid;version_retained',root+f'compiled/live-{slot}.csv.gz')
+ add('group_'+str(slot)+'_filesystem_split',1,'exec_preserves_shared_mask_then_explicit_unshare_CLONE_FS_makes_masks_independent;directory_description_and_output_pages_stay_shared',root+f'compiled/live-{slot}.csv.gz')
+ add('group_'+str(slot)+'_retained_generation',version,'executed_group_leader_and_64_children_keep_six_entry_generation;manager_FDs_close_on_exec;no_privileged_exit_cleanup_or_late_getters',name)
+ add('group_'+str(slot)+'_CPU_calls',2*(n+iterations),'children_then_executed_leader;successful_CPU_node_outputs_and_bad_first_output_with_node_store_each_round',name)
+ add('group_'+str(slot)+'_credential_calls',8*n+4*iterations,'fixed_children_before_after_failed_exec_and_valid_exec;then_leader_saved_effective_ids_after_own_exec',name)
+for index in [6,10,17]:assert by_pid[commands[index]['pid']][('__x64_sys_getcpu',3)]==960
+for function in getters:
+ assert {pid:v[(function,1)]for pid,v in by_pid.items()if(function,1)in v}==({commands[10]['pid']:65,commands[17]['pid']:65,commands[13]['pid']:128}if function in {'__x64_sys_getuid','__x64_sys_geteuid'}else{commands[10]['pid']:65,commands[17]['pid']:65})
+name=root+'compiled/session-0/call-counts.csv.gz';counts=table(name);expected={(v,version)for v in bundle for version in [1,2]}|{(v,1)for v in getters}|{('__x64_sys_getcpu',3)}
+assert {(v['function'],int(v['version']))for v in counts}==expected;total=0;later=0
+for key in sorted(expected):
+ calls=sum(int(v['calls'])for v in counts if(v['function'],int(v['version']))==key);assert calls>0 and calls==sum(v.get(key,0)for v in by_pid.values());total+=calls
+ if key==('__x64_sys_getcpu',3):assert calls==2880;later+=calls
+ if key[0]in getters:assert calls==(258 if key[0]in {'__x64_sys_getuid','__x64_sys_geteuid'}else 130)
+ add(key[0]+'_v'+str(key[1])+'_calls',calls,'actual_compiled_entries;PID_rows_summed_across_UID_changes',name)
+add('all_compiled_entry_calls',total,'observed_entries;ordinary_call_cost_and_benefit_not_measured',name);add('CPU_output_calls',later,'three_64_case_executions_with15_calls_per_case',name)
+misses=table(root+'compiled/session-0/sample-misses.csv.gz');assert len(misses)==17 and all(v['recursion_misses']=='0'for v in misses)
+retired=commands[21]['retired'];assert len(retired)==17 and commands[21]['detached_observers']==17;ids={v['program_id']for v in retired};assert len(ids)==17 and {v['program_id']for v in commands[22]['programs']}==ids
+assert all(not v['resident']and v['lookup_errno']==-2 for v in commands[22]['programs']);add('final_owned_program_IDs_gone',17,'all_ID_lookups_ENOENT_after_drain',root+'compiled/session-0/commands.jsonl.gz')
+loads=defaultdict(list)
+for path in(r/root/'compiled/session-0').glob('candidate*.exports.csv.gz'):
+ exports=list(csv.DictReader(gzip.decompress(path.read_bytes()).decode().splitlines()));functions=[v['function']for v in exports if v['function']in active];assert len(functions)==1;function=functions[0]
+ log=path.with_name(path.name.replace('.exports.csv.gz','.verifier.gz'));matched=re.search(r'processed (\d+) insns \(limit 1000000\)',gzip.decompress(log.read_bytes()).decode());assert matched
+ attempts=table(str(path.with_name(path.name.replace('.exports.csv.gz','.load-attempts.csv.gz')).relative_to(r)));assert attempts[-1]['load_rc']=='0'and int(attempts[-1]['program_fd'])>=0
+ loads[function].append(int(matched[1]));add(function+'_named_load',int(matched[1]),'processed_instructions;unchanged_1000000_limit',str(log.relative_to(r)))
+assert {n:len(v)for n,v in loads.items()}=={n:3 if n in cpu else 2 if n in bundle else 1 for n in active}
+assert loads['__x64_sys_getresuid']==[67]*2 and loads['__x64_sys_getresgid']==[67]*2 and loads['__x64_sys_getgroups']==[626]*2 and loads['__x64_sys_getcpu']==[36]*3 and all(loads[n]==[23]for n in getters)
+diffs=value(root+'differential.json.gz');assert len(diffs)==8 and all(v['equal']for v in diffs);add('native_comparisons',8,'three_CPU_tables_two_group_tables_parent_release_and_session_transition',root+'differential.json.gz')
+for arm in ['native','compiled']:
+ name=root+arm+'/version.gz';identity=read(name).strip();assert 'Linux version 7.1.8 'in identity and 'clang version 18.1.3'in identity;add(arm,identity,'executed_kernel_identity',name)
+source=value('pipeline/summary.json.gz');assert source==dict(selected=4,compiled=4,admitted=4)
+assert {v['function']for v in value('functions.json.gz')if v['status']=='emitted'}==getters
+serials=list((r/'pipeline').rglob('*.serial.gz'));assert len(serials)==1 and 'WK_COMPLETE'in gzip.decompress(serials[0].read_bytes()).decode(errors='replace')
+add('original_UID_GID_source_roots_admitted',4,'fresh_verification_of_four_previously_published_original_getters;matching_L1_image','pipeline/summary.json.gz')
+initial=read('shared/native/launch.rc.gz').strip();assert initial=='1'
+failed_serial=read('shared/native-serial.log.gz');assert all('shared directory slot '+str(slot)in failed_serial for slot in range(2));assert not (r/'shared/compiled-serial.log.gz').exists()
+add('initial_native_oracle_failure',1,'ambiguous_zero_group_join;explicit_parent_group_setup_corrects_fixture;compiled_guest_not_started','shared/native-serial.log.gz')
+serial=read(root+'native-serial.log.gz');match=re.search(r'RT_SESSION_PARENT pid=(\d+) initial_pgrp=(\d+) initial_sid=(\d+) configured_pgrp=(\d+)',serial);assert match and int(match[1])==int(match[4])>0
+add('native_launch_initial_group',int(match[2]),'observed_before_explicit_setup;setpgid_zero_means_caller_PID_not_join_group_zero',root+'native-serial.log.gz')
+add('native_configured_parent_group',int(match[4]),'explicit_nonzero_parent_PID_group_used_by_both_leaders',root+'native-serial.log.gz')
+add('KVM_boots',4,'one_finite_four_root_source_guest_one_failed_native_fixture_and_final_separate_native_compiled_pair','explicit-groups')
+add('new_function_names',0,'newly_verified_resident_generations_of_previously_published_original_C;no_new_algorithm','shared')
+prior=Path('experiments/rt-live/regroup-after-exec-views-20261022/results.csv')
+for row in csv.DictReader(prior.open()):
+ if row['metric']=='paired_ratio_median'and row['baseline']=='unchanged':rows.append(('earlier_'+row['run']+'_per_process_ratio',row['value'],'earlier_mmap_component_only;95pct_interval='+row['low']+':'+row['high']+';not_this_test_or_image',str(prior)))
+with a.out.open('w')as stream:
+ writer=csv.writer(stream,lineterminator='\n');writer.writerow(['check','value','unit','evidence']);writer.writerows(rows)
+assert a.out.stat().st_size<1_000_000
+print(json.dumps(dict(native_comparisons=8,compiled_calls=total,CPU_output_calls=later,live_progress=progress,retired_IDs=17)))
