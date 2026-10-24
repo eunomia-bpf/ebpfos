@@ -1,0 +1,34 @@
+check,value,unit,evidence
+calculate_sigpending,native,image-link: 7,results/rt-signal-info-batches-20261021-01/functions.json.gz
+copy_siginfo_from_user,native,emit: missing_compiled_dependency,results/rt-signal-info-batches-20261021-01/functions.json.gz
+unhandled_signal,emitted,prepared_for_guest_admission,results/rt-signal-info-batches-20261021-01/functions.json.gz
+post_copy_siginfo_from_user,native,emit: missing_source_or_native_entry,results/rt-signal-info-batches-20261021-01/functions.json.gz
+sigaction_compat_abi,emitted,prepared_for_guest_admission,results/rt-signal-info-batches-20261021-01/functions.json.gz
+copy_siginfo_to_user,missing,source: missing_unit,results/rt-signal-info-batches-20261021-01/functions.json.gz
+calculate_sigpending_layout_refusal,unmatched_source_task_struct,source_to_execution_layout_matching_refused,results/rt-signal-info-batches-20261021-01/wave-final/3203/image-link.log.gz
+command_0_link,2,active_bindings,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_verified_exports,2,independent_component;resident_credential_bindings_preserved,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+queued_signal_cases,64,per_execution;33_checks;8_realtime_signals_ordered_by_number_and_FIFO;2_standard_signals_with_first_value_coalescing;sender_pid_and_uid;empty_queue_EAGAIN;bad_pointer_EFAULT;SIGKILL_action_EINVAL,results/rt-signal-info-batches-20261021-01/guest-checked/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;includes_controller_and_output;zero_is_publication_only,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,3459,all_observed_compiled_entry_calls;includes_controller_and_output;zero_is_publication_only,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+sigaction_compat_abi_actual_calls,640,all_observed_compiled_entry_calls;includes_controller_and_output;zero_is_publication_only,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+unhandled_signal_actual_calls,0,all_observed_compiled_entry_calls;includes_controller_and_output;zero_is_publication_only,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_sigaction_compat_abi_calls,192,actual_parent_entry_calls;includes_workload_output,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_unhandled_signal_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_sigaction_compat_abi_calls,192,actual_parent_entry_calls;includes_workload_output,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_unhandled_signal_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+sigaction_compat_abi_verifier,4,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+unhandled_signal_verifier,109,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-signal-info-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-signal-info-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-signal-info-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_and_one_compiled_boot,results/rt-signal-info-batches-20261021-01/guest-checked/differential.json.gz
