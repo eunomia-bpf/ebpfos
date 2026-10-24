@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Check native-entry contracts against a retained Linux file reader."""
-import argparse,csv,gzip,json,re,subprocess
+import argparse,csv,gzip,json,os,re,subprocess
 from pathlib import Path
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['driver','baseline-driver','source','btf','work','out']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--used-file-source',type=Path,help='retained file callback with used scalar arguments')
+ p.add_argument('--used-file-function',default='null_lseek')
  a=p.parse_args();a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
- def run(label,argv):
-  q=subprocess.run(list(map(str,argv)),capture_output=True)
+ def run(label,argv,env=None):
+  q=subprocess.run(list(map(str,argv)),capture_output=True,env=env)
   (a.out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=list(map(str,argv)),rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
   return q
  q=run('source',['llvm-dis-18',a.source,'-o','-']);q.check_returncode();source=q.stdout.decode()
@@ -50,6 +52,15 @@ def main():
   run(name+'-code',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',bitcode,'-o',obj]).check_returncode();objects.append(obj.read_bytes())
  assert objects[0]==objects[1],'unrequested native argument inference changed the default callback'
  rows.append(dict(control='default-object-identical',accepted=0,body_unchanged=1,passed=1))
+ if a.used_file_source:
+  after=a.work/'used-file.bc';root=a.used_file_function
+  q=run('used-file',[a.driver,'--input',a.used_file_source,'--entry',root,'--entry-section','iter/task_file','--native-file-input','--native-entry-contracts','--native-export-names','--zero-unused-inputs','--btf',a.btf,'--out',after],env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.btf.resolve())))
+  q.check_returncode()
+  run('used-file-verify',['opt-18','-passes=verify',after,'-disable-output']).check_returncode()
+  run('used-file-body',['llvm-diff-18',a.used_file_source,after,root]).check_returncode()
+  ir=run('used-file-ir',['llvm-dis-18',after,'-o','-']);ir.check_returncode()
+  assert b'@__wk_native_object_call' not in ir.stdout,'explicit live file acquired an unrelated VMA producer'
+  rows.append(dict(control='explicit-file-with-typed-inference',accepted=1,body_unchanged=1,passed=1))
  with (a.out/'controls.csv').open('w') as f:
   writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
  print(json.dumps(dict(controls=len(rows),passed=len(rows),kvm_claim=False)))

@@ -29,6 +29,11 @@ class PointerStoreDiagnostics(unittest.TestCase):
         self.assertEqual(row['verifier_class'], 'field_authority')
         self.assertEqual(report.owner(report.cause(row), []), 'U')
 
+    def test_read_only_native_record_store_keeps_the_real_message(self):
+        raw = '17: (7b) *(u64 *)(r1 +104) = r2\nonly read is supported\nprocessed 16 insns (limit 1000000)\n'
+        self.assertEqual(run.verifier_failure(raw), ('only read is supported', 17))
+        self.assertEqual(run.classify('only read is supported'), 'memory_write_authority')
+
     def test_non_global_replacement_target_retains_zero_instruction_failure(self):
         diagnostic = 'inode_just_drop() is not a global function'
         raw = diagnostic+'\nverification time 199 usec\nprocessed 0 insns (limit 1000000)\n'

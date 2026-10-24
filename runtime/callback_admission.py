@@ -47,6 +47,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['config', 'driver', 'btf', 'null-pass', 'kop-pass', 'sdk', 'libbpf', 'image', 'work', 'out', 'report']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--effects-reader',type=Path,help='retained shared U reader for proposal and binding checks')
+    parser.add_argument('--native-entry-contracts',action='store_true',help='use the shared complete-layout check and live typed file input')
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     work, out = args.work.resolve(), args.out.resolve()
@@ -54,7 +56,7 @@ def main():
     temporary = work/'tmp'; temporary.mkdir(exist_ok=True)
     os.environ['TMPDIR'] = str(temporary)
     os.environ['EBPFOS_EFFECTS_CACHE'] = str(work/'effects-cache')
-    for name in ['driver', 'btf', 'null_pass', 'kop_pass', 'image']:
+    for name in ['driver', 'btf', 'null_pass', 'kop_pass', 'image']+(['effects_reader'] if args.effects_reader else []):
         source = getattr(args, name).resolve()
         if source.suffix == '.gz':
             restored = work/name
@@ -80,7 +82,7 @@ def main():
         inputs[name] = work/(name+'.bc'); inputs[name].write_bytes(contents)
         (out/(name+'.bc.gz')).write_bytes(gzip.compress(contents))
     identities = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in inputs.items()}
-    for name in ['driver', 'btf', 'null_pass', 'kop_pass', 'image']:
+    for name in ['driver', 'btf', 'null_pass', 'kop_pass', 'image']+(['effects_reader'] if args.effects_reader else []):
         identities[name] = hashlib.sha256(getattr(args, name).read_bytes()).hexdigest()
     (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(identities).encode()))
     (out/'config.json.gz').write_bytes(gzip.compress(args.config.read_bytes()))
@@ -97,27 +99,40 @@ def main():
                 '-load-pass-plugin', args.null_pass.resolve(),
                 '-passes=ebpfos-koperation-bindings,'+scope+',ebpfos-checked-null-uses,verify', inputs['candidate'], '-o', source])
             (raw/'candidate.checked.bc.gz').write_bytes(gzip.compress(source.read_bytes()))
-        objects = compile_callbacks(effects=[source], root=function, driver=args.driver.resolve(),
-            btf=args.btf.resolve(), work=stage, out=raw,
-            run=lambda label, argv, cwd=None: run(mode+'-'+label, argv, cwd))
+        try:
+            objects = compile_callbacks(effects=[source], root=function, driver=args.driver.resolve(),
+                btf=args.btf.resolve(), work=stage, out=raw,
+                **(dict(entry_section='iter/task_file',native_file_input=True,native_entry_contracts=True)
+                   if args.native_entry_contracts else {}),
+                run=lambda label, argv, cwd=None: run(mode+'-'+label, argv, cwd))
+        except subprocess.CalledProcessError as error:
+            message=error.stderr.decode(errors='replace').strip()
+            receipt=dict(mode=mode,function=function,verification='compiler_failure',stock_verifier_attempted=0,
+                global_verified=0,published=0,errno='',message=message,instruction='',processed_instructions='',
+                instruction_limit='',failure_class='entry_generation'if'--native-entry-contracts'in error.cmd else'compile',
+                source_allowed='',raw=str(raw),compiler_returncode=error.returncode,kvm_runs=0,
+                native_entry_contracts=int(args.native_entry_contracts))
+            (raw/'compiler-failure.json.gz').write_bytes(gzip.compress(json.dumps(dict(receipt,argv=list(map(str,error.cmd)))).encode()))
+            rows.append(receipt);break
         plan = stage/'plan.json'
         plan.write_text(json.dumps(dict(commands=[dict(op='baseline', function=function, source=str(inputs['original'])),
             dict(op='prepare', name='candidate', bindings=[dict(function=function, source_function=function,
                  source=str(inputs['candidate']), **objects[0])])]), indent=2)+'\n')
         run(mode+'-object-link', [sys.executable, ROOT/'tools/rt.py', 'object-link', '--mode', 'verified-comparison',
             '--plan', plan, '--sdk', args.sdk.resolve(), '--libbpf', args.libbpf.resolve(), '--image', args.image.resolve(),
-            '--work', stage/'link', '--out', raw], required=False)
+            '--work', stage/'link', '--out', raw]+(['--effects-reader',args.effects_reader.resolve()] if args.effects_reader else []), required=False)
         rows.append(summarize(raw, mode, function))
+        rows[-1].update(kvm_runs=1,native_entry_contracts=int(args.native_entry_contracts))
         # No fallback compilation unless the direct arm actually reached and
         # failed stock verification. Binding-only failures need no guards.
         if mode == 'direct' and not needs_checked_retry(dict(ready=True, verdict=rows[-1])): break
     args.report.mkdir(parents=True, exist_ok=True)
     with (args.report/'results.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+        writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(k for row in rows for k in row)), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     outcomes = '; '.join(row['mode']+': '+(row['message'] or 'published') for row in rows)
-    (args.report/'analysis.md').write_text(f'The source-contained {function} policy is tested at the real file-object binding using retained source IR and the shared compiler. {outcomes}. '
-        f'{len(rows)} KVM boots; {sum(row["published"] for row in rows)} publications. Checks apply only to the changed function; no workload, protected admission or guard-fault rollback follows from refused loads. '
+    (args.report/'analysis.md').write_text(f'File-object admission of the source-contained {function} policy uses retained source IR and the shared compiler. {outcomes}. '
+        f'{sum(row["kvm_runs"] for row in rows)} KVM boots; {sum(row["published"] for row in rows)} publications. Checks apply only to the changed function; no workload, protected admission or guard-fault rollback follows from refused compilation or loads. '
         f'Raw `{args.out}`; [CSV](results.csv).\n')
     print(json.dumps(rows))
 

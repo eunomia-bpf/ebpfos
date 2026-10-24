@@ -1,3 +1,7 @@
-mode,function,verification,stock_verifier_attempted,global_verified,published,errno,message,instruction,processed_instructions,instruction_limit,failure_class,source_allowed,raw
-direct,null_lseek,verifier_failure,1,0,0,-22,arg#0 fixed memory cannot erase typed write authority,21,18,1000000,btf_prototype,1,results/wk-seek-verified-20261024/replay/direct
-checked,null_lseek,verifier_failure,1,0,0,-2,kfunc btf_id 34191 is not registered as a KOperation,,0,1000000,koperation_registration,1,results/wk-seek-verified-20261024/replay/checked
+mode,function,verification,stock_verifier_attempted,global_verified,published,errno,message,instruction,processed_instructions,instruction_limit,failure_class,source_allowed,raw,kvm_runs,native_entry_contracts,compiler_returncode
+direct,null_lseek,verifier_failure,1,0,0,-22,arg#0 fixed memory cannot erase typed write authority,21,18,1000000,btf_prototype,1,results/wk-seek-verified-20261024/replay/direct,1,0,
+checked,null_lseek,verifier_failure,1,0,0,-2,kfunc btf_id 34191 is not registered as a KOperation,,0,1000000,koperation_registration,1,results/wk-seek-verified-20261024/replay/checked,1,0,
+direct,null_lseek,compiler_failure,0,0,0,,"driver: /usr/lib/llvm-18/include/llvm/Support/Casting.h:109: static bool llvm::isa_impl_cl<llvm::UnreachableInst, const llvm::Instruction *>::doit(const From *) [To = llvm::UnreachableInst, From = const llvm::Instruction *]: Assertion `Val && ""isa<> used on a null pointer""' failed.",,,,entry_generation,,results/wk-seek-typed-20261024T230136Z/retry/direct,0,1,-6
+direct,null_lseek,object_binding,0,0,0,-91,source_effects_differ,,,,other,0,results/wk-seek-typed-20261024T230136Z/fixed/direct,1,1,
+direct,null_lseek,verifier_failure,1,0,0,-13,only read is supported,17,16,1000000,memory_write_authority,1,results/wk-seek-typed-20261024T230136Z/pinned/direct,1,1,
+checked,null_lseek,verifier_failure,1,0,0,-2,kfunc btf_id 34197 is not registered as a KOperation,,0,1000000,koperation_registration,1,results/wk-seek-typed-20261024T230136Z/pinned/checked,1,1,

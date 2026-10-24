@@ -362,6 +362,9 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
     };
     if(image.image.data)
       for(Argument &argument:root->args()) {
+        // The iterator already supplies this live file. Inferring a second
+        // VMA-based producer would move its uses into another function.
+        if(NativeFileInput && argument.getArgNo()==0)continue;
         auto view=ebpfos::containerArgument(argument);
         // A nominal record uses the stock typed-pointer argument contract.
         // Only an enclosing view needs the optional offset vocabulary; its
@@ -746,7 +749,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   else if (root->getReturnType()->isPointerTy()) result = builder.CreatePtrToInt(call, builder.getInt32Ty());
   // The iterator is only an admission caller, never the native callback's
   // error channel. Its own 0/1 return contract does not constrain the root.
-  if(NativeFileInput)result=builder.getInt32(0);
+  if(StringRef(EntrySection).starts_with("iter/"))result=builder.getInt32(0);
   builder.CreateRet(callback ? builder.getInt32(0) : result);
   if(callback) {
     builder.SetInsertPoint(&entry->getEntryBlock());

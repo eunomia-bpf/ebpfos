@@ -322,7 +322,7 @@ def main():
     a = p.parse_args()
     if not 1 <= a.jobs <= 64:p.error('jobs must be between 1 and 64')
     if a.collect_only and not a.out:p.error('--collect-only requires --out')
-    if a.effects_only and not(a.effects_reader and a.effects_host):p.error('--effects-only requires --effects-reader and --effects-host')
+    if a.effects_only and not a.collect_only and not(a.effects_reader and a.effects_host):p.error('--effects-only requires --effects-reader and --effects-host')
     if a.prepare_only and not a.effects_only:p.error('--prepare-only requires --effects-only')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     work = (a.work or Path('/var/tmp/ebpfos-wk')/('change-update-'+stamp)).resolve()

@@ -17,10 +17,33 @@ sys.path.insert(0, str(ROOT))
 from runtime.compatibility_batch import SourceBatches
 
 
+def join_study(path, results, raw):
+    """Keep the whole-fix verdict beside the per-function benchmark results."""
+    before=path.read_bytes();rows=list(csv.DictReader(io.StringIO(before.decode())))
+    by_commit={row['commit']:row for row in results}
+    if len(by_commit)!=len(results)or set(by_commit)!={row['commit']for row in rows}:
+        raise ValueError('whole-fix replay changed the commit cohort')
+    fields=['required_functions','source_pairs','missing_pairs','unresolved_functions',
+            'incompatible_functions','complete','batch_allowed','empty_function_list']
+    for row in rows:
+        verdict=by_commit[row['commit']];receipt=raw/row['commit']/'comparison.json'
+        if not receipt.exists():receipt=receipt.with_suffix('.json.gz')
+        data=receipt.read_bytes();data=gzip.decompress(data)if receipt.suffix=='.gz'else data
+        if json.loads(data)['required_functions']!=list(filter(None,row['functions'].split(';'))):
+            raise ValueError('whole-fix replay used a different changed-function list')
+        names={'complete':'effects_complete','batch_allowed':'effects_allowed'}
+        row.update(**{'whole_fix_'+names.get(field,field):verdict[field]for field in fields},whole_fix_raw=str(raw))
+    output=io.StringIO();writer=csv.DictWriter(output,fieldnames=list(dict.fromkeys(k for row in rows for k in row)),lineterminator='\n')
+    writer.writeheader();writer.writerows(rows)
+    from tools.change_study_update import replace_unchanged
+    replace_unchanged(path,before,output.getvalue().encode())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['study', 'pairs', 'reader', 'out', 'csv']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--join-study',action='store_true',help='write whole-fix columns into the shared study CSV')
     args = parser.parse_args()
     study_bytes = args.study.read_bytes()
     studies = list(csv.DictReader(io.StringIO(study_bytes.decode())))
@@ -33,7 +56,9 @@ def main():
         members = by_commit.setdefault(pair['commit'], {})
         if pair['function'] in members:
             raise ValueError('duplicate retained function pair')
-        members[pair['function']] = dict(function=pair['function'], old=[pair['old']], new=pair['new'])
+        members[pair['function']] = dict(function=pair['function'],
+            old=[dict(pair['old'],function=pair['old'].get('function',pair['function']))],
+            new=dict(pair['new'],function=pair['new'].get('function',pair['function'])))
     batches = SourceBatches(args.reader, args.out)
     (batches.out/'study.csv.gz').write_bytes(gzip.compress(study_bytes))
     (batches.out/'pairs.json.gz').write_bytes(gzip.compress(data))
@@ -61,6 +86,7 @@ def main():
     with args.csv.open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
+    if args.join_study:join_study(args.study,rows,args.out)
     print(json.dumps(dict(fixes=len(rows), complete=sum(r['complete'] for r in rows),
                          accepted=sum(r['batch_allowed'] for r in rows), source_pairs=len(pairs), kvm_runs=0)))
 
