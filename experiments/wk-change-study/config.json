@@ -29,5 +29,8 @@
     "bpf_bprintf_prepare"
   ],
   "historical_context": "results/wk-change-study-historical-context-20261024",
-  "historical_join": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --historical-context results/wk-change-study-historical-context-20261024"
+  "historical_join": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --historical-context results/wk-change-study-historical-context-20261024",
+  "native_versions": true,
+  "native_rerun": "python3 tools/native_change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024",
+  "stage_rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --classify-stages"
 }

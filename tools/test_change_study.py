@@ -60,6 +60,28 @@ class ReplayTest(unittest.TestCase):
             self.assertEqual((study.source/'unit.c').read_text(),text(9))
 
 
+class StoppingStagesTest(unittest.TestCase):
+    def test_admitted_sibling_does_not_remove_a_fix_from_the_extern_group(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary);prior = root/'prior';prior.mkdir();report = root/'report';report.mkdir()
+            rows = [dict(commit='mixed', direct_extern_binding_failures=2, patch_application='reverse',
+                         functions_evaluated=3, native_compiled=3, compiled=3, direct_verifier_attempted=2,
+                         direct_admitted=1, checks_admitted=0),
+                    dict(commit='macro', direct_extern_binding_failures=0, patch_application='forward',
+                         functions_evaluated=0, native_compiled=0, compiled=0, direct_verifier_attempted=0,
+                         direct_admitted=0, checks_admitted=0)]
+            with (report/'results.csv').open('w') as stream:
+                writer=csv.DictWriter(stream,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+            (prior/'per-function.jsonl.gz').write_bytes(gzip.compress(b''))
+            study=Study.__new__(Study);study.args=SimpleNamespace(retained_run=prior,report=report);study.out=root
+            study.classify_stages()
+            with (report/'results.csv').open() as stream:revised=list(csv.DictReader(stream))
+            self.assertEqual([row['stopping_stage'] for row in revised], ['extern_binding','source_footprint'])
+            self.assertEqual(revised[0]['direct_admitted'],'1')
+            summary=json.loads(gzip.decompress((root/'stopping-stages.json.gz').read_bytes()))
+            self.assertEqual(sum(summary['partition'].values()),2)
+
+
 class HistoricalJoinTest(unittest.TestCase):
     def fixture(self, root):
         config = root/'config.json'

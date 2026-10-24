@@ -37,6 +37,32 @@ def read(path):
     return json.loads(gzip.decompress(Path(path).read_bytes()))
 
 
+def study_analysis(rows, report, raw):
+    totals = lambda key:sum(int(row.get(key, 0) or 0) for row in rows)
+    counts = {}
+    for row in rows:
+        stage = row.get('stopping_stage')
+        if stage:counts[stage] = counts.get(stage, 0)+1
+    text = (f"The {len(rows)} stable fixes retain {sum(row['patch_application'] != 'refused' for row in rows)} exact image patch replays: "
+        f"{totals('native_compiled')} source-IR compilations, {totals('compiled')} BPF emissions, "
+        f"{totals('direct_admitted')} direct admission and {totals('checks_admitted')} checked gains. "
+        f"Last U replay completes {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs and accepts {totals('effects_replay_allowed')}. ")
+    if counts:
+        text += (f"{counts.get('extern_binding', 0)} fixes contain extern-binding failures; the remaining "
+            f"{len(rows)-counts.get('extern_binding', 0)} split into {counts.get('patch_application', 0)} patch refusals, "
+            f"{counts.get('compiler:types', 0)} typing/call-resolution failures, {counts.get('compiler:codegen', 0)} code-generation failures, "
+            f"{counts.get('source_footprint', 0)} unresolved body footprints and {counts.get('verifier_refused', 0)} verifier refusals. "
+            "The admitted getter has refused siblings, so its fix remains in the extern group. ")
+    if any('native_version_built' in row for row in rows):
+        text += (f"Native version generation builds {totals('native_version_built')}/{totals('native_version_tested')} modules; "
+            f"{totals('native_version_loaded')} load and {totals('native_version_unloaded')} unload in the canonical KVM guest. "
+            "These changed bodies are not called or published; process-specific stable-fix deployment remains open. ")
+    text += ("Historical-TU diagnostics remain separate; their earlier zero-guest claim was corrected. "
+        "Guest subprogram cap 2,048; upstream 256 untested. "
+        f"Raw `{raw.relative_to(ROOT) if raw.is_relative_to(ROOT) else raw}/`; [CSV](results.csv).\n")
+    (report/'analysis.md').write_text(text)
+
+
 class Study:
     def __init__(self, args):
         self.args = args
@@ -468,6 +494,8 @@ class Study:
         return rows
 
     def run(self):
+        if getattr(self.args, 'classify_stages', False):
+            return self.classify_stages()
         if getattr(self.args, 'historical_context', None):
             return self.import_historical()
         if getattr(self.args, 'effects_results', None):
@@ -534,6 +562,65 @@ class Study:
         if self.config.get('historical_context'):
             self.args.historical_context = Path(self.config['historical_context'])
             self.import_historical()
+        self.args.retained_run = self.out
+        self.classify_stages()
+        if self.config.get('native_versions', False):
+            self.command('native-versions', [sys.executable, ROOT/'tools/native_change_study.py',
+                '--config', self.args.config, '--retained-run', self.out, '--report', self.args.report,
+                '--work', self.work/'native-versions', '--out', self.out/'native-versions',
+                '--jobs', self.args.jobs], timeout=3600)
+
+    def classify_stages(self):
+        """Partition fixes, while retaining all changed-function outcomes."""
+        prior = self.args.retained_run.resolve()
+        with gzip.open(prior/'per-function.jsonl.gz', 'rt') as stream:
+            functions = [json.loads(line) for line in stream]
+        by_commit = {}
+        for row in functions:by_commit.setdefault(row['commit'], []).append(row)
+        path = self.args.report/'results.csv'
+        with path.open() as stream:
+            reader = csv.DictReader(stream); fields = list(reader.fieldnames); rows = list(reader)
+        additions = ['stopping_stage', 'stopping_owner', 'compiler_stages', 'stopping_examples']
+        fields.extend(field for field in additions if field not in fields)
+        counts = {}
+        for row in rows:
+            members = by_commit.get(row['commit'], [])
+            stages = {}
+            examples = []
+            for member in members:
+                direct = member['direct']
+                stage = direct.get('stage', direct.get('verdict', {}).get('compiler_stage', ''))
+                if stage:stages[stage] = stages.get(stage, 0)+1
+                diagnostic = direct.get('diagnostic', '')
+                useful = [line for line in diagnostic.splitlines() if any(token in line for token in
+                    ['unresolved indirect call', 'LLVM ERROR:', 'error:', 'too many arguments',
+                     'only small returns', 'stack arguments', 'stack limit', 'dontcall-error'])]
+                message = direct.get('verdict', {}).get('verifier_message', '')
+                detail = useful[0] if useful else message or diagnostic.strip()
+                if detail:examples.append(member['function']['function']+': '+detail.splitlines()[0])
+            # Any extern failure makes the complete fix incomplete, including
+            # the fix with one admitted getter and two refused siblings.
+            if int(row['direct_extern_binding_failures']):stage, owner = 'extern_binding', 'P'
+            elif row['patch_application'] == 'refused':stage, owner = 'patch_application', 'WK'
+            elif not int(row['functions_evaluated']):stage, owner = 'source_footprint', 'WK'
+            elif not int(row['native_compiled']):stage, owner = 'source_compilation', 'WK'
+            elif not int(row['compiled']):
+                stage = 'compiler:'+','.join(sorted(stages)); owner = 'P'
+            elif int(row['direct_verifier_attempted']):
+                stage = 'verifier_admitted' if int(row['direct_admitted']) else 'verifier_refused'; owner = 'P'
+            else:stage, owner = 'load_preparation', 'P'
+            row.update(stopping_stage=stage, stopping_owner=owner,
+                       compiler_stages=json.dumps(stages, separators=(',', ':')),
+                       stopping_examples=json.dumps(examples[:3], separators=(',', ':')))
+            counts[stage] = counts.get(stage, 0)+1
+        with path.open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n');writer.writeheader();writer.writerows(rows)
+        packed(self.out/'stopping-stages.json.gz', dict(commits=len(rows), partition=counts,
+               rule='any extern-binding failure first; remaining fixes by intake, footprint, compiler or verifier stage',
+               verifier_reached_commits=sum(int(row['direct_verifier_attempted']) > 0 for row in rows),
+               kvm_runs=0))
+        study_analysis(rows, self.args.report, self.out)
+        print(json.dumps(counts), flush=True)
 
     def retained_callees(self):
         """Retry captured source TUs with the shared component-closure path."""
@@ -791,6 +878,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--rediscover', action='store_true', help='repeat pinned intake without using saved selection metadata')
     parser.add_argument('--retained-run', type=Path, help='replay retained configured TUs with real source callees')
+    parser.add_argument('--classify-stages', action='store_true', help='partition the retained fixes by their stopping stage')
     parser.add_argument('--effects-results', type=Path, help="join U's shared replay of the retained source pairs")
     parser.add_argument('--historical-context', type=Path, help='join archived historical-TU results without changing exact image-replay counts')
     parser.add_argument('--provider-refusals', type=Path, action='append', default=[],
