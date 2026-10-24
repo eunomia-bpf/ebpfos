@@ -4,6 +4,8 @@
 #include "../btf_debug_types.h"
 #include "../debug_linkage.h"
 #include "native_array_shapes.h"
+#include "native_pointer_transport.h"
+#include "opaque_address.h"
 #include <llvm/IR/DIBuilder.h>
 
 namespace component_link {
@@ -67,14 +69,21 @@ inline unsigned restoreNativePointees(llvm::Function &function,
     bool arrays=!erased && !writer &&
         ebpfos::objectParameterLayout(types,nativeId,current) &&
         nativeArrayShapeMismatch(types,nativeId,current);
-    if (!erased && !writer && !arrays)continue;
+    // A source forward declaration embeds no field offsets when the complete
+    // use graph only copies its address word. Describe that existing native
+    // interface with its actual image type; retain all roles and source ABI.
+    bool forwarded=!erased && !writer && !arrays &&
+        ebpfos::component_link::opaqueAddressLayout(types,nativeId,current) &&
+        ebpfos::component_link::opaqueAddressLayout(types,nativeId,source) &&
+        ebpfos::component_link::nativePointerTransportLayout(types,nativeId,source,argument);
+    if (!erased && !writer && !arrays && !forwarded)continue;
     auto *pointer=types.image.type(types.image.strip(nativeId));
     auto *record=pointer && btf_is_ptr(pointer) ?
         types.image.type(types.image.strip(pointer->type)):nullptr;
     bool concrete=record && (btf_is_struct(record) || btf_is_int(record) ||
         btf_is_enum(record) || btf_is_enum64(record));
     if (!concrete || !record->size ||
-        !ebpfos::objectParameterLayout(types,nativeId,source))continue;
+        (!forwarded && !ebpfos::objectParameterLayout(types,nativeId,source)))continue;
     // A probe-only erased address needs no named kernel type. Reconstructing
     // an anonymous record forces stock candidate lookup with no name. Keep
     // its original zero-extent untrusted input; the cold binder checks it.

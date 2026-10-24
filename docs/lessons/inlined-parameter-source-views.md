@@ -30,3 +30,5 @@ Only an explicitly inlined parameter from another source subprogram qualified; u
 ## Notice it early
 
 Compare an entry parameter and an inlined callee parameter with the same argument number. Inspect debug expression and owner together; test missing inlined locations, wrong embedding and conflicting layouts. [Whole inlined-container report](https://github.com/eunomia-bpf/ebpfos/blob/2eb32452/experiments/v-verifier/BTF-INLINED-CONTAINERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/e0b6ed10).
+
+The [opaque word-transport entry repair/CSV](../../experiments/p-asm-files/word-transport-entry-20261024/analysis.md) separates copying an address from interpreting its object. A full-width ptrtoint spill embeds no more pointee offsets than a pointer-valued spill; the complete use walk must still reject narrowing, arithmetic, dereferences and unknown direct calls. Only after that audit may the actual native prototype complete the physical forward description, with original source ABI and all argument roles retained. Both real roots keep identical instructions; ordinary verification of the original pointer spills and callees remains required.

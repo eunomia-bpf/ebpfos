@@ -9,16 +9,20 @@
 
 namespace ebpfos::component_link {
 // A copied pointer embeds no pointee offsets. Inspect its complete use graph:
-// only pointer-value stores, equality, representation-preserving copies and
+// only full-word stores, equality, representation-preserving copies and
 // independently checked forwarding calls qualify. The ordinary verifier still
 // checks every destination, stored value and callee argument contract.
 inline bool pointerTransportOnly(const llvm::Value &value,
-    llvm::function_ref<bool(const llvm::CallBase &,unsigned)> acceptsCall={}) {
+    llvm::function_ref<bool(const llvm::CallBase &,unsigned)> acceptsCall={},
+    bool addressWord=false) {
  using namespace llvm;
  auto ordinary=[](Type *type) {
   return type->isPointerTy() && !type->getPointerAddressSpace();
  };
- if(!ordinary(value.getType()))return false;
+ auto representation=[&](Type *type) {
+  return ordinary(type) || type->isIntegerTy(64);
+ };
+ if(!ordinary(value.getType()) && !(addressWord && value.getType()->isIntegerTy(64)))return false;
  SmallVector<const Value *,8> pending{&value};SmallPtrSet<const Value *,16> seen;
  while(!pending.empty()) {
   auto *next=pending.pop_back_val();if(!seen.insert(next).second)continue;
@@ -29,7 +33,7 @@ inline bool pointerTransportOnly(const llvm::Value &value,
     if(ebpfos::addressDependencyInput(const_cast<CallBase *>(call))==next) {
      pending.push_back(call);continue;
     }
-    if(!acceptsCall || !call->isArgOperand(&use) ||
+    if(!ordinary(next->getType()) || !acceptsCall || !call->isArgOperand(&use) ||
         !acceptsCall(*call,call->getArgOperandNo(&use)))return false;
     continue;
    }
@@ -38,8 +42,12 @@ inline bool pointerTransportOnly(const llvm::Value &value,
     continue;
    }
    if(auto *compare=dyn_cast<ICmpInst>(user);compare && compare->isEquality())continue;
-   if(!(isa<BitCastInst>(user)||isa<PHINode>(user)||isa<SelectInst>(user)||
-        isa<FreezeInst>(user)) || !ordinary(user->getType()))return false;
+   // A source ptrtoint/spill copies exactly the same native register word
+   // as a pointer-valued spill. It embeds no pointee offsets. Keep the cast
+   // and store: the verifier still sees and checks the original pointer.
+   if(!(isa<BitCastInst>(user)||isa<PtrToIntInst>(user)||isa<IntToPtrInst>(user)||
+        isa<PHINode>(user)||isa<SelectInst>(user)||isa<FreezeInst>(user)) ||
+       !representation(user->getType()))return false;
    pending.push_back(user);
   }
  }
@@ -64,7 +72,11 @@ inline bool nativePointerTransportLayout(ImageTypes &types,unsigned id,
  auto forwards=[&](const llvm::CallBase &call,unsigned index) {
   return ebpfos::native_set::checkedNativePointerArgument(types,id,call,index);
  };
- return objectParameterLayout(types,id,source,true) &&
-     pointerTransportOnly(argument,forwards);
+ bool word=argument.getType()->isIntegerTy(64) && argument.getParent()->getAttributes().
+     hasParamAttr(argument.getArgNo(),"ebpfos.address.word");
+ return types.layout.getPointerSizeInBits(0)==64 &&
+     !types.layout.isNonIntegralAddressSpace(0) &&
+     objectParameterLayout(types,id,source,true) &&
+     pointerTransportOnly(argument,forwards,word);
 }
 }
