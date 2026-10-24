@@ -5,6 +5,7 @@
 #include "import_abi.h"
 #include "constant_imports.h"
 #include "opaque_source_identity.h"
+#include "register_results.h"
 #include "../compiler_functions.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -278,6 +279,11 @@ int main(int argc,char **argv)
      function.setDLLStorageClass(GlobalValue::DefaultStorageClass);
      function.setComdat(nullptr);
     }
+  // A newly joined source provider can expose an aggregate register result
+  // after the caller's earlier preparation. Legalize these bound calls with
+  // the existing compiler transformation, after checking every source ABI.
+  // Complete bodies, effects and debug scopes still face normal BPF admission.
+  if(sourceClosure)component_link::inlineRegisterResults(*caller);
  }
  if(verifyModule(*caller,&errs()))return 1;
  std::error_code error;raw_fd_ostream output(argv[first+1],error,sys::fs::OF_None);

@@ -114,10 +114,15 @@ class ProviderSelection(unittest.TestCase):
                 self.assertEqual((compiles,checks),(1,1))
                 self.assertEqual(result,rows)
 
-    def test_failed_source_compile_preserves_earlier_product(self):
+    def test_failed_source_compile_replaces_a_refused_callers_stale_stop(self):
         rows,result,compiles,checks=self.source_replay(compiled=False)
         self.assertEqual((compiles,checks),(1,1))
-        self.assertEqual(result,rows)
+        self.assertFalse(result[0]['ready'])
+        self.assertFalse(source_providers.admitted(result[0]))
+        self.assertEqual(result[0]['stage'],'compiler-refusal')
+        self.assertEqual(result[0]['source_component_imports'],['provider'])
+        self.assertNotEqual(result[0]['source'],rows[0]['source'])
+        self.assertEqual(result[1],rows[1])
 
     def test_source_graph_failure_reports_its_actual_joined_graph(self):
         rows,result,compiles,checks=self.source_replay(accepted=False)

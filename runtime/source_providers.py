@@ -143,8 +143,10 @@ def link_source_providers(wk, args, rows):
     checked = verify(wk, current, compiled)
     packed(current.out / 'verified.json.gz', checked)
     prior = {row['id']: row for row in rows}
-    updates = {row['id']: row for row in checked if row.get('ready') and
-               (not admitted(prior[row['id']]) or admitted(row))}
+    # An already refused caller must report its latest checked graph's stop,
+    # including a compiler refusal. Failed growth still preserves admission.
+    updates = {row['id']: row for row in checked
+               if not admitted(prior[row['id']]) or admitted(row)}
     return [updates.get(row['id'], row) for row in rows]
 
 

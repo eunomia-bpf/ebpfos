@@ -1,0 +1,83 @@
+check,value,unit,evidence
+simple_link_initial_refusal,"/workspaces/repository/.build/rt-sha-detach-image-20261020/source/fs/libfs.c:759:10: in function simple_link i32 (ptr, ptr, ptr): only small returns supported",codegen;timestamp_provider_absent_from_selected_cut,results/rt-directory-mutation-source-batches-20261022-01/pipeline-functions.json.gz
+simple_unlink_initial_refusal,"/workspaces/repository/.build/rt-sha-detach-image-20261020/source/fs/libfs.c:793:10: in function __simple_unlink void (ptr, ptr): only small returns supported",codegen;timestamp_provider_absent_from_selected_cut,results/rt-directory-mutation-source-batches-20261022-01/pipeline-functions.json.gz
+__simple_unlink_initial_refusal,"/workspaces/repository/.build/rt-sha-detach-image-20261020/source/fs/libfs.c:793:10: in function __simple_unlink void (ptr, ptr): only small returns supported",codegen;timestamp_provider_absent_from_selected_cut,results/rt-directory-mutation-source-batches-20261022-01/pipeline-functions.json.gz
+__simple_rmdir_initial_refusal,"/workspaces/repository/.build/rt-sha-detach-image-20261020/source/fs/libfs.c:793:10: in function __simple_unlink void (ptr, ptr): only small returns supported",codegen;timestamp_provider_absent_from_selected_cut,results/rt-directory-mutation-source-batches-20261022-01/pipeline-functions.json.gz
+simple_rmdir_initial_refusal,"/workspaces/repository/.build/rt-sha-detach-image-20261020/source/fs/libfs.c:793:10: in function __simple_unlink void (ptr, ptr): only small returns supported",codegen;timestamp_provider_absent_from_selected_cut,results/rt-directory-mutation-source-batches-20261022-01/pipeline-functions.json.gz
+inode_needs_sync,emitted,original_C_prepared_for_named_verification,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+inode_nohighmem,emitted,original_C_prepared_for_named_verification,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+drop_nlink,emitted,original_C_prepared_for_named_verification,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+simple_link,native,libbpf: failed to find BTF for extern 'ns_to_timespec64' [141] section: -2,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+simple_unlink,native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+INTEGER_RESULT_ABI ns_to_timespec64 bytes=16
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in simple_unlink: void (ptr) line=709
+unresolved indirect call in simple_unlink: void (ptr, ptr) line=474
+unresolved indirect call in simple_unlink: void (ptr) line=723
+unresolved indirect call in simple_unlink: i32 (ptr) line=811
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""preserved_scalar_store_widths"":2}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":97,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":3,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":124,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+__simple_unlink,native,libbpf: failed to find BTF for extern 'ns_to_timespec64' [140] section: -2,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+__simple_rmdir,native,libbpf: failed to find BTF for extern 'ns_to_timespec64' [146] section: -2,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+simple_rmdir,native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+INTEGER_RESULT_ABI ns_to_timespec64 bytes=16
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in simple_rmdir: void (ptr) line=709
+unresolved indirect call in simple_rmdir: void (ptr, ptr) line=474
+unresolved indirect call in simple_rmdir: void (ptr) line=723
+unresolved indirect call in simple_rmdir: i32 (ptr) line=811
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""preserved_scalar_store_widths"":2}
+{""bound_object_consumers"":0,""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":102,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":4,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":145,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+inode_set_ctime_current,native,libbpf: failed to find BTF for extern 'ns_to_timespec64' [107] section: -2,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+d_make_discardable,native,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+unresolved indirect call in d_make_discardable: void (ptr) line=709
+unresolved indirect call in d_make_discardable: void (ptr, ptr) line=474
+unresolved indirect call in d_make_discardable: void (ptr) line=723
+unresolved indirect call in d_make_discardable: i32 (ptr) line=811
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""bound_object_consumers"":0,""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":69,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":2,""indexed_object_arguments"":0,""initializer_witnesses"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":3,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":91,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}",results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+ktime_get_coarse_real_ts64_mg,native,libbpf: failed to find BTF for extern 'ns_to_timespec64' [16] section: -2,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
+refused_graph_diagnostic_refresh,2,formerly_stale_codegen_rows_now_name_actual_joined_callback_target_refusals;admitted_callers_still_preserved,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline/prepared.json.gz
+host_return_and_state_pairs,2050,two_1025_case_oracles;both_result_words_and_volatile_counter_retained;ordinary_join_bytes_unchanged;wrong_result_layout_refuses,results/rt-directory-mutation-source-batches-20261022-01/final-result-test-summary.json.gz
+source_provider_controls,17,orchestration_only;refused_graph_progress;failed_replacements_preserve_admitted_graphs,results/rt-directory-mutation-source-batches-20261022-01/source-provider-tests-command.json.gz
+joined_aggregate_calls_legalized,13,existing_LLVM_body_inlining_after_source_and_register_ABI_checks;debug_scopes_effects_and_verifier_limits_retained,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline/source-providers/attempts.json.gz
+inspected_native_callbacks_and_proc_readers,8,no_calls_to_four_link_count_exports;bounded_readback_not_a_whole_image_census,results/rt-directory-mutation-source-batches-20261022-01/native-caller-readback.json.gz
+discardable_dentry_native_callers,1,real_callback_calls_exist_but_unresolved_target_sets_keep_this_entry_unpublished,results/rt-directory-mutation-source-batches-20261022-01/native-callers.disassembly.gz
+command_0_link,2,active_bindings,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/commands.jsonl.gz
+directory_and_symlink_cases,64,per_execution;42_checks;hardlinks_rename_held_unlinked_bytes_directory_counts_and_EPERM;512_byte_symlinks_hardlinked_unlinked_and_read_with_guards_and_truncation,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/native/console.csv.gz
+console_first,64,native_matching_cases;new_entry_counts_checked_separately,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/console-first.csv.gz
+process_terminal_first,192,native_matching_cases,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/maps-first.csv.gz
+console_restored,64,native_matching_cases;new_entry_counts_checked_separately,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/console-restored.csv.gz
+process_terminal_restored,192,native_matching_cases,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_entries;zero_means_publication_only,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,observed_entries;zero_means_publication_only,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+drop_nlink_actual_calls,0,observed_entries;zero_means_publication_only,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+inode_needs_sync_actual_calls,0,observed_entries;zero_means_publication_only,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+inode_nohighmem_actual_calls,0,observed_entries;zero_means_publication_only,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,5,exact_rollback_bindings;all_published_descriptors_closed,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/version.gz
+drop_nlink_named_verifier,48,processed_instructions;unchanged_1000000_limit,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/candidate9.verifier.gz
+inode_needs_sync_named_verifier,65,processed_instructions;unchanged_1000000_limit,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/candidate5.verifier.gz
+inode_nohighmem_named_verifier,38,processed_instructions;unchanged_1000000_limit,results/rt-directory-mutation-source-batches-20261022-01/guest-callers/compiled/session-0/candidate7.verifier.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/composed/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/composed/source-providers/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/caller-pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/caller-pipeline/source-providers/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline/source-providers/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/legalized-pipeline/verify/kvm/named-source-list.serial.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-directory-mutation-source-batches-20261022-01/legalized-pipeline/source-providers/verify/kvm/named-source-list.serial.gz
+all_recorded_kvm_boots,10,source_guests_plus_separate_native_compiled_pair,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline/summary.json.gz
+new_linked_names,2,two_new_inode_entries;drop_nlink_previously_admitted;ordinary_call_cost_and_benefit_unmeasured,results/rt-directory-mutation-source-batches-20261022-01/final-pipeline-functions.json.gz
