@@ -1,0 +1,253 @@
+kind,item,before,after,ELF_changed_or_delta,before_failure_or_detail,after_failure
+paired_root,emulate_vsyscall_gp,0,0,False,,
+paired_root,collect_events,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,collect_event,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,decode_branch_type,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,intel_commit_scheduling,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pt_event_addr_filters_sync,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pt_buffer_reset_offsets,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pt_buffer_reset_markers,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,handle_xfd_event,0,0,False,,
+paired_root,topo_set_ids,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,cpu_topology_fixup_amd,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,ibt_save,0,0,False,,
+paired_root,ibt_restore,0,0,False,,
+paired_root,cet_disable,0,0,False,,
+paired_root,x86_virt_spec_ctrl,0,0,False,,
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0,0,False,,
+paired_root,bp_init_aperfmperf,0,0,False,,
+paired_root,ap_init_aperfmperf,0,0,False,,
+paired_root,tsx_dev_mode_disable,0,0,False,,
+paired_root,acpi_processor_init_invariance_cppc,0,0,False,,
+paired_root,hpet_is_pc10_damaged,0,0,False,,
+paired_root,mm_free_global_asid,0,0,False,,
+paired_root,cpu_cache_invalidate_memregion,0,0,False,,
+paired_root,emit_spectre_bhb_barrier,0,0,False,,
+paired_root,set_worker_dying,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,wq_update_node_max_active,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,uevent_filter,0,0,False,,
+paired_root,ns_tree_node_del,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,splice_balance_callbacks,0,0,False,,
+paired_root,post_init_entity_util_avg,0,0,False,,
+paired_root,get_push_task,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rq_online_rt,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rq_offline_rt,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,dequeue_pushable_task,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,enqueue_pushable_task,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,enqueue_pushable_dl_task,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,get_next_freq,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rate_limit_us_store,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,prb_init,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,irq_chip_redirect_set_affinity,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,irq_fixup_move_pending,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rcu_cblist_enqueue,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rcu_segcblist_enqueue,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rcu_segcblist_entrain,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rcu_segcblist_extract_done_cbs,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rcu_segcblist_extract_pend_cbs,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rcu_segcblist_merge,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,stack_trace_consume_entry,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,alarmtimer_enqueue,-13,-13,True,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__futex_unqueue,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__futex_queue,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__futex_wake_mark,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,ftrace_rec_iter_next,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rb_set_head_page,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rb_update_meta_page,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rb_iter_reset,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rb_inc_iter,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rb_iter_head_event,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rb_advance_iter,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,tracer_tracing_on,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,tracer_tracing_off,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,tracer_tracing_disable,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,tracer_tracing_enable,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_print_bputs_msg_only,-13,-13,True,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar'
+paired_root,trace_print_printk_msg_only,-13,-13,True,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_wake_hex,-22,-22,False,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568
+paired_root,trace_ctxwake_bin,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_ctxwake_hex,-13,-13,False,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_ctx_hex,-22,-22,False,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568
+paired_root,trace_fn_hex,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_fn_bin,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_seq_puts,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_seq_putmem_hex,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_seq_putmem,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,trace_seq_putc,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,traceoff_trigger,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,traceon_trigger,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,dynevent_cmd_init,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,bpf_clear_singular_ids,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,adjust_btf_func,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mark_ptr_or_null_regs,-13,-13,True,"R3 unbounded memory access, make sure to bounds check any such access","R3 unbounded memory access, make sure to bounds check any such access"
+paired_root,release_reference_nomark,-13,-13,True,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,release_reference_state,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,release_reference,-22,-22,True,R1 type=scalar expected=fp,R1 type=scalar expected=fp
+paired_root,release_lock_state,-13,-13,True,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_'
+paired_root,mark_btf_func_reg_size,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,scrub_special_slot,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mark_reg_stack_read,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,bpf_insn_successors,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,bpf_live_stack_query_init,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__bpf_lru_list_rotate,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,bpf_selem_link_storage_nolock,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,bpf_opt_hard_wire_dead_code_branches,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,bpf_remove_fastcall_spills_fills,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,btf_check_sorted,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,env_stack_push,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,btf_field_iter_next,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,perf_event__output_id_sample,-13,-13,False,R1 cannot write into rdonly_untrusted_mem,R1 cannot write into rdonly_untrusted_mem
+paired_root,perf_event_set_state,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,perf_event_groups_insert,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rotate_ctx,-13,-13,False,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+paired_root,exclusive_event_init,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,perf_output_sample_regs,-13,-13,False,R1 cannot write into rdonly_untrusted_mem,R1 cannot write into rdonly_untrusted_mem
+paired_root,perf_swevent_del,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,perf_output_copy,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,perf_output_copy_aux,-7,-7,False,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.
+paired_root,snapshot_page,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,free_area_init_core,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pcpu_alloc_area,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pcpu_chunk_relocate,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pcpu_chunk_populated,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pcpu_free_area,setup_refusal,setup_refusal,False,component unit duplicate state needs binding: pcpu_unit_size,component unit duplicate state needs binding: pcpu_unit_size
+paired_root,pcpu_chunk_depopulated,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pcpu_init_md_blocks,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,vma_interval_tree_insert,-2,-2,False,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2
+paired_root,vma_interval_tree_augment_rotate,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,vma_interval_tree_remove,-2,-2,False,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [56] section: -2,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [56] section: -2
+paired_root,vma_interval_tree_insert_after,-2,-2,False,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [48] section: -2
+paired_root,anon_vma_interval_tree_insert,-2,-2,False,libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [22] section: -2,libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [22] section: -2
+paired_root,__anon_vma_interval_tree_augment_rotate,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,anon_vma_interval_tree_remove,-2,-2,False,libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [32] section: -2,libbpf: failed to find BTF for extern '__anon_vma_interval_tree_augment_rotate' [32] section: -2
+paired_root,find_vma_prev,-13,-13,False,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+paired_root,free_vmap_area_rb_augment_cb_rotate,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insert_vmap_area,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insert_vmap_area_augment,-13,-13,True,"invalid access to memory, mem_size=24 off=-16 size=8","invalid access to memory, mem_size=24 off=-16 size=8"
+paired_root,__remove_shared_vm_struct,-2,-2,False,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [126] section: -2,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [126] section: -2
+paired_root,__vma_link_file,-2,-2,False,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [118] section: -2,libbpf: failed to find BTF for extern 'vma_interval_tree_augment_rotate' [118] section: -2
+paired_root,find_mergeable_anon_vma,-13,-13,False,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+paired_root,unmapped_area,-13,-13,False,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,unmapped_area_topdown,-13,-13,False,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,memblock_remove_region,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,memblock_trim_memory,-13,-13,True,R9 invalid mem access 'scalar',R9 invalid mem access 'scalar'
+paired_root,__rcu_free_sheaf_prepare,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mnt_ns_loop,0,0,False,,
+paired_root,mnt_set_mountpoint,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,make_visible,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mnt_ns_from_dentry,0,0,False,,
+paired_root,attach_mnt,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,transfer_propagation,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,stable_page_flags,-22,-22,False,math between mem pointer and register with unbounded min value is not allowed,math between mem pointer and register with unbounded min value is not allowed
+paired_root,devpts_reconfigure,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__kfifo_in_r,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__kfifo_in,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__kfifo_dma_in_finish_r,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rhashtable_walk_peek,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__rhashtable_walk_find_next,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,rhashtable_walk_next,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,inflate_fast,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,zlib_inflate,-13,-13,True,R8 cannot write into rdonly_untrusted_mem,R8 cannot write into rdonly_untrusted_mem
+paired_root,zlib_updatewindow,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,zlib_inflateIncomp,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,xz_dec_lzma2_run,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,lzma_main,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,xz_dec_bcj_run,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,is_acpi_device_node,0,0,False,,
+paired_root,acpi_fwnode_device_is_available,0,0,False,,
+paired_root,acpi_fwnode_device_dma_supported,0,0,False,,
+paired_root,acpi_fwnode_device_get_dma_attr,0,0,False,,
+paired_root,acpi_node_get_parent,0,0,False,,
+paired_root,acpi_fwnode_get_parent,0,0,False,,
+paired_root,is_acpi_data_node,0,0,False,,
+paired_root,acpi_rs_get_resource_source,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,dev_is_pnp,0,0,False,,
+paired_root,tty_standard_install,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,tty_init_termios,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,canon_copy_from_read_buf,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,copy_from_read_buf,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,tty_port_install,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,pty_remove,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,vc_setGx,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,uart_install,-13,-13,False,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mem32_serial_out,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mem16_serial_out,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mem_serial_out,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,klist_children_get,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,device_match_acpi_handle,0,0,False,,
+paired_root,device_match_acpi_dev,0,0,False,,
+paired_root,klist_devices_get,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,input_handle_abs_event,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,input_default_setkeycode,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,input_mt_get_slot_by_key,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,input_mt_assign_slots,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,move_trip_to_sorted_list,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,thermal_zone_set_trip_hyst,-13,-13,False,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,amd_pstate_update_min_max_limit,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,amd_pstate_init_boost_support,0,0,False,,
+paired_root,amd_pstate_init_floor_perf,0,0,False,,
+paired_root,intel_pstate_disable_hwp_interrupt,0,0,False,,
+paired_root,hwp_get_cpu_scaling,0,0,False,,
+paired_root,hid_concatenate_last_usage_page,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,hid_scan_main,-13,-13,True,"R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first"
+paired_root,hidinput_setkeycode,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_wr_walk_index,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_ascend,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,multi_src_setup,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,cp_dst_to_slots,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_wr_walk_descend,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_empty_area_rev,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_empty_area,-13,-13,False,R6 invalid mem access 'trusted_ptr_or_null_',R6 invalid mem access 'trusted_ptr_or_null_'
+paired_root,mas_skip_node,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_prev,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_prev_setup,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_prev_slot,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_prev_node,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_walk,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_next,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_next_setup,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_next_slot,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_next_node,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_prev_range,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_next_range,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_find_rev,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_find_rev_setup,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_find_range_rev,-13,-13,True,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_find_range,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,mas_find,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,seq_buf_puts,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,seq_buf_putc,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,seq_buf_putmem,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,timerqueue_linked_add,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,timerqueue_del,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,timerqueue_add,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_has_rep_prefix,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,get_eff_addr_reg,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,get_eff_addr_sib,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,get_eff_addr_modrm,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_decode_mmio,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_is_nop,-13,-13,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_prefixes,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_opcode,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_modrm,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_rip_relative,-13,-13,False,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_sib,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_displacement,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_immediate,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_get_length,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,insn_decode,-13,-13,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+paired_root,__ebpfos_callback_151,-13,-13,True,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+paired_root,__ebpfos_callback_152,-13,-13,True,R8 invalid mem access 'scalar',R8 invalid mem access 'scalar'
+paired_root,__ebpfos_callback_153,-13,-13,True,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+paired_root,__ebpfos_callback_154,-13,-13,True,R8 invalid mem access 'scalar',R8 invalid mem access 'scalar'
+paired_root,__ebpfos_callback_157,-13,-13,True,R8 invalid mem access 'scalar',R8 invalid mem access 'scalar'
+paired_root,__ebpfos_callback_158,-13,-13,True,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+whole_image,named,3401,3401,0,,
+whole_image,closure_complete,3234,3234,0,,
+cohort,source_recompiled,153,153,0,,
+cohort,roots,243,243,0,,
+cohort,loadable,242,242,0,pcpu_free_area: duplicate pcpu_unit_size,same
+cohort,program_loads,34,34,0,,
+cohort,changed_ELFs,0,51,51,no changed first verifier failures,
+identity,admission_kernel,,Linux 7.1.8 #10,,legacy MAX_SUBPROGS=2048 versus upstream 256; no verifier changes,
+execution,differential_pairs,0,0,0,admission only,
