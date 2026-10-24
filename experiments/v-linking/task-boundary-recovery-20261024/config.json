@@ -1,0 +1,9 @@
+{
+  "driver": "python3 tools/rt.py check-task-transition",
+  "replay": "results/v-task-transition-20261024/replay",
+  "work": "/var/tmp/v-task-recovery-20261024",
+  "raw": "results/v-task-recovery-20261024",
+  "kernel": "40a182760c92d8c52154d708e4c7981bdde4775d",
+  "scope": "fresh boots of retained artifacts; no current dirty-kernel execution claim",
+  "scratch_cap_bytes": 40000000000
+}

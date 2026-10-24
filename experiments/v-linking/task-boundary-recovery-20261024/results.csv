@@ -1,0 +1,32 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator
+whole_image_relinkable,,functions,not established by this focused syscall-unit check
+source_unit_originals_previously_exercised,2,functions,separate Linux lcm source-unit report
+task_unit_syscall_entries,2,entries,sched_get_priority_min and max; diagnostic directly verified bodies
+task_unit_generations,4,generations,four immutable two-entry views; one nested sleeping old function
+task_boundary_publications,5,operations,held-frame change; two later generations; predecessor rollback; native restore
+held_call_elapsed,1529125341,ns,native helper sleeps 1500ms inside old nested verified function
+request_after_old_call_begin,1248327,ns,request issued while old nested function is still on stack
+fault_overrides_pending_change,1,operations,unprivileged old body revokes; pending new view cannot reinstate changed code
+pending_task_exit,1,operations,SIGKILL while blocked drops the only pending lease; incoming version never runs
+retired_program_ids,5,programs,four generations plus fault graph disappear after descriptors close and RCU/stack retirement
+old_helper_unloads,1,modules,ordinary delete_module succeeds after old-frame retention
+control_assertions,183,checks,actual stock loads; stale/invalid/duplicate/cancel; results; exited target; leases
+queue_release_observe_0,9090,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_1,6520,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_2,5931,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_3,6300,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+call_median_native_before,57.93039,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_before,2000000,calls,actual measured syscall batches
+call_median_selected,53.306835,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_selected,2000000,calls,actual measured syscall batches
+call_median_native_after,55.598635,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_after,2000000,calls,actual measured syscall batches
+call_median_native_final,61.87813,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_final,2000000,calls,actual measured syscall batches
+call_median_separate_native,212.113385,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_separate_native,2000000,calls,actual measured syscall batches
+replayed_guests,2,guests,retained changed and original images; fresh KVM boots
+replay_benchmark_calls,10000000,calls,five phases with 2M syscall calls each
+replay_scratch_observed,28528852,bytes,node-local scratch; build scratch from original step already deleted
+replay_scratch_cap,40000000000,bytes,lane limit; observed scratch below cap

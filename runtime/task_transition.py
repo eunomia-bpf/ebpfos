@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import json
+import shutil
 import statistics
 import subprocess
 import sys
@@ -13,12 +14,32 @@ from runtime.pipeline import ROOT, guest
 def main(arguments=None):
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['sdk', 'kernel-source', 'kernel-build', 'image', 'native-image',
-                 'libbpf', 'pahole', 'work', 'out']:
+                 'libbpf', 'pahole']:
+        p.add_argument('--'+name, type=Path)
+    for name in ['work', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--replay', type=Path,
+                   help='Replay retained compressed images, controller, manager and versions without build scratch')
     p.add_argument('--csv', type=Path)
     a = p.parse_args(arguments)
     w, out = a.work.resolve(), a.out.resolve()
     w.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
+    if a.replay:
+        directory = w/'replay'; directory.mkdir(exist_ok=True)
+        names = ['transition', 'manager.o', 'rt_revoke_hold.ko', 'fault.o',
+                 *['v'+str(value)+'.o' for value in range(2, 6)]]
+        for name in [*names, 'bzImage', 'native-bzImage']:
+            with gzip.open(a.replay/(name+'.gz'), 'rb') as source, (directory/name).open('wb') as target:
+                shutil.copyfileobj(source, target)
+        execute(w, out, directory/'bzImage', directory/'native-bzImage',
+                {name: directory/name for name in names})
+        if a.csv:
+            report(out, a.csv)
+        return
+    missing = [name for name in ['sdk', 'kernel_source', 'kernel_build', 'image',
+               'native_image', 'libbpf', 'pahole'] if getattr(a, name) is None]
+    if missing:
+        p.error('build requires '+', '.join('--'+name.replace('_', '-') for name in missing))
 
     def run(label, args):
         args = list(map(str, args)); q = subprocess.run(args, capture_output=True)
@@ -60,17 +81,21 @@ def main(arguments=None):
              'rt_revoke_hold.ko': modules/'rt_revoke_hold.ko'}
     files.update({'v'+str(value)+'.o': w/('v'+str(value)+'.o') for value in range(2, 6)})
     files['fault.o'] = w/'fault.o'
+    execute(w, out, a.image.resolve(), a.native_image.resolve(), files)
+    if a.csv:
+        report(out, a.csv)
+
+
+def execute(w, out, image, native_image, files):
     launch = ('/bin/busybox insmod /rt_revoke_hold.ko || exit 1\n'
         '/bin/busybox taskset -c 0 /transition /manager.o /v2.o /v3.o /v4.o /v5.o /fault.o'
         ' > /output/transition.csv 2> /output/transition.err\n'
         'echo $? > /output/controller.rc\n')
-    guest(w/'compiled', out, a.image.resolve(), files, launch,
+    guest(w/'compiled', out, image, files, launch,
           'compiled', memory_mib=2048, timeout_seconds=180)
-    guest(w/'native', out, a.native_image.resolve(), {'transition': w/'transition'},
+    guest(w/'native', out, native_image, {'transition': files['transition']},
           '/bin/busybox taskset -c 0 /transition native > /output/native.csv\n'
           'echo $? > /output/controller.rc\n', 'native', memory_mib=2048, timeout_seconds=180)
-    if a.csv:
-        report(out, a.csv)
 
 
 def report(directory, destination):
