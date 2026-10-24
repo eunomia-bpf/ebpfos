@@ -13,6 +13,11 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
   if(global.getName().starts_with("__ebpfos_source_decl_"))witnesses.push_back(&global);
  if(witnesses.empty())return 0;
  DIBuilder debug(module,true);SmallPtrSet<Metadata *,16> removed;
+ SmallPtrSet<GlobalVariable *,16> described;
+ for(auto &global:module.globals()) {
+  SmallVector<DIGlobalVariableExpression *,2> existing;global.getDebugInfo(existing);
+  if(!existing.empty())described.insert(&global);
+ }
  for(auto *witness:witnesses) {
   auto *target=witness->hasInitializer() ? witness->getInitializer()->stripPointerCasts():nullptr;
   auto *object=dyn_cast_or_null<GlobalVariable>(target);
@@ -42,10 +47,11 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
          {function->getSubprogram()->getType()}));
    }
   } else {
-  SmallVector<DIGlobalVariableExpression *,2> existing;object->getDebugInfo(existing);
   // A differently named extern can have the same assembler symbol as a
   // definition in this TU. Its genuine definition remains authoritative.
-  if(object->isDeclaration() && existing.empty()) {
+  // Retain every extern alias witness; consumers must not silently choose
+  // the first C type when several names bind the same assembler symbol.
+  if(object->isDeclaration() && !described.contains(object)) {
    auto *decl=debug.createGlobalVariableExpression(variable->getScope(),witness->getName().drop_front(StringRef("__ebpfos_source_decl_").size()),
        object->getName(),variable->getFile(),variable->getLine(),pointer->getBaseType(),
        false,false,nullptr,nullptr,nullptr,0,variable->getAnnotations());

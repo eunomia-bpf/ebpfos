@@ -42,7 +42,7 @@ def main():
         return result.stdout
 
     for index, pair in enumerate(config['pairs']):
-        effects, hashes = {}, {}
+        effects, hashes, declarations = {}, {}, {}
         retained_pair = dict(pair)
         for version in ('old', 'new'):
             source = Path(pair[version]['ir'])
@@ -52,6 +52,14 @@ def main():
             if source.suffix == '.gz':
                 data = gzip.decompress(data)
             hashes[version] = hashlib.sha256(data).hexdigest()
+            if pair[version].get('code_comparison'):
+                proof=Path(pair[version]['code_comparison'])
+                evidence=proof.read_bytes()
+                evidence=gzip.decompress(evidence) if proof.suffix=='.gz' else evidence
+                record=json.loads(evidence)
+                assert record['before_sha256']==pair[version]['source_ir_sha256'] and record['after_sha256']==hashes[version]
+                assert record['rc']==0 and not record['stdout'] and not record['stderr'] and record['data_unchanged']
+                declarations[version]=record
             retained = out / 'inputs' / (hashes[version] + '.bc.gz')
             retained.parent.mkdir(exist_ok=True)
             if not retained.exists():
@@ -95,6 +103,7 @@ def main():
             reference = json.loads(gzip.decompress((args.reference / (str(index) + '-comparison.json.gz')).read_bytes()))
             reference = reference.get('tool', reference)
         record = dict(tool=result, host=host, self_allowed=selves, reference=reference, inputs=hashes)
+        if declarations:record['source_declarations']=declarations
         (out / (str(index) + '-comparison.json.gz')).write_bytes(gzip.compress(json.dumps(record).encode()))
         rows.append(dict(index=index, commit=pair['commit'], function=pair['function'],
                          allowed=int(result['allowed']), reason=result['reason'],

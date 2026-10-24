@@ -203,7 +203,7 @@ def memory_classification(record):
         pairs = list(csv.DictReader(stream))
     rows = []
     diagnostic = record.get('diagnostics', 'memory')
-    assert diagnostic in ('memory', 'assembly')
+    assert diagnostic in ('memory', 'assembly', None)
     for side in ('before', 'after'):
         failures = collections.defaultdict(set)
         sites = collections.Counter()
@@ -216,8 +216,10 @@ def memory_classification(record):
                 with opened(Path(str(prefix)+'-effects.json')) as stream:
                     effect = json.load(stream)
                 errors.update(effect['unresolved'])
-                with opened(Path(str(prefix)+'-'+diagnostic+'.json')) as stream:
-                    diagnostics = json.load(stream)
+                diagnostics = []
+                if diagnostic:
+                    with opened(Path(str(prefix)+'-'+diagnostic+'.json')) as stream:
+                        diagnostics = json.load(stream)
                 for access in diagnostics:
                     category = access['base_kind'] if diagnostic == 'memory' else access.get('classification', 'opaque')
                     key = ('root:' if access['function'] == pair['function'] else 'callee:')+category
@@ -237,8 +239,36 @@ def memory_classification(record):
                                 str(len({commit for commit, function in owners[key]}))+
                                 '; access observations across both source versions, not unique image instructions')
                     for key, count in sorted(sites.items(), key=lambda item: (-item[1], item[0])))
-        rows.extend(dict(kind=diagnostic+'_classification_summary', item=side+':'+name, count=count)
+        rows.extend(dict(kind=(diagnostic or 'source_effects')+'_classification_summary', item=side+':'+name, count=count)
                     for name, count in [('pairs', len(pairs)), ('complete_pairs', complete), ('allowed_pairs', allowed)])
+    return rows
+
+
+def declaration_classification(record):
+    rows=memory_classification(dict(record,diagnostics=None))
+    with Path(record['pairs']).open() as stream:pairs=list(csv.DictReader(stream))
+    counts=collections.Counter()
+    for pair in pairs:
+        for version in ('old','new'):
+            effects=[]
+            for side in ('before','after'):
+                with opened(Path(record[side])/(pair['index']+'-'+version+'-effects.json')) as stream:
+                    effects.append(json.load(stream))
+            before,after=effects
+            for name,binding in after.get('global_storage',{}).items():
+                old=before.get('global_storage',{}).get(name,{})
+                counts['recovered_global_source_bindings']+=bool(binding.get('source') and not old.get('source'))
+                counts['retained_global_annotations']+=bool(binding.get('source_annotations'))
+            assert not before['complete'] or after['complete'],('complete effects regressed',pair['index'],version)
+    rows.extend(dict(kind='declaration_migration',item=name,count=count,
+                     detail='binding observations across source pairs/versions, not unique whole-image globals')
+                for name,count in sorted(counts.items()))
+    with opened(Path(record['code_comparisons'])) as stream:receipts=json.load(stream)
+    assert all(row['data_unchanged'] and row['rc']==0 and not row['stdout'] and not row['stderr'] for row in receipts)
+    rows.extend(dict(kind='declaration_migration',item=name,count=count,
+                     detail='original data/aliases/module assembly compared; all original function IR compared by LLVM')
+                for name,count in [('source_modules_compared',len(receipts)),
+                                  ('original_definitions_compared',sum(len(row['functions']) for row in receipts))])
     return rows
 
 
@@ -535,6 +565,8 @@ def main():
     if config.get('assembly_classification'):
         rows.extend(memory_classification(dict(config['assembly_classification'], diagnostics='assembly')))
         rows.extend(assembly_migration(config['assembly_classification']))
+    if config.get('declaration_classification'):
+        rows.extend(declaration_classification(config['declaration_classification']))
     if config.get('array_inventory'):
         record = config['array_inventory']
         inventories = []

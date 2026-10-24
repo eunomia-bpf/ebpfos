@@ -88,7 +88,8 @@ def replay_effects(a,work,out,report):
     before=(report/'results.csv').read_bytes();(out/'before.csv.gz').write_bytes(gzip.compress(before))
     private=work/'report';private.mkdir()
     (private/'results.csv').write_bytes(before);(private/'analysis.md').write_text('[CSV](results.csv).\n')
-    pairs=effects_pairs(a.retained_run.resolve());config=work/'pairs.json'
+    pairs=(json.loads(a.effects_config.read_text())['pairs'] if getattr(a,'effects_config',None)
+           else effects_pairs(a.retained_run.resolve()));config=work/'pairs.json'
     config.write_text(json.dumps(dict(pairs=pairs)))
     identities={}
     for name,source in [('reader',a.effects_reader),('host',a.effects_host)]:
@@ -246,6 +247,7 @@ def main():
     p.add_argument('--refresh-footprints',action='store_true',help='allow newly discovered image functions; never remove old targets')
     p.add_argument('--effects-only',action='store_true',help='recheck exact retained source IR with U tools; preserve compilation and KVM results')
     p.add_argument('--effects-reader',type=Path)
+    p.add_argument('--effects-config',type=Path,help='source pairs with retained declaration metadata and code/data comparison records')
     p.add_argument('--effects-host',type=Path)
     p.add_argument('--prepare-only',action='store_true',help='retain a completed effects replay for --collect-only without changing the shared benchmark')
     for name in ['work', 'out', 'report']:p.add_argument('--'+name, type=Path)

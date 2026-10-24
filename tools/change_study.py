@@ -22,8 +22,9 @@ import time
 import uuid
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+SOURCE_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get('EBPFOS_STUDY_ROOT', SOURCE_ROOT)).resolve()
+sys.path.insert(0, str(SOURCE_ROOT))
 
 
 def packed(path, value):
@@ -160,7 +161,11 @@ class Study:
                 group = Path(original['function']['versions'][version]['ir']).parent.name
                 data = gzip.decompress((prior / key[0] / group / (version + '-input.bc.gz')).read_bytes())
                 if hashlib.sha256(data).hexdigest() != verdict['inputs'][version]:
-                    raise ValueError('effects replay used different source IR: ' + str((key, version)))
+                    proof=verdict.get('source_declarations',{}).get(version,{})
+                    if (proof.get('before_sha256')!=hashlib.sha256(data).hexdigest() or
+                        proof.get('after_sha256')!=verdict['inputs'][version] or proof.get('rc')!=0 or
+                        proof.get('stdout') or proof.get('stderr') or not proof.get('data_unchanged') or not proof.get('functions')):
+                        raise ValueError('effects replay used different executable source IR: ' + str((key, version)))
             if bool(verdict['tool']['allowed']) != bool(int(row['allowed'])):
                 raise ValueError('effects replay CSV disagrees with comparison: ' + str(key))
             joined[key] = dict(row=row, original=original, comparison=verdict)
@@ -425,6 +430,8 @@ class Study:
                     '-fno-discard-value-names', '-iquote', self.source / Path(member['path']).parent,
                     '-Xclang', '-disable-llvm-passes', '-Xclang', '-load', '-Xclang', self.tools / 'function-spans.so',
                     '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-function-spans',
+                    '-Xclang', '-load', '-Xclang', self.tools / 'source-declarations.so',
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-declarations',
                     '-emit-llvm', '-c', self.source / member['path'], '-o', initial]
                 built = self.command(prefix + '/' + version + '-frontend', command, cwd=self.build,
                     env=dict(self.environment, EBPFOS_FUNCTION_SPANS=str(spans)), check=False)
@@ -436,7 +443,9 @@ class Study:
                 changed = changed_sources(footprint,replay['hunks'][member['path']],version)
                 if not built.returncode:
                     promoted = self.command(prefix + '/' + version + '-promote',
-                        ['opt-18', '-passes=sroa,mem2reg,simplifycfg', initial, '-o', ir], check=False)
+                        ['opt-18', '-load-pass-plugin='+str(self.tools / 'source-boundaries.so'),
+                         '-passes=ebpfos-native-source,sroa,mem2reg,simplifycfg', initial, '-o', ir], check=False,
+                        env={k:v for k,v in self.environment.items() if k not in ('EBPFOS_NATIVE_SET','EBPFOS_SOURCE_ROOTS')})
                     if promoted.returncode:built = promoted
                 recipe = directory / (version + '.cmd')
                 from runtime.native_build import recipe_commands
