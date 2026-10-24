@@ -1,0 +1,282 @@
+kind,id,function,recorded_pc,origin,count,register,state,failed_instruction,producer_pc,producer_instruction,ir_instruction,evidence,argument,copies,operations,callee,base_register,base_state,load_offset,load_bits,btf_id,type,field,offset,writes,initializers,maximum,unproved_value,unknown_writers,unknown_scalar_spans,read_promotion,verified_gain,linked_gain,message,source
+saved_pointer_origin,100,do_collect,43,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,101,do_header,17,memory_load,,1,scalar(),r5 = *(u8 *)(r1 +1),16,r1 = *(u64 *)(r1 +0),,,,,,,1,"map_value(ks=4,vs=188)",0,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/retained-root-only-after/kvm/unused-result-inputs-1792659448161747677-0.tar.gz::./101.verifier
+saved_pointer_origin,106,do_reset,29,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,152,set_vsyscall_pgtable_user_bits,29,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,508,intel_pmu_pebs_data_source_adl,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,509,intel_pmu_pebs_data_source_mtl,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,510,intel_pmu_pebs_data_source_arl_h,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,511,intel_pmu_pebs_data_source_lnl,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,618,x86_perf_get_lbr,18,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,760,decode_bug,17,incoming_value,,4,"scalar(id=1,umin=0x7ffffffff000)",r5 = *(u8 *)(r4 +0),,,,,1,16:r4 = r7;14:r7 = r1,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-1.tar.gz::./760.verifier
+saved_pointer_origin,1655,arch_set_cpu_capacity,36,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,1680,topo_register_apic,175,other_definition,,1,scalar(),*(u32 *)(r1 +0) = r6,174,r1 += r3,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/retained-root-only-after/kvm/unused-result-inputs-1792659448161747677-0.tar.gz::./1680.verifier
+saved_pointer_origin,2088,apic_mem_wait_icr_idle,4,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2174,__ioapic_write_entry,33,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2194,native_io_apic_read,25,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',
+saved_pointer_origin,2216,io_apic_modify_irq,46,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,2249,native_apic_mem_eoi,5,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2250,native_apic_mem_write,14,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',
+saved_pointer_origin,2287,hpet_clkevt_set_state_oneshot,26,other_definition,,1,scalar(),*(u8 *)(r1 +3) = r2,23,r1 += r6,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-0.tar.gz::./2287.verifier
+saved_pointer_origin,2288,hpet_clkevt_set_next_event,33,other_definition,,1,scalar(),*(u8 *)(r1 +3) = r2,29,r1 += r8,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-0.tar.gz::./2288.verifier
+saved_pointer_origin,2289,hpet_clkevt_set_state_shutdown,26,other_definition,,1,scalar(),*(u8 *)(r1 +3) = r2,23,r1 += r6,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-1.tar.gz::./2289.verifier
+saved_pointer_origin,2294,hpet_restart_counter,15,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2414,vmemmap_use_new_sub_pmd,46,other_definition,,1,"scalar(id=8+0,umin=1)",*(u8 *)(r1 +0) = r2,44,r1 += r8,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-iterator-induction-20261022/before/kvm/unused-result-inputs-1792666232008283207-0.tar.gz::./2414.verifier
+saved_pointer_origin,2567,populate_pte,111,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',
+saved_pointer_origin,2650,emit_cfi,12,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,2651,emit_store_stack_imm64,19,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,2652,save_args,135,memory_load,,7,scalar(),*(u16 *)(r7 +0) = r1,106,r7 = *(u64 *)(r1 +0),,,,,,,1,mem(sz=8),0,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/final/kvm/unused-result-inputs-1792692138120572469-3.tar.gz::./2652.verifier
+saved_pointer_origin,2653,emit_mov_imm64,84,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2657,emit_align,93,memory_load,,7,scalar(),*(u8 *)(r7 -1) = r1,6,r7 = *(u64 *)(r1 +0),,,,,89:r7 += 1,,1,mem(sz=8),0,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-4.tar.gz::./2657.verifier
+saved_pointer_origin,2658,emit_ldx,366,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R0 invalid mem access 'scalar',
+saved_pointer_origin,2659,emit_mov_imm32,141,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,2660,emit_stx,203,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R0 invalid mem access 'scalar',
+saved_pointer_origin,2667,emit_indirect_jump,17,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,2671,emit_mov_reg,224,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,2672,emit_insn_suffix_SIB,108,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,2673,emit_ldx_index,39,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2674,emit_stx_index,40,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2734,set_task_stack_end_magic,7,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,2779,execdomains_proc_show,14,other_definition,,2,scalar(),*(u8 *)(r2 +29) = r3,12,r2 += r3,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-1.tar.gz::./2779.verifier
+saved_pointer_origin,3204,flush_signal_handlers,55,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,3336,propagate_has_child_subreaper,41,memory_load,,6,scalar(id=1),*(u8 *)(r6 +0) = r7,7,r6 = *(u64 *)(r9 +1488),,,,,8:r6 += 128,,9,mem(sz=2368),1488,64,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-2.tar.gz::./3336.verifier
+saved_pointer_origin,3571,exchange_tids,28,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',
+saved_pointer_origin,3611,param_set_bool_enable_only,13,memory_load,,7,scalar(),r8 = *(u8 *)(r7 +0),12,r7 = *(u64 *)(r2 +32),,,,,,,2,mem(sz=40),32,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-1.tar.gz::./3611.verifier
+saved_pointer_origin,4613,requeue_task_rt,22,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R5 invalid mem access 'scalar',
+saved_pointer_origin,4807,housekeeping_test_cpu,55,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,4959,mutex_trylock,18,memory_load,,3,"scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0;",r3 |= r1,7,r2 = *(u64 *)(r6 +0),,,,16:r3 = r2,17:r3 &= 3,,6,mem(sz=24),0,64,,,,,,,,,,,,,,R3 bitwise operator |= on pointer prohibited,/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-3.tar.gz::./4959.verifier
+saved_pointer_origin,5760,srcu_get_delay,61,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',
+saved_pointer_origin,6042,dma_set_mask,18,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-4.tar.gz::./6042.verifier
+saved_pointer_origin,6119,swiotlb_init_io_tlb_pool,53,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,6620,update_vsyscall,16,memory_load,,9,scalar(),r1 = *(u32 *)(r9 +0),15,r9 = *(u64 *)(r1 +0),,,,,,,1,"map_value(ks=4,vs=8)",0,64,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/after/kvm/packet-results-0.tar.gz::./6620.verifier
+saved_pointer_origin,6621,update_vsyscall_tz,9,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,6833,__ftrace_hash_rec_update,101,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,6835,ftrace_ops_test,32,memory_load,,1,scalar(),r1 = *(u64 *)(r1 +8),31,r1 = *(u64 *)(r7 +80),,,,,,,7,mem(sz=200),80,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-composed-memory-loops-20261022/before/kvm/unused-result-inputs-1792664093987960889-2.tar.gz::./6835.verifier
+saved_pointer_origin,6853,ftrace_find_rec_direct,8,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,6910,ftrace_find_tramp_ops_any,10,memory_load,,7,scalar(),r1 = *(u64 *)(r7 +128),7,r7 = *(u64 *)(r1 +0),,,,,,,1,"map_value(ks=4,vs=208)",0,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-required-scalar-readers-20261022/initial-after/kvm/unused-result-inputs-1792648492470181000-8.tar.gz::./6910.verifier
+saved_pointer_origin,6916,ftrace_find_unique_ops,10,memory_load,,7,scalar(),r1 = *(u64 *)(r7 +80),8,r7 = *(u64 *)(r1 +0),,,,,,,1,"map_value(ks=4,vs=208)",0,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-required-scalar-readers-20261022/initial-after/kvm/unused-result-inputs-1792648492470181000-9.tar.gz::./6916.verifier
+saved_pointer_origin,6918,ftrace_rec_iter_start,46,memory_load,,8,scalar(umin=1),r1 = *(u32 *)(r8 +16),8,r8 = *(u64 *)(r1 +0),,,,,,,1,"map_value(ks=4,vs=24,imm=16)",0,64,,,,,,,,,,,,,,R8 invalid mem access 'scalar',/workspaces/repository/results/p-pointer-state-loops-20261022/after/kvm/unused-result-inputs-1792677802944308358-0.tar.gz::./6918.verifier
+saved_pointer_origin,6929,t_next,17,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',
+saved_pointer_origin,6933,t_mod_start,9,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,7007,__g_next,9,memory_load,,4,scalar(),r3 = *(u64 *)(r4 +16),8,r4 = *(u64 *)(r1 +0),,,,,,,1,mem(sz=64),0,64,,,,,,,,,,,,,,R4 invalid mem access 'scalar',/workspaces/repository/results/p-multidigit-source-counters-20261023/after/kvm/unused-result-inputs-1792716579803584138-5.tar.gz::./7007.verifier
+saved_pointer_origin,7032,rb_range_buffer,78,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,7229,buffer_pipe_buf_get,7,memory_load,,2,scalar(),r1 = *(u32 *)(r2 +20),6,r2 = *(u64 *)(r2 +32),,,,,,,2,mem(sz=40),32,64,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-required-scalar-readers-20261022/initial-after/kvm/unused-result-inputs-1792648492470181000-10.tar.gz::./7229.verifier
+saved_pointer_origin,7417,trace_print_bputs_msg_only,6,memory_load,,1,scalar(),r2 = *(u64 *)(r1 +16),5,r1 = *(u64 *)(r6 +16512),,,,,,,6,mem(sz=16568),16512,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-5.tar.gz::./7417.verifier
+saved_pointer_origin,7427,ftrace_find_event,32,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',
+saved_pointer_origin,7478,trace_print_seq,51,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,7599,update_traceon_count,22,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',
+saved_pointer_origin,7858,event_trigger_separate_filter,59,stack_load,,9,"scalar(id=5,umin=1)",r1 = *(u8 *)(r9 +0),36,r8 = *(u64 *)(r10 -32),,,,58:r9 = r8,,,10,fp0,-32,64,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/final/kvm/unused-result-inputs-1792692138120572469-11.tar.gz::./7858.verifier
+saved_pointer_origin,7867,is_named_trigger,34,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,7870,pause_named_trigger,29,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-composed-memory-loops-20261022/before/kvm/unused-result-inputs-1792664093987960889-4.tar.gz::./7870.verifier
+saved_pointer_origin,7871,__pause_named_trigger,26,memory_load,,6,scalar(),r8 = *(u64 *)(r6 -8),20,r6 = *(u64 *)(r9 +0),,,,,,,9,"map_value(ks=4,vs=16)",0,64,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-composed-memory-loops-20261022/before/kvm/unused-result-inputs-1792664093987960889-4.tar.gz::./7871.verifier
+saved_pointer_origin,7872,unpause_named_trigger,29,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-composed-memory-loops-20261022/before/kvm/unused-result-inputs-1792664093987960889-4.tar.gz::./7872.verifier
+saved_pointer_origin,7980,bpf_seq_write,22,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,7996,bpf_get_func_ip_kprobe,31,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,8012,bpf_read_branch_records,103,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,8331,bpf_prog_fill_jited_linfo,78,other_definition,,1,scalar(),*(u64 *)(r1 +0) = r2,74,r1 += r8,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-forwarded-cursor-reads-20261021/after/kvm/packet-results-5.tar.gz::./8331.verifier
+saved_pointer_origin,8340,bpf_ksym_find,22,other_definition,,6,scalar(id=2-24),r0 = *(u64 *)(r6 -544),21,r6 += r4,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-13.tar.gz::./8340.verifier
+saved_pointer_origin,8342,bpf_prog_ksym_find,45,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-13.tar.gz::./8342.verifier
+saved_pointer_origin,8681,mark_ptr_not_null_reg,11,memory_load,,1,scalar(),r2 = *(u64 *)(r1 +48),10,r1 = *(u64 *)(r6 +8),,,,,,,6,mem(sz=112),8,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-address-copy-writers-20261021/initial-after/kvm/address-copy-writers-1792608404142741764-1.tar.gz::./8681.verifier
+saved_pointer_origin,8732,clear_all_pkt_pointers,19,other_definition,,2,scalar(id=1+0),r7 = *(u64 *)(r2 +0),18,r2 += r1,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-15.tar.gz::./8732.verifier
+saved_pointer_origin,8746,invalidate_non_owning_refs,22,other_definition,,2,scalar(id=1+0),r7 = *(u64 *)(r2 +0),21,r2 += r1,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-15.tar.gz::./8746.verifier
+saved_pointer_origin,8795,save_register_state,45,other_definition,,1,scalar(id=4+0),*(u8 *)(r1 +0) = r0,44,r1 += r6,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-scalar-entry-proof-20261022/after/kvm/unused-result-inputs-1792674897026443542-1.tar.gz::./8795.verifier
+saved_pointer_origin,8949,__bpf_list_del,21,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,8983,bpf_dynptr_from_mem,22,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',
+saved_pointer_origin,8985,bpf_dynptr_write,42,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',
+saved_pointer_origin,9119,bpf_iter_get_info,10,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,9247,htab_lru_map_lookup_elem,11,call_result,,6,scalar(umin=1),r1 = *(u8 *)(r6 +35),7,call pc+21,,,,8:r6 = r0,,__htab_map_lookup_elem,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-17.tar.gz::./9247.verifier
+saved_pointer_origin,9264,htab_lru_percpu_map_lookup_percpu_elem,20,call_result,,7,"scalar(id=1,umin=1)",r1 = *(u8 *)(r7 +35),17,call pc+27,,,,18:r7 = r0,,__htab_map_lookup_elem,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-17.tar.gz::./9264.verifier
+saved_pointer_origin,9296,bpf_array_map_seq_next,11,memory_load,,9,scalar(),r7 = *(u64 *)(r9 +0),10,r9 = *(u64 *)(r1 +104),,,,,,,1,mem(sz=112),104,64,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-5.tar.gz::./9296.verifier
+saved_pointer_origin,9533,bpf_mprog_insert,32,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',
+saved_pointer_origin,9536,bpf_mprog_delete,36,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',
+saved_pointer_origin,9595,find_canonical_prog_ctx_type,37,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,9821,bpf_prog_stream_init,7,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,9984,bpf_iter_kmem_cache_show_fdinfo,15,other_definition,,1,scalar(),*(u8 *)(r1 +15) = r3,13,r1 += r3,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-20.tar.gz::./9984.verifier
+saved_pointer_origin,10697,perf_output_skip,107,memory_load,,3,scalar(),r4 = *(u32 *)(r3 +24),106,r3 = *(u64 *)(r6 +8),,,,,,,6,mem(sz=56),8,64,,,,,,,,,,,,,,R3 invalid mem access 'scalar',/workspaces/repository/results/p-pointer-state-loops-20261022/after/kvm/unused-result-inputs-1792677802944308358-0.tar.gz::./10697.verifier
+saved_pointer_origin,10704,perf_mmap_to_page,26,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,10781,xol_fault,16,scalar_read_helper,,0,scalar(),r1 = *(u64 *)(r0 +32),15,call pc+16,,,,,,__ebpfos_read_64_a16,,,,,,,,,,,,,,,,,,R0 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-21.tar.gz::./10781.verifier
+saved_pointer_origin,11526,cpu_vm_stats_fold,86,other_definition,,9,scalar(),r8 = *(u8 *)(r9 +0),85,r9 += r1,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-iterator-induction-20261022/after/kvm/unused-result-inputs-1792667945746994572-0.tar.gz::./11526.verifier
+saved_pointer_origin,11554,vmstat_show,488,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-13.tar.gz::./11554.verifier
+saved_pointer_origin,11580,read_ahead_kb_store,28,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',
+saved_pointer_origin,11601,__init_page_from_nid,50,other_definition,,2,scalar(),*(u64 *)(r2 +48) = r4,48,r2 += r3,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-scalar-entry-proof-20261022/after/kvm/unused-result-inputs-1792674897026443542-2.tar.gz::./11601.verifier
+saved_pointer_origin,11603,memmap_init_range,92,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,11604,overlap_memmap_init,65,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',
+saved_pointer_origin,12080,find_vma_prev,46,stack_load,,2,scalar(id=4),r6 = *(u64 *)(r2 +8),45,r2 = *(u64 *)(r10 -96),,,,,,,10,fp0,-96,64,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-25.tar.gz::./12080.verifier
+saved_pointer_origin,12354,pvm_determine_end_from_reverse,61,memory_load,,6,scalar(id=2),r9 = *(u64 *)(r6 +8),10,r6 = *(u64 *)(r1 +0),,,,,,,1,mem(sz=8),0,64,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-pointer-state-loops-20261022/after/kvm/unused-result-inputs-1792677802944308358-0.tar.gz::./12354.verifier
+saved_pointer_origin,12395,find_mergeable_anon_vma,48,stack_load,,2,scalar(id=4),r0 = *(u64 *)(r2 +8),47,r2 = *(u64 *)(r10 -104),,,,,,,10,fp0,-104,64,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-26.tar.gz::./12395.verifier
+saved_pointer_origin,12433,__set_pfnblock_flags_mask,21,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',
+saved_pointer_origin,12447,prep_compound_page,44,incoming_value,,7,mem(sz=64),r7 |= 1,,,,,1,9:r7 = r1,,,,,,,,,,,,,,,,,,,,R7 bitwise operator |= on pointer prohibited,/workspaces/repository/results/p-pointer-cohort-refresh-20261021/after/kvm/packet-results-9.tar.gz::./12447.verifier
+saved_pointer_origin,12483,set_pfnblock_bit,25,other_definition,,3,scalar(),r3 = *(u64 *)(r3 +0),24,r3 += r4,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-22.tar.gz::./12483.verifier
+saved_pointer_origin,12484,clear_pfnblock_bit,25,other_definition,,3,scalar(),r3 = *(u64 *)(r3 +0),24,r3 += r4,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-22.tar.gz::./12484.verifier
+saved_pointer_origin,12597,memblock_trim_memory,19,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,12729,sparse_init_subsection_map,38,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,12888,file_init_path,202,memory_load,,1,scalar(),r1 = *(u64 *)(r1 +104),201,r1 = *(u64 *)(r6 +72),,,,,,,6,mem(sz=168),72,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-22.tar.gz::./12888.verifier
+saved_pointer_origin,13061,generic_pipe_buf_get,19,scalar_read_helper,,6,scalar(id=3),r1 = *(u32 *)(r6 +52),13,call pc+13,,,,18:r6 = r0,17:r0 += -1,__ebpfos_read_64_a8_volatile,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-8.tar.gz::./13061.verifier
+saved_pointer_origin,13087,anon_pipe_buf_try_steal,21,scalar_read_helper,,1,scalar(id=5),r8 = *(u32 *)(r1 +52),14,call pc+40,,,,20:r1 = r0,19:r0 += -1,__ebpfos_read_64_a8_volatile,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-8.tar.gz::./13087.verifier
+saved_pointer_origin,13469,inode_nohighmem,7,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,13679,lookup_mountpoint,52,other_definition,,6,scalar(),r6 = *(u64 *)(r6 +0),51,r6 += r2,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-loaded-address-offsets-20261021/before/kvm/loaded-address-offsets-1792603586804570090-1.tar.gz::./13679.verifier
+saved_pointer_origin,13719,can_move_mount_beneath,172,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-15.tar.gz::./13719.verifier
+saved_pointer_origin,13760,seq_write,51,other_definition,,1,scalar(id=8+0),*(u8 *)(r1 +0) = r0,50,r1 += r9,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-8.tar.gz::./13760.verifier
+saved_pointer_origin,13767,seq_putc,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,13769,seq_put_decimal_ull_width,60,other_definition,,1,scalar(),*(u8 *)(r1 +0) = r3,59,r1 += r7,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-15.tar.gz::./13769.verifier
+saved_pointer_origin,13770,seq_put_decimal_ll,51,other_definition,,1,scalar(),*(u8 *)(r1 +0) = r2,50,r1 += r7,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-15.tar.gz::./13770.verifier
+saved_pointer_origin,13774,seq_pad,42,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,13797,__seq_puts,52,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-16.tar.gz::./13797.verifier
+saved_pointer_origin,13799,seq_put_hex_ll,54,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,13848,xattr_list_one,56,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-16.tar.gz::./13848.verifier
+saved_pointer_origin,14139,propagate_mount_busy,187,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-29.tar.gz::./14139.verifier
+saved_pointer_origin,14462,__show_smap,243,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,14478,pagemap_scan_pte_hole,19,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,14641,render_sigset_t,160,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/final/kvm/unused-result-inputs-1792692138120572469-29.tar.gz::./14641.verifier
+saved_pointer_origin,14675,cmdline_proc_show,111,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-17.tar.gz::./14675.verifier
+saved_pointer_origin,14731,get_links,234,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-17.tar.gz::./14731.verifier
+saved_pointer_origin,15146,__sg_page_iter_next,144,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,15168,__sg_page_iter_dma_next,88,memory_load,,9,scalar(umin=1),r2 = *(u32 *)(r9 +24),7,r9 = *(u64 *)(r1 +0),,,,,,,1,mem(sz=24),0,64,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-pointer-state-loops-20261022/after/kvm/unused-result-inputs-1792677802944308358-0.tar.gz::./15168.verifier
+saved_pointer_origin,15180,xas_next_entry,135,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,15197,iov_iter_bvec_advance,87,memory_load,,9,scalar(id=12+16),r1 = *(u32 *)(r9 -8),44,r8 = *(u64 *)(r6 +16),,,,85:r9 = r8,86:r9 += 16,,6,mem(sz=40),16,64,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-18.tar.gz::./15193.verifier
+saved_pointer_origin,15198,iov_iter_folioq_advance,18,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R9 invalid mem access 'scalar',
+saved_pointer_origin,15477,vvar_fault,42,other_definition,,1,scalar(),r4 = *(u64 *)(r1 +8),41,r1 += r2,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-24.tar.gz::./15477.verifier
+saved_pointer_origin,15660,ZSTD_DDictHashSet_emplaceDDict,33,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-19.tar.gz::./15660.verifier
+saved_pointer_origin,16299,acpi_pnp_init,11,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,16353,acpi_global_event_handler,44,other_definition,,1,scalar(),r2 = *(u32 *)(r1 +0),43,r1 += r2,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-15.tar.gz::./16353.verifier
+saved_pointer_origin,16656,acpi_ex_unlink_mutex,11,memory_load,,5,scalar(umin=1),*(u64 *)(r5 +40) = r3,9,r5 = *(u64 *)(r1 +48),,,,,,,1,mem(sz=72),48,64,,,,,,,,,,,,,,R5 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-25.tar.gz::./16656.verifier
+saved_pointer_origin,17123,acpi_ut_update_interfaces,21,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,17139,acpi_ut_pop_generic_state,23,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R0 invalid mem access 'scalar',
+saved_pointer_origin,17354,acpi_memory_hotplug_init,11,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,17909,k_lock,24,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,17927,fn_caps_toggle,13,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,17933,fn_caps_on,13,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,17939,fn_bare_num,13,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,17981,clear_buffer_attributes,25,memory_load,,7,scalar(),r1 = *(u16 *)(r7 +0),10,r7 = *(u64 *)(r1 +424),,,,,,,1,mem(sz=832),424,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-required-scalar-readers-20261022/initial-after/kvm/unused-result-inputs-1792648492470181000-21.tar.gz::./17981.verifier
+saved_pointer_origin,18003,vc_uniscr_copy_area,122,other_definition,,1,scalar(id=22+0),*(u8 *)(r1 +0) = r0,121,r1 += r7,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/final/kvm/unused-result-inputs-1792692138120572469-39.tar.gz::./18003.verifier
+saved_pointer_origin,18458,set_secondary_fwnode,23,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',
+saved_pointer_origin,18459,set_primary_fwnode,44,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',
+saved_pointer_origin,18489,kill_device,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R6 invalid mem access 'scalar',
+saved_pointer_origin,19185,i8042_kbd_bind_notifier,20,memory_load,,1,scalar(),*(u8 *)(r1 +13) = r3,15,r1 = *(u64 *)(r3 -336),,,,,,,3,rdonly_untrusted_mem(sz=0),-336,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-17.tar.gz::./19185.verifier
+saved_pointer_origin,19212,i8042_set_reset,16,memory_load,,6,scalar(),*(u32 *)(r6 +0) = r3,7,r6 = *(u64 *)(r2 +32),,,,,,,2,mem(sz=40),32,64,,,,,,,,,,,,,,R6 invalid mem access 'scalar',/workspaces/repository/results/p-qualified-reader-objects-20261022/before/kvm/unused-result-inputs-1792682432363830765-27.tar.gz::./19212.verifier
+saved_pointer_origin,19334,input_handlers_seq_next,12,memory_load,,1,scalar(),*(u16 *)(r1 +0) = r3,9,r1 = *(u64 *)(r1 +104),,,,,,,1,mem(sz=112),104,64,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-cursor-output-reads-20261021/before/kvm/packet-results-17.tar.gz::./19334.verifier
+saved_pointer_origin,20094,hybrid_set_cpu_capacity,145,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,20112,intel_pstate_suspend,10,other_definition,,2,scalar(),r1 = *(u64 *)(r2 +0),9,r2 += r1,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-required-scalar-readers-20261022/initial-after/kvm/unused-result-inputs-1792648492470181000-25.tar.gz::./20112.verifier
+saved_pointer_origin,20314,hid_compare_device_paths,241,integer_constant,,9,0,r9 -= r8,16,r7 = 0,,,,64:r9 = r7,,,,,,,,,,,,,,,,,,,,R9 tried to subtract pointer from scalar,/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-22.tar.gz::./20314.verifier
+saved_pointer_origin,20586,mas_find_child,74,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,20589,mtree_range_walk,44,other_definition,,3,"scalar(id=6+16,smin=0x80000000000000f0,smax=0x7ffffffffffffff0,umin=umin32=240,umax=0xfffffffffffffff0,smin32=0x800000f0,smax32=0x7ffffff0,umax32=0xfffffff0,var_off=(0xf0;",r2 = *(u64 *)(r3 +0),43,r3 += r2,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-43.tar.gz::./20589.verifier
+saved_pointer_origin,20590,mte_dead_walk,60,memory_load,,9,"scalar(smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0;",r1 = *(u32 *)(r9 +36),9,r9 = *(u64 *)(r6 +0),,,,,59:r9 &= -256;56:r9 &= -256,,6,mem(sz=8),0,64,,,,,,,,,,,,,,R9 invalid mem access 'scalar',/workspaces/repository/results/p-pointer-state-loops-20261022/after/kvm/unused-result-inputs-1792677802944308358-0.tar.gz::./20590.verifier
+saved_pointer_origin,20617,mas_state_walk,14,memory_load,,3,scalar(),r3 = *(u64 *)(r3 +8),13,r3 = *(u64 *)(r1 +0),,,,,,,1,mem(sz=88),0,64,,,,,,,,,,,,,,R3 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-44.tar.gz::./20617.verifier
+saved_pointer_origin,20654,radix_tree_tag_clear,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',
+saved_pointer_origin,20692,rb_insert_color,11,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+saved_pointer_origin,20695,rb_erase,18,memory_load,,5,"scalar(id=4,smax=0x7ffffffffffffffc,umin=1,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0;",r4 = *(u64 *)(r5 +16),11,r0 = *(u64 *)(r1 +0),,,,12:r5 = r0,13:r5 &= -4,,1,trusted_ptr_rb_node(id=1),0,64,50719,rb_node,__rb_parent_color,0,,,,,,,,,,R5 invalid mem access 'scalar',/workspaces/repository/results/p-loaded-address-offsets-20261021/before/kvm/loaded-address-offsets-1792603586804570090-1.tar.gz::./20695.verifier
+saved_pointer_origin,20703,seq_buf_print_seq,80,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',
+saved_pointer_origin,20725,strsep,35,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R8 invalid mem access 'scalar',
+saved_pointer_origin,20780,check_pointer,91,other_definition,,7,scalar(id=10+0),*(u8 *)(r7 +0) = r0,78,r7 += r9,,,,,,,,,,,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-hidden-link-refusals-20261022/before/kvm/unused-result-inputs-1792657059459927931-23.tar.gz::./20780.verifier
+saved_pointer_origin,20806,ip6_addr_string_sa,305,path_restore,,7,fp-224,r7 |= r6,,,,,,303:r7 = r10,304:r7 += -224,,,,,,,,,,,,,,,,,,,R7 bitwise operator |= on pointer prohibited,/workspaces/repository/results/p-source-loop-order-20261022/final/kvm/unused-result-inputs-1792692138120572469-46.tar.gz::./20806.verifier
+saved_pointer_origin,20811,hex_range,28,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R0 invalid mem access 'scalar',
+saved_pointer_origin,20840,xas_start,16,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',
+saved_pointer_origin,20842,xas_pause,19,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R4 invalid mem access 'scalar',
+saved_pointer_origin,20845,xas_find_marked,40,memory_load,,7,"scalar(smin=smin32=-16378,smax=smax32=-1,umin=0xffffffffffffc006,umin32=0xffffc006,var_off=(0xffffffffffffc000;",r1 = *(u8 *)(r7 +1),13,r7 = *(u64 *)(r6 +24),,,,,,,6,mem(sz=56),24,64,,,,,,,,,,,,,,R7 invalid mem access 'scalar',/workspaces/repository/results/p-address-copy-writers-20261021/initial-after/kvm/address-copy-writers-1792608404142741764-4.tar.gz::./20845.verifier
+saved_pointer_origin,20846,xas_find_conflict,335,nested_frame,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R2 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/final/kvm/unused-result-inputs-1792692138120572469-46.tar.gz::./20846.verifier
+saved_pointer_origin,20847,xas_find,52,path_restore,,1,"scalar(umin=1,umax=0xffffffffffffc005)",r2 = *(u8 *)(r1 +0),,,,,,,,,,,,,,,,,,,,,,,,,,R1 invalid mem access 'scalar',/workspaces/repository/results/p-source-loop-order-20261022/before/kvm/unused-result-inputs-1792692138120572469-46.tar.gz::./20847.verifier
+saved_pointer_origin,21424,t_probe_next,7,missing_log,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R3 invalid mem access 'scalar',
+whole_image_field_writers,,,,,,,,,,,,,,,,,,,,,50719,rb_node,__rb_parent_color,0,68,10,,1,87387,34625,0,,,,
+field_write_audit,,ns_tree_node_init,,,,,,,,,2,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,ns_tree_node_add,,,,,,,,,45,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,ns_tree_node_del,,,,,,,,,4,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,sched_fork,,,,,,,,,100,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__dequeue_entity,,,,,,,,,83,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__dequeue_entity,,,,,,,,,95,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__dequeue_entity,,,,,,,,,161,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__dequeue_entity,,,,,,,,,305,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__enqueue_entity,,,,,,,,,210,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,__enqueue_entity,,,,,,,,,254,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,dequeue_dl_entity,,,,,,,,,73,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,dequeue_pushable_dl_task,,,,,,,,,74,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,enqueue_pushable_dl_task,,,,,,,,,77,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,enqueue_dl_entity,,,,,,,,,500,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,init_dl_entity,,,,,,,,,2,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,try_to_take_rt_mutex,,,,,,,,,148,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,remove_waiter,,,,,,,,,95,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,remove_waiter,,,,,,,,,151,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__hrtimer_setup,,,,,,,,,8,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,__hrtimer_setup,,,,,,,,,58,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,alarm_init,,,,,,,,,13,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,bpf_ksym_add,,,,,,,,,80,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,bpf_ksym_add,,,,,,,,,143,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_remove,,,,,,,,,49,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_remove,,,,,,,,,131,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_remove,,,,,,,,,143,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_remove,,,,,,,,,209,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_remove,,,,,,,,,281,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_insert,,,,,,,,,29,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,range_it_insert,,,,,,,,,66,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,range_it_insert,,,,,,,,,105,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,range_it_insert,,,,,,,,,147,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,__perf_remove_from_context,,,,,,,,,444,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,perf_event_groups_insert,,,,,,,,,84,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rotate_ctx,,,,,,,,,20,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,bdi_register_va,,,,,,,,,100,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,vma_interval_tree_insert,,,,,,,,,36,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,vma_interval_tree_insert,,,,,,,,,80,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,vma_interval_tree_remove,,,,,,,,,82,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,vma_interval_tree_remove,,,,,,,,,94,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,vma_interval_tree_remove,,,,,,,,,160,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,vma_interval_tree_remove,,,,,,,,,244,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,vma_interval_tree_insert_after,,,,,,,,,65,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,anon_vma_interval_tree_insert,,,,,,,,,41,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,anon_vma_interval_tree_insert,,,,,,,,,90,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,anon_vma_interval_tree_remove,,,,,,,,,84,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,anon_vma_interval_tree_remove,,,,,,,,,96,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,anon_vma_interval_tree_remove,,,,,,,,,162,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,anon_vma_interval_tree_remove,,,,,,,,,248,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,free_vmap_block,,,,,,,,,78,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,insert_vmap_area,,,,,,,,,78,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,proc_register,,,,,,,,,119,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,kernfs_link_sibling,,,,,,,,,64,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,kernfs_unlink_sibling,,,,,,,,,99,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_replace_node_rcu,,,,,,,,,6,unproved_bulk_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_replace_node_rcu,,,,,,,,,17,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_replace_node_rcu,,,,,,,,,29,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_replace_node,,,,,,,,,6,unproved_bulk_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_replace_node,,,,,,,,,17,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_replace_node,,,,,,,,,29,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_erase_linked,,,,,,,,,19,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_erase,,,,,,,,,40,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_erase,,,,,,,,,51,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,rb_erase,,,,,,,,,113,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,timerqueue_linked_add,,,,,,,,,72,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,timerqueue_del,,,,,,,,,49,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,timerqueue_add,,,,,,,,,17,bulk_fill_representation,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,timerqueue_add,,,,,,,,,53,unproved_new_stored_value,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,,,,,0,,,,
+field_write_audit,,@gate_vma,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@sync_hrtimer,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@runqueues,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@runqueues,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@proc_root,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@noop_backing_dev_info,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@init_task,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@init_task,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@init_task,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+field_write_audit,,@init_task,,,,,,,,,initializer,integer_initializer,,,,,,,,,50719,rb_node,__rb_parent_color,0,,,0,,,,0,,,,
+origin_count,,,,call_result,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,incoming_value,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,integer_constant,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,memory_load,31,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,missing_log,93,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,nested_frame,14,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,other_definition,26,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,path_restore,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,scalar_read_helper,3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+origin_count,,,,stack_load,3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+saved_stop_class,,,,index_range,133,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,results/p-result-entry-refresh-20261023/retained-image-state.json
+saved_stop_class,,,,loop_bounds,105,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,results/p-result-entry-refresh-20261023/retained-image-state.json
+saved_stop_class,,,,pointer_may_be_NULL,198,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,results/p-result-entry-refresh-20261023/retained-image-state.json
+saved_stop_class,,,,pointer_origin,177,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,results/p-result-entry-refresh-20261023/retained-image-state.json
+saved_stop_class,,,,verifier_complexity,54,,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,,results/p-result-entry-refresh-20261023/retained-image-state.json
+delivered,,,,accepted_field_read_facts,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+delivered,,,,new_KVM_runs,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+delivered,,,,delivered_verified_gain,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+delivered,,,,delivered_linked_gain,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+paired_host_relink,20695,,,,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ready; load objects byte-identical; fresh field authority absent; no KVM or runtime-link claim,
+check,,,,field_write_observations,78,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+check,,,,zero_bound_observations,17,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+check,,,,unbounded_value_observations,61,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+check,,,,producer_controls,15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+check,,,,NULL_controls,13,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -56,6 +56,11 @@ class Origins(unittest.TestCase):
     def test_encoded_own_body(self):
         self.check([self.entry, self.copy, self.failure], 'incoming_argument', name='__wk_btf_70726f6265')
 
+    def test_nested_frame_cannot_reuse_the_entry_identity(self):
+        self.check([self.entry, '1: (85) call pc+10', 'caller:', 'callee:',
+                    ' frame1: R1=trusted_ptr_or_null_cell(id=1)', self.copy, self.failure],
+                   'nested_frame')
+
     def test_topological_listing_is_not_executed_state(self):
         row = dict(id=1, function='probe', verifier_message=self.message, verifier_instruction=2)
         self.assertEqual(trace(row, self.entry + '\n' + self.copy + '\n' + self.failure + '\n' + self.message)['origin'],

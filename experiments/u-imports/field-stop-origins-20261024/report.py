@@ -79,6 +79,11 @@ def trace(row, log):
             current.update(observed)
     if not last_instruction or last_instruction[0] != result['pc']:
         return unresolved('unmatched_pc')
+    # A PC and register name alone do not identify a frame. A validation can
+    # descend into static callees, restore callers and revisit queued paths.
+    # Keep these logs unresolved until their actual frame is established.
+    if any(line.startswith(('caller:', 'callee:')) for line in body):
+        return unresolved('nested_frame')
     # Failed operations have no post-state, including failed calls/assignments.
     state = pre.get(register, '')
     ident = identity(state)
