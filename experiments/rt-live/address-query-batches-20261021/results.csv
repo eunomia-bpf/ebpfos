@@ -1,0 +1,29 @@
+check,value,unit,evidence
+is_vmalloc_addr,emitted,prepared_for_guest_admission,results/rt-address-query-batches-20261021-01/functions.json.gz
+is_vmalloc_or_module_addr,emitted,prepared_for_guest_admission,results/rt-address-query-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_verified_exports,2,independent_component;resident_credential_bindings_preserved,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+mapping_cases,64,per_execution;19_checks;PROT_NONE_faults_in_child;protection_restore_preserves_bytes;fixed_shared_replacement_starts_zero;fork_shares_replacement_and_copies_outer_private_pages;misaligned_operations_fail_atomically;core_dumps_disabled,results/rt-address-query-batches-20261021-01/guest-checked/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-address-query-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-address-query-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-address-query-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-address-query-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+is_vmalloc_addr_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+is_vmalloc_or_module_addr_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_is_vmalloc_addr_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_is_vmalloc_or_module_addr_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_is_vmalloc_addr_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_is_vmalloc_or_module_addr_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+is_vmalloc_addr_verifier,26,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+is_vmalloc_or_module_addr_verifier,30,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-address-query-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-address-query-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-address-query-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-address-query-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_and_one_compiled_boot,results/rt-address-query-batches-20261021-01/guest-checked/differential.json.gz
