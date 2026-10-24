@@ -82,6 +82,7 @@ int main(int argc,char **argv) {
   auto *arguments=schema ? schema->getArray("args") : nullptr;
   if(!descriptions || !arguments || arguments->size()!=function->arg_size())return 7;
   DebugInfoFinder finder;finder.processModule(*module);std::vector<Object> objects;uint64_t storage=0;
+  uint64_t prefix=48+descriptions->size()*8,maximumAlignment=8;std::vector<uint64_t> alignments;
   for(auto &entry:*descriptions) {
     auto *o=entry.getAsObject();if(!o)return 8;DIType *type=nullptr;
     StringRef name=o->getString("type").value_or("");
@@ -96,6 +97,11 @@ int main(int argc,char **argv) {
         if(record->getName()==name && !record->isForwardDecl() && record->getSizeInBits()) {type=record;break;}
       if(!type)return 8;
     }
+    uint64_t alignment=std::max<uint64_t>(8,type?type->getAlignInBits()/8:0);
+    alignment=std::max<uint64_t>(alignment,o->getInteger("align").value_or(8));
+    if(!isPowerOf2_64(alignment)||alignment>1024*1024)return 8;
+    storage=alignTo(prefix+storage,alignment)-prefix;
+    maximumAlignment=std::max(maximumAlignment,alignment);alignments.push_back(alignment);
     uint64_t bytes=o->getInteger("bytes").value_or(type ? type->getSizeInBits()/8 : 0);
     if(!bytes || bytes>1024*1024 || storage>1024*1024-((bytes+7)&~uint64_t(7)))return 8;
     objects.push_back({type,bytes,storage,unsigned(o->getInteger("fill").value_or(0))});storage+=(bytes+7)&~uint64_t(7);
@@ -104,7 +110,7 @@ int main(int argc,char **argv) {
   auto *state=StructType::get(context,{ArrayType::get(word,5),word,
       ArrayType::get(word,objects.size()),ArrayType::get(Type::getInt8Ty(context),storage)});
   auto *io=new GlobalVariable(*module,state,false,GlobalValue::ExternalLinkage,
-      Constant::getNullValue(state),"io");io->setSection(".bss.wkio");io->setAlignment(Align(8));
+      Constant::getNullValue(state),"io");io->setSection(".bss.wkio");io->setAlignment(Align(maximumAlignment));
   auto *packet=Function::Create(FunctionType::get(Type::getInt32Ty(context),{pointer},false),
       GlobalValue::ExternalLinkage,"packet",*module);packet->setSection("socket");
   DIBuilder debug(*module,true);auto *file=debug.createFile("private-pointer-graph-fixture",".");
@@ -135,6 +141,7 @@ int main(int argc,char **argv) {
   std::ofstream layout(argv[6]);layout<<"state "<<header+storage<<' '<<header<<' '<<objects.size()<<'\n';
   for(unsigned i=0;i<objects.size();++i) {
     const auto &o=objects[i];layout<<"object "<<o.offset<<' '<<o.bytes<<' '<<o.fill<<'\n';
+    layout<<"alignment "<<i<<' '<<alignments[i]<<'\n';
     if(auto input=(*descriptions)[i].getAsObject()->getInteger("fill_word")) {
       if(*input<0 || *input>=5)return 8;
       layout<<"fill_word "<<i<<' '<<*input<<'\n';

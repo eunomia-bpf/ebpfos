@@ -29,14 +29,19 @@ int main(int argc,char **argv) {
   if(argc!=4 && argc!=5)return 2;const char *requestsPath=argv[2],*layoutPath=argv[3];
 #endif
   unsigned long stateBytes=0,header=0,objectsCount=0;bool pointerResult=false;
-  std::ifstream layout(layoutPath);std::string kind;std::vector<Object> objects;std::vector<unsigned long> pointers;
+  std::ifstream layout(layoutPath);std::string kind;std::vector<Object> objects;std::vector<unsigned long> pointers,alignments;
   while(layout>>kind) {
     if(kind=="state")layout>>stateBytes>>header>>objectsCount;
-    else if(kind=="object") {Object object{};layout>>object.offset>>object.bytes>>object.fill;objects.push_back(object);}
+    else if(kind=="object") {Object object{};layout>>object.offset>>object.bytes>>object.fill;objects.push_back(object);alignments.push_back(8);}
     else if(kind=="fill_word") {
       unsigned index=0,input=0;layout>>index>>input;
       if(index>=objects.size() || input>=5)return 3;
       objects[index].input=int(input);
+    }
+    else if(kind=="alignment") {
+      unsigned index=0;unsigned long alignment=0;layout>>index>>alignment;
+      if(index>=alignments.size()||!alignment||(alignment&(alignment-1)))return 3;
+      alignments[index]=alignment;
     }
     else if(kind=="result_pointer") {unsigned value=0;layout>>value;pointerResult=value;}
     else if(kind=="pointer") {unsigned long offset=0;layout>>offset;pointers.push_back(offset);}
@@ -50,6 +55,15 @@ int main(int argc,char **argv) {
   bpf_object *object=bpf_object__open_file(argv[1],&options);if(libbpf_get_error(object))return 4;
   auto *program=bpf_object__find_program_by_name(object,"packet");if(!program)return 5;
   bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,2);
+  bool aligned=false;for(unsigned long alignment:alignments)aligned|=alignment>8;
+  if(aligned) {
+    // Mappable array values are page-aligned; ordinary array values only
+    // promise eight bytes. The source fixture's object offsets honor its DI.
+    bpf_map *candidate;
+    bpf_object__for_each_map(candidate,object)
+      if(bpf_map__value_size(candidate)==stateBytes&&std::strstr(bpf_map__name(candidate),".bss.wkio"))
+        if(bpf_map__set_map_flags(candidate,bpf_map__map_flags(candidate)|BPF_F_MMAPABLE))return 7;
+  }
   int rc=bpf_object__load(object);FILE *trace=std::fopen("/verifier.log","w");
   if(trace){std::fwrite(log.data(),1,strnlen(log.data(),log.size()),trace);std::fclose(trace);}
   if(rc){std::fprintf(stderr,"load_rc=%d\n",rc);return 6;}
@@ -74,6 +88,9 @@ int main(int argc,char **argv) {
     if(rc || test.retval){std::fprintf(stderr,"run_rc=%d retval=%u\n",rc,test.retval);return 10;}
     if(bpf_map_lookup_elem(bpf_map__fd(map),&key,state.data()))return 11;
 #endif
+    for(unsigned i=0;i<objects.size();++i)if(state[6+i]&(alignments[i]-1)) {
+      std::fprintf(stderr,"object_alignment_mismatch object=%u alignment=%lu\n",i,alignments[i]);return 12;
+    }
     auto normalized=[&](unsigned long value) {
       if(value)for(unsigned i=0;i<objects.size();++i) {
         unsigned long delta=value-state[6+i];

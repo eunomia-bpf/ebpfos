@@ -1,0 +1,578 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3226,3227,,measurement-summary.json
+baseline_refresh,closure_complete,3226,3226,,
+whole_image,named,3388,3389,,measurement-summary.json
+baseline_refresh,named,3388,3388,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions",
+complete_closure_gain,ioperm_get,0,1,,
+body_gains,ioperm_get,,,,evidence-delta.json
+paired_root,FSE_buildDTable_internal,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,FSE_buildDTable_wksp,verifier_failure,verifier_failure,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,FSE_decompress_wksp_bmi2,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,FSE_decompress_wksp_body_bmi2,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress1X1_DCtx_wksp,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress1X2_DCtx_wksp,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress1X_DCtx_wksp,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress4X2_usingDTable_internal,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress4X2_usingDTable_internal_fast,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress4X_hufOnly_wksp,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_decompress4X_usingDTable,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,HUF_readDTableX1_wksp,verifier_failure,verifier_failure,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,HUF_readDTableX2_wksp,verifier_failure,verifier_failure,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,LZ4_decompress_fast_continue,link_failure,link_failure,bpf_natural_spills LZ4_decompress_fast_continue slots=1,after/verdicts.json
+paired_root,LZ4_decompress_fast_extDict,verifier_failure,verifier_failure,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,LZ4_decompress_fast_usingDict,verifier_failure,verifier_failure,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,LZ4_decompress_safe_continue,link_failure,link_failure,"kernel-src/lib/lz4/lz4_decompress.c:432:25: in function LZ4_decompress_safe_forceExtDict i32 (ptr, i32, i32, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",after/verdicts.json
+paired_root,LZ4_decompress_safe_forceExtDict,link_failure,link_failure,"kernel-src/lib/lz4/lz4_decompress.c:432:25: in function LZ4_decompress_safe_forceExtDict i32 (ptr, i32, i32, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",after/verdicts.json
+paired_root,LZ4_decompress_safe_partial,verifier_failure,verifier_failure,"R5 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,LZ4_decompress_safe_usingDict,link_failure,link_failure,bpf_natural_spills LZ4_decompress_safe_usingDict slots=1,after/verdicts.json
+paired_root,LZ4_decompress_safe_withPrefix64k,verifier_failure,verifier_failure,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,LZ4_decompress_safe_withSmallPrefix,verifier_failure,verifier_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,ZSTD_DCtx_loadDictionary,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_DCtx_loadDictionary_advanced,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_DCtx_loadDictionary_byReference,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_DCtx_refPrefix,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_DCtx_refPrefix_advanced,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_buildFSETable,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,ZSTD_buildFSETable_body_bmi2,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,ZSTD_buildSeqTable,verifier_failure,verifier_failure,R4 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,ZSTD_createDDict,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_createDDict_advanced,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_createDDict_byReference,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_decodeLiteralsBlock,verifier_failure,verifier_failure,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,ZSTD_decodeLiteralsBlock_wrapper,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,ZSTD_decodeSeqHeaders,verifier_failure,verifier_failure,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,ZSTD_decompressBegin_usingDict,verifier_failure,verifier_failure,R8 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,ZSTD_initDDict_internal,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_initDStream_usingDict,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_initStaticDDict,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+paired_root,ZSTD_loadDEntropy,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,__bpf_strtoull,verifier_failure,verifier_failure,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__change_pid,verifier_failure,verifier_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,__copy_xstate_to_uabi_buf,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,__genradix_ptr,admitted,admitted,,after/verdicts.json
+paired_root,__init_page_from_nid,verifier_failure,verifier_failure,R2 invalid mem access 'scalar',after/verdicts.json
+paired_root,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,admitted,admitted,,after/verdicts.json
+paired_root,__initstub__kmod_trampoline__545_1424_init_trampolines7,admitted,admitted,,after/verdicts.json
+paired_root,acpi_dev_resource_address_space,admitted,admitted,,after/verdicts.json
+paired_root,acpi_is_pnp_device,link_failure,link_failure,component unit ABI mismatch: acpi_pnp_match,after/verdicts.json
+paired_root,acpi_pnp_init,link_failure,link_failure,component unit ABI mismatch: acpi_pnp_match,after/verdicts.json
+paired_root,acpi_pnp_match,verifier_failure,verifier_failure,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_processor_setup_cpuidle_dev,verifier_failure,verifier_failure,R6 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,acpi_resource_to_address64,verifier_failure,verifier_failure,,after/verdicts.json
+paired_root,acpi_rs_decode_bitmask,admitted,admitted,,after/verdicts.json
+paired_root,acpi_rs_encode_bitmask,admitted,admitted,,after/verdicts.json
+paired_root,acpi_rs_move_data,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,acpi_ut_valid_nameseg,admitted,admitted,,after/verdicts.json
+paired_root,adjust_historical_crosststamp,admitted,admitted,,after/verdicts.json
+paired_root,alps_decode_packet_v7,admitted,admitted,,after/verdicts.json
+paired_root,alps_process_bitmap,verifier_failure,verifier_failure,R1 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,arg_track_eq,admitted,admitted,,after/verdicts.json
+paired_root,bitmap_parse,verifier_failure,verifier_failure,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,bpf_bt_sync_linked_regs,verifier_failure,verifier_failure,"R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",after/verdicts.json
+paired_root,bpf_jit_find_kfunc_model,admitted,admitted,,after/verdicts.json
+paired_root,bpf_strtol,verifier_failure,verifier_failure,R4 type=scalar expected=fp,after/verdicts.json
+paired_root,bpf_strtoul,verifier_failure,verifier_failure,R4 type=scalar expected=fp,after/verdicts.json
+paired_root,btf_check_and_fixup_fields,verifier_failure,verifier_failure,"invalid access to memory, mem_size=32 off=40 size=4",after/verdicts.json
+paired_root,btf_ctx_arg_idx,verifier_failure,verifier_failure,infinite loop detected at insn 174,after/verdicts.json
+paired_root,btf_find_struct_meta,admitted,admitted,,after/verdicts.json
+paired_root,btf_kfunc_flags,admitted,admitted,,after/verdicts.json
+paired_root,btf_kfunc_id_set_contains,admitted,admitted,,after/verdicts.json
+paired_root,btf_record_find,admitted,admitted,,after/verdicts.json
+paired_root,canon_copy_from_read_buf,verifier_failure,verifier_failure,R2 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,change_pid,verifier_failure,verifier_failure,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,clear_stack_for_all_offs,verifier_failure,verifier_failure,arg#1 has unsupported set of tags,after/verdicts.json
+paired_root,clockevents_config,admitted,admitted,,after/verdicts.json
+paired_root,clocks_calc_mult_shift,admitted,admitted,,after/verdicts.json
+paired_root,compare_pnp_id,verifier_failure,verifier_failure,infinite loop detected at insn 42,after/verdicts.json
+paired_root,con_is_bound,admitted,admitted,,after/verdicts.json
+paired_root,copy_bootdata,verifier_failure,verifier_failure,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,copy_from_read_buf,verifier_failure,verifier_failure,R1 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,copy_xstate_to_uabi_buf,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,cp_dst_to_slots,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,cpu_vm_stats_fold,verifier_failure,verifier_failure,R9 invalid mem access 'scalar',after/verdicts.json
+paired_root,decode_branch_type,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,detach_pid,verifier_failure,verifier_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,ebpfos_kop_atomic32_emit_x86,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic32_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_atomic32_instantiate,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic32_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_atomic32_requirements,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic32_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_atomic64_emit_x86,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic64_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_atomic64_instantiate,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic64_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_atomic64_requirements,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic64_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_bit64_instantiate,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_bit64_ids': -2,after/verdicts.json
+paired_root,ebpfos_kop_bit64_requirements,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_kprog_bit64_ids': -2,after/verdicts.json
+paired_root,ebpfos_kprog_component_filter,link_failure,link_failure,component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,after/verdicts.json
+paired_root,ebpfos_step_filter,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2,after/verdicts.json
+paired_root,find_ge_pid,verifier_failure,verifier_failure,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,fold_diff,admitted,admitted,,after/verdicts.json
+paired_root,free_area_init_core,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,gcd,admitted,admitted,,after/verdicts.json
+paired_root,get_eff_addr_modrm,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,get_eff_addr_reg,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,get_eff_addr_sib,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,hex_string,verifier_failure,verifier_failure,R4 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,hid_check_keys_pressed,admitted,admitted,,after/verdicts.json
+paired_root,hw_breakpoint_is_used,admitted,admitted,,after/verdicts.json
+paired_root,idr_get_next,verifier_failure,verifier_failure,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,idr_get_next_ul,verifier_failure,verifier_failure,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,init_cpu_devs,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern '__x86_cpu_dev_end': -2,after/verdicts.json
+paired_root,init_currently_empty_zone,verifier_failure,verifier_failure,R6 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,init_intel_cacheinfo,verifier_failure,verifier_failure,math between map_value pointer and register with unbounded min value is not allowed,after/verdicts.json
+paired_root,init_rt_rq,admitted,admitted,,after/verdicts.json
+paired_root,init_scattered_cpuid_features,admitted,admitted,,after/verdicts.json
+paired_root,input_match_device_id,admitted,admitted,,after/verdicts.json
+paired_root,insn_decode,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_decode_mmio,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_displacement,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_immediate,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_length,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_modrm,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_opcode,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_prefixes,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_get_sib,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_has_rep_prefix,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_is_nop,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,insn_rip_relative,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,int_pow,admitted,admitted,,after/verdicts.json
+paired_root,intel_detect_tlb,admitted,admitted,,after/verdicts.json
+paired_root,ioperm_get,verifier_failure,admitted,,after/verdicts.json
+paired_root,ip6_addr_string,verifier_failure,verifier_failure,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,ip6_addr_string_sa,verifier_failure,verifier_failure,R1 bitwise operator |= on pointer prohibited,after/verdicts.json
+paired_root,ip6_compressed_string,verifier_failure,verifier_failure,R6 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,ip_addr_string,verifier_failure,verifier_failure,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,is_memory,admitted,admitted,,after/verdicts.json
+paired_root,juggle_array,verifier_failure,verifier_failure,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,kbd_match,admitted,admitted,,after/verdicts.json
+paired_root,lcm,admitted,admitted,,after/verdicts.json
+paired_root,lcm_not_zero,admitted,admitted,,after/verdicts.json
+paired_root,lockref_put_return,admitted,admitted,,after/verdicts.json
+paired_root,lzo1x_decompress_safe,verifier_failure,verifier_failure,R5 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,mark_ptr_or_null_reg,verifier_failure,verifier_failure,R1 invalid mem access 'scalar',after/verdicts.json
+paired_root,mark_ptr_or_null_regs,verifier_failure,verifier_failure,"R3 unbounded memory access, make sure to bounds check any such access",after/verdicts.json
+paired_root,match_device,verifier_failure,verifier_failure,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_hex,admitted,admitted,,after/verdicts.json
+paired_root,match_int,admitted,admitted,,after/verdicts.json
+paired_root,match_number,admitted,admitted,,after/verdicts.json
+paired_root,match_octal,admitted,admitted,,after/verdicts.json
+paired_root,match_u64,verifier_failure,verifier_failure,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_uint,verifier_failure,verifier_failure,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,memchr_inv,verifier_failure,verifier_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,parse_header,admitted,admitted,,after/verdicts.json
+paired_root,pnp_bus_match,verifier_failure,verifier_failure,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,pnp_setup_reserve_dma,admitted,admitted,,after/verdicts.json
+paired_root,pnp_setup_reserve_io,admitted,admitted,,after/verdicts.json
+paired_root,pnp_setup_reserve_irq,admitted,admitted,,after/verdicts.json
+paired_root,pnp_setup_reserve_mem,admitted,admitted,,after/verdicts.json
+paired_root,power_supply_batinfo_ocv2cap,admitted,admitted,,after/verdicts.json
+paired_root,power_supply_charge_behaviour_parse,admitted,admitted,,after/verdicts.json
+paired_root,power_supply_find_ocv2cap_table,admitted,admitted,,after/verdicts.json
+paired_root,pt_event_addr_filters_validate,admitted,admitted,,after/verdicts.json
+paired_root,ptr_tag_emit_x86,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_ptr_tag_ids': -2,after/verdicts.json
+paired_root,ptr_tag_instantiate,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_ptr_tag_ids': -2,after/verdicts.json
+paired_root,ptr_tag_requirements,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern 'ebpfos_ptr_tag_ids': -2,after/verdicts.json
+paired_root,ptrace_triggered,verifier_failure,verifier_failure,,after/verdicts.json
+paired_root,radix_tree_gang_lookup,verifier_failure,verifier_failure,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,radix_tree_gang_lookup_tag,verifier_failure,verifier_failure,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,radix_tree_gang_lookup_tag_slot,verifier_failure,verifier_failure,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,radix_tree_next_chunk,verifier_failure,verifier_failure,R1 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,rcu_segcblist_advance,admitted,admitted,,after/verdicts.json
+paired_root,rcu_segcblist_entrain,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,rcu_segcblist_insert_done_cbs,verifier_failure,verifier_failure,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,rcu_segcblist_merge,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,reg_btf_record,admitted,admitted,,after/verdicts.json
+paired_root,regs_query_register_offset,verifier_failure,verifier_failure,infinite loop detected at insn 66,after/verdicts.json
+paired_root,render_sigset_t,verifier_failure,verifier_failure,R2 invalid mem access 'scalar',after/verdicts.json
+paired_root,save_register_state,verifier_failure,verifier_failure,arg#2 has unsupported set of tags,after/verdicts.json
+paired_root,search_extable,admitted,admitted,,after/verdicts.json
+paired_root,search_kernel_exception_table,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern '__start___ex_table' [31] section: -2,after/verdicts.json
+paired_root,seq_buf_putmem_hex,verifier_failure,verifier_failure,R9 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,setup_panic_sys_info,verifier_failure,verifier_failure,infinite loop detected at insn 68,after/verdicts.json
+paired_root,setup_xstate_cache,libbpf_failure,libbpf_failure,libbpf: failed to find BTF for extern '__sort_r' [36] section: -2,after/verdicts.json
+paired_root,sha256_blocks_generic,verifier_failure,verifier_failure,invalid write to stack R5 off=0 size=4,after/verdicts.json
+paired_root,snapshot_page,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,sscanf,verifier_failure,verifier_failure,"invalid access to memory, mem_size=0 off=0 size=1",after/verdicts.json
+paired_root,stable_page_flags,verifier_failure,verifier_failure,math between mem pointer and register with unbounded min value is not allowed,after/verdicts.json
+paired_root,states_equal,verifier_failure,verifier_failure,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",after/verdicts.json
+paired_root,sys_info_parse_param,verifier_failure,verifier_failure,infinite loop detected at insn 27,after/verdicts.json
+paired_root,sysctl_is_alias,verifier_failure,verifier_failure,infinite loop detected at insn 58,after/verdicts.json
+paired_root,topology_reset_possible_cpus_up,admitted,admitted,,after/verdicts.json
+paired_root,trace_ctx_hex,verifier_failure,verifier_failure,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,after/verdicts.json
+paired_root,trace_ctxwake_hex,verifier_failure,verifier_failure,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,trace_find_mark,admitted,admitted,,after/verdicts.json
+paired_root,trace_fn_hex,verifier_failure,verifier_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,trace_seq_putmem_hex,verifier_failure,verifier_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,trace_wake_hex,verifier_failure,verifier_failure,cannot access ptr member tr with moff 0 in struct trace_iterator with off 0 size 16568,after/verdicts.json
+paired_root,utf16s_to_utf8s,verifier_failure,verifier_failure,infinite loop detected at insn 41,after/verdicts.json
+paired_root,utf32_to_utf8,verifier_failure,verifier_failure,"invalid access to memory, mem_size=1 off=1 size=1",after/verdicts.json
+paired_root,utf8_to_utf32,admitted,admitted,,after/verdicts.json
+paired_root,utf8s_to_utf16s,verifier_failure,verifier_failure,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,uuid_string,verifier_failure,verifier_failure,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,vmemmap_set_pmd,verifier_failure,verifier_failure,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,after/verdicts.json
+paired_root,vmemmap_use_new_sub_pmd,verifier_failure,verifier_failure,R1 invalid mem access 'scalar',after/verdicts.json
+paired_root,xas_next_entry,verifier_failure,verifier_failure,R1 invalid mem access 'scalar',after/verdicts.json
+paired_root,zlib_inflate,verifier_failure,verifier_failure,R8 cannot write into rdonly_untrusted_mem,after/verdicts.json
+paired_root,zlib_inflate_table,verifier_failure,verifier_failure,invalid variable-offset write to stack R1 var_off=(0x0; 0xfffffffffffffffe) off=0 size=2,after/verdicts.json
+paired_root,zstd_create_ddict_byreference,libbpf_failure,libbpf_failure,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,after/verdicts.json
+closed_source_frontier,R invalid mem access 'scalar',,155,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,no recorded diagnostic (unknown),,136,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,infinite loop detected at insn N,,109,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,69,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,The sequence of N jumps is too complex.,,65,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,63,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,R invalid mem access 'mem_or_null',,55,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,no recorded diagnostic (verifier_failure),,44,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,arg#N has unsupported set of tags,,44,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,R type=scalar expected=fp,,29,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,24,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,18,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,15,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,Own-body refusal; all graph callees have compiled units,
+closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,Own-body refusal; all graph callees have compiled units,
+paired_first_stop_count,other,,35,before,
+paired_first_stop_count,admitted,,51,before,
+paired_first_stop_count,verifier_limit,,7,before,
+paired_first_stop_count,unresolved_symbol,,27,before,
+paired_first_stop_count,btf_prototype,,23,before,
+paired_first_stop_count,loop_bound,,7,before,
+paired_first_stop_count,no_diagnostic_store,,2,before,
+paired_first_stop_count,offset_bounds,,3,before,
+paired_first_stop_count,pointer_provenance,,40,before,
+paired_first_stop_count,memory_bounds,,3,before,
+paired_first_stop_count,component_link,,3,before,
+paired_first_stop_count,stack,,2,before,
+paired_first_stop_count,linked_codegen,,4,before,
+paired_first_stop_count,other,,35,after,
+paired_first_stop_count,admitted,,52,after,
+paired_first_stop_count,verifier_limit,,6,after,
+paired_first_stop_count,unresolved_symbol,,27,after,
+paired_first_stop_count,btf_prototype,,23,after,
+paired_first_stop_count,loop_bound,,7,after,
+paired_first_stop_count,no_diagnostic_store,,2,after,
+paired_first_stop_count,offset_bounds,,3,after,
+paired_first_stop_count,pointer_provenance,,40,after,
+paired_first_stop_count,memory_bounds,,3,after,
+paired_first_stop_count,component_link,,3,after,
+paired_first_stop_count,stack,,2,after,
+paired_first_stop_count,linked_codegen,,4,after,
+fresh_kvm_loads,before,,178,,
+fresh_kvm_loads,coarse-range-after,,198,,
+fresh_kvm_loads,interval-no-stack-selection-after,,141,,
+fresh_kvm_loads,after,,3,,
+rejected_variant,regs_query_register_offset,verifier_failure,verifier_failure,"coarse-range-after; invalid access to map value, value_size=88 off=124 size=4",coarse-range-after/verdicts.json
+rejected_variant,ioperm_get,verifier_failure,admitted,coarse-range-after; ,coarse-range-after/verdicts.json
+rejected_variant,init_scattered_cpuid_features,admitted,not_global,coarse-range-after; load succeeded without independent global-root prototype verification,coarse-range-after/verdicts.json
+rejected_variant,intel_detect_tlb,admitted,verifier_failure,coarse-range-after; invalid read from stack off -8+0 size 1,coarse-range-after/verdicts.json
+rejected_variant,init_rt_rq,admitted,verifier_failure,"coarse-range-after; invalid access to memory, mem_size=1664 off=2048 size=8",coarse-range-after/verdicts.json
+rejected_variant,fold_diff,admitted,verifier_failure,"coarse-range-after; invalid access to map value, value_size=616 off=632 size=8",coarse-range-after/verdicts.json
+rejected_variant,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,admitted,verifier_failure,coarse-range-after; ,coarse-range-after/verdicts.json
+rejected_variant,match_u64,verifier_failure,verifier_failure,coarse-range-after; ,coarse-range-after/verdicts.json
+rejected_variant,sha256_blocks_generic,verifier_failure,link_failure,coarse-range-after; bpf_natural_spills sha256_blocks_generic slots=10,coarse-range-after/verdicts.json
+rejected_variant,acpi_rs_decode_bitmask,admitted,verifier_failure,coarse-range-after; The sequence of 8193 jumps is too complex.,coarse-range-after/verdicts.json
+rejected_variant,con_is_bound,admitted,verifier_failure,"coarse-range-after; invalid access to map value, value_size=520 off=520 size=8",coarse-range-after/verdicts.json
+rejected_variant,alps_decode_packet_v7,admitted,verifier_failure,coarse-range-after; The sequence of 8193 jumps is too complex.,coarse-range-after/verdicts.json
+rejected_variant,parse_header,admitted,verifier_failure,"coarse-range-after; invalid access to map value, value_size=9 off=15 size=1",coarse-range-after/verdicts.json
+rejected_variant,ioperm_get,verifier_failure,admitted,interval-no-stack-selection-after; ,interval-no-stack-selection-after/verdicts.json
+rejected_variant,init_scattered_cpuid_features,admitted,not_global,interval-no-stack-selection-after; load succeeded without independent global-root prototype verification,interval-no-stack-selection-after/verdicts.json
+rejected_variant,intel_detect_tlb,admitted,verifier_failure,interval-no-stack-selection-after; invalid read from stack off -8+0 size 1,interval-no-stack-selection-after/verdicts.json
+rejected_variant,sha256_blocks_generic,verifier_failure,link_failure,interval-no-stack-selection-after; bpf_natural_spills sha256_blocks_generic slots=10,interval-no-stack-selection-after/verdicts.json
+rejected_variant,acpi_rs_decode_bitmask,admitted,verifier_failure,interval-no-stack-selection-after; The sequence of 8193 jumps is too complex.,interval-no-stack-selection-after/verdicts.json
+source_census,compiled_bank_units,,15341,,
+source_census,candidate_units,,471,,
+source_census,selected_units,,105,,
+source_counter_proof,x86_add_exclusive,,64,numeric_iterator_induction; unit=202,delivery-bank-events.json
+source_counter_proof,amd_pmu_wait_on_overflow,,32,numeric_iterator_induction; unit=260,delivery-bank-events.json
+source_counter_proof,pt_event_addr_filters_validate,,32,numeric_iterator_induction; unit=659,delivery-bank-events.json
+source_counter_proof,tsc_read_refs,,32,numeric_iterator_induction; unit=1241,delivery-bank-events.json
+source_counter_proof,ioperm_get,,64,numeric_iterator_induction; unit=1432,delivery-bank-events.json
+source_counter_proof,ptrace_triggered,,64,numeric_iterator_induction; unit=1436,delivery-bank-events.json
+source_counter_proof,init_cpu_devs,,64,numeric_iterator_induction; unit=1512,delivery-bank-events.json
+source_counter_proof,early_cpu_init,,64,numeric_iterator_induction; unit=1513,delivery-bank-events.json
+source_counter_proof,topology_reset_possible_cpus_up,,64,numeric_iterator_induction; unit=1688,delivery-bank-events.json
+source_counter_proof,apic_bsp_setup,,64,numeric_iterator_induction; unit=2033,delivery-bank-events.json
+source_counter_proof,mm_alloc,,64,numeric_iterator_induction; unit=2735,delivery-bank-events.json
+source_counter_proof,copy_sighand,,64,numeric_iterator_induction; unit=2750,delivery-bank-events.json
+source_counter_proof,copy_sighand,,32,numeric_iterator_induction; unit=2750,delivery-bank-events.json
+source_counter_proof,copy_mm,,64,numeric_iterator_induction; unit=2752,delivery-bank-events.json
+source_counter_proof,ignore_signals,,64,numeric_iterator_induction; unit=3203,delivery-bank-events.json
+source_counter_proof,ignore_signals,,64,numeric_iterator_induction; unit=3203,delivery-bank-events.json
+source_counter_proof,__change_pid,,64,numeric_iterator_induction; unit=3569,delivery-bank-events.json
+source_counter_proof,__change_pid,,64,numeric_iterator_induction; unit=3569,delivery-bank-events.json
+source_counter_proof,cputime_adjust,,64,numeric_iterator_induction; unit=4538,delivery-bank-events.json
+source_counter_proof,init_rt_rq,,64,numeric_iterator_induction; unit=4576,delivery-bank-events.json
+source_counter_proof,init_rt_rq,,64,numeric_iterator_induction; unit=4576,delivery-bank-events.json
+source_counter_proof,rcu_segcblist_insert_done_cbs,,64,numeric_iterator_induction; unit=5945,delivery-bank-events.json
+source_counter_proof,rcu_segcblist_advance,,64,numeric_iterator_induction; unit=5947,delivery-bank-events.json
+source_counter_proof,clocks_calc_mult_shift,,64,numeric_iterator_induction; unit=6481,delivery-bank-events.json
+source_counter_proof,clocks_calc_mult_shift,,32,numeric_iterator_induction; unit=6481,delivery-bank-events.json
+source_counter_proof,clocks_calc_mult_shift,,64,numeric_iterator_induction; unit=6481,delivery-bank-events.json
+source_counter_proof,clockevents_config,,64,numeric_iterator_induction; unit=6563,delivery-bank-events.json
+source_counter_proof,clockevents_config,,32,numeric_iterator_induction; unit=6563,delivery-bank-events.json
+source_counter_proof,clockevents_config,,64,numeric_iterator_induction; unit=6563,delivery-bank-events.json
+source_counter_proof,trace_find_mark,,64,numeric_iterator_induction; unit=7423,delivery-bank-events.json
+source_counter_proof,trace_pid_list_clear,,64,numeric_iterator_induction; unit=7528,delivery-bank-events.json
+source_counter_proof,trace_pid_list_clear,,64,numeric_iterator_induction; unit=7528,delivery-bank-events.json
+source_counter_proof,trace_pid_list_alloc,,32,numeric_iterator_induction; unit=7531,delivery-bank-events.json
+source_counter_proof,trace_pid_list_alloc,,32,numeric_iterator_induction; unit=7531,delivery-bank-events.json
+source_counter_proof,trace_pid_list_alloc,,32,numeric_iterator_induction; unit=7531,delivery-bank-events.json
+source_counter_proof,trace_pid_list_alloc,,32,numeric_iterator_induction; unit=7531,delivery-bank-events.json
+source_counter_proof,trace_pid_list_free,,64,numeric_iterator_induction; unit=7533,delivery-bank-events.json
+source_counter_proof,bpf_jit_add_poke_descriptor,,64,numeric_iterator_induction; unit=8346,delivery-bank-events.json
+source_counter_proof,bpf_jit_add_poke_descriptor,,64,numeric_iterator_induction; unit=8346,delivery-bank-events.json
+source_counter_proof,btf_record_find,,64,numeric_iterator_induction; unit=8544,delivery-bank-events.json
+source_counter_proof,bpf_stack_liveness_init,,64,numeric_iterator_induction; unit=9070,delivery-bank-events.json
+source_counter_proof,clear_stack_for_all_offs,,64,numeric_iterator_induction; unit=9087,delivery-bank-events.json
+source_counter_proof,clear_stack_for_all_offs,,64,numeric_iterator_induction; unit=9087,delivery-bank-events.json
+source_counter_proof,clear_stack_for_all_offs,,64,numeric_iterator_induction; unit=9087,delivery-bank-events.json
+source_counter_proof,clear_stack_for_all_offs,,64,numeric_iterator_induction; unit=9087,delivery-bank-events.json
+source_counter_proof,clear_stack_for_all_offs,,64,numeric_iterator_induction; unit=9087,delivery-bank-events.json
+source_counter_proof,clear_stack_for_all_offs,,64,numeric_iterator_induction; unit=9087,delivery-bank-events.json
+source_counter_proof,arg_track_eq,,64,numeric_iterator_induction; unit=9088,delivery-bank-events.json
+source_counter_proof,bpf_jit_find_kfunc_model,,64,numeric_iterator_induction; unit=9461,delivery-bank-events.json
+source_counter_proof,__initstub__kmod_trampoline__545_1424_init_trampolines7,,64,numeric_iterator_induction; unit=9538,delivery-bank-events.json
+source_counter_proof,__initstub__kmod_trampoline__545_1424_init_trampolines7,,64,numeric_iterator_induction; unit=9538,delivery-bank-events.json
+source_counter_proof,bpf_trampoline_put,,64,numeric_iterator_induction; unit=9556,delivery-bank-events.json
+source_counter_proof,btf_find_struct_meta,,64,numeric_iterator_induction; unit=9636,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_bit64_requirements,,64,numeric_iterator_induction; unit=10295,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_bit64_instantiate,,64,numeric_iterator_induction; unit=10296,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic32_requirements,,64,numeric_iterator_induction; unit=10298,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic32_instantiate,,64,numeric_iterator_induction; unit=10299,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic32_emit_x86,,64,numeric_iterator_induction; unit=10300,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic32_emit_x86,,64,numeric_iterator_induction; unit=10300,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic64_requirements,,64,numeric_iterator_induction; unit=10301,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic64_instantiate,,64,numeric_iterator_induction; unit=10302,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic64_emit_x86,,64,numeric_iterator_induction; unit=10303,delivery-bank-events.json
+source_counter_proof,ebpfos_kop_atomic64_emit_x86,,64,numeric_iterator_induction; unit=10303,delivery-bank-events.json
+source_counter_proof,ptr_tag_requirements,,64,numeric_iterator_induction; unit=10369,delivery-bank-events.json
+source_counter_proof,ptr_tag_instantiate,,64,numeric_iterator_induction; unit=10370,delivery-bank-events.json
+source_counter_proof,ptr_tag_emit_x86,,64,numeric_iterator_induction; unit=10371,delivery-bank-events.json
+source_counter_proof,hw_breakpoint_is_used,,64,numeric_iterator_induction; unit=10732,delivery-bank-events.json
+source_counter_proof,hw_breakpoint_is_used,,64,numeric_iterator_induction; unit=10732,delivery-bank-events.json
+source_counter_proof,next_uptodate_folio,,64,numeric_iterator_induction; unit=10888,delivery-bank-events.json
+source_counter_proof,next_uptodate_folio,,64,numeric_iterator_induction; unit=10888,delivery-bank-events.json
+source_counter_proof,fold_diff,,64,numeric_iterator_induction; unit=11527,delivery-bank-events.json
+source_counter_proof,vmstat_start,,64,numeric_iterator_induction; unit=11551,delivery-bank-events.json
+source_counter_proof,vmstat_start,,64,numeric_iterator_induction; unit=11551,delivery-bank-events.json
+source_counter_proof,__init_page_from_nid,,64,numeric_iterator_induction; unit=11601,delivery-bank-events.json
+source_counter_proof,init_currently_empty_zone,,64,numeric_iterator_induction; unit=11607,delivery-bank-events.json
+source_counter_proof,init_currently_empty_zone,,64,numeric_iterator_induction; unit=11607,delivery-bank-events.json
+source_counter_proof,__free_reserved_area,,64,numeric_iterator_induction; unit=12544,delivery-bank-events.json
+source_counter_proof,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,,64,numeric_iterator_induction; unit=12731,delivery-bank-events.json
+source_counter_proof,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,,64,numeric_iterator_induction; unit=12731,delivery-bank-events.json
+source_counter_proof,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,,32,source_carried_range; unit=12731,delivery-bank-events.json
+source_counter_proof,copy_from_early_mem,,64,numeric_iterator_induction; unit=12740,delivery-bank-events.json
+source_counter_proof,remove_arg_zero,,64,numeric_iterator_induction; unit=13023,delivery-bank-events.json
+source_counter_proof,vfs_caches_init_early,,64,numeric_iterator_induction; unit=13400,delivery-bank-events.json
+source_counter_proof,put_files_struct,,64,numeric_iterator_induction; unit=13576,delivery-bank-events.json
+source_counter_proof,put_files_struct,,32,numeric_iterator_induction; unit=13576,delivery-bank-events.json
+source_counter_proof,do_close_on_exec,,64,numeric_iterator_induction; unit=13581,delivery-bank-events.json
+source_counter_proof,do_close_on_exec,,32,numeric_iterator_induction; unit=13581,delivery-bank-events.json
+source_counter_proof,kernfs_lock_init,,64,numeric_iterator_induction; unit=14792,delivery-bank-events.json
+source_counter_proof,kernfs_lock_init,,64,numeric_iterator_induction; unit=14792,delivery-bank-events.json
+source_counter_proof,utf8_to_utf32,,64,numeric_iterator_induction; unit=14983,delivery-bank-events.json
+source_counter_proof,utf32_to_utf8,,64,numeric_iterator_induction; unit=14984,delivery-bank-events.json
+source_counter_proof,utf32_to_utf8,,64,numeric_iterator_induction; unit=14984,delivery-bank-events.json
+source_counter_proof,lockref_put_return,,32,numeric_iterator_induction; unit=15076,delivery-bank-events.json
+source_counter_proof,lockref_put_or_lock,,32,numeric_iterator_induction; unit=15077,delivery-bank-events.json
+source_counter_proof,lockref_get_not_zero,,32,numeric_iterator_induction; unit=15079,delivery-bank-events.json
+source_counter_proof,lockref_get_not_dead,,32,numeric_iterator_induction; unit=15080,delivery-bank-events.json
+source_counter_proof,lockref_get,,32,numeric_iterator_induction; unit=15081,delivery-bank-events.json
+source_counter_proof,xas_next_entry,,64,numeric_iterator_induction; unit=15180,delivery-bank-events.json
+source_counter_proof,nested_table_alloc,,64,numeric_iterator_induction; unit=15299,delivery-bank-events.json
+source_counter_proof,__rhashtable_init_noprof,,64,numeric_iterator_induction; unit=15318,delivery-bank-events.json
+source_counter_proof,__rhashtable_init_noprof,,64,numeric_iterator_induction; unit=15318,delivery-bank-events.json
+source_counter_proof,__genradix_ptr_alloc,,64,numeric_iterator_induction; unit=15348,delivery-bank-events.json
+source_counter_proof,__genradix_ptr,,64,numeric_iterator_induction; unit=15349,delivery-bank-events.json
+source_counter_proof,genradix_free_recurse,,64,numeric_iterator_induction; unit=15354,delivery-bank-events.json
+source_counter_proof,genradix_free_recurse,,64,numeric_iterator_induction; unit=15354,delivery-bank-events.json
+source_counter_proof,__ebpfos_mask_normalize.gcd,,64,numeric_iterator_induction; unit=15416,delivery-bank-events.json
+source_counter_proof,__ebpfos_mask_normalize.gcd.1,,64,numeric_iterator_induction; unit=15416,delivery-bank-events.json
+source_counter_proof,int_pow,,64,numeric_iterator_induction; unit=15421,delivery-bank-events.json
+source_counter_proof,acpi_ec_transaction_unlocked,,64,numeric_iterator_induction; unit=16252,delivery-bank-events.json
+source_counter_proof,acpi_pnp_match.record.predicate,,64,numeric_iterator_induction; unit=16297,delivery-bank-events.json
+source_counter_proof,acpi_ds_resolve_operands,,64,numeric_iterator_induction; unit=16481,delivery-bank-events.json
+source_counter_proof,acpi_ds_clear_operands,,64,numeric_iterator_induction; unit=16482,delivery-bank-events.json
+source_counter_proof,acpi_ps_get_next_package_length,,32,numeric_iterator_induction; unit=16877,delivery-bank-events.json
+source_counter_proof,acpi_resource_to_address64,,64,numeric_iterator_induction; unit=16947,delivery-bank-events.json
+source_counter_proof,acpi_resource_to_address64,,64,numeric_iterator_induction; unit=16947,delivery-bank-events.json
+source_counter_proof,acpi_ut_valid_nameseg,,64,numeric_iterator_induction; unit=17018,delivery-bank-events.json
+source_counter_proof,acpi_ut_mutex_initialize,,64,numeric_iterator_induction; unit=17098,delivery-bank-events.json
+source_counter_proof,acpi_ut_initialize_interfaces,,64,numeric_iterator_induction; unit=17119,delivery-bank-events.json
+source_counter_proof,acpi_ut_initialize_interfaces,,64,numeric_iterator_induction; unit=17119,delivery-bank-events.json
+source_counter_proof,acpi_processor_setup_cpuidle_dev,,64,numeric_iterator_induction; unit=17247,delivery-bank-events.json
+source_counter_proof,acpi_processor_setup_cpuidle_dev,,32,source_carried_range; unit=17247,delivery-bank-events.json
+source_counter_proof,compare_pnp_id,,64,numeric_iterator_induction; unit=17477,delivery-bank-events.json
+source_counter_proof,pnp_register_irq_resource,,64,numeric_iterator_induction; unit=17487,delivery-bank-events.json
+source_counter_proof,pnp_register_irq_resource,,64,numeric_iterator_induction; unit=17487,delivery-bank-events.json
+source_counter_proof,copy_from_read_buf,,64,numeric_iterator_induction; unit=17682,delivery-bank-events.json
+source_counter_proof,copy_from_read_buf,,64,numeric_iterator_induction; unit=17682,delivery-bank-events.json
+source_counter_proof,kbd_match,,64,numeric_iterator_induction; unit=17890,delivery-bank-events.json
+source_counter_proof,kbd_init,,64,numeric_iterator_induction; unit=17948,delivery-bank-events.json
+source_counter_proof,kbd_init,,64,numeric_iterator_induction; unit=17948,delivery-bank-events.json
+source_counter_proof,do_unregister_con_driver,,64,numeric_iterator_induction; unit=17984,delivery-bank-events.json
+source_counter_proof,do_unregister_con_driver,,64,numeric_iterator_induction; unit=17984,delivery-bank-events.json
+source_counter_proof,con_is_bound,,64,numeric_iterator_induction; unit=17997,delivery-bank-events.json
+source_counter_proof,reset_terminal,,64,numeric_iterator_induction; unit=18018,delivery-bank-events.json
+source_counter_proof,reset_terminal,,64,numeric_iterator_induction; unit=18018,delivery-bank-events.json
+source_counter_proof,input_match_device_id,,64,numeric_iterator_induction; unit=19274,delivery-bank-events.json
+source_counter_proof,synaptics_report_buttons,,64,numeric_iterator_induction; unit=19504,delivery-bank-events.json
+source_counter_proof,alps_decode_packet_v7,,64,numeric_iterator_induction; unit=19552,delivery-bank-events.json
+source_counter_proof,alps_decode_packet_v7,,64,numeric_iterator_induction; unit=19552,delivery-bank-events.json
+source_counter_proof,alps_decode_packet_v7,,32,source_carried_range; unit=19552,delivery-bank-events.json
+source_counter_proof,cypress_send_ext_cmd,,64,numeric_iterator_induction; unit=19607,delivery-bank-events.json
+source_counter_proof,cypress_send_ext_cmd,,64,numeric_iterator_induction; unit=19607,delivery-bank-events.json
+source_counter_proof,cypress_send_ext_cmd,,64,numeric_iterator_induction; unit=19607,delivery-bank-events.json
+source_counter_proof,cypress_send_ext_cmd,,64,numeric_iterator_induction; unit=19607,delivery-bank-events.json
+source_counter_proof,power_supply_put_battery_info,,64,numeric_iterator_induction; unit=19652,delivery-bank-events.json
+source_counter_proof,power_supply_put_battery_info,,64,numeric_iterator_induction; unit=19652,delivery-bank-events.json
+source_counter_proof,power_supply_find_ocv2cap_table,,64,numeric_iterator_induction; unit=19673,delivery-bank-events.json
+source_counter_proof,parse_header,,64,numeric_iterator_induction; unit=20447,delivery-bank-events.json
+source_counter_proof,search_extable,,64,numeric_iterator_induction; unit=20462,delivery-bank-events.json
+source_counter_proof,mas_wr_store_type,,64,numeric_iterator_induction; unit=20593,delivery-bank-events.json
+source_counter_proof,mas_dup_build,,64,numeric_iterator_induction; unit=20602,delivery-bank-events.json
+source_counter_proof,radix_tree_next_chunk,,64,numeric_iterator_induction; unit=20662,delivery-bank-events.json
+source_counter_proof,insn_has_rep_prefix,,64,numeric_iterator_induction; unit=20904,delivery-bank-events.json
+source_counter_proof,insn_is_nop,,64,numeric_iterator_induction; unit=20924,delivery-bank-events.json
+source_counter_proof,insn_is_nop,,64,numeric_iterator_induction; unit=20924,delivery-bank-events.json
+linked_counter_proof,pt_event_addr_filters_validate,,1,numeric_iterator_induction pt_event_addr_filters_validate width=32; load=659,changed-loop-events.json
+linked_counter_proof,regs_query_register_offset,,1,numeric_iterator_induction regs_query_register_offset width=64; load=1422,changed-loop-events.json
+linked_counter_proof,ioperm_get,,1,numeric_iterator_induction ioperm_get width=64; load=1432,changed-loop-events.json
+linked_counter_proof,ptrace_triggered,,1,numeric_iterator_induction ptrace_triggered width=64; load=1436,changed-loop-events.json
+linked_counter_proof,init_cpu_devs,,1,numeric_iterator_induction init_cpu_devs width=64; load=1512,changed-loop-events.json
+linked_counter_proof,topology_reset_possible_cpus_up,,1,numeric_iterator_induction topology_reset_possible_cpus_up width=64; load=1688,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=3553,changed-loop-events.json
+linked_counter_proof,__change_pid,,2,numeric_iterator_induction __change_pid width=64; load=3568,changed-loop-events.json
+linked_counter_proof,__change_pid,,2,numeric_iterator_induction __change_pid width=64; load=3569,changed-loop-events.json
+linked_counter_proof,__change_pid,,2,numeric_iterator_induction __change_pid width=64; load=3570,changed-loop-events.json
+linked_counter_proof,init_rt_rq,,2,numeric_iterator_induction init_rt_rq width=64; load=4576,changed-loop-events.json
+linked_counter_proof,rcu_segcblist_insert_done_cbs,,1,numeric_iterator_induction rcu_segcblist_insert_done_cbs width=64; load=5945,changed-loop-events.json
+linked_counter_proof,rcu_segcblist_advance,,1,numeric_iterator_induction rcu_segcblist_advance width=64; load=5947,changed-loop-events.json
+linked_counter_proof,clocks_calc_mult_shift,,2,numeric_iterator_induction clocks_calc_mult_shift width=64; load=6481,changed-loop-events.json
+linked_counter_proof,clocks_calc_mult_shift,,1,numeric_iterator_induction clocks_calc_mult_shift width=32; load=6481,changed-loop-events.json
+linked_counter_proof,clockevents_config,,2,numeric_iterator_induction clockevents_config width=64; load=6563,changed-loop-events.json
+linked_counter_proof,clockevents_config,,1,numeric_iterator_induction clockevents_config width=32; load=6563,changed-loop-events.json
+linked_counter_proof,trace_find_mark,,1,numeric_iterator_induction trace_find_mark width=64; load=7423,changed-loop-events.json
+linked_counter_proof,btf_record_find,,1,numeric_iterator_induction btf_record_find width=64; load=8544,changed-loop-events.json
+linked_counter_proof,clear_stack_for_all_offs,,6,numeric_iterator_induction clear_stack_for_all_offs width=64; load=9087,changed-loop-events.json
+linked_counter_proof,arg_track_eq,,1,numeric_iterator_induction arg_track_eq width=64; load=9088,changed-loop-events.json
+linked_counter_proof,bpf_jit_find_kfunc_model,,1,numeric_iterator_induction bpf_jit_find_kfunc_model width=64; load=9461,changed-loop-events.json
+linked_counter_proof,__initstub__kmod_trampoline__545_1424_init_trampolines7,,2,numeric_iterator_induction __initstub__kmod_trampoline__545_1424_init_trampolines7 width=64; load=9538,changed-loop-events.json
+linked_counter_proof,btf_find_struct_meta,,1,numeric_iterator_induction btf_find_struct_meta width=64; load=9636,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_bit64_requirements,,1,numeric_iterator_induction ebpfos_kop_bit64_requirements width=64; load=10295,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_bit64_instantiate,,1,numeric_iterator_induction ebpfos_kop_bit64_instantiate width=64; load=10296,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_atomic32_requirements,,1,numeric_iterator_induction ebpfos_kop_atomic32_requirements width=64; load=10298,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_atomic32_instantiate,,1,numeric_iterator_induction ebpfos_kop_atomic32_instantiate width=64; load=10299,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_atomic32_emit_x86,,2,numeric_iterator_induction ebpfos_kop_atomic32_emit_x86 width=64; load=10300,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_atomic64_requirements,,1,numeric_iterator_induction ebpfos_kop_atomic64_requirements width=64; load=10301,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_atomic64_instantiate,,1,numeric_iterator_induction ebpfos_kop_atomic64_instantiate width=64; load=10302,changed-loop-events.json
+linked_counter_proof,ebpfos_kop_atomic64_emit_x86,,2,numeric_iterator_induction ebpfos_kop_atomic64_emit_x86 width=64; load=10303,changed-loop-events.json
+linked_counter_proof,ptr_tag_requirements,,1,numeric_iterator_induction ptr_tag_requirements width=64; load=10369,changed-loop-events.json
+linked_counter_proof,ptr_tag_instantiate,,1,numeric_iterator_induction ptr_tag_instantiate width=64; load=10370,changed-loop-events.json
+linked_counter_proof,ptr_tag_emit_x86,,1,numeric_iterator_induction ptr_tag_emit_x86 width=64; load=10371,changed-loop-events.json
+linked_counter_proof,hw_breakpoint_is_used,,2,numeric_iterator_induction hw_breakpoint_is_used width=64; load=10732,changed-loop-events.json
+linked_counter_proof,fold_diff,,1,numeric_iterator_induction fold_diff width=64; load=11526,changed-loop-events.json
+linked_counter_proof,fold_diff,,1,numeric_iterator_induction fold_diff width=64; load=11527,changed-loop-events.json
+linked_counter_proof,__init_page_from_nid,,1,numeric_iterator_induction __init_page_from_nid width=64; load=11601,changed-loop-events.json
+linked_counter_proof,init_currently_empty_zone,,2,numeric_iterator_induction init_currently_empty_zone width=64; load=11607,changed-loop-events.json
+linked_counter_proof,init_currently_empty_zone,,2,numeric_iterator_induction init_currently_empty_zone width=64; load=11629,changed-loop-events.json
+linked_counter_proof,__initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7,,2,numeric_iterator_induction __initstub__kmod_early_ioremap__438_105_check_early_ioremap_leak7 width=64; load=12731,changed-loop-events.json
+linked_counter_proof,sysctl_is_alias,,1,numeric_iterator_induction sysctl_is_alias width=64; load=14760,changed-loop-events.json
+linked_counter_proof,utf8_to_utf32,,1,numeric_iterator_induction utf8_to_utf32 width=64; load=14982,changed-loop-events.json
+linked_counter_proof,utf8_to_utf32,,1,numeric_iterator_induction utf8_to_utf32 width=64; load=14983,changed-loop-events.json
+linked_counter_proof,utf32_to_utf8,,2,numeric_iterator_induction utf32_to_utf8 width=64; load=14984,changed-loop-events.json
+linked_counter_proof,utf32_to_utf8,,2,numeric_iterator_induction utf32_to_utf8 width=64; load=14985,changed-loop-events.json
+linked_counter_proof,lockref_put_return,,1,numeric_iterator_induction lockref_put_return width=32; load=15076,changed-loop-events.json
+linked_counter_proof,xas_next_entry,,1,numeric_iterator_induction xas_next_entry width=64; load=15180,changed-loop-events.json
+linked_counter_proof,__genradix_ptr,,1,numeric_iterator_induction __genradix_ptr width=64; load=15349,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd width=64; load=15416,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd.1,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd.1 width=64; load=15416,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd width=64; load=15417,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd.1,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd.1 width=64; load=15417,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd width=64; load=15418,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd.1,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd.1 width=64; load=15418,changed-loop-events.json
+linked_counter_proof,int_pow,,1,numeric_iterator_induction int_pow width=64; load=15421,changed-loop-events.json
+linked_counter_proof,acpi_resource_to_address64,,2,numeric_iterator_induction acpi_resource_to_address64 width=64; load=16206,changed-loop-events.json
+linked_counter_proof,acpi_resource_to_address64,,2,numeric_iterator_induction acpi_resource_to_address64 width=64; load=16213,changed-loop-events.json
+linked_counter_proof,acpi_pnp_match.record.predicate,,1,numeric_iterator_induction acpi_pnp_match.record.predicate width=64; load=16297,changed-loop-events.json
+linked_counter_proof,acpi_resource_to_address64,,2,numeric_iterator_induction acpi_resource_to_address64 width=64; load=16947,changed-loop-events.json
+linked_counter_proof,acpi_ut_valid_nameseg,,1,numeric_iterator_induction acpi_ut_valid_nameseg width=64; load=17018,changed-loop-events.json
+linked_counter_proof,acpi_processor_setup_cpuidle_dev,,1,numeric_iterator_induction acpi_processor_setup_cpuidle_dev width=64; load=17247,changed-loop-events.json
+linked_counter_proof,copy_from_read_buf,,2,numeric_iterator_induction copy_from_read_buf width=64; load=17682,changed-loop-events.json
+linked_counter_proof,kbd_match,,1,numeric_iterator_induction kbd_match width=64; load=17890,changed-loop-events.json
+linked_counter_proof,con_is_bound,,1,numeric_iterator_induction con_is_bound width=64; load=17997,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd width=64; load=18017,changed-loop-events.json
+linked_counter_proof,__ebpfos_mask_normalize.gcd.1,,1,numeric_iterator_induction __ebpfos_mask_normalize.gcd.1 width=64; load=18017,changed-loop-events.json
+linked_counter_proof,input_match_device_id,,1,numeric_iterator_induction input_match_device_id width=64; load=19274,changed-loop-events.json
+linked_counter_proof,alps_decode_packet_v7,,2,numeric_iterator_induction alps_decode_packet_v7 width=64; load=19552,changed-loop-events.json
+linked_counter_proof,power_supply_find_ocv2cap_table,,1,numeric_iterator_induction power_supply_find_ocv2cap_table width=64; load=19673,changed-loop-events.json
+linked_counter_proof,parse_header,,1,numeric_iterator_induction parse_header width=64; load=20447,changed-loop-events.json
+linked_counter_proof,search_extable,,1,numeric_iterator_induction search_extable width=64; load=20462,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=20474,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=20475,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=20662,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=20673,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=20674,changed-loop-events.json
+linked_counter_proof,radix_tree_next_chunk,,1,numeric_iterator_induction radix_tree_next_chunk width=64; load=20675,changed-loop-events.json
+linked_counter_proof,insn_has_rep_prefix,,1,numeric_iterator_induction insn_has_rep_prefix width=64; load=20904,changed-loop-events.json
+linked_counter_proof,insn_is_nop,,2,numeric_iterator_induction insn_is_nop width=64; load=20924,changed-loop-events.json
+compiler_control,four,,False,before,delivery-controls/summary.json
+compiler_control,sixteen,,False,before,delivery-controls/summary.json
+compiler_control,descending,,False,before,delivery-controls/summary.json
+compiler_control,stride,,False,before,delivery-controls/summary.json
+compiler_control,wrapping,,False,before,delivery-controls/summary.json
+compiler_control,hundred,,False,before,delivery-controls/summary.json
+compiler_control,count_nonzero,,False,before,delivery-controls/summary.json
+compiler_control,narrow_nonzero,,False,before,delivery-controls/summary.json
+compiler_control,writer,,False,before,delivery-controls/summary.json
+compiler_control,stack_source,,False,before,delivery-controls/summary.json
+compiler_control,four,,True,after,delivery-controls/summary.json
+compiler_control,sixteen,,True,after,delivery-controls/summary.json
+compiler_control,descending,,True,after,delivery-controls/summary.json
+compiler_control,stride,,True,after,delivery-controls/summary.json
+compiler_control,wrapping,,True,after,delivery-controls/summary.json
+compiler_control,hundred,,True,after,delivery-controls/summary.json
+compiler_control,count_nonzero,,True,after,delivery-controls/summary.json
+compiler_control,narrow_nonzero,,True,after,delivery-controls/summary.json
+compiler_control,writer,,True,after,delivery-controls/summary.json
+compiler_control,stack_source,,False,after,delivery-controls/summary.json
+compiler_control,nonzero_start,,False,after,delivery-controls/summary.json
+compiler_control,reinitialized,,False,after,delivery-controls/summary.json
+compiler_control,advanced_before_loop,,False,after,delivery-controls/summary.json
+compiler_control,two_advances_per_iteration,,False,after,delivery-controls/summary.json
+compiler_control,unguarded_next,,False,after,delivery-controls/summary.json
+compiler_control,next_value_write,,False,after,delivery-controls/summary.json
+compiler_control,next_value_escape,,False,after,delivery-controls/summary.json
+compiler_control,opaque_storage_read,,False,after,delivery-controls/summary.json
+host_diagnostic,source_function_pairs,,36864,Diagnostic only; all 256 object bytes compared,
+installed_compiler,clocks_calc_mult_shift,,True,,
+installed_compiler,ioperm_get,,True,,
+installed_compiler,ioperm_get,,True,,
+fixture_load,clocks_calc_mult_shift,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""clocks_calc_mult_shift"", ""input_pattern"": ""clock_inputs"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 8, ""raw_execution_folder"": ""graph-canonical"", ""rc"": 0}",graph-canonical
+fixture_load,clocks_calc_mult_shift,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""clocks_calc_mult_shift"", ""input_pattern"": ""clock_inputs"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 8, ""raw_execution_folder"": ""graph-canonical"", ""rc"": 0}",graph-canonical
+native_bpf_comparison,clocks_calc_mult_shift,,4096,"{""arm"": ""before"", ""cases"": 4096, ""function"": ""clocks_calc_mult_shift"", ""input_pattern"": ""clock_inputs"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 8, ""raw_execution_folder"": ""graph-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-l1
+native_bpf_comparison,clocks_calc_mult_shift,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""clocks_calc_mult_shift"", ""input_pattern"": ""clock_inputs"", ""internal_pointer_slots_normalized"": false, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 8, ""raw_execution_folder"": ""graph-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-l1
+fixture_load,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""ioperm_get"", ""input_pattern"": ""uniform_bitmap"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 18776, ""raw_execution_folder"": ""uniform-graph-ioperm-canonical"", ""rc"": 6}",uniform-graph-ioperm-canonical
+fixture_load,ioperm_get,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ioperm_get"", ""input_pattern"": ""uniform_bitmap"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 18776, ""raw_execution_folder"": ""uniform-graph-ioperm-canonical"", ""rc"": 0}",uniform-graph-ioperm-canonical
+native_bpf_comparison,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""ioperm_get"", ""input_pattern"": ""uniform_bitmap"", ""mode"": ""l1"", ""object_bytes"": 18776, ""raw_execution_folder"": ""uniform-graph-ioperm-l1"", ""rc"": 6}",uniform-graph-ioperm-l1
+native_bpf_comparison,ioperm_get,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""ioperm_get"", ""input_pattern"": ""uniform_bitmap"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 18776, ""raw_execution_folder"": ""uniform-graph-ioperm-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",uniform-graph-ioperm-l1
+fixture_load,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""function"": ""ioperm_get"", ""input_pattern"": ""offset_markers"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 18776, ""raw_execution_folder"": ""graph-ioperm-canonical"", ""rc"": 6}",graph-ioperm-canonical
+fixture_load,ioperm_get,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ioperm_get"", ""input_pattern"": ""offset_markers"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 18776, ""raw_execution_folder"": ""graph-ioperm-canonical"", ""rc"": 0}",graph-ioperm-canonical
+native_bpf_comparison,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""ioperm_get"", ""input_pattern"": ""offset_markers"", ""mode"": ""l1"", ""object_bytes"": 18776, ""raw_execution_folder"": ""graph-ioperm-l1"", ""rc"": 6}",graph-ioperm-l1
+native_bpf_comparison,ioperm_get,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""ioperm_get"", ""input_pattern"": ""offset_markers"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 18776, ""raw_execution_folder"": ""graph-ioperm-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-ioperm-l1
+matched_return_histogram,clocks_calc_mult_shift,4096,4096,return=0,
+matched_return_histogram,ioperm_get,7168,7168,return=0,
+matched_return_histogram,ioperm_get,512,512,return=1,
+matched_return_histogram,ioperm_get,512,512,return=4294959103,
+fixture_alignment,task_struct,8,64,Source DI alignment; padding plus BPF_F_MMAPABLE storage; actual native/BPF addresses checked,execution/ioperm_get/layout
+fixture_abi,ioperm_get,,compiled registers and scalar tail,Native oracle retains original C ABI and unchanged Linux body; BPF fixture uses the unchanged compiled provider,
+retained_fixture_refusal,ioperm_get,,component unit ABI mismatch,Original C-ABI fixture import still refuses; no source-ABI compatibility claim,execution/ioperm-original-abi-refusal/after-link.log
+excluded_differential_attempt,ioperm_get,,0,misaligned-graph-ioperm-l1; no valid-input differential credit,misaligned-graph-ioperm-l1
+excluded_differential_attempt,ioperm_get,,0,map-alignment-refusal-graph-ioperm-l1; no valid-input differential credit,map-alignment-refusal-graph-ioperm-l1
+fixture_codegen_refusal,ioperm_get,,source packet BPF stack limit,"Dense 1,024-word initializer failed before linking; 17 offset markers plus uniform-fill runs executed instead",prepare-ioperm-pattern.log
+identity,compiler,,LLVM 18.1.3,,
+identity,coverage_image,,Linux 7.1.8 #10,Legacy MAX_SUBPROGS=2048; upstream-stock admission remains open,
+identity,execution_image,,Linux 7.1.8 #6,Separate native oracle runs on canonical #10,
