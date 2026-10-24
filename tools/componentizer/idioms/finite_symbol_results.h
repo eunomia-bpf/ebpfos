@@ -172,7 +172,7 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
       if(auto *original=old->getMetadata("ebpfos.source.value-abi");original && original->getNumOperands()==1)
         resultSignature=dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
     if(!resultSignature || !resultSignature->getTypeArray().size() ||
-        !component_link::parameterTypeMatches(
+        !::component_link::parameterTypeMatches(
         dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[0]),old->getReturnType(),layout))continue;
     // An erased address formal may still have source-ABI users in another
     // unit's function table. Its existing input restoration does not restore

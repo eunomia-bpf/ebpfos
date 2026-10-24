@@ -121,7 +121,7 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
   changed |= ebpfos::lowerBinaryCallResults(module)!=0;
   changed |= ebpfos::lowerAtomicSuccessBranches(module)!=0;
   changed |= component_link::lowerCodeAddressArguments(module)!=0;
-  changed |= ebpfos::normalizeNativeScalarResults(module)!=0;
+  changed |= ebpfos::normalizeNarrowScalarResults(module)!=0;
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even

@@ -26,7 +26,9 @@ problem. Merge records of the same problem while preserving their content.
 - `main` only, no branches or worktrees. Many agents share this checkout:
   stage explicit paths (never blanket `git add`), never stash, reset or
   overwrite another agent's uncommitted work, and commit+push each verified
-  step. If `.git/index.lock` exists, wait and retry.
+  step. Before pushing, run `git pull --rebase`. If `.git/index.lock` is older
+  than 10 minutes and no Git process is running, remove it and continue;
+  never wait on a stale lock.
 - The `kernel` submodule (`eunomia-bpf/ebpfos-linux`) is pinned; push a kernel
   change before the parent gitlink. Don't touch credentials.
 - `docs/implementation.md` lists who is working on what. Anyone may change any

@@ -29,6 +29,7 @@ inline bool codeAddressAttributes(llvm::AttributeSet attributes) {
 inline llvm::AttributeSet codeAddressWordAttributes(llvm::LLVMContext &context,llvm::AttributeSet before) {
   llvm::AttrBuilder builder(context);
   if (before.hasAttribute(llvm::Attribute::NoUndef)) builder.addAttribute(llvm::Attribute::NoUndef);
+  builder.addAttribute("ebpfos.address.word");
   return llvm::AttributeSet::get(context,builder);
 }
 inline bool codeAddressFormal(llvm::Argument &argument) {
@@ -104,7 +105,7 @@ inline unsigned lowerCodeAddressArguments(llvm::Module &module) {
     });
     if (direct) plans.push_back(std::move(plan));
   }
-  DIBuilder debug(module,true);auto *word=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+  DIBuilder debug(module,true);auto *word=debug.createBasicType("__ebpfos_address_bits",64,dwarf::DW_ATE_unsigned);
   unsigned changed=0;
   for (auto &plan:plans) {
     auto *before=plan.before;SmallVector<Type *,8> types;SmallVector<AttributeSet,8> attrs;

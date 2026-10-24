@@ -88,7 +88,7 @@ inline llvm::DISubroutineType *sourceScalarRecordABI(llvm::Function &function) {
   bool record = false;
   for (Argument &argument : function.args()) {
     auto *source = dyn_cast_or_null<DIType>(signature[argument.getArgNo() + 1]);
-    if (!component_link::parameterTypeMatches(source, argument.getType(),
+    if (!::component_link::parameterTypeMatches(source, argument.getType(),
                                               function.getParent()->getDataLayout())) return nullptr;
     while (auto *alias = dyn_cast_or_null<DIDerivedType>(source)) {
       unsigned tag = alias->getTag();

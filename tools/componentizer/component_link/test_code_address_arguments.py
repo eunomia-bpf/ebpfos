@@ -55,6 +55,7 @@ int main(void){
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['plugin','out']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--entry-abi',type=Path)
  a=p.parse_args();o=a.out.resolve();o.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True)
@@ -94,9 +95,22 @@ def main():
   word=name in ['bits','forward','null_code','select_code','code_other']
   line=next(x for x in text.splitlines()if x.startswith('define ')and'@'+name+'('in x)
   assert re.search('@'+name+r'\(' + ('i64'if word else'ptr')+r'\b',line),(name,line)
-  if word:assert '!ebpfos.source.value-abi' in line and '!ebpfos.source.transport-abi' in line
+  if word:
+   assert '!ebpfos.source.value-abi' in line and '!ebpfos.source.transport-abi' in line
+   assert '"ebpfos.address.word"' in line,(name,line)
   else:run('unchanged-'+name,['llvm-diff-18',o/'before.bc',o/'after.bc',name])
   checks.append(dict(case=name,code_address_abi=word,passed=True))
+ if a.entry_abi:
+  # The native register audit must recognize the same address representation
+  # as the lowering. Check a real source prototype against its lowered body.
+  for arm in ['before','after']:
+   run('entry-extract-'+arm,['llvm-extract-18','--func=bits',o/(arm+'.bc'),'-o',o/('entry-'+arm+'.bc')])
+  run('entry-native-types',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',o/'entry-before.bc','-o',o/'entry-native.o'])
+  (o/'entry-members').write_text('bits\n')
+  run('entry-abi',[a.entry_abi.resolve(),o/'entry-after.bc',o/'entry-native.o',o/'entry-members',o/'entry-report.json'])
+  report=json.loads((o/'entry-report.json').read_text())
+  assert report['compatible']==1 and report['functions'][0]['status']=='compatible'
+  checks.append(dict(case='native_register_address_representation',code_address_abi=True,passed=True))
  # Check the actual emitted BTF, rather than the inlined source's debug node.
  run('tagged-source',['llvm-extract-18','--func=code_other',o/'after.bc','-o',o/'tagged.bc'])
  run('tagged-object',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',o/'tagged.bc','-o',o/'tagged.o'])

@@ -195,6 +195,8 @@ diagnostic and corrected source tree; canonical artifacts stay in place.
 
 ## Root cause
 
+The [October24 entry refresh](../../experiments/p-asm-files/entry-check-abi-20261024/analysis.md) catches two include-order namespace resolutions and a stale scalar-normalizer call in current entry tools. Shared code-address lowering also omitted the representation marker required by its native ABI consumer, rejecting seven otherwise compatible callbacks. Fresh tool builds and paired emitted-object checks separate these integration errors from verifier failures and missing trace sites.
+
 The report identifies incomplete dependency capture and a changed include-path meaning. Inference: warm-build residue made snapshot validity depend on earlier work rather than the selected compiler revision.
 
 The M2 repair confirms that pinning the translation units alone missed their compiler includes. Its conditional copies are revision-aware dependency handling; the observed failure precedes compilation of Linux functions. [Actual preparation patch](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5).
