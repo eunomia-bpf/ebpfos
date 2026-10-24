@@ -29,6 +29,7 @@ static cl::opt<std::string> Root("function", cl::init(""));
 static cl::opt<std::string> Output("output", cl::Required);
 static cl::opt<bool> Inventory("inventory",cl::desc("Emit direct whole-image calls and source protocol uses as CSV"));
 static cl::opt<bool> RecordChoices("record-choices", cl::desc("List source-typed record pointer choices for focused effect queries"));
+static cl::opt<bool> LoadedRecords("loaded-records", cl::desc("List source-typed record pointer loads for focused effect queries"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -266,8 +267,8 @@ struct Reader {
   }
 
   // Match one whole declared pointer cell. A cast/GEP layout cannot substitute
-  // for the declaration of its owning object. Arrays, unions and overlapping
-  // members need their own source model and remain unresolved here.
+  // for the declaration of its owning object. Fixed arrays must have complete
+  // dimensions and an exact element extent; unions/overlaps stay unresolved.
   DIDerivedType *pointerField(DIType *type, uint64_t offset, uint64_t width,
                               SmallPtrSetImpl<DIType *> &active) {
     type = storageType(type);
@@ -279,6 +280,29 @@ struct Reader {
         pointer && pointer->getTag() == dwarf::DW_TAG_pointer_type) {
       if (!offset && width == pointer->getSizeInBits() &&
           !pointer->getDWARFAddressSpace().value_or(0) && pointer->getAnnotations().empty()) result = pointer;
+    } else if (auto *array = dyn_cast<DICompositeType>(type);
+               array && array->getTag() == dwarf::DW_TAG_array_type && array->getAnnotations().empty() &&
+               !array->getRawDataLocation() && !array->getRawAssociated() &&
+               !array->getRawAllocated() && !array->getRawRank()) {
+      auto *element = storageType(array->getBaseType());
+      uint64_t size = element ? element->getSizeInBits() : 0;
+      uint64_t count = 1;
+      bool fixed = size && array->getSizeInBits() % size == 0 && !array->getElements().empty();
+      uint64_t limit = size ? array->getSizeInBits() / size : 0;
+      for (auto *dimension : array->getElements()) {
+        auto *range = dyn_cast<DISubrange>(dimension);
+        auto *length = range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+        auto lower = range ? range->getLowerBound() : DISubrange::BoundType();
+        auto *start = lower.dyn_cast<ConstantInt *>();
+        if (!length || length->isNegative() || length->isZero() ||
+            length->getValue().getActiveBits() > 64 || (lower && (!start || !start->isZero())) ||
+            range->getStride() || range->getRawUpperBound() || !fixed || length->getZExtValue() > limit / count) {
+          fixed = false;break;
+        }
+        count *= length->getZExtValue();
+      }
+      if (fixed && count == limit && offset / size < count && width <= size - offset % size)
+        result = pointerField(array->getBaseType(), offset % size, width, active);
     } else if (auto *record = dyn_cast<DICompositeType>(type);
                record && record->getTag() == dwarf::DW_TAG_structure_type &&
                record->getAnnotations().empty()) {
@@ -1029,7 +1053,8 @@ int main(int argc, char **argv) {
   SMDiagnostic diagnostic;
   auto module = parseIRFile(Input, diagnostic, context);
   if (!module) { diagnostic.print(argv[0], errs()); return 2; }
-  if (RecordChoices) {
+  if (RecordChoices || LoadedRecords) {
+    if (RecordChoices && LoadedRecords) { errs() << "select one source layout query\n";return 2; }
     Reader reader(*module);
     json::Array choices;
     unsigned functions = 0;
@@ -1039,11 +1064,19 @@ int main(int argc, char **argv) {
       unsigned site = 0;
       for (auto &instruction : instructions(function)) {
         ++site;
-        if (!instruction.getType()->isPointerTy() ||
-            (!isa<PHINode>(instruction) && !isa<SelectInst>(instruction))) continue;
-        SmallPtrSet<const Value *, 32> active;
-        DenseMap<const Value *, DIType *> known;
-        auto *type = reader.recordChoice(&instruction, active, known);
+        if (!instruction.getType()->isPointerTy()) continue;
+        DIType *type = nullptr;
+        if (LoadedRecords) {
+          auto *load = dyn_cast<LoadInst>(&instruction);
+          if (!load) continue;
+          SmallPtrSet<const LoadInst *, 16> active;
+          type = reader.loadedRecord(*load, active);
+        } else {
+          if (!isa<PHINode>(instruction) && !isa<SelectInst>(instruction)) continue;
+          SmallPtrSet<const Value *, 32> active;
+          DenseMap<const Value *, DIType *> known;
+          type = reader.recordChoice(&instruction, active, known);
+        }
         if (!type) continue;
         auto *record = cast<DICompositeType>(storageType(type));
         choices.push_back(json::Object{{"function", function.getName()}, {"instruction", site},
@@ -1053,7 +1086,7 @@ int main(int argc, char **argv) {
     }
     std::error_code error;raw_fd_ostream output(Output, error);
     if (error) { errs() << error.message() << '\n';return 2; }
-    output << json::Value(json::Object{{"functions", functions}, {"choices", std::move(choices)}}) << '\n';
+    output << json::Value(json::Object{{"functions", functions}, {LoadedRecords ? "loads" : "choices", std::move(choices)}}) << '\n';
     return 0;
   }
   if(Inventory) {

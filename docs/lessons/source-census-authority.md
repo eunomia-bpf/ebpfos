@@ -4,6 +4,8 @@ A field census can identify observed writes without proving that no other alias,
 
 The [constant-data contract repair](../../experiments/u-imports/global-effects-20261024/analysis.md) retains source globals' physical types, address spaces, alignment and constness, plus complete constant initializers and their referenced globals. A helper reading a constant that changed from 3 to 4096 previously produced identical complete effects and passed RT preflight. Source names and layouts alone did not bind that written value. Mutable initializers supply no current-state invariant; partial global debug bindings remain unresolved. Cycles are retained without dropping referenced data. This comparison adds no field-read fact, lifetime proof or loop bound.
 
+The [fixed pointer-array follow-up](../../experiments/u-imports/array-effects-20261024/analysis.md) resolves only whole pointer cells inside complete, fixed source arrays. The declared dimensions must exactly cover the element storage; unknown counts, nonzero lower bounds, strides, partial cells and dynamic indices remain unresolved. This recovers `__kmem_cache_empty`'s source effects without changing its instructions or control flow. A known array element identifies the declared pointee layout; it establishes neither a live pointer nor a range for a stored field or a loop counter. The whole-image writer obligations and blocked field hints remain unchanged.
+
 ## What happened
 
 The [October 17 qualified/union batch](../../experiments/u-imports/field-family-authority-20261017/analysis.md)

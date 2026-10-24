@@ -65,7 +65,7 @@ def main():
                             'struct leaf __attribute__((address_space(1))) *next; struct leaf *other'), False, False),
         'union-cell': (SOURCE.replace('struct holder {struct leaf *next, *other;}',
                                       'struct holder {union {struct leaf *next; unsigned long bits;}; struct leaf *other;}'), False, False),
-        'array-cell': (SOURCE.replace('*next, *other', '*next[2], *other').replace('s->next->', 's->next[0]->'), False, False),
+        'array-cell': (SOURCE.replace('*next, *other', '*next[2], *other').replace('s->next->', 's->next[0]->'), False, True),
         'phi-pointer': (SOURCE.replace('s->next->value=n', '(n ? s->next : s->other)->value=n'), False, True),
         'outside-pointee': (SOURCE.replace('s->next->value=n', '((unsigned long *)s->next)[2]=n'), False, False),
         'partial-pointer': (SOURCE.replace('s->next->value=n', '((struct leaf *)(unsigned long)*(unsigned char *)&s->next)->value=n'), False, False),

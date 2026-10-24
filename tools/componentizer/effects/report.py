@@ -100,6 +100,89 @@ def global_storage_migration(record):
             for name, count in sorted(counts.items())]
 
 
+def record_storage_migration(record):
+    """Audit fixed-array source layouts against the same captured IR."""
+    with Path(record['pairs']).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    counts = collections.Counter()
+    rows = []
+    for pair in pairs:
+        for version in record.get('versions', ['old', 'new']):
+            effects = []
+            for side in ('before', 'after'):
+                with opened(Path(record[side]) / (pair['index']+'-'+version+'-effects.json')) as stream:
+                    effects.append(json.load(stream))
+            before, after = effects
+            added = 0
+            for key in ('loaded_record_storage', 'record_choice_storage'):
+                old, new = [effect.pop(key, {}) for effect in effects]
+                assert old.items() <= new.items(), ('lost source layout', pair['index'], version, key)
+                delta = len(new)-len(old)
+                counts['new_'+key+'_bindings'] += delta
+                added += delta
+            old_errors, new_errors = [set(effect.pop('unresolved')) for effect in effects]
+            assert old_errors-new_errors <= {'unresolved_shared_memory_base'}, (pair['index'], version)
+            prior, current = [effect.pop('complete') for effect in effects]
+            assert not prior or current, ('complete source regressed', pair['index'], version)
+            assert before == after, ('existing source graph changed', pair['index'], version)
+            counts.update(reports=1, complete_before=int(prior), complete_after=int(current),
+                          newly_complete=int(current)-int(prior), reports_with_new_layouts=int(bool(added)))
+            counts.update({'new_refusal:'+name: 1 for name in new_errors-old_errors})
+            if record.get('originals'):
+                assert pair['allowed'] == pair['self_old'] == pair['old_complete'] == str(int(current))
+                rows.append(dict(kind='array_original_self_comparison', item=pair['function'], count=int(current),
+                    detail='before_complete='+str(int(prior))+'; added_source_layouts='+str(added)+
+                           '; unresolved='+'|'.join(sorted(new_errors))+'; no admission/link credit'))
+    rows.extend(dict(kind='array_storage_migration', item=record['name']+':'+name, count=count)
+                for name, count in sorted(counts.items()))
+    return rows
+
+
+def change_study_effects(record):
+    """Join source-only replays to all fixes without crediting absent pairs."""
+    with opened(Path(record['table'])) as stream:
+        study = list(csv.DictReader(line.decode() for line in stream))
+    with Path(record['pairs']).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    fixes = {row['commit']: row for row in study}
+    assert len(fixes) == len(study)
+    grouped = collections.defaultdict(list)
+    failures = collections.defaultdict(set)
+    rows = []
+    for pair in pairs:
+        assert pair['commit'] in fixes, 'source replay is outside the shared change study'
+        assert pair['function'] in fixes[pair['commit']]['functions'].split(';')
+        grouped[pair['commit']].append(pair)
+        errors = set()
+        for version in ('old', 'new'):
+            with opened(Path(record['effects']) / (pair['index']+'-'+version+'-effects.json')) as stream:
+                errors.update(json.load(stream)['unresolved'])
+        for error in errors:
+            failures[error].add((pair['commit'], pair['function']))
+    complete = unresolved = accepted = 0
+    for commit in fixes:
+        values = grouped.get(commit, [])
+        covered = (bool(values) and len(values) == int(fixes[commit]['functions_evaluated']) and
+                   {row['function'] for row in values} == set(fixes[commit]['functions'].split(';')))
+        done = covered and all(row['old_complete'] == row['new_complete'] == '1' for row in values)
+        unknown = any(row['reason'] == 'unresolved_source_effects' for row in values)
+        allowed = (done and fixes[commit]['c_body_footprint_complete'] == 'True' and
+                   fixes[commit]['header_files'] == '0' and all(row['allowed'] == '1' for row in values))
+        complete += done;unresolved += unknown;accepted += allowed
+        rows.append(dict(kind='change_study_source_fix', item=commit, count=int(allowed),
+            detail='replayed_function_pairs='+str(len(values))+'; complete='+str(int(done))+
+                   '; all_changed_functions_replayed='+str(int(covered))+
+                   '; unresolved='+str(int(unknown))+'; no verifier/link run'))
+    rows.extend(dict(kind='change_study_source_summary', item=name, count=count) for name, count in [
+        ('fixes', len(study)), ('fixes_replayed', len(grouped)), ('fixes_not_replayed', len(study)-len(grouped)),
+        ('function_pairs', len(pairs)), ('complete_function_pairs', sum(row['old_complete'] == row['new_complete'] == '1' for row in pairs)),
+        ('complete_replayed_fixes', complete), ('unresolved_replayed_fixes', unresolved), ('accepted_replayed_fixes', accepted)])
+    rows.extend(dict(kind='change_study_source_refusal', item=error, count=len(affected),
+                     detail='affected_fixes='+str(len({commit for commit, function in affected})))
+                for error, affected in sorted(failures.items(), key=lambda item: (-len(item[1]), item[0])))
+    return rows
+
+
 def check_width_migration(before, after):
     """Only scalar write widths may change in this source inventory step."""
     count = widths = 0
@@ -340,6 +423,51 @@ def main():
         rows.extend(read_identity_migration(record))
     for record in config.get('global_storage_migrations', []):
         rows.extend(global_storage_migration(record))
+    for record in config.get('record_storage_migrations', []):
+        rows.extend(record_storage_migration(record))
+    if config.get('change_study'):
+        rows.extend(change_study_effects(config['change_study']))
+    if config.get('array_inventory'):
+        record = config['array_inventory']
+        inventories = []
+        for side in ('before', 'after'):
+            with opened(Path(record[side])) as stream:
+                inventories.append(json.load(stream))
+        before, after = inventories
+        functions = before['functions']
+        assert functions == after['functions']
+        reported = {int(row['count']) for row in rows if row['kind'] == 'scope' and row['item'] == 'source_functions'}
+        assert not reported or reported == {functions}, 'source image cohort changed'
+        old = {(row['function'], row['instruction']): row for row in before['loads']}
+        new = {(row['function'], row['instruction']): row for row in after['loads']}
+        assert old.items() <= new.items(), 'lost source pointer load'
+        extra = [row for key, row in new.items() if key not in old]
+        candidates = {row['function'] for row in extra}
+        rows.extend(dict(kind='fixed_array_source_candidates', item=name, count=count) for name, count in [
+            ('source_functions', functions), ('new_pointer_loads', len(extra)),
+            ('functions_with_new_pointer_loads', len(candidates))])
+        if record.get('cohort'):
+            with opened(Path(record['cohort'])) as stream:
+                selected = set(json.load(stream)['selected'])
+            blocked = set()
+            with Path(config['image_csv']).open() as stream:
+                for row in csv.DictReader(stream):
+                    if row['function'] not in candidates:
+                        continue
+                    if ((row['kind'] == 'call' and not row['callee'].startswith('llvm.')) or
+                        row['kind'] == 'assembly' or 'assembly' in row['operation'] or 'assembly' in row['property']):
+                        blocked.add(row['function'])
+            assert selected == candidates-blocked, 'source cohort omitted an eligible candidate'
+            rows.append(dict(kind='fixed_array_source_candidates', item='call_and_assembly_free_originals',
+                             count=len(selected), detail='all eligible candidates, selected from shared source CSV'))
+        if record.get('frontier'):
+            with Path(record['frontier']).open() as stream:
+                frontier = {row['function']: row['stop_class'] for row in csv.DictReader(stream)}
+            for category, count in sorted(collections.Counter(frontier.values()).items()):
+                rows.append(dict(kind='fixed_array_retained_stop_class', item=category, count=count,
+                    associated_functions=sum(name in candidates and kind == category for name, kind in frontier.items()),
+                    verified_gain=0, linked_gain=0,
+                    detail='source pointer-cell layouts only; no field range, live-pointer or loop bound'))
     if config.get('choice_inventory'):
         with opened(Path(config['choice_inventory'])) as stream:
             inventory = json.load(stream)
