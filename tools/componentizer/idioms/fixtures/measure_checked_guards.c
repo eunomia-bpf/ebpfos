@@ -36,6 +36,22 @@ static int run(struct bpf_object *object, const char *program_name,
 }
 int main(int argc,char **argv)
 {
+    if (argc==4 && !strcmp(argv[1],"--array-control")) {
+        struct bpf_object *object=load(argv[2],"unsafe_array",0);
+        if (object || (!strstr(log_data,"unbounded") && !strstr(log_data,"outside of the allowed memory range"))) return 13;
+        object=load(argv[3],"checked_array",0);
+        if (!object) return 14;
+        puts("kind,index,result");
+        const unsigned long indices[]={0,1,2,3,4,5,6,7,8,9,~0UL,1UL<<61};
+        for (unsigned i=0;i<sizeof(indices)/sizeof(indices[0]);++i) {
+            struct payload value={indices[i],0,0}; unsigned result=0;
+            unsigned expected=indices[i]<8 ? 37+indices[i] : (unsigned)-34;
+            if (run(object,"index_control",&value,&result) || result!=expected || value.value!=indices[i]) return 15;
+            printf("array,%lu,%u\n",indices[i],result);
+        }
+        bpf_object__close(object);
+        return 0;
+    }
     if (argc!=8) return 2;
     puts("kind,copy,arm,sample,calls,elapsed_ns,result");
     for (unsigned copy=0;copy<5;++copy) {

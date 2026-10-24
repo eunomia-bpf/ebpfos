@@ -1,0 +1,13 @@
+{
+  "raw": "results/p-typed-index-20261024",
+  "compiler": "LLVM 18.1.3 BPFv3",
+  "image": "retained L1-enabled Linux 7.1.8 with ORC",
+  "scope": "changed function only",
+  "commands": [
+    "tools/componentizer/idioms/test_private_word_bounds.py",
+    "tools/componentizer/idioms/test_checked_guard_cost.py --array-control",
+    "tools/componentizer/idioms/test_checked_guard_cost.py"
+  ],
+  "global_array_timing": "blocked by retained SCC failure",
+  "stable_study": "../source-environment-20261024/config.json"
+}

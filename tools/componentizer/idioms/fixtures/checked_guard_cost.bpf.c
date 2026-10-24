@@ -21,16 +21,33 @@ SEC("syscall") unsigned long loop_control(void *ctx)
     while (*(volatile unsigned long *)&value->value) { }
     return 0;
 }
+#elif defined(TYPED_CONTROL)
+static volatile unsigned char guard_array[8]={37,38,39,40,41,42,43,44};
+SEC("syscall") unsigned long index_control(void *ctx)
+{
+    int key=0;
+    struct payload *value=lookup(&values,&key);
+    if (!value) return 14;
+    return guard_array[value->value];
+}
 #else
 #ifdef CHECKED_INDEX
 #define INPUT
 #else
 #define INPUT __attribute__((btf_decl_tag("arg:max:0")))
 #endif
+#ifdef TYPED_INDEX
+static volatile unsigned char guard_array[8]={37,38,39,40,41,42,43,44};
+#else
 static volatile unsigned long guard_word=37;
+#endif
 __attribute__((noinline)) unsigned long read_value(unsigned long input INPUT)
 {
+#ifdef TYPED_INDEX
+    return guard_array[input];
+#else
     return *(&guard_word+input);
+#endif
 }
 SEC("syscall") unsigned long sample(void *ctx)
 {
@@ -49,7 +66,11 @@ SEC("syscall") unsigned long sample(void *ctx)
 #ifdef CHECKED_INDEX
 SEC("syscall") unsigned long fault_probe(void *ctx)
 {
+#ifdef TYPED_INDEX
+    return read_value(8);
+#else
     return read_value(1);
+#endif
 }
 #endif
 #endif

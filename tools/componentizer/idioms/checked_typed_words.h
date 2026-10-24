@@ -23,6 +23,25 @@ inline std::optional<uint64_t> completeScalarAllocation(llvm::Value *value,const
   using namespace llvm;
   if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return {};
   if(auto *global=dyn_cast<GlobalVariable>(value)) {
+    // A local definition supplies its exact allocation. Only scalar integer
+    // arrays qualify: pointer cells, records and external storage retain
+    // their existing source/native allocation checks.
+    auto scalarArray=[](auto &&self,Type *type)->bool {
+      if(auto *array=dyn_cast<ArrayType>(type))
+        return array->getNumElements() && self(self,array->getElementType());
+      return type->isIntegerTy(8) || type->isIntegerTy(16) ||
+          type->isIntegerTy(32) || type->isIntegerTy(64);
+    };
+    if(global->hasLocalLinkage() && global->hasInitializer() &&
+        !global->isThreadLocal() && !global->isExternallyInitialized() &&
+        isa<ArrayType>(global->getValueType()) &&
+        scalarArray(scalarArray,global->getValueType())) {
+      auto bytes=layout.getTypeAllocSize(global->getValueType());
+      // Constant-address dispatch is an IR expansion. Keep large allocations
+      // unchanged rather than making compilation proportional to their size.
+      if(!bytes.isScalable() && bytes.getFixedValue()<=4096)
+        return bytes.getFixedValue();
+    }
     // Offset-table reads remain part of the existing CPU-instance producer.
     // Its template/selection contract must see that original expression.
     if(global->getSection()!=".ksyms" || global->isThreadLocal() ||
@@ -87,11 +106,18 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
   }
   if(plans.empty())return 0;
   unsigned trap=component_link::terminalTrapDescriptor(module,image);
-  // Without the existing terminal instruction, keep the original rejection.
-  if(!trap)return 0;
+  auto callbacks=component_link::exceptionCallbackClosure(module);
+  auto *path=std::getenv("EBPFOS_TYPE_BTF");
+  bool stock=path && component_link::hasStockExceptionUnwinder(path);
+  std::unique_ptr<ImageTypes> types;
+  if(stock)types=std::make_unique<ImageTypes>(path,layout);
   unsigned lowered=0;
   for(auto &plan:plans) {
     auto *access=plan.access;auto *function=access->getFunction();
+    auto *exception=stock && !callbacks.contains(function) ?
+        component_link::checkedExceptionExit(module,*types,"checked-index-uses") : nullptr;
+    // Absent a usable stock exit or terminal instruction, preserve refusal.
+    if(!exception && !trap)continue;
     IRBuilder<> builder(access);builder.SetCurrentDebugLocation(access->getDebugLoc());
     Value *offset=ConstantInt::get(module.getContext(),plan.constant);
     for(auto &[index,scale]:plan.terms)
@@ -183,14 +209,23 @@ inline unsigned lowerCheckedTypedWords(llvm::Module &module,const BTF &image,
       builder.Insert(copy);if(result)result->addIncoming(copy,arm);builder.CreateBr(after);++arms;
     }
     builder.SetInsertPoint(failure);
-    if(!allInside)asm_lifter::emitTerminalTrap(builder,trap);
-    builder.CreateUnreachable();
+    if(!allInside && exception) {
+      component_link::closeCompilerRcuBeforeTerminal(builder);
+      builder.CreateCall(exception,{builder.getInt64(uint64_t(int64_t(-34)))});
+      auto *type=function->getReturnType();
+      if(type->isVoidTy())builder.CreateRetVoid();
+      else builder.CreateRet(type->isIntegerTy() ?
+          ConstantInt::get(type,uint64_t(int64_t(-34))) : Constant::getNullValue(type));
+    } else {
+      if(!allInside)asm_lifter::emitTerminalTrap(builder,trap);
+      builder.CreateUnreachable();
+    }
     Value *old=access->getOperand(plan.operand);
     if(result)access->replaceAllUsesWith(result);access->eraseFromParent();
     if(auto *instruction=dyn_cast<Instruction>(old))RecursivelyDeleteTriviallyDeadInstructions(instruction);
     changed.insert(function);records.push_back(json::Object{{"function",function->getName()},
         {"typed_word_bytes",int64_t(plan.extent)},{"access_bytes",int64_t(plan.bytes)},{"constant_arms",int64_t(arms)},
-        {"failure",allInside?"proven allocation bound":"existing terminal instruction"}});
+        {"failure",allInside?"proven allocation bound":exception?"stock exception -ERANGE":"existing terminal instruction"}});
     ++lowered;
   }
   return lowered;

@@ -1,0 +1,33 @@
+kind,item,value,unit,detail
+scope,whole_image_functions,20965,functions,No full-image rerun
+whole_image_gain,linked,0,functions,No prepared/linkable new body
+whole_image_gain,checked_admissions,0,functions,Two genuine WK body rejections retry and remain rejected; source-environment report retains four changed functions
+compiler,maximum_private_array_bytes,4096,bytes,"Exact local integer arrays only; no pointer cells, records, external or thread-local allocations"
+controls,private_allocation_host,42,checks,Positive/negative allocation and changed-only scope controls
+execution,valid_array_indices,8,indices,0 through 7 return exact bytes 37 through 44
+execution,faulting_array_indices,4,indices,"8,9,UINT64_MAX,1<<61 return -ERANGE via stock bpf_throw; map inputs unchanged"
+execution,unchecked_array_refusals,1,objects,Same entry without checks rejected for unbounded access
+regression,scalar_guard_timed_calls,512000,calls,Five separately loaded copies in one KVM boot
+regression,scalar_index_faults,5,calls,-ERANGE
+regression,null_valid_and_fault,2,calls,37 and -EFAULT
+regression,loop_controls,4,calls,Stock exception: ordinary completion0/exhaustion-ELOOP; terminal execution refused EPERM
+regression,unchecked_scalar_refusals,2,objects,Unchecked index and NULL reject
+limitation,global_array_timing,unmeasured,ns/call,KVM global read_value loop refuses: verifier bug: scc exit: no visit info for call chain (1); U owns verifier stops
+limitation,stable_fix_inserted_check_cost,unmeasured,ns/call,No changed stable body admitted after inserted checks
+diagnostic,typed_memory_legacy_fixture,incompatible,host,Current image rejects the legacy one-word __cpu_active_mask allocation assumption; no compiler gain inferred
+diagnostic,host_builds,repaired,host,First compile lacked BPF headers; static libbpf is non-PIC; rebuilt with declared include paths and libbpf.so.1
+scalar_cost_copy_0,bounded,2.16796875,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_0,checked,3.06640625,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_0,added_ns,0.8984375,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_1,bounded,2.4609375,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_1,checked,3.06640625,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_1,added_ns,0.60546875,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_2,bounded,2.4609375,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_2,checked,3.06640625,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_2,added_ns,0.60546875,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_3,bounded,2.4609375,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_3,checked,3.06640625,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_3,added_ns,0.60546875,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_4,bounded,2.4609375,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_4,checked,3.06640625,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
+scalar_cost_copy_4,added_ns,0.60546875,ns/call,"Median of100 samples of512 calls; fixture cost, no array/global or stable-fix cost claim"
