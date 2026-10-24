@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Source-checked native object views through the shared workload owner.
+// Source-checked object comparisons through the shared workload owner.
 #include <llvm/Support/JSON.h>
 #include <bpf/libbpf.h>
 #include <bpf/bpf.h>
@@ -35,7 +35,7 @@ struct ObjectPolicy {
   unsigned key=0;if(bpf_map_update_elem(map,&key,&request,BPF_ANY))return -errno;
   LIBBPF_OPTS(bpf_test_run_opts,run);if(bpf_prog_test_run_opts(program,&run))return -errno;
   if(run.retval)return -EIO;if(bpf_map_lookup_elem(map,&key,&request))return -errno;
-  if(!request.operation)++publications;
+  if((request.operation==0||request.operation==2)&&!request.result)++publications;
   return request.result;
  }
  int select(int fd){rt_object_request request{};request.operation=1;request.descriptor=fd;return call(request);}
@@ -92,8 +92,9 @@ static std::string string(const llvm::json::Object &object,const char *name){
 int main(int argc,char **argv){
  if(argc!=3&&argc!=4)return 2;
  const std::string mode=argc==4?argv[3]:"protected";
- if(mode!="protected"&&mode!="native-comparison")return 2;
+ if(mode!="protected"&&mode!="native-comparison"&&mode!="verified-comparison")return 2;
  const bool native_comparison=mode=="native-comparison";
+ const bool verified_comparison=mode=="verified-comparison";
  try{
   ObjectPolicy policy(argv[1]);RtSourceCompatibility compatibility;
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
@@ -120,10 +121,10 @@ int main(int argc,char **argv){
     auto name=string(*command,"function");compatibility.baseline({name,RtSourceCompatibility::read(string(*command,"effects"))});
    }else if(op=="prepare"){
     auto name=string(*command,"name");if(views.count(name))throw std::runtime_error("view name already resident");
-    if(!native_comparison){
-     // Verifying the manager proves nothing about the native bodies it would
-     // install. Source equality also supplies neither memory safety nor
-     // termination. Keep these candidates out of the protected binding path.
+    if(!native_comparison&&!verified_comparison){
+     // A verified callback comparison is still missing the protected path's
+     // compiler-guard fault rollback. Native comparisons supply no memory
+     // safety or termination proof. Keep both out of protected admission.
      error=-EOPNOTSUPP;
      result["reason"]="verified_object_admission_and_guard_fault_rollback_required";
      result["compared_versions"]=0;result["kernel_publications"]=0;
@@ -131,18 +132,51 @@ int main(int argc,char **argv){
     }else{
     auto *bindings=command->getArray("bindings");if(!bindings||bindings->size()>RT_OBJECT_CAPACITY)throw std::runtime_error("invalid native batch size");
     std::vector<RtSourceCompatibility::Member> effects;rt_object_request request{};request.descriptor=-1;request.generation=index;
+    std::vector<bpf_object *> candidates;llvm::json::Array program_ids;
+    struct LoadedObject {bpf_object *object; bpf_program *program;std::string log;};
+    std::map<std::string,LoadedObject> loaded;
+    struct CandidateCleanup {std::vector<bpf_object *> &objects;~CandidateCleanup(){for(auto *object:objects)bpf_object__close(object);}} candidate_cleanup{candidates};
+    if(verified_comparison)request.operation=2;
     for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
-     auto native=string(*member,"function"),replacement=string(*member,"replacement");
-     request.sources[request.count++]={function_id(native),function_id(replacement)};
+     auto native=string(*member,"function");
+     if(native_comparison){auto replacement=string(*member,"replacement");request.sources[request.count++]={function_id(native),function_id(replacement)};}
+     else{
+      auto path=string(*member,"object");
+      if(!loaded.count(path)){
+      std::vector<char> log(16<<20);
+      LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_buf=log.data(),.kernel_log_size=log.size(),.kernel_log_level=1);
+      auto *object=bpf_object__open_file(path.c_str(),&options);
+      if(libbpf_get_error(object)){error=-EINVAL;break;}candidates.push_back(object);
+      auto *program=bpf_object__find_program_by_name(object,"entry");
+      if(!program){error=-ENOENT;break;}
+      bpf_program__set_type(program,BPF_PROG_TYPE_SOCKET_FILTER);
+      bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
+      error=bpf_object__load(object);
+      std::ofstream("/output/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<log.data();
+      if(error){error=error<0?error:-errno;break;}
+      loaded.emplace(path,LoadedObject{object,program,log.data()});
+      }
+      auto &candidate=loaded.at(path);auto *program=candidate.program;auto *object=candidate.object;
+      std::ofstream("/output/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<candidate.log;
+      bpf_prog_info info{};unsigned length=sizeof(info);
+      if(bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&length)){error=-errno;break;}
+      program_ids.push_back(int64_t(info.id));
+      auto id=btf__find_by_name_kind(bpf_object__btf(object),native.c_str(),BTF_KIND_FUNC);
+      if(id<=0){error=-ENOENT;break;}
+      request.verified[request.count++]={unsigned(bpf_program__fd(program)),function_id(native),unsigned(id)};
+     }
      auto *extension=member->get("effects_extension");
      effects.push_back({native,RtSourceCompatibility::read(string(*member,"effects")),
          extension ? *extension : llvm::json::Value(nullptr)});
     }
     std::string reason;unsigned compared=0,before=policy.publications;
-    error=compatibility.check(effects,reason,compared);
+    if(!error)error=compatibility.check(effects,reason,compared);
+    else reason="replacement_load_refused";
     if(!error){error=policy.call(request);if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);compatibility.published(std::move(effects));}}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
+    result["replacement_verified"]=verified_comparison&&!error;
+    result["program_ids"]=std::move(program_ids);
     }
    }else if(op=="spawn"){
     auto id=string(*command,"id"),view=string(*command,"view");if(jobs.count(id)||!views.count(view))throw std::runtime_error("invalid workload or view name");

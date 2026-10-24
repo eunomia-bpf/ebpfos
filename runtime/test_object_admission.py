@@ -56,5 +56,34 @@ class ObjectAdmission(unittest.TestCase):
         self.reply['errno']=0
         with self.assertRaisesRegex(ValueError,'unexpected object session result'):self.report()
 
+    def verified(self):
+        self.commands[0].update(expect_errno=0,bindings=[dict(function='noop_llseek')])
+        self.reply.update(errno=0,mode='verified-comparison',kernel_publications=1,descriptor=9,
+                          resident_views=1,replacement_verified=True,program_ids=[32])
+        boot=self.root/'object-link';boot.mkdir(exist_ok=True)
+        (boot/'verifier-1-0.log.gz').write_bytes(gzip.compress(b'processed 3 insns\n'))
+
+    def test_verified_callback_stays_outside_complete_guarantee(self):
+        self.verified();result=self.report()
+        self.assertEqual(result['verified_publications'],1)
+        self.assertEqual(result['native_publications'],0)
+        self.assertEqual(result['guard_fault_rollback'],0)
+
+    def test_manager_verification_cannot_replace_callback_admission(self):
+        self.verified();self.reply['replacement_verified']=False
+        with self.assertRaisesRegex(ValueError,'replacement admission'):self.report()
+
+    def test_partial_verified_batch_is_not_reported_as_complete(self):
+        self.verified();self.commands[0]['bindings'].append(dict(function='second'))
+        with self.assertRaisesRegex(ValueError,'replacement admission'):self.report()
+
+    def test_verifier_log_is_required_for_callback_claim(self):
+        self.verified();(self.root/'object-link/verifier-1-0.log.gz').write_bytes(gzip.compress(b''))
+        with self.assertRaisesRegex(ValueError,'verifier output missing'):self.report()
+
+    def test_refused_batch_cannot_publish_partial_view(self):
+        self.reply.update(mode='verified-comparison',kernel_publications=1,descriptor=9)
+        with self.assertRaisesRegex(ValueError,'partial view'):self.report()
+
 
 if __name__=='__main__':unittest.main()

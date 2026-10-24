@@ -354,7 +354,7 @@ def report_object_link(raw,out):
  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines() if line.strip()]
  if not commands or len(commands)!=len(replies):raise ValueError('incomplete object session')
  modes={reply.get('mode') for reply in replies}
- if len(modes)!=1 or not modes <= {'protected','native-comparison'}:raise ValueError('unknown object admission mode')
+ if len(modes)!=1 or not modes <= {'protected','native-comparison','verified-comparison'}:raise ValueError('unknown object admission mode')
  mode=next(iter(modes));published=refused=prepared=0
  for step,(command,reply) in enumerate(zip(commands,replies),1):
   if reply.get('step')!=step or reply.get('errno')!=command.get('expect_errno',0):
@@ -366,17 +366,46 @@ def report_object_link(raw,out):
    if mode=='protected':
     if reply.get('errno')!=-95 or reply.get('kernel_publications')!=0 or reply.get('descriptor')!=-1 or reply.get('resident_views')!=0:
      raise ValueError('unproved object change entered the protected path')
-   if reply.get('errno'):refused+=1
+   if reply.get('errno'):
+    if reply.get('kernel_publications')!=0 or reply.get('descriptor')!=-1:
+     raise ValueError('refused object batch published a partial view')
+    refused+=1
    else:
     if reply.get('kernel_publications')!=1 or reply.get('descriptor',-1)<0:
      raise ValueError('native comparison omitted its actual publication')
+    if mode=='verified-comparison':
+     ids=reply.get('program_ids',[])
+     if reply.get('replacement_verified') is not True or len(ids)!=len(command.get('bindings',[])) or not ids or any(type(i) is not int or i<=0 for i in ids):
+      raise ValueError('verified comparison omitted replacement admission')
+     for index in range(len(ids)):
+      log=gzip.decompress((boot/('verifier-'+str(step)+'-'+str(index)+'.log.gz')).read_bytes())
+      if b'processed ' not in log:raise ValueError('replacement verifier output missing')
     published+=1
- result=dict(mode=mode,prepared_batches=prepared,native_publications=published,refused_batches=refused,
+ result=dict(mode=mode,prepared_batches=prepared,native_publications=published if mode=='native-comparison' else 0,
+             verified_publications=published if mode=='verified-comparison' else 0,refused_batches=refused,
              changed_function_verification=0,guard_fault_rollback=0,controller_exit=0)
  out.mkdir(parents=True,exist_ok=True);table(out,'results',[result]);return result
 
+def report_object_check(raw,out):
+ result=report_object_link(raw/'run',out)
+ if result['mode']!='verified-comparison' or result['verified_publications']!=2 or result['refused_batches']!=1:
+  raise ValueError('unexpected verified object test admissions')
+ rows=[]
+ for name,version in [('seven',7),('nine',9),('global',0)]:
+  rows_in=list(csv.DictReader(io.StringIO(gzip.decompress((raw/'run/object-link'/(name+'.csv.gz')).read_bytes()).decode())))
+  if len(rows_in)!=1:raise ValueError('object workload missing')
+  row={key:int(value) for key,value in rows_in[0].items()}
+  if row!=dict(version=version,calls=131072,worker_existing=version,worker_new_global=0,errors=0):
+   raise ValueError('object callback or worker differential failed')
+  rows.append(dict(mode='verified-comparison',scope=name,**row))
+ fields=['scope',*result.keys(),'version','calls','worker_existing','worker_new_global','errors']
+ table(out,'results',[dict(scope='admission',**result),*rows],fields);return result
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check'],default='named');a=p.parse_args()
+ if a.kind=='object-check':
+  if len(a.raw)!=1:p.error('object-check needs one raw directory')
+  print(json.dumps(report_object_check(a.raw[0].resolve(),a.out.resolve())));return
  if a.kind=='object-link':
   results=[report_object_link(raw,a.out if len(a.raw)==1 else raw/'report') for raw in a.raw]
   if len(a.raw)>1:a.out.mkdir(parents=True,exist_ok=True);table(a.out,'results',results)

@@ -1,0 +1,5 @@
+scope,mode,prepared_batches,native_publications,verified_publications,refused_batches,changed_function_verification,guard_fault_rollback,controller_exit,version,calls,worker_existing,worker_new_global,errors
+admission,verified-comparison,3,0,2,1,0,0,0,,,,,
+seven,verified-comparison,,,,,,,,7,131072,7,0,0
+nine,verified-comparison,,,,,,,,9,131072,9,0,0
+global,verified-comparison,,,,,,,,0,131072,0,0,0

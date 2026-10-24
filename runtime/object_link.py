@@ -1,4 +1,4 @@
-"""Run selected object views; native replacements are comparison-only."""
+"""Run selected object views; native and verified comparisons are explicit."""
 import argparse
 import gzip
 import json
@@ -16,8 +16,8 @@ def main():
     input_group.add_argument('--session',type=Path,help='JSON-lines commands')
     input_group.add_argument('--plan',type=Path,help='JSON object with commands; expected errno may be keyed by mode')
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
-    parser.add_argument('--mode',choices=['protected','native-comparison'],default='protected',
-                        help='protected refuses native replacement bodies; verified object admission and guard-fault rollback are not yet implemented')
+    parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison'],default='protected',
+                        help='protected refuses changed callbacks until protected admission and guard-fault rollback are complete; comparison modes are explicit')
     args=parser.parse_args();work=args.work.resolve();out=args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     def run(label,command):
@@ -31,7 +31,7 @@ def main():
     # effects JSON. Native code and its source IR remain trusted build inputs.
     reader=work/'source-effects'
     run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
-    contracts={};derived={};session=[]
+    contracts={};derived={};session=[];objects={};object_names={}
     if args.plan:
         commands=json.loads(args.plan.read_text())['commands']
         (out/'input-plan.json.gz').write_bytes(gzip.compress(args.plan.read_bytes()))
@@ -41,6 +41,12 @@ def main():
         if isinstance(command.get('expect_errno'),dict):command['expect_errno']=command['expect_errno'][args.mode]
         members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op')=='prepare' else []
         for member in members:
+            if 'object' in member:
+                artifact=Path(member['object']).resolve()
+                if artifact not in object_names:
+                    name='candidate-'+str(len(objects))+'.o';object_names[artifact]=name;objects[name]=artifact
+                    (out/(name+'.gz')).write_bytes(gzip.compress(artifact.read_bytes()))
+                member['object']='/'+object_names[artifact]
             source=Path(member.pop('source')).resolve()
             function=member.get('replacement',member['function'])
             key=(str(source),function)
@@ -58,17 +64,17 @@ def main():
     run('object-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/host/object_views.bpf.c','-o',work/'manager.o'])
     libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
     run('object-controller-build',['clang++-18','-static','-O2','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/object_link.cpp',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
-    files={'controller':work/'controller','manager.o':work/'manager.o','session.jsonl':prepared,**contracts}
+    files={'controller':work/'controller','manager.o':work/'manager.o','session.jsonl':prepared,**contracts,**objects}
     for item in args.file:
         name,path=item.split('=',1)
         if not name or '/' in name or name in files:parser.error('guest basename invalid or duplicated')
         files[name]=Path(path).resolve()
-    mode_argument=' native-comparison' if args.mode=='native-comparison' else ''
+    mode_argument=' '+args.mode if args.mode!='protected' else ''
     launch=('/bin/busybox --install -s /bin\n/controller /manager.o /session.jsonl'+mode_argument+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
     guest(work,out,args.image.resolve(),files,launch,'object-link',memory_mib=512,timeout_seconds=180)
     rc=int(gzip.decompress((out/'object-link/controller.rc.gz').read_bytes()))
     if rc:raise RuntimeError('object session failed: '+str(rc)+'; raw output retained')
-    print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust='unchanged native code; replacement bodies comparison-only',compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
+    print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust='unchanged native code; object comparisons outside the full fault-rollback guarantee',compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
 
 
 if __name__=='__main__':main()

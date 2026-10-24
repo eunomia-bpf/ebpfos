@@ -1,0 +1,17 @@
+{
+  "tool": "tools/rt.py check-object-views",
+  "versions": [
+    7,
+    9
+  ],
+  "functions": [
+    "noop_llseek",
+    "noop_fsync"
+  ],
+  "mode": "verified-comparison",
+  "calls_per_function_per_group": 65536,
+  "refuse": "noop_fsync writes file.f_pos",
+  "source_effects": "tools/componentizer/effects",
+  "binding": "open-time file operations; existing worker object private, worker-created object global",
+  "raw": "results/rt-verified-objects-20261024-08"
+}

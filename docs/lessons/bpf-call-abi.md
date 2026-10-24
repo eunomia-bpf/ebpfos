@@ -106,7 +106,7 @@ the unchanged two-argument call then reaches the verifier and rejects NULL.
 Sixteen O2/Os/LTO host controls cover signature retention, untouched bodies,
 absent selection and idempotence. Raw `unretained-null-import.log.gz` and the
 corrected three KVM output-contract failures remain under
-`results/p-native-msr-20261012/`; no guessed prototype or weaker import follows.
+`results/p-native-msr-20261012/`; no guessed prototype or weaker import follows. The October24 [object callback trial](../../experiments/rt-linking/verified-object-batches-20261024/analysis.md) repeats this boundary: ordinary O2 removes ignored register-argument setup and the stock verifier rejects uninitialized R2. The shared fixture runner preserves complete calls with ordinary local LLVM passes; a separate nullable-pointer refusal requires the native checker’s non-null argument contract. Compare effects before BPF lowering with identical native frontend/configuration for both source versions: target, inferred attributes and anonymous type ordinals otherwise differ. Raw `results/rt-verified-objects-20261024-04/`–`08/` retains the refusals and corrected execution.
 
 The [October 12 allocator component differential](../../experiments/rt-component-runtime/pcpu-analysis.md)
 finds another public/private boundary: selected Linux `pcpu_block_update` uses
