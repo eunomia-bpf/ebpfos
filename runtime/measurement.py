@@ -516,7 +516,7 @@ def report_native_objects(raw,out,verified=None,journal=None):
  table(out,'results',records,fields)
  return dict(native_calls=total,paired_ratio_median=statistics.median(ratios),replacement_verification=False)
 
-def report_file_trials(raw,out,regression=None):
+def report_file_trials(raw,out,regression=None,*,loop_fault=False):
  """Check real application failures, same-file recovery and healthy peer I/O."""
  admission=report_object_link(raw/'run',out)
  boot=raw/'run/object-link'
@@ -542,7 +542,8 @@ def report_file_trials(raw,out,regression=None):
   if row['app']!=app or row['tag']!=name or int(row['expected_errno'])!=expected or int(row['probe_errno'])!=expected or int(row['probe_result'])!=(-1 if expected else 1) or int(row['exit_status'])!=(1 if expected else 0) or row['task_global']!='1' or int(row['end_ns'])<=int(row['begin_ns']):
    raise ValueError('application failure or recovery mismatch: '+name)
   stderr=read(name+'.stderr')
-  if expected and ('Input/output error' if expected==5 else 'No space left on device') not in stderr:
+  messages={5:'Input/output error',28:'No space left on device',40:'Too many levels of symbolic links'}
+  if expected and messages[expected] not in stderr:
    raise ValueError('application did not observe its actual I/O error: '+name)
   if not expected and app=='dd' and '8192+0 records out' not in stderr:
    raise ValueError('healthy dd did not finish its fixed input: '+name)
@@ -552,7 +553,7 @@ def report_file_trials(raw,out,regression=None):
  failed=[]
  for index,(command,reply) in enumerate(trials):
   _,app,tag,error,held=command['argv'];error=int(error)
-  if error not in [5,28] or held!='1' or command.get('view')!=tag:
+  if error not in ([40] if loop_fault else [5,28]) or held!='1' or command.get('view')!=tag:
    raise ValueError('trial selection or errno changed')
   if not reply.get('binding_revoked') or reply.get('rollback_errno')!=0 or not reply.get('children_drained') or int(reply.get('revocation_ns',0))<=0:
    raise ValueError('failed application did not revoke its object view')
@@ -590,7 +591,7 @@ def report_file_trials(raw,out,regression=None):
     raise ValueError('module ownership failed: '+name)
   add('native_object_views_published',len(trials),'views','trusted native source-built write_null; shared effects checked')
  add('shared_field_write_refused',1,'binding','file.f_flags write exceeds original source effects; no publication')
- add('application_faults_observed',len(failed),'runs','real BusyBox dd and gzip; EIO and ENOSPC')
+ add('application_faults_observed',len(failed),'runs','real BusyBox dd and gzip; compiler loop exhaustion returns ELOOP' if loop_fault else 'real BusyBox dd and gzip; EIO and ENOSPC')
  add('same_open_file_recovered',len(failed),'files','global peer retains each exact object across automatic trial revocation')
  add('application_retries_succeeded',len(failed),'runs','fresh global objects after trial revocation')
  add('global_peer_successful_jobs',len(peer),'jobs','unselected dd; fixed 32 MiB input per successful exit')
@@ -598,12 +599,67 @@ def report_file_trials(raw,out,regression=None):
  add('global_peer_interval',int(peer[-1]['end_ns'])-int(peer[0]['begin_ns']),'ns','first begin to last end; includes idle and protocol time')
  add('replacement_callback_verified',int(verified),'admission tier','stock BPF verification of changed callback; protected guard-fault path remains incomplete' if verified else 'trusted native comparison')
  add('changed_function_verification',0,'protected paths','protected mode remains disabled; callback admission is recorded separately')
- add('compiler_guard_fault_rollback',0,'proofs','application exit triggers revocation; no compiler guard fault')
+ add('compiler_guard_fault_rollback',len(failed) if loop_fault else 0,'measured cases' if loop_fault else 'proofs',
+     'effect-free callback loop only; failed application exit triggers supervisor revocation; no in-call revoke or unwinding' if loop_fault else 'application exit triggers revocation; no compiler guard fault')
  if regression is not None:
   baseline=report_native_objects(regression,regression/'file-trial-extract')
   add('native_file_regression_calls',baseline['native_calls'],'calls','existing null_lseek views, source refusals and module ownership')
  table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
  return dict(application_faults=len(failed),same_file_recoveries=len(failed),peer_jobs=len(peer),replacement_verified=verified,changed_function_verification=False)
+
+def report_file_loop_fault(raw,direct,binding,controls,out):
+ """Separate direct rejection, native-context refusal and supervised recovery."""
+ import subprocess,tempfile
+ def receipt(directory):
+  boot=directory/'run/object-link'
+  assert gzip.decompress((boot/'controller.rc.gz').read_bytes()).strip()==b'0'
+  rows=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  assert len(rows)==2
+  return boot,rows[-1]
+ boot,row=receipt(direct)
+ assert row['name']=='direct-loop' and row['errno']==-22 and row['kernel_publications']==0 and not row['program_ids']
+ assert b'infinite loop detected' in gzip.decompress((boot/'verifier-2-0.log.gz').read_bytes())
+ boot,row=receipt(binding)
+ assert row['name']=='checked-loop' and row['errno']==-91 and row['kernel_publications']==0 and len(row['program_ids'])==1
+ assert row['reason']=='shared_state_effects_equal'
+ assert b"('write_null') is safe for any args that match its prototype" in gzip.decompress((boot/'verifier-2-0.log.gz').read_bytes())
+ check=gzip.decompress((raw/'callback-loop-check.log.gz').read_bytes())
+ assert b'checked_loop_backedges write_null edges=1' in check and b'total=1 source_proved=0' in check
+ assert not any(json.loads(line).get('op')=='revoke' for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines())
+ samples=list(csv.DictReader((controls/'results.csv').open()))
+ assert len(samples)==16 and all(r['passed']=='1' for r in samples)
+ task_controls=list(csv.DictReader((controls.parent/'task-controls/results.csv').open()))
+ assert len(task_controls)==16 and all(r['passed']=='1' for r in task_controls)
+ with tempfile.TemporaryDirectory(prefix='rt-file-guard-',dir='/var/tmp') as temporary:
+  code=[]
+  for name,directory in [('before',binding),('after',raw)]:
+   obj=Path(temporary)/(name+'.o');obj.write_bytes(gzip.decompress((directory/'checked-code/checked-loop-0.o.gz').read_bytes()))
+   dump=subprocess.check_output(['llvm-objdump-18','-d',obj],text=True)
+   code.append(dump[dump.index('Disassembly of section'):])
+  assert code[0]==code[1], 'checked instructions changed between refused and admitted bindings'
+ result=report_file_trials(raw,out,loop_fault=True)
+ boot=raw/'run/object-link'
+ replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ processed=[]
+ for proposal in replies:
+  if proposal['op']=='prepare' and not proposal['errno']:
+   log=gzip.decompress((boot/('verifier-'+str(proposal['step'])+'-0.log.gz')).read_bytes())
+   assert b"('write_null') is safe for any args that match its prototype" in log
+   count=re.search(rb'processed (\d+) insns \(limit (\d+)\)',log)
+   assert count and int(count[2])==1000000
+   processed.append(int(count[1]))
+ rows=list(csv.DictReader((out/'results.csv').open()))
+ def add(metric,value,unit,scope):rows.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ add('unguarded_stock_rejection',-22,'errno','actual infinite-loop rejection; zero publications')
+ add('checked_old_kernel_binding_refusal',-91,'errno','stock global proof succeeds; pure native context rejects stock loop timer; zero publications')
+ add('changed_function_checked_backedges',1,'backedges','only write_null; source loop has no proved bound; one stock timed escape')
+ add('checked_instruction_sections_identical',1,'boolean','same disassembled BPF instructions in old-kernel refusal and successful object trials; BTF source paths may differ')
+ add('checked_verifier_max_processed',max(processed),'instructions','actual successful loads; each contains an independent write_null global proof')
+ add('stock_verifier_instruction_limit',1000000,'instructions','unchanged in actual verifier logs')
+ add('callback_scope_controls',len(samples),'controls','refuse source memory/calls and invalid results; preserve providers/default exceptions/source bounds; mode reset')
+ add('task_scope_regression_controls',len(task_controls),'controls','task revoke path, default exceptions, source bounds, unchanged providers and mode reset remain intact')
+ table(out,'results',rows,['metric','value','unit','scope','app','errno','elapsed_ns'])
+ return dict(result,direct_rejected=True,old_binding_refused=True,compiler_guard_fault_rollback='supervised effect-free callback only')
 
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
@@ -865,7 +921,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='file-loop-fault':
+  if len(a.raw)!=4:p.error('file-loop-fault requires trials, direct rejection, old binding refusal and callback controls')
+  print(json.dumps(report_file_loop_fault(*a.raw,a.out)));return
  if a.kind=='scheduler-loop-fault':
   if len(a.raw)!=1:p.error('scheduler-loop-fault requires one direct/checked fault workflow')
   print(json.dumps(report_scheduler_loop_fault(a.raw[0],a.out)));return

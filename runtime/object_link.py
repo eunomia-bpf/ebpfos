@@ -16,6 +16,7 @@ def main():
     input_group.add_argument('--session',type=Path,help='JSON-lines commands')
     input_group.add_argument('--plan',type=Path,help='JSON object with commands; expected errno may be keyed by mode')
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
+    parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
     parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison'],default='protected',
                         help='protected refuses changed callbacks until protected admission and guard-fault rollback are complete; comparison modes are explicit')
     args=parser.parse_args();work=args.work.resolve();out=args.out.resolve()
@@ -29,8 +30,9 @@ def main():
         (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.
-    reader=work/'source-effects'
-    run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
+    reader=args.effects_reader.resolve() if args.effects_reader else work/'source-effects'
+    if not args.effects_reader:
+        run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
     contracts={};derived={};session=[];objects={};object_names={}
     if args.plan:
         commands=json.loads(args.plan.read_text())['commands']

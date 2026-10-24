@@ -6,6 +6,7 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['scope','loops','image','work','out']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--callback',action='store_true',help='effect-free callback return; supervisor owns object revocation')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  resource.setrlimit(resource.RLIMIT_CORE,(0,0));env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()));commands=[];rows=[]
  def run(name,argv,allowed=True):
@@ -13,7 +14,7 @@ def main():
  def source(name,text):
   c=w/(name+'.c');c.write_text(text);bc=w/(name+'.bc');run(name+'-compile',['clang-18','-O1','-fno-unroll-loops','-g','-emit-llvm','-c',c,'-o',bc]);return bc
  def scope(name,src,root='entry',allowed=True,normal=False):
-  target=w/(name+'.bc');pipeline=('ebpfos-check-scope<' if normal else 'ebpfos-task-fault-scope<')+root+'>,verify'
+  target=w/(name+'.bc');pipeline=('ebpfos-check-scope<' if normal else 'ebpfos-callback-fault-scope<' if a.callback else 'ebpfos-task-fault-scope<')+root+'>,verify'
   run(name,['opt-18','-load-pass-plugin='+str(a.scope.resolve()),'-passes='+pipeline,src,'-o',target],allowed);return target
  def loops(name,src):
   target=w/(name+'.bc');run(name,['opt-18','-load-pass-plugin='+str(a.loops.resolve()),'-passes=ebpfos-checked-loop-backedges,verify',src,'-o',target]);return target
@@ -24,10 +25,11 @@ def main():
  def passed(name,allowed=True):rows.append(dict(case=name,allowed=int(allowed),passed=1))
  src=source('pure','long entry(unsigned long x){for(;;){}}\nlong provider(unsigned long x){for(;;){}}\nlong finite(unsigned long x){for(unsigned i=0;i<7;++i)x=(x<<1)^i;return x;}\n')
  old=ir(src);scoped=scope('task-scope',src);guarded=loops('guarded',scoped);text=ir(guarded);b=body(text,'entry')
- assert 'call i32 @bpf_ebpfos_task_view_revoke' in b and 'call void @bpf_throw' not in b and 'ret i64' in b
+ assert ('call i32 @bpf_ebpfos_task_view_revoke' in b)==(not a.callback) and 'call void @bpf_throw' not in b and 'ret i64' in b
+ if a.callback:assert 'ret i64 -40' in b
  header=next(line for line in text.splitlines() if line.startswith('define ') and '@entry(' in line);attrs=re.search(r'#(\d+)',header)
  if attrs:assert 'noreturn' not in next(line for line in text.splitlines() if line.startswith('attributes #'+attrs[1]+' ='))
- passed('checked-exit-returns-after-revoke')
+ passed('checked-callback-returns-error' if a.callback else 'checked-exit-returns-after-revoke')
  assert body(old,'provider')==body(text,'provider');passed('unchanged-provider-body')
  again=loops('again',guarded);assert body(text,'entry')==body(ir(again),'entry');passed('idempotent-backedge-check')
  finite=loops('finite-checked',scope('finite-scope',src,'finite'));assert body(old,'finite')==body(ir(finite),'finite');assert '@bpf_ebpfos_task_view_revoke' not in ir(finite);passed('source-bound-needs-no-failure-operation')
@@ -43,7 +45,10 @@ def main():
   scope(name+'-scope',source(name,code),allowed=False);passed(name,False)
  for name,root in [('empty-name',''),('missing-name','absent')]:scope(name,src,root,allowed=False);passed(name,False)
  wrong=w/'wrong-prototype.ll';wrong.write_text(old+'\ndeclare i64 @bpf_ebpfos_task_view_revoke()\n');wrong_scope=scope('wrong-prototype-scope',wrong)
- run('wrong-prototype',['opt-18','-load-pass-plugin='+str(a.loops.resolve()),'-passes=ebpfos-checked-loop-backedges,verify',wrong_scope,'-o',w/'wrong.bc'],False);passed('actual-revoke-prototype-required',False)
+ run('wrong-prototype',['opt-18','-load-pass-plugin='+str(a.loops.resolve()),'-passes=ebpfos-checked-loop-backedges,verify',wrong_scope,'-o',w/'wrong.bc'],a.callback);passed('callback-needs-no-task-revoke' if a.callback else 'actual-revoke-prototype-required',a.callback)
+ opposite='ebpfos-task-fault-scope<entry>' if a.callback else 'ebpfos-callback-fault-scope<entry>'
+ switched=w/'switched.bc';run('switch-domain',['opt-18','-load-pass-plugin='+str(a.scope.resolve()),'-passes='+opposite+',verify',scoped,'-o',switched])
+ switched_text=ir(loops('switch-checked',switched));assert ('call i32 @bpf_ebpfos_task_view_revoke' in body(switched_text,'entry'))==a.callback;passed('fault-domain-switch-clears-previous-mode')
  for path in w.iterdir():
   if path.suffix in ['.bc','.c','.ll']:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
  with (out/'results.csv').open('w') as stream:

@@ -1,0 +1,20 @@
+{
+  "command": "python3 tools/rt.py file-trials --backend verified --loop-fault",
+  "stages": [
+    "direct",
+    "binding",
+    "trials"
+  ],
+  "repeats": 1,
+  "kernel_before": "10de02582",
+  "kernel_after": "82ab89f4a",
+  "kernel_source": ".build/wk-link-image/source",
+  "kernel_build": ".build/wk-link-image/image",
+  "driver": "results/rt-scheduler-verified-20261024-01/driver-final.gz",
+  "effects_reader": "results/rt-stable-batches-20261024-01/reader.gz",
+  "scope": "effect-free write_null only; ELOOP return and supervisor object-view revocation after failed application",
+  "raw": "results/rt-file-loop-fault-20261024-01",
+  "scratch_cap_gib": 40,
+  "report": "python3 -m runtime.measurement TRIALS DIRECT BINDING CALLBACK_CONTROLS --kind file-loop-fault --out OUT",
+  "protected": false
+}

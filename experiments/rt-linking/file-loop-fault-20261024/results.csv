@@ -1,0 +1,29 @@
+metric,value,unit,scope,app,errno,elapsed_ns
+application_result,0,exit status,baseline_dd,dd,0,7810301
+application_result,0,exit status,baseline_gzip,gzip,0,846937785
+application_result,1,exit status,loop_dd_0,dd,40,251724413
+application_result,0,exit status,recovered_loop_dd_0,dd,0,3737851
+object_binding_revocation,2420,ns,loop_dd_0; controller bracket; future object dispatch; retains old callbacks,,,
+application_result,1,exit status,loop_gzip_0,gzip,40,252191294
+application_result,0,exit status,recovered_loop_gzip_0,gzip,0,331897356
+object_binding_revocation,2590,ns,loop_gzip_0; controller bracket; future object dispatch; retains old callbacks,,,
+verified_object_views_published,2,views,LLVM-compiled Linux write_null; stock callback admission and shared effects checked,,,
+verified_program_retired_after_last_file,1,program,retained while global peer holds the exact file; absent after peer closes,,,
+shared_field_write_refused,1,binding,file.f_flags write exceeds original source effects; no publication,,,
+application_faults_observed,2,runs,real BusyBox dd and gzip; compiler loop exhaustion returns ELOOP,,,
+same_open_file_recovered,2,files,global peer retains each exact object across automatic trial revocation,,,
+application_retries_succeeded,2,runs,fresh global objects after trial revocation,,,
+global_peer_successful_jobs,156,jobs,unselected dd; fixed 32 MiB input per successful exit,,,
+global_peer_requested_bytes,5234491392,bytes,requested input of successful fixed-count jobs; not direct byte instrumentation,,,
+global_peer_interval,2941435966,ns,first begin to last end; includes idle and protocol time,,,
+replacement_callback_verified,1,admission tier,stock BPF verification of changed callback; protected guard-fault path remains incomplete,,,
+changed_function_verification,0,protected paths,protected mode remains disabled; callback admission is recorded separately,,,
+compiler_guard_fault_rollback,2,measured cases,effect-free callback loop only; failed application exit triggers supervisor revocation; no in-call revoke or unwinding,,,
+unguarded_stock_rejection,-22,errno,actual infinite-loop rejection; zero publications,,,
+checked_old_kernel_binding_refusal,-91,errno,stock global proof succeeds; pure native context rejects stock loop timer; zero publications,,,
+changed_function_checked_backedges,1,backedges,only write_null; source loop has no proved bound; one stock timed escape,,,
+checked_instruction_sections_identical,1,boolean,same disassembled BPF instructions in old-kernel refusal and successful object trials; BTF source paths may differ,,,
+checked_verifier_max_processed,13,instructions,actual successful loads; each contains an independent write_null global proof,,,
+stock_verifier_instruction_limit,1000000,instructions,unchanged in actual verifier logs,,,
+callback_scope_controls,16,controls,refuse source memory/calls and invalid results; preserve providers/default exceptions/source bounds; mode reset,,,
+task_scope_regression_controls,16,controls,"task revoke path, default exceptions, source bounds, unchanged providers and mode reset remain intact",,,
