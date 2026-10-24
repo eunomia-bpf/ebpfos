@@ -1,0 +1,480 @@
+kind,item,before,after,delta,detail
+paired_final,named,3399,3399,0,
+paired_final,closure_complete,3232,3232,0,
+paired_final,roots,74,74,0,
+paired_final,candidates,70,70,0,
+paired_final,program_loads,35,35,0,
+paired_final,closed_program_loads,1,1,0,
+installed_whole_image,compiled_units,15341,15341,0,20965 original image functions; no compiler candidate installed
+paired_root,FSE_buildDTable_internal,btf_prototype,btf_prototype,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":559,""after_instructions"":550,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""arg#1 reference type('UNKNOWN ') size cannot be determined: -22""}"
+final_ELF_change,FSE_buildDTable_internal,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,FSE_buildDTable_wksp,btf_prototype,btf_prototype,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":591,""after_instructions"":582,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""arg#2 reference type('UNKNOWN ') size cannot be determined: -22""}"
+final_ELF_change,FSE_buildDTable_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,FSE_decompress_wksp_bmi2,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,FSE_decompress_wksp_bmi2,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,FSE_decompress_wksp_body_bmi2,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,FSE_decompress_wksp_body_bmi2,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,HUF_decompress1X1_DCtx_wksp,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,HUF_decompress1X1_DCtx_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,HUF_decompress1X2_DCtx_wksp,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,HUF_decompress1X2_DCtx_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,HUF_decompress1X_DCtx_wksp,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,HUF_decompress1X_DCtx_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,HUF_decompress4X_hufOnly_wksp,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,HUF_decompress4X_hufOnly_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,HUF_readDTableX1_wksp,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,HUF_readDTableX1_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,HUF_readDTableX2_wksp,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,HUF_readDTableX2_wksp,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_fast_continue,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":4332,""after_instructions"":4336,""before_failure_instruction"":49,""after_failure_instruction"":49,""message"":""R7 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+final_ELF_change,LZ4_decompress_fast_continue,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_fast_extDict,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":1598,""after_instructions"":1602,""before_failure_instruction"":39,""after_failure_instruction"":39,""message"":""R3 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+final_ELF_change,LZ4_decompress_fast_extDict,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_fast_usingDict,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":2736,""after_instructions"":2740,""before_failure_instruction"":1207,""after_failure_instruction"":1207,""message"":""R3 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+final_ELF_change,LZ4_decompress_fast_usingDict,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_safe_continue,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":6457,""after_instructions"":6478,""before_failure_instruction"":58,""after_failure_instruction"":58,""message"":""R7 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+final_ELF_change,LZ4_decompress_safe_continue,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_safe_forceExtDict,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":1633,""after_instructions"":1646,""before_failure_instruction"":58,""after_failure_instruction"":58,""message"":""R3 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+final_ELF_change,LZ4_decompress_safe_forceExtDict,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_safe_partial,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":1141,""after_instructions"":1137,""before_failure_instruction"":33,""after_failure_instruction"":33,""message"":""R5 pointer arithmetic on mem_or_null prohibited, null-check it first""}"
+final_ELF_change,LZ4_decompress_safe_partial,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,LZ4_decompress_safe_usingDict,offset_bounds,offset_bounds,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":4957,""after_instructions"":4978,""before_failure_instruction"":1163,""after_failure_instruction"":1163,""message"":""value -2147483648 makes mem pointer be out of bounds""}"
+final_ELF_change,LZ4_decompress_safe_usingDict,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_buildFSETable,btf_prototype,btf_prototype,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":1332,""after_instructions"":1337,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""arg#1 reference type('UNKNOWN ') size cannot be determined: -22""}"
+final_ELF_change,ZSTD_buildFSETable,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_buildFSETable_body_bmi2,btf_prototype,btf_prototype,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":679,""after_instructions"":684,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""arg#1 reference type('UNKNOWN ') size cannot be determined: -22""}"
+final_ELF_change,ZSTD_buildFSETable_body_bmi2,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_buildSeqTable,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,ZSTD_buildSeqTable,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_decodeLiteralsBlock,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,ZSTD_decodeLiteralsBlock,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_decodeLiteralsBlock_wrapper,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,ZSTD_decodeLiteralsBlock_wrapper,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_decodeSeqHeaders,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,ZSTD_decodeSeqHeaders,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_decompressBegin_usingDict,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,ZSTD_decompressBegin_usingDict,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,ZSTD_loadDEntropy,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'FSE_readNCount_bmi2.constant.recursion': -2""}"
+final_ELF_change,ZSTD_loadDEntropy,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":6,""after_instructions"":6,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,acpi_fwnode_device_dma_supported,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":29,""after_instructions"":29,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,acpi_fwnode_device_dma_supported,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,acpi_fwnode_device_get_dma_attr,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":36,""after_instructions"":36,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,acpi_fwnode_device_get_dma_attr,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,acpi_fwnode_device_is_available,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":35,""after_instructions"":35,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,acpi_fwnode_device_is_available,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,acpi_fwnode_get_parent,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":48,""after_instructions"":48,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,acpi_fwnode_get_parent,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,acpi_node_get_parent,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":48,""after_instructions"":48,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,acpi_node_get_parent,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,acpi_processor_init_invariance_cppc,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,acpi_processor_init_invariance_cppc,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,amd_pstate_init_boost_support,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":8,""after_instructions"":8,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,amd_pstate_init_boost_support,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,amd_pstate_init_floor_perf,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,amd_pstate_init_floor_perf,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,ap_init_aperfmperf,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,ap_init_aperfmperf,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,bp_init_aperfmperf,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,bp_init_aperfmperf,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,btf_check_and_fixup_fields,memory_bounds,memory_bounds,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":252,""after_instructions"":255,""before_failure_instruction"":39,""after_failure_instruction"":39,""message"":""invalid access to memory, mem_size=32 off=40 size=4""}"
+final_ELF_change,btf_check_and_fixup_fields,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,cet_disable,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,cet_disable,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,chroot_fs_refs,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern '_raw_read_lock' [34] section: -2""}"
+final_ELF_change,chroot_fs_refs,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,clear_stack_for_all_offs,verifier_limit,verifier_limit,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":481,""after_instructions"":490,""before_failure_instruction"":315,""after_failure_instruction"":344,""message"":""BPF program is too large. Processed 1000001 insn""}"
+final_ELF_change,clear_stack_for_all_offs,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,copy_bootdata,verifier_limit,verifier_limit,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":335,""after_instructions"":342,""before_failure_instruction"":213,""after_failure_instruction"":218,""message"":""The sequence of 8193 jumps is too complex.""}"
+final_ELF_change,copy_bootdata,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,cp_dst_to_slots,other,other,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":299,""after_instructions"":298,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_""}"
+final_ELF_change,cp_dst_to_slots,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,cpu_cache_invalidate_memregion,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":10,""after_instructions"":10,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,cpu_cache_invalidate_memregion,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,dev_is_pnp,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":19,""after_instructions"":19,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,dev_is_pnp,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,device_match_acpi_dev,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":57,""after_instructions"":57,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,device_match_acpi_dev,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,device_match_acpi_handle,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":63,""after_instructions"":63,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,device_match_acpi_handle,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,emit_spectre_bhb_barrier,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":10,""after_instructions"":10,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,emit_spectre_bhb_barrier,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,emulate_vsyscall_gp,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,emulate_vsyscall_gp,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,handle_xfd_event,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,handle_xfd_event,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,hid_check_keys_pressed,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":144,""after_instructions"":148,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,hid_check_keys_pressed,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,hid_close_report,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern 'kfree' [169] section: -2""}"
+final_ELF_change,hid_close_report,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,hpet_is_pc10_damaged,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,hpet_is_pc10_damaged,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,hwp_get_cpu_scaling,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":32,""after_instructions"":32,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,hwp_get_cpu_scaling,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,ibt_restore,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,ibt_restore,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,ibt_save,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,ibt_save,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,intel_pstate_disable_hwp_interrupt,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,intel_pstate_disable_hwp_interrupt,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,is_acpi_data_node,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":34,""after_instructions"":34,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,is_acpi_data_node,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,is_acpi_device_node,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":34,""after_instructions"":34,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,is_acpi_device_node,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,kobj_map,unresolved_symbol,unresolved_symbol,,"{""before_rc"":-2,""after_rc"":-2,""before_instructions"":0,""after_instructions"":0,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""libbpf: failed to find BTF for extern '__kmalloc_noprof' [125] section: -2""}"
+final_ELF_change,kobj_map,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,lzo1x_decompress_safe,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":1043,""after_instructions"":1047,""before_failure_instruction"":26,""after_failure_instruction"":26,""message"":""R5 invalid mem access 'mem_or_null'""}"
+final_ELF_change,lzo1x_decompress_safe,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,mm_free_global_asid,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":6,""after_instructions"":6,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,mm_free_global_asid,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,mnt_ns_from_dentry,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":58,""after_instructions"":58,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,mnt_ns_from_dentry,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,mnt_ns_loop,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":88,""after_instructions"":88,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,mnt_ns_loop,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,pnp_check_dma,component_link,component_link,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""component unit duplicate state needs binding: dma_chan_busy""}"
+paired_root,pnp_check_mem,component_link,component_link,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""component unit duplicate state needs binding: resource_lock""}"
+paired_root,pnp_check_port,component_link,component_link,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""component unit duplicate state needs binding: resource_lock""}"
+paired_root,post_init_entity_util_avg,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":132,""after_instructions"":132,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,post_init_entity_util_avg,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,splice_balance_callbacks,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":14,""after_instructions"":14,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,splice_balance_callbacks,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,tsx_dev_mode_disable,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,tsx_dev_mode_disable,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,uevent_filter,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":30,""after_instructions"":30,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,uevent_filter,,0,,full ELF byte comparison; no changed first diagnostic
+paired_root,unreserve_highatomic_pageblock,component_link,component_link,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""component unit duplicate state needs binding: vmemmap_base""}"
+paired_root,vmemmap_set_pmd,btf_prototype,btf_prototype,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":281,""after_instructions"":286,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""arg#1 reference type('UNKNOWN ') size cannot be determined: -22""}"
+final_ELF_change,vmemmap_set_pmd,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,vmemmap_use_new_sub_pmd,pointer_provenance,pointer_provenance,,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":200,""after_instructions"":205,""before_failure_instruction"":46,""after_failure_instruction"":46,""message"":""R1 invalid mem access 'scalar'""}"
+final_ELF_change,vmemmap_use_new_sub_pmd,,1,,full ELF byte comparison; no changed first diagnostic
+paired_root,x86_virt_spec_ctrl,admitted,admitted,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":12,""after_instructions"":12,""before_failure_instruction"":null,""after_failure_instruction"":null,""message"":""""}"
+final_ELF_change,x86_virt_spec_ctrl,,0,,full ELF byte comparison; no changed first diagnostic
+final_cohort,changed_ELFs,,36,,
+KVM_loads,baseline,,0,,exact full-ELF and field-authority reuses 70; all 74 original roots retained
+KVM_loads,v7,,36,,exact full-ELF and field-authority reuses 34; all 74 original roots retained
+census,opaque_iterator_frame_owners,,20,,"C++ scan of 15341 retained units; an additional constant eight-byte slot must remain inside its allocation; ordinary memory, variable/unaligned/outside slots and escapes refuse"
+frame_census,copy_bootdata,,724,,
+frame_census,kobj_map,,18845,,
+frame_census,hid_close_report,,20268,,
+frame_census,hid_check_keys_pressed,,20315,,
+frame_census,vmemmap_use_new_sub_pmd,,2414,,
+frame_census,btf_check_and_fixup_fields,,9634,,
+frame_census,chroot_fs_refs,,14220,,
+frame_census,LZ4_decompress_safe_forceExtDict,,15547,,
+frame_census,ZSTD_buildFSETable_body_bmi2,,15679,,
+frame_census,clear_stack_for_all_offs,,9087,,
+frame_census,unreserve_highatomic_pageblock,,12430,,
+frame_census,LZ4_decompress_safe_partial,,15548,,
+frame_census,LZ4_decompress_fast_extDict,,15552,,
+frame_census,FSE_buildDTable_internal,,15709,,
+frame_census,pnp_check_port,,17493,,
+frame_census,pnp_check_dma,,17497,,
+frame_census,lzo1x_decompress_safe,,15541,,
+frame_census,LZ4_decompress_fast_continue,,15553,,
+frame_census,pnp_check_mem,,17494,,
+frame_census,cp_dst_to_slots,,20581,,
+earlier_bitmap_trial,after,,1,,"7 roots, 6 loadable; 1 existing accepted load; source bit-clearing bounds, rank reconstruction and iterator frame variants remain outside product"
+earlier_bitmap_trial,v2,,1,,"7 roots, 6 loadable; 1 existing accepted load; source bit-clearing bounds, rank reconstruction and iterator frame variants remain outside product"
+earlier_bitmap_trial,v3,,1,,"7 roots, 6 loadable; 1 existing accepted load; source bit-clearing bounds, rank reconstruction and iterator frame variants remain outside product"
+earlier_bitmap_trial,v4,,1,,"7 roots, 6 loadable; 1 existing accepted load; source bit-clearing bounds, rank reconstruction and iterator frame variants remain outside product"
+earlier_bitmap_trial,v5,,1,,"7 roots, 6 loadable; 1 existing accepted load; source bit-clearing bounds, rank reconstruction and iterator frame variants remain outside product"
+host_compiler_control,opaque_frame,15,15,0,compiler diagnostic; no original-kernel execution credit
+host_compiler_control,bit_clear_bound,15,15,0,compiler diagnostic; no original-kernel execution credit
+host_compiler_control,loop_regressions,29,29,0,compiler diagnostic; no original-kernel execution credit
+host_compiler_control,bit_clear_induction,3,3,0,12288 original-C/transformed-IR pairs with host iterator stubs
+host_function_pairs,bit_clear_induction,12288,12288,0,
+host_compiler_control,logical_shift_regression,3,3,0,12288 original-C/transformed-IR pairs with host iterator stubs
+host_function_pairs,logical_shift_regression,12288,12288,0,
+host_formula_cases,clear_lowest_set_bits,1047040,1047040,0,"independent iterative oracle; widths 1/8/16/32/64, exhaustion and large ordinals; arithmetic stays outside product"
+KVM_HID_fixture,hid_check_keys_pressed-native,,4096,,"{""mode"":""native"",""label"":""hid_check_keys_pressed-native"",""runner_rc"":0,""completed_cases"":4096,""load_succeeded"":false,""run_result"":[],""differential_pairs"":0}"
+KVM_HID_fixture,hid_check_keys_pressed-before,,0,,"{""mode"":""canonical"",""label"":""hid_check_keys_pressed-before"",""runner_rc"":10,""completed_cases"":0,""load_succeeded"":true,""run_result"":[[""-524"",""0""]],""differential_pairs"":0}"
+KVM_HID_fixture,hid_check_keys_pressed-after,,0,,"{""mode"":""canonical"",""label"":""hid_check_keys_pressed-after"",""runner_rc"":10,""completed_cases"":0,""load_succeeded"":true,""run_result"":[[""-524"",""0""]],""differential_pairs"":0}"
+KVM_differential,completed_native_eBPF_pairs,0,0,0,"original canonical HID oracle completes 4096 cases; before/after BPF fixtures load, then BPF_PROG_TEST_RUN returns -524 with no completed cases"
+typed_input_census,roots,,190,,C++ inspection; memory-map values are not typed kernel object producers
+typed_input_census,record_formals,,253,,"two matches are const futex_q_init for writing parameters, supplying no valid readonly producer"
+typed_record,collect_events:0,,none,,"{""id"":""190"",""function"":""collect_events"",""argument"":""0"",""record"":""cpu_hw_events"",""readonly"":""0"",""candidate"":""""}"
+typed_record,collect_events:1,,none,,"{""id"":""190"",""function"":""collect_events"",""argument"":""1"",""record"":""perf_event"",""readonly"":""0"",""candidate"":""""}"
+typed_record,collect_event:0,,none,,"{""id"":""191"",""function"":""collect_event"",""argument"":""0"",""record"":""cpu_hw_events"",""readonly"":""0"",""candidate"":""""}"
+typed_record,collect_event:1,,none,,"{""id"":""191"",""function"":""collect_event"",""argument"":""1"",""record"":""perf_event"",""readonly"":""0"",""candidate"":""""}"
+typed_record,decode_branch_type:0,,none,,"{""id"":""235"",""function"":""decode_branch_type"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,intel_commit_scheduling:0,,none,,"{""id"":""452"",""function"":""intel_commit_scheduling"",""argument"":""0"",""record"":""cpu_hw_events"",""readonly"":""1"",""candidate"":""""}"
+typed_record,pt_event_addr_filters_sync:0,,none,,"{""id"":""658"",""function"":""pt_event_addr_filters_sync"",""argument"":""0"",""record"":""perf_event"",""readonly"":""1"",""candidate"":""""}"
+typed_record,pt_buffer_reset_offsets:0,,none,,"{""id"":""668"",""function"":""pt_buffer_reset_offsets"",""argument"":""0"",""record"":""pt_buffer"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pt_buffer_reset_markers:0,,none,,"{""id"":""669"",""function"":""pt_buffer_reset_markers"",""argument"":""0"",""record"":""pt_buffer"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pt_buffer_reset_markers:1,,none,,"{""id"":""669"",""function"":""pt_buffer_reset_markers"",""argument"":""1"",""record"":""perf_output_handle"",""readonly"":""0"",""candidate"":""""}"
+typed_record,topo_set_ids:0,,none,,"{""id"":""1479"",""function"":""topo_set_ids"",""argument"":""0"",""record"":""topo_scan"",""readonly"":""1"",""candidate"":""""}"
+typed_record,cpu_topology_fixup_amd:0,,none,,"{""id"":""1485"",""function"":""cpu_topology_fixup_amd"",""argument"":""0"",""record"":""topo_scan"",""readonly"":""1"",""candidate"":""""}"
+typed_record,set_worker_dying:0,,none,,"{""id"":""3398"",""function"":""set_worker_dying"",""argument"":""0"",""record"":""worker"",""readonly"":""0"",""candidate"":""""}"
+typed_record,set_worker_dying:1,,none,,"{""id"":""3398"",""function"":""set_worker_dying"",""argument"":""1"",""record"":""list_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,wq_update_node_max_active:0,,none,,"{""id"":""3435"",""function"":""wq_update_node_max_active"",""argument"":""0"",""record"":""workqueue_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,find_ge_pid:1,,none,,"{""id"":""3553"",""function"":""find_ge_pid"",""argument"":""1"",""record"":""pid_namespace"",""readonly"":""0"",""candidate"":""""}"
+typed_record,ns_tree_node_del:0,,none,,"{""id"":""3921"",""function"":""ns_tree_node_del"",""argument"":""0"",""record"":""ns_tree_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,ns_tree_node_del:1,,none,,"{""id"":""3921"",""function"":""ns_tree_node_del"",""argument"":""1"",""record"":""ns_tree_root"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_push_task:0,,none,,"{""id"":""4585"",""function"":""get_push_task"",""argument"":""0"",""record"":""rq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rq_offline_rt:0,,none,,"{""id"":""4599"",""function"":""rq_offline_rt"",""argument"":""0"",""record"":""rq"",""readonly"":""1"",""candidate"":""""}"
+typed_record,dequeue_pushable_task:0,,none,,"{""id"":""4614"",""function"":""dequeue_pushable_task"",""argument"":""0"",""record"":""rq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,dequeue_pushable_task:1,,none,,"{""id"":""4614"",""function"":""dequeue_pushable_task"",""argument"":""1"",""record"":""task_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,enqueue_pushable_task:0,,none,,"{""id"":""4615"",""function"":""enqueue_pushable_task"",""argument"":""0"",""record"":""rq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,enqueue_pushable_task:1,,none,,"{""id"":""4615"",""function"":""enqueue_pushable_task"",""argument"":""1"",""record"":""task_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,enqueue_pushable_dl_task:0,,none,,"{""id"":""4673"",""function"":""enqueue_pushable_dl_task"",""argument"":""0"",""record"":""rq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,enqueue_pushable_dl_task:1,,none,,"{""id"":""4673"",""function"":""enqueue_pushable_dl_task"",""argument"":""1"",""record"":""task_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_next_freq:0,,none,,"{""id"":""4852"",""function"":""get_next_freq"",""argument"":""0"",""record"":""sugov_policy"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rate_limit_us_store:0,,none,,"{""id"":""4858"",""function"":""rate_limit_us_store"",""argument"":""0"",""record"":""gov_attr_set"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__prepare_to_swait:0,,none,,"{""id"":""4889"",""function"":""__prepare_to_swait"",""argument"":""0"",""record"":""swait_queue_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__prepare_to_swait:1,,none,,"{""id"":""4889"",""function"":""__prepare_to_swait"",""argument"":""1"",""record"":""swait_queue"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__mutex_remove_waiter:0,,none,,"{""id"":""4969"",""function"":""__mutex_remove_waiter"",""argument"":""0"",""record"":""mutex"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__mutex_remove_waiter:1,,none,,"{""id"":""4969"",""function"":""__mutex_remove_waiter"",""argument"":""1"",""record"":""mutex_waiter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_erase_cached:0,,none,,"{""id"":""5079"",""function"":""rb_erase_cached"",""argument"":""0"",""record"":""rb_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_erase_cached:1,,none,,"{""id"":""5079"",""function"":""rb_erase_cached"",""argument"":""1"",""record"":""rb_root_cached"",""readonly"":""0"",""candidate"":""""}"
+typed_record,prb_init:0,,none,,"{""id"":""5308"",""function"":""prb_init"",""argument"":""0"",""record"":""printk_ringbuffer"",""readonly"":""0"",""candidate"":""""}"
+typed_record,prb_init:1,,none,,"{""id"":""5308"",""function"":""prb_init"",""argument"":""1"",""record"":""prb_desc"",""readonly"":""0"",""candidate"":""""}"
+typed_record,prb_init:2,,none,,"{""id"":""5308"",""function"":""prb_init"",""argument"":""2"",""record"":""printk_info"",""readonly"":""0"",""candidate"":""""}"
+typed_record,irq_chip_redirect_set_affinity:0,,none,,"{""id"":""5467"",""function"":""irq_chip_redirect_set_affinity"",""argument"":""0"",""record"":""irq_data"",""readonly"":""1"",""candidate"":""""}"
+typed_record,irq_fixup_move_pending:0,,none,,"{""id"":""5597"",""function"":""irq_fixup_move_pending"",""argument"":""0"",""record"":""irq_desc"",""readonly"":""1"",""candidate"":""""}"
+typed_record,rcu_cblist_enqueue:0,,none,,"{""id"":""5926"",""function"":""rcu_cblist_enqueue"",""argument"":""0"",""record"":""rcu_cblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_cblist_enqueue:1,,none,,"{""id"":""5926"",""function"":""rcu_cblist_enqueue"",""argument"":""1"",""record"":""callback_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_enqueue:0,,none,,"{""id"":""5940"",""function"":""rcu_segcblist_enqueue"",""argument"":""0"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_enqueue:1,,none,,"{""id"":""5940"",""function"":""rcu_segcblist_enqueue"",""argument"":""1"",""record"":""callback_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_entrain:0,,none,,"{""id"":""5941"",""function"":""rcu_segcblist_entrain"",""argument"":""0"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_entrain:1,,none,,"{""id"":""5941"",""function"":""rcu_segcblist_entrain"",""argument"":""1"",""record"":""callback_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_extract_done_cbs:0,,none,,"{""id"":""5942"",""function"":""rcu_segcblist_extract_done_cbs"",""argument"":""0"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_extract_done_cbs:1,,none,,"{""id"":""5942"",""function"":""rcu_segcblist_extract_done_cbs"",""argument"":""1"",""record"":""rcu_cblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_extract_pend_cbs:0,,none,,"{""id"":""5943"",""function"":""rcu_segcblist_extract_pend_cbs"",""argument"":""0"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_extract_pend_cbs:1,,none,,"{""id"":""5943"",""function"":""rcu_segcblist_extract_pend_cbs"",""argument"":""1"",""record"":""rcu_cblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_insert_done_cbs:0,,none,,"{""id"":""5945"",""function"":""rcu_segcblist_insert_done_cbs"",""argument"":""0"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_insert_done_cbs:1,,none,,"{""id"":""5945"",""function"":""rcu_segcblist_insert_done_cbs"",""argument"":""1"",""record"":""rcu_cblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_merge:0,,none,,"{""id"":""5949"",""function"":""rcu_segcblist_merge"",""argument"":""0"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rcu_segcblist_merge:1,,none,,"{""id"":""5949"",""function"":""rcu_segcblist_merge"",""argument"":""1"",""record"":""rcu_segcblist"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__remove_hrtimer:0,,none,,"{""id"":""6341"",""function"":""__remove_hrtimer"",""argument"":""0"",""record"":""hrtimer"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__remove_hrtimer:1,,none,,"{""id"":""6341"",""function"":""__remove_hrtimer"",""argument"":""1"",""record"":""hrtimer_clock_base"",""readonly"":""0"",""candidate"":""""}"
+typed_record,hrtimer_update_next_event:0,,none,,"{""id"":""6343"",""function"":""hrtimer_update_next_event"",""argument"":""0"",""record"":""hrtimer_cpu_base"",""readonly"":""0"",""candidate"":""""}"
+typed_record,alarmtimer_enqueue:0,,none,,"{""id"":""6538"",""function"":""alarmtimer_enqueue"",""argument"":""0"",""record"":""alarm_base"",""readonly"":""0"",""candidate"":""""}"
+typed_record,alarmtimer_enqueue:1,,none,,"{""id"":""6538"",""function"":""alarmtimer_enqueue"",""argument"":""1"",""record"":""alarm"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__futex_queue:0,,futex_q_init,,"{""id"":""6644"",""function"":""__futex_queue"",""argument"":""0"",""record"":""futex_q"",""readonly"":""0"",""candidate"":""futex_q_init""}"
+typed_record,__futex_queue:1,,none,,"{""id"":""6644"",""function"":""__futex_queue"",""argument"":""1"",""record"":""futex_hash_bucket"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__futex_wake_mark:0,,futex_q_init,,"{""id"":""6687"",""function"":""__futex_wake_mark"",""argument"":""0"",""record"":""futex_q"",""readonly"":""0"",""candidate"":""futex_q_init""}"
+typed_record,__add_hash_entry:0,,none,,"{""id"":""6858"",""function"":""__add_hash_entry"",""argument"":""0"",""record"":""ftrace_hash"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__add_hash_entry:1,,none,,"{""id"":""6858"",""function"":""__add_hash_entry"",""argument"":""1"",""record"":""ftrace_func_entry"",""readonly"":""0"",""candidate"":""""}"
+typed_record,ftrace_rec_iter_next:0,,none,,"{""id"":""6919"",""function"":""ftrace_rec_iter_next"",""argument"":""0"",""record"":""ftrace_rec_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,ftrace_reset_array_ops:0,,none,,"{""id"":""6972"",""function"":""ftrace_reset_array_ops"",""argument"":""0"",""record"":""trace_array"",""readonly"":""1"",""candidate"":""""}"
+typed_record,rb_set_head_page:0,,none,,"{""id"":""7039"",""function"":""rb_set_head_page"",""argument"":""0"",""record"":""ring_buffer_per_cpu"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_update_meta_page:0,,none,,"{""id"":""7042"",""function"":""rb_update_meta_page"",""argument"":""0"",""record"":""ring_buffer_per_cpu"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_iter_reset:0,,none,,"{""id"":""7051"",""function"":""rb_iter_reset"",""argument"":""0"",""record"":""ring_buffer_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_inc_iter:0,,none,,"{""id"":""7070"",""function"":""rb_inc_iter"",""argument"":""0"",""record"":""ring_buffer_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_iter_head_event:0,,none,,"{""id"":""7071"",""function"":""rb_iter_head_event"",""argument"":""0"",""record"":""ring_buffer_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_advance_iter:0,,none,,"{""id"":""7072"",""function"":""rb_advance_iter"",""argument"":""0"",""record"":""ring_buffer_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tracer_tracing_on:0,,none,,"{""id"":""7342"",""function"":""tracer_tracing_on"",""argument"":""0"",""record"":""trace_array"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tracer_tracing_off:0,,none,,"{""id"":""7343"",""function"":""tracer_tracing_off"",""argument"":""0"",""record"":""trace_array"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_print_printk_msg_only:0,,none,,"{""id"":""7419"",""function"":""trace_print_printk_msg_only"",""argument"":""0"",""record"":""trace_iterator"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_ctxwake_bin:0,,none,,"{""id"":""7454"",""function"":""trace_ctxwake_bin"",""argument"":""0"",""record"":""trace_iterator"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_ctxwake_hex:0,,none,,"{""id"":""7455"",""function"":""trace_ctxwake_hex"",""argument"":""0"",""record"":""trace_iterator"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_fn_hex:0,,none,,"{""id"":""7463"",""function"":""trace_fn_hex"",""argument"":""0"",""record"":""trace_iterator"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_fn_bin:0,,none,,"{""id"":""7464"",""function"":""trace_fn_bin"",""argument"":""0"",""record"":""trace_iterator"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_seq_puts:0,,none,,"{""id"":""7467"",""function"":""trace_seq_puts"",""argument"":""0"",""record"":""trace_seq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_seq_putmem_hex:0,,none,,"{""id"":""7468"",""function"":""trace_seq_putmem_hex"",""argument"":""0"",""record"":""trace_seq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_seq_putmem:0,,none,,"{""id"":""7469"",""function"":""trace_seq_putmem"",""argument"":""0"",""record"":""trace_seq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,trace_seq_putc:0,,none,,"{""id"":""7470"",""function"":""trace_seq_putc"",""argument"":""0"",""record"":""trace_seq"",""readonly"":""0"",""candidate"":""""}"
+typed_record,ftrace_traceoff:2,,none,,"{""id"":""7600"",""function"":""ftrace_traceoff"",""argument"":""2"",""record"":""trace_array"",""readonly"":""0"",""candidate"":""""}"
+typed_record,ftrace_traceon:2,,none,,"{""id"":""7603"",""function"":""ftrace_traceon"",""argument"":""2"",""record"":""trace_array"",""readonly"":""0"",""candidate"":""""}"
+typed_record,traceoff_trigger:0,,none,,"{""id"":""7893"",""function"":""traceoff_trigger"",""argument"":""0"",""record"":""event_trigger_data"",""readonly"":""1"",""candidate"":""""}"
+typed_record,traceon_trigger:0,,none,,"{""id"":""7896"",""function"":""traceon_trigger"",""argument"":""0"",""record"":""event_trigger_data"",""readonly"":""1"",""candidate"":""""}"
+typed_record,dynevent_cmd_init:0,,none,,"{""id"":""8152"",""function"":""dynevent_cmd_init"",""argument"":""0"",""record"":""dynevent_cmd"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_clear_singular_ids:0,,none,,"{""id"":""8622"",""function"":""bpf_clear_singular_ids"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_clear_singular_ids:1,,none,,"{""id"":""8622"",""function"":""bpf_clear_singular_ids"",""argument"":""1"",""record"":""bpf_verifier_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,adjust_btf_func:0,,none,,"{""id"":""8642"",""function"":""adjust_btf_func"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""1"",""candidate"":""""}"
+typed_record,release_reference_state:0,,none,,"{""id"":""8690"",""function"":""release_reference_state"",""argument"":""0"",""record"":""bpf_verifier_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,invalidate_dynptr:1,,none,,"{""id"":""8738"",""function"":""invalidate_dynptr"",""argument"":""1"",""record"":""bpf_func_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,mark_btf_func_reg_size:0,,none,,"{""id"":""8778"",""function"":""mark_btf_func_reg_size"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""1"",""candidate"":""""}"
+typed_record,scrub_special_slot:0,,none,,"{""id"":""8796"",""function"":""scrub_special_slot"",""argument"":""0"",""record"":""bpf_func_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,mark_reg_stack_read:0,,none,,"{""id"":""8797"",""function"":""mark_reg_stack_read"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_rbtree_remove:0,,none,,"{""id"":""8890"",""function"":""bpf_rbtree_remove"",""argument"":""0"",""record"":""bpf_rb_root"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_rbtree_remove:1,,none,,"{""id"":""8890"",""function"":""bpf_rbtree_remove"",""argument"":""1"",""record"":""bpf_rb_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_insn_successors:0,,none,,"{""id"":""9073"",""function"":""bpf_insn_successors"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""1"",""candidate"":""""}"
+typed_record,bpf_live_stack_query_init:0,,none,,"{""id"":""9074"",""function"":""bpf_live_stack_query_init"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""1"",""candidate"":""""}"
+typed_record,__bpf_lru_list_rotate:0,,none,,"{""id"":""9337"",""function"":""__bpf_lru_list_rotate"",""argument"":""0"",""record"":""bpf_lru_list"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__bpf_lru_node_move:0,,none,,"{""id"":""9339"",""function"":""__bpf_lru_node_move"",""argument"":""0"",""record"":""bpf_lru_list"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__bpf_lru_node_move:1,,none,,"{""id"":""9339"",""function"":""__bpf_lru_node_move"",""argument"":""1"",""record"":""bpf_lru_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_selem_link_storage_nolock:0,,none,,"{""id"":""9432"",""function"":""bpf_selem_link_storage_nolock"",""argument"":""0"",""record"":""bpf_local_storage"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_selem_link_storage_nolock:1,,none,,"{""id"":""9432"",""function"":""bpf_selem_link_storage_nolock"",""argument"":""1"",""record"":""bpf_local_storage_elem"",""readonly"":""0"",""candidate"":""""}"
+typed_record,bpf_opt_hard_wire_dead_code_branches:0,,none,,"{""id"":""9473"",""function"":""bpf_opt_hard_wire_dead_code_branches"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""1"",""candidate"":""""}"
+typed_record,bpf_remove_fastcall_spills_fills:0,,none,,"{""id"":""9489"",""function"":""bpf_remove_fastcall_spills_fills"",""argument"":""0"",""record"":""bpf_verifier_env"",""readonly"":""0"",""candidate"":""""}"
+typed_record,btf_check_sorted:0,,none,,"{""id"":""9643"",""function"":""btf_check_sorted"",""argument"":""0"",""record"":""btf"",""readonly"":""0"",""candidate"":""""}"
+typed_record,env_stack_push:0,,none,,"{""id"":""9661"",""function"":""env_stack_push"",""argument"":""0"",""record"":""btf_verifier_env"",""readonly"":""0"",""candidate"":""""}"
+typed_record,env_stack_push:1,,none,,"{""id"":""9661"",""function"":""env_stack_push"",""argument"":""1"",""record"":""btf_type"",""readonly"":""0"",""candidate"":""""}"
+typed_record,btf_field_iter_next:0,,none,,"{""id"":""9977"",""function"":""btf_field_iter_next"",""argument"":""0"",""record"":""btf_field_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,perf_event_set_state:0,,none,,"{""id"":""10456"",""function"":""perf_event_set_state"",""argument"":""0"",""record"":""perf_event"",""readonly"":""0"",""candidate"":""""}"
+typed_record,perf_event_groups_insert:0,,none,,"{""id"":""10471"",""function"":""perf_event_groups_insert"",""argument"":""0"",""record"":""perf_event_groups"",""readonly"":""0"",""candidate"":""""}"
+typed_record,perf_event_groups_insert:1,,none,,"{""id"":""10471"",""function"":""perf_event_groups_insert"",""argument"":""1"",""record"":""perf_event"",""readonly"":""0"",""candidate"":""""}"
+typed_record,exclusive_event_init:0,,none,,"{""id"":""10531"",""function"":""exclusive_event_init"",""argument"":""0"",""record"":""perf_event"",""readonly"":""0"",""candidate"":""""}"
+typed_record,perf_swevent_del:0,,none,,"{""id"":""10679"",""function"":""perf_swevent_del"",""argument"":""0"",""record"":""perf_event"",""readonly"":""0"",""candidate"":""""}"
+typed_record,perf_output_copy:0,,none,,"{""id"":""10693"",""function"":""perf_output_copy"",""argument"":""0"",""record"":""perf_output_handle"",""readonly"":""0"",""candidate"":""""}"
+typed_record,snapshot_page:0,,none,,"{""id"":""11497"",""function"":""snapshot_page"",""argument"":""0"",""record"":""page_snapshot"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pcpu_chunk_relocate:0,,none,,"{""id"":""11672"",""function"":""pcpu_chunk_relocate"",""argument"":""0"",""record"":""pcpu_chunk"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pcpu_chunk_populated:0,,none,,"{""id"":""11675"",""function"":""pcpu_chunk_populated"",""argument"":""0"",""record"":""pcpu_chunk"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pcpu_chunk_depopulated:0,,none,,"{""id"":""11688"",""function"":""pcpu_chunk_depopulated"",""argument"":""0"",""record"":""pcpu_chunk"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pcpu_init_md_blocks:0,,none,,"{""id"":""11691"",""function"":""pcpu_init_md_blocks"",""argument"":""0"",""record"":""pcpu_chunk"",""readonly"":""0"",""candidate"":""""}"
+typed_record,vma_interval_tree_augment_rotate:0,,none,,"{""id"":""11822"",""function"":""vma_interval_tree_augment_rotate"",""argument"":""0"",""record"":""rb_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,vma_interval_tree_augment_rotate:1,,none,,"{""id"":""11822"",""function"":""vma_interval_tree_augment_rotate"",""argument"":""1"",""record"":"""",""readonly"":""0"",""candidate"":""""}"
+typed_record,__anon_vma_interval_tree_augment_rotate:0,,none,,"{""id"":""11829"",""function"":""__anon_vma_interval_tree_augment_rotate"",""argument"":""0"",""record"":""rb_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__anon_vma_interval_tree_augment_rotate:1,,none,,"{""id"":""11829"",""function"":""__anon_vma_interval_tree_augment_rotate"",""argument"":""1"",""record"":"""",""readonly"":""0"",""candidate"":""""}"
+typed_record,free_vmap_area_rb_augment_cb_rotate:0,,none,,"{""id"":""12287"",""function"":""free_vmap_area_rb_augment_cb_rotate"",""argument"":""0"",""record"":""rb_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,free_vmap_area_rb_augment_cb_rotate:1,,none,,"{""id"":""12287"",""function"":""free_vmap_area_rb_augment_cb_rotate"",""argument"":""1"",""record"":""rb_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insert_vmap_area:0,,none,,"{""id"":""12291"",""function"":""insert_vmap_area"",""argument"":""0"",""record"":""vmap_area"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insert_vmap_area:1,,none,,"{""id"":""12291"",""function"":""insert_vmap_area"",""argument"":""1"",""record"":""rb_root"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insert_vmap_area:2,,none,,"{""id"":""12291"",""function"":""insert_vmap_area"",""argument"":""2"",""record"":""list_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,memblock_remove_region:0,,none,,"{""id"":""12547"",""function"":""memblock_remove_region"",""argument"":""0"",""record"":""memblock_type"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__rcu_free_sheaf_prepare:0,,none,,"{""id"":""12662"",""function"":""__rcu_free_sheaf_prepare"",""argument"":""0"",""record"":""slab_sheaf"",""readonly"":""1"",""candidate"":""""}"
+typed_record,mnt_add_to_ns:0,,none,,"{""id"":""13622"",""function"":""mnt_add_to_ns"",""argument"":""0"",""record"":""mnt_namespace"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mnt_add_to_ns:1,,none,,"{""id"":""13622"",""function"":""mnt_add_to_ns"",""argument"":""1"",""record"":""mount"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mnt_set_mountpoint:0,,none,,"{""id"":""13673"",""function"":""mnt_set_mountpoint"",""argument"":""0"",""record"":""mountpoint"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mnt_set_mountpoint:1,,none,,"{""id"":""13673"",""function"":""mnt_set_mountpoint"",""argument"":""1"",""record"":""mount"",""readonly"":""0"",""candidate"":""""}"
+typed_record,make_visible:0,,none,,"{""id"":""13675"",""function"":""make_visible"",""argument"":""0"",""record"":""mount"",""readonly"":""0"",""candidate"":""""}"
+typed_record,attach_mnt:0,,none,,"{""id"":""13730"",""function"":""attach_mnt"",""argument"":""0"",""record"":""mount"",""readonly"":""0"",""candidate"":""""}"
+typed_record,attach_mnt:1,,none,,"{""id"":""13730"",""function"":""attach_mnt"",""argument"":""1"",""record"":""mountpoint"",""readonly"":""0"",""candidate"":""""}"
+typed_record,transfer_propagation:0,,none,,"{""id"":""14135"",""function"":""transfer_propagation"",""argument"":""0"",""record"":""mount"",""readonly"":""0"",""candidate"":""""}"
+typed_record,transfer_propagation:1,,none,,"{""id"":""14135"",""function"":""transfer_propagation"",""argument"":""1"",""record"":""mount"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pagemap_scan_test_walk:2,,none,,"{""id"":""14479"",""function"":""pagemap_scan_test_walk"",""argument"":""2"",""record"":""mm_walk"",""readonly"":""1"",""candidate"":""""}"
+typed_record,pagemap_scan_output:1,,none,,"{""id"":""14480"",""function"":""pagemap_scan_output"",""argument"":""1"",""record"":""pagemap_scan_private"",""readonly"":""0"",""candidate"":""""}"
+typed_record,erase_header:0,,none,,"{""id"":""14722"",""function"":""erase_header"",""argument"":""0"",""record"":""ctl_table_header"",""readonly"":""1"",""candidate"":""""}"
+typed_record,devpts_reconfigure:0,,none,,"{""id"":""14955"",""function"":""devpts_reconfigure"",""argument"":""0"",""record"":""fs_context"",""readonly"":""1"",""candidate"":""""}"
+typed_record,__kfifo_in_r:0,,none,,"{""id"":""15272"",""function"":""__kfifo_in_r"",""argument"":""0"",""record"":""__kfifo"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__kfifo_in:0,,none,,"{""id"":""15273"",""function"":""__kfifo_in"",""argument"":""0"",""record"":""__kfifo"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__kfifo_dma_in_finish_r:0,,none,,"{""id"":""15284"",""function"":""__kfifo_dma_in_finish_r"",""argument"":""0"",""record"":""__kfifo"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rhashtable_walk_peek:0,,none,,"{""id"":""15308"",""function"":""rhashtable_walk_peek"",""argument"":""0"",""record"":""rhashtable_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,__rhashtable_walk_find_next:0,,none,,"{""id"":""15309"",""function"":""__rhashtable_walk_find_next"",""argument"":""0"",""record"":""rhashtable_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rhashtable_walk_next:0,,none,,"{""id"":""15310"",""function"":""rhashtable_walk_next"",""argument"":""0"",""record"":""rhashtable_iter"",""readonly"":""0"",""candidate"":""""}"
+typed_record,inflate_fast:0,,none,,"{""id"":""15530"",""function"":""inflate_fast"",""argument"":""0"",""record"":""z_stream_s"",""readonly"":""0"",""candidate"":""""}"
+typed_record,zlib_updatewindow:0,,none,,"{""id"":""15536"",""function"":""zlib_updatewindow"",""argument"":""0"",""record"":""z_stream_s"",""readonly"":""1"",""candidate"":""""}"
+typed_record,zlib_inflateIncomp:0,,none,,"{""id"":""15538"",""function"":""zlib_inflateIncomp"",""argument"":""0"",""record"":""z_stream_s"",""readonly"":""0"",""candidate"":""""}"
+typed_record,xz_dec_lzma2_run:0,,none,,"{""id"":""15727"",""function"":""xz_dec_lzma2_run"",""argument"":""0"",""record"":""xz_dec_lzma2"",""readonly"":""0"",""candidate"":""""}"
+typed_record,xz_dec_lzma2_run:1,,none,,"{""id"":""15727"",""function"":""xz_dec_lzma2_run"",""argument"":""1"",""record"":""xz_buf"",""readonly"":""0"",""candidate"":""""}"
+typed_record,lzma_main:0,,none,,"{""id"":""15728"",""function"":""lzma_main"",""argument"":""0"",""record"":""xz_dec_lzma2"",""readonly"":""0"",""candidate"":""""}"
+typed_record,xz_dec_bcj_run:0,,none,,"{""id"":""15734"",""function"":""xz_dec_bcj_run"",""argument"":""0"",""record"":""xz_dec_bcj"",""readonly"":""0"",""candidate"":""""}"
+typed_record,xz_dec_bcj_run:1,,none,,"{""id"":""15734"",""function"":""xz_dec_bcj_run"",""argument"":""1"",""record"":""xz_dec_lzma2"",""readonly"":""0"",""candidate"":""""}"
+typed_record,xz_dec_bcj_run:2,,none,,"{""id"":""15734"",""function"":""xz_dec_bcj_run"",""argument"":""2"",""record"":""xz_buf"",""readonly"":""0"",""candidate"":""""}"
+typed_record,acpi_rs_get_resource_source:0,,none,,"{""id"":""16935"",""function"":""acpi_rs_get_resource_source"",""argument"":""0"",""record"":""acpi_resource_source"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_standard_install:0,,none,,"{""id"":""17593"",""function"":""tty_standard_install"",""argument"":""0"",""record"":""tty_driver"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_standard_install:1,,none,,"{""id"":""17593"",""function"":""tty_standard_install"",""argument"":""1"",""record"":""tty_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_init_termios:0,,none,,"{""id"":""17594"",""function"":""tty_init_termios"",""argument"":""0"",""record"":""tty_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_port_link_device:0,,none,,"{""id"":""17767"",""function"":""tty_port_link_device"",""argument"":""0"",""record"":""tty_port"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_port_link_device:1,,none,,"{""id"":""17767"",""function"":""tty_port_link_device"",""argument"":""1"",""record"":""tty_driver"",""readonly"":""1"",""candidate"":""""}"
+typed_record,tty_port_install:0,,none,,"{""id"":""17768"",""function"":""tty_port_install"",""argument"":""0"",""record"":""tty_port"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_port_install:1,,none,,"{""id"":""17768"",""function"":""tty_port_install"",""argument"":""1"",""record"":""tty_driver"",""readonly"":""0"",""candidate"":""""}"
+typed_record,tty_port_install:2,,none,,"{""id"":""17768"",""function"":""tty_port_install"",""argument"":""2"",""record"":""tty_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,pty_remove:0,,none,,"{""id"":""17844"",""function"":""pty_remove"",""argument"":""0"",""record"":""tty_driver"",""readonly"":""1"",""candidate"":""""}"
+typed_record,pty_remove:1,,none,,"{""id"":""17844"",""function"":""pty_remove"",""argument"":""1"",""record"":""tty_struct"",""readonly"":""1"",""candidate"":""""}"
+typed_record,uart_install:0,,none,,"{""id"":""18130"",""function"":""uart_install"",""argument"":""0"",""record"":""tty_driver"",""readonly"":""0"",""candidate"":""""}"
+typed_record,uart_install:1,,none,,"{""id"":""18130"",""function"":""uart_install"",""argument"":""1"",""record"":""tty_struct"",""readonly"":""0"",""candidate"":""""}"
+typed_record,klist_children_get:0,,none,,"{""id"":""18515"",""function"":""klist_children_get"",""argument"":""0"",""record"":""klist_node"",""readonly"":""1"",""candidate"":""""}"
+typed_record,klist_devices_get:0,,none,,"{""id"":""18646"",""function"":""klist_devices_get"",""argument"":""0"",""record"":""klist_node"",""readonly"":""1"",""candidate"":""""}"
+typed_record,input_default_setkeycode:0,,none,,"{""id"":""19282"",""function"":""input_default_setkeycode"",""argument"":""0"",""record"":""input_dev"",""readonly"":""0"",""candidate"":""""}"
+typed_record,input_mt_get_slot_by_key:0,,none,,"{""id"":""19352"",""function"":""input_mt_get_slot_by_key"",""argument"":""0"",""record"":""input_dev"",""readonly"":""1"",""candidate"":""""}"
+typed_record,input_mt_assign_slots:0,,none,,"{""id"":""19355"",""function"":""input_mt_assign_slots"",""argument"":""0"",""record"":""input_dev"",""readonly"":""1"",""candidate"":""""}"
+typed_record,move_trip_to_sorted_list:0,,none,,"{""id"":""19720"",""function"":""move_trip_to_sorted_list"",""argument"":""0"",""record"":""thermal_trip_desc"",""readonly"":""0"",""candidate"":""""}"
+typed_record,move_trip_to_sorted_list:1,,none,,"{""id"":""19720"",""function"":""move_trip_to_sorted_list"",""argument"":""1"",""record"":""list_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,thermal_zone_set_trip_hyst:0,,none,,"{""id"":""19766"",""function"":""thermal_zone_set_trip_hyst"",""argument"":""0"",""record"":""thermal_zone_device"",""readonly"":""0"",""candidate"":""""}"
+typed_record,thermal_zone_set_trip_hyst:1,,none,,"{""id"":""19766"",""function"":""thermal_zone_set_trip_hyst"",""argument"":""1"",""record"":""thermal_trip"",""readonly"":""0"",""candidate"":""""}"
+typed_record,amd_pstate_update_min_max_limit:0,,none,,"{""id"":""19999"",""function"":""amd_pstate_update_min_max_limit"",""argument"":""0"",""record"":""cpufreq_policy"",""readonly"":""1"",""candidate"":""""}"
+typed_record,hid_concatenate_last_usage_page:0,,none,,"{""id"":""20283"",""function"":""hid_concatenate_last_usage_page"",""argument"":""0"",""record"":""hid_parser"",""readonly"":""0"",""candidate"":""""}"
+typed_record,hidinput_setkeycode:0,,none,,"{""id"":""20340"",""function"":""hidinput_setkeycode"",""argument"":""0"",""record"":""input_dev"",""readonly"":""0"",""candidate"":""""}"
+typed_record,hidinput_setkeycode:1,,none,,"{""id"":""20340"",""function"":""hidinput_setkeycode"",""argument"":""1"",""record"":""input_keymap_entry"",""readonly"":""1"",""candidate"":""""}"
+typed_record,idr_get_next_ul:0,,none,,"{""id"":""20474"",""function"":""idr_get_next_ul"",""argument"":""0"",""record"":""idr"",""readonly"":""0"",""candidate"":""""}"
+typed_record,idr_get_next:0,,none,,"{""id"":""20475"",""function"":""idr_get_next"",""argument"":""0"",""record"":""idr"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_wr_walk_index:0,,none,,"{""id"":""20576"",""function"":""mas_wr_walk_index"",""argument"":""0"",""record"":""ma_wr_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_ascend:0,,none,,"{""id"":""20577"",""function"":""mas_ascend"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,multi_src_setup:0,,none,,"{""id"":""20578"",""function"":""multi_src_setup"",""argument"":""0"",""record"":""maple_copy"",""readonly"":""0"",""candidate"":""""}"
+typed_record,multi_src_setup:1,,none,,"{""id"":""20578"",""function"":""multi_src_setup"",""argument"":""1"",""record"":""ma_wr_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,multi_src_setup:2,,none,,"{""id"":""20578"",""function"":""multi_src_setup"",""argument"":""2"",""record"":""ma_wr_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,multi_src_setup:3,,none,,"{""id"":""20578"",""function"":""multi_src_setup"",""argument"":""3"",""record"":""ma_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,cp_dst_to_slots:0,,none,,"{""id"":""20581"",""function"":""cp_dst_to_slots"",""argument"":""0"",""record"":""maple_copy"",""readonly"":""0"",""candidate"":""""}"
+typed_record,cp_dst_to_slots:3,,none,,"{""id"":""20581"",""function"":""cp_dst_to_slots"",""argument"":""3"",""record"":""ma_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,push_data_sib:0,,none,,"{""id"":""20584"",""function"":""push_data_sib"",""argument"":""0"",""record"":""maple_copy"",""readonly"":""1"",""candidate"":""""}"
+typed_record,push_data_sib:1,,none,,"{""id"":""20584"",""function"":""push_data_sib"",""argument"":""1"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,push_data_sib:2,,none,,"{""id"":""20584"",""function"":""push_data_sib"",""argument"":""2"",""record"":""ma_state"",""readonly"":""1"",""candidate"":""""}"
+typed_record,mas_wr_walk_descend:0,,none,,"{""id"":""20591"",""function"":""mas_wr_walk_descend"",""argument"":""0"",""record"":""ma_wr_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_empty_area_rev:0,,none,,"{""id"":""20607"",""function"":""mas_empty_area_rev"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_skip_node:0,,none,,"{""id"":""20610"",""function"":""mas_skip_node"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_prev:0,,none,,"{""id"":""20614"",""function"":""mas_prev"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_prev_setup:0,,none,,"{""id"":""20615"",""function"":""mas_prev_setup"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_prev_slot:0,,none,,"{""id"":""20616"",""function"":""mas_prev_slot"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_prev_node:0,,none,,"{""id"":""20618"",""function"":""mas_prev_node"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_walk:0,,none,,"{""id"":""20619"",""function"":""mas_walk"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_next:0,,none,,"{""id"":""20621"",""function"":""mas_next"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_next_setup:0,,none,,"{""id"":""20622"",""function"":""mas_next_setup"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_next_slot:0,,none,,"{""id"":""20623"",""function"":""mas_next_slot"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_next_node:0,,none,,"{""id"":""20624"",""function"":""mas_next_node"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_prev_range:0,,none,,"{""id"":""20629"",""function"":""mas_prev_range"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_next_range:0,,none,,"{""id"":""20632"",""function"":""mas_next_range"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_find_rev:0,,none,,"{""id"":""20633"",""function"":""mas_find_rev"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_find_rev_setup:0,,none,,"{""id"":""20634"",""function"":""mas_find_rev_setup"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_find_range_rev:0,,none,,"{""id"":""20635"",""function"":""mas_find_range_rev"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_find_range:0,,none,,"{""id"":""20636"",""function"":""mas_find_range"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,mas_find:0,,none,,"{""id"":""20637"",""function"":""mas_find"",""argument"":""0"",""record"":""ma_state"",""readonly"":""0"",""candidate"":""""}"
+typed_record,plist_add:0,,none,,"{""id"":""20648"",""function"":""plist_add"",""argument"":""0"",""record"":""plist_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,plist_add:1,,none,,"{""id"":""20648"",""function"":""plist_add"",""argument"":""1"",""record"":""plist_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,radix_tree_gang_lookup_tag_slot:0,,none,,"{""id"":""20673"",""function"":""radix_tree_gang_lookup_tag_slot"",""argument"":""0"",""record"":""xarray"",""readonly"":""0"",""candidate"":""""}"
+typed_record,radix_tree_gang_lookup:0,,none,,"{""id"":""20675"",""function"":""radix_tree_gang_lookup"",""argument"":""0"",""record"":""xarray"",""readonly"":""0"",""candidate"":""""}"
+typed_record,radix_tree_iter_tag_clear:0,,none,,"{""id"":""20681"",""function"":""radix_tree_iter_tag_clear"",""argument"":""0"",""record"":""xarray"",""readonly"":""0"",""candidate"":""""}"
+typed_record,radix_tree_iter_tag_clear:1,,none,,"{""id"":""20681"",""function"":""radix_tree_iter_tag_clear"",""argument"":""1"",""record"":""radix_tree_iter"",""readonly"":""1"",""candidate"":""""}"
+typed_record,rb_erase_linked:0,,none,,"{""id"":""20694"",""function"":""rb_erase_linked"",""argument"":""0"",""record"":""rb_node_linked"",""readonly"":""0"",""candidate"":""""}"
+typed_record,rb_erase_linked:1,,none,,"{""id"":""20694"",""function"":""rb_erase_linked"",""argument"":""1"",""record"":""rb_root_linked"",""readonly"":""0"",""candidate"":""""}"
+typed_record,seq_buf_puts:0,,none,,"{""id"":""20698"",""function"":""seq_buf_puts"",""argument"":""0"",""record"":""seq_buf"",""readonly"":""0"",""candidate"":""""}"
+typed_record,seq_buf_putc:0,,none,,"{""id"":""20699"",""function"":""seq_buf_putc"",""argument"":""0"",""record"":""seq_buf"",""readonly"":""0"",""candidate"":""""}"
+typed_record,seq_buf_putmem:0,,none,,"{""id"":""20705"",""function"":""seq_buf_putmem"",""argument"":""0"",""record"":""seq_buf"",""readonly"":""0"",""candidate"":""""}"
+typed_record,timerqueue_linked_add:0,,none,,"{""id"":""20755"",""function"":""timerqueue_linked_add"",""argument"":""0"",""record"":""timerqueue_linked_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,timerqueue_linked_add:1,,none,,"{""id"":""20755"",""function"":""timerqueue_linked_add"",""argument"":""1"",""record"":""timerqueue_linked_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,timerqueue_del:0,,none,,"{""id"":""20757"",""function"":""timerqueue_del"",""argument"":""0"",""record"":""timerqueue_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,timerqueue_del:1,,none,,"{""id"":""20757"",""function"":""timerqueue_del"",""argument"":""1"",""record"":""timerqueue_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,timerqueue_add:0,,none,,"{""id"":""20758"",""function"":""timerqueue_add"",""argument"":""0"",""record"":""timerqueue_head"",""readonly"":""0"",""candidate"":""""}"
+typed_record,timerqueue_add:1,,none,,"{""id"":""20758"",""function"":""timerqueue_add"",""argument"":""1"",""record"":""timerqueue_node"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_has_rep_prefix:0,,none,,"{""id"":""20904"",""function"":""insn_has_rep_prefix"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_eff_addr_reg:0,,none,,"{""id"":""20913"",""function"":""get_eff_addr_reg"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_eff_addr_reg:1,,none,,"{""id"":""20913"",""function"":""get_eff_addr_reg"",""argument"":""1"",""record"":""pt_regs"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_eff_addr_sib:0,,none,,"{""id"":""20915"",""function"":""get_eff_addr_sib"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_eff_addr_sib:1,,none,,"{""id"":""20915"",""function"":""get_eff_addr_sib"",""argument"":""1"",""record"":""pt_regs"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_eff_addr_modrm:0,,none,,"{""id"":""20916"",""function"":""get_eff_addr_modrm"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,get_eff_addr_modrm:1,,none,,"{""id"":""20916"",""function"":""get_eff_addr_modrm"",""argument"":""1"",""record"":""pt_regs"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_decode_mmio:0,,none,,"{""id"":""20923"",""function"":""insn_decode_mmio"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_is_nop:0,,none,,"{""id"":""20924"",""function"":""insn_is_nop"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_prefixes:0,,none,,"{""id"":""20926"",""function"":""insn_get_prefixes"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_opcode:0,,none,,"{""id"":""20927"",""function"":""insn_get_opcode"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_modrm:0,,none,,"{""id"":""20928"",""function"":""insn_get_modrm"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_rip_relative:0,,none,,"{""id"":""20929"",""function"":""insn_rip_relative"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_sib:0,,none,,"{""id"":""20930"",""function"":""insn_get_sib"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_displacement:0,,none,,"{""id"":""20931"",""function"":""insn_get_displacement"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_immediate:0,,none,,"{""id"":""20932"",""function"":""insn_get_immediate"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_get_length:0,,none,,"{""id"":""20936"",""function"":""insn_get_length"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+typed_record,insn_decode:0,,none,,"{""id"":""20937"",""function"":""insn_decode"",""argument"":""0"",""record"":""insn"",""readonly"":""0"",""candidate"":""""}"
+stack_argument_replay,init_rootfs,,R1 type=scalar expected=fp,,fresh KVM refusal; original scalar-packet address versus retained callable-register input remains unresolved
+stack_argument_replay,param_set_int,,R2 type=scalar expected=fp,,fresh KVM refusal; original scalar-packet address versus retained callable-register input remains unresolved
+stack_argument_replay,regex_match_middle,,R1 type=scalar expected=fp,,fresh KVM refusal; original scalar-packet address versus retained callable-register input remains unresolved
+arithmetic_inlining,paired_roots,6,6,0,"6 source candidates, 2 accepted loads in both arms; no installed change"
+arithmetic_inlining,named,3399,3399,0,
+arithmetic_inlining,closure_complete,3232,3232,0,
+host_compiler_control,acyclic_scalar_inlining,21,21,0,
+M2_graph,actual_source_closed_originals,,4739,,"source closure computed from compiled definitions and actual M2 edges, including indirect/missing callees; absence of a saved closure_blocker does not prove source closure"
+source_closed_first_class,pointer_provenance,,388,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,other,,254,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,unresolved_symbol,,201,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,loop_bound,,104,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,btf_prototype,,83,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,offset_bounds,,74,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,verifier_limit,,73,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,memory_bounds,,52,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,return_abi,,44,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,no_diagnostic_store,,43,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,component_link,,19,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,memory_alignment,,12,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,no_diagnostic,,10,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,global_linkage,,8,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,call_structure,,5,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,ownership,,2,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,native_catalog,,1,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,unmeasured,,1,,"unmeasured means no saved first failure, not a verifier rejection"
+source_closed_first_class,stack,,1,,"unmeasured means no saved first failure, not a verifier rejection"
+diagnostic_transport,baseline,,2.9364342987537384,,"8480221 bytes; stronger compression costs 323 seconds and is not adopted; verifier objects, limits and logs unchanged"
+diagnostic_transport,level19,,323.4617923172191,,"5739823 bytes; stronger compression costs 323 seconds and is not adopted; verifier objects, limits and logs unchanged"
+toolchain,LLVM,,18.1.3; BPF v3,,frozen source-v7 compiler tested against original retained units; no live product files changed
+kernel,coverage_and_HID,,Linux 7.1.8 #10,,legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock complete admission remains open; execution test returns -524
+publication,existing_index_lock,,blocked,,inode 2360920 since 2026-10-21 10:14:32 UTC; no lock removed; one analysis commit queued behind 41 earlier steps
