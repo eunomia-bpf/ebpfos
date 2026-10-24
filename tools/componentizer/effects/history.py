@@ -72,10 +72,25 @@ def main():
                               json.dumps(dict(old=effects['old'], new=effects['new'], extensions=pair.get('extensions')))))
         expected = bool(pair['expected'])
         assert verdict['allowed'] == host['allowed'] == expected, (prefix, verdict, host)
+        if 'expected_complete' in pair:
+            assert all(effect['complete'] == pair['expected_complete'] for effect in effects.values()), (prefix, effects)
+        if 'expected_reason' in pair:
+            assert verdict['reason'] == pair['expected_reason'], (prefix, verdict)
+        # An actual effect difference must be distinguished from an unknown
+        # analysis that refuses even its own input. Exercise the same host
+        # linker on both self comparisons, not just the before/after pair.
+        self_allowed = {}
+        for version, effect in effects.items():
+            own = compare(effect, effect)
+            actual = json.loads(run(prefix + '-' + version + '-self-host', [args.host.resolve()],
+                                     json.dumps(dict(old=effect, new=effect))))
+            assert own['allowed'] == actual['allowed'] == effect['complete'], (prefix, version, own, actual)
+            self_allowed[version] = int(own['allowed'])
         baseline_verdict = compare(baseline['old'], baseline['new']) if baseline else None
         if baseline_verdict is not None and 'baseline_expected' in pair:
             assert baseline_verdict['allowed'] == bool(pair['baseline_expected']), baseline_verdict
-        (out / (prefix + '-comparison.json')).write_text(json.dumps(dict(tool=verdict, host=host, baseline=baseline_verdict), indent=2))
+        (out / (prefix + '-comparison.json')).write_text(json.dumps(dict(tool=verdict, host=host,
+            baseline=baseline_verdict, self_allowed=self_allowed), indent=2))
         # The same real pair goes through RT's public batch preflight as well.
         runtime_out = out / (prefix + '-runtime')
         runtime_command = [sys.executable, ROOT / 'tools/rt.py', 'compatibility',
@@ -92,7 +107,8 @@ def main():
             checked_write_ranges=verdict.get('checked_write_ranges', 0), extension_used=int(verdict.get('extension_used', False)),
             compared=host['compared'], kvm_runs=0, commit=metadata['sha'], source_function=pair['function'],
             baseline_allowed='' if baseline_verdict is None else int(baseline_verdict['allowed']),
-            old_complete=int(effects['old']['complete']), new_complete=int(effects['new']['complete'])))
+            old_complete=int(effects['old']['complete']), new_complete=int(effects['new']['complete']),
+            self_old=self_allowed['old'], self_new=self_allowed['new'], reason=verdict['reason']))
     with (out / 'controls.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader()

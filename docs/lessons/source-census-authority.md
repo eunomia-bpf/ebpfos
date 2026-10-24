@@ -73,6 +73,12 @@ memory operations, calls or pointer operations; effectful control flow and
 helper results remain exact. An empty envelope does not bound a loop. Keep
 source preparation matched: optimizing away a loop also changed inferred IR
 attributes in the retained failed control; those attributes stay exact.
+The [scalar-merge history controls](../../experiments/u-imports/scalar-effects-history-20261024/analysis.md)
+retain integer recurrence equations and predecessor edges without inferring
+termination. A changed graph refuses even when both self-comparisons succeed;
+this conservative refusal does not establish that an upstream fix is unsafe.
+Mutation controls must check that a mutation occurred: one configured Linux
+closure had no rsp operand, and simplifycfg folded another test into a select.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

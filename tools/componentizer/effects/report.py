@@ -34,6 +34,11 @@ def main():
         if config.get('image_summary_scope'):
             rows.append(dict(kind='scope', item='image_summary_source', count=1, detail=config['image_summary_scope']))
     unchanged = 0
+    for record in config.get('identical_outputs', []):
+        assert same(Path(record['old']), Path(record['new'])), record['name']
+        rows.append(dict(kind='migration', item=record['name'], count=1,
+                         detail='byte-identical shared output: ' + record['new']))
+        unchanged += 1
     for suffix in (('scalar', 'sites', 'pointers', 'nulls', 'hints', 'hints.writers.tsv',
                    'hints.writers.tsv.fields.tsv', 'hints.writers.tsv.effects.tsv',
                    'hints.writers.tsv.unknown.tsv', 'hints.writers.tsv.arguments.tsv') if config.get('baseline') else ()):
@@ -64,7 +69,14 @@ def main():
                         rows[-1]['detail'] += ('; upstream=' + r['commit'] + '; function=' + r['source_function'] +
                                                '; baseline_allowed=' + r['baseline_allowed'] +
                                                '; source_complete=' + r['old_complete'] + '/' + r['new_complete'])
+                        if 'self_old' in r:
+                            assert r['self_old'] == r['old_complete'] and r['self_new'] == r['new_complete']
+                            rows[-1]['detail'] += ('; self_allowed=' + r['self_old'] + '/' + r['self_new'] +
+                                                   '; reason=' + r['reason'])
                 rows.append(dict(kind='controls', item='RT_host_preflights', count=sum(r['host'] != '' for r in controls)))
+                if any('self_old' in r for r in controls):
+                    rows.append(dict(kind='controls', item='RT_host_self_preflights',
+                                     count=2 * sum('self_old' in r for r in controls)))
         assert len(controls) == suite['expected'], suite['name']
         rows.append(dict(kind='controls', item=suite['name'], count=len(controls), detail=str(path)))
         total += len(controls)

@@ -63,7 +63,12 @@ def main():
  run('baseline-disassemble',['llvm-dis-18',w/'baseline.bc','-o',w/'baseline.ll'])
  base_ir=(w/'baseline.ll').read_text();point=base_ir.index('entry:\n',base_ir.index('define internal ptr @get_file('))+len('entry:\n')
  body_write=base_ir[:point]+'  store i64 0, ptr %f, align 8\n'+base_ir[point:]
- for label,flags,text in [('no-library-contract',[],None),('bad-lock-annotation',['--linux-primitives'],base_ir.replace('context_acquire:lock','context_acquire:other')),('primitive-body-change',['--linux-primitives'],body_write),('primitive-register-change',['--linux-primitives'],base_ir.replace('!"rsp"','!"rbx"'))]:
+ # A configured kernel may not read rsp inside the primitive closure. Mutate
+ # an actual assembly clobber in that case; a no-op replacement tests nothing.
+ register_change=base_ir.replace('!"rsp"','!"rbx"',1) if '!"rsp"' in base_ir else base_ir.replace('~{dirflag}','~{r11}',1)
+ assert register_change!=base_ir,'no register operand in configured Linux primitives'
+ for label,flags,text in [('no-library-contract',[],None),('bad-lock-annotation',['--linux-primitives'],base_ir.replace('context_acquire:lock','context_acquire:other')),('primitive-body-change',['--linux-primitives'],body_write),('primitive-register-change',['--linux-primitives'],register_change)]:
+  if text:assert text!=base_ir,(label,'source mutation made no change')
   path=w/(label+'.ll') if text else w/'baseline.bc'
   if text:path.write_text(text)
   run(label,[reader,'--input',path,'--function','null_lseek','--shared-state',*flags,'--output',w/(label+'.json')]);report=json.loads((w/(label+'.json')).read_text())

@@ -1,0 +1,74 @@
+{
+  "pairs": [
+    {
+      "commit": "323dd2c3ed0641f49e89b4e420f9eef5d3d5a881",
+      "path": "lib/math/rational.c",
+      "function": "rational_best_approximation",
+      "expected": false,
+      "expected_complete": true,
+      "expected_reason": "source_effects_differ",
+      "baseline_expected": false
+    },
+    {
+      "commit": "65a0d3c14685663ba111038a35db70f559e39336",
+      "path": "lib/math/rational.c",
+      "function": "rational_best_approximation",
+      "expected": false,
+      "expected_complete": true,
+      "expected_reason": "source_effects_differ",
+      "baseline_expected": false
+    },
+    {
+      "commit": "8547d1150f0dbd1d04f397c780182fc83ec2ab16",
+      "path": "lib/math/rational.c",
+      "function": "rational_best_approximation",
+      "expected": true,
+      "expected_complete": true,
+      "expected_reason": "source_effects_equal",
+      "baseline_expected": false
+    }
+  ],
+  "raw": "results/u-state-history-20261024",
+  "source_headers": "kernel/ with .build/kernel-x86_64 generated configuration; complete upstream translation units, no edited function bodies",
+  "image_summary": "results/u-shared-effects-20261024/image-summary.csv",
+  "image_summary_scope": "cached original source image; no field-read promotion, verifier or link rerun",
+  "identical_outputs": [
+    {
+      "name": "whole_image_protocol_inventory",
+      "old": "results/u-state-history-20261024/protocols-before.csv",
+      "new": "results/u-state-history-20261024/protocols.csv"
+    }
+  ],
+  "suites": [
+    {
+      "name": "effect_containment",
+      "path": "results/u-state-history-20261024/contracts/controls.csv",
+      "format": "effect_contract",
+      "expected": 69
+    },
+    {
+      "name": "upstream_state_history",
+      "path": "results/u-state-history-20261024/history/controls.csv",
+      "format": "effect_contract",
+      "expected": 3
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-state-history-20261024/complete/results.csv",
+      "format": "host_control",
+      "expected": 23
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-state-history-20261024/storage/controls.csv",
+      "format": "rows",
+      "expected": 17
+    },
+    {
+      "name": "linux_primitives",
+      "path": "results/u-state-history-20261024/linux/controls.csv",
+      "format": "rows",
+      "expected": 24
+    }
+  ]
+}

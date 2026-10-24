@@ -286,7 +286,13 @@ struct Reader {
     auto *instruction = dyn_cast<Instruction>(v);
     if (!instruction) return unknown("unsupported_value");
     if (v->getType()->isPointerTy()) return unknown("unresolved_pointer_alias");
-    if (isa<PHINode>(v)) return unknown("cyclic_or_merged_scalar");
+    // Scalar merges are equations in the source CFG, not a range or a loop
+    // bound. Their incoming values and predecessor edges are recorded by
+    // read(). Referring to a node breaks cycles without dropping dependencies.
+    if (auto *merge = dyn_cast<PHINode>(v)) {
+      if (!merge->getType()->isIntegerTy()) return unknown("unsupported_scalar_merge");
+      return "scalar-merge(" + identity(merge) + ":" + irType(merge->getType()) + ")";
+    }
     std::string text = std::string(instruction->getOpcodeName()) + ":" + irType(v->getType()) + "(";
     if (auto *compare = dyn_cast<CmpInst>(v)) text += std::to_string(compare->getPredicate()) + ":";
     if (auto *overflow = dyn_cast<OverflowingBinaryOperator>(v))
@@ -527,7 +533,18 @@ struct Reader {
       json::Array events, successors;
       for (auto &instruction : block) {
         json::Object event;
-        if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+        if (auto *merge = dyn_cast<PHINode>(&instruction)) {
+          if (!merge->getType()->isIntegerTy()) {
+            unknown("unsupported_scalar_merge");
+            continue;
+          }
+          json::Array incoming;
+          for (unsigned i = 0; i < merge->getNumIncomingValues(); ++i)
+            incoming.push_back(json::Object{{"predecessor", blocks.lookup(merge->getIncomingBlock(i))},
+                {"value", value(merge->getIncomingValue(i))}});
+          event = json::Object{{"kind", "scalar_merge"}, {"id", identity(merge)},
+              {"type", irType(merge->getType())}, {"incoming", std::move(incoming)}};
+        } else if (auto *load = dyn_cast<LoadInst>(&instruction)) {
           memory(load->getPointerOperand(), load->getType());
           event = json::Object{ {"kind", "read"}, {"address", value(load->getPointerOperand())},
               {"type", irType(load->getType())}, {"volatile", load->isVolatile()},

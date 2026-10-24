@@ -48,7 +48,8 @@ def main():
         path.write_text(code)
         run(name + '-compile', ['clang-18', '-O1', '-g', '-fno-inline', '-fno-discard-value-names', *(['-Xclang', '-disable-llvm-passes'] if promote else []), '-emit-llvm', '-c', path, '-o', out / (name + '.bc')])
         if promote:
-            run(name + '-promote', ['opt-18', '-passes=sroa,mem2reg,simplifycfg', out / (name + '.bc'), '-o', out / (name + '.bc')])
+            passes = promote if isinstance(promote, str) else 'sroa,mem2reg,simplifycfg'
+            run(name + '-promote', ['opt-18', '-passes=' + passes, out / (name + '.bc'), '-o', out / (name + '.bc')])
         run(name + '-read', [args.reader.resolve(), '--input', out / (name + '.bc'), '--function', 'entry', *(['--shared-state'] if shared else []), '--output', out / (name + '.json')])
         reports[name] = json.loads((out / (name + '.json')).read_text())
         return reports[name]
@@ -208,6 +209,56 @@ def main():
     complete_old = source('pure-complete-old', pure_code, shared=False)
     complete_new = source('pure-complete-new', pure_header + pure_signature + '{return x+3;}', shared=False)
     check('complete-source-loop-remains-exact', complete_new, False, original=complete_old)
+    # Retain scalar recurrence equations and their incoming CFG edges. This
+    # makes an unchanged effectful loop comparable; it proves no loop bound.
+    loop_code = '''struct state {unsigned long value, other;};
+void entry(struct state *p,unsigned long n) {
+ unsigned long y=1;
+ for(unsigned long i=0;i<n;++i) { y=y*3+1; p->value=y&7; }
+}'''
+    loop_old = source('scalar-loop-old', loop_code, promote=True)
+    assert loop_old['complete'], loop_old['unresolved']
+    merges = [event for block in loop_old['definitions']['$entry']['blocks']
+              for event in block['events'] if event['kind'] == 'scalar_merge']
+    assert len(merges) == 2 and all(len(event['incoming']) == 2 for event in merges), merges
+    check('scalar-loop-equal', loop_old, True, original=loop_old)
+    for name, code, expected in [
+        ('scalar-loop-narrow', loop_code.replace('y&7', 'y&3'), True),
+        ('scalar-loop-widen', loop_code.replace('y&7', 'y&15'), False),
+        ('scalar-loop-initial', loop_code.replace('y=1', 'y=2'), False),
+        ('scalar-loop-recurrence', loop_code.replace('y*3+1', 'y*5+1'), False),
+        ('scalar-loop-count', loop_code.replace('i<n', 'i<=n'), False),
+        ('scalar-loop-stride', loop_code.replace('++i', 'i+=2'), False),
+        ('scalar-loop-destination', loop_code.replace('p->value=', 'p->other='), False),
+        ('scalar-loop-write-removed', loop_code.replace('p->value=y&7;', ''), False),
+        ('scalar-loop-undefined', loop_code.replace('y=1', 'y'), False),
+    ]:
+        candidate = source(name, code, promote=True)
+        check(name, candidate, expected, original=loop_old)
+    merge_code = '''struct state {unsigned long value;};
+void entry(struct state *p,unsigned long x,unsigned long y) {
+ unsigned long z;
+ if(x) z=y+1; else z=y+2;
+ p->value=z&7;
+}'''
+    merge_old = source('scalar-merge-old', merge_code, promote='sroa,mem2reg')
+    assert merge_old['complete'], merge_old['unresolved']
+    assert any(event['kind'] == 'scalar_merge' for block in merge_old['definitions']['$entry']['blocks']
+               for event in block['events'])
+    check('scalar-merge-equal', merge_old, True, original=merge_old)
+    for name, code in [
+        ('scalar-merge-arms', merge_code.replace('z=y+1; else z=y+2', 'z=y+2; else z=y+1')),
+        ('scalar-merge-condition', merge_code.replace('if(x)', 'if(x==2)')),
+        ('scalar-merge-new-read', merge_code.replace('z=y+1', 'z=p->value+1')),
+    ]:
+        check(name, source(name, code, promote='sroa,mem2reg'), False, original=merge_old)
+    pointer_loop = '''struct state {unsigned long value; struct state *next;};
+void entry(struct state *p,unsigned long n) {
+ for(unsigned long i=0;i<n;++i) { p->value=1; p=p->next; }
+}'''
+    pointer_report = source('pointer-loop-unknown', pointer_loop, promote=True)
+    assert not pointer_report['complete'] and 'unsupported_scalar_merge' in pointer_report['unresolved']
+    check('pointer-loop-stays-unknown', pointer_report, False, original=pointer_report)
     with (out / 'controls.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader()
