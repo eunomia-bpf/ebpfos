@@ -17,15 +17,17 @@ from runtime.source_module import build_versions,compile_units
 def collect(roots,config,report,out):
  rows=[]
  for root in roots:
+  root=root.resolve()
+  label=str(root.relative_to(ROOT))if root.is_relative_to(ROOT)else str(root)
   decisions=root/'search-decisions.json.gz'
   if decisions.exists():
    rows.extend(dict(phase='source_effects',tag=row['name'],allowed=int(row['allowed']),
-                    reason=row['reason'],errors=0,boot=root.name)
+                    reason=row['reason'],errors=0,boot=label)
                for row in json.loads(gzip.decompress(decisions.read_bytes())))
   for directory in sorted(root.glob('run*')):
    if not directory.is_dir():continue
    for path in sorted((directory/'object-link').glob('*.csv.gz')):
-    rows.extend(dict(row,boot=root.name+'/'+directory.name)for row in
+    rows.extend(dict(row,boot=label+'/'+directory.name)for row in
      csv.DictReader(gzip.decompress(path.read_bytes()).decode().splitlines())
      if row.get('phase') in ('application','witness'))
  (out/'application-rows.json.gz').write_bytes(gzip.compress(json.dumps(rows).encode()))
@@ -35,7 +37,10 @@ def collect(roots,config,report,out):
  pairs={}
  for row in rows:
   if int(row['errors']):raise RuntimeError('observed workload error; no benefit verdict')
-  if row['phase']=='application':pairs.setdefault((row['boot'],row['round']),{})[row['tag']]=row
+  if row['phase']=='application':
+   members=pairs.setdefault((row['boot'],row['round']),{})
+   if row['tag']in members:raise RuntimeError('duplicate application group in one boot/round')
+   members[row['tag']]=row
  ratios={}
  for (boot,round_id),members in pairs.items():
   choices=[pair for pair in config['comparisons']if set(pair)==set(members)]
@@ -65,7 +70,7 @@ def collect(roots,config,report,out):
   +' '.join(descriptions)+'. '+(f'Unchanged private-body controls span {min(controls):.3f}–{max(controls):.3f}× native. 'if controls else '')
   +(f'One-worker candidate/same controls span {min(single):.3f}–{max(single):.3f}×. 'if single else '')
   +'Times cover the application, with CPU assignment and launch order reversed across paired rounds; net search profit and isolated call cost remain open. '
-  +f"Raw `{out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}/`; [CSV](results.csv).\n")
+  +'Raw '+', '.join('`'+str(root.relative_to(ROOT)if root.is_relative_to(ROOT)else root)+'/'+'`'for root in roots)+'; [CSV](results.csv).\n')
  return rows
 
 
@@ -74,6 +79,7 @@ def main():
  for name in ['config','kernel-source','kernel-build','sdk','libbpf','image','work','out']:
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--pahole',default='pahole')
+ p.add_argument('--effects-reader',type=Path,help='retained shared U reader; gzip archives are restored on step scratch')
  p.add_argument('--reuse-build',action='store_true',help='reuse this run’s retained source/native module build')
  p.add_argument('--build-work',type=Path,help='borrow a completed native build for a separate control run')
  p.add_argument('--boots',type=int)
@@ -87,11 +93,19 @@ def main():
  (work/'tmp').mkdir(exist_ok=True)
  os.environ['TMPDIR']=str(work/'tmp');os.environ['EBPFOS_EFFECTS_CACHE']=str(work/'effects-cache')
  if a.collect_only:return collect([out,*a.extra_results],config,a.report,out)
+ for name in ['image','effects_reader']:
+  source=getattr(a,name)
+  if source is not None and source.suffix=='.gz':
+   restored=work/name;restored.write_bytes(gzip.decompress(source.read_bytes()));restored.chmod(0o755)
+   setattr(a,name,restored)
  def run(label,argv,cwd=None):
   argv=list(map(str,argv));begin=time.monotonic_ns();r=subprocess.run(argv,cwd=cwd,capture_output=True)
   (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=r.returncode,elapsed_ns=time.monotonic_ns()-begin)).encode()+b'\n'+r.stdout+r.stderr))
   r.check_returncode();return r.stdout
  source=a.kernel_source.resolve()/config['translation_unit'];text=source.read_text()
+ reader=a.effects_reader.resolve()if a.effects_reader else work/'source-effects'
+ if not a.effects_reader:run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
+ (out/'effects-reader.gz').write_bytes(gzip.compress(reader.read_bytes()))
  before=config['before'];assert text.count(before)==1
  # Source edits are explicit inputs, not an IR or compiler transformation.
  units=[]
@@ -103,7 +117,6 @@ def main():
    proposals.append(('search_'+proposal['name'],text.replace(before,proposal['body']).replace('static loff_t null_lseek(','loff_t null_lseek(')))
   _,inputs=compile_units(build=a.kernel_build.resolve(),recipe=a.kernel_build.resolve()/config['recipe'],
    units=proposals,work=work,out=out,run=run)
-  reader=work/'search-reader';run('search-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
   from tools.componentizer.effects.contract import compare
   analyzed=[]
   for index,ir in enumerate(inputs):
@@ -167,6 +180,7 @@ def main():
  (out/'config.json.gz').write_bytes(gzip.compress(a.config.read_bytes()))
  launch=[sys.executable,ROOT/'tools/rt.py','object-link','--mode','native-comparison',
   '--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),
+  '--effects-reader',reader,
   '--work',work/'link','--out',out/'run','--file','dd-workload='+str((built if a.reuse_build else work)/'dd-workload'),
   '--file','wk_file_evolution.ko='+str(module/'wk_file_evolution.ko'),
   '--file','gnu-dd=/usr/bin/dd','--file','libc.so.6=/lib/x86_64-linux-gnu/libc.so.6',
@@ -185,6 +199,7 @@ def main():
         '--build-work',work,'--work',work/'single','--out',out/'single','--boots','1']
   for name in ['kernel_source','kernel_build','sdk','libbpf','image','pahole']:
    argv+=['--'+name.replace('_','-'),getattr(a,name)]
+  argv+=['--effects-reader',reader]
   run('single-control',argv)
   a.extra_results.append(out/'single')
  rows=collect([out,*a.extra_results],config,a.report,out)

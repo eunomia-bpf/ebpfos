@@ -46,5 +46,5 @@
     ]
   ],
   "trust": "native comparison; source-effect containment; no verifier or rollback claim",
-  "rerun": "python3 -m runtime.file_evolution --config experiments/wk-seek-evolution/config.json --kernel-source .build/wk-link-image/source --kernel-build .build/wk-link-image/image --sdk kernel --libbpf .build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a --image /var/tmp/rt-file-verified-20261024/bzImage --pahole .build/wk-link-image/pahole/build/pahole --work /var/tmp/ebpfos-wk/seek-replay --out results/wk-seek-replay --report experiments/wk-seek-evolution"
+  "rerun": "python3 -m runtime.file_evolution --config experiments/wk-seek-evolution/config.json --kernel-source .build/wk-link-image/source --kernel-build .build/wk-link-image/image --sdk kernel --libbpf .build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a --image results/rt-file-verified-20261024-01/linked-bzImage.gz --effects-reader results/u-address-conversions-20261024/reader.gz --pahole .build/wk-link-image/pahole/build/pahole --work /var/tmp/ebpfos-wk/seek-replay --out results/wk-seek-replay --report experiments/wk-seek-evolution"
 }

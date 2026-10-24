@@ -1,6 +1,7 @@
 """Report controls for observed group labels, lifecycle data and paired work."""
 import csv
 import gzip
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -33,6 +34,20 @@ class Collection(unittest.TestCase):
    p.write_bytes(gzip.compress(text.encode()))
    with self.assertRaisesRegex(RuntimeError,'different application work'):
     collect([root/'data'],dict(comparisons=[['same','candidate']]),root/'report',root)
+
+ def test_independent_control_directories_with_the_same_basename_keep_both_boots(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);self.fixture(root/'first');self.fixture(root/'second')
+   rows=collect([root/'first/data',root/'second/data'],dict(comparisons=[['same','candidate']]),root/'report',root)
+   self.assertEqual(len({row['boot']for row in rows}),2)
+   medians=json.loads(gzip.decompress((root/'paired-medians.json.gz').read_bytes()))
+   self.assertEqual(len(medians[0]['boot_medians']),2)
+
+ def test_repeated_inputs_do_not_become_extra_measurements(self):
+  with tempfile.TemporaryDirectory()as temporary:
+   root=Path(temporary);self.fixture(root)
+   with self.assertRaisesRegex(RuntimeError,'duplicate application group'):
+    collect([root/'data',root/'data'],dict(comparisons=[['same','candidate']]),root/'report',root)
 
 
 if __name__=='__main__':unittest.main()

@@ -24,7 +24,9 @@ class ReplayUpdateTest(unittest.TestCase):
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);out=root/'results/run';report=root/'report';study=out/'study';binding=study/'direct'
             for path in [out,report,study,binding]:path.mkdir(parents=True,exist_ok=True)
-            item=dict(row('one',1,0),effects_complete='0',effects_unresolved='0',both_direct='0',both_checks='0')
+            preceding=root/'previous-binding';preceding.mkdir()
+            item=dict(row('one',1,0),effects_complete='0',effects_unresolved='0',both_direct='0',both_checks='0',
+                binding_replay_raw=str(preceding),direct_emitted='0')
             stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(item));writer.writeheader();writer.writerow(item);data=stream.getvalue().encode()
             (report/'results.csv').write_bytes(data)
             for name,value in [('before.csv.gz',data),('fresh.csv.gz',data)]:(out/name).write_bytes(gzip.compress(value))
@@ -32,6 +34,8 @@ class ReplayUpdateTest(unittest.TestCase):
             instance=dict(commit='one',function=dict(id=1,function='function-one',versions=dict(new=dict(compiled=False)),effects={}))
             (study/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(instance)+'\n').encode()))
             direct=dict(id=1,function='function-one',version='one',ready=True,verdict=dict(stock_verifier_attempted=True,admitted=False))
+            for name in ['verified.json.gz','direct-verified.json.gz']:
+                (preceding/name).write_bytes(gzip.compress(json.dumps([direct]).encode()))
             final=dict(direct,ready=False,checked_retry=True,direct_verdict=direct['verdict'],verdict=dict(own_body_verdict='not_compiled'))
             for name,value in [('verified.json.gz',[final]),('direct-verified.json.gz',[direct])]:
                 (binding/name).write_bytes(gzip.compress(json.dumps(value).encode()))
@@ -40,6 +44,7 @@ class ReplayUpdateTest(unittest.TestCase):
             with (report/'results.csv').open()as stream:actual=next(csv.DictReader(stream))
             self.assertEqual(actual['direct_emitted'],'1');self.assertEqual(actual['final_ready'],'0')
             self.assertEqual(actual['compiled'],'0');self.assertEqual(actual['direct_verifier_attempted'],'1')
+            self.assertEqual(actual['previous_admission_direct_emitted'],'1')
 
     def test_new_worker_replaces_stale_state_but_old_completion_cannot_replace_new_worker(self):
         with tempfile.TemporaryDirectory()as directory:

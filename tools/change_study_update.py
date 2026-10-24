@@ -192,6 +192,14 @@ def collect(out, report):
     revision=inputs['revision'];replay=Path(inputs.get('source_run',out/'study'))
     baseline_bytes=gzip.decompress((out/'before.csv.gz').read_bytes())
     with gzip.open(out/'before.csv.gz','rt') as stream:previous=list(csv.DictReader(stream))
+    # P's older join did not refresh the newly added emission columns. Recover
+    # their exact preceding values from its retained direct/final products.
+    preceding={row.get('binding_replay_raw')for row in previous}
+    if len(preceding)==1 and next(iter(preceding)):
+        prior_binding=Path(next(iter(preceding)))
+        if (prior_binding/'verified.json.gz').exists():
+            from tools.change_study_bindings import join_benchmark
+            previous=join_benchmark(previous,read(prior_binding/'verified.json.gz'),prior_binding)
     with gzip.open(out/'fresh.csv.gz','rt') as stream:fresh=list(csv.DictReader(stream))
     combined=merge(previous,fresh,revision,str(out.relative_to(ROOT)),inputs.get('refresh_footprints',False))
     if (replay/'frontends.json.gz').exists():
@@ -219,8 +227,6 @@ def collect(out, report):
         before={row['commit']:row for row in previous}
         for row in combined:
             old=before[row['commit']]
-            row['direct_emitted']=sum(bool(item.get('ready'))for item in direct.values()if item.get('version')==row['commit'])
-            row['final_ready']=sum(bool(item.get('ready'))for item in results if item.get('version')==row['commit'])
             for field in ['compiled','direct_admitted','checks_admitted','direct_verifier_attempted','direct_extern_binding_failures']:
                 row['delta_'+field]=int(row[field])-int(old[field])
             if inputs.get('compiler_identity'):row['compiler_revision']=inputs['compiler_identity']

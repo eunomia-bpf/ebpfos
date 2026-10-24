@@ -112,6 +112,8 @@ def summarize(rows,commits=()):
 
 def join_benchmark(previous,results,raw):
     """Keep the fixed cohort and all other lanes' columns; replace admission."""
+    direct_path=Path(raw)/'direct-verified.json.gz'
+    direct_rows={str(r['id']):r for r in read(direct_path)}if direct_path.exists()else None
     grouped=collections.defaultdict(list)
     for row in results:grouped[row['version']].append(row)
     if set(grouped)-{r['commit']for r in previous}:raise ValueError('replay added a stable commit')
@@ -120,11 +122,14 @@ def join_benchmark(previous,results,raw):
         members=grouped.get(row['commit'],[])
         if sorted(r['function']for r in members)!=sorted(filter(None,row['functions'].split(';'))):
             raise ValueError('replay changed the fixed source cut: '+row['commit'])
-        values=dict(compiled=0,checks_compiled=0,direct_verifier_attempted=0,
+        values=dict(compiled=0,direct_emitted=0,final_ready=0,checks_compiled=0,direct_verifier_attempted=0,
             checks_verifier_attempted=0,direct_extern_binding_failures=0,
             checks_extern_binding_failures=0,direct_admitted=0,checks_admitted=0)
         for member in members:
             direct=member.get('direct_verdict',member.get('verdict',{}))
+            values['direct_emitted']+=(bool(direct_rows[str(member['id'])].get('ready'))if direct_rows is not None else
+                bool(direct.get('stock_verifier_attempted')or member.get('ready')and not member.get('checked_retry')))
+            values['final_ready']+=bool(member.get('ready'))
             values['compiled']+=bool(member.get('ready'))
             values['direct_verifier_attempted']+=bool(direct.get('stock_verifier_attempted'))
             values['direct_extern_binding_failures']+=direct.get('verifier_class')=='unresolved_symbol'
