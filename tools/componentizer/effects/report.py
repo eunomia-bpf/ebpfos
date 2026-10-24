@@ -72,6 +72,34 @@ def read_identity_migration(record):
         ('repeated_address_read_groups', repeated), ('definitions_with_repeated_reads', owners)]]
 
 
+def global_storage_migration(record):
+    """Audit the same captured IR; no normalization is used for admission."""
+    with Path(record['pairs']).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    counts = collections.Counter()
+    for pair in pairs:
+        for version in record.get('versions', ['old', 'new']):
+            effects = []
+            for side in ('before', 'after'):
+                with opened(Path(record[side]) / (pair['index']+'-'+version+'-effects.json')) as stream:
+                    effects.append(json.load(stream))
+            before, after = effects
+            globals = after.pop('global_storage', {})
+            old_errors, new_errors = [set(effect.pop('unresolved')) for effect in effects]
+            assert old_errors <= new_errors, ('lost source refusal', pair['index'], version)
+            for effect in effects:
+                effect.pop('complete')
+            assert before == after, ('existing source data changed', pair['index'], version)
+            counts['reports'] += 1
+            counts['global_bindings'] += len(globals)
+            counts['constant_initializers'] += sum('initializer' in g for g in globals.values())
+            counts['reports_with_globals'] += bool(globals)
+            counts['newly_unresolved_reports'] += bool(new_errors-old_errors)
+            counts.update({'new_refusal:'+name: 1 for name in new_errors-old_errors})
+    return [dict(kind='global_storage_migration', item=record['name']+':'+name, count=count)
+            for name, count in sorted(counts.items())]
+
+
 def check_width_migration(before, after):
     """Only scalar write widths may change in this source inventory step."""
     count = widths = 0
@@ -310,6 +338,8 @@ def main():
         rows.extend(retained_hint_migration(Path(record['old']), Path(record['new'])))
     for record in config.get('read_identity_migrations', []):
         rows.extend(read_identity_migration(record))
+    for record in config.get('global_storage_migrations', []):
+        rows.extend(global_storage_migration(record))
     if config.get('choice_inventory'):
         with opened(Path(config['choice_inventory'])) as stream:
             inventory = json.load(stream)
@@ -478,16 +508,19 @@ def main():
             if suite['format'] == 'host_control':
                 controls = [r for r in controls if r.get('kind') == 'host_control']
                 assert all(r['expected'] == r['actual'] for r in controls)
-            elif suite['format'] in ('passed', 'passed_source_cohort', 'read_bindings'):
+            elif suite['format'] in ('passed', 'passed_source_cohort', 'read_bindings', 'global_storage'):
                 if suite['format'] == 'passed_source_cohort':
                     controls = [row for row in controls if row.get('function')]
                 assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
-                if suite['format'] == 'read_bindings':
+                if suite['format'] in ('read_bindings', 'global_storage'):
+                    kind = 'read_binding_control' if suite['format'] == 'read_bindings' else 'global_storage_control'
                     for r in controls:
-                        rows.append(dict(kind='read_binding_control', item=r['case'], count=r['allowed'],
+                        rows.append(dict(kind=kind, item=r['case'], count=r['allowed'],
                             detail='before_allowed=' + r['before_allowed'] + '; source_complete=' + r['complete'] +
                                    '; reason=' + r['reason'] + '; source/RT comparison only'))
-                    rows.append(dict(kind='read_binding_control', item='formerly_accepted_rewirings_refused',
+                    item = ('formerly_accepted_rewirings_refused' if suite['format'] == 'read_bindings'
+                            else 'formerly_accepted_changes_refused')
+                    rows.append(dict(kind=kind, item=item,
                                      count=sum(r['before_allowed'] == '1' and r['allowed'] == '0' for r in controls)))
             elif suite['format'] == 'address_graph':
                 assert all(r['complete'] == r['self_allowed'] and r['kvm_runs'] == '0' for r in controls)

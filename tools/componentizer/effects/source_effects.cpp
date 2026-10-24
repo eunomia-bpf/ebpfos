@@ -184,8 +184,56 @@ struct Reader {
   SmallPtrSet<const Value *, 32> resolving;
   std::map<std::string, std::string> loadedStorage;
   std::map<std::string, std::string> chosenStorage;
+  std::map<std::string, json::Object> globalStorage;
 
   explicit Reader(Module &m) : module(m) {}
+
+  // Constant data can supply a written value through a load or callee. Its
+  // name and source layout alone do not bind that value. Retain its complete
+  // initializer and all referenced globals, including cycles. Mutable global
+  // initializers are not current state and supply no field invariant.
+  void bindGlobal(const GlobalVariable &root) {
+    SmallVector<const GlobalVariable *, 16> pending{&root};
+    while (!pending.empty()) {
+      const auto *global = pending.pop_back_val();
+      auto name = global->getName().str();
+      if (globalStorage.count(name)) continue;
+      json::Object binding{{"type", irType(global->getValueType())},
+          {"constant", global->isConstant()}, {"address_space", global->getAddressSpace()},
+          {"alignment", global->getAlign().valueOrOne().value()}};
+      SmallVector<DIGlobalVariableExpression *, 1> debug;
+      global->getDebugInfo(debug);
+      if (debug.size() != 1) unknown("global_without_unique_source_type");
+      else if (debug[0]->getExpression()->getNumElements()) unknown("partial_global_source_binding");
+      else {
+        SmallPtrSet<DIType *, 16> active;
+        auto source = layout(debug[0]->getVariable()->getType(), active);
+        if (StringRef(source).contains("unresolved")) unknown("incomplete_global_source_layout");
+        binding["source"] = std::move(source);
+      }
+      if (global->isThreadLocal()) unknown("thread_local_storage");
+      SmallVector<const Constant *, 16> operands;
+      if (global->isConstant() && global->hasInitializer()) {
+        std::string text;raw_string_ostream out(text);
+        global->getInitializer()->printAsOperand(out, true);
+        binding["initializer"] = text;
+        operands.push_back(global->getInitializer());
+      }
+      globalStorage[name] = std::move(binding);
+      SmallPtrSet<const Constant *, 32> seen;
+      while (!operands.empty()) {
+        const auto *operand = operands.pop_back_val();
+        if (!seen.insert(operand).second) continue;
+        if (auto *referenced = dyn_cast<GlobalVariable>(operand)) pending.push_back(referenced);
+        else if (isa<GlobalAlias>(operand) || isa<GlobalIFunc>(operand)) unknown("unresolved_global_alias");
+        else if (isa<Function>(operand)) unknown("address_taken_function");
+        else if (isa<BlockAddress>(operand)) unknown("block_address");
+        else if (isa<UndefValue>(operand) || isa<PoisonValue>(operand)) unknown("undefined_global_initializer");
+        else for (const auto &child : operand->operands())
+          if (auto *constant = dyn_cast<Constant>(child.get())) operands.push_back(constant);
+      }
+    }
+  }
 
   std::string layout(DIType *type, SmallPtrSetImpl<DIType *> &active) {
     return SharedState ? sharedType(type, active) : sourceType(type, active);
@@ -494,6 +542,7 @@ struct Reader {
     if (isa<GlobalAlias>(v) || isa<GlobalIFunc>(v)) return unknown("unresolved_global_alias");
     if (isa<Function>(v)) return unknown("address_taken_function");
     if (auto *g = dyn_cast<GlobalVariable>(v)) {
+      bindGlobal(*g);
       if (g->isThreadLocal()) return unknown("thread_local_storage");
       SmallVector<DIGlobalVariableExpression *> debug;
       g->getDebugInfo(debug);
@@ -962,6 +1011,11 @@ struct Reader {
       json::Object layouts;
       for (auto &entry : chosenStorage) layouts[entry.first] = entry.second;
       result["record_choice_storage"] = std::move(layouts);
+    }
+    if (!globalStorage.empty()) {
+      json::Object globals;
+      for (auto &entry : globalStorage) globals[entry.first] = std::move(entry.second);
+      result["global_storage"] = std::move(globals);
     }
     return result;
   }

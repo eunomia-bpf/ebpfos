@@ -2,6 +2,8 @@
 
 A field census can identify observed writes without proving that no other alias, callback or source path accesses the object. Unsupported metadata cannot be silently treated as absent.
 
+The [constant-data contract repair](../../experiments/u-imports/global-effects-20261024/analysis.md) retains source globals' physical types, address spaces, alignment and constness, plus complete constant initializers and their referenced globals. A helper reading a constant that changed from 3 to 4096 previously produced identical complete effects and passed RT preflight. Source names and layouts alone did not bind that written value. Mutable initializers supply no current-state invariant; partial global debug bindings remain unresolved. Cycles are retained without dropping referenced data. This comparison adds no field-read fact, lifetime proof or loop bound.
+
 ## What happened
 
 The [October 17 qualified/union batch](../../experiments/u-imports/field-family-authority-20261017/analysis.md)
