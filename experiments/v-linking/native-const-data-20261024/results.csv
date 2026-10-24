@@ -1,0 +1,41 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"uuid_parse; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,uuid_parse source expressions; every containing entry rebuilt automatically
+original_read_only_table_cases,184,cases,original UUID index and private helper; unchanged GUID parser and independent expected bytes
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,184,cases,independent UUID bytes and unchanged native GUID parser oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,234460.0,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,121492.0,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,246395.0,ns,same 1 Linux entries; alternating control order
+uuid_parse_call_p50_generation_0,127.7295150756836,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+uuid_parse_call_p50_generation_1,127.86181640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+uuid_parse_call_p50_generation_2,127.96106719970703,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+uuid_parse_call_p50_generation_3,128.05995178222656,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+uuid_parse_call_p50_generation_4,128.24061584472656,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+uuid_parse_call_p50_generation_5,127.84143829345703,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+uuid_parse_unmodified_native_reference,120.27313995361328,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cumulative_source_unit_originals_executed,17,functions,16 previous distinct originals plus uuid_parse; unchanged GUID oracle adds no relinking credit
+source_units_prepared,14918,functions,prior canonical20965 source-unit inventory; preparation only
+protected_changed_function_admissions,0,functions,trusted global native comparison; source const does not prove ELF/runtime immutability
+host_controls,124,tests,seven additional original-constant controls over117 preceding tests
+prior_linux_metrics_unchanged,276,metrics,twelve retained Linux reports; parser replay only
+changed_linux_initializer_refusals,1,source edits,swap first two uuid_index cells; original initializer refusal before module or manifest
+source_const_object_size,16,bytes,source LLVM constant; original uuid_index array
+rodata_elf_write_flag,1,flag,SHF_WRITE in original and rebuilt .rodata; no hardware immutability claim
+stock_module_exports_preserved,4447,symbols,original Module.symvers contained in new vmlinux.symvers
+image_module_exports,4449,symbols,adds original UUID index and private parser aliases only
+guid_parse_source_unit_entries,3,entries,"guid_parse,acpi_run_osc,acpi_osc_handshake retained together; separate unit preparation remains open"
+prior_large_fixture_transaction_functions,20965,functions,separate prior KVM: native fixture; one entry journal
+prior_large_fixture_retirement_p50,90645195,ns,separate prior KVM: native ioctl elapsed when used; RCU and stack checks included
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,separate prior KVM: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,separate prior KVM: kernel elapsed; includes text patch CPU synchronization
+prior_large_fixture_call_p50_generation_0,16.66402467654424,ns/call,separate prior KVM: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_3,21.933650950989744,ns/call,separate prior KVM: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_4,21.78189802945385,ns/call,separate prior KVM: amortized batch mean; indirect caller loop included
+prior_large_fixture_call_p50_generation_5,22.099650272776056,ns/call,separate prior KVM: amortized batch mean; indirect caller loop included

@@ -30,7 +30,7 @@ int main(int argc,char **argv) {
    auto *source=global?ebpfos::native_set::nativeDataSource(*global):nullptr;
    if(!global||global->isDeclaration()||!source||!identifier(name)||source->getName()!=name||
       !ebpfos::native_set::nativeDataStorage(*global)){
-    errs()<<"native data import needs its original file-scope integer/enum storage: "<<name<<'\n';return 1;
+    errs()<<"native data import needs its original file-scope integer/enum storage, mutable or read-only: "<<name<<'\n';return 1;
    }
    std::string alias="__ebpfos_native_import_"+name;
    text+="extern typeof("+name+") "+alias+" __attribute__((alias(\""+name+"\")));\nEXPORT_SYMBOL_GPL("+alias+");\n";

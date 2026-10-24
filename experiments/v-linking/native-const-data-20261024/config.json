@@ -1,0 +1,27 @@
+{
+  "functions": [
+    "uuid_parse"
+  ],
+  "translation_unit": "lib/uuid.c",
+  "before": "return __uuid_parse(uuid, u->b, uuid_index);",
+  "after": "return __uuid_parse(uuid, u->b, uuid_index) + {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "uuid",
+  "probe_source": "uuid_probe.c",
+  "workload_source": "uuid_workload.c",
+  "probe_symbols": {
+    "entry_address": "uuid_parse"
+  },
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-const-20261024",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "trusted native comparison; original source-const UUID index and private parser; no hardware immutability claim",
+  "scratch_cap_bytes": 40000000000
+}

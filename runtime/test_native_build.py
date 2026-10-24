@@ -125,6 +125,49 @@ class NativeSource(unittest.TestCase):
         imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
         return source,native,imports
 
+    def constant_fixture(self):
+        source='static const int shared[4]={1,2,3,4}; unsigned long original_address(void){return (unsigned long)shared;} unsigned long entry(int x){return (unsigned long)(shared+x);} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_constant_import_preserves_original_address(self):
+        source,native,imports=self.constant_fixture()
+        q,ir=self.extract(source.replace('(shared+x);','(shared+x)+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('unsigned long entry(int),version_0(int),original_address(void);int main(void){unsigned long base=original_address();for(int i=0;i<4;++i){if(entry(i)!=base+4*i||version_0(i)!=base+4*i+1)return 1;if(*(const int *)(version_0(i)-1)!=i+1)return 2;}return 0;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_constant_import_refuses_changed_initializer(self):
+        source,native,imports=self.constant_fixture()
+        q,_=self.extract(source.replace('{1,2,3,4}','{1,2,30,4}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_constant_import_refuses_removed_const(self):
+        source,native,imports=self.constant_fixture()
+        q,_=self.extract(source.replace('static const int','static int'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_constant_record_import_compares_every_cell(self):
+        source='struct record{long count;int cells[2][2];};static const struct record shared={7,{{1,2},{3,4}}};long entry(int x){return shared.count+shared.cells[x][1];}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source.replace('+shared.cells[x][1];','+shared.cells[x][1]+1;'),native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('{3,4}','{3,5}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_constant_record_zero_initializer_is_supported(self):
+        source='struct record{long count;int cells[2];};static const struct record shared={0};long entry(int x){return shared.count+shared.cells[x];}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source,native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_mutable_import_keeps_live_state_despite_changed_initializer(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('shared=7','shared=99'),native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int version_0(int);int main(void){return version_0(0)!=7;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
     def enum_fixture(self):
         source='enum mode { OFF=-1, HOLD=0, ON=1, ALSO_ON=1 }; static enum mode shared=HOLD; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(int x){shared=x;return shared+7;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
         native=self.native_reference(source)

@@ -37,6 +37,12 @@ class PublicExports(unittest.TestCase):
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)
         self.assertFalse((self.root/'wrapper.c').exists())
 
+    def test_constant_storage_exports_use_original_const_declarations(self):
+        q=self.export('const unsigned char public_data[2]={1,2};static const int shared[2]={7,9};unsigned long entry(void){return (unsigned long)shared;}','public_data\n',imports='shared\n')
+        self.assertEqual(q.returncode,0,q.stderr)
+        text=(self.root/'wrapper.c').read_text();self.assertIn('typeof(shared)',text)
+        report=json.loads((self.root/'report.json').read_text());self.assertEqual(report['exports'],[dict(symbol='public_data',kind='data')])
+
     def test_private_enum_export_uses_original_allocation(self):
         q=self.export('enum mode { OFF=-1, ON=1 };static enum mode shared=ON;void set(int x){shared=x;}int entry(void){return shared;}','',imports='shared\n')
         self.assertEqual(q.returncode,0,q.stderr)

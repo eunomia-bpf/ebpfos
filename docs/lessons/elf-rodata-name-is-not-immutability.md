@@ -51,3 +51,5 @@ executed literal fixture and the full-image verdict table.
 [Section conventions](nontext-sections.md), [NOBITS contents](elf-nobits-is-not-file-backed-literal.md),
 [writes to materialized literals](mc-literal-store-needs-writable-binding.md),
 [complete literal reads](mc-literal-needs-complete-access-span.md).
+
+October24 [native source-const imports/CSV](../../experiments/v-linking/native-const-data-20261024/analysis.md): the original and rebuilt kernels both place uuid_index in a .rodata section carrying SHF_WRITE. An initial readback incorrectly expected the nm class r; its d class follows those flags. The source LLVM object is const and the native version imports that original object, with exact initializer matching, rather than materializing ELF bytes as a new constant. Retain these source and representation facts separately; this trusted-native trial establishes neither runtime hardware immutability nor protected admission.

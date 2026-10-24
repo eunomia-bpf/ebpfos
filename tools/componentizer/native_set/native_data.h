@@ -99,11 +99,30 @@ inline std::optional<std::string> nativeDataType(llvm::DIType *source,llvm::Type
 }
 inline std::optional<std::string> nativeDataStorage(llvm::GlobalVariable &global) {
  auto *source=nativeDataSource(global);
- if(!source || global.isConstant() || global.isThreadLocal() || global.getAddressSpace() ||
+ if(!source || global.isThreadLocal() || global.getAddressSpace() ||
     global.isExternallyInitialized() ||
     (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
  std::set<llvm::DIType *> active;
  return nativeDataType(source->getType(),global.getValueType(),global.getParent()->getDataLayout(),active);
+}
+// Mutable imports retain live Linux state. Read-only imports must also retain
+// the source value: discarding a changed initializer would hide that change.
+inline bool sameNativeConstant(const llvm::Constant *a,const llvm::Constant *b) {
+ using namespace llvm;
+ if(!a||!b)return false;
+ if(auto *integer=dyn_cast<ConstantInt>(a)){
+  auto *other=dyn_cast<ConstantInt>(b);return other&&integer->getValue()==other->getValue();
+ }
+ uint64_t count=0;
+ if(auto *array=dyn_cast<ArrayType>(a->getType())){
+  auto *other=dyn_cast<ArrayType>(b->getType());if(!other||array->getNumElements()!=other->getNumElements())return false;
+  count=array->getNumElements();
+ }else if(auto *record=dyn_cast<StructType>(a->getType())){
+  auto *other=dyn_cast<StructType>(b->getType());if(!other||record->getNumElements()!=other->getNumElements())return false;
+  count=record->getNumElements();
+ }else return false;
+ for(uint64_t i=0;i<count;++i)if(!sameNativeConstant(a->getAggregateElement(i),b->getAggregateElement(i)))return false;
+ return true;
 }
 inline llvm::GlobalVariable *nativeDataAlias(llvm::GlobalAlias &alias) {
  auto *global=llvm::dyn_cast<llvm::GlobalVariable>(alias.getAliasee());

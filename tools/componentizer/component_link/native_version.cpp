@@ -110,6 +110,10 @@ int main(int argc,char **argv) {
        sourceDebug->getFile()!=sourceOwner->getSubprogram()->getFile() ||
        nativeDebug->getFile()!=nativeOwner->getSubprogram()->getFile())
      return fail("native data import needs its original source storage: "+variable);
+    if(global->isConstant()!=bound->isConstant() ||
+       (global->isConstant()&&(!global->hasInitializer()||!bound->hasInitializer()||
+        !ebpfos::native_set::sameNativeConstant(global->getInitializer(),bound->getInitializer()))))
+     return fail("native read-only import needs its original initializer: "+variable);
     if(auto *existing=module->getNamedValue(*alias);existing&&existing!=global){
      auto *sourceAlias=dyn_cast<GlobalAlias>(existing);
      if(!sourceAlias||ebpfos::native_set::nativeDataAlias(*sourceAlias)!=global)return fail("native data source alias mismatch");
