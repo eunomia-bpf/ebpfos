@@ -1,0 +1,33 @@
+check,value,unit,evidence
+__x64_sys_restart_syscall,native,image-link: 7,results/rt-restart-entry-batches-20261021-01/functions.json.gz
+do_no_restart_syscall,emitted,prepared_for_guest_admission,results/rt-restart-entry-batches-20261021-01/functions.json.gz
+__x64_sys_ni_syscall,emitted,prepared_for_guest_admission,results/rt-restart-entry-batches-20261021-01/functions.json.gz
+sys_ni_syscall,emitted,prepared_for_guest_admission,results/rt-restart-entry-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_verified_exports,3,independent_components;unchanged_resident_credential_bindings,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+restart_and_disabled_call_cases,64,per_execution;74_checks;default_restart_EINTR;five_disabled_syscalls_and_unknown_number_ENOSYS;socketpair_buffer_unchanged;inaccessible_signalfd_address_not_read;protected_zero_page_retained,results/rt-restart-entry-batches-20261021-01/guest-checked/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+do_no_restart_syscall_actual_calls,128,observed_compiled_entry_calls;zero_is_publication_only,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_ni_syscall_actual_calls,0,observed_compiled_entry_calls;zero_is_publication_only,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+sys_ni_syscall_actual_calls,0,observed_compiled_entry_calls;zero_is_publication_only,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,observed_compiled_entry_calls;zero_is_publication_only,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_compiled_entry_calls;zero_is_publication_only,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_default_restart_calls,64,actual_console_parent_entries,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_default_restart_calls,64,actual_console_parent_entries,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,5,descriptors,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+do_no_restart_syscall_admission,5,processed_instructions;unchanged_L1_1000000_limit,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+__x64_sys_ni_syscall_admission,5,processed_instructions;unchanged_L1_1000000_limit,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+sys_ni_syscall_admission,5,processed_instructions;unchanged_L1_1000000_limit,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-restart-entry-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-restart-entry-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-restart-entry-batches-20261021-01/guest-checked/compiled/version.gz
+initial_source_collection_id_mismatch,1,host_preparation_only;names_now_resolved_in_source_collection_table;three_unrelated_units_refused;no_KVM_admission_credit,results/rt-restart-entry-batches-20261021-01/initial-id-mismatch-functions.json.gz
+initial_source_bank_missing_unit,1,host_preparation_failure;no_guest_started,results/rt-restart-entry-batches-20261021-01/initial-source-bank-failure.json.gz
+kvm_boots,2,one_native_one_compiled,results/rt-restart-entry-batches-20261021-01/guest-checked/differential.json.gz
