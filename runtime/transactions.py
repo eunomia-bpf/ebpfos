@@ -24,7 +24,10 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
   if reply.get('op')!=command['op']or reply.get('errno')!=expected:
    raise RuntimeError('named transition failed: '+json.dumps(reply))
   op=command['op']
-  isolated_exec=op=='exec'and job is not None and reply.get('errno')!=-16
+  guarded_exec=(op=='exec'and pending and reply.get('errno')==-130
+                and reply.get('recovery_pending')is True and reply.get('selection_known')is False
+                and reply.get('pid')is None and reply.get('supervisor_pid')is None)
+  isolated_exec=op=='exec'and job is not None and reply.get('errno')!=-16 and not guarded_exec
   if isolated_exec:
    supervisor=reply.get('supervisor_pid');pid=reply.get('pid')
    if (type(supervisor)is not int or supervisor<=0 or supervisor==job
@@ -108,6 +111,7 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    continue
   if op=='exec':
    if pending and (reply.get('errno')!=-130 or reply.get('recovery_pending')is not True or reply.get('selection_known')is not False):raise RuntimeError('pending recovery permitted workload execution')
+   if pending and (reply.get('pid')is not None or reply.get('supervisor_pid')is not None):raise RuntimeError('pending recovery permitted workload execution')
    if not reply.get('errno')and reply.get('children_drained')is not True:raise RuntimeError('workload children not drained')
    if 'expected_stdout'in command and reply.get('pid') and reply.get('children_drained')is True:
     differential=reply.get('differential')
