@@ -10,6 +10,7 @@ class SourceHandoff(unittest.TestCase):
   with tempfile.TemporaryDirectory()as temporary:
    root=Path(temporary);tools=root/'runtime-tools';compiler=root/'compiler-tools'
    tools.mkdir();compiler.mkdir();(tools/'kop-bindings.so').write_bytes(b'current runtime pass')
+   (tools/'register-entry').write_bytes(b'normal toolkit register compiler')
    (compiler/'kop-bindings.so').write_bytes(b'older compiler pass')
    body=root/'body.bc';body.write_bytes(b'borrowed body')
    args=SimpleNamespace(work=root/'work',out=root/'out',runtime_tools=tools,compiler_tools=compiler,
@@ -23,6 +24,16 @@ class SourceHandoff(unittest.TestCase):
    with patch.object(source,'execute',side_effect=execute):source.prepare(args,rows)
    command=commands[0]
    self.assertEqual(command[command.index('--koperation-pass')+1],str(tools/'kop-bindings.so'))
+   self.assertEqual(command[command.index('--register-entry')+1],str(tools/'register-entry'))
+
+ def test_toolkit_keeps_an_explicitly_staged_legacy_variant(self):
+  from runtime.source_completion import toolkit_tool
+  with tempfile.TemporaryDirectory()as temporary:
+   tools=Path(temporary)
+   (tools/'driver').write_bytes(b'canonical')
+   self.assertEqual(toolkit_tool(tools,'driver','component-driver-current'),tools/'driver')
+   (tools/'component-driver-current').write_bytes(b'selected variant')
+   self.assertEqual(toolkit_tool(tools,'driver','component-driver-current'),tools/'component-driver-current')
 
  def test_explicit_runtime_request_forwards_the_entire_refused_catalog(self):
   with tempfile.TemporaryDirectory()as temporary:

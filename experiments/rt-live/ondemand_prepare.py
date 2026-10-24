@@ -4,7 +4,7 @@ import argparse,csv,gzip,hashlib,io,json,os,re,subprocess,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from runtime.source_completion import native_text_tool
+from runtime.source_completion import native_text_tool, toolkit_tool
 
 def completed_preparations(pending,work,discard=False):
  # Multiple implementations may have the same native function name.
@@ -132,8 +132,8 @@ def main():
    source_btf=Path(row.get('source_btf',str(a.source_btf)))
    with(b/'original-fields.tsv').open('w')as f:
     writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(own_authority)
-   run(d,stage,[a.tools/'field-relocate-allocated',source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
-   stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,source_btf,a.image,b/'image.bc'])
+   run(d,stage,[toolkit_tool(a.tools,'field-relocate','field-relocate-allocated'),source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
+   stage='image-link';run(d,stage,[toolkit_tool(a.tools,'image-link','image-link-allocated'),source,source_btf,a.image,b/'image.bc'])
    if a.koperation_pass:
     # Rebased source calls retain their checked instruction identities. Later
     # guards may also need an instruction absent from that source image.
@@ -167,7 +167,7 @@ def main():
    # without reconstructing source-x86 inline frames after their lowering.
    stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-reconcile,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
    item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
-   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--component-linker',a.component_linker]if a.component_linker else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--private-providers']if a.private_providers else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),*(['--body-only']if a.body_only else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
+   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',toolkit_tool(a.tools,'publication.so','publication-current.so'),'--audit-tool',toolkit_tool(a.tools,'library-audit','library-audit-dispatch'),'--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',toolkit_tool(a.tools,'driver','component-driver-current'),'--elf-plugin',a.tools/'prepare.so','--field-tool',toolkit_tool(a.tools,'field-tool','field-tool-published'),'--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--component-linker',a.component_linker]if a.component_linker else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--private-providers']if a.private_providers else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),*(['--body-only']if a.body_only else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',toolkit_tool(a.tools,'entry-points','entry-points-emitted'),'--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
    if a.body_only:
     return dict(identity,function=name,module=row.get('module',a.module),status='compiled',object=str(b/'component/component.o'),fields=str(b/'component/fields.tsv'))
    sites=json.loads((b/'component/entry-sites.json').read_bytes());site=next((x for x in sites['entries']if x['function']==name),None)

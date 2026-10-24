@@ -127,6 +127,15 @@ def configure(args):
     original_environment=wk.environment
     def boundary_environment():
         env=original_environment()
+        # Fresh source belongs to the supplied image, not the historical
+        # census image. Optional assembly facts must name retained inputs;
+        # without them the lifter still refuses operations needing those facts.
+        env['EBPFOS_STATIC_CALL_BTF']=str((getattr(args,'source_btf',None) or args.btf).resolve())
+        features=getattr(args,'asm_features',None)
+        if features is not None:env['EBPFOS_ASM_FILES_FEATURES']=str(features.resolve())
+        for name in ('EBPFOS_ASM_FILES_FEATURES','P_X86_TABLE'):
+            if name in env and not Path(env[name]).is_file() and not (name=='EBPFOS_ASM_FILES_FEATURES' and features is not None):
+                env.pop(name)
         env.pop('EBPFOS_NATIVE_REGISTRY',None)
         if registry and 'EBPFOS_NATIVE_SET'in env:
             env['EBPFOS_NATIVE_REGISTRY']=str(registry.resolve())
@@ -341,13 +350,15 @@ def prepare(args,rows):
     packed(args.out/'entry-offers.json.gz',offers)
     if not offers:return []
     tools=args.runtime_tools.resolve();compiler=args.compiler_tools.resolve()
+    from runtime.source_completion import toolkit_tool
+    register_entry=toolkit_tool(tools,'register-entry','register-entry-tested')
     command=[sys.executable,args.runtime_source/'ondemand_prepare.py','--manifest',args.out/'entry-offers.json.gz',
         '--units',units,'--source-btf',args.btf,'--image',args.btf,'--native-set',args.native_set,
         '--source-authority',offers[0]['source_authority'],'--tools',tools,
         '--native-pass',compiler/'types.so','--storage-pass',compiler/'kernel-globals.so',
         '--null-pass',compiler/'null-checks.so','--global-bounds-pass',compiler/'global-bounds.so',
         '--percpu-bounds-pass',compiler/'percpu-bounds.so','--compiled-imports',tools/'compiled-imports',
-        '--register-entry',tools/'register-entry-tested','--jobs',str(args.jobs),
+        '--register-entry',register_entry,'--jobs',str(args.jobs),
         '--discard-intermediates','--work',args.work/'entry','--out',args.out/'entry']
     instruction_pass=tools/'kop-bindings.so'
     if instruction_pass.is_file():command+=['--koperation-pass',instruction_pass]
@@ -400,6 +411,7 @@ def main():
     parser.add_argument('--workload-file',type=Path,action='append',default=[])
     parser.add_argument('--background-workload',type=Path,help='continuous ordinary workload during named switches; forwarded to the shared batch entry')
     parser.add_argument('--source-btf',type=Path,help='BTF for image-local bindings already retained in bitcode; relocate before lowering')
+    parser.add_argument('--asm-features',type=Path,help='captured machine-feature decisions for assembly alternatives; absent facts still refuse alternatives')
     parser.add_argument('--source-tree',type=Path,
                         help='Refresh saved source/include paths to this tree; keep the configured build headers')
     parser.add_argument('--source-plugin',type=Path,

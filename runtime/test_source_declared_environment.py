@@ -16,6 +16,9 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
                 bpf_cpu='v4',native_set=root/'selected.def',callsite_types=None,
                 native_units=None,native_inline_ir=None)
             wk=source.configure(args)
+            self.assertEqual(wk.environment()['EBPFOS_STATIC_CALL_BTF'],str(root/'vmlinux'))
+            for name in ('EBPFOS_ASM_FILES_FEATURES','P_X86_TABLE'):
+                if name in wk.environment():self.assertTrue(Path(wk.environment()[name]).is_file())
             with patch.dict('os.environ',{'EBPFOS_NATIVE_REGISTRY':'/unrelated/registry.def'}):
                 self.assertNotIn('EBPFOS_NATIVE_REGISTRY',wk.environment())
             args.native_registry=root/'registry.def'
@@ -37,6 +40,19 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
             self.assertNotIn('EBPFOS_NATIVE_REGISTRY',wk.environment())
             self.assertNotIn('native-boundary',[stage[0]for stage in
                 wk.stages(root/'tools',root/'source.bc',root/'work')])
+
+    def test_explicit_source_btf_and_feature_inputs_do_not_fall_back(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            args=SimpleNamespace(compiler_source=Path(__file__).resolve().parents[1]/'experiments/wk-whole-kernel',
+                btf=root/'target',source_btf=root/'source-types',image=root/'bzImage',compiler_tools=root/'tools',
+                asm_features=root/'missing-explicit-features',bpf_cpu='v4',native_set=root/'selected.def',
+                callsite_types=None,native_units=None,native_inline_ir=None)
+            env=source.configure(args).environment()
+            self.assertEqual(env['EBPFOS_STATIC_CALL_BTF'],str(args.source_btf))
+            # An explicitly supplied missing input is an error in the lifter,
+            # never permission to discard the caller's requested decisions.
+            self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'],str(args.asm_features))
 
     def test_root_alias_and_its_contracts_are_excluded_without_changing_other_lines(self):
         from per_function_native import without_root

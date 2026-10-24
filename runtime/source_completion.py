@@ -6,6 +6,12 @@ import subprocess
 from pathlib import Path
 
 
+def toolkit_tool(tools, name, legacy):
+    """Keep explicitly staged legacy variants; accept ordinary build names."""
+    previous = Path(tools) / legacy
+    return previous if previous.is_file() else Path(tools) / name
+
+
 def native_text_tool(tools, work, out):
     tool = Path(tools) / 'constant-text-variants'
     if tool.is_file():

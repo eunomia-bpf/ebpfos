@@ -1,0 +1,10 @@
+{
+  "manifest": "results/p-typed-index-20261024/stable-manifest.json",
+  "compile_mode": "auto",
+  "cohort": "four WK stable-commit changed functions",
+  "compiler": "LLVM 18.1.3 BPFv3",
+  "native_image": "retained L1-enabled Linux 7.1.8",
+  "raw": "results/p-typed-index-20261024",
+  "command_entry": "python3 -m runtime.source",
+  "asm_features": null
+}

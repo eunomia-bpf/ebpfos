@@ -1,0 +1,13 @@
+kind,item,before,after,detail
+scope,whole_image_functions,20965,20965,unchanged headline denominator
+whole_image_gain,linked,0,0,No new binding; no full-image rerun
+pipeline,compiled_objects,0,4,Before: missing implicit historical machine-feature file; after: actual selected image and unavailable optional facts omitted
+pipeline,directly_admitted,0,1,ring_buffer_iter_dropped; named-source KVM load; not a new whole-image admission claim
+pipeline,checked_retries,0,2,Only ftrace_find_rec_direct and get_data have body-verifier refusals
+pipeline,checked_admitted,0,0,Both retries still rejected; real provenance/return-ABI failures retained for U
+controls,host_tests,0,36,"Shared source, handoff, check scoping and IR intake"
+pipeline,cold_prepared_entries,0,0,ring_buffer_iter_dropped: no_entry_trace_site; V owns missing native entries
+changed_function,ftrace_find_rec_direct,missing implicit machine features,pointer_provenance,"{""version"":""5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd"",""checked_retry"":true,""message"":""R1 invalid mem access 'scalar'""}"
+changed_function,get_data,missing implicit machine features,return_abi,"{""version"":""9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1"",""checked_retry"":true,""message"":""At subprogram exit the register R0 is not a scalar value (map_value)""}"
+changed_function,rb_iter_reset,missing implicit machine features,load_entry,"{""version"":""fbbc72db89a5da91ab7872082e05f96be0ecc5d4"",""checked_retry"":false,""message"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_""}"
+changed_function,ring_buffer_iter_dropped,missing implicit machine features,admitted,"{""version"":""fbbc72db89a5da91ab7872082e05f96be0ecc5d4"",""checked_retry"":false,""message"":""""}"
