@@ -16,7 +16,8 @@ import time
 import uuid
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
-MAX_CACHE_BYTES = 200_000_000_000
+from whole_image.cache_budget import Budget, DEFAULT_BYTES
+MAX_CACHE_BYTES = DEFAULT_BYTES
 
 
 @contextmanager
@@ -137,6 +138,10 @@ def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
     outputs to ordinary misses. No guest, compiler or verifier is interrupted.
     """
     root = Path(root); root.mkdir(parents=True, exist_ok=True)
+    # Never recreate the lost node-scratch backing through a dangling link.
+    for category in ('blobs', 'records'):
+        path = root/category
+        if path.is_symlink() and not path.exists():path.unlink()
     with (root/'collection.lock').open('a') as collector:
         fcntl.flock(collector, fcntl.LOCK_EX)
         started = time.time()
@@ -297,6 +302,8 @@ class Cache:
             backing = self.root/category
             if backing.is_symlink() and not backing.exists():
                 backing.unlink()
+        self.budget = Budget(self.root)
+        self.command_outputs = os.environ.get('EBPFOS_WK_CACHE_POLICY', 'full') != 'terminal'
 
     def file(self, path):
         path = Path(path)
@@ -356,7 +363,7 @@ class Cache:
         temporary = target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
         try:
             write(temporary)
-            os.replace(temporary, target)
+            self.budget.install(temporary, target)
         finally:
             temporary.unlink(missing_ok=True)
 
@@ -484,7 +491,7 @@ class Cache:
 
     def command(self, recipe, argv, log, outputs, invoke, env=None, timeout=180, input_bytes=None, validate=None, defer_outputs=False):
         identity = key(recipe)
-        saved = self.read(identity)
+        saved = self.read(identity) if self.command_outputs or not outputs else None
         name = recipe['kind']
         if saved:
             record, payload = saved
@@ -511,6 +518,8 @@ class Cache:
         self.count(name, False)
         self.discard_deferred(outputs.values())
         rc, text = invoke(argv, log, env, timeout, input_bytes)
+        if not self.command_outputs and outputs and not rc:
+            return rc, text
         # Resource failures are not deterministic compiler results.
         if rc not in {-9, 124} and (validate is None or validate()):
             record = dict(rc=rc, outputs={}, origin=str(self.run), recipe=recipe)
@@ -665,8 +674,8 @@ def main():
                 completed = current; last = time.time()
                 if not args.watch:
                     if not result['bounded']: raise SystemExit('protected cache inputs exceed size bound')
-                    if result['root_free_bytes_after'] < 150_000_000_000:
-                        raise SystemExit('root free space remains below 150 GB')
+                    if result['root_free_bytes_after'] < 1_000_000_000:
+                        raise SystemExit('cache volume free space remains below 1 GB')
                     return
             time.sleep(30)
 

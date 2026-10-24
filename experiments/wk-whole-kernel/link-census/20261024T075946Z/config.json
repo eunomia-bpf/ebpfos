@@ -1,0 +1,1 @@
+{"command":["python3","tools/whole_image/link_census.py","--kernel-build",".build/wk-link-image/image","--jobs","16","--guest-jobs","4","--detach"],"cache_policy":"terminal","cache_cap_bytes":12884901888}

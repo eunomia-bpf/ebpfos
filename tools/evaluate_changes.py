@@ -31,9 +31,9 @@ def main():
     config = json.loads(args.config.read_text())
     packed(args.out / 'config.json.gz', config)
 
-    def run(label, command):
+    def run(label, command, cwd=ROOT):
         command = list(map(str, command))
-        result = subprocess.run(command, cwd=ROOT, capture_output=True)
+        result = subprocess.run(command, cwd=cwd, capture_output=True)
         packed(args.out / (label + '-command.json.gz'), dict(argv=command, returncode=result.returncode))
         (args.out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         result.check_returncode()
@@ -47,8 +47,21 @@ def main():
         effects = {}
         for version in ['old', 'new']:
             member = pair[version]
+            ir = member.get('ir')
+            if 'source' in member:
+                from runtime.native_build import compiler_command
+                source = Path(member['source'])
+                body = source.read_bytes()
+                if source.suffix == '.gz':body = gzip.decompress(body)
+                unit = args.work.resolve() / f'{index}-{version}.c'
+                unit.write_bytes(body)
+                ir = args.work.resolve() / f'{index}-{version}.bc'
+                run(f'{index}-{version}-compile', [*compiler_command(Path(member['recipe'])),
+                    '-emit-llvm', '-c', unit, '-o', ir], cwd=member['build'])
+                (args.out / f'{index}-{version}-source.c.gz').write_bytes(gzip.compress(body))
+                (args.out / f'{index}-{version}-input.bc.gz').write_bytes(gzip.compress(ir.read_bytes()))
             destination = args.work.resolve() / f'{index}-{version}.json'
-            run(f'{index}-{version}', [analyzer, '--input', member['ir'], '--function', member['function'],
+            run(f'{index}-{version}', [analyzer, '--input', ir, '--function', member['function'],
                 '--shared-state', '--linux-primitives', '--output', destination])
             effects[version] = json.loads(destination.read_text())
             packed(args.out / f'{index}-{version}-effects.json.gz', effects[version])
@@ -69,8 +82,8 @@ def main():
     accepted = sum(row['allowed'] is True for row in rows)
     (args.report / 'analysis.md').write_text(
         f"The shared source-effects analyzer and C++ containment checker evaluated {len(config['pairs'])} "
-        f"real Linux version pairs; {accepted} passed effect containment. The configured inputs are the "
-        "retained source IR used by the native stable-fix comparison; Linux lock, RCU and reference models "
+        f"real Linux version pairs; {accepted} passed effect containment. The inputs are explicitly supplied "
+        "IR or retained C versions recompiled with their configured native Kbuild recipe; Linux lock, RCU and reference models "
         "are enabled. Unknown effects remain refusals. This host preflight establishes no stock-verifier "
         "admission, selected-process execution, fault rollback or new application benefit. "
         f"Raw: `{args.out}/`; [CSV](results.csv).\n")

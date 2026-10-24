@@ -1,0 +1,12 @@
+metric,value
+kernel_pin,2fcaa6df24ef844e8651ac5cda063650063ec58c
+image_sha256,f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3
+kvm_smoke_boots,1
+guest_kernel_release,7.1.8
+guest_command_exit,0
+host_controls,56
+cache_cap_bytes,12884901888
+external_scratch_bytes,0
+canonical_assets_copied,0
+source_run,/workspaces/repository/results/wk-20261024T075947Z
+fresh_verified_links,pending
