@@ -1,0 +1,112 @@
+kind,item,before,after,delta,detail
+paired_19_owner_bank,roots,61,61,0,
+paired_19_owner_bank,candidates,58,58,0,
+paired_19_owner_bank,program_loads,34,34,0,
+paired_19_owner_bank,named,3398,3399,1,
+paired_19_owner_bank,closure_complete,3232,3232,0,
+installed_whole_image,compiled_originals,15341,15341,0,20965 original image functions; candidate remains outside product
+installed_whole_image,admitted_original_bodies,3399,3399,0,
+installed_whole_image,complete_original_closures,3232,3232,0,
+fresh_comparison,new_admitted_body,,1,,acpi_info_matches_ids: admitted body evidence at load 16157; the complete load still fails
+fresh_comparison,unreproduced_retained_admission,,1,,zone_absent_pages_in_node: both fresh arms refuse duplicate memblock state at component linking; old retained bank is unchanged
+paired_root,__absent_pages_in_range,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":544,""after_instructions"":576,""before_failure_instruction"":453,""after_failure_instruction"":484,""ELF_changed"":true}"
+paired_root,__arg_track_join,The sequence of 8193 jumps is too complex.,invalid unbounded variable-offset read from stack R4,,"{""before_rc"":-7,""after_rc"":-13,""before_instructions"":403,""after_instructions"":410,""before_failure_instruction"":138,""after_failure_instruction"":336,""ELF_changed"":true}"
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":6,""after_instructions"":6,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,absent_pages_in_range,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":546,""after_instructions"":578,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":true}"
+paired_root,acpi_data_get_property,infinite loop detected at insn 76,infinite loop detected at insn 78,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":204,""after_instructions"":220,""before_failure_instruction"":75,""after_failure_instruction"":77,""ELF_changed"":true}"
+paired_root,acpi_dev_get_property,infinite loop detected at insn 81,infinite loop detected at insn 83,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":209,""after_instructions"":225,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":true}"
+paired_root,acpi_fwnode_device_dma_supported,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":29,""after_instructions"":29,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,acpi_fwnode_device_get_dma_attr,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":36,""after_instructions"":36,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,acpi_fwnode_device_is_available,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":35,""after_instructions"":35,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,acpi_fwnode_get_parent,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":48,""after_instructions"":48,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,acpi_info_matches_ids,The sequence of 8193 jumps is too complex.,infinite loop detected at insn 295,,"{""before_rc"":-7,""after_rc"":-22,""before_instructions"":295,""after_instructions"":325,""before_failure_instruction"":195,""after_failure_instruction"":null,""ELF_changed"":true}"
+paired_root,acpi_node_get_parent,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":48,""after_instructions"":48,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,acpi_ns_get_internal_name_length,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":317,""after_instructions"":393,""before_failure_instruction"":294,""after_failure_instruction"":369,""ELF_changed"":true}"
+paired_root,acpi_of_match_device,infinite loop detected at insn 169,infinite loop detected at insn 112,,"{""before_rc"":-22,""after_rc"":-22,""before_instructions"":296,""after_instructions"":310,""before_failure_instruction"":168,""after_failure_instruction"":103,""ELF_changed"":true}"
+paired_root,acpi_processor_init_invariance_cppc,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,amd_pstate_init_boost_support,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":8,""after_instructions"":8,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,amd_pstate_init_floor_perf,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,ap_init_aperfmperf,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,assign_cpus_to_groups,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":218,""after_instructions"":234,""before_failure_instruction"":237,""after_failure_instruction"":239,""ELF_changed"":true}"
+paired_root,bp_init_aperfmperf,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,btf_find_decl_tag_value,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":1246,""after_instructions"":1260,""before_failure_instruction"":596,""after_failure_instruction"":588,""ELF_changed"":true}"
+paired_root,btf_find_next_decl_tag,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":869,""after_instructions"":883,""before_failure_instruction"":610,""after_failure_instruction"":622,""ELF_changed"":true}"
+paired_root,calculate_node_totalpages,component unit duplicate state needs binding: memblock,component unit duplicate state needs binding: memblock,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,cet_disable,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,clear_stack_for_all_offs,BPF program is too large. Processed 1000001 insn,"invalid access to memory, mem_size=640 off=648 size=2",,"{""before_rc"":-7,""after_rc"":-13,""before_instructions"":481,""after_instructions"":515,""before_failure_instruction"":315,""after_failure_instruction"":260,""ELF_changed"":true}"
+paired_root,cpu_cache_invalidate_memregion,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":10,""after_instructions"":10,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,dev_is_pnp,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":19,""after_instructions"":19,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,device_match_acpi_dev,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":57,""after_instructions"":57,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,device_match_acpi_handle,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":63,""after_instructions"":63,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,early_calculate_totalpages,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":528,""after_instructions"":562,""before_failure_instruction"":262,""after_failure_instruction"":294,""ELF_changed"":true}"
+paired_root,emit_spectre_bhb_barrier,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":10,""after_instructions"":10,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,emulate_vsyscall_gp,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,fgraph_retrieve_data,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":218,""after_instructions"":237,""before_failure_instruction"":145,""after_failure_instruction"":165,""ELF_changed"":true}"
+paired_root,fgraph_retrieve_parent_data,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":218,""after_instructions"":237,""before_failure_instruction"":137,""after_failure_instruction"":157,""ELF_changed"":true}"
+paired_root,fill_from_stack,The sequence of 8193 jumps is too complex.,infinite loop detected at insn 292,,"{""before_rc"":-7,""after_rc"":-22,""before_instructions"":642,""after_instructions"":687,""before_failure_instruction"":200,""after_failure_instruction"":291,""ELF_changed"":true}"
+paired_root,get_pfn_range_for_nid,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":752,""after_instructions"":782,""before_failure_instruction"":518,""after_failure_instruction"":547,""ELF_changed"":true}"
+paired_root,handle_xfd_event,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,hidinput_getkeycode,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":589,""after_instructions"":699,""before_failure_instruction"":86,""after_failure_instruction"":99,""ELF_changed"":true}"
+paired_root,hidinput_locate_usage,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":567,""after_instructions"":665,""before_failure_instruction"":84,""after_failure_instruction"":96,""ELF_changed"":true}"
+paired_root,hidinput_setkeycode,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,"{""before_rc"":-13,""after_rc"":-13,""before_instructions"":765,""after_instructions"":883,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":true}"
+paired_root,hpet_is_pc10_damaged,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":4,""after_instructions"":4,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,hwp_get_cpu_scaling,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":32,""after_instructions"":32,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,ibt_restore,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,ibt_save,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,intel_pstate_disable_hwp_interrupt,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,iov_iter_gap_alignment,BPF program is too large. Processed 1000001 insn,BPF program is too large. Processed 1000001 insn,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":704,""after_instructions"":912,""before_failure_instruction"":136,""after_failure_instruction"":150,""ELF_changed"":true}"
+paired_root,is_acpi_data_node,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":34,""after_instructions"":34,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,is_acpi_device_node,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":34,""after_instructions"":34,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,mm_free_global_asid,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":6,""after_instructions"":6,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,mnt_ns_from_dentry,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":58,""after_instructions"":58,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,mnt_ns_loop,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":88,""after_instructions"":88,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,node_map_pfn_alignment,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":210,""after_instructions"":241,""before_failure_instruction"":89,""after_failure_instruction"":106,""ELF_changed"":true}"
+paired_root,ops_equal,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.,,"{""before_rc"":-7,""after_rc"":-7,""before_instructions"":267,""after_instructions"":296,""before_failure_instruction"":189,""after_failure_instruction"":201,""ELF_changed"":true}"
+paired_root,post_init_entity_util_avg,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":132,""after_instructions"":132,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,reserve_mem_find_by_name_nolock,The sequence of 8193 jumps is too complex.,math between map_value pointer and register with unbounded min value is not allowed,,"{""before_rc"":-7,""after_rc"":-22,""before_instructions"":168,""after_instructions"":200,""before_failure_instruction"":77,""after_failure_instruction"":81,""ELF_changed"":true}"
+paired_root,splice_balance_callbacks,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":14,""after_instructions"":14,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,tsx_dev_mode_disable,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":7,""after_instructions"":7,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,uevent_filter,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":30,""after_instructions"":30,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,x86_virt_spec_ctrl,,,,"{""before_rc"":0,""after_rc"":0,""before_instructions"":12,""after_instructions"":12,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,xstate_calculate_size,component unit duplicate state needs binding: xstate_offsets,component unit duplicate state needs binding: xstate_offsets,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_root,zone_absent_pages_in_node,component unit duplicate state needs binding: memblock,component unit duplicate state needs binding: memblock,,"{""before_rc"":null,""after_rc"":null,""before_instructions"":null,""after_instructions"":null,""before_failure_instruction"":null,""after_failure_instruction"":null,""ELF_changed"":false}"
+paired_cohort,changed_ELFs,,24,,
+first_failure_transition,1,BPF program is too large. Processed 1000001 insn,"invalid access to memory, mem_size=640 off=648 size=2",,root count; no completed closure gained
+first_failure_transition,1,The sequence of 8193 jumps is too complex.,infinite loop detected at insn 292,,root count; no completed closure gained
+first_failure_transition,1,The sequence of 8193 jumps is too complex.,infinite loop detected at insn 295,,root count; no completed closure gained
+first_failure_transition,1,The sequence of 8193 jumps is too complex.,invalid unbounded variable-offset read from stack R4,,root count; no completed closure gained
+first_failure_transition,1,The sequence of 8193 jumps is too complex.,math between map_value pointer and register with unbounded min value is not allowed,,root count; no completed closure gained
+first_failure_transition,1,infinite loop detected at insn 169,infinite loop detected at insn 112,,root count; no completed closure gained
+first_failure_transition,1,infinite loop detected at insn 76,infinite loop detected at insn 78,,root count; no completed closure gained
+first_failure_transition,1,infinite loop detected at insn 81,infinite loop detected at insn 83,,root count; no completed closure gained
+fresh_KVM_loads,before,,3,,exact full-ELF and field-authority reuses 55
+fresh_KVM_loads,after,,24,,exact full-ELF and field-authority reuses 34
+census,retained_loop_and_verifier_limit_roots,,172,,"C++ analysis of extracted original source; this is the tested frontier, not the entire possible compiler footprint"
+census,candidate_owners,19,17,-2,19 source replays in each arm; induction reconstruction is emitted in 17
+transformed_owner,__absent_pages_in_range,,2,,multidigit_iterator_induction __absent_pages_in_range width=32 digits=2 ; multidigit_iterator_induction __absent_pages_in_range width=32 digits=2
+transformed_owner,acpi_data_get_property,,1,,multidigit_iterator_induction acpi_data_get_property width=64 digits=2
+transformed_owner,acpi_info_matches_ids,,3,,multidigit_iterator_induction acpi_info_matches_ids width=32 digits=2 ; multidigit_iterator_induction acpi_info_matches_ids width=32 digits=2 ; multidigit_iterator_induction acpi_info_matches_ids width=32 digits=2
+transformed_owner,acpi_ns_get_internal_name_length,,1,,multidigit_iterator_induction acpi_ns_get_internal_name_length width=32 digits=6
+transformed_owner,acpi_of_match_device,,1,,multidigit_iterator_induction acpi_of_match_device width=32 digits=2
+transformed_owner,assign_cpus_to_groups,,1,,multidigit_iterator_induction assign_cpus_to_groups width=32 digits=2
+transformed_owner,btf_find_next_decl_tag,,1,,multidigit_iterator_induction btf_find_next_decl_tag width=32 digits=2
+transformed_owner,clear_stack_for_all_offs,,1,,multidigit_iterator_induction clear_stack_for_all_offs width=64 digits=3
+transformed_owner,early_calculate_totalpages,,2,,multidigit_iterator_induction early_calculate_totalpages width=32 digits=2 ; multidigit_iterator_induction early_calculate_totalpages width=32 digits=2
+transformed_owner,fgraph_retrieve_parent_data,,1,,multidigit_iterator_induction fgraph_retrieve_parent_data width=32 digits=2
+transformed_owner,get_pfn_range_for_nid,,2,,multidigit_iterator_induction get_pfn_range_for_nid width=32 digits=2 ; multidigit_iterator_induction get_pfn_range_for_nid width=32 digits=2
+transformed_owner,hidinput_locate_usage,,4,,multidigit_iterator_induction hidinput_locate_usage width=64 digits=3 ; multidigit_iterator_induction hidinput_locate_usage width=64 digits=2 ; multidigit_iterator_induction hidinput_locate_usage width=64 digits=3 ; multidigit_iterator_induction hidinput_locate_usage width=64 digits=2
+transformed_owner,iov_iter_gap_alignment,,1,,multidigit_iterator_induction iov_iter_gap_alignment width=32 digits=13
+transformed_owner,node_map_pfn_alignment,,2,,multidigit_iterator_induction node_map_pfn_alignment width=32 digits=2 ; multidigit_iterator_induction node_map_pfn_alignment width=32 digits=2
+transformed_owner,ops_equal,,1,,multidigit_iterator_induction ops_equal width=64 digits=3
+transformed_owner,reserve_mem_find_by_name_nolock,,1,,multidigit_iterator_induction reserve_mem_find_by_name_nolock width=64 digits=3
+transformed_owner,xstate_calculate_size,,1,,multidigit_iterator_induction xstate_calculate_size width=32 digits=3
+uninstalled_footprint,possible_source_owners,,912,,C++ whole-source census; not all candidates have been recompiled or measured
+uninstalled_footprint,compiled_possible_owners,,621,,
+uninstalled_footprint,source_closed_possible_owners,,226,,
+host_comparison,ordinary_inputs,,49152,,three original-C/transformed-IR functions; digit widths 3/7/11/23; returns and modified bytes equal; no KVM execution credit
+host_comparison,carry_boundaries,,24,,"counts 8388607..8388610; widths 11/23; source unsigned wrap, returns and modified bytes equal"
+host_compiler_controls,existing_loop_controls,61,61,0,
+KVM_execution,completed_native_eBPF_pairs,0,0,0,admission only; no original-kernel differential execution was performed; candidate withheld
+toolchain,compiler,,LLVM 18.1.3; BPF v3,,frozen compiler; unchanged verifier semantics and budgets
+kernel,admission,,Linux 7.1.8 #10,,legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock complete admission remains open
+publication,existing_index_lock,,blocked,,inode 2360920 since 2026-10-21 10:14:32 UTC; no lock removed
