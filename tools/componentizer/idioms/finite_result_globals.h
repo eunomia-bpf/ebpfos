@@ -4,6 +4,9 @@
 #include "llvm/IR/GlobalVariable.h"
 
 namespace ebpfos {
+// Bound compiler enumeration and generated decoder size, never source execution
+// or verifier work budgets. Every generated body still undergoes admission.
+inline constexpr unsigned MaxFiniteSymbolChoices=256;
 // Existing external data symbols retain their ordinary linker identity. A
 // private, address-insignificant constant sequence can instead be copied into
 // the decoder's unit. Never duplicate private state or observable addresses.

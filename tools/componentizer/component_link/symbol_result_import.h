@@ -84,9 +84,9 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
     }
    choices.push_back({-1,global,offset});remaining=next;
   }
-  if(choices.size()>128)return nullptr;
+  if(choices.size()>ebpfos::MaxFiniteSymbolChoices)return nullptr;
  }
- if(choices.empty() || choices.size()>128)return nullptr;
+ if(choices.empty() || choices.size()>ebpfos::MaxFiniteSymbolChoices)return nullptr;
  SmallVector<CallInst *,8> calls;
  for(Use &use:old.uses()) {
   auto *call=dyn_cast<CallInst>(use.getUser());

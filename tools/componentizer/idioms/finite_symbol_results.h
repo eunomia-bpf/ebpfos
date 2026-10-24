@@ -3,6 +3,7 @@
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
 #include "finite_result_globals.h"
+#include "finite_data_addresses.h"
 #include "scalar_source_bits.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -232,6 +233,8 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
     SmallVector<ReturnInst *,8> returns;
     SmallVector<Value *,16> symbols;
     SmallPtrSet<Value *,32> seen;
+    DenseMap<Value *,FiniteDataAddresses> dataChoices;
+    DenseMap<Value *,Value *> equivalentSymbols;
     auto inspect=[&](auto &&self,Value *value)->bool {
       if(!seen.insert(value).second)return true;
       if(auto *argument=dyn_cast<Argument>(value)) {
@@ -266,13 +269,27 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
           auto size=layout.getTypeAllocSize(root->getValueType());
           if(size.isScalable() || offset.isNegative() || offset.ugt(size.getFixedValue()))return false;
         }
-        if(!is_contained(symbols,constant))symbols.push_back(constant);
-        return true;
+        // Different typed constant GEPs can denote the same original data
+        // address. One source identity needs one selector, independent of its
+        // LLVM spelling. Keep distinct data objects and offsets distinct.
+        APInt offset(64,0);Value *root=constant->stripAndAccumulateConstantOffsets(layout,offset,false);
+        for(Value *symbol:symbols)if(auto *other=dyn_cast<Constant>(symbol)) {
+          APInt previous(64,0);
+          if(other->stripAndAccumulateConstantOffsets(layout,previous,false)==root && previous==offset) {
+            equivalentSymbols[constant]=symbol;return true;
+          }
+        }
+        symbols.push_back(constant);return true;
       }
       if(auto *phi=dyn_cast<PHINode>(value))
         return all_of(phi->incoming_values(),[&](Value *input) {return self(self,input);});
       if(auto *select=dyn_cast<SelectInst>(value))
         return self(self,select->getTrueValue()) && self(self,select->getFalseValue());
+      if(auto *instruction=dyn_cast<Instruction>(value))
+        if(auto plan=finiteDataAddresses(*instruction)) {
+          if(!all_of(plan->values,[&](Constant *item){return self(self,item);}))return false;
+          dataChoices[value]=std::move(*plan);return true;
+        }
       return false;
     };
     for(Instruction &instruction:instructions(old))
@@ -281,14 +298,25 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
       }
     // A PHI cycle must have at least one real finite leaf. Keep large sets on
     // their original ABI; this compile-time bound does not cap source execution.
-    if(!closed || returns.empty() || symbols.empty() || symbols.size()>128 ||
+    if(!closed || returns.empty() || symbols.empty() || symbols.size()>MaxFiniteSymbolChoices ||
         (erasedInputs && any_of(symbols,[](Value *symbol){return isa<Argument>(symbol);})))continue;
     auto *word=Type::getInt32Ty(module.getContext());
     DenseMap<Value *,Value *> encoded;
     for(unsigned i=0;i<symbols.size();++i)encoded[symbols[i]]=ConstantInt::get(word,i);
     auto emit=[&](auto &&self,Value *value)->Value * {
       if(auto found=encoded.find(value);found!=encoded.end())return found->second;
+      if(auto found=equivalentSymbols.find(value);found!=equivalentSymbols.end())
+        return encoded[value]=self(self,found->second);
       auto *instruction=cast<Instruction>(value);
+      if(auto found=dataChoices.find(value);found!=dataChoices.end()) {
+        auto &plan=found->second;IRBuilder<> builder(instruction);
+        builder.SetCurrentDebugLocation(instruction->getDebugLoc());
+        Value *result=self(self,plan.values[0]);
+        for(unsigned n=1;n<plan.values.size();++n)
+          result=builder.CreateSelect(builder.CreateICmpEQ(plan.index,
+              ConstantInt::get(plan.index->getType(),plan.first+n)),self(self,plan.values[n]),result,"data.result");
+        return encoded[value]=result;
+      }
       if(auto *phi=dyn_cast<PHINode>(instruction)) {
         auto *code=PHINode::Create(word,phi->getNumIncomingValues(),"symbol.result",phi);
         encoded[value]=code;
@@ -303,6 +331,7 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
     };
     SmallVector<Value *,8> results;
     for(ReturnInst *ret:returns)results.push_back(emit(emit,ret->getReturnValue()));
+    projectImmutableDataPointerLoads(*old);
     auto attributes=[&](AttributeList original) {
       SmallVector<AttributeSet,8> parameters;
       for(unsigned i=0;i<old->arg_size();++i) {

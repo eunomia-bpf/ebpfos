@@ -4,6 +4,8 @@ Selecting a function and its helpers for an execution control does not necessari
 
 ## What happened
 
+The [bounded-data result replay/CSV](../../experiments/p-asm-files/bounded-data-results-20261022/analysis.md) retains an initializer without obtaining its runtime pointer cells: three new scalar-result bodies admitted, but the native oracle found 101 wrong NULL results in the status function. Immutable LLVM tables still reached eBPF map loads through a PHI. Projecting their actual constant pointer cells through guarded GEPs and joins repairs the results; mutable, atomic and volatile loads remain intact. Thirty-six compiler controls and 131,869 separate native/eBPF KVM comparisons pass, including two stack-tracking counters. Native stack-pointer addresses are outside the comparison. Raw failed and corrected cases remain in `results/p-bounded-data-results-20261022/`.
+
 The 2026-10-10 public-result control recorded in [dd62a596](https://github.com/eunomia-bpf/ebpfos/commit/dd62a596) selected containing functions with `llvm-extract` but left `register_effect` as an external declaration. Libbpf rejected the missing BTF extern before any eBPF case ran. Selecting the global definition as well preserved its initializer and volatile accesses; corrected separate KVM runs matched 4,096 native/eBPF pairs. Failed and corrected logs, frozen source and commands are in `results/v-pure-results-20261010.tar.gz`; [rule report](../../experiments/v-verifier/WHOLE-IMAGE.md). These are diagnostic extraction results, not a whole-image gain.
 
 The converse 2026-10-10 setup failure has its own record:
