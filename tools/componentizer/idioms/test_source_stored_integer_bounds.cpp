@@ -63,6 +63,76 @@ static unsigned clampControls() {
   }
   return checked;
 }
+static unsigned arithmeticControls() {
+  using namespace llvm;
+  struct Case {const char *name,*body;std::optional<uint64_t> maximum;bool guarded=false;};
+  const Case cases[]={
+    {"add_mask","%m=and i64 %x,7\n%v=add i64 %m,1",8},
+    {"add_guard","%c=icmp ult i64 %x,8\nbr i1 %c,label %keep,label %stop\nstop: call void @llvm.trap()\nunreachable\nkeep: %v=add i64 %x,2",9,true},
+    {"add_wrapping","%v=add i64 %x,1",{}},
+    {"add_nuw_not_evidence","%v=add nuw i64 %x,1",{}},
+    {"add_nsw_not_evidence","%v=add nsw i64 %x,1",{}},
+    {"multiply_masks","%a=and i64 %x,7\n%b=and i64 %y,3\n%v=mul i64 %a,%b",21},
+    {"multiply_wrapping","%a=call i64 @llvm.umin.i64(i64 %x,i64 9223372036854775808)\n%v=mul i64 %a,2",{}},
+    {"multiply_zero","%v=mul i64 %x,0",0},
+    {"shift_mask","%m=and i64 %x,7\n%v=shl i64 %m,2",28},
+    {"shift_wrapping","%v=shl nuw i64 %x,1",{}},
+    {"shift_poison_count","%m=and i64 %x,7\n%v=shl i64 %m,64",{}},
+    {"right_shift_mask","%m=and i64 %x,31\n%v=lshr i64 %m,2",7},
+    {"unsigned_division","%v=udiv i64 %x,8",UINT64_MAX/8},
+    {"division_zero","%v=udiv i64 %x,0",{}},
+    {"signed_division","%v=sdiv i64 %x,8",{}},
+    {"truncate_small","%m=call i64 @llvm.umin.i64(i64 %x,i64 7)\n%t=trunc i64 %m to i8\n%v=zext i8 %t to i64",7},
+    {"truncate_large","%m=call i64 @llvm.umin.i64(i64 %x,i64 256)\n%t=trunc i64 %m to i8\n%v=zext i8 %t to i64",255},
+    {"narrow_wrapping","%t=trunc i64 %x to i8\n%n=add nuw i8 %t,1\n%v=zext i8 %n to i64",255},
+    {"nested_arithmetic","%a=and i64 %x,7\n%b=add i64 %a,4\n%v=mul i64 %b,3",33},
+    {"and_values","%a=and i64 %x,7\n%b=and i64 %y,3\n%v=and i64 %a,%b",3},
+    {"variable_shift","%a=and i64 %x,7\n%b=and i64 %y,3\n%v=shl i64 %a,%b",{}},
+    {"poison_operand","%a=and i64 %x,7\n%v=add i64 %a,poison",{}},
+    {"undef_operand","%a=and i64 %x,7\n%v=mul i64 %a,undef",{}},
+    {"negative_addend","%a=and i64 %x,7\n%v=add i64 %a,-1",{}},
+  };
+  unsigned checked=0;
+  for(const auto &test:cases) {
+    LLVMContext context;SMDiagnostic error;
+    std::string ir="declare i64 @llvm.umin.i64(i64,i64)\ndeclare void @llvm.trap()\n"
+        "define void @writer(ptr %p,i64 %x,i64 %y) {\n";
+    ir+=test.body;ir+="\nstore i64 %v,ptr %p\nret void\n}\n";
+    auto module=parseAssemblyString(ir,error,context);
+    if(!module){error.print(test.name,errs());std::abort();}
+    assert(!verifyModule(*module,&errs()));
+    auto &function=*module->getFunction("writer");DominatorTree dominance(function);
+    std::string before;raw_string_ostream original(before);module->print(original,nullptr);original.flush();
+    for(auto &instruction:instructions(function))if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+      auto bound=ebpfos::sourceStoredIntegerBound(store->getValueOperand(),64,
+          ebpfos::StoredIntegerOperation::Assign,instruction,dominance);
+      if(bool(bound)!=bool(test.maximum) || (bound && (bound->maximum!=*test.maximum ||
+          bound->guarded!=test.guarded || bound->exact || bound->interprocedural))) {
+        errs()<<"unexpected arithmetic bound: "<<test.name<<" got=";
+        if(bound)errs()<<bound->maximum;else errs()<<"unknown";
+        errs()<<'\n';std::abort();
+      }
+      ++checked;
+    }
+    std::string after;raw_string_ostream current(after);module->print(current,nullptr);current.flush();
+    assert(before==after);
+  }
+  // Independently enumerate both source operands in a finite representation.
+  // These include inputs that would wrap an 8-bit add/multiply/left shift;
+  // none may enter the no-wrap proof's accepted arithmetic region.
+  uint64_t comparisons=0;
+  for(unsigned x=0;x<256;++x)for(unsigned y=0;y<256;++y) {
+    unsigned a=x&7,b=y&3;
+    assert(a+1<=8 && a*b<=21 && (a<<2)<=28 && ((x&31)>>2)<=7);
+    assert((a&b)<=3 && (a+4)*3<=33);
+    if(x+y<=255)assert(uint8_t(x+y)==x+y);
+    if(x*y<=255)assert(uint8_t(x*y)==x*y);
+    if(x<=63)assert(uint8_t(x<<2)==x*4);
+    ++comparisons;
+  }
+  outs()<<"ARITHMETIC_OPERAND_PAIRS "<<comparisons<<'\n';
+  return checked;
+}
 int main() {
   using namespace llvm;
   LLVMContext context;SMDiagnostic error;
@@ -139,6 +209,7 @@ int main() {
   }
   std::string after;raw_string_ostream newText(after);module->print(newText,nullptr);newText.flush();
   assert(before==after);
-  outs()<<"STORED_INTEGER_CONTROLS "<<checked<<" clamp_controls="<<clampControls()<<" exhaustive_new_words="<<exhaustive
+  unsigned clamps=clampControls(),arithmetic=arithmeticControls();
+  outs()<<"STORED_INTEGER_CONTROLS "<<checked<<" clamp_controls="<<clamps<<" arithmetic_controls="<<arithmetic<<" exhaustive_new_words="<<exhaustive
       <<" source_unchanged=1 read_promotions=0\n";
 }

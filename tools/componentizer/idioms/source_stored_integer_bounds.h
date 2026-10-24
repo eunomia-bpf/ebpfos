@@ -25,6 +25,63 @@ inline std::optional<SourceIntegerBound> sourceStoredOperandBound(
   auto retain=[&](SourceIntegerBound bound) {
     if(!result || bound.maximum<result->maximum)result=bound;
   };
+  auto representation=[](Value *operand) {
+    unsigned width=operand->getType()->getIntegerBitWidth();
+    return width==64 ? UINT64_MAX : (uint64_t(1)<<width)-1;
+  };
+  auto operandBound=[&](Value *operand)->std::optional<SourceIntegerBound> {
+    if(!operand->getType()->isIntegerTy() ||
+        operand->getType()->getIntegerBitWidth()>64 ||
+        isa<UndefValue>(operand) || isa<PoisonValue>(operand))return {};
+    auto bound=sourceStoredOperandBound(operand,site,dominance,active,context);
+    return bound ? bound : std::optional<SourceIntegerBound>(
+        SourceIntegerBound{representation(operand),false,false});
+  };
+  // Recompute source arithmetic in its actual integer width. Neither nuw/nsw
+  // nor optimizer assumptions can exclude wrapping values for this evidence.
+  if(auto *binary=dyn_cast<BinaryOperator>(value);binary &&
+      (binary->getOpcode()==Instruction::Add || binary->getOpcode()==Instruction::Mul ||
+       binary->getOpcode()==Instruction::And || binary->getOpcode()==Instruction::UDiv ||
+       binary->getOpcode()==Instruction::LShr || binary->getOpcode()==Instruction::Shl)) {
+    auto left=operandBound(binary->getOperand(0));
+    auto right=operandBound(binary->getOperand(1));
+    if(left && right) {
+      unsigned width=value->getType()->getIntegerBitWidth();
+      APInt a(width,left->maximum),b(width,right->maximum),maximum(width,0);
+      bool proved=false,overflow=false;
+      switch(binary->getOpcode()) {
+      case Instruction::Add:
+        maximum=a.uadd_ov(b,overflow);proved=!overflow;break;
+      case Instruction::Mul:
+        maximum=a.umul_ov(b,overflow);proved=!overflow;break;
+      case Instruction::And:
+        maximum=APInt(width,std::min(left->maximum,right->maximum));proved=true;break;
+      case Instruction::UDiv:
+      case Instruction::LShr:
+      case Instruction::Shl:
+        if(auto *constant=dyn_cast<ConstantInt>(binary->getOperand(1))) {
+          uint64_t count=constant->getZExtValue();
+          if(binary->getOpcode()==Instruction::UDiv && count) {
+            maximum=a.udiv(constant->getValue());proved=true;
+          } else if(binary->getOpcode()!=Instruction::UDiv && count<width) {
+            if(binary->getOpcode()==Instruction::LShr) {
+              maximum=a.lshr(count);proved=true;
+            } else if(left->maximum<=(representation(value)>>count)) {
+              maximum=a.shl(count);proved=true;
+            }
+          }
+        }
+        break;
+      default:break;
+      }
+      if(proved)retain({maximum.getZExtValue(),left->guarded || right->guarded,
+          left->interprocedural || right->interprocedural});
+    }
+  }
+  if(isa<ZExtInst>(value) || isa<TruncInst>(value))
+    if(auto bound=operandBound(cast<CastInst>(value)->getOperand(0))) {
+      bound->maximum=std::min(bound->maximum,representation(value));retain(*bound);
+    }
   // Only the intrinsic's unsigned operation has this property. A signed
   // minimum can retain negative values with large unsigned representations.
   if(auto *call=dyn_cast<CallInst>(value);call &&

@@ -111,6 +111,10 @@ conditions. PHI inputs use their own predecessor edges. At stores, unsigned
 minimum intrinsics and a select's own condition also bound the selected value;
 each select arm uses its own outcome. This additional stored-value evidence
 does not strengthen argument contracts. [Whole-image comparison/CSV](../../experiments/u-imports/field-store-clamps-20261024/analysis.md).
+Stored arithmetic also propagates operand bounds through non-wrapping unsigned
+addition, multiplication and constant shifts/division, AND, zero extension and
+truncation. Calculations use the actual integer width and ignore `nuw`/`nsw`;
+continuing warnings supply no bound. [Writer comparison/CSV](../../experiments/u-imports/field-write-arithmetic-20261024/analysis.md).
 A warning that
 continues, a comparison of another value, range metadata or an optimizer
 assumption supplies no such evidence. The analysis keeps modular arithmetic
