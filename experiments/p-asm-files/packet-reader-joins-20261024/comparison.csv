@@ -1,0 +1,191 @@
+kind,item,before,after,delta,detail
+whole_image,admitted_original_bodies,3428,3428,0,Candidate withheld; unchanged installed bank
+whole_image,complete_original_closures,3256,3256,0,Candidate withheld; unchanged installed bank
+whole_image,compiled_original_units,15341,15341,0,"20965 original image functions; focused replay, no new full census"
+paired_before,roots,,117,,
+paired_before,candidates,,100,,
+paired_before,program_loads,,42,,
+paired_before,closed_program_loads,,8,,
+paired_before,closure_complete,,3256,,
+paired_before,named,,3428,,
+first_stop_before,admitted,,42,,
+first_stop_before,verifier_limit,,13,,
+first_stop_before,component_link,,17,,
+first_stop_before,pointer_provenance,,19,,
+first_stop_before,other,,7,,
+first_stop_before,loop_bound,,7,,
+first_stop_before,btf_prototype,,3,,
+first_stop_before,call_structure,,2,,
+first_stop_before,unresolved_symbol,,4,,
+first_stop_before,offset_bounds,,2,,
+first_stop_before,return_abi,,1,,
+paired_after,roots,,117,,
+paired_after,candidates,,101,,
+paired_after,program_loads,,42,,
+paired_after,closed_program_loads,,8,,
+paired_after,closure_complete,,3256,,
+paired_after,named,,3428,,
+first_stop_after,admitted,,42,,
+first_stop_after,verifier_limit,,13,,
+first_stop_after,component_link,,16,,
+first_stop_after,pointer_provenance,,20,,
+first_stop_after,other,,7,,
+first_stop_after,loop_bound,,7,,
+first_stop_after,btf_prototype,,3,,
+first_stop_after,call_structure,,2,,
+first_stop_after,unresolved_symbol,,4,,
+first_stop_after,offset_bounds,,2,,
+first_stop_after,return_abi,,1,,
+paired_root,ZSTD_decompressBound,entry_refusal,entry_refusal,,"{""id"":15625,""before_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""after_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""before_body"":null,""after_body"":null}"
+paired_root,ZSTD_decompressionMargin,entry_refusal,entry_refusal,,"{""id"":15626,""before_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""after_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""before_body"":null,""after_body"":null}"
+paired_root,ZSTD_findDecompressedSize,entry_refusal,entry_refusal,,"{""id"":15621,""before_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""after_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""before_body"":null,""after_body"":null}"
+paired_root,ZSTD_findFrameCompressedSize,entry_refusal,entry_refusal,,"{""id"":15623,""before_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""after_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""before_body"":null,""after_body"":null}"
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0,0,0,"{""id"":1642,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,__seq_puts,-13,-13,0,"{""id"":13797,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,__show_smap,-13,-13,0,"{""id"":14462,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,acpi_fwnode_device_dma_supported,0,0,0,"{""id"":16370,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_fwnode_device_get_dma_attr,0,0,0,"{""id"":16371,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_fwnode_device_is_available,0,0,0,"{""id"":16368,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_fwnode_get_parent,0,0,0,"{""id"":16383,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_is_pnp_device,0,0,0,"{""id"":16296,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_node_get_parent,0,0,0,"{""id"":16377,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_pnp_init,-13,-13,0,"{""id"":16299,""before_stop"":""R3 invalid mem access 'scalar'"",""after_stop"":""R3 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,acpi_pnp_match,-7,-7,0,"{""id"":16297,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,acpi_processor_init_invariance_cppc,0,0,0,"{""id"":1855,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_rs_get_resource_source,-13,-13,0,"{""id"":16935,""before_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""after_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,acpi_ut_get_expected_return_types,entry_refusal,-13,,"{""id"":17130,""before_stop"":""component unit ABI mismatch: strlen"",""after_stop"":""R6 invalid mem access 'mem_or_null'"",""before_body"":null,""after_body"":""rejected""}"
+paired_root,acpi_ut_safe_strcat,-13,-13,0,"{""id"":17106,""before_stop"":""R6 invalid mem access 'mem_or_null'"",""after_stop"":""R6 invalid mem access 'mem_or_null'"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_ut_safe_strcpy,-13,-13,0,"{""id"":17105,""before_stop"":""R9 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R9 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,acpi_ut_safe_strncat,-95,-95,0,"{""id"":17107,""before_stop"":""arg#0 has unsupported set of tags"",""after_stop"":""arg#0 has unsupported set of tags"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,alloc_groups_to_nodes,entry_refusal,entry_refusal,,"{""id"":15759,""before_stop"":""component unit ABI mismatch: ncpus_cmp_func"",""after_stop"":""component unit ABI mismatch: ncpus_cmp_func"",""before_body"":null,""after_body"":null}"
+paired_root,amd_pstate_init_boost_support,0,0,0,"{""id"":20002,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,amd_pstate_init_floor_perf,0,0,0,"{""id"":20004,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,ap_init_aperfmperf,0,0,0,"{""id"":1659,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,auxiliary_match,-22,-22,0,"{""id"":19100,""before_stop"":""infinite loop detected at insn 269"",""after_stop"":""infinite loop detected at insn 269"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,auxiliary_match_id,-22,-22,0,"{""id"":19105,""before_stop"":""infinite loop detected at insn 258"",""after_stop"":""infinite loop detected at insn 258"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,bp_init_aperfmperf,0,0,0,"{""id"":1643,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,bpf_core_essential_name_len,-7,-7,0,"{""id"":9732,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,bpf_core_match_member,-22,-22,0,"{""id"":9968,""before_stop"":""recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572()"",""after_stop"":""recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572()"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,bpf_core_names_match,-7,-7,0,"{""id"":9974,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,bpf_iter_bits_next,entry_refusal,entry_refusal,,"{""id"":8865,""before_stop"":""component unit ABI mismatch: _find_next_bit"",""after_stop"":""component unit ABI mismatch: _find_next_bit"",""before_body"":null,""after_body"":null}"
+paired_root,btf_find_decl_tag_value,-7,-7,0,"{""id"":9624,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,btf_find_next_decl_tag,-7,-7,0,"{""id"":9623,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,btf_param_match_suffix,-28,-28,0,"{""id"":9593,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,btf_type_ids_nocast_alias,-22,-22,0,"{""id"":9769,""before_stop"":""R1 type=scalar expected=fp"",""after_stop"":""R1 type=scalar expected=fp"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,cet_disable,0,0,0,"{""id"":1502,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,cmdline_parse_kernelcore,-22,-22,0,"{""id"":11595,""before_stop"":""infinite loop detected at insn 101"",""after_stop"":""infinite loop detected at insn 101"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,cmdline_proc_show,-13,-13,0,"{""id"":14675,""before_stop"":""R2 invalid mem access 'scalar'"",""after_stop"":""R2 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,compare_pnp_id,-22,-22,0,"{""id"":17477,""before_stop"":""infinite loop detected at insn 42"",""after_stop"":""infinite loop detected at insn 42"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,cpu_cache_invalidate_memregion,0,0,0,"{""id"":2580,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,dev_is_pnp,0,0,0,"{""id"":17478,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,device_match_acpi_dev,0,0,0,"{""id"":18555,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,device_match_acpi_handle,0,0,0,"{""id"":18554,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,driver_allows_async_probing,-22,-22,0,"{""id"":18694,""before_stop"":""infinite loop detected at insn 126"",""after_stop"":""infinite loop detected at insn 126"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,ebpfos_kprog_component_filter,entry_refusal,entry_refusal,,"{""id"":10279,""before_stop"":""component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86"",""after_stop"":""component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86"",""before_body"":null,""after_body"":null}"
+paired_root,emit_spectre_bhb_barrier,0,0,0,"{""id"":2676,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,emulate_vsyscall_gp,0,0,0,"{""id"":147,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,eprobe_dyn_event_match,-22,-22,0,"{""id"":7912,""before_stop"":""R1 type=scalar expected=fp"",""after_stop"":""R1 type=scalar expected=fp"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,filter_build_regex,entry_refusal,entry_refusal,,"{""id"":7825,""before_stop"":""component unit ABI mismatch: regex_match_end"",""after_stop"":""component unit ABI mismatch: regex_match_end"",""before_body"":null,""after_body"":null}"
+paired_root,find_entry,-22,-22,0,"{""id"":14724,""before_stop"":""math between untrusted_ptr_ pointer and register with unbounded min value is not allowed"",""after_stop"":""math between untrusted_ptr_ pointer and register with unbounded min value is not allowed"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,find_subdir,-22,-22,0,"{""id"":14726,""before_stop"":""math between untrusted_ptr_ pointer and register with unbounded min value is not allowed"",""after_stop"":""math between untrusted_ptr_ pointer and register with unbounded min value is not allowed"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,fourcc_string,-13,-13,0,"{""id"":20783,""before_stop"":""R9 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R9 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,ftrace_match,-7,-7,0,"{""id"":6886,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,get_call_len,-7,-7,0,"{""id"":7771,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,get_links,-13,-13,0,"{""id"":14731,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,handle_xfd_event,0,0,0,"{""id"":809,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,hid_ignore,-7,-7,0,"{""id"":20354,""before_stop"":""BPF program is too large. Processed 1000001 insn"",""after_stop"":""BPF program is too large. Processed 1000001 insn"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,hpet_is_pc10_damaged,0,0,0,"{""id"":2283,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,hwp_get_cpu_scaling,0,0,0,"{""id"":20138,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,ibt_restore,0,0,0,"{""id"":1501,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,ibt_save,0,0,0,"{""id"":1500,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,intel_pstate_disable_hwp_interrupt,0,0,0,"{""id"":20096,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,is_acpi_data_node,0,0,0,"{""id"":16396,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,is_acpi_device_node,0,0,0,"{""id"":16367,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,is_bad_inode,entry_refusal,entry_refusal,,"{""id"":13548,""before_stop"":""component unit ABI mismatch: bad_inode_rename2"",""after_stop"":""component unit ABI mismatch: bad_inode_rename2"",""before_body"":null,""after_body"":null}"
+paired_root,is_kfunc_arg_const_mem_size,-22,-22,0,"{""id"":8762,""before_stop"":""arg#0 reference type('FWD btf') size cannot be determined: -22"",""after_stop"":""arg#0 reference type('FWD btf') size cannot be determined: -22"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,is_kfunc_arg_scalar_with_name,-7,-7,0,"{""id"":8761,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,kernfs_name_hash,-7,-7,0,"{""id"":14815,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,match_device,-7,-7,0,"{""id"":17476,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,match_token,-22,-22,0,"{""id"":15093,""before_stop"":""R1 type=scalar expected=fp"",""after_stop"":""R1 type=scalar expected=fp"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,mm_free_global_asid,0,0,0,"{""id"":2516,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,mnt_ns_from_dentry,0,0,0,"{""id"":13687,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,mnt_ns_loop,0,0,0,"{""id"":13664,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,parameq,-7,-7,0,"{""id"":3650,""before_stop"":""BPF program is too large. Processed 1000001 insn"",""after_stop"":""BPF program is too large. Processed 1000001 insn"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,parse_option_str,-22,-22,0,"{""id"":20417,""before_stop"":""infinite loop detected at insn 77"",""after_stop"":""infinite loop detected at insn 77"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,pcpu_free_area,entry_refusal,entry_refusal,,"{""id"":11676,""before_stop"":""component unit duplicate state needs binding: pcpu_unit_size"",""after_stop"":""component unit duplicate state needs binding: pcpu_unit_size"",""before_body"":null,""after_body"":null}"
+paired_root,pnp_bus_match,-13,-13,0,"{""id"":17464,""before_stop"":""R7 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R7 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,post_init_entity_util_avg,0,0,0,"{""id"":4458,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,proc_pid_arch_status,0,0,0,"{""id"":1421,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,render_cap_t,-2,-2,0,"{""id"":14644,""before_stop"":""libbpf: failed to find BTF for extern 'seq_put_hex_ll' [87] section: -2"",""after_stop"":""libbpf: failed to find BTF for extern 'seq_put_hex_ll' [87] section: -2"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,render_sigset_t,-13,-13,0,"{""id"":14641,""before_stop"":""R2 invalid mem access 'scalar'"",""after_stop"":""R2 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,seq_buf_puts,-13,-13,0,"{""id"":20698,""before_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""after_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,seq_put_decimal_ll,-13,-13,0,"{""id"":13770,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,seq_put_decimal_ull,-22,-22,0,"{""id"":13768,""before_stop"":""Caller passes invalid args into func#2 ('__wk_btf_7365715f7075745f646563696d616c5f756c6c5f7769647468')"",""after_stop"":""Caller passes invalid args into func#2 ('__wk_btf_7365715f7075745f646563696d616c5f756c6c5f7769647468')"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,seq_put_decimal_ull_width,-13,-13,0,"{""id"":13769,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,seq_put_hex_ll,-13,-13,0,"{""id"":13799,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,set_sched_topology,entry_refusal,entry_refusal,,"{""id"":4915,""before_stop"":""component unit ABI mismatch: tl_pkg_mask"",""after_stop"":""component unit ABI mismatch: tl_pkg_mask"",""before_body"":null,""after_body"":null}"
+paired_root,show_sb_opts,-13,-13,0,"{""id"":14405,""before_stop"":""R9 invalid mem access 'mem_or_null'"",""after_stop"":""R9 invalid mem access 'mem_or_null'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,show_vfsmnt_opts,-13,-13,0,"{""id"":14406,""before_stop"":""R7 invalid mem access 'mem_or_null'"",""after_stop"":""R7 invalid mem access 'mem_or_null'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,show_vma_header_prefix,-2,-2,0,"{""id"":14453,""before_stop"":""libbpf: failed to find BTF for extern 'seq_put_hex_ll' [73] section: -2"",""after_stop"":""libbpf: failed to find BTF for extern 'seq_put_hex_ll' [73] section: -2"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,simple_xattr_hashfn,0,0,0,"{""id"":13855,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,simple_xattr_obj_hashfn,0,0,0,"{""id"":13861,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,simple_xattr_space,0,0,0,"{""id"":13849,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,sort_extable,entry_refusal,entry_refusal,,"{""id"":20459,""before_stop"":""component unit ABI mismatch: cmp_ex_sort"",""after_stop"":""component unit ABI mismatch: cmp_ex_sort"",""before_body"":null,""after_body"":null}"
+paired_root,splice_balance_callbacks,0,0,0,"{""id"":4401,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,strim,-22,-22,0,"{""id"":15369,""before_stop"":""At subprogram exit the register R0 is not a scalar value (mem_or_null)"",""after_stop"":""At subprogram exit the register R0 is not a scalar value (mem_or_null)"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,strlen,0,0,0,"{""id"":20735,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,sx_hashfn,0,0,0,"{""id"":13857,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,t_show.7630,-13,-13,0,"{""id"":7305,""before_stop"":""R7 invalid mem access 'mem_or_null'"",""after_stop"":""R7 invalid mem access 'mem_or_null'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,trace_print_bputs_msg_only,-13,-13,0,"{""id"":7417,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,trace_print_printk_msg_only,-13,-13,0,"{""id"":7419,""before_stop"":""R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"",""after_stop"":""R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,trace_probe_match_command_args,-22,-22,0,"{""id"":8201,""before_stop"":""infinite loop detected at insn 398"",""after_stop"":""infinite loop detected at insn 398"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,trace_seq_puts,-13,-13,0,"{""id"":7467,""before_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""after_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,trackpoint_is_dt_capable,-2,-2,0,"{""id"":19600,""before_stop"":""libbpf: failed to find BTF for extern 'strncmp' [16] section: -2"",""after_stop"":""libbpf: failed to find BTF for extern 'strncmp' [16] section: -2"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,try_match_pkt_pointers,entry_refusal,entry_refusal,,"{""id"":8683,""before_stop"":""component unit ABI mismatch: find_good_pkt_pointers"",""after_stop"":""component unit ABI mismatch: find_good_pkt_pointers"",""before_body"":null,""after_body"":null}"
+paired_root,tsx_dev_mode_disable,0,0,0,"{""id"":1703,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,uevent_filter,0,0,0,"{""id"":3648,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,vmstat_show,-13,-13,0,"{""id"":11554,""before_stop"":""R2 invalid mem access 'scalar'"",""after_stop"":""R2 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,x86_virt_spec_ctrl,0,0,0,"{""id"":1558,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,xattr_full_name,0,0,0,"{""id"":13802,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_body"":""admitted"",""after_body"":""admitted""}"
+paired_root,xattr_list_one,-13,-13,0,"{""id"":13848,""before_stop"":""R6 invalid mem access 'scalar'"",""after_stop"":""R6 invalid mem access 'scalar'"",""before_body"":""rejected"",""after_body"":""rejected""}"
+paired_root,xattr_resolve_name,entry_refusal,entry_refusal,,"{""id"":13808,""before_stop"":""component unit ABI mismatch: bad_inode_rename2"",""after_stop"":""component unit ABI mismatch: bad_inode_rename2"",""before_body"":null,""after_body"":null}"
+paired_root,xattr_supports_user_prefix,entry_refusal,entry_refusal,,"{""id"":13801,""before_stop"":""component unit ABI mismatch: bad_inode_rename2"",""after_stop"":""component unit ABI mismatch: bad_inode_rename2"",""before_body"":null,""after_body"":null}"
+paired_root,xlate_dir,-22,-22,0,"{""id"":14723,""before_stop"":""recursive call from __wk_btf_786c6174655f646972() to __wk_btf_786c6174655f646972()"",""after_stop"":""recursive call from __wk_btf_786c6174655f646972() to __wk_btf_786c6174655f646972()"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,zap_modalias_env,-2,-2,0,"{""id"":20539,""before_stop"":""libbpf: failed to find BTF for extern 'strncmp' [27] section: -2"",""after_stop"":""libbpf: failed to find BTF for extern 'strncmp' [27] section: -2"",""before_body"":""not_checked"",""after_body"":""not_checked""}"
+paired_root,zstd_find_frame_compressed_size,entry_refusal,entry_refusal,,"{""id"":15563,""before_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""after_stop"":""component unit ABI mismatch: ZSTD_findFrameSizeInfo"",""before_body"":null,""after_body"":null}"
+class_progress,link_refusals,17,16,-1,Missing saved transport on ordinary strlen declaration now uses its matching source prototype; ACPI output then rejects R6 mem_or_null
+host_controls,source_declaration_contract_cases,,20,,"Source widths, conventions, missing debug, promoted inputs and packed declarations; native declarations retain native imports"
+host_controls,return_and_all_memory_comparisons,,24576,,"Six layouts x4096 inputs; bounded host controls, no Linux execution comparison"
+KVM_admission,fresh_checks,0,1,1,200 exact ELF/field-authority reuses across 234 relinks; final new ACPI load rejected; no fresh differential execution
+diagnostic_failures,initial_build,,missing ownership header,,Frozen relative dependency copied; subsequent linker build passed
+diagnostic_failures,initial_preparation,,candidate linker not built yet,,Retained completed baseline; retry after build supplies all117 rows
+diagnostic_failures,test_native_declaration,,incorrect rejection expectation,,Native import preservation is correct; final controls explicitly check it
+diagnostic_failures,historical_layout_suite,,baseline already supports promoted slots,,Suite baseline expectation fails after60 earlier cases; not counted as a passing regression suite
+remaining_source_closed_first_class,pointer_provenance,,367,,
+remaining_source_closed_first_class,other,,266,,
+remaining_source_closed_first_class,unresolved_symbol,,202,,
+remaining_source_closed_first_class,loop_bound,,98,,
+remaining_source_closed_first_class,btf_prototype,,83,,
+remaining_source_closed_first_class,offset_bounds,,76,,
+remaining_source_closed_first_class,verifier_limit,,55,,
+remaining_source_closed_first_class,memory_bounds,,53,,
+remaining_source_closed_first_class,no_diagnostic_store,,47,,
+remaining_source_closed_first_class,return_abi,,41,,
+remaining_source_closed_first_class,component_link,,17,,
+remaining_source_closed_first_class,memory_alignment,,12,,
+remaining_source_closed_first_class,no_diagnostic,,10,,
+remaining_source_closed_first_class,global_linkage,,9,,
+remaining_source_closed_first_class,call_structure,,5,,
+remaining_source_closed_first_class,ownership,,2,,
+remaining_source_closed_first_class,native_catalog,,1,,
+remaining_source_closed_first_class,not_compiled,,1,,
+remaining_source_closed_first_class,stack,,1,,
+prior_diagnostic,largest_typed_entry_class,,153 roots; gain0,,Already replayed in entry-source-refresh-20261023; not repeated
+prior_diagnostic,constant_recursion_missing_helper,,17 roots; gain0,,Already repaired in finite-recursion-reach-20261022; next unknown pointer-size contract remains; not repeated
+compiler,identity,,LLVM18.1.3/BPFv3,,Out-of-tree C++ source-declaration recovery; no installed product edit
+kernel,identity,,Linux 7.1.8 #10,,Actual KVM; existing 2048-subprogram limit versus upstream256 and approved extensions unchanged; upstream-stock admission unmeasured
+published_prior_work,admitted_original_bodies,3238,3428,190,"Earlier verified compiler/coverage steps; publication gain, separate from the zero-gain candidate"
+published_prior_work,complete_original_closures,3058,3256,198,"Earlier verified compiler/coverage steps; focused bank updates, not a fresh full census"
+publication,separate_verified_commits,,63,,Each saved step committed and pushed separately; no guest rerun implied
+publication,frozen_publisher_recoveries,,13,,Nineteen earlier compiler/test snapshots recovered by original hashes; committed bytes checked; later working files retained
+publication,format_normalizations,,30,,CSV values and Python syntax trees unchanged; initial Git whitespace refusal retained
