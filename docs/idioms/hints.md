@@ -107,7 +107,11 @@ observations and write authority. No read is promoted.
 Executable source branches can bound the exact stored SSA value on a
 dominating edge. Signed and unsigned comparisons, conjunctions that are true,
 disjunctions that are false and BPF identity intrinsics retain their actual
-conditions. PHI inputs use their own predecessor edges. A warning that
+conditions. PHI inputs use their own predecessor edges. At stores, unsigned
+minimum intrinsics and a select's own condition also bound the selected value;
+each select arm uses its own outcome. This additional stored-value evidence
+does not strengthen argument contracts. [Whole-image comparison/CSV](../../experiments/u-imports/field-store-clamps-20261024/analysis.md).
+A warning that
 continues, a comparison of another value, range metadata or an optimizer
 assumption supplies no such evidence. The analysis keeps modular arithmetic
 and unknown cycles unresolved. Neither these bounds nor the Linux qualifiers

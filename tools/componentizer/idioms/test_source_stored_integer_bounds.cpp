@@ -5,6 +5,64 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/SourceMgr.h"
 #include <cassert>
+static unsigned clampControls() {
+  using namespace llvm;
+  struct Case {const char *name,*body;std::optional<uint64_t> maximum;bool guarded=false;};
+  const Case cases[]={
+    {"minimum","%v=call i64 @llvm.umin.i64(i64 %x,i64 7)",7},
+    {"minimum_swapped","%v=call i64 @llvm.umin.i64(i64 7,i64 %x)",7},
+    {"minimum_mask","%m=and i64 %y,31\n%v=call i64 @llvm.umin.i64(i64 %x,i64 %m)",31},
+    {"minimum_unknown","%v=call i64 @llvm.umin.i64(i64 %x,i64 %y)",{}},
+    {"signed_minimum","%v=call i64 @llvm.smin.i64(i64 %x,i64 7)",{}},
+    {"maximum","%v=call i64 @llvm.umax.i64(i64 %x,i64 7)",{}},
+    {"ordinary_call","%v=call i64 @looks_like_minimum(i64 %x,i64 7)",{}},
+    {"select_true","%c=icmp ult i64 %x,8\n%v=select i1 %c,i64 %x,i64 7",7,true},
+    {"select_false","%c=icmp uge i64 %x,8\n%v=select i1 %c,i64 7,i64 %x",7,true},
+    {"select_inclusive","%c=icmp ule i64 %x,8\n%v=select i1 %c,i64 %x,i64 0",8,true},
+    {"select_swapped","%c=icmp ugt i64 8,%x\n%v=select i1 %c,i64 %x,i64 0",7,true},
+    {"select_wrong_arm","%c=icmp ult i64 %x,8\n%v=select i1 %c,i64 7,i64 %x",{}},
+    {"select_other_value","%c=icmp ult i64 %x,8\n%v=select i1 %c,i64 %y,i64 7",{}},
+    {"signed_upper_only","%c=icmp slt i64 %x,8\n%v=select i1 %c,i64 %x,i64 7",{}},
+    {"signed_both","%lo=icmp sge i64 %x,0\n%hi=icmp slt i64 %x,8\n%c=and i1 %lo,%hi\n%v=select i1 %c,i64 %x,i64 7",7,true},
+    {"false_disjunction","%lo=icmp slt i64 %x,0\n%hi=icmp sge i64 %x,8\n%c=or i1 %lo,%hi\n%v=select i1 %c,i64 7,i64 %x",7,true},
+    {"poison_arm","%c=icmp ult i64 %x,8\n%v=select i1 %c,i64 %x,i64 poison",{}},
+    {"undef_arm","%c=icmp ult i64 %x,8\n%v=select i1 %c,i64 %x,i64 undef",{}},
+    {"optimizer_assume","%c=icmp ult i64 %x,8\ncall void @llvm.assume(i1 %c)\n%v=add i64 %x,0",{}},
+    {"warn_continues","%c=icmp ult i64 %x,8\nbr i1 %c,label %join,label %warn\nwarn: call void @warning()\nbr label %join\njoin: %v=add i64 %x,0",{}},
+    {"nested","%c=icmp ult i64 %x,16\n%s=select i1 %c,i64 %x,i64 15\n%v=call i64 @llvm.umin.i64(i64 %s,i64 7)",7},
+  };
+  unsigned checked=0;
+  for(const auto &test:cases) {
+    LLVMContext context;SMDiagnostic error;
+    std::string ir="declare i64 @llvm.umin.i64(i64,i64)\n"
+        "declare i64 @llvm.smin.i64(i64,i64)\n"
+        "declare i64 @llvm.umax.i64(i64,i64)\n"
+        "declare i64 @looks_like_minimum(i64,i64)\n"
+        "declare void @llvm.assume(i1)\ndeclare void @warning()\n"
+        "define void @writer(ptr %p,i64 %x,i64 %y) {\n";
+    ir+=test.body;ir+="\nstore i64 %v,ptr %p\nret void\n}\n";
+    auto module=parseAssemblyString(ir,error,context);
+    if(!module){error.print(test.name,errs());std::abort();}
+    assert(!verifyModule(*module,&errs()));
+    auto &function=*module->getFunction("writer");DominatorTree tree(function);
+    std::string before;raw_string_ostream original(before);module->print(original,nullptr);original.flush();
+    for(auto &instruction:instructions(function))if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+      auto bound=ebpfos::sourceStoredIntegerBound(store->getValueOperand(),64,
+          ebpfos::StoredIntegerOperation::Assign,instruction,tree);
+      if(bool(bound)!=bool(test.maximum) || (bound && (bound->maximum!=*test.maximum ||
+          bound->guarded!=test.guarded || bound->exact || bound->interprocedural))) {
+        errs()<<"unexpected clamp bound: "<<test.name<<'\n';std::abort();
+      }
+      // Store evidence must not add a stronger global-call contract.
+      SmallPtrSet<Value *,16> active;
+      assert(!ebpfos::sourceIntegerBound(store->getValueOperand(),instruction,tree,active));
+      ++checked;
+    }
+    std::string after;raw_string_ostream current(after);module->print(current,nullptr);current.flush();
+    assert(before==after);
+  }
+  return checked;
+}
 int main() {
   using namespace llvm;
   LLVMContext context;SMDiagnostic error;
@@ -81,6 +139,6 @@ int main() {
   }
   std::string after;raw_string_ostream newText(after);module->print(newText,nullptr);newText.flush();
   assert(before==after);
-  outs()<<"STORED_INTEGER_CONTROLS "<<checked<<" exhaustive_new_words="<<exhaustive
+  outs()<<"STORED_INTEGER_CONTROLS "<<checked<<" clamp_controls="<<clampControls()<<" exhaustive_new_words="<<exhaustive
       <<" source_unchanged=1 read_promotions=0\n";
 }

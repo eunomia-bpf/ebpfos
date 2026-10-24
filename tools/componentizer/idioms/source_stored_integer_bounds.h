@@ -8,6 +8,54 @@ struct SourceStoredIntegerBound {
   uint64_t maximum;
   bool guarded,interprocedural,exact;
 };
+// Source clamps constrain the value of this write. Keep this separate from
+// image-wide argument inference: a writer observation adds no call contract.
+inline std::optional<SourceIntegerBound> sourceStoredOperandBound(
+    llvm::Value *value,llvm::Instruction &site,llvm::DominatorTree &dominance,
+    llvm::SmallPtrSetImpl<llvm::Value *> &active,
+    const SourceIntegerContext *context) {
+  using namespace llvm;
+  if(!value || !value->getType()->isIntegerTy() ||
+      value->getType()->getIntegerBitWidth()>64 || isa<UndefValue>(value) ||
+      isa<PoisonValue>(value))return {};
+  SmallPtrSet<Value *,16> ordinary;
+  auto result=sourceIntegerBound(value,site,dominance,ordinary,context);
+  if(!active.insert(value).second)return result;
+  auto done=make_scope_exit([&]{active.erase(value);});
+  auto retain=[&](SourceIntegerBound bound) {
+    if(!result || bound.maximum<result->maximum)result=bound;
+  };
+  // Only the intrinsic's unsigned operation has this property. A signed
+  // minimum can retain negative values with large unsigned representations.
+  if(auto *call=dyn_cast<CallInst>(value);call &&
+      call->getIntrinsicID()==Intrinsic::umin && call->arg_size()==2)
+    for(Value *operand:call->args())
+      if(auto bound=sourceStoredOperandBound(operand,site,dominance,active,context))
+        retain(*bound);
+  if(auto *select=dyn_cast<SelectInst>(value)) {
+    unsigned width=value->getType()->getIntegerBitWidth();
+    uint64_t representation=width==64?UINT64_MAX:(uint64_t(1)<<width)-1;
+    auto arm=[&](Value *operand,bool taken)->std::optional<SourceIntegerBound> {
+      if(isa<UndefValue>(operand) || isa<PoisonValue>(operand))return {};
+      auto bound=sourceStoredOperandBound(operand,site,dominance,active,context);
+      uint64_t maximum=bound ? bound->maximum : representation;
+      ConstantRange range=maximum==representation ? ConstantRange(width,true) :
+          ConstantRange(APInt(width,0),APInt(width,maximum)+1);
+      auto narrowed=sourceGuardRange(select->getCondition(),taken,operand,range);
+      if(narrowed.isEmptySet())return {};
+      return SourceIntegerBound{narrowed.getUnsignedMax().getZExtValue(),
+          (bound && bound->guarded) || narrowed.getUnsignedMax().ult(range.getUnsignedMax()),
+          bound && bound->interprocedural};
+    };
+    auto left=arm(select->getTrueValue(),true);
+    auto right=arm(select->getFalseValue(),false);
+    if(left && right)
+      retain({std::max(left->maximum,right->maximum),left->guarded || right->guarded,
+          left->interprocedural || right->interprocedural});
+  }
+  if(result && value->getType()->isIntegerTy(64) && result->maximum==UINT64_MAX)return {};
+  return result;
+}
 // Bounds on the new word, not the returned old word or an update amount.
 // Assignment includes a decoded machine store's actual truncation. AND and
 // unsigned minimum bound the new word independently of every possible old
@@ -27,7 +75,7 @@ inline std::optional<SourceStoredIntegerBound> sourceStoredIntegerBound(
     witnessed=true;
   } else {
     SmallPtrSet<Value *,16> active;
-    if(auto bound=sourceIntegerBound(operand,site,dominance,active,context)) {
+    if(auto bound=sourceStoredOperandBound(operand,site,dominance,active,context)) {
       maximum=std::min(maximum,bound->maximum);
       guarded=bound->guarded;interprocedural=bound->interprocedural;
       witnessed=true;
