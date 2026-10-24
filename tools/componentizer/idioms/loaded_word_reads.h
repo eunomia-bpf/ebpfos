@@ -17,8 +17,12 @@ inline bool loadedWordReadAddress(llvm::IntToPtrInst &pointer) {
   SmallPtrSet<Value *,32> seen;bool loaded=false;
   while(!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    if(!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64)return false;
+    // A source integer displacement can have a narrower logical width.
+    // Its arithmetic supplies bits only, independently of the loaded address.
+    SmallVector<Argument *,4> numeric;
+    if(sourceIntegerAddress(*value,numeric))continue;
     if(!value->getType()->isIntegerTy(64))return false;
-    if(isa<ConstantInt>(value))continue;
     if(auto *argument=dyn_cast<Argument>(value)) {
       if(!integerReadSource(*argument))return false;
       continue;
@@ -29,11 +33,16 @@ inline bool loadedWordReadAddress(llvm::IntToPtrInst &pointer) {
         int64_t offset=0;
         auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
             load->getPointerOperand(),offset,layout));
-        if(!argument || offset<0 || !readGraphSourceArgument(*argument))return false;
-        auto *source=readCellType(scalarArgumentSource(*argument));
+        if(!argument || offset<0 || argument->getType()->getPointerAddressSpace() ||
+            argument->hasByValAttr() ||
+            argument->hasStructRetAttr() || argument->hasInAllocaAttr() ||
+            argument->hasPreallocatedAttr())return false;
+        auto *source=readCellType(scalarArgumentSource(*argument,true,false,true));
         auto *description=dyn_cast_or_null<DIDerivedType>(source);
         SmallPtrSet<DIType *,16> active;
         if(!description || description->getTag()!=dwarf::DW_TAG_pointer_type ||
+            description->getSizeInBits()!=64 || description->getDWARFAddressSpace() ||
+            !readonlySourcePointee(description->getBaseType()) ||
             !sourceReadAddressCell(description->getBaseType(),uint64_t(offset),false,active))return false;
       }
       loaded=true;continue;
