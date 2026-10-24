@@ -120,6 +120,14 @@ def main():
                     '--reader', reader, '--function', 'entry', '--out', out/(name+'-self')], expected=1)
             rows.append(dict(case=name+'-self', expected=0, actual=0, exports=1,
                              changed_paths=0, reason='unresolved_source_effects', kind='host_control'))
+        elif name == 'dynamic-field':
+            command(name+'-self', ['python3', ROOT/'tools/rt.py', 'compatibility',
+                    '--old', work/(name+'.bc'), '--new', work/(name+'.bc'),
+                    '--reader', reader, '--function', 'entry', '--out', out/(name+'-self')])
+            own = json.loads((out/(name+'-self')/'comparison.json').read_text())
+            assert own['allowed']
+            rows.append(dict(case=name+'-self', expected=1, actual=1, exports=1,
+                             changed_paths=0, reason='source_effects_equal', kind='host_control'))
 
     # Equal operand lists do not identify an extracted aggregate member.
     aggregate = '''

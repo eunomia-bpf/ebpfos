@@ -292,8 +292,16 @@ struct Reader {
       return "local(" + identity(a) + ":" + irType(a->getAllocatedType()) + ")";
     if (auto *g = dyn_cast<GEPOperator>(v)) {
       APInt offset(module.getDataLayout().getIndexSizeInBits(g->getPointerAddressSpace()), 0);
-      if (!g->accumulateConstantOffset(module.getDataLayout(), offset))
-        return unknown("dynamic_field_address");
+      if (!g->accumulateConstantOffset(module.getDataLayout(), offset)) {
+        // Record the address calculation, not an inferred byte extent or
+        // index bound. memoryBytes() still refuses unresolved destinations.
+        std::string text = "indexed-field(" + value(g->getPointerOperand()) + ":" +
+            irType(g->getSourceElementType()) + ":" + irType(g->getType()) + ":";
+        for (const auto &index : g->indices())
+          text += irType(index->getType()) + "=" + value(index) + ";";
+        if (auto index = g->getInRangeIndex()) text += "inrange=" + std::to_string(*index) + ";";
+        return text + (g->isInBounds() ? ":inbounds)" : ")");
+      }
       SmallString<32> number;
       offset.toString(number, 10, true);
       return "field(" + value(g->getPointerOperand()) + ":" +
@@ -328,14 +336,18 @@ struct Reader {
     }
     auto *instruction = dyn_cast<Instruction>(v);
     if (!instruction) return unknown("unsupported_value");
-    if (v->getType()->isPointerTy()) return unknown("unresolved_pointer_alias");
-    // Scalar merges are equations in the source CFG, not a range or a loop
+    // Merges are equations in the source CFG, not a range or a loop
     // bound. Their incoming values and predecessor edges are recorded by
     // read(). Referring to a node breaks cycles without dropping dependencies.
     if (auto *merge = dyn_cast<PHINode>(v)) {
-      if (!merge->getType()->isIntegerTy()) return unknown("unsupported_scalar_merge");
-      return "scalar-merge(" + identity(merge) + ":" + irType(merge->getType()) + ")";
+      if (!merge->getType()->isIntegerTy() && !merge->getType()->isPointerTy())
+        return unknown("unsupported_scalar_merge");
+      return std::string(merge->getType()->isPointerTy() ? "pointer-merge(" : "scalar-merge(") +
+          identity(merge) + ":" + irType(merge->getType()) + ")";
     }
+    // A select retains its condition and both pointer alternatives below.
+    // It confers no source storage on a subsequent memory access.
+    if (v->getType()->isPointerTy() && !isa<SelectInst>(v)) return unknown("unresolved_pointer_alias");
     std::string text = std::string(instruction->getOpcodeName()) + ":" + irType(v->getType()) + "(";
     if (auto *compare = dyn_cast<CmpInst>(v)) text += std::to_string(compare->getPredicate()) + ":";
     if (auto *overflow = dyn_cast<OverflowingBinaryOperator>(v))
@@ -577,7 +589,7 @@ struct Reader {
       for (auto &instruction : block) {
         json::Object event;
         if (auto *merge = dyn_cast<PHINode>(&instruction)) {
-          if (!merge->getType()->isIntegerTy()) {
+          if (!merge->getType()->isIntegerTy() && !merge->getType()->isPointerTy()) {
             unknown("unsupported_scalar_merge");
             continue;
           }
@@ -585,7 +597,7 @@ struct Reader {
           for (unsigned i = 0; i < merge->getNumIncomingValues(); ++i)
             incoming.push_back(json::Object{{"predecessor", blocks.lookup(merge->getIncomingBlock(i))},
                 {"value", value(merge->getIncomingValue(i))}});
-          event = json::Object{{"kind", "scalar_merge"}, {"id", identity(merge)},
+          event = json::Object{{"kind", merge->getType()->isPointerTy() ? "pointer_merge" : "scalar_merge"}, {"id", identity(merge)},
               {"type", irType(merge->getType())}, {"incoming", std::move(incoming)}};
         } else if (auto *load = dyn_cast<LoadInst>(&instruction)) {
           memory(load->getPointerOperand(), load->getType());

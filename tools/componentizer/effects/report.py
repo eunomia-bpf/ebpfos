@@ -239,6 +239,25 @@ def main():
                 if suite['format'] == 'passed_source_cohort':
                     controls = [row for row in controls if row.get('function')]
                 assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
+            elif suite['format'] == 'address_graph':
+                assert all(r['complete'] == r['self_allowed'] and r['kvm_runs'] == '0' for r in controls)
+                for r in controls:
+                    rows.append(dict(kind='address_graph_case', item=r['case'], count=r['allowed'],
+                                     detail='source_complete=' + r['complete'] + '; self_allowed=' +
+                                     r['self_allowed'] + '; reason=' + r['reason']))
+            elif suite['format'] == 'source_replay':
+                assert all(r['self_old'] == r['old_complete'] and r['self_new'] == r['new_complete'] and
+                           r['kvm_runs'] == '0' for r in controls)
+                for r in controls:
+                    rows.append(dict(kind='source_pair', item=r['function'] + ':' + r['commit'], count=r['allowed'],
+                                     detail='source_complete=' + r['old_complete'] + '/' + r['new_complete'] +
+                                     '; self_allowed=' + r['self_old'] + '/' + r['self_new'] + '; reason=' +
+                                     r['reason'] + '; prior_reason=' + r['reference_reason']))
+                rows.extend([dict(kind='source_replay', item='complete_pairs',
+                                  count=sum(r['old_complete'] == r['new_complete'] == '1' for r in controls)),
+                             dict(kind='source_replay', item='accepted_pairs', count=sum(int(r['allowed']) for r in controls)),
+                             dict(kind='source_replay', item='unresolved_pairs',
+                                  count=sum(r['reason'] == 'unresolved_source_effects' for r in controls))])
             elif suite['format'] == 'effect_contract':
                 assert all(r['expected'] == r['tool'] and r['host'] in ('', r['tool']) and r['kvm_runs'] == '0' for r in controls)
                 for r in controls:

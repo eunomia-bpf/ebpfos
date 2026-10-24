@@ -1,0 +1,104 @@
+{
+  "raw": "results/u-address-effects-20261024",
+  "image_summary": "results/u-protocol-uses-20261024/hint-summary.csv",
+  "image_summary_scope": "retained 20,965-function source CSV; inventory and field-hint code unchanged; no new verifier or link run",
+  "suites": [
+    {
+      "name": "prior_contracts",
+      "path": "results/u-address-effects-20261024/contracts-owned/controls.csv",
+      "expected": 91,
+      "format": "effect_contract"
+    },
+    {
+      "name": "byte_operations",
+      "path": "results/u-address-effects-20261024/bytes-owned/controls.csv",
+      "expected": 58,
+      "format": "passed"
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-address-effects-20261024/complete-owned/results.csv",
+      "expected": 23,
+      "format": "host_control"
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-address-effects-20261024/storage-owned/controls.csv",
+      "expected": 17,
+      "format": "csv"
+    },
+    {
+      "name": "Linux_protocols",
+      "path": "results/u-address-effects-20261024/linux-owned/controls.csv",
+      "expected": 25,
+      "format": "csv"
+    },
+    {
+      "name": "Linux_guarded_updates",
+      "path": "results/u-address-effects-20261024/guard-owned/controls.csv",
+      "expected": 5,
+      "format": "effect_contract"
+    },
+    {
+      "name": "every_recorded_writer",
+      "path": "results/u-address-effects-20261024/hints-owned/controls.csv",
+      "expected": 40,
+      "format": "passed"
+    },
+    {
+      "name": "address_graphs",
+      "path": "results/u-address-effects-20261024/addresses-owned/controls.csv",
+      "expected": 30,
+      "format": "address_graph"
+    },
+    {
+      "name": "real_source_pairs",
+      "path": "results/u-address-effects-20261024/history-owned/pairs.csv",
+      "expected": 89,
+      "format": "source_replay"
+    }
+  ],
+  "identical_outputs": [
+    {
+      "name": "prior_contract_outcomes",
+      "old": "results/u-guard-effects-recovery-20261024/contracts/controls.csv",
+      "new": "results/u-address-effects-20261024/contracts-owned/controls.csv"
+    },
+    {
+      "name": "prior_byte_outcomes",
+      "old": "results/u-guard-effects-recovery-20261024/bytes/controls.csv",
+      "new": "results/u-address-effects-20261024/bytes-owned/controls.csv"
+    },
+    {
+      "name": "prior_storage_outcomes",
+      "old": "results/u-guard-effects-recovery-20261024/storage/controls.csv",
+      "new": "results/u-address-effects-20261024/storage-owned/controls.csv"
+    },
+    {
+      "name": "prior_protocol_outcomes",
+      "old": "results/u-guard-effects-recovery-20261024/linux/controls.csv",
+      "new": "results/u-address-effects-20261024/linux-owned/controls.csv"
+    },
+    {
+      "name": "prior_guard_outcomes",
+      "old": "results/u-guard-effects-recovery-20261024/linux-guard/controls.csv",
+      "new": "results/u-address-effects-20261024/guard-owned/controls.csv"
+    },
+    {
+      "name": "every_writer_outcomes",
+      "old": "results/u-guard-effects-recovery-20261024/hints/controls.csv",
+      "new": "results/u-address-effects-20261024/hints-owned/controls.csv"
+    },
+    {
+      "name": "retained_input_replay",
+      "old": "results/u-address-effects-20261024/history/pairs.csv",
+      "new": "results/u-address-effects-20261024/history-owned/pairs.csv"
+    }
+  ],
+  "reuse": [
+    {
+      "source": "experiments/u-imports/shared-effects-20261024/config.json",
+      "status": "prior consolidation and four retired private scripts unchanged; no additional retirement"
+    }
+  ]
+}

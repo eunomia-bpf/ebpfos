@@ -258,7 +258,7 @@ void entry(struct state *p,unsigned long n) {
  for(unsigned long i=0;i<n;++i) { p->value=1; p=p->next; }
 }'''
     pointer_report = source('pointer-loop-unknown', pointer_loop, promote=True)
-    assert not pointer_report['complete'] and 'unsupported_scalar_merge' in pointer_report['unresolved']
+    assert not pointer_report['complete'] and 'unresolved_shared_memory_base' in pointer_report['unresolved']
     check('pointer-loop-stays-unknown', pointer_report, False, original=pointer_report)
     guard_code = '''struct state {unsigned long value, other;};
 int entry(struct state *p,struct state *q,unsigned long x) {
