@@ -1,0 +1,28 @@
+check,value,unit,evidence
+get_max_files,emitted,original_C_prepared_for_named_verification,results/rt-file-table-source-batches-20261021-01/functions.json.gz
+get_nr_files,native,no native archive definition,results/rt-file-table-source-batches-20261021-01/functions.json.gz
+backing_file_user_path,native,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),results/rt-file-table-source-batches-20261021-01/functions.json.gz
+backing_file_set_user_path,native,pointer store: field authority missing for func#2 type=41925 off=160 size=1,results/rt-file-table-source-batches-20261021-01/functions.json.gz
+proc_nr_files,native,libbpf: failed to find BTF for extern '__percpu_counter_sum' [52] section: -2,results/rt-file-table-source-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_2_link,3,active_bindings,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_7_rollback,3,active_bindings,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+file_table_cases,64,per_execution;27_checks;proc_file_max_matches_file_nr;independent_CLOEXEC_flags;held_unlinked_bytes;nonblocking_pipe_read_guards;pipe_EOF;closed_fd_EBADF;cleanup,results/rt-file-table-source-batches-20261021-01/guest-callers/native/console.csv.gz
+console_first,64,separate_native_matching_cases;new_helpers_unobserved,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/console-first.csv.gz
+process_terminal_first,192,separate_native_matching_cases,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases;new_helpers_unobserved,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/console-restored.csv.gz
+process_terminal_restored,192,separate_native_matching_cases,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+get_max_files_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,3,all_published_descriptors_closed;rollback_restores_exact_bindings,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_outputs;not_new_helper_execution,results/rt-file-table-source-batches-20261021-01/guest-callers/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-table-source-batches-20261021-01/guest-callers/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/version.gz
+get_max_files_named_verifier,6,processed_instructions;unchanged_1000000_limit,results/rt-file-table-source-batches-20261021-01/guest-callers/compiled/session-0/candidate5.verifier.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-file-table-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+generated_client_bytes_relocated,57611192,finished_generated_controllers_only;byte_mode_checked_atomic_symlinks;no_raw_or_canonical_inputs_moved,results/rt-file-table-source-batches-20261021-01/generated-client-relocations.json.gz
+all_recorded_kvm_boots,3,source_guest_plus_separate_native_compiled_pair,results/rt-file-table-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+new_published_exports,1,original_C_live_file_limit_getter;ordinary_call_cost_and_benefit_unmeasured,results/rt-file-table-source-batches-20261021-01/functions.json.gz
