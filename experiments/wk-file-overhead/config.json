@@ -1,0 +1,14 @@
+{
+  "function": "write_null",
+  "blocks": [
+    64,
+    4096
+  ],
+  "count": 131072,
+  "loop_count": 1048576,
+  "rounds": 6,
+  "boots": 3,
+  "comparison": "selected unchanged-source copy versus concurrent native peer; native-copy and verified-copy arms",
+  "rerun": "python3 -m runtime.file_overhead --config experiments/wk-file-overhead/config.json --kernel-source .build/wk-link-image/source --kernel-build .build/wk-link-image/image --sdk kernel --libbpf .build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a --image results/rt-file-verified-20261024-01/linked-bzImage.gz --driver results/rt-file-verified-20261024-01/driver-binary.gz --btf results/rt-file-verified-20261024-01/linked-vmlinux.gz --pahole .build/wk-link-image/pahole/build/pahole --report experiments/wk-file-overhead",
+  "loop_control": true
+}

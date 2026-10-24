@@ -25,13 +25,23 @@ int main(int argc,char **argv)
  int fd=open("/dev/null",O_WRONLY);
  if(fd<0)return 3;
  if(!strcmp(argv[1],"trace")){
+  int dense=argc>3&&!strcmp(argv[3],"write");
   char path[160];snprintf(path,sizeof(path),"/output/trace-%s.txt",argv[2]);
   if(dup2(fd,STDOUT_FILENO)<0)return 12;
   close(fd);
   char *command[]={"/ld-linux-x86-64.so.2","--library-path","/","/strace",
-                   "-e","trace=lseek","-o",path,"/ld-linux-x86-64.so.2","--library-path","/",
-                   "/gnu-dd","if=/dev/zero","bs=64","count=16","conv=sparse","status=none",NULL};
+                   "-e",dense?"trace=write,writev":"trace=lseek","-o",path,"/ld-linux-x86-64.so.2","--library-path","/",
+                   "/gnu-dd","if=/dev/zero","bs=64","count=16",dense?"conv=notrunc":"conv=sparse","status=none",NULL};
   execv(command[0],command);return 13;
+ }
+ if(!strcmp(argv[1],"write-witness")){
+  int expected=atoi(argv[2]);unsigned errors=0,calls=128;char buffer[64]={0};
+  for(unsigned n=0;n<calls;++n){
+   errno=0;ssize_t result=write(fd,buffer,sizeof(buffer));
+   errors+=expected?(result!=-1||errno!=expected):(result!=sizeof(buffer));
+  }
+  printf("phase,expected,calls,errors\nwitness,%d,%u,%u\n",expected,calls,errors);
+  close(fd);return errors?4:0;
  }
  if(!strcmp(argv[1],"witness")){
   long expected=strtol(argv[2],NULL,10);unsigned errors=0,calls=0;
@@ -42,7 +52,10 @@ int main(int argc,char **argv)
   printf("phase,expected,calls,errors\nwitness,%ld,%u,%u\n",expected,calls,errors);
   close(fd);return errors?4:0;
  }
- if(strcmp(argv[1],"bench")||argc!=8)return 2;
+ if(strcmp(argv[1],"bench")||(argc!=8&&argc!=9))return 2;
+ const char *mode=argc==9?argv[8]:"sparse";
+ int loop=!strcmp(mode,"loop"),dense=!strcmp(mode,"write");
+ if(!loop&&!dense&&strcmp(mode,"sparse"))return 2;
  const char *tag=argv[2],*round=argv[3];
  unsigned jobs=strtoul(argv[4],NULL,10),first=strtoul(argv[5],NULL,10);
  if(!jobs||jobs>4)return 5;
@@ -63,10 +76,18 @@ int main(int argc,char **argv)
   if(!children[n]){
    cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(first+n,&cpus);
    if(sched_setaffinity(0,sizeof(cpus),&cpus))_exit(11);
+   if(loop){
+    char buffer[4096]={0};size_t bytes=strtoul(argv[6],NULL,10);
+    unsigned long iterations=strtoul(argv[7],NULL,10);
+    if(!bytes||bytes>sizeof(buffer))_exit(16);
+    for(unsigned long i=0;i<iterations;++i)
+     if(write(fd,buffer,bytes)!=(ssize_t)bytes)_exit(17);
+    _exit(0);
+   }
    if(dup2(fd,STDOUT_FILENO)<0)_exit(12);
    close(fd);
    char *command[]={"/ld-linux-x86-64.so.2","--library-path","/","/gnu-dd",
-                    "if=/dev/zero",block,count,"conv=sparse","status=none",NULL};
+                    "if=/dev/zero",block,count,dense?"conv=notrunc":"conv=sparse","status=none",NULL};
    execv(command[0],command);_exit(13);
   }
  }
@@ -80,7 +101,7 @@ int main(int argc,char **argv)
  }
  uint64_t end=clock_ns();close(fd);
  printf("phase,tag,round,jobs,block_bytes,blocks_per_job,begin_ns,end_ns,user_us,system_us,errors\n"
-        "application,%s,%s,%u,%s,%s,%llu,%llu,%llu,%llu,%u\n",tag,round,jobs,argv[6],argv[7],
+        "%s,%s,%s,%u,%s,%s,%llu,%llu,%llu,%llu,%u\n",loop?"syscall":"application",tag,round,jobs,argv[6],argv[7],
         (unsigned long long)begin,(unsigned long long)end,(unsigned long long)user_us,
         (unsigned long long)system_us,errors);
  return errors?15:0;
