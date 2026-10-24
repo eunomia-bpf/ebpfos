@@ -1,0 +1,38 @@
+kind,item,before,after,unit,note
+whole_image,new_admitted_original_names,0,0,names,"20,965 original-name denominator; no census rerun"
+whole_image,new_linked_original_names,0,0,names,No selected-process activation or rollback claim
+scope,historical_entry_check_names,709,709,names,Historical cohort not re-executed; this step covers checked compilation
+host,ORC_loop_controls,,20,checks,Includes callback exclusion and unused-result caller optimization; stock path also works without a KOperation binding table
+host,terminal_fallback_loop_controls,,17,checks,Non-ORC image keeps the terminal operation
+host,private_storage_controls,,18,checks,"Only defined local i64 allocations; declarations, externally initialized storage, TLS, pointer cells and other types remain excluded"
+host,changed_function_scope_controls,,13,checks,New bounds and loop passes; unchanged body checks remain disabled
+host,source_pipeline_tests,,29,tests,"Shared intake, source modes and retry selection"
+KVM,timed_calls,,1024000,calls,Two complete KVM boots; ten loaded copies; 100 samples per arm/copy; 512 timed calls per sample
+KVM,accepted_complete_objects,,26,objects,"Five bounded, five checked, old/new loop and checked NULL objects"
+KVM,unchecked_unsafe_objects_refused,,4,objects,Index: unbounded pointer arithmetic; NULL: invalid map_value_or_null access
+KVM,index_failure_observations,,10,calls,ERANGE; data remains unchanged
+KVM,loop_normal_completion,EPERM,0,return,Existing terminal operation cannot test_run; stock exception version completes
+KVM,loop_budget_exhaustion,EPERM,ELOOP,return,Actual bpf_throw exit; no UD2 execution
+KVM,NULL_failure,,EFAULT,return,Stock bpf_throw from a NULL map lookup
+KVM,NULL_valid_read,,37,value,Normal completion still reads the populated map value
+cost,index_check_added_min,,0.6162109375,ns/call,"Empirical range across loaded copies, not a confidence interval"
+cost,index_check_added_max,,0.91796875,ns/call,"Not real stable-fix, NULL or loop check pricing"
+WK_stable,source_pairs_selected,,1,pairs,"read_zero, upstream ab04de8ec235ab03573e7ef33b21c357ba248b5f; retained original source before/fixed bodies, entry spelling normalized to read_zero"
+WK_stable,fixed,,assembly-requirements,stage,"error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in read_zero; unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in read_zero; unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in read_zero at line 2153250824"
+WK_stable,before,,assembly-requirements,stage,"error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in read_zero; unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in read_zero; unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in read_zero at line 2153250774"
+WK_stable,checked_retry_started,,0,versions,Compiler refusals precede verification; auto retry does not treat them as verifier failures
+WK_stable,inserted_check_cost,,unmeasured,ns/call,Neither real read_zero version reaches verification
+handoff_U,nullable_global_verifier_error,,SCC exit: no visit info for call chain (1),failure,Raw guard-cost-v3/kvm/guard-cost/loader.log.gz; kernel/analysis unchanged; no NULL timing claimed
+identity,compiler,,LLVM 18.1.3,,"No new verifier analysis, execution engine or budget"
+identity,execution_image,,L1-enabled Linux 7.1.8,,Real nonempty ORC tables in .build/wk-link-image/image; no upstream-stock-kernel claim
+cost_copy,boot0-copy0,2.16796875,3.06640625,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot0-copy1,2.16796875,3.06640625,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot0-copy2,2.16796875,3.06640625,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot0-copy3,2.1875,3.10546875,ns/call,added_ns=0.91796875; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot0-copy4,2.1875,3.0859375,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot1-copy0,2.16796875,2.79296875,ns/call,added_ns=0.625; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot1-copy1,2.16796875,3.06640625,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot1-copy2,2.16796875,3.06640625,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot1-copy3,2.16796875,2.7841796875,ns/call,added_ns=0.6162109375; identical bounded/checked objects across both boots; net generated-code cost
+cost_copy,boot1-copy4,2.16796875,3.06640625,ns/call,added_ns=0.8984375; identical bounded/checked objects across both boots; net generated-code cost
+measurement,earlier_attempts,,retained,,"Initial argument-tag/errno fixture errors, unavailable kernel variables and empty ORC tables remain raw; only the two complete successful runs are priced"

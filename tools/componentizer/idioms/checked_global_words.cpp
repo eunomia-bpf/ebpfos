@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Check a complete word access into an existing one-word Linux global.
+// Check a complete word access into an existing eight-byte scalar allocation.
 #include "checked_compile_scope.h"
 #include "../component_link/exception_paths.h"
 #include "../plan/asm_terminal_trap.h"
@@ -26,7 +26,14 @@ struct CheckedGlobalWords:PassInfoMixin<CheckedGlobalWords>{
    if(layout.getTypeAllocSize(gep->getSourceElementType())!=TypeSize::getFixed(8))continue;
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(gep->getPointerOperand(),offset,layout);
    auto *global=dyn_cast<GlobalVariable>(base->stripPointerCastsAndAliases());
-   if(!global||global->getSection()!=".ksyms"||offset||!global->getValueType()->isSized()||
+   // A defined private scalar has its own exact allocation, just like a
+   // native word already bound through .ksyms. Declarations, aliases to
+   // external storage, pointer cells and externally initialized data cannot
+   // acquire a bound from this rule.
+   bool privateWord=global && global->hasLocalLinkage() && global->hasInitializer() &&
+      global->getValueType()->isIntegerTy(64) && !global->isExternallyInitialized() &&
+      !global->isThreadLocal() && !global->getAddressSpace();
+   if(!global||(global->getSection()!=".ksyms"&&!privateWord)||offset||!global->getValueType()->isSized()||
       layout.getTypeAllocSize(global->getValueType())!=TypeSize::getFixed(8))continue;
    bool valid=!gep->use_empty();
    for(auto *user:gep->users()){

@@ -19,6 +19,7 @@ unsigned long no_loop(unsigned long x) { return next_word(x); }
 def main():
  p=argparse.ArgumentParser(__doc__)
  for name in ('plugin','bindings','image','out'):p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--stock-exceptions',action='store_true',help='image has ORC; expect stock bpf_throw on exhaustion')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[];env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
  def run(name,args):
   args=list(map(str,args));r=subprocess.run(args,env=env,capture_output=True,text=True);commands.append(dict(argv=args,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands));(a.out/(name+'.log')).write_text(r.stdout+r.stderr);r.check_returncode();return r
@@ -30,13 +31,14 @@ def main():
   run(name,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,verify',a.out/source,'-o',a.out/(name+'.bc')])
   run(name+'-dis',['llvm-dis-18',a.out/(name+'.bc'),'-o',a.out/(name+'.ll')])
  texts={n:(a.out/(n+'.ll')).read_text()for n in ('before','after','again')}
- def body(text,name):return re.sub(r'!\d+', '!N', text.split('@'+name+'(',1)[1].split('\n}',1)[0])
+ def body(text,name):return re.sub(r'!\d+|#\d+', 'ID', text.split('@'+name+'(',1)[1].split('\n}',1)[0])
  checks=[]
  for name in ('fixed','ranged','no_loop'):
   assert body(texts['before'],name)==body(texts['after'],name),name
   checks.append(dict(case='proven-or-acyclic-'+name,passed=True))
  for name in ('retry','walk','nested','two','multiple'):
-  b=body(texts['after'],name);assert 'callbr void asm sideeffect' in b and 'loop.exhausted' in b and 'unreachable' in b,name
+  b=body(texts['after'],name);assert 'callbr void asm sideeffect' in b and 'loop.exhausted' in b,name
+  assert ('call void @bpf_throw' in b if a.stock_exceptions else 'unreachable' in b),name
   assert 'alloca ' not in b and 'bpf_iter_' not in b and '__ebpfos_loop' not in b,name
   checks.append(dict(case='whole-loop-register-SSA-'+name,passed=True))
  assert 'edges=0'not in (a.out/'again.log').read_text()
@@ -122,5 +124,42 @@ def main():
    failed=text.split('loop.exhausted:',1)[1].split('\n}',1)[0]
    assert failed.count('call void @bpf_iter_num_destroy')==expected,mode
   checks.append(dict(case='iterator-failure-cleanup-'+mode,passed=True))
+ if a.stock_exceptions:
+  run('stock-without-koperation-bindings',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,verify','-S',a.out/'source.bc','-o',a.out/'stock-without-bindings.ll'])
+  assert 'call void @bpf_throw' in body((a.out/'stock-without-bindings.ll').read_text(),'retry')
+  checks.append(dict(case='stock-exit-needs-no-koperation-binding-table',passed=True))
+  # Stock exceptions cannot unwind across helper callback frames. An actual
+  # address use keeps the terminal refusal for that callback and its callees.
+  source=a.out/'callback.c';source.write_text(SOURCE+'\nunsigned long (*callback)(unsigned long)=retry;\n')
+  run('callback-source',['clang-18','-O1','-g','-fno-unroll-loops','-emit-llvm','-c',source,'-o',a.out/'callback.bc'])
+  run('callback-bind',['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-passes=ebpfos-koperation-bindings,verify',a.out/'callback.bc','-o',a.out/'callback-bound.bc'])
+  run('callback-check',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,verify','-S',a.out/'callback-bound.bc','-o',a.out/'callback-after.ll'])
+  callback=body((a.out/'callback-after.ll').read_text(),'retry')
+  assert 'bpf_throw'not in callback and '.ebpfos.exceptions'in callback
+  checks.append(dict(case='callback-retains-terminal-refusal',passed=True))
+  source=a.out/'failure-callers.ll'
+  source.write_text('''declare i64 @next_word(i64) memory(none) nounwind willreturn
+define i64 @target(i64 %input) noinline memory(none) nounwind willreturn {
+entry: br label %loop
+loop:
+ %value=phi i64 [%input,%entry],[%next,%loop]
+ %next=call i64 @next_word(i64 %value)
+ %again=icmp ne i64 %next,0
+ br i1 %again,label %loop,label %done
+done: ret i64 %next
+}
+define i64 @caller(i64 %input) memory(none) nounwind willreturn {
+ %ignored=call i64 @target(i64 %input) memory(none) nounwind willreturn
+ ret i64 0
+}
+!ebpfos.checked.functions=!{!0}
+!0=!{!"target"}
+''')
+  run('failure-callers-bind',['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-passes=ebpfos-koperation-bindings,verify',source,'-o',a.out/'failure-callers.bc'])
+  run('failure-callers-check',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,default<O2>,verify','-S',a.out/'failure-callers.bc','-o',a.out/'failure-callers-after.ll'])
+  text=(a.out/'failure-callers-after.ll').read_text()
+  assert 'call i64 @target' in body(text,'caller')
+  assert 'call void @bpf_throw' in body(text,'target')
+  checks.append(dict(case='exceptional-call-survives-unused-result-optimization',passed=True))
  (a.out/'checks.json').write_text(json.dumps(checks));print(json.dumps(dict(checks=len(checks),passed=len(checks))))
 if __name__=='__main__':main()

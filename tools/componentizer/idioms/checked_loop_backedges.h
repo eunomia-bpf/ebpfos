@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "checked_compile_scope.h"
+#include "../component_link/exception_paths.h"
 #include "../btf_image.h"
 #include "../native_set/compiler_imports.h"
 #include "checked_loop_iterator_state.h"
@@ -80,6 +81,8 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
     auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+    auto callbacks=component_link::exceptionCallbackClosure(module);
+    SmallPtrSet<Function *,16> failureFunctions;
     unsigned checked=0,proved=0;
     for(Function &function:module)if(!function.isDeclaration() && checkedCompileFunction(function)) {
       auto &loops=functions.getResult<LoopAnalysis>(function);
@@ -97,13 +100,9 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       }
       if(edges.empty())continue;
       const char *path=std::getenv("EBPFOS_TYPE_BTF");
-      if(!path || !module.getNamedMetadata("ebpfos.koperation.bindings"))
+      if(!path)
         report_fatal_error("checked loop backedges require matching-image bindings");
       BTF image(path);
-      unsigned abort=koperation_data::descriptorId(module,"ud2_terminal");
-      auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
-      if(!abort || ids.size()!=1 || ids.front()!=abort)
-        report_fatal_error("checked loop backedges require existing terminal UD2");
       // An escape is an extra exit. Compiler-owned iterator references must
       // be released there too; source normal-exit cleanup does not dominate it.
       CheckedLoopIteratorState iterators(function);
@@ -117,6 +116,15 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
         planned.push_back(edge);
       }
       if(planned.empty())continue;
+      ImageTypes types(path,module.getDataLayout());
+      auto *exception=!callbacks.contains(&function) &&
+          component_link::hasStockExceptionUnwinder(path) ?
+          component_link::checkedExceptionExit(module,types,"checked-loop-backedges") : nullptr;
+      unsigned abort=exception ? 0 : koperation_data::descriptorId(module,"ud2_terminal");
+      auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
+      if(!exception && (!module.getNamedMetadata("ebpfos.koperation.bindings") ||
+          !abort || ids.size()!=1 || ids.front()!=abort))
+        report_fatal_error("checked loop backedges require existing terminal UD2");
       IRBuilder<> builder(module.getContext());
       std::map<std::vector<unsigned>,BasicBlock *> failures;
       SmallVector<std::pair<BasicBlock *,BasicBlock *>,8> cleanup;
@@ -143,14 +151,26 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       // source scope at the failure, including all shared predecessors.
       for(auto [failed,latch]:cleanup) {
         builder.SetInsertPoint(failed);iterators.emitCleanup(builder,latch);
-        asm_lifter::emitTerminalTrap(builder,abort);builder.CreateUnreachable();
+        if(exception) {
+          component_link::closeCompilerRcuBeforeTerminal(builder);
+          builder.CreateCall(exception,{builder.getInt64(uint64_t(int64_t(-40)))});
+          auto *result=function.getReturnType();
+          if(result->isVoidTy())builder.CreateRetVoid();
+          else builder.CreateRet(result->isIntegerTy() ?
+              ConstantInt::get(result,uint64_t(int64_t(-40))) : Constant::getNullValue(result));
+        } else {
+          asm_lifter::emitTerminalTrap(builder,abort);builder.CreateUnreachable();
+        }
       }
       for(auto attribute:{Attribute::Memory,Attribute::NoSync,Attribute::NoFree,
-                          Attribute::WillReturn,Attribute::MustProgress})
+                          Attribute::WillReturn,Attribute::MustProgress,
+                          Attribute::NoUnwind,Attribute::Speculatable})
         function.removeFnAttr(attribute);
       functions.invalidate(function,PreservedAnalyses::none());
+      failureFunctions.insert(&function);
       errs()<<"checked_loop_backedges "<<function.getName()<<" edges="<<planned.size()<<'\n';
     }
+    component_link::invalidateFailureEffects(module,failureFunctions);
     unsigned imports=native_set::bindCompilerImports(module);
     errs()<<"compiler_kfunc_imports calls="<<imports<<'\n';
     errs()<<"checked_loop_backedges total="<<checked<<" source_proved="<<proved<<'\n';

@@ -1,0 +1,12 @@
+{
+  "raw": "results/p-checked-stable-20261024",
+  "compile_mode": "auto",
+  "stable_function": "read_zero",
+  "stable_commit": "ab04de8ec235ab03573e7ef33b21c357ba248b5f",
+  "measurement_tool": "tools/componentizer/idioms/test_checked_guard_cost.py",
+  "loaded_copies": 10,
+  "samples_per_arm": 100,
+  "calls_per_sample": 512,
+  "completed_timing_boots": 2,
+  "final_compiler_loops": "loop-exceptions-v3.so"
+}
