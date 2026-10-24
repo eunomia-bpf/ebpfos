@@ -21,6 +21,8 @@ verdicts and PCs. This is reporting/ownership repair,with0 compiler/KVM calls,
 
 ## What happened
 
+The [October22 hidden-link refusal report/CSV](../../experiments/p-asm-files/hidden-link-refusals-20261022/analysis.md) finds 141 duplicate-data failures hidden by buffered progress emitted after stderr. Unbuffering linker progress restores order; recognizing every component-unit error also repairs retained logs. A real independent-strong-state rejection and all 141 retained diagnostics pass. The generic data-linkage repair then gains two complete closures; diagnostic relabeling alone establishes no admission.
+
 On 2026-10-10 [895fe045](https://github.com/eunomia-bpf/ebpfos/commit/895fe045)
 found WK's report searched all assembly diagnostics for exception recovery
 before considering an earlier GS site. Read-only replay of retained compiler

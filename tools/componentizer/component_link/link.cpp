@@ -780,6 +780,8 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
 }
 
 int main(int argc, char **argv) {
+  // Keep progress before the failure it precedes in a merged compiler log.
+  outs().SetUnbuffered();
   cl::ParseCommandLineOptions(argc, argv);
   if (!Input.empty() && !Units.empty()) { errs() << "units replaces input\n"; return 1; }
   if (CompiledUnits && Units.empty()) { errs() << "compiled-units requires units\n"; return 1; }
