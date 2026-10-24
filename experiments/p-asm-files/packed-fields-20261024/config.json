@@ -1,0 +1,12 @@
+{
+  "raw": "results/p-packed-fields-20261024",
+  "source_run": "results/wk-20261024T075947Z",
+  "historical_names": "results/p-unused-pointers-20261024/guarded-audit.json.gz",
+  "compiler": "LLVM18.1.3 BPFv3;existing L1 contracts;stock verifier budgets",
+  "image": "results/p-narrow-record-20261024/vmlinux.gz",
+  "boot": "results/p-narrow-record-20261024/bzImage.gz",
+  "image_sha256": "1e9d88fbfeb5e569cbcbe43980721be0c151ae7a837e44933bd0b0499f7e426c",
+  "runtime_sdk": "results/p-abi-frontier-20261024/runtime-sdk.tar.gz",
+  "scratch": "/var/tmp/ebpfos-p/packed-fields-20261024",
+  "scratch_limit_bytes": 42949672960
+}

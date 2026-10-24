@@ -101,6 +101,70 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  run('address-used-field-link',['clang-18','-O2',checked_word,o/'driver.c','-DENTRY=root','-o',o/'address-used-field'])
  assert run('address-used-field-oracle',[o/'oracle'])==run('address-used-field-run',[o/'address-used-field'])
  if a.abi:run('address-used-field-abi',[a.abi.resolve(),checked_word,o/'native',o/'members',o/'address-used-field-abi.json'])
+ # Retain an already typed pointer while packing the scalar argument.
+ prefix_source=physical.replace('long root(long delta,const struct frame *p){struct object *o=(struct object*)read_packet(p);',
+     'long root(struct object *o,const struct frame *p){long delta=(long)read_packet(p);')
+ def prefix_fixture(label,source):
+  (o/(label+'.c')).write_text(source)
+  run(label+'-source',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-emit-llvm','-c',o/(label+'.c'),'-o',o/(label+'.bc')])
+  ir=run(label+'-ir',['llvm-dis-18',o/(label+'.bc'),'-o','-']).decode()
+  header=next(line for line in ir.splitlines()if line.startswith('define ')and'@logical('in line)
+  scope=re.search(r'!dbg !(\d+)',header)[1]
+  node=next(line for line in ir.splitlines()if line.startswith('!'+scope+' ='))
+  signature=re.search(r'type: !(\d+)',node)[1]
+  ir='\n'.join(line.replace(' !dbg',' "ebpfos.scalar-tail"="r0,;1:i64;" !dbg').replace(' {',' !ebpfos.source.value-abi !99999 {')
+      if line.startswith('define ')and'@root('in line else line for line in ir.splitlines())+'\n!99999 = !{!'+signature+'}\n'
+  return ir.replace('name: "guard"','name: "unused_source_guard"')
+ prefix=prefix_fixture('prefix',prefix_source)
+ for label,ctype in [('void','void'),('byte','unsigned char')]:
+  erased_prefix=prefix_fixture(label+'-prefix',prefix_source.replace(
+      'root(struct object *o,const struct frame *p){',
+      'root('+ctype+' *raw,const struct frame *p){struct object *o=(struct object*)raw;'))
+  transform(label+'-prefix-refused',erased_prefix,'source_prototype_layout')
+ # Packet reconstruction uses the same per-field ABI comparison as ordinary
+ # registers. Extra unused storage supplies no memory capability.
+ for label,fields,accepted in [
+     ('smaller','long value;',True),
+     ('larger','long value;long guard;long tail;',True),
+     ('moved','long guard;long value;long tail;',False),
+     ('narrow','int value;long guard;long tail;',False)]:
+  name='address-native-'+label;image=o/(name+'-native')
+  native_source=native.replace(schema,'struct object {'+fields+'};\n')
+  (o/(name+'-native.c')).write_text(native_source+'int main(void){return 0;}\n')
+  run(name+'-native',['clang-18','-g','-O1','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',o/(name+'-native.c'),'-o',image])
+  run(name+'-btf',['pahole','-J',image])
+  output=transform(name,field_view,'registers_restored'if accepted else'address_field_layout',image)
+  pointer_output=transform(name+'-pointer',prefix,'registers_restored'if accepted else'address_field_layout',image)
+  if not accepted:continue
+  inspect=run(name+'-ir',['llvm-dis-18',output,'-o','-']).decode()
+  header=next(line for line in inspect.splitlines()if line.startswith('define ')and'@root('in line)
+  assert 'i64 "ebpfos.address.word" %native0'in header,header
+  if a.abi:run(name+'-abi',[a.abi.resolve(),output,image,o/'members',o/(name+'-abi.json')])
+  pointer_ir=run(name+'-pointer-ir',['llvm-dis-18',pointer_output,'-o','-']).decode()
+  pointer_header=next(line for line in pointer_ir.splitlines()if line.startswith('define ')and'@root('in line)
+  assert re.search(r'@root\(ptr[^,]* %native0,',pointer_header),pointer_header
+  if a.abi:run(name+'-pointer-abi',[a.abi.resolve(),pointer_output,image,o/'members',o/(name+'-pointer-abi.json')])
+  harness='''#include <stdio.h>
+struct object {FIELDS};extern long root(struct object*,long);
+int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){
+struct {long before;struct object object;long after;} s={0x4321,{0},0x1234};
+s.object.value=v;long r=root(&s.object,d);printf("%ld",r);
+for(unsigned long i=0;i<sizeof s;i++)printf(",%02x",((unsigned char*)&s)[i]);puts("");}return 0;}
+'''.replace('FIELDS',fields)
+  (o/(name+'-driver.c')).write_text(harness)
+  run(name+'-oracle-obj',['clang-18','-O2','-c',o/(name+'-native.c'),'-Dmain=unused_main','-o',o/(name+'-native.o')])
+  run(name+'-oracle',['clang-18','-O2',o/(name+'-native.o'),o/(name+'-driver.c'),'-o',o/(name+'-oracle')])
+  run(name+'-host',['clang-18','-O2',output,o/(name+'-driver.c'),'-o',o/(name+'-host')])
+  run(name+'-pointer-host',['clang-18','-O2',pointer_output,o/(name+'-driver.c'),'-o',o/(name+'-pointer-host')])
+  assert run(name+'-oracle-run',[o/(name+'-oracle')])==run(name+'-host-run',[o/(name+'-host')])
+  assert run(name+'-pointer-oracle',[o/(name+'-oracle')])==run(name+'-pointer-run',[o/(name+'-pointer-host')])
+  if a.plugin:
+   run(name+'-automatic',['env','EBPFOS_TYPE_BTF='+str(image),'opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-register-arguments',o/(name+'.bc'),'-o',o/(name+'-automatic.bc')])
+   run(name+'-automatic-equal',['llvm-diff-18',output,o/(name+'-automatic.bc')])
+   checks.append(dict(control=name+'-automatic',status='registers_restored'))
+   run(name+'-pointer-automatic',['env','EBPFOS_TYPE_BTF='+str(image),'opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-register-arguments',o/(name+'-pointer.bc'),'-o',o/(name+'-pointer-automatic.bc')])
+   run(name+'-pointer-automatic-equal',['llvm-diff-18',pointer_output,o/(name+'-pointer-automatic.bc')])
+   checks.append(dict(control=name+'-pointer-automatic',status='registers_restored'))
  refused=transform('address-changed-field',field_view.replace('name: "value"','name: "different_value"'),'address_field_layout')
  refused_ir=run('address-changed-field-ir',['llvm-dis-18',refused,'-o','-']).decode()
  assert '"ebpfos.scalar-tail"'in refused_ir and '@root.packed'not in refused_ir
@@ -218,5 +282,5 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
     if label=='existing-caller':assert '@caller('in actual
    else:assert '"ebpfos.scalar-tail"='not in actual
    checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if refused else'registers_restored'))
- result=dict(controls=checks,host_state_pairs=5*129*33+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
+ result=dict(controls=checks,host_state_pairs=9*129*33+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
 if __name__=='__main__':main()
