@@ -1,0 +1,14 @@
+{
+  "raw": "results/p-record-result-20261024",
+  "native_base": ".build/wk-link-image/image",
+  "image": "/var/tmp/ebpfos-p/record-result-20261024/image-retained",
+  "compiler": "LLVM 18.1.3 BPF v3",
+  "cohort": "29 prior native_omits_used_formal roots;709-name register replay",
+  "scratch": "/var/tmp/ebpfos-p/record-result-20261024",
+  "scratch_limit_bytes": 42949672960,
+  "checked_mode": "No index/NULL/loop checks inserted by this ABI change;stable-study check cost remains unmeasured",
+  "kernel_commit": "9cddd297286f619ba8e222c0a5d9b298ca73e295",
+  "native_base_sha256": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+  "image_sha256": "04762390dc5d29bbde0d2224a5808859de3d1936ac1041bc0ea0778e89e91db9",
+  "boot_image_sha256": "b1d0261efb921d01633b172628c25bcde05db53666f10c8fcd3ecfa3e220119a"
+}

@@ -8,6 +8,8 @@ The 2026-08-21 [adapter-seal result](https://github.com/eunomia-bpf/ebpfos/blob/
 
 The same day, [53a2ce98](https://github.com/eunomia-bpf/ebpfos/commit/53a2ce98) changed the KOperation test’s copied ioctl magic from 0xeb to the actual eBPFOS value 0xe7. This inspected one-line correction establishes a mismatched consumer constant, not a claimed ioctl collision or a new KVM result. The 2026-06-13 [attach/artifact review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-13-phase1-validation-and-artifact-gates-implementation.md) had already identified the absence of a shared UAPI layout/header check; it checked real field offsets as well as size.
 
+The 2026-10-24 integer-result diagnostic used bare commands 0/1/2; command 2 reached Linux FIGETBSZ and overwrote the first input word with 4096 before the device method ran. The native arm failed first (`results/p-record-result-20261024/native-diagnostic/`). Its shared caller now derives private commands with `_IOWR`, and the device checks their type and size. The same diagnostic also needs volatile function targets so Linux LTO preserves actual native calls rather than inlining the result bodies.
+
 ## Root cause
 
 The same contract bytes were maintained independently in the kernel implementation and wire definition; the report identifies the stale copy.

@@ -2,6 +2,7 @@
 #pragma once
 #include <bpf/btf.h>
 #include <algorithm>
+#include <cstring>
 #include <vector>
 
 namespace ebpfos::component_link {
@@ -33,6 +34,32 @@ inline bool scalarRecordWordType(const btf_type *type) {
   return type && type->size==8 &&
     ((btf_is_int(type) && btf_int_bits(type)==64 && !btf_int_offset(type) &&
       !(btf_int_encoding(type)&BTF_INT_BOOL)) || btf_is_enum64(type));
+}
+// A native two-register result contains exactly two scalar words. No field
+// carries an address capability or an additional declaration contract.
+inline bool nativeResult2Type(const btf *types,unsigned id) {
+  if(scalarRecordTypeTags(types,id))return false;
+  auto *t=scalarRecordType(types,id);
+  if(!t || !btf_is_struct(t) || t->size!=16 || btf_vlen(t)!=2)return false;
+  for(unsigned i=0;i<2;++i) {
+    auto &m=btf_members(t)[i];
+    if(btf_member_bit_offset(t,i)!=64*i || btf_member_bitfield_size(t,i) ||
+        scalarRecordTypeTags(types,m.type) ||
+        !scalarRecordWordType(scalarRecordType(types,m.type)))return false;
+  }
+  return true;
+}
+inline bool nativeResult2Tag(const btf *types,unsigned function) {
+  for(unsigned i=1;auto *t=btf__type_by_id(types,i);++i)
+    if(btf_is_decl_tag(t) && t->type==function && btf_decl_tag(t)->component_idx==-1 &&
+        !std::strcmp(btf__name_by_offset(types,t->name_off),"ebpfos:native-result2"))return true;
+  return false;
+}
+inline bool nativeResult2Register(const btf *native,unsigned result,
+                                  const btf *compiled,unsigned actual,unsigned function) {
+  return nativeResult2Type(native,result) && nativeResult2Tag(compiled,function) &&
+    !scalarRecordTypeTags(compiled,actual) &&
+    scalarRecordWordType(scalarRecordType(compiled,actual));
 }
 // Recursively classify one x86 INTEGER eightbyte. Byte padding carries no
 // field authority. Unaligned fields, bitfields, pointers, floating classes,
@@ -88,12 +115,12 @@ inline bool singleScalarRecordRegister(const btf *native,unsigned id,const btf *
 // same argument registers as their scalar transport. No pointer fields,
 // padding, floating classes, stack arguments or additional contracts enter.
 inline bool scalarRecordWords(const btf *types,unsigned function,
-                              std::vector<ScalarRecordWord> &words) {
+                              std::vector<ScalarRecordWord> &words,bool result2=false) {
   auto *fn=btf__type_by_id(types,function);
   auto *proto=fn && btf_is_func(fn)?btf__type_by_id(types,fn->type):nullptr;
   if(!proto || !btf_is_func_proto(proto) || scalarRecordTags(types,function,true))return false;
   auto *result=scalarRecordType(types,proto->type);
-  if(proto->type && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
+  if(proto->type && !(result2 && nativeResult2Type(types,proto->type)) && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
       !result->size || result->size>8))return false;
   bool record=false;words.clear();
   for(unsigned i=0;i<btf_vlen(proto);++i) {
@@ -116,9 +143,9 @@ inline bool scalarRecordWords(const btf *types,unsigned function,
   }
   return record;
 }
-inline bool scalarRecordInputs(const btf *native,unsigned ni,const btf *compiled,unsigned ci) {
+inline bool scalarRecordInputs(const btf *native,unsigned ni,const btf *compiled,unsigned ci,bool result2=false) {
   std::vector<ScalarRecordWord> words;
-  if(!scalarRecordWords(native,ni,words) || scalarRecordTags(compiled,ci,true))return false;
+  if(!scalarRecordWords(native,ni,words,result2) || scalarRecordTags(compiled,ci,true))return false;
   auto *fn=btf__type_by_id(compiled,ci);
   auto *proto=fn && btf_is_func(fn)?btf__type_by_id(compiled,fn->type):nullptr;
   if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=words.size())return false;

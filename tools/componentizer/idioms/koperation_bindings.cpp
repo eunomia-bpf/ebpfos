@@ -278,6 +278,7 @@ struct Bind : PassInfoMixin<Bind> {
       abis.emplace("fault_ntstore"+std::to_string(bits),"u64(u64,void*,u32*)");
     abis.emplace("rdmsr","u64(u32,u32*)");
     abis.emplace("native_argument6","u64()");
+    abis.emplace("native_result2","u64(u64,u64)");
     abis.emplace("rdmsr_unchecked","u64(u32,u32*)");
     abis.emplace("ud2_terminal","void()");
     abis.emplace("wrmsr","u32(u32,u64)");

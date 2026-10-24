@@ -207,3 +207,5 @@ its LLVM pass. The eight completed KVM runs are unaffected. `python3 -P`
 replays all14 report tables and eight decoded roots from the same raw data;
 [the setup extract](../../experiments/eval/overhead/scale-reg-not-init/setup-refusals.csv)
 and compressed import failure remain separate from verifier outcomes.
+
+The October24 result-register replay repeated the `run.py` collision after a preparation refusal inserted RT helpers ahead of WK. Loading the census instruction counter and classifier from their explicit source files binds the intended helpers even when a caller has already cached an RT module by basename. The failed host traceback remains in `results/p-record-result-20261024/after.log`; no guest verdict is inferred from that attempt.

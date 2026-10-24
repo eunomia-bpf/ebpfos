@@ -1,0 +1,3 @@
+# JIT descriptor tables do not survive cold binding
+
+`bpf_prog_jit_attempt_done()` frees `aux->kfunc_tab`; a subprogram pointer copied during JIT cannot authorize a later native binding. The first two-word-result replay loaded eight functions but refused their cold contracts, and inspecting the lifetime exposed an invalid table read (`results/p-record-result-20261024/admitted/`). Match the immutable builtin descriptor ID and sidecar in the actual retained subprogram instead; successful JIT admission has already checked its complete return convention. A source/BTF annotation alone remains insufficient. [Report and CSV](../../experiments/p-asm-files/native-result-registers-20261024/analysis.md).

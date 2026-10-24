@@ -140,8 +140,9 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
   if(!entryContextRequirements(native,ni,compiled,ci))return "context_contract";
   n = btf__type_by_id(native, n->type);c = btf__type_by_id(compiled, c->type);
   if (!n || !c || !btf_is_func_proto(n) || !btf_is_func_proto(c)) return "arity";
-  if (!entryRegisterType(native, n->type, compiled, c->type, false)) return "result";
-  if(scalarRecordInputs(native,ni,compiled,ci))return {};
+  bool result2=nativeResult2Register(native,n->type,compiled,c->type,ci);
+  if (!result2 && !entryRegisterType(native, n->type, compiled, c->type, false)) return "result";
+  if(scalarRecordInputs(native,ni,compiled,ci,result2))return {};
   if(btf_vlen(n)!=btf_vlen(c) && !entryNativePrefix(native,n,c))return "arity";
   for (unsigned i = 0; i < btf_vlen(c); ++i) {
     unsigned a = btf_params(n)[i].type, b = btf_params(c)[i].type;

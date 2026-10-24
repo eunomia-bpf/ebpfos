@@ -44,7 +44,7 @@ int main(int argc,char **argv) {
   if(mode==20)assert(btf__add_decl_tag(n,"arg:range:3",nf,0)>0);
   bool expected=mode==0 || mode==1 || mode==12 || mode>=21;
   assert(ebpfos::component_link::scalarRecordInputs(n,nf,c,cf)==expected);
-  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf))==expected);
+  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf),false)==expected);
   if(expected)assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty());
   if(mode==19)assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty());
   ++checks;
@@ -80,6 +80,30 @@ int main(int argc,char **argv) {
    raw_string_ostream second(after);module.print(second,nullptr);second.flush();assert(before==after);++checks;
   }
   btf__free(n);btf__free(c);
+ }
+ for(unsigned mode=0;mode<12;++mode) {
+  auto *n=btf__new_empty(),*c=btf__new_empty();
+  int word=btf__add_int(n,"unsigned long",8,0);
+  int field=mode==2?btf__add_ptr(n,word):mode==3?btf__add_const(n,word):word;
+  int rec=btf__add_struct(n,"result",mode==4?8:16);
+  btf__add_field(n,"first",field,0,mode==5?64:0);
+  btf__add_field(n,"second",word,mode==6?72:64,0);
+  if(mode==7)btf__add_decl_tag(n,"field:protected",rec,1);
+  int result=mode==1?btf__add_typedef(n,"result_t",rec):rec;
+  int np=btf__add_func_proto(n,result);btf__add_func_param(n,"input",word);
+  int nf=btf__add_func(n,"entry",BTF_FUNC_GLOBAL,np);
+  int cw=btf__add_int(c,"unsigned long",mode==8?4:8,0);
+  int cp=btf__add_func_proto(c,cw);btf__add_func_param(c,"input",cw);
+  int cf=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,cp);
+  if(mode!=9)btf__add_decl_tag(c,"ebpfos:native-result2",cf,mode==10?0:-1);
+  if(mode==11)btf__add_decl_tag(c,"field:protected",cw,-1);
+  bool shape=mode==0 || mode==1 || mode>=8;
+  assert(ebpfos::component_link::nativeResult2Type(n,result)==shape);
+  assert(cell_native_result2_type(n,result)==shape);
+  bool expected=mode==0 || mode==1;
+  assert(ebpfos::component_link::nativeResult2Register(n,result,c,cw,cf)==expected);
+  assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
+  checks+=4;btf__free(n);btf__free(c);
  }
  std::printf("scalar-record ABI: %u host checks;host/kernel parity and unchanged IR;reordered projections refuse\n",checks);
 }

@@ -120,7 +120,15 @@ int main(int argc,char**argv) {
   const auto *prototype=image.type(image.type(f[0])->type);
   auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
   unsigned recordResult=ebpfos::component_link::singleScalarRecordBits(image.data,prototype->type);
-  if(prototype->type && !recordResult && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
+  bool result2=false;
+  if(compiled) {
+   auto ids=compiled->find(BTF_KIND_FUNC,name);
+   if(ids.size()==1) {
+    auto *cp=compiled->type(compiled->type(ids[0])->type);
+    result2=ebpfos::component_link::nativeResult2Register(image.data,prototype->type,compiled->data,cp->type,ids[0]);
+   }
+  }
+  if(prototype->type && !result2 && !recordResult && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
      !result->size || result->size>8))
    refuse("replacement_result_not_scalar_or_void");
   if(compiled){

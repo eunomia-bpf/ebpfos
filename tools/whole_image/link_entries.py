@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """Prepare every emitted original and check actual bindings with RT's service."""
-import argparse,collections,csv,gzip,hashlib,io,json,os,shutil,subprocess,sys,time
+import argparse,collections,csv,gzip,hashlib,importlib.util,io,json,os,shutil,subprocess,sys,time
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=ROOT/'experiments/wk-whole-kernel';CODE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(ROOT))
+def census_helper(name):
+    # RT and the census both have run.py/report.py. Import the actual source
+    # file even when the caller has already cached another module by basename.
+    key=__name__+'._census_'+name
+    spec=importlib.util.spec_from_file_location(key,HERE/(name+'.py'))
+    module=importlib.util.module_from_spec(spec);sys.modules[key]=module
+    spec.loader.exec_module(module);return module
+instruction_count=census_helper('run').instruction_count
+failure_clusters=census_helper('report').failure_clusters
 def read(path):
     data=Path(path).read_bytes();return json.loads(gzip.decompress(data)if str(path).endswith('.gz')else data)
 def packed(path,value):
@@ -58,12 +67,13 @@ def prepare_one(row,args,tools,providers,authority,source_btf):
         return dict(base,status='native',stage=stage,reason=reason,diagnostic=detail or{})
     sites=read(out/'component/entry-sites.json.gz');site=next((x for x in sites['entries']if x['function']==name),None)
     if site is None or site.get('status')!='prepared':return dict(base,status='native',stage='entry_site',reason=next((x['status']for x in sites.get('refused',[])if x['function']==name),'no prepared entry'))
-    from run import instruction_count
     return dict(base,status='emitted',object=str(work/'component/component.o'),fields=str(work/'component/fields.tsv'),site=site,instructions=instruction_count(work/'component/component.o',name))
 
 def runtime_cut(rows,args,label,depth=0):
     work=args.work/'cuts'/label;out=args.out/'cuts'/label;work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True);catalog=work/'catalog.json';catalog.write_text(json.dumps(rows));manifest=work/'manifest.json.gz';packed(manifest,[dict(id=r['id'],function=r['function'],module=r['module'])for r in rows]);baseline=work/'baseline.json';baseline.write_text('{"baseline":[]}')
     argv=[sys.executable,args.framework/'tools/rt.py','batch','--interface','named','--snapshot',catalog,'--work',work/'runtime','--out',out/'runtime','--native-image',args.kernel_build/'arch/x86/boot/bzImage','--image',args.kernel_build/'arch/x86/boot/bzImage','--scheduler-load',args.work/'scheduler-load','--build-inputs',args.work/'runtime-inputs.json','--batch-size',len(rows),'--guest-jobs','1','--guest-memory-mib','4096','--retire-staging']
+    if getattr(args,'workload',None):argv+=['--workload',args.workload]
+    for path in getattr(args,'workload_file',[]):argv+=['--workload-file',path]
     q=command(out/'runtime',argv,timeout=240)
     if not q.returncode:
         from runtime.batch_report import report
@@ -110,7 +120,6 @@ def finish(args,source_rows,prepared,outcomes):
     packed(args.out/'summary.json.gz',counts);args.report.mkdir(parents=True,exist_ok=True)
     # Reuse the source census's cause normalization, owner assignment and M2
     # crossings rather than creating another experiment-specific classifier.
-    from report import failure_clusters
     failures=[]
     for original,row in zip(source_rows,rows):
         combined=dict(original,admitted=row['linked'],idiom_candidates=row['idiom_candidates'],idiom_annotation_status=row['idiom_annotation_status'])
@@ -142,7 +151,8 @@ def finish(args,source_rows,prepared,outcomes):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for flag in ['source-run','kernel-build','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
-    p.add_argument('--jobs',type=int,default=16);p.add_argument('--kit',type=Path);p.add_argument('--source-btf',type=Path);p.add_argument('--functions-file',type=Path);p.add_argument('--diagnostic',action='store_true');a=p.parse_args()
+    p.add_argument('--jobs',type=int,default=16);p.add_argument('--kit',type=Path);p.add_argument('--source-btf',type=Path);p.add_argument('--functions-file',type=Path);p.add_argument('--diagnostic',action='store_true');p.add_argument('--workload',type=Path);p.add_argument('--workload-file',type=Path,action='append',default=[]);a=p.parse_args()
+    a.workload_file=[path.resolve()for path in a.workload_file]
     for key,value in vars(a).items():
         if isinstance(value,Path):setattr(a,key,value.resolve())
     a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)

@@ -62,7 +62,9 @@ static Type *registerType(ebpfos::ImageTypes &types,unsigned id,LLVMContext &c) 
  return bits ? IntegerType::get(c,bits) : nullptr;
 }
 #include "native_packet_import.h"
+#include "native_result_registers.h"
 static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Object &row) {
+ if(component_link::restoreNativeResult2(source,types)) {row["native_result_words"]=2;return "registers_restored";}
  auto *m=source.getParent();auto &c=m->getContext();auto packet=source.getFnAttribute("ebpfos.scalar-tail");
  bool packed=packet.isStringAttribute();
  // An ordinary register entry can have an entirely unobserved suffix too.
@@ -384,7 +386,8 @@ struct NativeRegisterArguments : PassInfoMixin<NativeRegisterArguments> {
   ebpfos::ImageTypes types(image,module.getDataLayout());
   SmallVector<std::string,16> names;
   for(Function &function:module)if(!function.isDeclaration() && function.use_empty() &&
-      function.hasFnAttribute("ebpfos.scalar-tail")) {
+      (function.hasFnAttribute("ebpfos.scalar-tail") ||
+       function.hasFnAttribute("ebpfos.integer.result"))) {
    auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
    if(ids.size()==1) {
     auto *prototype=types.image.type(types.image.type(ids[0])->type);

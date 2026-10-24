@@ -68,9 +68,11 @@ int main(int argc,char **argv) {
      reason="logical_result_layout";
     auto *nativeResult=prototype->type?types.image.type(types.image.strip(prototype->type)):nullptr;
     auto *physicalResult=source.getReturnType();
-    if(!nativeResult ? !physicalResult->isVoidTy() : btf_is_ptr(nativeResult) ? !physicalResult->isPointerTy() :
+    bool result2=source.hasFnAttribute("ebpfos.native-result2") &&
+       ebpfos::component_link::nativeResult2Type(types.image.data,prototype->type) && physicalResult->isIntegerTy(64);
+    if(!result2 && (!nativeResult ? !physicalResult->isVoidTy() : btf_is_ptr(nativeResult) ? !physicalResult->isPointerTy() :
        !physicalResult->isIntegerTy() || (physicalResult->getIntegerBitWidth()!=nativeResult->size*8 &&
-       !(btf_is_int(nativeResult) && (btf_int_encoding(nativeResult)&BTF_INT_BOOL) && physicalResult->isIntegerTy(1))))
+       !(btf_is_int(nativeResult) && (btf_int_encoding(nativeResult)&BTF_INT_BOOL) && physicalResult->isIntegerTy(1)))))
      reason="physical_result_register";
     unsigned changed=0,dropped=0,opaque=0,identity=0,unread=0,fields=0;
     for(Argument &argument:source.args()) {
