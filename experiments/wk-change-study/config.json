@@ -18,5 +18,6 @@
     }
   ],
   "repository": "https://github.com/gregkh/linux.git",
-  "rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json"
+  "rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json",
+  "callee_replay": true
 }

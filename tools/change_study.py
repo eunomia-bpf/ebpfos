@@ -310,6 +310,8 @@ class Study:
         return rows
 
     def run(self):
+        if getattr(self.args, 'retained_run', None):
+            return self.retained_callees()
         if not (self.history / '.git').exists():
             self.command('history-clone', ['git', 'clone', '--depth', str(self.config.get('search_commits', 2000)),
                 '--filter=blob:none', '--no-checkout', '--single-branch', '--branch', self.config['branch'],
@@ -347,6 +349,102 @@ class Study:
         checked = self.admission(retry, 'checked', kit) if retry else []
         packed(self.out / 'study-verdicts.json.gz', dict(direct=direct, checked=checked))
         self.report(frontends, direct, checked)
+        if self.config.get('callee_replay', False):
+            self.args.retained_run = self.out
+            self.args.runtime_toolkit = self.out / 'toolkit.json.gz'
+            self.args.functions = None
+            self.retained_callees()
+
+    def retained_callees(self):
+        """Retry captured source TUs with the shared component-closure path."""
+        from tools.whole_image.entry_tools import build
+        prior = self.args.retained_run.resolve()
+        selected = set(filter(None, (self.args.functions or '').split(',')))
+        manifest = []
+        for row in read(prior / 'direct/compiled.json.gz'):
+            if selected and row['function'] not in selected:
+                continue
+            item = {key: row[key] for key in ['id', 'function', 'version', 'module', 'source']}
+            if row.get('source_error'):
+                item['source_error'] = row['source_error']
+            else:
+                group = Path(row['source']).parents[1].name
+                source = prior / 'direct/frontend' / group / 'source.bc.gz'
+                if not source.exists():
+                    item['source_error'] = 'retained configured translation unit is unavailable'
+                item['source'] = str(source)
+                if row.get('source_c'):item['source_c'] = row['source_c']
+            manifest.append(item)
+        packed(self.out / 'manifest.json.gz', manifest)
+        if getattr(self.args, 'runtime_toolkit', None):
+            kit = read(self.args.runtime_toolkit)
+            packed(self.out / 'borrowed-toolkit.json.gz', kit)
+        else:
+            kit = build(self.work / 'framework', self.out / 'framework',
+                        Path(self.config['compiler_tools']).resolve(), self.args.jobs,
+                        selected_tools=['compiled-imports'])
+        argv = [sys.executable, Path(kit['source']) / 'tools/rt.py', 'source',
+            '--manifest', self.out / 'manifest.json.gz', '--extract-source-ir', '--component-closure',
+            '--compiler-tools', self.config['compiler_tools'], '--runtime-tools', kit['tools'],
+            '--btf', self.build / 'vmlinux', '--image', self.build / 'arch/x86/boot/bzImage',
+            '--native-set', self.source / 'include/linux/ebpfos_native_set.def',
+            '--work', self.work / 'closure', '--out', self.out / 'closure', '--jobs', self.args.jobs,
+            '--compile-mode', 'auto', '--through', 'verify']
+        self.command('closure-pipeline', argv, timeout=12 * 3600, check=False)
+        path = self.out / 'closure/verified.json.gz'
+        if not path.exists():raise RuntimeError('callee replay incomplete; raw failures retained')
+        results = read(path)
+        if len(results) != len(manifest):raise RuntimeError('callee replay result count incomplete')
+        return self.report_callees(results)
+
+    def report_callees(self, results):
+        table = list(csv.DictReader((self.args.config.parent / 'results.csv').open()))
+        by_commit = {}
+        for row in results:by_commit.setdefault(row['version'], []).append(row)
+        for row in table:
+            versions = by_commit.get(row['commit'], [])
+            counts = dict(tested=len(versions), loadable=0, direct_admitted=0, checked_admitted=0,
+                          verifier_attempted=0)
+            errors = {}
+            for version in versions:
+                final = version.get('verdict', {})
+                direct = version.get('direct_verdict', final)
+                counts['loadable'] += bool(version.get('ready'))
+                counts['direct_admitted'] += bool(direct.get('admitted'))
+                counts['checked_admitted'] += bool(version.get('checked_retry') and final.get('admitted'))
+                counts['verifier_attempted'] += bool(direct.get('stock_verifier_attempted'))
+                if not final.get('admitted'):
+                    cause = final.get('verifier_class') or version.get('stage') or 'incomplete'
+                    errors[cause] = errors.get(cause, 0) + 1
+            row.update(**{'callee_closure_' + key: value for key, value in counts.items()},
+                       callee_closure_errors=json.dumps(errors, separators=(',', ':')),
+                       callee_closure_raw=str(self.out))
+        with (self.args.report / 'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(table[0]), lineterminator='\n')
+            writer.writeheader();writer.writerows(table)
+        admitted = sum(bool(row.get('verdict', {}).get('admitted')) for row in results)
+        replayed = sum(row['patch_application'] != 'refused' for row in table)
+        native = sum(int(row['native_compiled']) for row in table)
+        independent = sum(int(row['compiled']) for row in table)
+        independent_admitted = sum(int(row['direct_admitted']) for row in table)
+        checked_added = sum(int(row['checks_admitted']) for row in table)
+        attempted = sum(bool(row.get('direct_verdict', row.get('verdict', {})).get('stock_verifier_attempted')) for row in results)
+        externs = sum(row.get('verdict', {}).get('verifier_class') == 'unresolved_symbol' for row in results)
+        (self.args.report / 'analysis.md').write_text(
+            f"The {len(table)}-fix study retains {replayed} exact patch replays and {len(table)-replayed} porting refusals; "
+            f"{native} native-source compilations yielded {independent} independent BPF emissions, "
+            f"{independent_admitted} direct admissions and {checked_added} checked gains. "
+            f"The retained-source replay includes real configured-TU callees for {len(results)} instances: "
+            f"{sum(bool(row.get('ready')) for row in results)} final loadable graphs, "
+            f"{externs} extern-binding stops, {attempted} verifier attempts and {admitted} admissions. "
+            "Cross-file imports remain open; graph compilation refusals are separate from own-body failures. "
+            "Compiler binaries, BTF, image and limits are unchanged "
+            "(inherited subprogram cap 2,048; upstream 256 unmeasured). "
+            "Only changed roots receive checks after actual verifier refusal. This is a diagnostic graph arm, with no native-call cost claim. "
+            "Earlier source-effects checks accept zero; source effects and selected-process deployment are not remeasured. "
+            "Header/inlining effects and four unmatched applied patches remain open. "
+            f"Raw `{self.out.relative_to(ROOT)}/` and `results/wk-change-study-20261024/`; [CSV](results.csv).\n")
+        packed(self.out / 'completed.json.gz', dict(functions=len(results), admitted=admitted))
 
     def report(self, frontends, direct, checked):
         direct = {str(r['id']): r for r in direct}
@@ -432,6 +530,9 @@ def main():
     for name in ['work', 'out', 'report']:parser.add_argument('--' + name, type=Path)
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--rediscover', action='store_true', help='repeat pinned intake without using saved selection metadata')
+    parser.add_argument('--retained-run', type=Path, help='replay retained configured TUs with real source callees')
+    parser.add_argument('--functions', help='optional comma-separated diagnostic subset of retained changed functions')
+    parser.add_argument('--runtime-toolkit', type=Path, help='borrow a retained shared entry-tools receipt for a callee replay')
     parser.add_argument('--through', choices=['discover', 'frontend', 'verify'], default='verify')
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')

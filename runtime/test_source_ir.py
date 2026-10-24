@@ -1,6 +1,8 @@
 """Translation-unit intake retains raw inputs and refuses incomplete extraction."""
 import gzip
+import os
 from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 import tempfile
 import unittest
@@ -10,6 +12,33 @@ from runtime.source_ir import extract_sources
 
 
 class SourceIRTests(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get('EBPFOS_TEST_SOURCE_UNITS'), 'needs the existing source extractor')
+    def test_retained_tu_keeps_real_callee_in_component_and_provider(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'source.c'
+            source.write_text('__attribute__((noinline)) int leaf(int x) { return x + 3; }\n'
+                              'int root(int x) { return leaf(x); }\n')
+            unit = root / 'source.bc'
+            subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-Xclang', '-disable-llvm-passes',
+                            '-emit-llvm', '-c', source, '-o', unit], capture_output=True, check=True)
+            retained = root / 'source.bc.gz'
+            retained.write_bytes(gzip.compress(unit.read_bytes()))
+            native = root / 'native.def'
+            native.write_text('')
+            args = SimpleNamespace(work=root / 'work', out=root / 'out',
+                compiler_tools=Path(os.environ['EBPFOS_TEST_SOURCE_UNITS']).parent,
+                native_set=native, btf=Path(os.environ['EBPFOS_TEST_SOURCE_BTF']), component_closure=True)
+            row, = extract_sources(args, [dict(id=1, function='root', source=str(retained))])
+            self.assertNotIn('source_error', row, row)
+            self.assertTrue(row['component_closure'])
+            for path in [row['source'], row['source_provider']]:
+                names = subprocess.check_output(['llvm-nm-18', '--defined-only', path], text=True)
+                self.assertIn(' root', names)
+                self.assertIn(' leaf', names)
+                code = subprocess.check_output(['llvm-dis-18', path, '-o', '-'], text=True)
+                self.assertIn('i32 3', code)
+
     def run_case(self, *, compressed=False, rc=0, missing=False, emitted=True):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

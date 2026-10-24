@@ -1,5 +1,7 @@
 # Whole closures hid local compiler progress
 
+The [October24 stable-change replay](../../experiments/wk-change-study/analysis.md) keeps independent-body emission (75) separate from 58 loadable graphs with real configured-TU callees. Extern-binding stops fall 71→53, but 17 expanded graphs now refuse compilation and only one additional graph reaches the verifier, where entry typing refuses it. This is no admission gain. Retained-IR intake must use the same source closure and ABI linker as C intake; a real caller/callee extraction control catches missing bodies without supplying stubs.
+
 The [October19 four-loss refresh](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) supplies a concrete scoped-input trap: function/module columns pass the original selector, but later source ownership requires unit and raises KeyError only after global preparation. The common selector now rejects missing or empty source-unit columns before building tools; six scope controls pass. The failed global-preparation attempt is retained, and the retry uses actual committed ownership rows and the same compiler/image inputs. This host schema failure counts as neither a body compilation failure nor a verifier refusal.
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
