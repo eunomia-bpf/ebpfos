@@ -1,0 +1,82 @@
+metric,value,unit,arm,calls_per_open,round,global_ns,private_ns,delta_ns,ratio,scope
+cycle_pair,12958.916015625,ns/file,before,1,0,571.41796875,13530.333984375,12958.916015625,23.678523820266197,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5578.982421875,ns/file,before,1,1,568.56640625,6147.548828125,5578.982421875,10.81236731637273,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5740.17578125,ns/file,before,1,2,540.98828125,6281.1640625,5740.17578125,11.610536272591395,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5175.10546875,ns/file,before,1,3,589.50390625,5764.609375,5175.10546875,9.778746695115728,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5603.43359375,ns/file,before,1,4,557.53125,6160.96484375,5603.43359375,11.050438596491228,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5689.783203125,ns/file,before,1,5,551.5546875,6241.337890625,5689.783203125,11.31590036686072,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5878.2265625,ns/file,before,1,6,560.8125,6439.0390625,5878.2265625,11.481625431851109,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5696.81640625,ns/file,before,1,7,531.689453125,6228.505859375,5696.81640625,11.714555973918634,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_median,5693.2998046875,ns/file,before,1,,559.171875,6234.921875,5693.2998046875,11.398762899355916,eight counterbalanced pairs; ratio is median paired ratio
+paired_ratio_min,9.778746695115728,ratio,before,1,,,,,,
+paired_ratio_max,23.678523820266197,ratio,before,1,,,,,,
+cycle_pair,12531.603515625,ns/file,before,16,0,2112.69921875,14644.302734375,12531.603515625,6.93156063315035,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5657.400390625,ns/file,before,16,1,1441.826171875,7099.2265625,5657.400390625,4.923774239212154,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5246.884765625,ns/file,before,16,2,1421.318359375,6668.203125,5246.884765625,4.69156194389287,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5414.7578125,ns/file,before,16,3,2009.162109375,7423.919921875,5414.7578125,3.6950328135465362,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5965.98046875,ns/file,before,16,4,1422.587890625,7388.568359375,5965.98046875,5.193751759076837,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5831.056640625,ns/file,before,16,5,1430.615234375,7261.671875,5831.056640625,5.075908392777911,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5648.240234375,ns/file,before,16,6,1423.701171875,7071.94140625,5648.240234375,4.967293380068182,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5672.146484375,ns/file,before,16,7,1446.650390625,7118.796875,5672.146484375,4.920882696422906,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_median,5664.7734375,ns/file,before,16,,1436.220703125,7190.234375,5664.7734375,4.9455338096401675,eight counterbalanced pairs; ratio is median paired ratio
+paired_ratio_min,3.6950328135465362,ratio,before,16,,,,,,
+paired_ratio_max,6.93156063315035,ratio,before,16,,,,,,
+cycle_pair,4385.67578125,ns/file,before,256,0,17398.40234375,21784.078125,4385.67578125,1.2520734774722266,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,7072.546875,ns/file,before,256,1,15508.8515625,22581.3984375,7072.546875,1.4560329207161435,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,4436.6328125,ns/file,before,256,2,16499.849609375,20936.482421875,4436.6328125,1.2688892879350344,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,26856.037109375,ns/file,before,256,3,17013.27734375,43869.314453125,26856.037109375,2.578534021796855,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5950.31640625,ns/file,before,256,4,16582.3515625,22532.66796875,5950.31640625,1.3588342934247206,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,6082.52734375,ns/file,before,256,5,16772.197265625,22854.724609375,6082.52734375,1.3626553663434593,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5458.470703125,ns/file,before,256,6,16876.28125,22334.751953125,5458.470703125,1.3234403730457502,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,5897.85546875,ns/file,before,256,7,16793.662109375,22691.517578125,5897.85546875,1.351195315848206,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_median,5924.0859375,ns/file,before,256,,16782.9296875,22557.033203125,5924.0859375,1.3550148046364634,eight counterbalanced pairs; ratio is median paired ratio
+paired_ratio_min,1.2520734774722266,ratio,before,256,,,,,,
+paired_ratio_max,2.578534021796855,ratio,before,256,,,,,,
+priced_opens,270336,files,before,,,,,,,
+priced_lseek_calls,24600576,calls,before,,,,,,,
+held_and_restored_calls,10100000,calls,before,,,,,,,separate unchanged lifetime workload; not included in cycle prices
+cycle_pair,107.6953125,ns/file,after,1,0,572.568359375,680.263671875,107.6953125,1.1880916238849755,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,95.919921875,ns/file,after,1,1,572.99609375,668.916015625,95.919921875,1.1674006558181707,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,108.517578125,ns/file,after,1,2,570.869140625,679.38671875,108.517578125,1.1900918623945806,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,77.365234375,ns/file,after,1,3,587.685546875,665.05078125,77.365234375,1.131643928945313,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,119.259765625,ns/file,after,1,4,634.189453125,753.44921875,119.259765625,1.188050692166736,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,120.744140625,ns/file,after,1,5,586.650390625,707.39453125,120.744140625,1.2058195861701597,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,124.513671875,ns/file,after,1,6,581.318359375,705.83203125,124.513671875,1.2141918793152686,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,108.5546875,ns/file,after,1,7,572.587890625,681.142578125,108.5546875,1.1895860692783926,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_median,108.5361328125,ns/file,after,1,,577.1572265625,680.703125,108.5361328125,1.188838846581684,eight counterbalanced pairs; ratio is median paired ratio
+paired_ratio_min,1.131643928945313,ratio,after,1,,,,,,
+paired_ratio_max,1.2141918793152686,ratio,after,1,,,,,,
+cycle_pair,107.3671875,ns/file,after,16,0,1441.173828125,1548.541015625,107.3671875,1.0744998177212857,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,80.158203125,ns/file,after,16,1,1462.50390625,1542.662109375,80.158203125,1.0548088813865348,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,103.712890625,ns/file,after,16,2,1458.1875,1561.900390625,103.712890625,1.0711245231666024,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,88.263671875,ns/file,after,16,3,1462.484375,1550.748046875,88.263671875,1.060351873417451,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,13.630859375,ns/file,after,16,4,1535.201171875,1548.83203125,13.630859375,1.0088788750456412,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,114.611328125,ns/file,after,16,5,1454.61328125,1569.224609375,114.611328125,1.0787916139652667,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,132.248046875,ns/file,after,16,6,1451.87890625,1584.126953125,132.248046875,1.0910875185979374,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,200.43359375,ns/file,after,16,7,1469.4375,1669.87109375,200.43359375,1.1364015779847731,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_median,105.5400390625,ns/file,after,16,,1460.3359375,1556.32421875,105.5400390625,1.0728121704439442,eight counterbalanced pairs; ratio is median paired ratio
+paired_ratio_min,1.0088788750456412,ratio,after,16,,,,,,
+paired_ratio_max,1.1364015779847731,ratio,after,16,,,,,,
+cycle_pair,23.810546875,ns/file,after,256,0,15377.470703125,15401.28125,23.810546875,1.0015484046326397,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,17.4609375,ns/file,after,256,1,15409.58203125,15427.04296875,17.4609375,1.0011331220707083,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,6.58203125,ns/file,after,256,2,15447.669921875,15454.251953125,6.58203125,1.0004260856998686,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,-834.85546875,ns/file,after,256,3,16763.783203125,15928.927734375,-834.85546875,0.9501988627129005,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,135.6640625,ns/file,after,256,4,15357.86328125,15493.52734375,135.6640625,1.008833524561039,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,101.7578125,ns/file,after,256,5,15442.728515625,15544.486328125,101.7578125,1.0065893674422264,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,124.58984375,ns/file,after,256,6,15357.19921875,15481.7890625,124.58984375,1.008112797260446,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_pair,142.994140625,ns/file,after,256,7,15400.712890625,15543.70703125,142.994140625,1.0092849039937655,median of all 11 samples; complete open/lseek/close cycle; private source identical
+cycle_median,62.7841796875,ns/file,after,256,,15405.1474609375,15487.658203125,62.7841796875,1.004068886037433,eight counterbalanced pairs; ratio is median paired ratio
+paired_ratio_min,0.9501988627129005,ratio,after,256,,,,,,
+paired_ratio_max,1.0092849039937655,ratio,after,256,,,,,,
+priced_opens,270336,files,after,,,,,,,
+priced_lseek_calls,24600576,calls,after,,,,,,,
+held_and_restored_calls,10100000,calls,after,,,,,,,separate unchanged lifetime workload; not included in cycle prices
+private_cycle_before_over_after,9.15953173419029,ratio,,1,,,,,,"separate KVM boots; complete cycles, not isolated entry or call overhead"
+private_cycle_before_over_after,4.620010591864344,ratio,,16,,,,,,"separate KVM boots; complete cycles, not isolated entry or call overhead"
+private_cycle_before_over_after,1.4564521574070886,ratio,,256,,,,,,"separate KVM boots; complete cycles, not isolated entry or call overhead"
+real_zero_fix_unresolved_classes,8,classes,before,,,,,,,fresh source derivation; shared effects tool; no binding or execution credit
+real_zero_fix_unresolved_classes,8,classes,fixed,,,,,,,fresh source derivation; shared effects tool; no binding or execution credit
+real_zero_fix_binding_allowed,0,bindings,,,,,,,,source-effects refusal retained; no bypass for the demonstrated upstream correctness benefit
+verified_regression_calls,8800022,calls,,,,,,,,fresh KVM on optimized image; two private verified versions and native global update
+verified_regression_supervisor_revocations,0,calls,,,,,,,,file guard revokes in call; healthy peer and global update survive
+resolved_native_address_storage,8,bytes/function,,,,,,,,"one x86_64 native entry address per immutable view member; logical storage, not a slab measurement"

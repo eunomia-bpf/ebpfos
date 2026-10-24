@@ -1,0 +1,19 @@
+{
+  "before": "python3 tools/rt.py check-native-objects --open-costs --rounds 8 --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image ORIGINAL --libbpf LIBBPF --effects-reader READER --work WORK --out OUT",
+  "after": "python3 tools/rt.py object-link --mode native-comparison --plan WORK/session.json --image OPTIMIZED (same module and workload files)",
+  "kernel_before": "6aa9c6b585c978e4110d4b7b2010947a51b036a7",
+  "kernel_after": "5fa287b1f42bc998fbcc11ccb0652ce59f07dfce",
+  "raw": "results/rt-file-open-costs-20261024-01",
+  "zero_source_preflight": "results/rt-zero-effects-20261024-01; WK retained before/fixed C units; frozen shared U working-tree reader",
+  "report": "python3 -m runtime.measurement RAW/native RAW/optimized ZERO_RAW RAW/mixed results/rt-file-direct-fault-20261024-01 --kind file-open-costs --out OUT",
+  "calls_per_open": [
+    1,
+    16,
+    256
+  ],
+  "opens_per_sample": 512,
+  "samples_per_phase": 11,
+  "rounds": 8,
+  "scratch_cap_gib": 40,
+  "scope": "short-lived sequential file cycles; 1 native address per view member; no per-call selection change"
+}

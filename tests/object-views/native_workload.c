@@ -29,6 +29,26 @@ int main(int argc,char **argv)
    if(error!=-EWOULDBLOCK)return 4;usleep(1000);
   }return 5;
  }
+ if(!strcmp(argv[1],"open-cost")){
+  if(argc!=4)return 13;
+  unsigned calls=strtoul(argv[2],NULL,10),opens=strtoul(argv[3],NULL,10);
+  if(!calls||calls>4096||!opens||opens>4096)return 14;
+  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(1,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 8;
+  puts("sample,opens,calls_per_open,begin_ns,end_ns,errors");
+  // Keep the process selection through all opens. Each resulting file
+  // resolves operations once; lseek performs ordinary object dispatch.
+  for(unsigned sample=0;sample<11;++sample){
+   unsigned errors=0;uint64_t begin=now();
+   for(unsigned object=0;object<opens;++object){
+    int fd=open("/dev/zero",O_RDONLY);if(fd<0)return 15;
+    for(unsigned i=0;i<calls;++i)errors+=lseek(fd,0,SEEK_SET)!=0;
+    errors+=close(fd)!=0;
+   }
+   uint64_t end=now();printf("%u,%u,%u,%llu,%llu,%u\n",sample,opens,calls,(unsigned long long)begin,(unsigned long long)end,errors);
+   if(errors)return 11;
+  }
+  return rt_object_view_select(RT_OBJECT_MANAGER_PATH,-1)?7:0;
+ }
  int hold=!strcmp(argv[1],"hold");long expected=hold?7:strtol(argv[1],NULL,10);
  int fd=open("/dev/zero",O_RDONLY);if(fd<0)return 6;
  if(rt_object_view_select(RT_OBJECT_MANAGER_PATH,-1))return 7;

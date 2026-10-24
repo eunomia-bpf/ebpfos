@@ -11,6 +11,7 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--pahole',default='pahole');p.add_argument('--rounds',type=int,default=10)
  p.add_argument('--source-retirement',action='store_true',help='reload native code after its old source contracts retire')
+ p.add_argument('--open-costs',action='store_true',help='compare open/close plus 1, 16 or 256 calls per file using identical global/private source')
  p.add_argument('--effects-reader',type=Path,help='retained shared U source-effects executable')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def run(label,argv,cwd=None):
@@ -46,10 +47,12 @@ def main():
   commands.append(dict(op='prepare',name=name,module='rt_file_versions',bindings=[dict(function='null_lseek',replacement=target,source_function='null_lseek',source=str(effects[index if name!='abi' else 0]))],expect_errno=-91 if name in ['write','abi'] else 0))
  commands.append(dict(op='spawn',id='held',view='seven',argv=['/native-workload','hold'],stdout='/output/held.csv',ready=True))
  for round_id in range(a.rounds):
-  for label in (['global','same'] if round_id%2==0 else ['same','global']):
-   command=dict(op='exec',argv=['/native-workload','0'],stdout='/output/'+label+'-'+str(round_id)+'.csv')
-   if label=='same':command['view']='same'
-   commands.append(command)
+  for calls in ([1,16,256] if a.open_costs else [None]):
+   for label in (['global','same'] if round_id%2==0 else ['same','global']):
+    tag=('open-'+str(calls)+'-' if a.open_costs else '')+label+'-'+str(round_id)
+    command=dict(op='exec',argv=['/native-workload','open-cost',str(calls),'512'] if a.open_costs else ['/native-workload','0'],stdout='/output/'+tag+'.csv')
+    if label=='same':command['view']='same'
+    commands.append(command)
  commands += [dict(op='close_view',name='same'),dict(op='close_view',name='seven')]
  if a.source_retirement:commands.append(dict(op='status',name='seven'))
  commands += [dict(op='exec',argv=['/native-workload','pinned'],stdout='/output/pinned.csv'),dict(op='exec',argv=['/native-workload','release']),dict(op='join',id='held'),dict(op='exec',argv=['/native-workload','unload'],stdout='/output/unload.csv'),dict(op='exec',argv=['/native-workload','0'],stdout='/output/after.csv')]

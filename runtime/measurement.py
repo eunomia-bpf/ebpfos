@@ -437,6 +437,59 @@ def report_object_retirement(raw,out,regression=None):
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
 
+def report_file_open_costs(before,after,effects,mixed,prior,out):
+ """Price complete file cycles; retain all counterbalanced round medians."""
+ records=[];summaries={}
+ def add(metric,value,unit,**details):records.append(dict(metric=metric,value=value,unit=unit,**details))
+ for arm,raw in [('before',before),('after',after)]:
+  run=raw/'run' if (raw/'run').exists() else raw
+  admission=report_object_link(run,out)
+  assert admission['mode']=='native-comparison' and admission['native_publications']==2 and admission['refused_batches']==2
+  boot=run/'object-link'
+  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  offered={r['name']:r for r in replies if r['op']=='prepare'}
+  assert offered['same']['reason']=='shared_state_effects_equal' and offered['write']['reason']=='source_effects_differ'
+  assert rows(boot/'pinned.csv.gz')[0]['module_error']=='-11' and rows(boot/'unload.csv.gz')[0]['module_error']=='0'
+  source=json.loads(gzip.decompress((run/'source-effect-0.json.gz').read_bytes()));assert source['complete']
+  plan=[json.loads(line) for line in gzip.decompress((run/'prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  commands=[c for c in plan if c.get('argv',[None,None])[1:2]==['open-cost']]
+  assert len(commands)==48
+  order=[('open-'+str(calls)+'-'+label+'-'+str(round)+'.csv',label=='same') for round in range(8) for calls in [1,16,256] for label in (['global','same'] if round%2==0 else ['same','global'])]
+  assert [(Path(c['stdout']).name,c.get('view')=='same') for c in commands]==order
+  total_opens=total_calls=0
+  for calls in [1,16,256]:
+   pairs=[]
+   for round in range(8):
+    prices=[]
+    for label in ['global','same']:
+     samples=rows(boot/('open-'+str(calls)+'-'+label+'-'+str(round)+'.csv.gz'))
+     assert len(samples)==11 and all(int(r['sample'])==i and r['opens']=='512' and int(r['calls_per_open'])==calls and r['errors']=='0' and int(r['end_ns'])>int(r['begin_ns']) for i,r in enumerate(samples))
+     total_opens+=sum(int(r['opens']) for r in samples);total_calls+=sum(int(r['opens'])*calls for r in samples)
+     prices.append(statistics.median((int(r['end_ns'])-int(r['begin_ns']))/int(r['opens']) for r in samples))
+    pair=dict(global_ns=prices[0],private_ns=prices[1],delta_ns=prices[1]-prices[0],ratio=prices[1]/prices[0]);pairs.append(pair)
+    add('cycle_pair',pair['delta_ns'],'ns/file',arm=arm,calls_per_open=calls,round=round,**pair,scope='median of all 11 samples; complete open/lseek/close cycle; private source identical')
+   medians={key:statistics.median(r[key] for r in pairs) for key in pairs[0]};summaries[arm,calls]=medians
+   add('cycle_median',medians['delta_ns'],'ns/file',arm=arm,calls_per_open=calls,**medians,scope='eight counterbalanced pairs; ratio is median paired ratio')
+   add('paired_ratio_min',min(r['ratio'] for r in pairs),'ratio',arm=arm,calls_per_open=calls)
+   add('paired_ratio_max',max(r['ratio'] for r in pairs),'ratio',arm=arm,calls_per_open=calls)
+  add('priced_opens',total_opens,'files',arm=arm);add('priced_lseek_calls',total_calls,'calls',arm=arm)
+  for name,count,expected in [('held',80,7),('after',21,0)]:
+   values=rows(boot/(name+'.csv.gz'));assert len(values)==count and all(r['version']==str(expected) and r['errors']=='0' and r['calls']=='100000' for r in values)
+  add('held_and_restored_calls',10100000,'calls',arm=arm,scope='separate unchanged lifetime workload; not included in cycle prices')
+ for calls in [1,16,256]:
+  add('private_cycle_before_over_after',summaries['before',calls]['private_ns']/summaries['after',calls]['private_ns'],'ratio',calls_per_open=calls,scope='separate KVM boots; complete cycles, not isolated entry or call overhead')
+ for name in ['before','fixed']:
+  value=json.loads(gzip.decompress((effects/(name+'-effects.json.gz')).read_bytes()));assert not value['complete']
+  add('real_zero_fix_unresolved_classes',len(value['unresolved']),'classes',arm=name,scope='fresh source derivation; shared effects tool; no binding or execution credit')
+ verdict=json.loads(gzip.decompress((effects/'comparison.json.gz').read_bytes()));assert not verdict['allowed'] and verdict['reason']=='unresolved_source_effects'
+ add('real_zero_fix_binding_allowed',0,'bindings',scope='source-effects refusal retained; no bypass for the demonstrated upstream correctness benefit')
+ regression=report_mixed_file_rollback(mixed,prior,mixed.parent/'mixed-measurement')
+ add('verified_regression_calls',regression['file_calls'],'calls',scope='fresh KVM on optimized image; two private verified versions and native global update')
+ add('verified_regression_supervisor_revocations',regression['supervisor_revocations'],'calls',scope='file guard revokes in call; healthy peer and global update survive')
+ add('resolved_native_address_storage',8,'bytes/function',scope='one x86_64 native entry address per immutable view member; logical storage, not a slab measurement')
+ table(out,'results',records,['metric','value','unit','arm','calls_per_open','round','global_ns','private_ns','delta_ns','ratio','scope'])
+ return dict(priced_opens_per_boot=270336,priced_lseek_calls_per_boot=24600576,private_cycle_speedups={str(c):summaries['before',c]['private_ns']/summaries['after',c]['private_ns'] for c in [1,16,256]},real_fix_allowed=False)
+
 def report_native_objects(raw,out,verified=None,journal=None):
  """Read native module bindings, real file calls, ownership and paired prices."""
  admission=report_object_link(raw/'run',out)
@@ -1204,7 +1257,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='file-open-costs':
+  if len(a.raw)!=5:p.error('file-open-costs requires original/optimized KVM sessions, zero-fix source preflight, verified regression and retained direct-rejection root')
+  print(json.dumps(report_file_open_costs(*a.raw,a.out)));return
  if a.kind=='shared-sources':
   if len(a.raw)!=3:p.error('shared-sources requires cross-controller KVM root, registry controls and retained direct-rejection root')
   print(json.dumps(report_shared_sources(*a.raw,a.out)));return
