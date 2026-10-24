@@ -60,7 +60,22 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
   if (!address || address->getNumIndices() < 2) return std::nullopt;
   auto *global = dyn_cast<GlobalVariable>(address->getPointerOperand());
   auto *stack = local ? dyn_cast<AllocaInst>(address->getPointerOperand()) : nullptr;
-  auto *array = stack ? dyn_cast<ArrayType>(stack->getAllocatedType()) :
+  Type *stackType = stack ? stack->getAllocatedType() : nullptr;
+  // A source array may be the sole field of one or more private records.
+  // Unwrap only zero-offset fields that cover the entire allocation, so a
+  // non-inbounds index cannot select a neighboring field or padding byte.
+  for (unsigned depth = 0; stackType && depth < 16; ++depth) {
+    auto *record = dyn_cast<StructType>(stackType);
+    if (!record || record->isOpaque() || record->getNumElements() != 1) break;
+    Type *field = record->getElementType(0);
+    auto outerSize = layout.getTypeAllocSize(record);
+    auto innerSize = layout.getTypeAllocSize(field);
+    if (outerSize.isScalable() || innerSize.isScalable() ||
+        outerSize != innerSize || layout.getStructLayout(record)->getElementOffset(0))
+      break;
+    stackType = field;
+  }
+  auto *array = stack ? dyn_cast_or_null<ArrayType>(stackType) :
       !local && global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
   auto *first = dyn_cast<ConstantInt>(address->getOperand(1));
   Value *index = address->getOperand(2);

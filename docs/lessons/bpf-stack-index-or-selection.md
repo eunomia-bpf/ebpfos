@@ -1,6 +1,6 @@
 # LLVM instruction selection introduced prohibited pointer OR
 
-A numerically equivalent address calculation can use a pointer operation the stock verifier forbids. A baseline that already fails for that reason cannot identify the effect of a newly added atomic.
+A numerically equivalent address calculation can use a pointer operation the stock verifier forbids. A baseline that already fails for that reason cannot identify the effect of a newly added atomic. The [complete-array follow-up](../../experiments/p-asm-files/stack-aggregate-reads-20261021/analysis.md) extends constant-address selected loads through zero-offset single-field wrappers only when every wrapper covers the complete allocation; neighboring fields, padding, effects and partial views remain excluded.
 
 ## What happened
 

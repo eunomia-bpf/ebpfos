@@ -8,6 +8,7 @@
 #include "parameter_debug.h"
 #include "typed_memory_writers.h"
 #include "../idioms/local_suffix_sets.h"
+#include "../idioms/finite_global_loads.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "../indirect_calls/ready.h"
@@ -22,6 +23,12 @@ inline bool finalizeSubprograms(llvm::Module &module) {
   ebpfos::requireResolvedCalls(module);
   bool changed = Triple(module.getTargetTriple()).isBPF() &&
       ebpfos::canonicalizeLocalSuffixSets(module) != 0;
+  if (Triple(module.getTargetTriple()).isBPF())
+    for (Function &function : module)
+      if (unsigned reads = ebpfos::lowerFiniteStackLoads(function)) {
+        errs() << "finite_stack_reads " << function.getName() << " reads=" << reads << '\n';
+        changed = true;
+      }
   changed |= inlineTypedMemoryWriters(module) != 0;
   changed |= ebpfos::finalizeNativeImportNames(module);
   for (Function &function : module) {
