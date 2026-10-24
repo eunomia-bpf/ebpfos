@@ -48,6 +48,8 @@ The [scheduler-source file regression/CSV](../../experiments/rt-linking/schedule
 
 ## Notice it early
 
+The [V private-import run/CSV](../../experiments/v-linking/private-native-imports-20261024/analysis.md) exports an unchanged private helper with a source GNU alias before optimization, then imports that original kernel function rather than copying its private storage. Regenerating exports requires stock modpost's configured flags, including `-M` for CONFIG_MODULES: omitting it returned success with an empty export table. Exporting the local symbol itself instead failed modpost; the public alias succeeds, preserves all 4,447 prior exports and adds one. LLVM can materialize only the public alias name, so reserve and check its actual prepared C ABI. Raw failed builds remain with the successful KVM run; no verifier or kernel source change follows.
+
 Notice this before launching a guest: complete the actual module link and
 inspect the emitted relocation's availability in the configured image's
 export table. A usable target address and a matching compiler version do not

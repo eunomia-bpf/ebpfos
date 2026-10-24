@@ -58,6 +58,7 @@ def main():
  p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
+ p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
  p.add_argument('--entry-units',type=Path,help='Computed source units; expand --entry-functions into every containing native entry before reservation')
  p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
@@ -75,6 +76,11 @@ def main():
   write(o/'entry-unit-request.json.gz',entry_plan)
   a.entry_functions=w/'entry-unit-functions'
   a.entry_functions.write_text(''.join(name+'\n' for name in entry_plan['symbols']))
+ if a.native_import_functions:
+  names=set(a.entry_functions.read_text().split()) if a.entry_functions else set()
+  names.update(a.native_import_functions.read_text().split())
+  a.entry_functions=w/'native-import-entry-functions'
+  a.entry_functions.write_text(''.join(name+'\n' for name in sorted(names)))
  archive=a.archive.resolve() if a.archive else base/'vmlinux.a'
  members=subprocess.check_output(['llvm-ar-18','t',archive],text=True).splitlines()
  missing=[s for s in members if not Path(s).is_file()]
@@ -157,6 +163,12 @@ def main():
   with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(source,filter='data')
   round_number+=1
  (o/'native-dependencies.json.gz').write_bytes(gzip.compress(json.dumps(dict(changed_headers=sorted(changed),objects=dependencies),indent=2).encode()))
+ if a.native_import_functions:
+  from runtime.native_imports import prepare_sources
+  import_manifest=prepare_sources(a.native_import_functions,entry_rows,base,source,w/'native-imports',o,
+      ROOT/'tools/componentizer/native_set/native_imports.cpp',run)
+  imported={row['function']:row['alias'] for row in json.loads(import_manifest.read_text())['imports']}
+  entry_rows=[dict(row,function=imported.get(row['function'],row['function'])) for row in entry_rows]
  # The linker regenerates these two objects using the selected declarations.
  # Do not replace them again with objects compiled against the source default.
  objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
@@ -221,6 +233,7 @@ def main():
  args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',link_archive,'--initcall-archive',order_archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]
  for replacement in replacements:args+=['--replacement',replacement]
  for extra in extras:args+=['--extra-object',extra]
+ if a.native_import_functions:args+=['--refresh-exports']
  # Resume the metadata-only stage from its already linked, retained ELF.
  retained=o/'relink.log.gz'
  previous=json.loads(gzip.decompress(retained.read_bytes()).split(b'\n',1)[0]) if a.resume and a.table_entry_ir and retained.exists() else {}

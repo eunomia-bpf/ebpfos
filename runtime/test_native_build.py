@@ -20,12 +20,12 @@ class NativeSource(unittest.TestCase):
     def run_command(self, *argv):
         return subprocess.run(list(map(str, argv)), capture_output=True)
 
-    def extract(self, source, root='entry', native=None):
+    def extract(self, source, root='entry', native=None, imports=None):
         (self.root/'input.c').write_text(source)
         (self.root/'roots').write_text(root+'\n')
         q = self.run_command('clang-18', '-O2', '-g', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'input.c', '-o', self.root/'source.bc')
         self.assertEqual(q.returncode, 0, q.stderr)
-        q = self.run_command(self.tool, 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []))
+        q = self.run_command(self.tool, 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []),*([imports] if imports else []))
         if q.returncode:
             return q, ''
         q = self.run_command('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
@@ -37,16 +37,61 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode, 0, q.stderr)
         return q, (self.root/'final.ll').read_text()
 
-    def native_reference(self, source):
+    def native_reference(self, source, roots='entry'):
         reserver=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
         if not reserver:self.skipTest('set RT_NATIVE_ENTRY_RESERVER to the compiled native image reservation tool')
         (self.root/'original.c').write_text(source)
-        (self.root/'roots').write_text('entry\n')
+        (self.root/'roots').write_text(roots+'\n')
         q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'original.c','-o',self.root/'original.bc')
         self.assertEqual(q.returncode,0,q.stderr)
         q=self.run_command(reserver,self.root/'original.bc',self.root/'roots',self.root/'native.bc')
         self.assertEqual(q.returncode,0,q.stderr)
         return self.root/'native.bc'
+
+    def import_fixture(self, alias=True, wrong=False):
+        source='static volatile int shared=7; static __attribute__((used,noinline)) int helper(int x){return shared+x;} void set_shared(int x){shared=x;} int entry(int x){return helper(x)*3;}'
+        if wrong:source+='static __attribute__((used)) int other(int x){return 99+x;}'
+        if alias:source+='extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("'+('other' if wrong else 'helper')+'")));'
+        native=self.native_reference(source,roots='helper')
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(function='helper',alias='__ebpfos_native_import_helper')])))
+        return source,native,imports
+
+    def test_native_import_uses_original_private_storage(self):
+        source,native,imports=self.import_fixture()
+        q,ir=self.extract(source.replace('helper(x)*3','helper(x)*3+1'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@shared',ir)
+        self.assertNotIn('define internal',ir)
+        self.assertIn('@__ebpfos_native_import_helper',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['native_imports_bound'],1)
+        (self.root/'main.c').write_text('int entry(int),version_0(int); void set_shared(int); int main(void){if(entry(2)!=27||version_0(2)!=28)return 1;set_shared(11);return entry(2)!=39||version_0(2)!=40;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_import_without_exported_alias_refuses(self):
+        source,native,imports=self.import_fixture(alias=False)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'native import needs',q.stderr)
+
+    def test_native_import_alias_cannot_bind_another_function(self):
+        source,native,imports=self.import_fixture(wrong=True)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'native import needs',q.stderr)
+
+    def test_native_import_does_not_allow_private_data_copies(self):
+        source,native,imports=self.import_fixture()
+        q,_=self.extract(source.replace('helper(x)*3','helper(x)*3+shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'private mutable storage',q.stderr)
+
+    def test_changed_function_cannot_be_imported(self):
+        source,native,imports=self.import_fixture()
+        q,_=self.extract(source,root='helper',native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'both changed and imported',q.stderr)
 
     def test_static_parameters_follow_the_prepared_native_source_abi(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'

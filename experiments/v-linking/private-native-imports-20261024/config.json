@@ -1,0 +1,30 @@
+{
+  "functions": [
+    "cppc_get_auto_act_window"
+  ],
+  "translation_unit": "drivers/acpi/cppc_acpi.c",
+  "before": "ret = cppc_get_reg_val(cpu, AUTO_ACT_WINDOW, &val);\n\tif (ret)\n\t\treturn ret;",
+  "after": "ret = cppc_get_reg_val(cpu, AUTO_ACT_WINDOW, &val);\n\tif (ret)\n\t\treturn ret - {value};",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "cppc",
+  "probe_source": "cppc_probe.c",
+  "workload_source": "cppc_workload.c",
+  "imports": [
+    "cppc_get_reg_val"
+  ],
+  "driver": "python3 tools/rt.py check-native-unit",
+  "raw": "results/v-private-imports-20261024",
+  "scope": "trusted native global comparison; QEMU has no CPC descriptors; imported original helper preserves private per-CPU data",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scratch_cap_bytes": 40000000000,
+  "linked_probe_symbols": {
+    "helper_address": "__ebpfos_native_import_cppc_get_reg_val"
+  }
+}

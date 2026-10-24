@@ -15,6 +15,7 @@ def main(arguments=None):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--csv', type=Path)
     p.add_argument('--native-ir',type=Path,help='Prepared native image IR for static source entry ABI checks')
+    p.add_argument('--native-imports',type=Path,help='Unchanged functions exported by this image')
     a = p.parse_args(arguments)
     config = json.loads(a.config.read_text())
     w, out = a.work.resolve(), a.out.resolve()
@@ -90,6 +91,11 @@ def main(arguments=None):
     if len(versions) < 5:
         raise ValueError('two initial and at least three appended source versions required')
     units = out/'units/units.json.gz'
+    extra_symbols=None
+    if a.native_imports:
+        from runtime.native_imports import extra_symbols as imported_symbols
+        extra_symbols=w/'imports.symvers'
+        imported_symbols(a.native_imports,a.image.resolve().parents[3]/'vmlinux.symvers',extra_symbols)
 
     def compile_versions(name, inputs, expected_failure=None):
         directory = w/name
@@ -101,6 +107,8 @@ def main(arguments=None):
             command += ['--recipe', recipe]
         if a.native_ir:
             command += ['--native-ir',a.native_ir.resolve()]
+        if a.native_imports:
+            command += ['--imports',a.native_imports.resolve(),'--extra-symbols',extra_symbols]
         for version in inputs:
             command += ['--version' if 'translation_units' in config else '--source', version]
         run('build-'+name, command, expected_failure)
@@ -119,8 +127,16 @@ def main(arguments=None):
     initial = compile_versions('rt_linux_unit', versions[:2])
     files = ['--file', 'unit-workload='+str(w/'unit-workload'),
              '--file', 'rt_unit_probe.ko='+str(probe/'rt_unit_probe.ko')]
+    if a.native_imports:
+        (w/'native-imports.tsv').write_text(''.join(row['function']+' '+row['alias']+'\n'
+            for row in json.loads(a.native_imports.read_text())['imports']))
+        files += ['--file','native-imports.tsv='+str(w/'native-imports.tsv')]
     if config.get('probe_symbols'):
         files += ['--file', 'probe-symbols='+str(w/'probe-symbols')]
+    elif config.get('linked_probe_symbols'):
+        (w/'linked-probe-symbols').write_text(''.join(parameter+' '+symbol+'\n'
+            for parameter,symbol in config['linked_probe_symbols'].items()))
+        files += ['--file','probe-symbols='+str(w/'linked-probe-symbols')]
     generations = []
     for index, version in enumerate(versions[2:], 3):
         name = 'rt_linux_unit_'+str(index)

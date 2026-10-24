@@ -7,6 +7,7 @@
 #include <llvm/IR/InlineAsm.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/JSON.h>
+#include <llvm/Support/MemoryBuffer.h>
 #include <llvm/Transforms/Utils/Cloning.h>
 #include "../plan/asm_object_assembler.h"
 #include <llvm/Object/ELFObjectFile.h>
@@ -31,12 +32,12 @@ static bool privateNoArgumentEntry(const Function &function) {
   ebpfos::native_set::NativeEntryConvention::sourceRegister(result,
    dyn_cast_or_null<DIType>(signature->getTypeArray()[0]));
 }
-static bool preparedSourceABI(const Function &source,Module *native) {
+static bool preparedSourceABI(const Function &source,Module *native,StringRef name={}) {
  if(!native)return false;
  Triple target(source.getParent()->getTargetTriple());
  if(target.getArch()!=Triple::x86_64||!target.isOSLinux()||source.getAddressSpace()||
     source.getParent()->getDataLayout().getPointerSizeInBits()!=64)return false;
- auto *original=native->getFunction(source.getName());
+ auto *original=native->getFunction(name.empty()?source.getName():name);
  if(!original||original->getCallingConv()!=CallingConv::C||
     original->getFunctionType()!=source.getFunctionType()||
     !ebpfos::native_set::NativeEntryConvention::sourceSignature(*original))return false;
@@ -63,12 +64,12 @@ static bool preparedSourceABI(const Function &source,Module *native) {
  return true;
 }
 int main(int argc,char **argv) {
- if(argc!=7&&argc!=8){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT [PREPARED_NATIVE_IR]\n";return 2;}
+ if(argc<7||argc>9){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT [PREPARED_NATIVE_IR [IMPORTS_JSON]]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  auto fail=[](const Twine &message){errs()<<message<<"\n";return 1;};
  std::unique_ptr<Module> native;
- if(argc==8){native=parseIRFile(argv[7],diagnostic,context);if(!native){diagnostic.print(argv[0],errs());return 1;}}
+ if(argc>=8){native=parseIRFile(argv[7],diagnostic,context);if(!native){diagnostic.print(argv[0],errs());return 1;}}
  std::ifstream roots(argv[3]);std::string name;std::vector<std::string> source;
  while(roots>>name)source.push_back(name);
  if(source.empty())return fail("empty native source unit");
@@ -77,6 +78,38 @@ int main(int argc,char **argv) {
  bool partial=operation.ends_with("-part");
  bool prepare=operation=="prepare"||operation=="prepare-part";
  if(!prepare&&operation!="extract"&&operation!="extract-part")return fail("unknown native version operation");
+ unsigned importsBound=0;
+ if(prepare&&argc==9){
+  auto bytes=MemoryBuffer::getFile(argv[8]);if(!bytes)return fail("native imports cannot be read");
+  auto document=json::parse((*bytes)->getBuffer());if(!document)return fail(toString(document.takeError()));
+  auto *object=document->getAsObject();auto *imports=object?object->getArray("imports"):nullptr;
+  if(!imports)return fail("native imports need an imports array");
+  for(auto &item:*imports){
+   auto *row=item.getAsObject();auto name=row?row->getString("function"):std::nullopt;
+   auto alias=row?row->getString("alias"):std::nullopt;
+   if(!name||!alias||(*alias!=*name&&alias->str()!="__ebpfos_native_import_"+name->str()))return fail("invalid native import alias");
+   if(std::find(source.begin(),source.end(),name->str())!=source.end())return fail("function is both changed and imported");
+   auto *function=module->getFunction(*name);if(!function){if(partial)continue;return fail("missing native import source");}
+   auto *exported=native->getNamedAlias(*alias);
+   auto *bound=exported?ebpfos::native_set::nativeAliasTarget(*exported):native->getFunction(*alias);
+   auto *original=native->getFunction(*name);
+   bool matching=bound&&(original?bound==original:
+     bound->hasExternalLinkage()&&bound->getSubprogram()&&function->getSubprogram()&&
+     bound->getSubprogram()->getName()==function->getSubprogram()->getName());
+   if(!matching||function->getCallingConv()!=CallingConv::C||!preparedSourceABI(*function,native.get(),bound->getName()))
+    return fail("native import needs its preserved source C ABI: "+*name);
+   if(auto *existing=module->getNamedValue(*alias);existing&&existing!=function){
+    auto *sourceAlias=dyn_cast<GlobalAlias>(existing);
+    if(!sourceAlias||ebpfos::native_set::nativeAliasTarget(*sourceAlias)!=function)return fail("native import source alias mismatch");
+    sourceAlias->replaceAllUsesWith(function);sourceAlias->eraseFromParent();
+   }
+   // The exported alias is the original kernel address, including its private
+   // storage. Remove the source body before optimization can copy it into the
+   // replacement. No new call wrapper or mutable state is created.
+   function->setName(*alias);function->setLinkage(GlobalValue::ExternalLinkage);
+   function->deleteBody();function->setSubprogram(nullptr);++importsBound;
+  }
+ }
  unsigned privateSourceABIs=0;
  for(unsigned i=0;i<source.size();++i){
   std::string target=std::string(argv[4])+"_"+std::to_string(i);
@@ -103,7 +136,7 @@ int main(int argc,char **argv) {
   selected.insert(function);entries.push_back(json::Object{{"source",source[i]},{"target",target}});
  }
  json::Object report{{"entries",std::move(entries)},{"trust","native module"},
-  {"private_native_source_abis",privateSourceABIs}};
+  {"private_native_source_abis",privateSourceABIs},{"native_imports_bound",importsBound}};
  if(!prepare){
   // Constants used by these bodies belong to the new module. Mutable Linux
   // objects remain imports, so this cannot silently create private kernel state.

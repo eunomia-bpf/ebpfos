@@ -96,6 +96,8 @@ def main(arguments=None):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--recipe', type=Path, help='Saved Kbuild recipe for --source inputs')
     p.add_argument('--native-ir', type=Path, help='Prepared IR used to build the image; check parameterized static entries against its preserved source ABI')
+    p.add_argument('--imports',type=Path,help='Unchanged native function aliases exported by the image')
+    p.add_argument('--extra-symbols',type=Path,help='Stock modpost symbols for the image native imports')
     roots = p.add_mutually_exclusive_group(required=True)
     roots.add_argument('--roots', type=Path)
     roots.add_argument('--units', type=Path, help='Computed source link units; expand changed functions into all containing native entries')
@@ -114,6 +116,8 @@ def main(arguments=None):
         p.error('--source requires --recipe; --version supplies its own recipes')
     if bool(a.units) != bool(a.functions):
         p.error('--units and --functions must be supplied together')
+    if a.imports and (not a.native_ir or not a.extra_symbols):
+        p.error('--imports requires --native-ir and --extra-symbols')
     plan = None
     if a.units:
         from runtime.link_units import selection
@@ -152,7 +156,7 @@ def main(arguments=None):
             operation = '-part' if a.version else ''
             prepare_report = out/(label+'.prepare.json')
             run(label+'-prepare', [a.extractor.resolve(), 'prepare'+operation, frontend, a.roots.resolve(), prefix, prepared, prepare_report,
-                                  *([a.native_ir.resolve()] if a.native_ir else [])])
+                                  *([a.native_ir.resolve()] if a.native_ir else []),*([a.imports.resolve()] if a.imports else [])])
             run(label+'-optimize', ['opt-18', '-passes=default<O2>', prepared, '-o', optimized])
             receipt = out/(label+'.json')
             run(label+'-extract', [a.extractor.resolve(), 'extract'+operation, optimized, a.roots.resolve(), prefix, extracted, receipt])
@@ -169,7 +173,8 @@ def main(arguments=None):
                     stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
             objects.append(obj.name)
             parts.append(dict(json.loads(receipt.read_text()), source_file=str(source), recipe=str(recipe),
-                              private_native_source_abis=json.loads(prepare_report.read_text()).get('private_native_source_abis',0)))
+                              private_native_source_abis=json.loads(prepare_report.read_text()).get('private_native_source_abis',0),
+                              native_imports_bound=json.loads(prepare_report.read_text()).get('native_imports_bound',0)))
         merged = dict(parts[0] if len(parts) == 1 else {},
                       entries=complete_entries(parts, root_names), trust='native module', translation_units=parts)
         (out/(prefix+'.json')).write_text(json.dumps(merged, indent=2)+'\n')
@@ -183,7 +188,8 @@ def main(arguments=None):
     for name in ['bootstrap.o', a.module+'.mod.o', a.module+'.o']:
         (out/name).unlink(missing_ok=True)
     pahole = str(Path(a.pahole).resolve()) if '/' in a.pahole else a.pahole
-    run('module', ['make', '-s', '-C', source_tree, 'O='+str(build), 'LLVM=-18', 'PAHOLE='+pahole, 'M='+str(out), 'modules'])
+    run('module', ['make', '-s', '-C', source_tree, 'O='+str(build), 'LLVM=-18', 'PAHOLE='+pahole, 'M='+str(out),
+                   *(['KBUILD_EXTRA_SYMBOLS='+str(a.extra_symbols.resolve())] if a.extra_symbols else []),'modules'])
     (out/'versions.json').write_text(json.dumps(dict(module=a.module, versions=receipts, scope='external fixed C ABI roots; exported imports; selected bodies only'), indent=2)+'\n')
     second = receipts[1] if len(receipts)>=2 else receipts[0]
     (out/'functions.tsv').write_text(''.join(first['source']+'\t'+first['target']+'\t'+other['target']+'\n' for first,other in zip(receipts[0]['entries'],second['entries'])))

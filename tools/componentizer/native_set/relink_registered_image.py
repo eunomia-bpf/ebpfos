@@ -232,6 +232,7 @@ def main():
                         help="Native module cut for source-context inference; defaults to the complete native contract IR")
     parser.add_argument("--stock-source-effects", type=Path, action="append", default=[],
                         help="Source-effect inventory for exact stock scope wrappers; generate checked source aliases (repeatable)")
+    parser.add_argument("--refresh-exports", action="store_true", help="Regenerate ordinary kernel exports through stock modpost")
     args = parser.parse_args()
     if args.source_context_effects and not (args.native_reference_ir or args.native_body_ir):
         parser.error("source-context-effects requires native-reference-ir or native-body-ir")
@@ -453,6 +454,18 @@ def main():
         command.remove("-c")
         flags[mode] = command
     (output / "compiler-flags.json").write_text(json.dumps(flags))
+    if args.refresh_exports:
+        # Regenerate normal Linux export records from the actual linked ELF.
+        # Never write through the retained export-object symlink into base.
+        configuration=dict(line.split('=',1) for line in (base/'include/config/auto.conf').read_text().splitlines() if '=' in line and not line.startswith('#'))
+        options=[flag for name,flag in [('CONFIG_MODULES','-M'),('CONFIG_MODVERSIONS','-m'),
+          ('CONFIG_BASIC_MODVERSIONS','-b'),('CONFIG_EXTENDED_MODVERSIONS','-x'),
+          ('CONFIG_MODULE_SRCVERSION_ALL','-a')] if configuration.get(name)=='y']
+        if configuration.get('CONFIG_SECTION_MISMATCH_WARN_ONLY')!='y':options.append('-E')
+        run("native-export-modpost", [base / "scripts/mod/modpost", *options,"-o", "vmlinux.symvers", "vmlinux.o"])
+        (output / ".vmlinux.export.o").unlink()
+        run("native-export-object", [*flags['c'], "-fno-lto", "-c", output / ".vmlinux.export.c",
+                                    "-o", output / ".vmlinux.export.o"])
     wrapper = output / "configured-cc.py"
     wrapper.write_text("""#!/usr/bin/env python3
 import json, subprocess, sys

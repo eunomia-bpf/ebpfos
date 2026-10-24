@@ -1,4 +1,14 @@
 #!/bin/sh
+if [ -e /native-imports.tsv ] && [ ! -e /output/native-imports.csv ]; then
+ while read -r original alias; do
+  first=$(/bin/busybox awk -v name="$original" '$3==name{print $1;exit}' /proc/kallsyms)
+  second=$(/bin/busybox awk -v name="$alias" '$3==name{print $1;exit}' /proc/kallsyms)
+  # LLVM can retain only the public name when materializing a C alias.
+  [ -n "$first" ] || first="$second"
+  [ -n "$first" ] && [ "$first" = "$second" ] || exit 3
+  echo "$original,$alias,$first,$second" >> /output/native-imports.csv
+ done < /native-imports.tsv
+fi
 if [ ! -e /proc/rt_native_unit ]; then
  arguments=""
  if [ -e /probe-symbols ]; then
