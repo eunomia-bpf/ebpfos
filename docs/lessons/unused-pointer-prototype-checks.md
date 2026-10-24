@@ -8,6 +8,13 @@ On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) 
 
 ## Root cause
 
+The [October 24 entry refresh/CSV](../../experiments/p-asm-files/entry-refusals-refresh-20261024/analysis.md)
+finds the same unnecessary extent check after packet inlining: two shrink-slab
+stubs retain only debug uses of opaque address fields. Keep the nominal source
+check, then skip the field-use proof for an actually unused word. Observed
+fields still require the existing proof; the paired 673-unit check changes
+only those two entries. This is cold preparation, with no new KVM or link credit.
+
 The [five-register shared regression/CSVs](../../experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
 repeats the emitted-name harness stop: the program loads, but its runner looks
 for plain source names while BTF retains `__wk_btf_` names. Exact encoding of
