@@ -1388,11 +1388,21 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           effects<<function.getName()<<'\t'<<site<<"\tassembly_preserves_values\t\t\t\t0\t0\t0\n";
         continue;
       }
-      if (!destination || isa<AllocaInst>(getUnderlyingObject(destination))) continue;
+      if (!destination) continue;
       if (!bytes && value) {
         auto width=layout.getTypeStoreSize(value->getType());
         if (width.isScalable()) {openWriter(false,function.getName(),std::to_string(site),"scalable_write");continue;}
         bytes=width.getFixedValue();
+      }
+      // A stack instance can contain the same source fields as a published
+      // object. Stock stack checks do not prove this field's construction or
+      // publication phase. Retain the actual writer until that separation is
+      // established, rather than silently dropping it from the image census.
+      if (isa<AllocaInst>(getUnderlyingObject(destination))) {
+        openWriter(false,function.getName(),std::to_string(site),"stack_construction_write");
+        effects<<function.getName()<<'\t'<<site<<"\tstack_construction_write\t\t\t"
+            <<bytes<<"\t0\t1\t0\n";
+        continue;
       }
       auto bindings=loadingBindings(destination,function,signature,image,true);
       if (bindings.empty() || !bytes) {openWriter(false,function.getName(),std::to_string(site),"unbound_destination_or_extent");continue;}

@@ -135,6 +135,12 @@ Keep root argument ordinals, LLVM field indices and byte offsets separate. Dedup
 
 ## Related lessons
 
+The [October24 stack-writer correction](../../experiments/u-imports/stack-field-writers-20261024/analysis.md)
+retains11,376 direct stack writes that the field census skipped. The NULL-field
+control formerly omitted its stack write while reporting a complete writer graph.
+Nine controls now retain those construction/publication obligations and withhold
+six unsupported source candidates. This changes no read permission or admission.
+
 [function type safety units](function-type-safety-units.md), [typed memory model](typed-memory-model.md), [stale pointee layouts](stale-pointee-layouts.md).
 
 The [recovered exact-forwarding analysis](../history/data/m3-exact-forwarding-20261004.tar.gz.md) now links the failed baseline and corrected host controls, named field/access deltas and removed IR records. The actual `hid_device.dev` candidate loses the unproved `hidinput_connect` writer without proving exclusive ownership. The original manifest and report do not establish a new guest run or admission; unchanged type versions preserve layouts only.

@@ -59,6 +59,9 @@ obligation. Its value observation cannot close the graph or promote a read;
 NULL removals and integer-form replacements must remain visible in the ledger. A missing bound remains missing
 even if another writer stores a small constant. Initializers participate in
 the maximum. These are writer evidence, not additional accepted field hints.
+Direct stack writes also remain construction-phase obligations in this ledger;
+stock stack verification alone does not separate their source fields from
+published instances. [Stack-writer correction/CSV](../../experiments/u-imports/stack-field-writers-20261024/analysis.md).
 
 Opaque call and assembly effects remain writer obligations even when an LLVM
 declaration or call carries `memory(none)` or `memory(read)`. An exactly bound,
