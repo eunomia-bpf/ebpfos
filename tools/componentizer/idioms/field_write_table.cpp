@@ -1242,7 +1242,10 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   }
   raw_fd_ostream writerBounds(WriterBounds,ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
-  writerBounds<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tmaximum\tevidence\tread_promotion\n";
+  // A conservative upper bound need not be reachable. Only an exact new
+  // value can refute a proposed field bound by itself; neither kind closes
+  // the remaining writer, construction or publication obligations.
+  writerBounds<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tmaximum\tevidence\tread_promotion\texact_value\n";
   raw_fd_ostream openWriters(WriterBounds+".unknown.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   openWriters<<"count_domain\tfunction\tinstruction\treason\tcallee\n";
@@ -1365,7 +1368,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                 writerBounds<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
                     <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
                 if(maximum)writerBounds<<*maximum;
-                writerBounds<<'\t'<<(maximum ? "bulk_fill_representation" : "unproved_bulk_value")<<"\t0\n";
+                writerBounds<<'\t'<<(maximum ? "bulk_fill_representation" : "unproved_bulk_value")
+                    <<"\t0\t"<<unsigned(bool(maximum))<<'\n';
               }
             });
             unresolved|=!described;
@@ -1449,7 +1453,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
               writerBounds<<'\t'<<(maximum ? (isa<AtomicRMWInst>(instruction) ? "atomic_new_value" :
                   isa<CallBase>(instruction) ? "decoded_store_new_value" :
                   maximum->interprocedural ? "source_call_graph" : maximum->guarded ? "source_branch" : "integer_representation") :
-                  "unproved_new_stored_value")<<"\t0\n";
+                  "unproved_new_stored_value")<<"\t0\t"<<unsigned(maximum && maximum->exact)<<'\n';
             }
           }
           continue;
@@ -1625,7 +1629,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         writerBounds<<'@'<<global.getName()<<"\tinitializer\t"<<field->root<<'\t'
             <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
         if(integer)writerBounds<<integer->getZExtValue();
-        writerBounds<<'\t'<<(integer ? "integer_initializer" : "unproved_initializer")<<"\t0\n";
+        writerBounds<<'\t'<<(integer ? "integer_initializer" : "unproved_initializer")
+            <<"\t0\t"<<unsigned(integer!=nullptr)<<'\n';
       } else if (auto *record=dyn_cast<StructType>(type)) {
         if (record->isOpaque()) return;
         const auto *positions=layout.getStructLayout(record);

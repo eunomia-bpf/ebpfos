@@ -1,0 +1,110 @@
+kind,item,count,function,id,instruction,btf_id,type,field,offset,property,stored_value,associated_functions,read_promotion,verified_gain,linked_gain,detail
+unchanged_output,scalar,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,sites,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,pointers,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,nulls,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,hints,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,hints.writers.tsv.fields.tsv,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,hints.writers.tsv.effects.tsv,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,hints.writers.tsv.unknown.tsv,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+unchanged_output,hints.writers.tsv.arguments.tsv,1,,,,,,,,,,,,,,"byte-identical; no new read fact, permission or argument contract"
+scope,all_recorded_scalar_writes_initializers,587411,,,,,,,,,,,,,,
+scope,source_functions,20965,,,,,,,,,,,,,,
+scope,known_exact_new_words,543007,,,,,,,,,,,,,,
+scope,upper_bound_or_unknown_new_words,44404,,,,,,,,,,,,,,
+write_check,bounded_within_candidate,4813,,,,228,,counter,0,unsigned_max=0,,,0,,,
+write_check,exact_counterexample,79,,,,228,,counter,0,unsigned_max=0,,,0,,,
+write_check,unknown_new_value,54,,,,228,,counter,0,unsigned_max=0,,,0,,,
+write_check,upper_bound_not_sufficient,9,,,,228,,counter,0,unsigned_max=0,,,0,,,
+candidate_result,refuted_by_exact_write,4955,,,,228,,counter,0,unsigned_max=0,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,4895,,,,228,,counter,0,unsigned_max=9223372036854775807,,,0,,,
+write_check,exact_counterexample,5,,,,228,,counter,0,unsigned_max=9223372036854775807,,,0,,,
+write_check,unknown_new_value,54,,,,228,,counter,0,unsigned_max=9223372036854775807,,,0,,,
+write_check,upper_bound_not_sufficient,1,,,,228,,counter,0,unsigned_max=9223372036854775807,,,0,,,
+candidate_result,refuted_by_exact_write,4955,,,,228,,counter,0,unsigned_max=9223372036854775807,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,unknown_new_value,2,,,,31471,address_space,nrpages,80,unsigned_max=0,,,0,,,
+candidate_result,writer_proof_still_open,2,,,,31471,address_space,nrpages,80,unsigned_max=0,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,5,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,,0,,,
+write_check,exact_counterexample,2,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,,0,,,
+write_check,upper_bound_not_sufficient,2,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,,0,,,
+candidate_result,refuted_by_exact_write,9,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,6,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,0,,,
+write_check,unknown_new_value,4,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,0,,,
+write_check,upper_bound_not_sufficient,1,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,0,,,
+candidate_result,writer_proof_still_open,11,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,2,,,,43356,inode_state_flags,__state,0,unsigned_max=768,,,0,,,
+write_check,upper_bound_not_sufficient,24,,,,43356,inode_state_flags,__state,0,unsigned_max=768,,,0,,,
+candidate_result,writer_proof_still_open,26,,,,43356,inode_state_flags,__state,0,unsigned_max=768,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,upper_bound_not_sufficient,2,,,,44282,irq_matrix,online_maps,32,unsigned_max=1,,,0,,,
+candidate_result,writer_proof_still_open,2,,,,44282,irq_matrix,online_maps,32,unsigned_max=1,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,upper_bound_not_sufficient,1,,,,45736,maple_copy,height,253,unsigned_max=31,,,0,,,
+candidate_result,writer_proof_still_open,1,,,,45736,maple_copy,height,253,unsigned_max=31,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,3,,,,46113,mempool,min_nr,4,unsigned_max=2147483647,,,0,,,
+write_check,upper_bound_not_sufficient,1,,,,46113,mempool,min_nr,4,unsigned_max=2147483647,,,0,,,
+candidate_result,writer_proof_still_open,4,,,,46113,mempool,min_nr,4,unsigned_max=2147483647,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,upper_bound_not_sufficient,1,,,,47585,patch_site,len,270,unsigned_max=254,,,0,,,
+candidate_result,writer_proof_still_open,1,,,,47585,patch_site,len,270,unsigned_max=254,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,upper_bound_not_sufficient,1,,,,47672,pcpu_alloc_info,nr_groups,56,unsigned_max=2147483647,,,0,,,
+candidate_result,writer_proof_still_open,1,,,,47672,pcpu_alloc_info,nr_groups,56,unsigned_max=2147483647,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,upper_bound_not_sufficient,5,,,,51189,readahead_control,_nr_pages,32,unsigned_max=0,,,0,,,
+candidate_result,writer_proof_still_open,5,,,,51189,readahead_control,_nr_pages,32,unsigned_max=0,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,1193,,,,54,,counter,0,unsigned_max=1,,,0,,,
+write_check,exact_counterexample,241,,,,54,,counter,0,unsigned_max=1,,,0,,,
+write_check,upper_bound_not_sufficient,7,,,,54,,counter,0,unsigned_max=1,,,0,,,
+candidate_result,refuted_by_exact_write,1441,,,,54,,counter,0,unsigned_max=1,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,3,,,,54703,tick_device,mode,8,unsigned_max=0,,,0,,,
+candidate_result,writer_proof_still_open,3,,,,54703,tick_device,mode,8,unsigned_max=0,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+candidate_result,writer_proof_still_open,0,,,,54919,topa,last,32,unsigned_max=506,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+write_check,bounded_within_candidate,13,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,,0,,,
+write_check,exact_counterexample,21,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,,0,,,
+write_check,upper_bound_not_sufficient,14,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,,0,,,
+candidate_result,refuted_by_exact_write,48,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,,0,,,a local BUG condition is not necessarily universal; all unknown/phase obligations retained
+counterexample_group,integer_initializer,1,@last_mm_ctx_id,,initializer,228,,counter,0,unsigned_max=0,1,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,2,bpf_link_init,,18,228,,counter,0,unsigned_max=0,1,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,2,@printk_rb_static,,initializer,228,,counter,0,unsigned_max=0,18446744073709420544,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,1,@_printk_rb_static_descs,,initializer,228,,counter,0,unsigned_max=0,18446744073709547519,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,2,nbcon_alloc,,34,228,,counter,0,unsigned_max=0,18446744073709551615,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,1,@init_cred,,initializer,228,,counter,0,unsigned_max=0,4,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,41,@_credit_init_bits.set_ready,,initializer,228,,counter,0,unsigned_max=0,4503599625273344,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,26,__async_schedule_node_domain,,17,228,,counter,0,unsigned_max=0,4503599625273344,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,2,@printk_rb_static,,initializer,228,,counter,0,unsigned_max=0,4611686018427383807,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,1,@__ns_tree_gen_id.namespace_cookie,,initializer,228,,counter,0,unsigned_max=0,9,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,2,@printk_rb_static,,initializer,228,,counter,0,unsigned_max=9223372036854775807,18446744073709420544,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,1,@_printk_rb_static_descs,,initializer,228,,counter,0,unsigned_max=9223372036854775807,18446744073709547519,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,2,nbcon_alloc,,34,228,,counter,0,unsigned_max=9223372036854775807,18446744073709551615,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,1,clockevents_shutdown,,26,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,1,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,1,clockevents_switch_state,,37,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,3,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,1,@pcpu_alloc_noprof.warn_limit,,initializer,54,,counter,0,unsigned_max=1,10,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,1,watchdog_check_skew,,118,54,,counter,0,unsigned_max=1,10,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,2,@init_groups,,initializer,54,,counter,0,unsigned_max=1,2,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,2,rcu_barrier,,107,54,,counter,0,unsigned_max=1,2,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,3,put_ucounts,,76,54,,counter,0,unsigned_max=1,2684354560,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,218,__bad_area,,73,54,,counter,0,unsigned_max=1,3221225472,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,2,put_ucounts,,69,54,,counter,0,unsigned_max=1,3758096384,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,1,@context_tracking,,initializer,54,,counter,0,unsigned_max=1,4,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,6,@input_allocate_device.input_no,,initializer,54,,counter,0,unsigned_max=1,4294967295,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,4,__printk_cpu_sync_put,,16,54,,counter,0,unsigned_max=1,4294967295,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,1,perf_output_wakeup,,10,54,,counter,0,unsigned_max=1,65,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,7,@btf_idr,,initializer,59183,xarray,xa_flags,4,unsigned_max=33554431,33554436,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,2,perf_event_init,,8,59183,xarray,xa_flags,4,unsigned_max=33554431,33554436,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_initializer,11,@input_ida,,initializer,59183,xarray,xa_flags,4,unsigned_max=33554431,33554437,,0,,,one representative of equal exact words; all checks retained in raw TSV
+counterexample_group,integer_representation,1,init_worker_pool,,125,59183,xarray,xa_flags,4,unsigned_max=33554431,33554437,,0,,,one representative of equal exact words; all checks retained in raw TSV
+scope,scalar_candidate_conditions,16,,,,,,,,,,,,,,
+scope,refuted_scalar_candidate_conditions,5,,,,,,,,,,,,,,
+scope,exact_counterexample_observations,348,,,,,,,,,,,,,,
+retained_stop_class,index_range,133,,,,,,,,,,7,,0,0,source associations only; no admission rerun and no accepted field facts
+retained_stop_class,loop_bounds,105,,,,,,,,,,16,,0,0,source associations only; no admission rerun and no accepted field facts
+retained_stop_class,pointer_may_be_NULL,198,,,,,,,,,,6,,0,0,source associations only; no admission rerun and no accepted field facts
+retained_stop_class,pointer_origin,177,,,,,,,,,,5,,0,0,source associations only; no admission rerun and no accepted field facts
+retained_stop_class,verifier_complexity,54,,,,,,,,,,8,,0,0,source associations only; no admission rerun and no accepted field facts
+check,exact_word_controls,17,,,,,,,,,,,,,,
+check,existing_field_hint_controls,20,,,,,,,,,,,,,,
+check,unchanged_control_outputs,287,,,,,,,,,,,,,,
+paired_host_relink,identical_load_object,1,,20653,,,,,,,,,,,,both ready; fresh field authority absent; no KVM admission or runtime activation
+paired_host_relink,identical_load_object,1,,20655,,,,,,,,,,,,both ready; fresh field authority absent; no KVM admission or runtime activation
+paired_host_relink,identical_load_object,1,,20662,,,,,,,,,,,,both ready; fresh field authority absent; no KVM admission or runtime activation
+paired_host_relink,identical_load_object,1,,20845,,,,,,,,,,,,both ready; fresh field authority absent; no KVM admission or runtime activation
+delivered,accepted_field_read_facts,0,,,,,,,,,,,,,,
+delivered,new_KVM_runs,0,,,,,,,,,,,,,,
+delivered,delivered_verified_gain,0,,,,,,,,,,,,,,
+delivered,delivered_linked_gain,0,,,,,,,,,,,,,,

@@ -40,8 +40,12 @@ paths, optimizer assumptions and a guard on another SSA value supply no bound.
 The [October 24 assertion check](../../experiments/u-imports/field-assertions-20261024/analysis.md)
 also separates a local BUG precondition from a universal field condition: real
 NULL writes remain for `dentry.d_inode`, `fs_context.root` and `uart_port.state`.
-Check all recorded writers and initializers before proposing a field rule;
-construction, valid alternative objects and replacement still need proof.
+Check all recorded writers and initializers before proposing a field rule.
+The [exact-write check](../../experiments/u-imports/exact-field-writes-20261024/analysis.md)
+distinguishes exact assignments/fills/initializers (`exact_value=1`) from loose
+upper bounds: 348 exact observations refute five scalar candidates, including
+21 `xarray.xa_flags` writes/initializers. A loose upper bound alone is not a
+counterexample. Construction, valid alternative objects and replacement still need proof.
 An unrelated scalar cell sharing the same BTF value type is not the same field.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
