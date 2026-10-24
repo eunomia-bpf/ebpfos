@@ -1,0 +1,520 @@
+kind,commit,function,metric,before,after,delta,scope,source
+benchmark,,,fixes,100,100,0,100 stable fixes;156 source cuts;same image;any changed member unless complete_direct_fix,results/p-change-variadic-20261024/after/summary.json.gz
+benchmark,,,verifier_reached,37,41,4,100 stable fixes;156 source cuts;same image;any changed member unless complete_direct_fix,results/p-change-variadic-20261024/after/summary.json.gz
+benchmark,,,direct_admitted,2,2,0,100 stable fixes;156 source cuts;same image;any changed member unless complete_direct_fix,results/p-change-variadic-20261024/after/summary.json.gz
+benchmark,,,checked_admitted,4,5,1,100 stable fixes;156 source cuts;same image;any changed member unless complete_direct_fix,results/p-change-variadic-20261024/after/summary.json.gz
+benchmark,,,binding_failed,22,18,-4,100 stable fixes;156 source cuts;same image;any changed member unless complete_direct_fix,results/p-change-variadic-20261024/after/summary.json.gz
+benchmark,,,complete_direct_fix,1,1,0,100 stable fixes;156 source cuts;same image;any changed member unless complete_direct_fix,results/p-change-variadic-20261024/after/summary.json.gz
+functions,,,BPF_emissions,72,72,0,function instances,results/p-change-variadic-20261024/after/replay/verified.json.gz
+functions,,,direct_verifier_function_attempts,46,50,4,function instances,results/p-change-variadic-20261024/after/replay/verified.json.gz
+functions,,,checked_verifier_function_attempts,34,38,4,function instances,results/p-change-variadic-20261024/after/replay/verified.json.gz
+classification,,,first_missing_variadic_call,9,4,-5,"function instances;five cleared,one reveals another import",results/p-change-variadic-20261024/validation.json
+interfaces,,,native_fixed_entries,,7,,actual live prototypes;all original flags preserved,results/p-change-variadic-20261024/full-exports/variadic-interfaces.json.gz
+profiles,,,constant_profiles,,8,,seven exported;one lacks output buffer span,results/p-change-variadic-20261024/inventory/profiles.json
+profiles,,,nonconstant_pointer_refusals,,17,,not rewritten,results/p-change-variadic-20261024/inventory/profiles.json
+controls,,,unit_controls,,43,,host orchestration controls,results/p-change-variadic-20261024/unit-controls.log
+controls,,,literal_ABI_controls,,16,,host metadata/ABI controls,results/p-change-variadic-20261024/literal-controls.log
+controls,,,KVM_native_family_result_store_pairs,,12288,,synthetic native ABI family;zero differences;not changed Linux execution,results/p-change-variadic-20261024/abi-control/literal-abi-control/pairs.csv.gz
+scope,,,effects_accepted,0,0,0,U effects retained;admission only,results/p-change-variadic-20261024/validation.json
+scope,,,published_versions,0,0,0,U effects retained;admission only,results/p-change-variadic-20261024/validation.json
+scope,,,changed_Linux_bodies_executed,0,0,0,U effects retained;admission only,results/p-change-variadic-20261024/validation.json
+scope,,,inserted_check_ns_per_call,,unmeasured,,156 changed source cuts only,results/p-change-variadic-20261024/after/replay/verified.json.gz
+scope,,,whole_image_gain,,unmeasured,,156 changed source cuts only,results/p-change-variadic-20261024/after/replay/verified.json.gz
+call_profile,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,eligible,,ww,,"""offset (%d) exceeds report_count (%d)\n""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,eligible,,w,,"""value %d is out of range\n""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,eligible,,ww,,"""R%d memory size %u is too large\n""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,eligible,,,,"""\u00014[Firmware Bug]: TSC doesn't count with P0 frequency!\n""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,eligible,,,,"""}""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,variadic pointer is not a constant C string,,s,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access,variadic pointer is not a constant C string,,ww,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access,variadic pointer is not a constant C string,,w,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_device_create_with_groups,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_device_create_with_groups,variadic pointer is not a constant C string,,s,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,eligible,,www,,"""%u %u %u""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,eligible,,,,"""last_tx_done method is absent\n""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,variadic pointer is not a constant C string,,w,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,variadic pointer is not a constant C string,,,,"""""",results/p-change-variadic-20261024/inventory/profiles.json
+call_profile,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,eligible,,,,"""\n""",results/p-change-variadic-20261024/inventory/profiles.json
+fix,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,0478bc6bf197629fea0331d65b39eeea043c6cf0,exec_mmap;futex_cleanup_begin;futex_exec_release;futex_exit_release;put_pi_state,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,0478bc6bf197629fea0331d65b39eeea043c6cf0,exec_mmap;futex_cleanup_begin;futex_exec_release;futex_exit_release;put_pi_state,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,0478bc6bf197629fea0331d65b39eeea043c6cf0,exec_mmap;futex_cleanup_begin;futex_exec_release;futex_exit_release;put_pi_state,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,0478bc6bf197629fea0331d65b39eeea043c6cf0,exec_mmap;futex_cleanup_begin;futex_exec_release;futex_exit_release;put_pi_state,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19702d0396ee5f656e954bda434897c9b0ca0c49,handle_exit_race;put_pi_state,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19702d0396ee5f656e954bda434897c9b0ca0c49,handle_exit_race;put_pi_state,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19702d0396ee5f656e954bda434897c9b0ca0c49,handle_exit_race;put_pi_state,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,19702d0396ee5f656e954bda434897c9b0ca0c49,handle_exit_race;put_pi_state,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,verifier_reached,0,1,1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,binding_failed,1,0,-1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4adc4c9a9a43d61fe476dfe10811f3df2e7e4106,walk_page_range_debug,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4adc4c9a9a43d61fe476dfe10811f3df2e7e4106,walk_page_range_debug,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4adc4c9a9a43d61fe476dfe10811f3df2e7e4106,walk_page_range_debug,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4adc4c9a9a43d61fe476dfe10811f3df2e7e4106,walk_page_range_debug,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir;eventfs_create_events_dir;eventfs_iterate;eventfs_remove_rec,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir;eventfs_create_events_dir;eventfs_iterate;eventfs_remove_rec,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir;eventfs_create_events_dir;eventfs_iterate;eventfs_remove_rec,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir;eventfs_create_events_dir;eventfs_iterate;eventfs_remove_rec,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da6acd11d2f214d355d070a4d8d46da9e1181dfc,,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da6acd11d2f214d355d070a4d8d46da9e1181dfc,,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da6acd11d2f214d355d070a4d8d46da9e1181dfc,,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da6acd11d2f214d355d070a4d8d46da9e1181dfc,,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable;__perf_remove_from_context,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable;__perf_remove_from_context,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable;__perf_remove_from_context,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable;__perf_remove_from_context,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug;vmap_range_noflush,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug;vmap_range_noflush,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug;vmap_range_noflush,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug;vmap_range_noflush,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d90e72e5e0f900f9bda5f00cf0a35e67fef41e00,adjust_ptr_min_max_vals,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d90e72e5e0f900f9bda5f00cf0a35e67fef41e00,adjust_ptr_min_max_vals,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d90e72e5e0f900f9bda5f00cf0a35e67fef41e00,adjust_ptr_min_max_vals,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d90e72e5e0f900f9bda5f00cf0a35e67fef41e00,adjust_ptr_min_max_vals,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals;adjust_reg_min_max_vals,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals;adjust_reg_min_max_vals,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals;adjust_reg_min_max_vals,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals;adjust_reg_min_max_vals,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,verifier_reached,0,1,1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,binding_failed,1,0,-1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,checks_admitted,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches;new_kmalloc_cache;do_kmem_cache_create,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches;new_kmalloc_cache;do_kmem_cache_create,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches;new_kmalloc_cache;do_kmem_cache_create,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches;new_kmalloc_cache;do_kmem_cache_create,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,61649a2d61cb0dbc673f0f232f0f0c298bf50442,,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,61649a2d61cb0dbc673f0f232f0f0c298bf50442,,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,61649a2d61cb0dbc673f0f232f0f0c298bf50442,,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,61649a2d61cb0dbc673f0f232f0f0c298bf50442,,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,18c946a3b7b0984e14f30a4beb5a202d4de6d24d,get_boot_config_from_initrd,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,18c946a3b7b0984e14f30a4beb5a202d4de6d24d,get_boot_config_from_initrd,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,18c946a3b7b0984e14f30a4beb5a202d4de6d24d,get_boot_config_from_initrd,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,18c946a3b7b0984e14f30a4beb5a202d4de6d24d,get_boot_config_from_initrd,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback;filesystems_freeze_callback;filesystems_thaw_callback,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback;filesystems_freeze_callback;filesystems_thaw_callback,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback;filesystems_freeze_callback;filesystems_thaw_callback,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback;filesystems_freeze_callback;filesystems_thaw_callback,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link;proc_ns_readlink,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link;proc_ns_readlink,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link;proc_ns_readlink,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link;proc_ns_readlink,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release;ftrace_graph_write;ftrace_regex_release;ftrace_regex_write,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release;ftrace_graph_write;ftrace_regex_release;ftrace_regex_write,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release;ftrace_graph_write;ftrace_regex_release;ftrace_regex_write,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release;ftrace_graph_write;ftrace_regex_release;ftrace_regex_write,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,64017df6e61a3ce7159cee284109b92009985361,do_thaw_all;do_thaw_all_callback,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,64017df6e61a3ce7159cee284109b92009985361,do_thaw_all;do_thaw_all_callback,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,64017df6e61a3ce7159cee284109b92009985361,do_thaw_all;do_thaw_all_callback,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,64017df6e61a3ce7159cee284109b92009985361,do_thaw_all;do_thaw_all_callback,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free;event_enable_trigger_free,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free;event_enable_trigger_free,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free;event_enable_trigger_free,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free;event_enable_trigger_free,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,event_enable_trigger_free;event_enable_trigger_print;trigger_create_kthread_locked;trigger_data_free_queued_locked;trigger_kthread_fn,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,event_enable_trigger_free;event_enable_trigger_print;trigger_create_kthread_locked;trigger_data_free_queued_locked;trigger_kthread_fn,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,event_enable_trigger_free;event_enable_trigger_print;trigger_create_kthread_locked;trigger_data_free_queued_locked;trigger_kthread_fn,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,event_enable_trigger_free;event_enable_trigger_print;trigger_create_kthread_locked;trigger_data_free_queued_locked;trigger_kthread_fn,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task;lock_task_sighand,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task;lock_task_sighand,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task;lock_task_sighand,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task;lock_task_sighand,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access;check_buffer_access;check_tp_buffer_access,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access;check_buffer_access;check_tp_buffer_access,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access;check_buffer_access;check_tp_buffer_access,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access;check_buffer_access;check_tp_buffer_access,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init;faux_device_create_with_groups,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init;faux_device_create_with_groups,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init;faux_device_create_with_groups,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init;faux_device_create_with_groups,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio;send_sigurg,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio;send_sigurg,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio;send_sigurg,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio;send_sigurg,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,mnt_add_to_ns;mnt_make_shortterm;umount_tree,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,mnt_add_to_ns;mnt_make_shortterm;umount_tree,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,mnt_add_to_ns;mnt_make_shortterm;umount_tree,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,mnt_add_to_ns;mnt_make_shortterm;umount_tree,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ac3e23900e4fc76524e45f5d11952b216e36bde3,dma_direct_map_sg,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ac3e23900e4fc76524e45f5d11952b216e36bde3,dma_direct_map_sg,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ac3e23900e4fc76524e45f5d11952b216e36bde3,dma_direct_map_sg,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ac3e23900e4fc76524e45f5d11952b216e36bde3,dma_direct_map_sg,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c14c09650e6fe3b3f067184e50abd4935e8f069e,__mbox_bind_client;mbox_controller_register;mbox_free_channel;mbox_send_message;msg_submit;tx_tick;txdone_hrtimer,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c14c09650e6fe3b3f067184e50abd4935e8f069e,__mbox_bind_client;mbox_controller_register;mbox_free_channel;mbox_send_message;msg_submit;tx_tick;txdone_hrtimer,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c14c09650e6fe3b3f067184e50abd4935e8f069e,__mbox_bind_client;mbox_controller_register;mbox_free_channel;mbox_send_message;msg_submit;tx_tick;txdone_hrtimer,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,c14c09650e6fe3b3f067184e50abd4935e8f069e,__mbox_bind_client;mbox_controller_register;mbox_free_channel;mbox_send_message;msg_submit;tx_tick;txdone_hrtimer,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43b7c57281313b0609fc0220dded67817a094a13,acpi_enable_gpe;acpi_button_probe;acpi_button_remove,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43b7c57281313b0609fc0220dded67817a094a13,acpi_enable_gpe;acpi_button_probe;acpi_button_remove,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43b7c57281313b0609fc0220dded67817a094a13,acpi_enable_gpe;acpi_button_probe;acpi_button_remove,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,43b7c57281313b0609fc0220dded67817a094a13,acpi_enable_gpe;acpi_button_probe;acpi_button_remove,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,614cb8c26c5aa53196ee9b211b76ee618b147d32,acpi_button_remove,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,614cb8c26c5aa53196ee9b211b76ee618b147d32,acpi_button_remove,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,614cb8c26c5aa53196ee9b211b76ee618b147d32,acpi_button_remove,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,614cb8c26c5aa53196ee9b211b76ee618b147d32,acpi_button_remove,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu;srcu_gp_start_if_needed,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu;srcu_gp_start_if_needed,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu;srcu_gp_start_if_needed,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu;srcu_gp_start_if_needed,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,checks_admitted,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,checks_admitted,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,verifier_reached,0,1,1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,checks_admitted,0,1,1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,binding_failed,1,0,-1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,checks_admitted,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,alloc_buffer;rb_free_cpu_buffer;ring_buffer_free,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,alloc_buffer;rb_free_cpu_buffer;ring_buffer_free,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,alloc_buffer;rb_free_cpu_buffer;ring_buffer_free,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,alloc_buffer;rb_free_cpu_buffer;ring_buffer_free,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset;ring_buffer_iter_advance;ring_buffer_iter_dropped,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset;ring_buffer_iter_advance;ring_buffer_iter_dropped,direct_admitted,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset;ring_buffer_iter_advance;ring_buffer_iter_dropped,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset;ring_buffer_iter_advance;ring_buffer_iter_dropped,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,612ddab8fce04394bd7aebe8e0f2599642e30859,acpi_ac_probe;acpi_battery_probe;acpi_button_probe;acpi_ec_probe;acpi_thermal_probe,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,612ddab8fce04394bd7aebe8e0f2599642e30859,acpi_ac_probe;acpi_battery_probe;acpi_button_probe;acpi_ec_probe;acpi_thermal_probe,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,612ddab8fce04394bd7aebe8e0f2599642e30859,acpi_ac_probe;acpi_battery_probe;acpi_button_probe;acpi_ec_probe;acpi_thermal_probe,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,612ddab8fce04394bd7aebe8e0f2599642e30859,acpi_ac_probe;acpi_battery_probe;acpi_button_probe;acpi_ec_probe;acpi_thermal_probe,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook;prep_new_page,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook;prep_new_page,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook;prep_new_page,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook;prep_new_page,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dc084c1a0644bd6509d4a6c6d376be747f0459fc,acpi_battery_probe;acpi_battery_update,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dc084c1a0644bd6509d4a6c6d376be747f0459fc,acpi_battery_probe;acpi_battery_update,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dc084c1a0644bd6509d4a6c6d376be747f0459fc,acpi_battery_probe;acpi_battery_update,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,dc084c1a0644bd6509d4a6c6d376be747f0459fc,acpi_battery_probe;acpi_battery_update,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,000742ef517930db6280a46e1f8637fe98781c38,eventfs_create_dir;eventfs_iterate;eventfs_remove_dir;eventfs_root_lookup;eventfs_set_attr,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,000742ef517930db6280a46e1f8637fe98781c38,eventfs_create_dir;eventfs_iterate;eventfs_remove_dir;eventfs_root_lookup;eventfs_set_attr,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,000742ef517930db6280a46e1f8637fe98781c38,eventfs_create_dir;eventfs_iterate;eventfs_remove_dir;eventfs_root_lookup;eventfs_set_attr,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,000742ef517930db6280a46e1f8637fe98781c38,eventfs_create_dir;eventfs_iterate;eventfs_remove_dir;eventfs_root_lookup;eventfs_set_attr,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,710a946b1aa2c35dc56f86621f436938f31ba1a5,__hid_input_report;hid_input_report;hid_report_raw_event,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,710a946b1aa2c35dc56f86621f436938f31ba1a5,__hid_input_report;hid_input_report;hid_report_raw_event,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,710a946b1aa2c35dc56f86621f436938f31ba1a5,__hid_input_report;hid_input_report;hid_report_raw_event,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,710a946b1aa2c35dc56f86621f436938f31ba1a5,__hid_input_report;hid_input_report;hid_report_raw_event,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ca0871348058f00d145eb17ceeec7d70f798a849,alloc_workqueue_noprof,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ca0871348058f00d145eb17ceeec7d70f798a849,alloc_workqueue_noprof,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ca0871348058f00d145eb17ceeec7d70f798a849,alloc_workqueue_noprof,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,ca0871348058f00d145eb17ceeec7d70f798a849,alloc_workqueue_noprof,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,direct_admitted,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,59f5aa871718a950c5fca88e177db3b21da49899,pick_next_entity;wakeup_preempt_fair,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,59f5aa871718a950c5fca88e177db3b21da49899,pick_next_entity;wakeup_preempt_fair,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,59f5aa871718a950c5fca88e177db3b21da49899,pick_next_entity;wakeup_preempt_fair,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,59f5aa871718a950c5fca88e177db3b21da49899,pick_next_entity;wakeup_preempt_fair,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,verifier_reached,0,1,1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,binding_failed,1,0,-1,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,verifier_reached,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,binding_failed,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,verifier_reached,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,direct_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,checks_admitted,0,0,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+fix,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,binding_failed,1,1,0,156 source cuts;any changed member,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,binding,_dev_err,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,binding,make_vfsuid,make_vfsuid,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,binding,woken_wake_bit_function,woken_wake_bit_function,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,binding,verbose,check_helper_mem_access,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,binding,_printk,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,binding,get_uprobe,get_uprobe,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_remove_from_context,binding,perf_promote_sibling_to_leader,perf_promote_sibling_to_leader,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches,binding,create_kmalloc_cache,create_kmalloc_cache,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ebefca49e4c69df24ba9307bfe0806230301d5c6,do_kmem_cache_create,binding,reciprocal_value,reciprocal_value,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,binding,tracing_log_err,tracing_log_err,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_write,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_readlink,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_regex_write,binding,ftrace_process_regex,ftrace_process_regex,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_regex_release,binding,ftrace_process_regex,ftrace_process_regex,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,binding,snprintf,snprintf,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,159fdc3e01dca5fdbc412fcd8b239895733a270d,event_enable_trigger_free,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ad1cafa1bdaa71da85d71cac053838bbe97852b6,lock_task_sighand,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,binding,_printk,_printk,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access,binding,tnum_strn,tnum_strn,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,314bd592085c0720ef519f6edbc5f41440ff78d4,check_buffer_access,binding,__check_buffer_access,__check_buffer_access,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_device_create_with_groups,binding,dev_set_name,dev_set_name,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,314bd592085c0720ef519f6edbc5f41440ff78d4,check_tp_buffer_access,binding,__check_buffer_access,__check_buffer_access,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigurg,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,binding,may_o_create,may_o_create,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,binding,seq_printf,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,a4153538fcd2361c4e0039eb103265492d26044e,srcu_gp_start_if_needed,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,binding,alloc_vmap_area,alloc_vmap_area,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,binding,set_tlb_ubc_flush_pending,set_tlb_ubc_flush_pending,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_advance,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_dropped,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,binding,print_bad_page_map,print_bad_page_map,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,binding,snprintf,snprintf,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,prep_new_page,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,binding,_dev_err,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,binding,cleared,verifier_reached,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+instance,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,binding,btf_struct_ids_match,btf_struct_ids_match,,actual first missing symbol or later stage,results/p-change-variadic-20261024/after/replay/verified.json.gz
+cleanup,,,step_scratch_bytes,1110582360,0,-1110582360,node disk;40GiB cap;removed after retaining evidence,results/p-change-variadic-20261024/cleanup.json

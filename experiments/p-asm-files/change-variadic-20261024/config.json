@@ -1,0 +1,13 @@
+{
+  "raw": "results/p-change-variadic-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "benchmark_snapshot": "results/p-change-variadic-20261024/benchmark-at-join.csv.gz",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "tool": "python3 -m runtime.native_variadic",
+  "native_registry": "results/p-change-variadic-20261024/full-exports/native-set.def",
+  "image_sha256": "27254ffc07cd0f237386bb9318638b0e7ccc9186ea2a45209bc1255e9e45d2af",
+  "compiler": "retained LLVM18.1.3 ELF;-mcpu=v4;compiler-tools.tar.gz",
+  "scope": "100 stable fixes;156 source cuts;paired same-image registry selection",
+  "scratch": "/var/tmp/ebpfos-p/change-variadic-20261024",
+  "scratch_cap_bytes": 42949672960
+}
