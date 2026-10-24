@@ -67,7 +67,7 @@ class SourceNameTests(unittest.TestCase):
         with patch('runtime.source_names.source_manifest',return_value=[provider.copy()]) as resolve:
             rows,requests=extend_source_manifest(roots,failures,Path('/native'),Path('/configured'))
         self.assertEqual(rows[:2],roots)
-        self.assertEqual(rows[2],dict(provider,id=20))
+        self.assertEqual(rows[2],dict(provider,id=20,unchanged_provider=True))
         self.assertEqual(requests,[dict(function='alloc',callers=['root'])])
         self.assertEqual(roots[0]['source'],'revised.c')
         self.assertEqual(provider['id'],1)
@@ -78,6 +78,24 @@ class SourceNameTests(unittest.TestCase):
         with patch('runtime.source_names.source_manifest') as resolve:
             self.assertEqual(extend_source_manifest(roots,[],Path('.'),Path('.')),(roots,[]))
         resolve.assert_not_called()
+
+    def test_unavailable_other_fix_version_requests_unchanged_image_definition(self):
+        roots=[dict(id=4,function='root',version='fix-a',source='root.bc.gz'),
+               dict(id=19,function='helper',version='fix-b',source='other-fix.bc.gz')]
+        failure=dict(id=4,function='root',provider='helper',stage='provider-selection',
+                     reason='provider_version_unavailable',rc=1)
+        base=dict(id=1,function='helper',source='/configured/helper.c',source_build='/native')
+        with patch('runtime.source_names.source_manifest',return_value=[base]) as resolve:
+            result,requests=extend_source_manifest(roots,[failure],Path('/native'),Path('/configured'))
+        self.assertEqual(result[:2],roots)
+        self.assertEqual(result[2],dict(base,id=20,unchanged_provider=True))
+        self.assertEqual(requests,[dict(function='helper',callers=['root'])])
+        resolve.assert_called_once_with(['helper'],Path('/native'),Path('/configured'))
+        for available in [dict(base,id=20),dict(base,id=20,version='fix-a')]:
+            with patch('runtime.source_names.source_manifest') as resolve:
+                result,requests=extend_source_manifest([*roots,available],[failure],Path('/native'),Path('/configured'))
+            self.assertEqual(result,[*roots,available]);self.assertEqual(requests,[])
+            resolve.assert_not_called()
 
     def test_missing_provider_wave_is_scoped_deduplicated_and_nonrecursive(self):
         def refused(caller, callee, load='libbpf_failure'):

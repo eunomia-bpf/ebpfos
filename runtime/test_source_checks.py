@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from runtime import source
-from runtime.source_checks import checked_stages,needs_checked_retry,retry_source
+from runtime.source_checks import checked_stages,needs_checked_retry,retry_source,source_mode
 
 
 class CheckedSourceTests(unittest.TestCase):
@@ -36,6 +36,17 @@ class CheckedSourceTests(unittest.TestCase):
     def test_auto_starts_with_direct_checks_disabled(self):
         self.assertEqual(checked_stages([],'auto','changed'),
                          checked_stages([],'direct','changed'))
+
+    def test_unchanged_source_provider_never_receives_fallback_checks(self):
+        planned=[('loops',['loop-counts'],'ebpfos-checked-loop-backedges,verify')]
+        for mode in [None,'direct','auto','checked']:
+            actual=source_mode(dict(unchanged_provider=True),mode)
+            self.assertEqual(actual,'direct')
+            self.assertEqual(checked_stages(planned,actual,'helper'),
+                             checked_stages(planned,'direct','helper'))
+        refused=dict(unchanged_provider=True,ready=True,verdict=dict(
+            verification='verifier_failure',stock_verifier_attempted=True,admitted=False))
+        self.assertFalse(needs_checked_retry(refused))
 
     def test_only_complete_program_rejections_retry(self):
         rejected=dict(ready=True,verdict=dict(verification='verifier_failure',

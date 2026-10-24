@@ -51,7 +51,7 @@ def link_source_providers(wk, args, rows):
         """
         ident = original['id']
         if ident in active:
-            attempts.append(dict(function=original['function'], stage='source-cycle',
+            attempts.append(dict(id=ident, function=original['function'], stage='source-cycle',
                                  rc=1, cycle=[*active, ident]))
             return None
         if ident in products:
@@ -71,7 +71,7 @@ def link_source_providers(wk, args, rows):
         packed(out / 'undefined.json.gz', dict(argv=command, rc=result.returncode,
             stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace')))
         if result.returncode:
-            attempts.append(dict(function=original['function'], stage='undefined', rc=result.returncode))
+            attempts.append(dict(id=ident, function=original['function'], stage='undefined', rc=result.returncode))
             products[ident] = None
             return None
         needed = sorted({line.split()[0] for line in result.stdout.decode().splitlines()
@@ -91,7 +91,7 @@ def link_source_providers(wk, args, rows):
                 return None
             product = compose(provider, (*active, ident))
             if product is None:
-                attempts.append(dict(function=original['function'], providers=needed,
+                attempts.append(dict(id=ident, function=original['function'], providers=needed,
                                      stage='source-dependency', rc=1, dependency=provider['id']))
                 products[ident] = None
                 return None
@@ -104,7 +104,7 @@ def link_source_providers(wk, args, rows):
             env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
         packed(out / 'source-imports.json.gz', dict(argv=command, rc=result.returncode,
             stdout=result.stdout.decode(errors='replace'), stderr=result.stderr.decode(errors='replace')))
-        attempts.append(dict(function=original['function'], providers=needed,
+        attempts.append(dict(id=ident, function=original['function'], providers=needed,
                              stage='source-imports', rc=result.returncode))
         if result.returncode:
             products[ident] = None

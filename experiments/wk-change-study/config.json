@@ -19,5 +19,9 @@
   ],
   "repository": "https://github.com/gregkh/linux.git",
   "rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json",
-  "callee_replay": true
+  "callee_replay": true,
+  "provider_functions": [
+    "regex_match_full", "eprobe_dyn_event_match", "__trace_probe_log_err",
+    "trace_probe_match_command_args", "traceprobe_expand_meta_args", "bpf_bprintf_prepare"
+  ]
 }

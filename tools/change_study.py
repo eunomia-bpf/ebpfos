@@ -5,6 +5,7 @@ This orchestrates configured Clang, source-span metadata, the normal compiler,
 stock KVM admission and the shared effects comparator. It never ports a fix.
 """
 import argparse
+import copy
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import gzip
@@ -126,7 +127,7 @@ class Study:
         text = analysis.read_text()
         sentence = (f"U's later effects replay uses the same {totals['tested']} source pairs: "
                     f"{totals['complete']} complete, {totals['unresolved']} unknown, {totals['allowed']} accepted "
-                    f"and {totals['both_checks']} passing both gates; no new KVM run. "
+                    f"and {totals['both_checks']} passing both gates; no guest for that effects replay. "
                     f"Effects raw `{replay.relative_to(ROOT) if replay.is_relative_to(ROOT) else replay}/`; "
                     f"join `{self.out.relative_to(ROOT) if self.out.is_relative_to(ROOT) else self.out}/`. ")
         text = text.replace('Earlier source-effects checks accept zero; source effects and selected-process deployment are not remeasured. ', '')
@@ -433,6 +434,20 @@ class Study:
             self.args.runtime_toolkit = self.out / 'toolkit.json.gz'
             self.args.functions = None
             self.retained_callees()
+            if self.config.get('provider_functions'):
+                follow = copy.copy(self.args)
+                follow.work = self.work / 'provider-wave'
+                follow.out = self.out / 'provider-wave'
+                follow.functions = ','.join(self.config['provider_functions'])
+                follow.provider_refusals = [self.out / 'closure/verified.json.gz']
+                Study(follow).run()
+                attempts = follow.out / 'closure/source-providers/attempts.json.gz'
+                if attempts.exists() and any(row.get('reason') == 'provider_version_unavailable'
+                                             for row in read(attempts)):
+                    follow.work = self.work / 'provider-wave-2'
+                    follow.out = self.out / 'provider-wave-2'
+                    follow.provider_refusals = [*follow.provider_refusals, attempts]
+                    Study(follow).run()
 
     def retained_callees(self):
         """Retry captured source TUs with the shared component-closure path."""
@@ -462,6 +477,10 @@ class Study:
             kit = build(self.work / 'framework', self.out / 'framework',
                         Path(self.config['compiler_tools']).resolve(), self.args.jobs,
                         selected_tools=['compiled-imports'])
+        provider_refusals = getattr(self.args, 'provider_refusals', [])
+        if provider_refusals:
+            self.command('provider-frontends', ['sh', Path(kit['source']) /
+                'tools/componentizer/native_set/build-native-contexts.sh', self.tools], timeout=1200)
         argv = [sys.executable, Path(kit['source']) / 'tools/rt.py', 'source',
             '--manifest', self.out / 'manifest.json.gz', '--extract-source-ir', '--component-closure',
             '--compiler-tools', self.config['compiler_tools'], '--runtime-tools', kit['tools'],
@@ -469,12 +488,85 @@ class Study:
             '--native-set', self.source / 'include/linux/ebpfos_native_set.def',
             '--work', self.work / 'closure', '--out', self.out / 'closure', '--jobs', self.args.jobs,
             '--compile-mode', 'auto', '--through', 'verify']
+        if provider_refusals:
+            argv += ['--native-build', self.build, '--source-tree', self.source,
+                     '--source-plugin', self.tools / 'source-boundaries.so']
+            for refusal in provider_refusals:argv += ['--provider-refusals', refusal.resolve()]
         self.command('closure-pipeline', argv, timeout=12 * 3600, check=False)
         path = self.out / 'closure/verified.json.gz'
         if not path.exists():raise RuntimeError('callee replay incomplete; raw failures retained')
         results = read(path)
+        if provider_refusals:
+            wanted = {str(row['id']) for row in manifest}
+            roots = [row for row in results if str(row['id']) in wanted]
+            if {str(row['id']) for row in roots} != wanted:
+                raise RuntimeError('provider wave is missing changed source roots')
+            helpers = [row for row in results if str(row['id']) not in wanted]
+            if any(not row.get('unchanged_provider') or row.get('checked_functions') or
+                   row.get('checked_retry') for row in helpers):
+                raise RuntimeError('provider wave did not preserve unchanged helper check scope')
+            return self.report_providers(roots, results)
         if len(results) != len(manifest):raise RuntimeError('callee replay result count incomplete')
         return self.report_callees(results)
+
+    def report_providers(self, roots, results):
+        with (self.args.report / 'results.csv').open() as stream:
+            table = list(csv.DictReader(stream))
+        grouped = {}
+        for row in roots:grouped.setdefault(row['version'], []).append(row)
+        attempts_path = self.out / 'closure/source-providers/attempts.json.gz'
+        attempts = read(attempts_path) if attempts_path.exists() else []
+        for row in table:
+            members = grouped.get(row['commit'], [])
+            counts = dict(tested=len(members), emitted=0, verifier_attempted=0, admitted=0,
+                          direct_admitted=0, checked_admitted=0, checked_verifier_attempted=0,
+                          joined=0, join_refused=0)
+            errors, join_errors = {}, {}
+            for member in members:
+                verdict = member.get('verdict', {})
+                direct = member.get('direct_verdict', verdict)
+                counts['emitted'] += bool(member.get('ready'))
+                counts['verifier_attempted'] += bool(direct.get('stock_verifier_attempted'))
+                counts['admitted'] += bool(verdict.get('admitted'))
+                counts['direct_admitted'] += bool(direct.get('admitted'))
+                counts['checked_admitted'] += bool(member.get('checked_retry') and verdict.get('admitted'))
+                counts['checked_verifier_attempted'] += bool(member.get('checked_retry') and verdict.get('stock_verifier_attempted'))
+                counts['joined'] += bool(member.get('source_component_imports'))
+                failures = [attempt for attempt in attempts if attempt.get('rc') and
+                    (str(attempt.get('id')) == str(member['id']) or
+                     ('id' not in attempt and attempt.get('function') == member['function'] and
+                      sum(other['function'] == member['function'] for other in results) == 1))]
+                counts['join_refused'] += bool(failures)
+                for failure in failures:
+                    cause = failure.get('reason') or failure['stage']
+                    if cause == 'source-imports':
+                        diagnostic = self.out / 'closure/source-providers/join' / str(member['id']) / 'source-imports.json.gz'
+                        if diagnostic.exists() and 'incompatible logical source prototype:' in read(diagnostic).get('stderr', ''):
+                            cause = 'source_abi'
+                    join_errors[cause] = join_errors.get(cause, 0) + 1
+                if not verdict.get('admitted'):
+                    cause = verdict.get('verifier_class') or member.get('stage') or 'incomplete'
+                    errors[cause] = errors.get(cause, 0) + 1
+            row.update(**{'provider_wave_' + name: value for name, value in counts.items()},
+                       provider_wave_errors=json.dumps(errors, separators=(',', ':')),
+                       provider_wave_join_errors=json.dumps(join_errors, separators=(',', ':')),
+                       provider_wave_raw=str(self.out.relative_to(ROOT)))
+        with (self.args.report / 'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(table[0]), lineterminator='\n')
+            writer.writeheader();writer.writerows(table)
+        totals = {name: sum(int(row['provider_wave_' + name]) for row in table)
+                  for name in ('tested', 'emitted', 'verifier_attempted', 'admitted', 'checked_admitted', 'joined', 'join_refused')}
+        analysis = self.args.report / 'analysis.md'
+        text = re.sub(r'Provider wave: .*?Raw `[^`]+/`\. ', '', analysis.read_text())
+        text = text.replace('no new KVM run. Effects raw', 'no guest for that effects replay. Effects raw')
+        graph = 'graph' if totals['joined'] == 1 else 'graphs'
+        sentence = (f"Provider wave: {totals['tested']} changed roots, {totals['joined']} joined source {graph}, "
+                    f"{totals['join_refused']} join refusals and {totals['admitted']} admissions "
+                    f"({totals['checked_admitted']} checked gains); no checks in unchanged providers. "
+                    f"Raw `{self.out.relative_to(ROOT)}/`. ")
+        analysis.write_text(text.replace('[CSV](results.csv).', sentence + '[CSV](results.csv).'))
+        packed(self.out / 'completed.json.gz', dict(totals, provider_functions=len(results)-len(roots)))
+        return totals
 
     def report_callees(self, results):
         table = list(csv.DictReader((self.args.config.parent / 'results.csv').open()))
@@ -509,6 +601,8 @@ class Study:
         checked_added = sum(int(row['checks_admitted']) for row in table)
         attempted = sum(bool(row.get('direct_verdict', row.get('verdict', {})).get('stock_verifier_attempted')) for row in results)
         externs = sum(row.get('verdict', {}).get('verifier_class') == 'unresolved_symbol' for row in results)
+        effects_allowed = sum(int(row['effects_allowed']) for row in table)
+        effects_complete = sum(int(row['effects_complete']) for row in table)
         (self.args.report / 'analysis.md').write_text(
             f"The {len(table)}-fix study retains {replayed} exact patch replays and {len(table)-replayed} porting refusals; "
             f"{native} native-source compilations yielded {independent} independent BPF emissions, "
@@ -520,7 +614,8 @@ class Study:
             "Compiler binaries, BTF, image and limits are unchanged "
             "(inherited subprogram cap 2,048; upstream 256 unmeasured). "
             "Only changed roots receive checks after actual verifier refusal. This is a diagnostic graph arm, with no native-call cost claim. "
-            "Earlier source-effects checks accept zero; source effects and selected-process deployment are not remeasured. "
+            f"Earlier effects checks accept {effects_allowed} ({effects_complete} complete pairs); "
+            "selected-process deployment is not remeasured. "
             "Header/inlining effects and four unmatched applied patches remain open. "
             f"Raw `{self.out.relative_to(ROOT)}/` and `results/wk-change-study-20261024/`; [CSV](results.csv).\n")
         packed(self.out / 'completed.json.gz', dict(functions=len(results), admitted=admitted))
@@ -611,6 +706,8 @@ def main():
     parser.add_argument('--rediscover', action='store_true', help='repeat pinned intake without using saved selection metadata')
     parser.add_argument('--retained-run', type=Path, help='replay retained configured TUs with real source callees')
     parser.add_argument('--effects-results', type=Path, help="join U's shared replay of the retained source pairs")
+    parser.add_argument('--provider-refusals', type=Path, action='append', default=[],
+                        help='add one finite wave of real configured-source providers; check changed roots only')
     parser.add_argument('--functions', help='optional comma-separated diagnostic subset of retained changed functions')
     parser.add_argument('--runtime-toolkit', type=Path, help='borrow a retained shared entry-tools receipt for a callee replay')
     parser.add_argument('--through', choices=['discover', 'frontend', 'verify'], default='verify')

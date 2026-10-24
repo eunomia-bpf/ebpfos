@@ -6,6 +6,10 @@ CHECK_PASSES = {
 }
 
 
+def source_mode(row, requested):
+    return 'direct' if row.get('unchanged_provider') else requested
+
+
 def checked_stages(planned, mode, function):
     """Keep source proofs first; scope fallback checks to the requested root.
 
@@ -33,7 +37,7 @@ def checked_stages(planned, mode, function):
 def needs_checked_retry(row):
     """Retry a real program rejection, never a missing/incomplete measurement."""
     verdict = row.get('verdict', {})
-    return (row.get('ready', False) and
+    return (not row.get('unchanged_provider', False) and row.get('ready', False) and
             verdict.get('verification') == 'verifier_failure' and
             verdict.get('stock_verifier_attempted', False) and
             not verdict.get('admitted', False))

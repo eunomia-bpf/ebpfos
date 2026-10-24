@@ -35,12 +35,30 @@ def missing_source_providers(names, failures):
 def extend_source_manifest(rows, failures, build, source_tree):
     """Retain explicit source versions and IDs while requesting real providers."""
     providers = missing_source_providers([row['function'] for row in rows], failures)
+    requests = {row['function']: set(row['callers']) for row in providers}
+    # A selected function from a different fix cannot supply an unchanged
+    # callee. Keep the linker's refusal and request the actual image version
+    # in this next finite wave, rather than borrowing that other edit.
+    for failure in failures:
+        if failure.get('stage') != 'provider-selection' or failure.get('reason') != 'provider_version_unavailable':
+            continue
+        callers = [row for row in rows if str(row['id']) == str(failure.get('id'))]
+        if len(callers) != 1 or callers[0]['function'] != failure.get('function'):
+            continue
+        caller = callers[0]
+        name = failure['provider']
+        available = [row for row in rows if row['function'] == name and
+                     row.get('version', '') in ('', caller.get('version', ''))]
+        if not available and name != caller['function']:
+            requests.setdefault(name, set()).add(caller['function'])
+    providers = [dict(function=name, callers=sorted(callers)) for name, callers in sorted(requests.items())]
     result = [dict(row) for row in rows]
     if providers:
         added = source_manifest([row['function'] for row in providers], build, source_tree)
         last = max((int(row['id']) for row in rows), default=0)
         for index, row in enumerate(added, last + 1):
             row['id'] = index
+            row['unchanged_provider'] = True
         result.extend(added)
     return result, providers
 

@@ -203,8 +203,8 @@ def compile_input(wk,args,row,source,digest):
         nonlocal previous
         if previous and previous!=output:previous.unlink()
         previous=output
-    from runtime.source_checks import checked_stages
-    mode=getattr(args,'compile_mode',None)
+    from runtime.source_checks import checked_stages,source_mode
+    mode=source_mode(row,getattr(args,'compile_mode',None))
     tools=args.compiler_tools.resolve()
     planned=checked_stages(wk.stages(tools,source,work),mode,row['function'])
     if mode is not None:result.update(compile_mode='direct'if mode=='auto'else mode,
