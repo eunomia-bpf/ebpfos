@@ -1,0 +1,7 @@
+check,value,scope
+alias_survives_original_close,2,Same table and allocation counters after dup and original close
+concurrent_reopen_calls,4096,Two groups; parent and child open seek close; zero mismatches
+tables_after_reopen,0,Both probes see zero live bytes and balanced allocation/free counts
+global_fix_private_calls,32130,Separate native fixture; ABI checked; artificial global read fix
+global_fix_observers,3,Two private read_iter groups plus global coordinator see 0x5a
+global_fix_overlap_ns,10851752,Measured co-running spans; no dispatch-cost claim

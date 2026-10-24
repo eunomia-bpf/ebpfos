@@ -3,3 +3,7 @@ baseline-1,full,512,512,262144,128,262272
 baseline-1,half,256,256,131072,128,131200
 baseline-1,one,2,2,1024,128,1152
 baseline-1,none,0,0,0,128,128
+shared-1,full,512,2,1024,128,1152
+shared-1,half,256,2,1024,128,1152
+shared-1,one,2,2,1024,128,1152
+shared-1,none,0,0,0,128,128

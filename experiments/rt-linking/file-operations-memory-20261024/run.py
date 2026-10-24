@@ -16,7 +16,7 @@ def main():
  def execute(command):commands.append(dict(op='exec',argv=['/bin/busybox','sh','-c',command]))
  def go(phase):execute('touch /tmp/memory-'+phase+'-go')
  def both(phase,next_phase):execute('while [ ! -e /tmp/memory-'+phase+'-7 ] || [ ! -e /tmp/memory-'+phase+'-9 ]; do sleep 0.01; done\ntouch /tmp/memory-'+next_phase+'-go')
- go('full');both('full-done','half-close');both('half-ready','half');both('half-done','one-close');both('one-ready','one');both('one-done','none-close');both('none-ready','none');both('none-done','finished')
+ go('full');both('full-done','half-close');both('half-ready','half');both('half-done','one-close');both('one-ready','one');both('one-done','alias');both('alias-done','none-close');both('none-ready','none');both('none-done','race');both('race-ready','race-check');both('race-done','finished')
  commands += [dict(op='join',id='group-7'),dict(op='join',id='group-9')]
  session=w/'session.jsonl';session.write_text(''.join(json.dumps(c)+'\n' for c in commands))
  command=['python3',ROOT/'tools/rt.py','object-link','--session',session,'--sdk',kernel/'source','--libbpf',kernel/'build/tools/bpf/resolve_btfids/libbpf/libbpf.a','--image',kernel/'build/arch/x86/boot/bzImage','--work',w/'runtime','--out',r/'runtime','--file','workload='+str(kernel/'memory-workload')]
