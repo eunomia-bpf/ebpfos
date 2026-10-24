@@ -1,0 +1,66 @@
+{
+  "raw": "results/u-byte-storage-20261024",
+  "image_summary": "results/u-atomic-writers-20261024/hint-summary.csv",
+  "image_summary_scope": "unchanged cached 20,965-function image; retained verifier frontier; no new read facts or admission/link run",
+  "byte_contract_cohort": "results/u-byte-storage-20261024/controls/controls.csv",
+  "identical_outputs": [
+    {
+      "name": "whole_image_protocol_inventory",
+      "old": "results/u-byte-effects-20261024/protocols.csv",
+      "new": "results/u-byte-storage-20261024/protocols.csv"
+    }
+  ],
+  "suites": [
+    {
+      "name": "qualified_storage_and_original_leaves",
+      "path": "results/u-byte-storage-20261024/controls/controls.csv",
+      "format": "passed",
+      "expected": 123
+    },
+    {
+      "name": "effect_containment",
+      "path": "results/u-byte-storage-20261024/contracts/controls.csv",
+      "format": "effect_contract",
+      "expected": 69
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-byte-storage-20261024/complete/results.csv",
+      "format": "host_control",
+      "expected": 23
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-byte-storage-20261024/storage/controls.csv",
+      "format": "rows",
+      "expected": 17
+    },
+    {
+      "name": "linux_lock_RCU_reference",
+      "path": "results/u-byte-storage-20261024/linux/controls.csv",
+      "format": "rows",
+      "expected": 24
+    },
+    {
+      "name": "every_write_hints",
+      "path": "results/u-byte-storage-20261024/hints/controls.csv",
+      "format": "passed",
+      "expected": 40
+    }
+  ],
+  "reuse": [
+    {
+      "source": "tools/componentizer/effects/source_effects.cpp",
+      "status": "shared compatibility reader; resolves storage wrappers only for byte extents, preserving full contract type identity"
+    },
+    {
+      "source": "results/u-atomic-writers-20261024/effects.csv",
+      "status": "single cached image CSV reused for cohort selection and field hints; field analyzer unchanged; protocol inventory byte-identical"
+    },
+    {
+      "source": "experiments/u-imports/shared-effects-20261024/config.json",
+      "status": "earlier private-analysis retirements retained; no private source parser added"
+    }
+  ],
+  "byte_storage_migration": "results/u-byte-storage-20261024/controls/controls.csv"
+}

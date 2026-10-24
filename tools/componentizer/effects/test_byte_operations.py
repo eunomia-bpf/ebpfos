@@ -147,6 +147,46 @@ def main():
     path.write_text(atomic)
     run(name + '-assemble', ['llvm-as-18', path, '-o', bitcode])
     check(name, old, read(name, bitcode), False, False)
+    # Source aliases and qualifiers retain their identity in the contract;
+    # only the byte-extent lookup follows them to the represented object.
+    wrapped = {
+        'typedef-storage': ('typedef struct state state_t;', 'state_t *s, state_t *t'),
+        'nested-typedef-storage': ('typedef struct state first_t; typedef first_t state_t;',
+                                    'state_t *s, state_t *t'),
+        'const-source-storage': ('', 'struct state *s, const struct state *t'),
+        'qualified-typedef-storage': ('typedef const struct state source_t;',
+                                      'struct state *s, source_t *t'),
+        'typedef-pointer-storage': ('typedef struct state *state_ptr;', 'state_ptr s, state_ptr t'),
+    }
+    for name, (declaration, parameters) in wrapped.items():
+        code = SOURCE.replace('int entry(', declaration + '\nint entry(')
+        code = code.replace('struct state *s, struct state *t', parameters)
+        effect = source(name, code)
+        check(name + '-same', effect, effect, True, True)
+        check(name + '-return', effect, source(name + '-return', code.replace('return 1;', 'return 9;')), True, True)
+        check(name + '-layout-retained', old, effect, False, True)
+    alias_code = (out / 'typedef-storage.c').read_text()
+    outside = source('typedef-outside-object', alias_code.replace('s->bytes+8', 's->bytes+144'))
+    check('typedef-outside-object', reports['typedef-storage'], outside, False, False)
+    union_code = '''union cell { unsigned char bytes[128]; unsigned long word; };
+typedef union cell cell_t;
+int entry(cell_t *s, cell_t *t) { __builtin_memcpy(s->bytes+8,t->bytes+16,32); return 1; }
+'''
+    union = source('typedef-union', union_code)
+    check('typedef-union', union, union, False, False)
+    incomplete = source('typedef-incomplete', '''struct cell; typedef struct cell cell_t;
+int entry(cell_t *s, cell_t *t) { __builtin_memcpy((char *)s+8,(char *)t+16,32); return 1; }
+''')
+    check('typedef-incomplete', incomplete, incomplete, False, False)
+    global_code = '''typedef unsigned char buffer_t[128]; static buffer_t target, origin;
+int entry(void) { __builtin_memcpy(target+8,origin+16,32); return 1; }
+'''
+    global_effect = source('typedef-global', global_code)
+    check('typedef-global', global_effect, global_effect, True, True)
+    check('typedef-global-source-change', global_effect,
+          source('typedef-global-source-change', global_code.replace('origin+16', 'target+16')), False, True)
+    check('typedef-global-layout-retained', global_effect,
+          source('typedef-global-layout-change', global_code.replace('buffer_t', 'renamed_t')), False, True)
     # RT's public batch path must consume the same source contracts.
     for name, allowed in [('return-only', True), ('copy-longer', False), ('variable-size', False)]:
         destination = out / ('runtime-' + name)

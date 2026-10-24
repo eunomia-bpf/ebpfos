@@ -182,6 +182,10 @@ struct Reader {
     } else {
       unknown("unresolved_shared_memory_base");return;
     }
+    // Typedef/qualifier nodes often have no size of their own. Keep their
+    // full identity in the contract layout, but use the represented storage
+    // type for byte extents and overlapping-union checks.
+    type = storageType(type);
     if (!type) { unknown("memory_without_source_storage");return; }
     // Byte operations require a complete, fixed source object and an exact
     // footprint within it. This is an effects check, not a pointer lifetime

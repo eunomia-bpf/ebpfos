@@ -147,6 +147,35 @@ def main():
         rows.extend(dict(kind='source_contract_cohort', item=name, count=count) for name, count in
                     [('selected_original_leaves', len(cohort)), ('complete_before', before),
                      ('complete_after', after), ('newly_complete', after - before)])
+    if config.get('byte_storage_migration'):
+        controls = Path(config['byte_storage_migration'])
+        checked = removed = reclassified = 0
+        with controls.open() as stream:
+            cohort = [row for row in csv.DictReader(stream) if row.get('function')]
+        for row in cohort:
+            effects = []
+            for suffix in ('-baseline.json', '.json'):
+                with opened(controls.parent / (row['case'] + suffix)) as stream:
+                    effects.append(json.load(stream))
+            before, after = effects
+            old_errors, new_errors = [set(effect.pop('unresolved')) for effect in effects]
+            for effect in effects:
+                effect.pop('complete')
+            assert before == after, ('storage lookup changed source contract events', row['function'])
+            dropped, added = old_errors - new_errors, new_errors - old_errors
+            assert dropped <= {'unresolved_shared_byte_extent'}, row['function']
+            assert not added or (dropped == {'unresolved_shared_byte_extent'} and
+                                 added == {'memory_without_source_storage'}), row['function']
+            checked += 1
+            removed += bool(dropped and not added)
+            reclassified += bool(added)
+        assert checked
+        rows.extend([dict(kind='migration', item='unchanged_original_source_contracts', count=checked,
+                          detail='all events, layouts, CFG, calls and protocol comparisons exactly equal'),
+                     dict(kind='migration', item='resolved_wrapper_byte_extents', count=removed,
+                          detail='only unresolved_shared_byte_extent may disappear; remaining unknowns retained'),
+                     dict(kind='migration', item='reclassified_missing_storage', count=reclassified,
+                          detail='wrapper resolves to absent storage; still unresolved and refused')])
     for record in config.get('identical_outputs', []):
         assert same(Path(record['old']), Path(record['new'])), record['name']
         rows.append(dict(kind='migration', item=record['name'], count=1,

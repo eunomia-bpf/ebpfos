@@ -91,6 +91,10 @@ The [fixed byte-effect controls](../../experiments/u-imports/byte-effects-202610
 retain both copy endpoints, exact extent, fill expression, alignment and volatility.
 Only spans inside resolved source objects compare; unions, loaded pointers and
 variable extents remain unknown. Equality supplies no field-read or lifetime fact.
+The [storage-wrapper correction](../../experiments/u-imports/byte-storage-20261024/analysis.md)
+follows typedefs and qualifiers for their represented object's extent; their own
+debug size can be zero. The full declared type still participates in comparison.
+An absent underlying storage type remains unknown rather than acquiring an extent.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 
