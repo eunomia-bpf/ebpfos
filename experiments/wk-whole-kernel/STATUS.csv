@@ -2019,3 +2019,12 @@ upstream livepatch TTY baseline,new_credit_ns,0,,tty_termios_encode_baud_rate,re
 upstream livepatch TTY baseline,steady_timed_pairs,36864,,tty_termios_encode_baud_rate,results/wk-livepatch-tty-20261024-03
 upstream livepatch TTY baseline,steady_warmup_pairs,1152,,tty_termios_encode_baud_rate,results/wk-livepatch-tty-20261024-03
 upstream livepatch TTY baseline,functional_pairs,9216,,tty_termios_encode_baud_rate,results/wk-livepatch-tty-20261024-03
+priority task-link cost control,KVM_attempts,3,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,complete_load_admissions,2,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,entries_emitted,2,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,task_link_refusals,2,V,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,process_versions_installed,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,diagnostic_native_loop_calls,32000,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,new_function_prices,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,new_agent_decisions,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02
+priority task-link cost control,new_credit_ns,0,,__x64_sys_sched_get_priority_min; __x64_sys_sched_get_priority_max,results/wk-priority-link-observed-20261024-02

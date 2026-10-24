@@ -1,0 +1,42 @@
+kind,attempt,function,metric,value,detail,stage,owner,applied,slots,arm,group,round,pid,pgrp,cpu_before,cpu_after,checksum,wall_ns,cpu_ns,errors,source
+runner,1,,returncode,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-01
+runner,2,,returncode,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-02
+runner,3,,returncode,1,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-01
+runner,4,,returncode,1,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+setup,,__x64_sys_sched_get_priority_min,compiler_stage,source-intake,[Errno 2] No such file or directory: '/var/tmp/wk-livepatch-tty-20261024-01/image/kernel/sched/.syscalls.o.cmd',,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-01
+setup,,__x64_sys_sched_get_priority_max,compiler_stage,source-intake,[Errno 2] No such file or directory: '/var/tmp/wk-livepatch-tty-20261024-01/image/kernel/sched/.syscalls.o.cmd',,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-01
+body,,__x64_sys_sched_get_priority_min,complete_load_admitted,1,,,,,24,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-02
+body,,__x64_sys_sched_get_priority_max,complete_load_admitted,1,,,,,24,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-02
+entry,,__x64_sys_sched_get_priority_min,emitted,1,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-02
+entry,,__x64_sys_sched_get_priority_max,emitted,1,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-cost-20261024-02
+setup,,,stopped_before_KVM,1,retired shared inputs.zip; use retained owned managers and rebuild the common observer,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-01
+link,,__x64_sys_sched_get_priority_min,errno,-95,execution_context,cold_link,V,0,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+link,,__x64_sys_sched_get_priority_max,errno,-95,execution_context,cold_link,V,0,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+guest,,,image_sha256,fca2a3ce6c1fd7bf75c14970424588819e034c85c8bc867612979097c769e381,,,,,,native,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,selected,0,60,60,0,0,100000,99972,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,selected,1,60,60,1,1,100000,99252,98000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,selected,2,60,60,0,0,100000,100102,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,selected,3,60,60,1,1,100000,100162,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,peer,0,61,61,1,1,100000,100282,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,peer,1,61,61,0,0,100000,100312,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,peer,2,61,61,1,1,100000,102512,100000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,native,peer,3,61,61,0,0,100000,100282,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+guest,,,image_sha256,fca2a3ce6c1fd7bf75c14970424588819e034c85c8bc867612979097c769e381,,,,,,compiled,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,selected,0,62,62,0,0,100000,100172,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,selected,1,62,62,1,1,100000,100082,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,selected,2,62,62,0,0,100000,99662,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,selected,3,62,62,1,1,100000,100842,100000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,peer,0,65,65,1,1,100000,99762,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,peer,1,65,65,0,0,100000,99342,98000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,peer,2,65,65,1,1,100000,99722,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+native_diagnostic,,,calls,2000,no compiled view was established in the attempted mixed guest,,,,,compiled,peer,3,65,65,0,0,100000,100672,99000,0,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+observer,,,recorded_compiled_count_rows,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,KVM_attempts,3,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,complete_load_admissions,2,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,entries_emitted,2,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,task_link_refusals,2,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,process_versions_installed,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,diagnostic_native_loop_calls,32000,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,new_function_prices,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,new_agent_decisions,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
+scope,,,new_credit_ns,0,,,,,,,,,,,,,,,,,/workspaces/repository/results/wk-priority-link-observed-20261024-02
