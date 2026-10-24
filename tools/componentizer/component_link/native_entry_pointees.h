@@ -6,6 +6,7 @@
 #include "native_array_shapes.h"
 #include "native_pointer_transport.h"
 #include "opaque_address.h"
+#include "../idioms/native_used_fields.h"
 #include <llvm/IR/DIBuilder.h>
 
 namespace component_link {
@@ -76,14 +77,22 @@ inline unsigned restoreNativePointees(llvm::Function &function,
         ebpfos::component_link::opaqueAddressLayout(types,nativeId,current) &&
         ebpfos::component_link::opaqueAddressLayout(types,nativeId,source) &&
         ebpfos::component_link::nativePointerTransportLayout(types,nativeId,source,argument);
-    if (!erased && !writer && !arrays && !forwarded)continue;
+    // The source and image may differ in unused tail storage. Match every
+    // actual scalar access against both field layouts before importing the
+    // image's physical pointer type. This does not infer an object capability:
+    // instructions, source ABI, parameter roles and writer rows stay intact.
+    bool fields=!erased && !writer && !arrays && !forwarded &&
+        ebpfos::objectParameterLayout(types,nativeId,current,true) &&
+        !ebpfos::objectParameterLayout(types,nativeId,current) &&
+        ebpfos::nativeUsedFieldLayout(types,nativeId,source,argument,true,true);
+    if (!erased && !writer && !arrays && !forwarded && !fields)continue;
     auto *pointer=types.image.type(types.image.strip(nativeId));
     auto *record=pointer && btf_is_ptr(pointer) ?
         types.image.type(types.image.strip(pointer->type)):nullptr;
     bool concrete=record && (btf_is_struct(record) || btf_is_int(record) ||
         btf_is_enum(record) || btf_is_enum64(record));
     if (!concrete || !record->size ||
-        (!forwarded && !ebpfos::objectParameterLayout(types,nativeId,source)))continue;
+        (!forwarded && !fields && !ebpfos::objectParameterLayout(types,nativeId,source)))continue;
     // A probe-only erased address needs no named kernel type. Reconstructing
     // an anonymous record forces stock candidate lookup with no name. Keep
     // its original zero-extent untrusted input; the cold binder checks it.

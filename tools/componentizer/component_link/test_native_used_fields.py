@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--tool', type=Path, required=True)
     parser.add_argument('--before', type=Path)
     parser.add_argument('--plugin', type=Path)
+    parser.add_argument('--register', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -71,7 +72,13 @@ int root(struct object *o,int index){BODY}
         ('renamed-field', 'return o->renamed;', False),
         ('changed-signedness', 'return o->value;', False),
         ('changed-offset', 'return o->value;', False),
-        ('changed-extent', 'return o->value;', False),
+        ('changed-extent', 'return o->value;', True),
+        ('grown-tail-write', 'o->value=index;return index;', True),
+        ('grown-tail-access', 'return o->more;', False),
+        ('shrunk-tail-read', 'return o->value;', True),
+        ('shrunk-tail-write', 'o->value=index;return index;', True),
+        ('shrunk-source-overrun', 'return ((volatile char*)o)[sizeof(*o)];', False),
+        ('cross-field-store', '*(volatile __int128*)o=index;return index;', False),
         ('bitfield-storage', 'return o->child.flag;', False),
         ('union-storage', 'return o->child.flag;', False),
         ('pointer-load', 'return *(volatile long**)&o->value!=0;', False),
@@ -102,8 +109,10 @@ int root(struct object *o,int index){BODY}
             text = text.replace('long value;', 'unsigned long value;')
         elif name == 'changed-offset':
             text = text.replace('long value;struct child child;', 'struct child child;long value;')
-        elif name == 'changed-extent':
+        elif name in ['changed-extent', 'grown-tail-write', 'grown-tail-access']:
             text = text.replace('char tail;', 'char tail;long more;')
+        elif name.startswith('shrunk-'):
+            text = text.replace('char tail;', '')
         elif name == 'bitfield-storage':
             text = text.replace('char flag;char added;', 'unsigned char flag:1;unsigned char added:1;')
         elif name == 'union-storage':
@@ -132,11 +141,38 @@ int root(struct object *o,int index){BODY}
                               if re.match(r'define .*@' + function + r'\(', line))
             typed = '"ebpfos.typed.object"' in definition
             expected = accepted and name not in ['scalar-write', 'nested-write', 'volatile-read',
-                                                 'integer-address', 'integer-address-only']
+                'integer-address', 'integer-address-only', 'changed-extent',
+                'grown-tail-write', 'shrunk-tail-read', 'shrunk-tail-write']
             assert typed == expected, (name, definition, expected)
             checks.append(dict(control=name, arm='object-contract', compatible=int(typed),
                                expected=int(expected), status='typed' if typed else 'unchanged'))
         assert (out / (name + '.bc')).read_bytes() == original
+        if args.register:
+            # Preserve the logical source prototype while reconciling only
+            # its physical pointer description; executable IR must stay exact.
+            ir = subprocess.check_output(['llvm-dis-18', out / (name + '.bc'), '-o', '-'], text=True)
+            header = next(line for line in ir.splitlines()
+                          if line.startswith('define ') and '@' + function + '(' in line)
+            scope = re.search(r'!dbg !(\d+)', header)[1]
+            node = next(line for line in ir.splitlines() if line.startswith('!' + scope + ' ='))
+            signature = re.search(r'type: !(\d+)', node)[1]
+            ir = ir.replace(header, header.replace(' {', ' !ebpfos.source.value-abi !99999 {'))
+            ir += '\n!99999 = !{!' + signature + '}\n'
+            (out / (name + '-source.ll')).write_text(ir)
+            run(name + '-source', ['llvm-as-18', out / (name + '-source.ll'), '-o',
+                                   out / (name + '-source.bc')])
+            run(name + '-register', [args.register.resolve(), out / (name + '-source.bc'),
+                 out / 'native', out / 'members', out / (name + '-register.bc'),
+                 out / (name + '-register.json')])
+            run(name + '-unchanged-body', ['llvm-diff-18', out / (name + '-source.bc'),
+                                           out / (name + '-register.bc')])
+            result = json.loads((out / (name + '-register.json')).read_text())[0]
+            assert bool(result['native_pointees_restored']) == accepted, (name, result)
+            run(name + '-register-abi', [args.tool.resolve(), out / (name + '-register.bc'),
+                 out / 'native', out / 'members', out / (name + '-register-abi.json')],
+                0 if accepted else 6)
+            checks.append(dict(control=name, arm='physical-pointer', compatible=int(accepted),
+                               expected=int(accepted), status=result['status']))
         if name in ['integer-address', 'integer-address-only']:
             oracle = out / (name + '-oracle.c')
             oracle.write_text(native.split('int root(')[0] +

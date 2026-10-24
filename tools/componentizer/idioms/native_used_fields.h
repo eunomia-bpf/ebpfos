@@ -13,8 +13,12 @@ namespace ebpfos {
 // this body. A changed, unused embedded child need not forbid an unchanged
 // field. Match field identity, offset, width and complete leaf layout; neither
 // total size nor a nominal record name alone proves an access compatible.
+// Only an entry ABI audit can compare different outer object extents. Object
+// capability inference keeps its original equal-extent requirement. Every
+// accessed field still matches in identity, offset, width and complete type,
+// and must fit in both source and native objects.
 inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
-                             uint64_t offset,uint64_t bytes) {
+                             uint64_t offset,uint64_t bytes,bool entryABI=false) {
  using namespace llvm;
  if(!source || !bytes)return false;
  if(objectParameterLayout(types,id,source)) {
@@ -25,14 +29,14 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
  auto *derived=dyn_cast<DIDerivedType>(source);
  if(btf_is_typedef(native))return nativeFieldRange(types,native->type,
      derived && derived->getTag()==dwarf::DW_TAG_typedef ? derived->getBaseType():source,
-     offset,bytes);
+     offset,bytes,entryABI);
  if(derived && derived->getTag()==dwarf::DW_TAG_typedef)
-  return nativeFieldRange(types,id,derived->getBaseType(),offset,bytes);
+  return nativeFieldRange(types,id,derived->getBaseType(),offset,bytes,entryABI);
  if(btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
   unsigned tag=btf_is_const(native) ? dwarf::DW_TAG_const_type :
       btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
   return derived && derived->getTag()==tag && derived->getAnnotations().empty() &&
-      nativeFieldRange(types,native->type,derived->getBaseType(),offset,bytes);
+      nativeFieldRange(types,native->type,derived->getBaseType(),offset,bytes,entryABI);
  }
  // Unions keep their complete existing comparison.
  // A partial bitfield storage unit can include a newly added or moved field.
@@ -40,7 +44,9 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
  if(!btf_is_struct(native) || !record || record->getTag()!=dwarf::DW_TAG_structure_type ||
      record->isForwardDecl() || !record->getAnnotations().empty() ||
      record->getName()!=types.image.name(id) || !native->size ||
-     record->getSizeInBits()!=uint64_t(native->size)*8 ||
+     (!entryABI && record->getSizeInBits()!=uint64_t(native->size)*8) ||
+     !record->getSizeInBits() || record->getSizeInBits()%8 ||
+     offset>record->getSizeInBits()/8 || bytes>record->getSizeInBits()/8-offset ||
      offset>native->size || bytes>native->size-offset)return false;
  for(auto *element:record->getElements()) {
   auto *member=dyn_cast<DIDerivedType>(element);
@@ -55,7 +61,7 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
        member->getOffsetInBits()!=btf_member_bit_offset(native,i) ||
        btf_member_bitfield_size(native,i) ||
        btf__resolve_size(types.image.data,field.type)!=int64_t(size))continue;
-   return nativeFieldRange(types,field.type,member->getBaseType(),offset-start,bytes);
+   return nativeFieldRange(types,field.type,member->getBaseType(),offset-start,bytes,entryABI);
   }
  }
  return false;
@@ -67,7 +73,8 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
 // bulk operations and merged address origins retain their existing refusal.
 // The body is still verified with the actual image's BTF and writer authority.
 inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *source,
-                                 const llvm::Value &input,bool numericObservations=false) {
+                                 const llvm::Value &input,bool numericObservations=false,
+                                 bool entryABI=false) {
  using namespace llvm;
  auto *pointer=types.image.type(types.image.strip(id));
  auto representation=[](Type *type) {
@@ -124,14 +131,14 @@ inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *sou
    if(auto *load=dyn_cast<LoadInst>(user)) {
     if(load->getPointerOperand()!=value || !load->getType()->isIntegerTy())return false;
     auto width=types.layout.getTypeStoreSize(load->getType());
-    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue()))return false;
+    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue(),entryABI))return false;
     continue;
    }
    if(auto *store=dyn_cast<StoreInst>(user)) {
     if(store->getPointerOperand()!=value || store->getValueOperand()==value ||
         !store->getValueOperand()->getType()->isIntegerTy())return false;
     auto width=types.layout.getTypeStoreSize(store->getValueOperand()->getType());
-    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue()))return false;
+    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue(),entryABI))return false;
     continue;
    }
    if(auto *call=dyn_cast<CallBase>(user)) {
@@ -163,7 +170,8 @@ inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *sou
  return true;
 }
 inline bool nativeUsedFieldLayout(ImageTypes &types,unsigned id,llvm::DIType *source,
-                                  const llvm::Argument &argument,bool numericObservations=false) {
+                                  const llvm::Argument &argument,bool numericObservations=false,
+                                  bool entryABI=false) {
  if(argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
      argument.hasAttribute(llvm::Attribute::ByRef) || argument.hasPreallocatedAttr())return false;
  // An address word stays an integer through this audit. It is already part
@@ -175,6 +183,6 @@ inline bool nativeUsedFieldLayout(ImageTypes &types,unsigned id,llvm::DIType *so
  // ABI comparison can retain numeric observations of the original register.
  // Object inference uses the stricter default: observed address bits cannot
  // establish a typed-object capability.
- return nativeUsedFieldValue(types,id,source,argument,numericObservations);
+ return nativeUsedFieldValue(types,id,source,argument,numericObservations,entryABI);
 }
 }
