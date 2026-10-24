@@ -1,0 +1,14 @@
+{
+  "raw": "results/p-change-closure-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "tool": "python3 tools/change_study_bindings.py --retain-unbound-callees",
+  "extractor": "units --native-symbols IMAGE_CODE_SYMBOLS",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "native_registry": "results/p-change-records-20261024/full-export/native-set.def",
+  "image": "results/p-change-records-20261024/bzImage.gz",
+  "image_sha256": "b62bae16faa41dd6ce94e982d6bf199be837b22e87bc7a41e573b7b9a5923e85",
+  "compiler": "retained LLVM18.1.3 ELF with rebuilt source extractor; same compiler in both arms; -mcpu=v4",
+  "scope": "100 fixes;156 unchanged source cuts;direct then changed-function-only checks",
+  "scratch": "/var/tmp/ebpfos-p/change-closure-20261024",
+  "scratch_cap_bytes": 42949672960
+}

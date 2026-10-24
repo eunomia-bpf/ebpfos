@@ -40,6 +40,7 @@ def prepare_sources(args,rows):
         from runtime.source_ir import extract_sources
         rows=extract_sources(args,rows)
     from tools.componentizer.native_set.compile_original_unit import preserve_source
+    from runtime.source_ir import native_symbols
     groups={};scopes=args.source_scopes.resolve()if args.source_scopes else None
     for row in rows:
         if row.get('source_error'):continue
@@ -48,6 +49,7 @@ def prepare_sources(args,rows):
         build=(args.manifest.parent/row['source_build']).resolve()
         command=Path(row['source_command'])
         groups.setdefault((build,command,Path(row['source'])),[]).append(row)
+    native_options=native_symbols(args)if groups else[]
     for index,((build,command,source),selected)in enumerate(groups.items()):
         work=args.work/'frontend'/str(index);logs=args.out/'frontend'/str(index)
         work.mkdir(parents=True,exist_ok=True);logs.mkdir(parents=True,exist_ok=True)
@@ -73,7 +75,8 @@ def prepare_sources(args,rows):
             (logs/'source.bc.gz').write_bytes(gzip.compress(unit.read_bytes()))
             extracted=work/'units'
             command_run('extract-named-sources',[args.compiler_tools/'units','--input',unit,'--out',extracted,
-                '--native-set',args.native_set,'--select-function',','.join(row['function']for row in selected)])
+                '--native-set',args.native_set,'--select-function',','.join(row['function']for row in selected),
+                *native_options])
             with(extracted/'functions-0.tsv').open()as stream:
                 inventory={row['function']:row for row in csv.DictReader(stream,delimiter='\t')}
             component=None
@@ -423,6 +426,7 @@ def main():
     parser.add_argument('--native-inline-ir',type=Path,
                         help='real retained inline definitions for both lowering and entry preparation')
     parser.add_argument('--component-closure',action='store_true',help='retain actual configured-TU callees and link current-image verified providers from this cut, then verify complete graphs')
+    parser.add_argument('--retain-unbound-callees',action='store_true',help='include retained source callees absent from the native image in each checked graph; keep available native callees as imports')
     parser.add_argument('--export-functions-file',type=Path,help='named public exports for every version; other selected functions remain checked providers')
     parser.add_argument('--runtime-version',help='select one emitted source version for the named batch runtime; all versions are exported for rt.py run plans')
     parser.add_argument('--provider-refusals',type=Path,action='append',default=[],

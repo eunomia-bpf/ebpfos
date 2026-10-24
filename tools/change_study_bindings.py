@@ -177,6 +177,7 @@ def main():
     p.add_argument('--compiler-tools',type=Path)
     p.add_argument('--runtime-tools',type=Path)
     p.add_argument('--native-inline-ir',type=Path,help='same retained native inline input for paired image replays')
+    p.add_argument('--retain-unbound-callees',action='store_true',help='retain source bodies without native image entries in the verified graph')
     p.add_argument('--jobs',type=int,default=4)
     p.add_argument('--benchmark',type=Path,default=ROOT/'experiments/wk-change-study/results.csv')
     p.add_argument('--verify',action='store_true')
@@ -219,6 +220,7 @@ def main():
         '--native-registry',a.native_set,'--compile-mode','auto','--jobs',str(a.jobs),
         '--work',a.work/'replay','--out',a.out/'replay','--through','verify']
     if a.native_inline_ir:argv+=['--native-inline-ir',a.native_inline_ir]
+    if a.retain_unbound_callees:argv+=['--retain-unbound-callees']
     packed(a.out/'replay-command.json.gz',list(map(str,argv)))
     with(a.out/'replay.log').open('wb')as log:
         result=subprocess.run(list(map(str,argv)),cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)

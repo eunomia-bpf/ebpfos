@@ -53,6 +53,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include <set>
+#include <fstream>
 #include <sys/resource.h>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
@@ -70,6 +71,8 @@ static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
 static cl::opt<bool> DirectCallClosure("direct-call-closure", cl::init(false),
     cl::desc("Retain available direct callees and source contracts on remaining declarations"));
+static cl::opt<std::string> NativeSymbols("native-symbols", cl::init(""),
+    cl::desc("Retain source callees absent from this native code symbol inventory"));
 static cl::opt<bool> PreserveRootInlining("preserve-root-inlining", cl::init(false),
     cl::desc("Keep the source root's actual inlining attributes for source-provider composition"));
 static cl::opt<bool> PreserveSourceBodies("preserve-source-bodies", cl::init(false),
@@ -373,6 +376,16 @@ int main(int argc, char **argv) {
   manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry\n";
   component_link::CodeDependencies dependencies;
   whole_kernel::AssemblyDeclarations assemblyDeclarations;
+  std::set<std::string> nativeSymbols;
+  if (!NativeSymbols.empty()) {
+    std::ifstream inventory(NativeSymbols);
+    if (!inventory) { errs() << "cannot read native code symbols\n"; return 1; }
+    std::string name;
+    while (inventory >> name) nativeSymbols.insert(name);
+    if (inventory.bad() || nativeSymbols.empty()) {
+      errs() << "invalid or empty native code symbols\n"; return 1;
+    }
+  }
   std::set<std::string> selectedFunctions(SelectFunctions.begin(), SelectFunctions.end());
   unsigned id = 0;
   for (Function &root : *source) {
@@ -433,7 +446,8 @@ int main(int argc, char **argv) {
           if (auto *call = dyn_cast<CallBase>(&instruction))
             if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
               if (!callee->isDeclaration() && !callee->isIntrinsic() &&
-                  (DirectCallClosure || callee->hasFnAttribute(ebpfos::FiniteRecursionBody)) &&
+                  (DirectCallClosure || callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
+                   (!NativeSymbols.empty() && !nativeSymbols.count(callee->getName().str()))) &&
                   seen.insert(callee).second)
                 bodies.push_back(callee);
       }

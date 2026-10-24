@@ -13,6 +13,40 @@ from runtime.source_ir import extract_sources
 
 class SourceIRTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('EBPFOS_TEST_SOURCE_UNITS'), 'needs the existing source extractor')
+    def test_unbound_direct_source_bodies_survive_and_native_edges_stay_imports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'source.c'
+            source.write_text('extern int absent(int);\n'
+                'int native(int x) { return x + 100; }\n'
+                'static int private_tail(int x) { return absent(x) + 3; }\n'
+                'static int private_leaf(int x) { return private_tail(x) + 5; }\n'
+                'int root(int x) { return private_leaf(x) + native(x); }\n')
+            unit = root / 'source.bc'
+            subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-Xclang', '-disable-llvm-passes',
+                            '-emit-llvm', '-c', source, '-o', unit], capture_output=True, check=True)
+            image = root / 'native.o'
+            # The actual code image has only the surviving native entry.
+            native_source = root / 'native.c'
+            native_source.write_text('int native(int x) { return x + 100; }\n')
+            subprocess.run(['clang-18', '-c', native_source, '-o', image], capture_output=True, check=True)
+            native = root / 'native.def'
+            native.write_text('')
+            args = SimpleNamespace(work=root / 'work', out=root / 'out',
+                compiler_tools=Path(os.environ['EBPFOS_TEST_SOURCE_UNITS']).parent,
+                native_set=native, btf=image, retain_unbound_callees=True)
+            row, = extract_sources(args, [dict(id=1, function='root', source=str(unit))])
+            self.assertNotIn('source_error', row, row)
+            code = subprocess.check_output(['llvm-dis-18', row['source'], '-o', '-'], text=True)
+            defined = subprocess.check_output(['llvm-nm-18', '--defined-only', row['source']], text=True)
+            self.assertIn(' private_leaf', defined)
+            self.assertIn(' private_tail', defined)
+            self.assertNotIn(' native', defined)
+            self.assertNotIn(' absent', defined)
+            self.assertIn('i32 3', code)
+            self.assertIn('i32 5', code)
+
+    @unittest.skipUnless(os.environ.get('EBPFOS_TEST_SOURCE_UNITS'), 'needs the existing source extractor')
     def test_retained_tu_keeps_real_callee_in_component_and_provider(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -35,11 +35,11 @@
   "stage_rerun": "python3 tools/change_study.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-study-20261024 --classify-stages",
   "initial_intake": "python3 tools/change_study.py --config experiments/wk-change-study/config.json",
   "source_units": "results/wk-source-discovery-20261024/link-units.json.gz",
-  "binding_replay": "results/p-change-records-20261024/after/replay",
+  "binding_replay": "results/p-change-closure-20261024/after/replay",
   "binding_image": "results/p-change-records-20261024/vmlinux.gz",
   "binding_selection": "results/p-change-records-20261024/full-export/native-set.def",
   "binding_replay_tool": "tools/change_study_bindings.py",
-  "binding_compiler_identity": "retained LLVM18.1.3 ELF;-mcpu=v4;results/p-change-records-20261024/compiler-tools.tar.gz",
+  "binding_compiler_identity": "retained LLVM18.1.3 ELF with rebuilt source extractor;-mcpu=v4;results/p-change-closure-20261024/compiler-tools.tar.gz",
   "source_units_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
   "checked_policy": "verifier_refusals",
   "verification_snapshot": {
@@ -50,5 +50,6 @@
   },
   "binding_source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
   "effects_rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-update-20261024T191200Z/study --effects-only --effects-reader results/u-asm-effects-20261024/reader.gz --effects-host results/u-asm-effects-20261024/host.gz",
-  "native_inline_ir": "/workspaces/repository/.build/wk-link-image/image/kernel/ebpfos/native_inline.o"
+  "native_inline_ir": "/workspaces/repository/.build/wk-link-image/image/kernel/ebpfos/native_inline.o",
+  "binding_retain_unbound_callees": true
 }

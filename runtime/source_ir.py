@@ -6,12 +6,37 @@ from pathlib import Path
 import subprocess
 
 
+def native_symbols(args):
+    """Keep private source helpers when no native code entry can supply them.
+
+    This inventory chooses source bodies, never registrations or contracts.
+    Missing definitions remain imports; the complete resulting graph must
+    still pass ordinary compilation and the stock verifier.
+    """
+    if not getattr(args, 'retain_unbound_callees', False):
+        return []
+    from runtime.source import packed
+    target = args.work / 'native-code-symbols.txt'
+    args.work.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
+    argv = ['llvm-nm-18', '--defined-only', '--format=posix', str(args.btf)]
+    result = subprocess.run(argv, capture_output=True, check=True)
+    names = sorted({fields[0] for line in result.stdout.decode().splitlines()
+        if len(fields := line.split()) >= 2 and fields[1] in {'t', 'T', 'w', 'W'}})
+    if not names:
+        raise ValueError('native image has no code symbols')
+    target.write_text(''.join(name+'\n' for name in names))
+    packed(args.out / 'native-code-symbols.json.gz', dict(argv=argv, symbols=names))
+    return ['--native-symbols', str(target)]
+
+
 def extract_sources(args, rows):
     from runtime.source import packed, source_input
     groups = {}
     for row in rows:
         if not row.get('source_error') and Path(row['source']).suffix != '.c':
             groups.setdefault(row['source'], []).append(row)
+    native_options = native_symbols(args) if groups else []
     for index, (original, selected) in enumerate(groups.items()):
         work = args.work / 'ir-intake' / str(index)
         out = args.out / 'ir-intake' / str(index)
@@ -22,7 +47,8 @@ def extract_sources(args, rows):
                 (out / 'source.bc.gz').write_bytes(gzip.compress(source.read_bytes()))
                 argv = list(map(str, [args.compiler_tools / 'units', '--input', source,
                     '--out', work, '--native-set', args.native_set, '--select-function',
-                    ','.join(dict.fromkeys(row['function'] for row in selected))]))
+                    ','.join(dict.fromkeys(row['function'] for row in selected)),
+                    *native_options]))
                 result = subprocess.run(argv, capture_output=True,
                     env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf)), timeout=180)
             packed(out / 'extract.json.gz', dict(argv=argv, rc=result.returncode,
