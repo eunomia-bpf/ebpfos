@@ -62,6 +62,7 @@ def main():
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
+ p.add_argument('--native-object',type=Path,action='append',default=[],help='Trusted native version object, linked by Linux alongside the retained image')
  p.add_argument('--kernel-revision',help='Rebuild a recorded committed kernel revision; defaults to HEAD')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
@@ -150,7 +151,7 @@ def main():
  # The linker regenerates these two objects using the selected declarations.
  # Do not replace them again with objects compiled against the source default.
  objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
- replacements=[];extras=[];builds=[]
+ replacements=[];extras=[path.resolve() for path in a.native_object];builds=[]
  for stem in sorted(objects):
   suffix=str(base/(stem+'.o'))
   count=sum(s.endswith(suffix)for s in members)

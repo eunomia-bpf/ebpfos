@@ -1,0 +1,70 @@
+"""Link and roll back one image-resident native set through the RT framework."""
+import argparse
+import gzip
+import json
+import shlex
+import subprocess
+from pathlib import Path
+from runtime.pipeline import ROOT, guest
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['manifest', 'sdk', 'libbpf', 'image', 'work', 'out', 'workload']:
+        parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--setup', type=Path)
+    parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
+    parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
+    parser.add_argument('--rounds', type=int, default=4)
+    args = parser.parse_args(arguments)
+    if args.rounds < 1:
+        parser.error('positive switch rounds required')
+    args.work.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
+    work, out = args.work.resolve(), args.out.resolve()
+    rows = [line for line in args.manifest.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')]
+    if not rows:
+        parser.error('empty native manifest')
+    def run(label, command):
+        command = list(map(str, command))
+        result = subprocess.run(command, capture_output=True)
+        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command, rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr))
+        if result.returncode:
+            raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2000:])
+        return result.stdout
+    from entry_build import sdk_includes
+    includes = sdk_includes(args.sdk.resolve(), work, run)
+    define = '-DRT_NATIVE_CAPACITY='+str(max(len(rows), 1))
+    run('native-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', define,
+        *includes, '-I/usr/include/x86_64-linux-gnu', '-c', ROOT/'runtime/host/native_entries.bpf.c', '-o', work/'manager.o'])
+    libraries = shlex.split(subprocess.check_output(['llvm-config-18', '--link-static', '--ldflags', '--system-libs', '--libs', 'support'], text=True))
+    run('native-controller-build', ['clang++-18', '-static', '-O2', '-std=c++17', define,
+        *includes, '-I/usr/lib/llvm-18/include', ROOT/'runtime/host/native_link.cpp', args.libbpf.resolve(),
+        *libraries, '-lelf', '-lz', '-lzstd', '-o', work/'controller'])
+    files = dict(controller=work/'controller', **{'manager.o':work/'manager.o',
+        'manifest.tsv':args.manifest.resolve(), 'workload':args.workload.resolve()})
+    if args.setup:
+        files['setup.tsv'] = args.setup.resolve()
+    if args.background_workload:
+        files['background'] = args.background_workload.resolve()
+    for item in args.file:
+        name, path = item.split('=', 1)
+        if not name or '/' in name or name in files:
+            parser.error('guest file basename is empty, contains a slash or is duplicated')
+        files[name] = Path(path).resolve()
+    launch = ('/bin/busybox --install -s /bin\n'
+              '/bin/busybox taskset -c 0 /controller /manager.o /manifest.tsv '+str(args.rounds)+
+              (' /setup.tsv' if args.setup else ' -')+' /workload'+
+              (' /background' if args.background_workload else ' -')+' > /output/controller.log 2>&1\n'
+              'echo $? > /output/controller.rc\n')
+    (out/'launch.sh.gz').write_bytes(gzip.compress(launch.encode()))
+    guest(work, out, args.image.resolve(), files, launch, 'native-link', memory_mib=2048)
+    rc = int(gzip.decompress((out/'native-link/controller.rc.gz').read_bytes()))
+    if rc:
+        raise RuntimeError('native link controller failed: '+str(rc)+'; retain raw output')
+    print(json.dumps(dict(native_functions=len(rows), switch_rounds=args.rounds,
+                          trust='image-resident native code', admission_required=False)))
+
+
+if __name__ == '__main__':
+    main()

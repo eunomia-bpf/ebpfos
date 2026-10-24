@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Cold native transactions. Native calls never execute this policy. */
+#include <linux/bpf.h>
+#include <bpf/bpf_helpers.h>
+#include "../include/native_entries.h"
+extern int bpf_ebpfos_function_entries_open_native(const struct ebpfos_native_function_link *, __u32 entries__sz) __ksym;
+extern int bpf_ebpfos_function_entries_switch_atomic(__u32 fd, __u32 from, __u32 to) __ksym;
+extern int bpf_ebpfos_function_entries_switch(__u32 fd, __u32 from, __u32 to) __ksym;
+extern int bpf_ebpfos_function_entries_state(__u32 fd) __ksym;
+struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
+ __type(key,__u32); __type(value,struct rt_native_request); } requests SEC(".maps");
+static int resident=-1;
+SEC("syscall") int manage(void *context)
+{
+ __u32 key=0;struct rt_native_request *r=bpf_map_lookup_elem(&requests,&key);
+ int result=-22;
+ if(!r)return 0;
+ if(r->operation==0 && resident<0 && r->count && r->count<=RT_NATIVE_CAPACITY){
+  result=bpf_ebpfos_function_entries_open_native(r->entries,r->count*sizeof(r->entries[0]));
+  if(result>=0){resident=result;result=0;}
+ }else if(resident<0)result=-9;
+ else if(r->operation==1){
+  r->clock_begin=bpf_ktime_get_ns();r->clock_end=bpf_ktime_get_ns();
+  r->begin=bpf_ktime_get_ns();
+  if(r->atomic)result=bpf_ebpfos_function_entries_switch_atomic(resident,r->from,r->to);
+  else result=bpf_ebpfos_function_entries_switch(resident,r->from,r->to);
+  r->end=bpf_ktime_get_ns();
+ }else if(r->operation==2){
+  int state=bpf_ebpfos_function_entries_state(resident);
+  result=state<0?state:state?bpf_ebpfos_function_entries_switch(resident,state,0):0;
+  if(!result){result=bpf_sys_close(resident);if(!result)resident=-1;}
+ }else if(r->operation==3)result=bpf_probe_read_kernel(r->bytes,sizeof(r->bytes),(void *)r->address);
+ r->result=result;r->descriptor=resident;
+ r->state=resident<0?-1:bpf_ebpfos_function_entries_state(resident);
+ return 0;
+}
+char LICENSE[] SEC("license")="GPL";
