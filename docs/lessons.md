@@ -725,6 +725,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Kernel mapping synchronization can wrap after the final PGD](lessons/kernel-last-pgd-wrap.md) — The four-level loop needs the same below-start break as its five-level counterpart.
 - [A migration schema used a different character encoding](lessons/migration-schema-character-encoding.md) — Matching offsets hid signed/unsigned-char producer drift; planned and published BTF versions must agree before contract packaging.
 - [Local rollback cannot retract consumed pipe output](lessons/px1-rollback-consumed-pipe.md) — Restored request fields and successful retries still repeated bytes already observed by another process.
 - [Draining a shared pipe is not one producer's inverse](lessons/px1-rollback-shared-pipe-drain.md) — Full and count-limited drains lost another producer's completed output despite correct restored fields or remaining lengths.

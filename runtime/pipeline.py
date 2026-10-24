@@ -49,7 +49,7 @@ echo RT_COMPONENT_RESULTS_END
 
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
-    for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
+    for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
     for name,source in files.items():
         shutil.copyfile(source,fs/name);(fs/name).chmod(0o755)

@@ -1,0 +1,11 @@
+run,check,value,unit,status
+first-text-run,registration_acknowledged,0,count,stalled
+monitor-run,registration_acknowledged,0,count,stalled
+monitor-run,cpu1_RIP,0xffffffff8161b692,address,_raw_spin_lock+0x12
+monitor-run,loop_register_R12,0x2af7ce0000000000,address,below_requested_kernel_range
+wrap-guard-run,registration_errno,0,errno,pass
+wrap-guard-run,registration_ns,5125124,ns,diagnostic_not_priced
+wrap-guard-run,acknowledged_selections,50,count,pass
+wrap-guard-run,fork_restore_sum,508500,sum,unrelated_copy_source_failure
+wrap-guard-run,fork_restore_expected,506500,sum,unrelated_copy_source_failure
+publication,kernel_commit,acdac1621c7dad4c7b3c03ff412fc4f2612325b6,commit,pushed
