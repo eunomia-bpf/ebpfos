@@ -10,10 +10,12 @@
 
 namespace component_link {
 // A bare OS entry has no BPF runner supplying an implicit RCU interval.
-// Give a scalar, nonblocking pointer/current-task query its own interval.
+// Give a scalar, nonblocking pointer/current-task access its own interval.
 // This adds ordinary stock kfunc calls, no pointer facts: the verifier still checks every load,
-// derived lifetime, branch and release. Calls with unknown effects, writes,
-// atomic/volatile accesses and pointer results remain unchanged.
+// derived lifetime, branch, write authority and release. Plain integer stores
+// add no blocking call or pointer-typed escape; ptrtoint remains excluded.
+// Calls with unknown effects,
+// pointer stores, atomic/volatile accesses and pointer results remain unchanged.
 inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &image) {
  using namespace llvm;
  auto &module=*function.getParent();
@@ -27,6 +29,10 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
   if(auto *load=dyn_cast<LoadInst>(&instruction)) {
    if(!load->isSimple())return false;
    reads=true;needsScope|=load->getType()->isPointerTy();continue;
+  }
+  if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+   if(!store->isSimple() || !store->getValueOperand()->getType()->isIntegerTy())return false;
+   continue;
   }
   if(isa<PtrToIntInst>(instruction) || instruction.mayWriteToMemory()) {
    // Inline assembly uses an explicit memory clobber even for one CPU read.

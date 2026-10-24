@@ -1,0 +1,85 @@
+check,value,unit,evidence
+pty_get_lock,native,no native archive definition,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+pty_get_pktmode,native,no native archive definition,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+pty_set_lock,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in pty_set_lock at line 2155899620,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+pty_set_pktmode,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in pty_set_pktmode at line 2155903128,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+hung_up_tty_compat_ioctl,emitted,original_C_prepared_for_named_admission,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+tty_hung_up_p,emitted,original_C_prepared_for_named_admission,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+vfs_setpos,emitted,original_C_prepared_for_named_admission,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+generic_check_addressable,emitted,original_C_prepared_for_named_admission,results/rt-pty-flag-source-batches-20261021-01/functions.json.gz
+guest-callers_command_0_link,2,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_2_link,5,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_6_unlink,0,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_7_rollback,5,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_11_unlink,0,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_vfs_setpos_cold_refusal,-95,independently_verified;not_published;existing_native_context_check,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_terminal_and_position_cases,64,per_execution;50_checks;shared_lock_packet_flags;read_only_and_inaccessible_user_buffers;packet_header;plain_data;hangup;duplicate_file_positions;negative_seek_refusal,results/rt-pty-flag-source-batches-20261021-01/guest-callers/native/console.csv.gz
+guest-callers_console_first,64,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/console-first.csv.gz
+guest-callers_process_and_terminal_first,192,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/maps-first.csv.gz
+guest-callers_console_restored,64,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/console-restored.csv.gz
+guest-callers_process_and_terminal_restored,192,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/maps-restored.csv.gz
+guest-callers___x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers___x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_generic_check_addressable_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_hung_up_tty_compat_ioctl_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_tty_hung_up_p_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_closed_component_descriptors,5,published_descriptors,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/session-0/link-journal.csv.gz
+guest-callers_native_comparisons,7,separate_native_matching_outputs,results/rt-pty-flag-source-batches-20261021-01/guest-callers/differential.json.gz
+guest-callers_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-pty-flag-source-batches-20261021-01/guest-callers/native/version.gz
+guest-callers_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-pty-flag-source-batches-20261021-01/guest-callers/compiled/version.gz
+guest-scoped_command_0_link,2,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_2_link,5,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_6_unlink,0,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_7_rollback,5,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_command_11_unlink,0,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_vfs_setpos_cold_refusal,-95,independently_verified;not_published;existing_native_context_check,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/commands.jsonl.gz
+guest-scoped_terminal_and_position_cases,64,per_execution;50_checks;shared_lock_packet_flags;read_only_and_inaccessible_user_buffers;packet_header;plain_data;hangup;duplicate_file_positions;negative_seek_refusal,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/native/console.csv.gz
+guest-scoped_console_first,64,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/console-first.csv.gz
+guest-scoped_process_and_terminal_first,192,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/maps-first.csv.gz
+guest-scoped_console_restored,64,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/console-restored.csv.gz
+guest-scoped_process_and_terminal_restored,192,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/maps-restored.csv.gz
+guest-scoped___x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped___x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped_generic_check_addressable_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped_hung_up_tty_compat_ioctl_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped_tty_hung_up_p_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/call-counts.csv.gz
+guest-scoped_closed_component_descriptors,5,published_descriptors,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/session-0/link-journal.csv.gz
+guest-scoped_native_comparisons,7,separate_native_matching_outputs,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/differential.json.gz
+guest-scoped_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/native/version.gz
+guest-scoped_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-pty-flag-source-batches-20261021-01/guest-scoped/compiled/version.gz
+guest-current_command_0_link,2,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+guest-current_command_2_link,6,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+guest-current_command_6_unlink,0,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+guest-current_command_7_rollback,6,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+guest-current_command_11_unlink,0,active_bindings,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+guest-current_terminal_and_position_cases,64,per_execution;50_checks;shared_lock_packet_flags;read_only_and_inaccessible_user_buffers;packet_header;plain_data;hangup;duplicate_file_positions;negative_seek_refusal,results/rt-pty-flag-source-batches-20261021-01/guest-current/native/console.csv.gz
+guest-current_console_first,64,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/console-first.csv.gz
+guest-current_process_and_terminal_first,192,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/maps-first.csv.gz
+guest-current_console_restored,64,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/console-restored.csv.gz
+guest-current_process_and_terminal_restored,192,separate_native_matching_cases,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/maps-restored.csv.gz
+guest-current___x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+guest-current___x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+guest-current_generic_check_addressable_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+guest-current_hung_up_tty_compat_ioctl_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+guest-current_tty_hung_up_p_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+guest-current_vfs_setpos_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+guest-current_closed_component_descriptors,6,published_descriptors,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/link-journal.csv.gz
+guest-current_native_comparisons,7,separate_native_matching_outputs,results/rt-pty-flag-source-batches-20261021-01/guest-current/differential.json.gz
+guest-current_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-pty-flag-source-batches-20261021-01/guest-current/native/version.gz
+guest-current_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/version.gz
+generic_check_addressable_named_verifier,36,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/candidate11.verifier.gz
+hung_up_tty_compat_ioctl_named_verifier,14,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/candidate5.verifier.gz
+tty_hung_up_p_named_verifier,38,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/candidate7.verifier.gz
+vfs_setpos_named_verifier,64,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/candidate9.verifier.gz
+hung_up_tty_compat_ioctl_independent_source_verifier,13,processed_instructions;original_configured_C;admitted,results/rt-pty-flag-source-batches-20261021-01/state-pipeline/independent-verified.json.gz
+tty_hung_up_p_independent_source_verifier,30,processed_instructions;original_configured_C;admitted,results/rt-pty-flag-source-batches-20261021-01/state-pipeline/independent-verified.json.gz
+vfs_setpos_independent_source_verifier,59,processed_instructions;original_configured_C;admitted,results/rt-pty-flag-source-batches-20261021-01/state-pipeline/independent-verified.json.gz
+generic_check_addressable_independent_source_verifier,35,processed_instructions;original_configured_C;admitted,results/rt-pty-flag-source-batches-20261021-01/state-pipeline/independent-verified.json.gz
+flag_intake_stops,4,host_preparation_only;no_verifier_or_execution_credit,results/rt-pty-flag-source-batches-20261021-01/pipeline/independent-verified.json.gz
+scalar_writer_explicit_rcu,1,ordinary_stock_kfunc_scope;native_context_check_unchanged,results/rt-pty-flag-source-batches-20261021-01/scope-current/entry/3/component/driver.log.gz
+misdirected_driver_replay_retained,1,old_driver_used;no_repair_credit_for_this_pair,results/rt-pty-flag-source-batches-20261021-01/scope-prepare/entry/3/component/driver.log.gz
+host_compiler_scope_controls,25,compiler_eligibility_only;balanced_exits;pointer_escape_atomic_volatile_unknown_calls_excluded;plain_stores_gain_no_scope,results/rt-pty-flag-source-batches-20261021-01/query-scope-test-command.json.gz
+new_published_exports,4,independently_verified_bodies;native_context_repair;resident_UID_bindings_preserved,results/rt-pty-flag-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+all_recorded_kvm_boots,7,source_admission_plus_separate_native_compiled_pairs,results/rt-pty-flag-source-batches-20261021-01/state-pipeline/verify/kvm/named-source-list.serial.gz
+total_native_comparisons,21,separate_native_matching_outputs,results/rt-pty-flag-source-batches-20261021-01/guest-current/differential.json.gz
+relocated_executable_bytes,28802848,logical_bytes;four_completed_controllers;paths_content_modes_preserved,results/rt-pty-flag-source-batches-20261021-01/generated-client-relocations.json.gz
