@@ -1,0 +1,22 @@
+metric,value,unit,scope
+shared_source_reads,1,events,global
+shared_source_reads,1,events,private; actual U-derived file-field read; no source write or protocol change
+native_file_calls,8000000,calls,held; real /dev/urandom file; selection cleared after open
+native_file_calls,2100000,calls,global-0; real /dev/urandom file; selection cleared after open
+native_file_calls,2100000,calls,same-0; real /dev/urandom file; selection cleared after open
+native_file_calls,2100000,calls,same-1; real /dev/urandom file; selection cleared after open
+native_file_calls,2100000,calls,global-1; real /dev/urandom file; selection cleared after open
+native_file_calls,2100000,calls,after; real /dev/urandom file; selection cleared after open
+before_selected_mismatches,100000,calls,same native source/version and device; old image never binds its file operations
+native_views_published,2,views,"source-derived equal effects; native bodies trusted, not verifier-proved"
+added_shared_write_refused,-91,errno,file.f_pos write added to read-only source; zero publication
+unrelated_regular_file_read,64,bytes,/proc/version seek0/read64 while the noop version is selected
+path_only_seek_refused,-9,errno,O_PATH remains outside operation binding
+held_module_unload_refused,-11,errno,controller views closed; file retains native code until final close
+after_file_close_module_unload,0,errno,ordinary module unload succeeds after worker drain
+readonly_bpf_load_refused,-22,errno,actual typed file argument refuses fixed-memory declaration; unchanged stock check; zero publication
+verified_rollback_regression_calls,8800022,calls,memory dispatcher replaces individual device hooks; two verified versions and native global update
+verified_rollback_supervisor_revocations,0,calls,handled in-call file fault; healthy peer and global fix preserved
+native_total_calls,18500000,calls,actual file calls; no throughput or real-fix benefit claim
+legacy_native_regression_calls,18500000,calls,default null_lseek component; existing source and ABI refusals; new owner hook
+owner_resource_controls,6,controls,host execution of actual memory_open; bind failure releases final driver state; driver failure does not release twice

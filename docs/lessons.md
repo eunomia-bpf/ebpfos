@@ -727,6 +727,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Operations-table pointers can identify object types](lessons/operations-table-type-identity.md) — A valid method ABI does not preserve pointer-identity class predicates; owners opt in at their own operation installation point.
 - [Copy canonical text through its physical frame](lessons/kernel-text-copy-canonical-frame.md) — A selected virtual text mapping is not the global baseline.
 
 - [Kernel mapping synchronization can wrap after the final PGD](lessons/kernel-last-pgd-wrap.md) — The four-level loop needs the same below-start break as its five-level counterpart.

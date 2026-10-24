@@ -437,6 +437,55 @@ def report_object_retirement(raw,out,regression=None):
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
 
+def report_memory_device_views(raw,prior,out):
+ """Memory-device operations bind after driver open; native reads remain shared."""
+ records=[]
+ def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
+ before=raw/'before/run/object-link';boot=raw/'memory-current/object-link'
+ previous=rows(before/'held.csv.gz');assert len(previous)==1 and previous[0]['errors']==previous[0]['calls']=='100000'
+ assert rows(before/'pinned.csv.gz')[0]['module_error']=='0'
+ admission=report_object_link(raw/'memory-current',out)
+ assert admission['mode']=='native-comparison' and admission['native_publications']==2 and admission['refused_batches']==1
+ replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ prepared={r['name']:r for r in replies if r['op']=='prepare'}
+ assert [(prepared[n]['errno'],prepared[n]['compared_versions']) for n in ['same','seven','write']]==[(0,1),(0,2),(-91,1)]
+ assert prepared['write']['reason']=='source_effects_differ' and prepared['write']['kernel_publications']==0
+ for index in [0,1]:
+  value=json.loads(gzip.decompress((raw/('memory-current/source-effect-'+str(index)+'.json.gz')).read_bytes()));assert value['complete']
+  events=[event for block in value['definitions']['$entry']['blocks'] for event in block['events']]
+  assert len(events)==1 and events[0]['kind']=='read' and events[0]['address'].startswith('field(arg0:%struct.file = ')
+  add('shared_source_reads',len(events),'events','global' if index==0 else 'private; actual U-derived file-field read; no source write or protocol change')
+ total=0
+ for name,count,expected in [('held',80,7),('global-0',21,0),('same-0',21,0),('same-1',21,0),('global-1',21,0),('after',21,0)]:
+  samples=rows(boot/(name+'.csv.gz'));assert len(samples)==count
+  assert all(r['sample']==str(i) and r['version']==str(expected) and r['errors']=='0' and r['calls']=='100000' and int(r['end_ns'])>int(r['begin_ns']) for i,r in enumerate(samples))
+  calls=sum(int(r['calls']) for r in samples);total+=calls;add('native_file_calls',calls,'calls',name+'; real /dev/urandom file; selection cleared after open')
+ unrelated=rows(boot/'unrelated.csv.gz');assert unrelated==[dict(regular_seek='0',regular_read='64',path_seek='-1',path_errno='9')]
+ assert rows(boot/'pinned.csv.gz')[0]['module_error']=='-11' and rows(boot/'unload.csv.gz')[0]['module_error']=='0'
+ add('before_selected_mismatches',100000,'calls','same native source/version and device; old image never binds its file operations')
+ add('native_views_published',2,'views','source-derived equal effects; native bodies trusted, not verifier-proved')
+ add('added_shared_write_refused',-91,'errno','file.f_pos write added to read-only source; zero publication')
+ add('unrelated_regular_file_read',64,'bytes','/proc/version seek0/read64 while the noop version is selected')
+ add('path_only_seek_refused',-9,'errno','O_PATH remains outside operation binding')
+ add('held_module_unload_refused',-11,'errno','controller views closed; file retains native code until final close')
+ add('after_file_close_module_unload',0,'errno','ordinary module unload succeeds after worker drain')
+ refusal=raw/'verified-final';report_object_link(refusal,out)
+ rejected=[json.loads(line) for line in gzip.decompress((refusal/'object-link/object-session.jsonl.gz').read_bytes()).decode().splitlines()][-1]
+ log=gzip.decompress((refusal/'object-link/verifier-2-0.log.gz').read_bytes()).decode()
+ assert rejected['errno']==-22 and rejected['kernel_publications']==0 and rejected['reason']=='replacement_load_refused'
+ assert 'fixed memory cannot erase typed write authority' in log and 'limit 1000000' in log
+ add('readonly_bpf_load_refused',-22,'errno','actual typed file argument refuses fixed-memory declaration; unchanged stock check; zero publication')
+ regression=report_mixed_file_rollback(raw/'mixed-final',prior,raw/'mixed-measurement')
+ add('verified_rollback_regression_calls',regression['file_calls'],'calls','memory dispatcher replaces individual device hooks; two verified versions and native global update')
+ add('verified_rollback_supervisor_revocations',regression['supervisor_revocations'],'calls','handled in-call file fault; healthy peer and global fix preserved')
+ add('native_total_calls',total,'calls','actual file calls; no throughput or real-fix benefit claim')
+ legacy=report_native_objects(raw/'legacy-final',raw/'legacy-measurement')
+ add('legacy_native_regression_calls',legacy['native_calls'],'calls','default null_lseek component; existing source and ABI refusals; new owner hook')
+ controls=list(csv.DictReader((raw/'owner-controls/results.csv').open()));assert len(controls)==6 and all(r['passed']=='1' for r in controls)
+ add('owner_resource_controls',len(controls),'controls','host execution of actual memory_open; bind failure releases final driver state; driver failure does not release twice')
+ table(out,'results',records,['metric','value','unit','scope'])
+ return dict(native_calls=total,source_refusals=1,readonly_bpf_errno=-22,verified_regression_calls=regression['file_calls'])
+
 def report_file_open_costs(before,after,effects,mixed,prior,out):
  """Price complete file cycles; retain all counterbalanced round medians."""
  records=[];summaries={}
@@ -1257,7 +1306,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='memory-device-views':
+  if len(a.raw)!=2:p.error('memory-device-views requires native/verified sessions and retained direct-rejection root')
+  print(json.dumps(report_memory_device_views(*a.raw,a.out)));return
  if a.kind=='file-open-costs':
   if len(a.raw)!=5:p.error('file-open-costs requires original/optimized KVM sessions, zero-fix source preflight, verified regression and retained direct-rejection root')
   print(json.dumps(report_file_open_costs(*a.raw,a.out)));return

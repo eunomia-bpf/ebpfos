@@ -1,0 +1,18 @@
+{
+  "command": "python3 tools/rt.py check-native-objects --component noop --rounds 2 --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --work WORK --out OUT",
+  "kernel_before": "5fa287b1f42bc998fbcc11ccb0652ce59f07dfce",
+  "kernel_after": "970048398f0821305540a6f0c54350ed756bccc7",
+  "raw": "results/rt-vfs-file-views-20261024-01",
+  "final_runs": [
+    "memory-current",
+    "legacy-final",
+    "mixed-final",
+    "verified-final"
+  ],
+  "source": "full Linux fs/read_write.c; noop_llseek returns file->f_pos + 7; same file-field read",
+  "verification": "native module trusted; direct stock read-only load refuses; old effect-free guard regression passes",
+  "owner_controls": "python3 runtime/test_memory_owner_open.py --work WORK --out OUT",
+  "report": "python3 -m runtime.measurement RAW results/rt-file-direct-fault-20261024-01 --kind memory-device-views --out OUT",
+  "scratch_cap_gib": 40,
+  "scope": "memory_open owner opt-in; five supported operation slots; no whole-VFS or real-fix claim"
+}
