@@ -44,19 +44,23 @@ inline unsigned scalarRecordScalarBits(const btf_type *t) {
       !(btf_int_encoding(t)&BTF_INT_BOOL)?t->size*8:0;
   return btf_is_enum(t)||btf_is_enum64(t)?t->size*8:0;
 }
-// A native two-register result contains exactly two scalar words. No field
-// carries an address capability or an additional declaration contract.
+// A padding-free integer result occupies two x86 INTEGER eightbytes. Native
+// fields can have different C widths; no field carries an address capability
+// or an additional declaration contract.
 inline bool nativeResult2Type(const btf *types,unsigned id) {
   if(scalarRecordTypeTags(types,id))return false;
   auto *t=scalarRecordType(types,id);
-  if(!t || !btf_is_struct(t) || t->size!=16 || btf_vlen(t)!=2)return false;
-  for(unsigned i=0;i<2;++i) {
+  if(!t || !btf_is_struct(t) || t->size!=16 || !btf_vlen(t))return false;
+  unsigned offset=0;
+  for(unsigned i=0;i<btf_vlen(t);++i) {
     auto &m=btf_members(t)[i];
-    if(btf_member_bit_offset(t,i)!=64*i || btf_member_bitfield_size(t,i) ||
-        scalarRecordTypeTags(types,m.type) ||
-        !scalarRecordWordType(scalarRecordType(types,m.type)))return false;
+    unsigned bits=scalarRecordScalarBits(scalarRecordType(types,m.type));
+    if(!bits || offset%bits || btf_member_bit_offset(t,i)!=offset ||
+        btf_member_bitfield_size(t,i) || scalarRecordTypeTags(types,m.type) ||
+        bits>128-offset)return false;
+    offset+=bits;
   }
-  return true;
+  return offset==128;
 }
 inline bool nativeResult2Tag(const btf *types,unsigned function) {
   for(unsigned i=1;auto *t=btf__type_by_id(types,i);++i)

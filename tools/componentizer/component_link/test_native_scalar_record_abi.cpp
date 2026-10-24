@@ -105,6 +105,45 @@ int main(int argc,char **argv) {
   assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
   checks+=4;btf__free(n);btf__free(c);
  }
+ // Mixed-width result fields still fill exactly two INTEGER eightbytes.
+ // Each complete native field must keep its width, alignment and contracts.
+ for(const auto &layout:std::vector<std::vector<unsigned>>{{8,4,4},{4,4,8},{4,4,4,4},
+     {2,2,4,8},{1,1,2,4,8},{8,2,2,1,1,2},std::vector<unsigned>(16,1)})
+ for(unsigned mode=0;mode<12;++mode) {
+  auto *n=btf__new_empty(),*c=btf__new_empty();
+  int word=btf__add_int(n,"word",8,0),cw=btf__add_int(c,"word",8,0);
+  std::vector<int> fields;
+  for(unsigned i=0;i<layout.size();++i) {
+   int field=btf__add_int(n,("field"+std::to_string(i)).c_str(),layout[i],BTF_INT_SIGNED);
+   if(!i && mode==2)field=btf__add_ptr(n,word);
+   if(!i && mode==3)field=btf__add_float(n,"floating",layout[i]);
+   if(!i && mode==4)field=btf__add_const(n,field);
+   if(!i && mode==10)field=btf__add_int(n,"boolean",1,BTF_INT_BOOL);
+   fields.push_back(field);
+  }
+  int record=btf__add_struct(n,"mixed_result",16);unsigned offset=0;
+  for(unsigned i=0;i<fields.size();++i) {
+   unsigned actual=offset;
+   if(mode==7 && !i)actual+=8;
+   if(mode==8 && i+1==fields.size())actual+=8;
+   if(mode==9 && !i)actual=layout[0]*8;
+   btf__add_field(n,("member"+std::to_string(i)).c_str(),fields[i],actual,mode==1&&!i?1:0);
+   offset+=layout[i]*8;
+  }
+  if(mode==5 || mode==6)btf__add_decl_tag(n,"field:protected",record,mode==5?-1:0);
+  unsigned result=mode==11?btf__add_typedef(n,"result_alias",record):record;
+  int np=btf__add_func_proto(n,result);btf__add_func_param(n,"input",word);
+  int nf=btf__add_func(n,"entry",BTF_FUNC_GLOBAL,np);
+  int cp=btf__add_func_proto(c,cw);btf__add_func_param(c,"input",cw);
+  int cf=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,cp);
+  btf__add_decl_tag(c,"ebpfos:native-result2",cf,-1);
+  bool expected=mode==0 || mode==11;
+  assert(ebpfos::component_link::nativeResult2Type(n,result)==expected);
+  assert(cell_native_result2_type(n,result)==expected);
+  assert(ebpfos::component_link::nativeResult2Register(n,result,c,cw,cf)==expected);
+  assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
+  checks+=4;btf__free(n);btf__free(c);
+ }
  // Mixed record/scalar inputs retain each scalar's C width, including its
  // normal x86 32-bit narrow-argument extension. Record words stay 64-bit.
  for(unsigned bytes:{1u,2u,4u,8u})for(bool sign:{false,true})for(unsigned mode=0;mode<13;++mode) {

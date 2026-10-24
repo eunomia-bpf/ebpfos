@@ -6,7 +6,7 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ['tool','abi','input','image','old-image','work','out']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--function',required=True);p.add_argument('--plugin',type=Path);a=p.parse_args();a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
+ p.add_argument('--function',required=True);p.add_argument('--source-field',default='value');p.add_argument('--plugin',type=Path);a=p.parse_args();a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
  def run(label,args):
   q=subprocess.run(list(map(str,args)),capture_output=True);(a.out/(label+'.log')).write_bytes(q.stdout+q.stderr);q.check_returncode();return q.stdout.decode()
  source=run('input',['llvm-dis-18',a.input,'-o','-']);members=a.work/'members';members.write_text(a.function+'\n')
@@ -18,7 +18,7 @@ def main():
   ('captured-output',source.replace('ptr nocapture writeonly %integer.result','ptr writeonly %integer.result'),a.image,False),
   ('readonly-output',source.replace('ptr nocapture writeonly %integer.result','ptr nocapture readonly %integer.result'),a.image,False),
   ('existing-caller',source+'\ndefine void @existing_caller(i64 %x,ptr %out) { call void @'+a.function+'(i64 %x,ptr %out)\nret void\n}\n',a.image,False),
-  ('different-source-record',source.replace('name: "tnum"','name: "other_record"'),a.image,False)]
+  ('different-source-field',source.replace('name: "'+a.source_field+'"','name: "other_field"'),a.image,False)]
  for label,text,image,expected in cases:
   before=a.work/(label+'.ll');before.write_text(text);after=a.work/(label+'.bc');report=a.out/(label+'.json')
   run(label,[a.tool,before,image,members,after,report]);rows=json.loads(report.read_text());restored=rows[0]['status']=='registers_restored'

@@ -1,0 +1,57 @@
+kind,function,metric,before,after,delta,scope,source
+audit,,historical_names,709,709,0,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,available_inputs,677,677,0,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,missing_inputs,32,32,0,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,compatible_ABIs,526,527,1,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,native_omits_used_formal,4,3,-1,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,ABI_regressions,0,0,0,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,identical_register_outputs,,676,,matched compiler;old result image BTF,results/p-result-layout-20261024/audit.json.gz
+audit,,unchanged_existing_BPF_objects,,24,,matched compiler;old result image BTF,results/p-result-layout-20261024/unchanged-objects.json.gz
+KVM,,selected_originals,29,29,0,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,prepared_entries,24,25,1,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,verified_global_bindings,24,25,1,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,whole_image_denominator,20965,20965,0,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,whole_image_measured_link_gain,0,1,1,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,whole_image_percentage_point_gain,0,0.004769854519437157,0.004769854519437157,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,entry_byte_checks,120,125,5,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,matched_workload_windows,6,6,0,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,native_equal_result_pairs,196608,196608,0,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,mixed_width_result_pairs,24576,24576,0,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+KVM,,new_function_active_window_native_caller_invocations,0,8192,8192,same image;global link/unlink/recovery,results/p-result-layout-20261024/measurements.json.gz
+controls,,host_kernel_ABI_controls,,728,,host controls;benchmark overlap only,results/p-result-layout-20261024/abi-controls.log
+controls,,CLI_pass_cases,,16,,host controls;benchmark overlap only,results/p-result-layout-20261024/mixed-controls.log;word-controls.log
+controls,,runtime_controls,,26,,host controls;benchmark overlap only,results/p-result-layout-20261024/runtime-controls.log
+controls,,original_stable_commits,,100,,host controls;benchmark overlap only,results/p-result-layout-20261024/stable-study-overlap.json
+controls,,changed_stable_names_matching_measured_repair,,0,,host controls;benchmark overlap only,results/p-result-layout-20261024/stable-study-overlap.json
+function,timespec64_add_safe,verified_link,0,0,0,P,results/p-result-layout-20261024/after/per-function.jsonl.gz; emit: missing_compiled_dependency
+function,ns_to_timespec64,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,ns_to_kernel_old_timeval,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_const,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_range,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_lshift,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_rshift,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_arshift,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_add,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_sub,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_neg,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_and,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_or,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_xor,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_mul,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_union,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_intersect,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_cast,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_subreg,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_clear_subreg,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_with_subreg,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_const_subreg,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_bswap16,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_bswap32,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,tnum_bswap64,verified_link,1,1,0,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+function,arg_join_imprecise,verified_link,0,0,0,P,results/p-result-layout-20261024/after/per-function.jsonl.gz; emit: native_omits_used_formal
+function,inode_set_ctime_to_ts,verified_link,0,0,0,P,results/p-result-layout-20261024/after/per-function.jsonl.gz; emit: missing_compiled_dependency
+function,simple_inode_init_ts,verified_link,0,0,0,P,results/p-result-layout-20261024/after/per-function.jsonl.gz; emit: missing_compiled_dependency
+function,ZSTD_dParam_getBounds,verified_link,0,1,1,linked,results/p-result-layout-20261024/after/per-function.jsonl.gz
+checks,,inserted_index_NULL_loop_checks,,0,,No checks added by this ABI rule,results/p-result-layout-20261024/audit.json.gz
+checks,,stable_fix_inserted_check_ns_per_call,,unmeasured,,Not a changed function in WK stable study,experiments/wk-change-study/results.csv
+scratch,,removed_bytes,,8048996452,,P,results/p-result-layout-20261024/cleanup.json
