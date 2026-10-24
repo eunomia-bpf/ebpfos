@@ -11,9 +11,14 @@ class NativeInterfaces(unittest.TestCase):
    rows=[dict(classification='native_abi_adapter_required',abi_detail=detail,missing_symbol=name)
          for detail,name in [('record','value'),('record','value'),('record','pair'),('variadic','format')]]
    rows += [dict(classification='native_symbol_absent',missing_symbol='missing')]*4
+   rows += [dict(classification='checked_native_declaration_not_selected',
+                 abi_detail='checked_native_declaration_not_selected',missing_symbol='ordinary')]
    path.write_bytes(gzip.compress(json.dumps(rows).encode()))
    self.assertEqual(requested_functions(classification=path),(['pair','value'],'record'))
    self.assertEqual(requested_functions(classification=path,abi_detail='variadic'),(['format'],'variadic'))
+   self.assertEqual(requested_functions(classification=path,
+       binding_class='checked_native_declaration_not_selected'),
+       (['ordinary'],'checked_native_declaration_not_selected'))
    names=Path(directory)/'names';names.write_text('second\nfirst\nsecond\n')
    self.assertEqual(requested_functions(functions=names),(['first','second'],None))
 
@@ -38,6 +43,22 @@ class NativeInterfaces(unittest.TestCase):
        'NATIVE_ARG(wide, 0, "arg:max:7")\n'
        'NATIVE_FUNCTION(missing, missing, KF_DESTRUCTIVE)\n')
    self.assertEqual([row['function'] for row in refused],['projected'])
+
+ def test_flag_only_abi_entry_recovers_source_but_contracts_and_other_mappings_refuse(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);catalog=root/'catalog.def'
+   catalog.write_text('NATIVE_FUNCTION(plain, __ebpfos_native_abi_plain, KF_DESTRUCTIVE | KF_SLEEPABLE)\n'
+       'NATIVE_FUNCTION(tagged, __ebpfos_native_abi_tagged, KF_DESTRUCTIVE)\n'
+       'NATIVE_ARG(__ebpfos_native_abi_tagged, 0, "arg:trusted")\n'
+       'NATIVE_FUNCTION(aliased, __ebpfos_native_abi_aliased, KF_DESTRUCTIVE)\n'
+       'NATIVE_ALIAS(other, __ebpfos_native_abi_aliased)\n'
+       'NATIVE_FUNCTION(replacement, other_body, KF_DESTRUCTIVE)\n')
+   def run(*args):self.fail('complete flag-only declarations need no inferred metadata')
+   selected,refused=original_contracts(functions=['plain','tagged','aliased','replacement'],
+       catalog=catalog,image=root/'image',registrar=root/'registrar',work=root,run=run)
+   self.assertEqual(selected.read_text(),
+       'NATIVE_FUNCTION(plain, plain, KF_DESTRUCTIVE | KF_SLEEPABLE)\n')
+   self.assertEqual({r['function']for r in refused},{'tagged','aliased','replacement'})
 
  def test_bounded_result_projection_is_reproved_without_changing_contracts(self):
   with tempfile.TemporaryDirectory()as directory:
@@ -93,10 +114,14 @@ __attribute__((noinline)) word direct(word a,word b,word c,word d,word e){return
    (base/'.provider.o.cmd').write_text('saved := clang-18 -O2 -g -emit-llvm -c -o provider.o '+str(code)+'\nsource_provider.o := '+str(code)+'\n')
    subprocess.run(['llvm-ar-18','cDPrST',base/'vmlinux.a',unit],check=True,capture_output=True)
    registry=root/'old.def';registry.write_text('NATIVE_FUNCTION(direct, direct, KF_SLEEPABLE)\n')
-   catalog=root/'original.def';catalog.write_text('NATIVE_FUNCTION(wide, wide, KF_SLEEPABLE)\nNATIVE_ARG(wide, 0, "arg:max:7")\n')
+   catalog=root/'original.def';catalog.write_text('NATIVE_FUNCTION(wide, wide, KF_SLEEPABLE)\nNATIVE_ARG(wide, 0, "arg:max:7")\n'
+       'NATIVE_FUNCTION(direct, __ebpfos_native_abi_direct, KF_SLEEPABLE)\n')
    helper=Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
    def run(label,argv):return subprocess.check_output(list(map(str,argv)),stderr=subprocess.PIPE)
-   combined,replacements=export_interfaces(catalog=catalog,registry=registry,base=base,
+   original,refused=original_contracts(functions=['wide','direct'],catalog=catalog,
+       image=root/'image',registrar=root/'registrar',work=root,run=run)
+   self.assertFalse(refused)
+   combined,replacements=export_interfaces(catalog=original,registry=registry,base=base,
        source=source,work=root/'interfaces',out=out,helper=helper,replacements=[],run=run)
    text=combined.read_text()
    self.assertIn('NATIVE_FUNCTION(wide, __ebpfos_native_packet_wide, KF_SLEEPABLE)',text)

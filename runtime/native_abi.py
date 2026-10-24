@@ -7,14 +7,15 @@ from collections import defaultdict
 from pathlib import Path
 
 
-def requested_functions(*, functions=None, classification=None, abi_detail=None):
-    """Select the largest ABI class from the shared binding classifier."""
+def requested_functions(*, functions=None, classification=None, abi_detail=None,
+                        binding_class='native_abi_adapter_required'):
+    """Select a binding class and its largest detail from the shared classifier."""
     if functions is not None:
         return sorted(set(Path(functions).read_text().split())), None
     data = Path(classification).read_bytes()
     rows = json.loads(gzip.decompress(data) if str(classification).endswith('.gz') else data)
     if not isinstance(rows, list):raise ValueError('binding classification must be an array')
-    rows = [row for row in rows if row['classification'] == 'native_abi_adapter_required']
+    rows = [row for row in rows if row['classification'] == binding_class]
     if not rows:return [], None
     if abi_detail is None:
         from collections import Counter
@@ -25,7 +26,7 @@ def requested_functions(*, functions=None, classification=None, abi_detail=None)
 
 def referenced_functions(*, receipts, registry, catalog, image, probe, detail, out, run):
     """Include later imports of the same ABI class, hidden by the first refusal."""
-    from runtime.imports import compiled_imports, probe_call_abis, call_abi_detail
+    from runtime.imports import compiled_imports, probe_call_abis, call_abi_detail, records, REGISTRATIONS
     symbols = run('native-abi-image-symbols', ['llvm-nm-18', '--defined-only',
                   '--format=posix', image]).decode()
     functions = {parts[0] for line in symbols.splitlines()
@@ -33,12 +34,20 @@ def referenced_functions(*, receipts, registry, catalog, image, probe, detail, o
     wanted, _ = compiled_imports(receipts, Path(registry).read_text(),
         Path(catalog).read_text(), out, functions)
     prototypes = probe_call_abis(probe, image, wanted, out/'referenced-abis.json.gz') if wanted else {}
+    if detail == 'checked_native_declaration_not_selected':
+        checked = {parts[0] for _, kind, parts in records(Path(catalog).read_text())
+                   if kind in REGISTRATIONS}
+        return sorted(name for name, row in prototypes.items()
+                      if name in checked and call_abi_detail(row) == 'ordinary')
     return sorted(name for name, row in prototypes.items() if call_abi_detail(row) == detail)
 
 
 def original_contracts(*, functions, catalog, image, registrar, work, run):
     """Select source contracts without reversing an existing ABI projection.
 
+    A prior ABI entry with only function flags carries no parameter contract
+    to reverse. Re-export its original body, retaining those flags, through
+    the checked source/physical ABI comparer. Other projections still refuse.
     Missing metadata comes from the live native BTF registrar. Its conservative
     declarations are inputs to the checked exporters, never direct imports of
     an unsupported ABI. Existing flags and argument contracts remain exact.
@@ -47,18 +56,25 @@ def original_contracts(*, functions, catalog, image, registrar, work, run):
     declarations = list(records(Path(catalog).read_text()))
     registrations = {parts[0]: (kind, parts) for _, kind, parts in declarations
                      if kind in REGISTRATIONS}
+    annotated = {parts[0] for _, kind, parts in declarations if kind not in REGISTRATIONS}
+    annotated.update(parts[1] for _, kind, parts in declarations if kind == 'NATIVE_ALIAS')
+    unannotated = {name for name, (kind, parts) in registrations.items()
+                   if kind == 'NATIVE_FUNCTION' and parts[1] == '__ebpfos_native_abi_'+name
+                   and not {name, parts[1]} & annotated}
     requested = set(functions)
     refused = [dict(function=name, reason='original source contract required for projected binding')
                for name in sorted(requested & registrations.keys())
                if registrations[name][0] != 'NATIVE_FUNCTION' or
-               registrations[name][1][1] != name]
+               (registrations[name][1][1] != name and name not in unannotated)]
     requested -= {row['function'] for row in refused}
     missing = requested - registrations.keys()
     target = work/'original-contracts.def'
     selected = []
     for line, kind, parts in declarations:
         if kind in REGISTRATIONS:
-            if parts[0] in requested:selected.append(line)
+            if parts[0] in requested:
+                selected.append('NATIVE_FUNCTION('+', '.join([parts[0], parts[0], parts[2]])+')'
+                                if parts[0] in unannotated else line)
         elif kind not in {'NATIVE_ALIAS', 'NATIVE_PROTOTYPE'} and parts[0] in requested:
             selected.append(line)
     target.write_text('\n'.join(selected)+'\n')
@@ -300,6 +316,8 @@ def main():
     selection.add_argument('--classification', type=Path,
                            help='shared binding classification; default to its largest ABI class')
     parser.add_argument('--abi-detail', help='select this ABI detail instead of the largest class')
+    parser.add_argument('--binding-class', default='native_abi_adapter_required',
+                        help='select this shared binding class (default: native_abi_adapter_required)')
     parser.add_argument('--objects', type=Path, action='append', default=[],
                         help='retained object receipts; include later imports of the selected ABI class')
     parser.add_argument('--function-probe', type=Path, help='shared BTF prototype reader for --objects')
@@ -322,7 +340,8 @@ def main():
         result.check_returncode()
         return result.stdout
     functions, detail = requested_functions(functions=args.functions,
-        classification=args.classification, abi_detail=args.abi_detail)
+        classification=args.classification, abi_detail=args.abi_detail,
+        binding_class=args.binding_class)
     if args.objects:
         if not args.function_probe or not detail:parser.error('--objects needs --classification and --function-probe')
         functions = sorted(set(functions) | set(referenced_functions(receipts=args.objects,

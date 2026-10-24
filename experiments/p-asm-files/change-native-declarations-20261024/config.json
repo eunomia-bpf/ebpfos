@@ -1,0 +1,12 @@
+{
+  "raw": "results/p-change-declarations-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "tool": "python3 -m runtime.native_abi --binding-class checked_native_declaration_not_selected --classification CLASSIFICATION --objects RECEIPTS --function-probe PROBE",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "native_registry": "results/p-change-declarations-20261024/class-export/native-set.def",
+  "image_sha256": "4626283584fb1597a1f2455c635936821c580d465b0d0498d06194e850df2ddd",
+  "compiler": "retained LLVM18.1.3 ELF; same compiler in both arms; -mcpu=v4",
+  "scope": "100 fixes;156 unchanged source cuts;retain unbound source callees;direct then changed-function-only checks",
+  "scratch": "/var/tmp/ebpfos-p/change-declarations-20261024",
+  "scratch_cap_bytes": 42949672960
+}
