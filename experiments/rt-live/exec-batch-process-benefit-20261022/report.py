@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Check fresh batch publication and matched per-process benefit in the same guests."""
+import argparse,csv,gzip,importlib.util,json,re,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from runtime.pipeline import check_plan
+here=Path(__file__).resolve().parent
+p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-exec-batch-process-benefit-20261022-01'));p.add_argument('--out',type=Path,default=here/'results.csv');a=p.parse_args();r=a.raw
+
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+benefit=load('batch_process_benefit',here.parent/'process-benefit-20261020/report.py')
+pinned=load('batch_process_pinned',here.parent/'pipe-pinned-pages-views-20261021/report.py')
+def value(path):return json.loads(gzip.decompress(path.read_bytes()))
+benefit.report(r/'benefit',a.out,observed='receipt-observed',units=(32,400))
+with a.out.open()as stream:rows=list(csv.DictReader(stream));columns=list(rows[0])
+for row in rows:
+ if row['metric']=='checked_queries':row['metric']='checked_page_reads'
+ if row['metric']=='new_linked_names':row['value']='2';row['detail']='two priority exports added to this mmap runtime; function names already exercised in earlier RT runs'
+ row['detail']=row['detail'].replace('whole SQLite pair','whole page-scan and sparse-read pair')
+def add(**values):rows.append({k:values.get(k,'')for k in columns})
+pinned.shared_buffers(r/'benefit',add);pinned.pinned_pages(r/'benefit',add)
+priority={'__x64_sys_sched_get_priority_max','__x64_sys_sched_get_priority_min'}
+comparisons=0
+for label in ['receipt-observed','priced-1','priced-2']:
+ raw=r/'benefit'/label;plan=value(raw/'plan.json.gz');check_plan(plan,raw);comparisons+=len(plan['compare'])
+ replies=[json.loads(v)for v in gzip.decompress((raw/'compiled/session-0/commands.jsonl.gz').read_bytes()).splitlines()]
+ assert all(v['errno']==0 for v in replies)
+ position=value(r/'benefit'/(label+'-batch-position.json.gz'));assert position['count']==8 and position['after_count']==8 and position['publication_before_timed_work']is True and position['resident_through_timed_work']is True
+ first=position['first'];before,linked,execution,replacement,replacement_execution,dual_execution,job,held=replies[first:first+8]
+ later=position['after_join'];retained,later_execution,rollback_original,restored_execution,restored,rollback,retired,after=replies[later:later+8]
+ assert before['op']=='status'and before['bindings']==[]and before['history_depth']==0
+ assert linked['op']=='link'and not linked['partial']and {v['function']for v in linked['functions']}==priority
+ assert all(v['applied']and v['errno']==0 and v['stage']=='current_image_verified'for v in linked['functions'])
+ assert {v['function']for v in linked['bindings']}==priority and all(v['version']==1 for v in linked['bindings'])
+ assert replacement['op']=='link'and not replacement['partial']and all(v['applied']and v['stage']=='current_image_verified'and v['reason']=='replaced'for v in replacement['functions'])
+ assert {v['function']for v in replacement['bindings']}==priority and all(v['version']==2 for v in replacement['bindings'])
+ for v in [execution,replacement_execution,dual_execution,later_execution,restored_execution]:assert v['op']=='exec'and v['children_drained']and v['wait_status']==0 and v['differential']['equal']is True
+ assert job['op']=='job_status'and job['running']and job['pid']==next(v['pid']for v in replies if v['op']=='spawn')
+ assert held['bindings']==retained['bindings']==replacement['bindings']and held['history_depth']==retained['history_depth']==2
+ assert rollback_original['op']=='rollback'and rollback_original['bindings']==restored['bindings']==linked['bindings']and rollback_original['history_depth']==restored['history_depth']==1
+ assert replies[later-1]['op']=='join'and replies[later-1]['children_drained']and replies[later-1]['pid']==job['pid']
+ assert rollback['op']=='rollback'and rollback['bindings']==before['bindings']and rollback['history_depth']==before['history_depth']
+ assert retired['op']=='retire'and {v['function']for v in retired['retired']}==priority and {v['candidate']for v in retired['retired']}=={8,9,10,11}
+ old={v['candidate']:v for v in before['programs']};new={v['candidate']:v for v in after['programs']};assert set(old)==set(range(8))and set(new)==set(range(12))
+ assert all(v['lookup_errno']==0 for v in old.values())
+ held_programs={v['candidate']:v for v in held['programs']};retained_programs={v['candidate']:v for v in retained['programs']}
+ for i in [8,9,10,11]:
+  assert held_programs[i]['program_id']==retained_programs[i]['program_id']and held_programs[i]['resident']and retained_programs[i]['resident']and held_programs[i]['lookup_errno']==retained_programs[i]['lookup_errno']==0
+ assert held_programs[8]['program_id']!=held_programs[10]['program_id']and held_programs[9]['program_id']!=held_programs[11]['program_id']
+ for i,v in new.items():assert v['resident']is False and(v['lookup_errno']==-2 if i>=8 else v['lookup_errno']in [0,-2])
+ assert replies[first+8]['op']=='offer_view'and replies[first+8]['offered_view']['history']==0 and replies[first+8]['offered_view']['bindings']==[]
+ native=benefit.table(raw,'native','priority.csv')
+ for filename in ['priority.csv','priority-replacement.csv','priority-after.csv','priority-restored.csv']:assert benefit.table(raw,'compiled',filename)==native
+ assert native==[dict(case=str(i),policy_tests='14',checks='162',attribute_policies='3',normal_threads='1',worker_checks='6',errors='0')for i in range(64)]
+ final=[v for v in replies if v['op']=='status'and'programs'in v][-1];assert len(final['programs'])==12 and all(not v['resident']and v['lookup_errno']==-2 for v in final['programs'])
+ assert dual_execution['inherited_views']==[dict(history=1,bindings=linked['bindings']),dict(history=2,bindings=replacement['bindings'])]
+ pair_ids=benefit.table(raw,'compiled','priority-pair-ids.csv');assert len(pair_ids)==2 and [v['group']for v in pair_ids]==['0','1']
+ assert len({v['pid']for v in pair_ids})==2 and all(v['pid']==v['pgrp']and v['offered_fds_closed']=='1'and v['exec_completed']=='1'and v['only_memory_fd']=='1'and v['errors']=='0'for v in pair_ids)
+ for arm in ['native','compiled']:
+  assert benefit.table(raw,arm,'dual-priority.csv')==[dict(groups='2',rounds_per_group='64',offered_fds_closed='1',exec_completed='1',only_memory_fd='1',overlap='1',errors='0')]
+  for group in [0,1]:assert benefit.table(raw,arm,'priority-pair-'+str(group)+'.csv')==native
+  ids=benefit.table(raw,arm,'priority-pair-ids.csv');overlap=min(int(v['end_ns'])for v in ids)-max(int(v['begin_ns'])for v in ids);assert overlap>0
+  add(kind='dual batch callers',run=label,arm=arm,metric='priority_workload_interval_overlap_ns',value=overlap,detail='two process groups; barrier-delimited call workloads; not proof that BPF instructions ran simultaneously')
+ add(kind='dual batch callers',run=label,metric='groups_retaining_versions_across_exec_without_runtime_descriptors',value=2,detail='framework hands off history 1 and current 2; each caller initializes selection before exec; resumed process has only a reporting descriptor and no runtime descriptors; outputs equal native; probes precede timed page work')
+ add(kind='replacement batch',run=label,metric='priority_programs_retained_across_all_timed_cells',value=4,detail='two separately verified batches; replacement selected across timed work and called after join; rollback restores exact original bindings and caller results; final rollback reclaims both')
+ named=[]
+ for path in(raw/'compiled/session-0').glob('candidate*.exports.csv.gz'):
+  exports=list(csv.DictReader(gzip.decompress(path.read_bytes()).decode().splitlines()));names={v['function']for v in exports}&priority
+  if not names:continue
+  assert len(names)==1;function=next(iter(names));named.append(function)
+  log=path.with_name(path.name.replace('.exports.csv.gz','.verifier.gz'));text=gzip.decompress(log.read_bytes()).decode();m=re.search(r'processed (\d+) insns \(limit 1000000\)',text);assert m
+  add(kind='fresh batch',run=label,metric=function+'_verified_instructions',value=m[1],detail='real named load; unchanged verifier limit; evidence='+str(log))
+ assert set(named)==priority and len(named)==4 and all(named.count(f)==2 for f in priority)
+ if label=='receipt-observed':
+  counts=benefit.table(raw,'compiled','session-0/call-counts.csv');actual=[v for v in counts if v['function']in priority];assert {v['function']for v in actual}==priority and {v['version']for v in actual}=={'1','2'}
+  for function in sorted(priority):
+   calls=sum(int(v['calls'])for v in actual if v['function']==function);assert calls>=10752
+   for version in ['1','2']:
+    version_calls=sum(int(v['calls'])for v in actual if v['function']==function and v['version']==version);assert version_calls>=5376
+    add(kind='batch version execution',run=label,cell='version-'+version,metric=function+'_observed_entries',value=version_calls,detail='CPU shards summed; version 1 before replacement, in executed group 0 and after rollback; version 2 in executed group 1 and before/after measured page work; checked caller TGIDs')
+   add(kind='fresh batch',run=label,metric=function+'_observed_entries',value=calls,detail='all_CPU_rows_summed_including_zero_shards; raw/libc queries, pthread attributes and 384 real worker threads; priority checks and publication outside timed page work; observers absent in priced runs')
+  add(kind='counter readback',metric='CPU_counter_rows_summed',value=len(actual),detail='raw observed counter table has one row per function and CPU; CPU shards include zeros; evidence='+str(raw/'compiled/session-0/call-counts.csv.gz'))
+  per_pid=benefit.table(raw,'compiled','session-0/call-counts-pid.csv');allowed={'1':{execution['pid'],restored_execution['pid'],int(pair_ids[0]['pid'])},'2':{replacement_execution['pid'],later_execution['pid'],int(pair_ids[1]['pid'])}};assert all(int(v['tgid'])in allowed[v['version']]for v in per_pid if v['function']in priority)
+  for group in [0,1]:
+   for function in sorted(priority):
+    entries=sum(int(v['calls'])for v in per_pid if v['function']==function and v['version']==str(group+1)and v['tgid']==pair_ids[group]['pid']);assert entries>=1792
+    add(kind='dual batch caller entries',run=label,group=group,cell='version-'+str(group+1),metric=function,value=entries,detail='TGID='+pair_ids[group]['pid']+'; all thread rows summed; no entries from this group reach the other version; exec completed and every runtime descriptor closed before workload')
+ for arm in ['native','compiled']:
+  identity=gzip.decompress((raw/arm/'version.gz').read_bytes()).decode().strip();assert '#7 SMP PREEMPT'in identity
+  add(kind='executed kernel',run=label,arm=arm,metric='version',value=identity)
+ add(kind='fresh batch',run=label,metric='verified_priority_loads_published_and_reclaimed',value=4,detail='two mapping groups retain versions 3/4; mapping producer FDs already closed; both priority batches stay resident across timed work; replacement called after join and original after exact rollback')
+ assert len(plan['compare'])==58
+assert comparisons==174
+for label in ['priced-1','priced-2']:
+ uniform=min((v for v in rows if v['kind']=='joint completion'and v['run']==label and v['arm']=='compiled'and v['cell']in ['unchanged','eager']and v['metric']=='median_ns'),key=lambda v:float(v['value']))['cell']
+ row=next(v for v in rows if v['kind']=='mixed comparison'and v['run']==label and v['metric']=='paired_ratio_median'and v['baseline']==uniform)
+ add(kind='current per-process benefit',run=label,arm='compiled',cell='per-process',baseline=uniform,metric='paired_completion_gain_percent',value=100*(1-float(row['value'])),low=100*(1-float(row['high'])),high=100*(1-float(row['low'])),detail='32 matched blocks; 95pct paired bootstrap interval; faster uniform compiled version; publication before timed work; replacement batch stays selected and original stays in history; priority callers outside timing')
+ print(json.dumps(dict(run=label,gain_percent=100*(1-float(row['value'])),low=100*(1-float(row['high'])),high=100*(1-float(row['low'])))))
+for key,number in [('native_comparisons',comparisons),('KVM_boots',6),('borrowed_admitted_source_entries',2),('component_programs_reclaimed_per_guest',12)]:add(kind='combined summary',metric=key,value=number,detail='three separate native/compiled pairs; every named component is verified here; no new source guest')
+source=value(r/'source-input.json.gz');assert source['entries']==2 and source['prepared_here']is False
+add(kind='source input',metric='previously_admitted_entries_reloaded',value=2,detail='evidence='+str(r/'source-input.json.gz')+'; source compilation belongs to preceding batch-process-benefit run; current named verifier logs are checked separately')
+assert {v['function']for v in value(r/'functions.json.gz')if v['status']=='emitted'}==priority
+with a.out.open('w')as stream:
+ writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows)
+assert a.out.stat().st_size<1_000_000
