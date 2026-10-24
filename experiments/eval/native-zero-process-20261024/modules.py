@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+import argparse,gzip,json,subprocess,time
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--build-raw',type=Path,default=Path('results/wk-native-zero-build-20261024-01'));p.add_argument('--image-build',type=Path,default=Path('/var/tmp/wk-native-zero-process-20261024-01'));a=p.parse_args();w=a.work.resolve();r=a.out.resolve();w.mkdir(parents=True,exist_ok=True);r.mkdir(parents=True,exist_ok=True)
+for label in ['before','fixed']:
+ body=gzip.decompress((a.build_raw/(label+'-source.c.gz')).read_bytes()).decode().replace('read_zero(', 'wk_klp_'+label+'_read_zero(',1)
+ unit='#include <linux/module.h>\n#include <linux/livepatch.h>\n#include <linux/fs.h>\n#include <linux/sched/signal.h>\n#include <linux/uaccess.h>\n'+body+'\nstatic struct klp_func functions[] = {{.old_name="read_zero", .new_func=wk_klp_'+label+'_read_zero}, {}};\nstatic struct klp_object objects[] = {{.funcs=functions}, {}};\nstatic struct klp_patch patch = {.mod=THIS_MODULE, .objs=objects, .replace=true};\nstatic int init(void) {return klp_enable_patch(&patch);}\nstatic void finish(void) {}\nmodule_init(init);module_exit(finish);MODULE_LICENSE("GPL");MODULE_INFO(livepatch,"Y");\n'
+ (w/('wk_zero_'+label+'.c')).write_text(unit);(r/(label+'-module.c.gz')).write_bytes(gzip.compress(unit.encode()))
+(w/'Makefile').write_text('obj-m += wk_zero_before.o wk_zero_fixed.o\n');args=['make','-C',str(a.image_build.resolve()/'image'),'LLVM=-18','LLVM_IAS=1','M='+str(w),'-j2','modules'];start=time.monotonic_ns();q=subprocess.run(args,capture_output=True);(r/'build.json.gz').write_bytes(gzip.compress(json.dumps(dict(argv=args,returncode=q.returncode,elapsed_ns=time.monotonic_ns()-start)).encode()));(r/'build.log.gz').write_bytes(gzip.compress(q.stdout+q.stderr));q.check_returncode()
+for label in ['before','fixed']:(r/('wk_zero_'+label+'.ko.gz')).write_bytes(gzip.compress((w/('wk_zero_'+label+'.ko')).read_bytes()))
