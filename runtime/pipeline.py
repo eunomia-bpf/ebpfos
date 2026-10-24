@@ -29,6 +29,24 @@ fi
 '''
 
 
+def guest_export(directory='/output',archive='/tmp/rt-component-output.tar.gz'):
+    """Keep archiver diagnostics outside the encoded evidence frame."""
+    target=shlex.quote(str(archive));errors=shlex.quote(str(archive)+'.stderr')
+    return f'''(
+ set -o pipefail
+ /bin/busybox tar -cf - -C {shlex.quote(str(directory))} . 2>{errors} | /bin/busybox gzip -c > {target}
+)
+rt_archive_result=$?
+/bin/busybox cat {errors}
+if [ "$rt_archive_result" -ne 0 ]; then
+ echo RT_COMPONENT_ARCHIVE_ERROR "$rt_archive_result"
+fi
+echo RT_COMPONENT_RESULTS_BEGIN
+/bin/busybox base64 {target}
+echo RT_COMPONENT_RESULTS_END
+'''
+
+
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
@@ -61,9 +79,7 @@ fi
 /bin/busybox dmesg > /output/kernel.log
 /bin/busybox cat /proc/cpuinfo > /output/cpuinfo
 /bin/busybox cat /proc/version > /output/version
-echo RT_COMPONENT_RESULTS_BEGIN
-/bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
-echo RT_COMPONENT_RESULTS_END
+'''+guest_export()+'''
 echo RT_COMPONENT_COMPLETE
 /bin/busybox sleep 1
 /bin/busybox poweroff -f
@@ -99,6 +115,8 @@ echo RT_COMPONENT_COMPLETE
     if b'RT_COMPONENT_COMPLETE' not in body:raise RuntimeError(label+' guest incomplete')
     data=base64.b64decode(b''.join(body.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[1].split(b'RT_COMPONENT_RESULTS_END',1)[0].split()),validate=True)
     (out/(label+'-output.tar.gz')).write_bytes(data)
+    if b'\nRT_COMPONENT_ARCHIVE_ERROR 'in body:
+        raise RuntimeError(label+' guest output archive failed; raw serial/archive retained')
     with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
         for member in archive:
             if member.isfile():packed(out/label/(member.name.removeprefix('./')+'.gz'),archive.extractfile(member).read())
