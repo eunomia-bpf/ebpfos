@@ -1,0 +1,7 @@
+{
+  "function": "null_lseek",
+  "original": "results/wk-seek-evolution-20261024/full/original.bc.gz",
+  "candidate": "results/wk-seek-evolution-20261024/full/candidate.bc.gz",
+  "checks": "P root-scoped NULL-use pass; no edits to the compiler or verifier",
+  "rerun": "python3 -m runtime.callback_admission --config experiments/wk-seek-admission/config.json --driver results/rt-file-verified-20261024-01/driver-binary.gz --btf results/rt-file-verified-20261024-01/linked-vmlinux.gz --null-pass results/wk-seek-verified-20261024/replay/null_pass.so.gz --kop-pass results/wk-seek-verified-20261024/replay/kop_pass.so.gz --sdk kernel --libbpf .build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a --image results/rt-file-verified-20261024-01/linked-bzImage.gz --work /var/tmp/ebpfos-wk/seek-admission-replay --out results/wk-seek-admission-replay --report experiments/wk-seek-admission"
+}

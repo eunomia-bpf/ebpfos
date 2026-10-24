@@ -1,0 +1,3 @@
+mode,function,verification,stock_verifier_attempted,global_verified,published,errno,message,instruction,processed_instructions,instruction_limit,failure_class,source_allowed,raw
+direct,null_lseek,verifier_failure,1,0,0,-22,arg#0 fixed memory cannot erase typed write authority,21,18,1000000,btf_prototype,1,results/wk-seek-verified-20261024/replay/direct
+checked,null_lseek,verifier_failure,1,0,0,-2,kfunc btf_id 34191 is not registered as a KOperation,,0,1000000,koperation_registration,1,results/wk-seek-verified-20261024/replay/checked
