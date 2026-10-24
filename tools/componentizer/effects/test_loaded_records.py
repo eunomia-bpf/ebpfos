@@ -65,7 +65,7 @@ def main():
         'union-cell': (SOURCE.replace('struct holder {struct leaf *next, *other;}',
                                       'struct holder {union {struct leaf *next; unsigned long bits;}; struct leaf *other;}'), False, False),
         'array-cell': (SOURCE.replace('*next, *other', '*next[2], *other').replace('s->next->', 's->next[0]->'), False, False),
-        'phi-pointer': (SOURCE.replace('s->next->value=n', '(n ? s->next : s->other)->value=n'), False, False),
+        'phi-pointer': (SOURCE.replace('s->next->value=n', '(n ? s->next : s->other)->value=n'), False, True),
         'outside-pointee': (SOURCE.replace('s->next->value=n', '((unsigned long *)s->next)[2]=n'), False, False),
         'partial-pointer': (SOURCE.replace('s->next->value=n', '((struct leaf *)(unsigned long)*(unsigned char *)&s->next)->value=n'), False, False),
         'scalar-pointer': (SOURCE.replace('struct leaf *next, *other', 'unsigned long *next, *other')
@@ -131,7 +131,7 @@ def main():
         assert result['allowed'] == host['allowed'] == expected, (name, result, host)
         assert own['allowed'] == self_host['allowed'] == complete, (name, own, self_host)
         if complete:
-            assert 'loaded_record_storage' in current and not before['complete'], name
+            assert ('loaded_record_storage' in current or 'record_choice_storage' in current) and not before['complete'], name
             assert set(before['unresolved']) == {'unresolved_shared_memory_base'}, (name, before['unresolved'])
         if name in ('pointee-field-name', 'pointee-field-type'):
             assert original['definitions'] == current['definitions'], name

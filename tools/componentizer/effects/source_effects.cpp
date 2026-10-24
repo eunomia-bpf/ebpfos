@@ -27,6 +27,7 @@ static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Root("function", cl::init(""));
 static cl::opt<std::string> Output("output", cl::Required);
 static cl::opt<bool> Inventory("inventory",cl::desc("Emit direct whole-image calls and source protocol uses as CSV"));
+static cl::opt<bool> RecordChoices("record-choices", cl::desc("List source-typed record pointer choices for focused effect queries"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -180,6 +181,7 @@ struct Reader {
   DenseMap<const Instruction *, unsigned> positions;
   SmallPtrSet<const Value *, 32> resolving;
   std::map<std::string, std::string> loadedStorage;
+  std::map<std::string, std::string> chosenStorage;
 
   explicit Reader(Module &m) : module(m) {}
 
@@ -289,6 +291,63 @@ struct Reader {
     return result;
   }
 
+  // Join only acyclic pointer alternatives with identical complete source
+  // record layouts. Keep their addresses/conditions/edges in value()/read().
+  // No live object, NULL exclusion, index range or loop bound is inferred.
+  DIType *recordChoice(const Value *pointer, SmallPtrSetImpl<const Value *> &active,
+                       DenseMap<const Value *, DIType *> &known) {
+    if (!pointer->getType()->isPointerTy() || pointer->getType()->getPointerAddressSpace()) return nullptr;
+    if (auto found = known.find(pointer); found != known.end()) return found->second;
+    if (!active.insert(pointer).second) return nullptr;
+    DIType *result = nullptr;
+    int64_t offset = 0;
+    const Value *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
+    if (!offset) {
+      if (base != pointer) result = recordChoice(base, active, known);
+      else if (auto *argument = dyn_cast<Argument>(base)) {
+        auto *debug = argument->getParent()->getSubprogram();
+        if (debug && debug->getType() && debug->getType()->getTypeArray().size() > argument->getArgNo() + 1) {
+          auto *type = dyn_cast_or_null<DIDerivedType>(storageType(debug->getType()->getTypeArray()[argument->getArgNo() + 1]));
+          if (type && type->getTag() == dwarf::DW_TAG_pointer_type) result = type->getBaseType();
+        }
+      } else if (auto *global = dyn_cast<GlobalVariable>(base)) {
+        SmallVector<DIGlobalVariableExpression *, 1> debug;
+        global->getDebugInfo(debug);
+        if (debug.size() == 1 && !debug[0]->getExpression()->getNumElements())
+          result = debug[0]->getVariable()->getType();
+      } else if (auto *allocation = dyn_cast<AllocaInst>(base)) result = localStorage(*allocation);
+      else if (auto *load = dyn_cast<LoadInst>(base)) {
+        SmallPtrSet<const LoadInst *, 16> loads;
+        result = loadedRecord(*load, loads);
+      } else if (isa<SelectInst>(base) || isa<PHINode>(base)) {
+        bool failed = false;
+        std::string description;
+        auto accept = [&](const Value *arm) {
+          DIType *type = recordChoice(arm, active, known);
+          if (!type) { failed = true;return; }
+          SmallPtrSet<DIType *, 16> types;
+          auto candidate = sharedType(type, types);
+          if (!result) { result = type;description = std::move(candidate); }
+          else if (candidate != description) failed = true;
+        };
+        if (auto *select = dyn_cast<SelectInst>(base)) {
+          accept(select->getTrueValue());accept(select->getFalseValue());
+        } else for (const Value *arm : cast<PHINode>(base)->incoming_values()) accept(arm);
+        if (failed) result = nullptr;
+      }
+    }
+    auto *record = dyn_cast_or_null<DICompositeType>(storageType(result));
+    if (!record || record->getTag() != dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+        !record->getSizeInBits() || !record->getAnnotations().empty()) result = nullptr;
+    if (result) {
+      SmallPtrSet<DIType *, 16> types;
+      if (StringRef(sharedType(result, types)).contains("unresolved")) result = nullptr;
+    }
+    active.erase(pointer);
+    known[pointer] = result;
+    return result;
+  }
+
   void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false) {
     if (!SharedState) return;
     int64_t offset = 0;
@@ -318,6 +377,16 @@ struct Reader {
       SmallPtrSet<DIType *, 16> types;
       std::string function = load->getFunction()->getName() == Root ? "$entry" : load->getFunction()->getName().str();
       loadedStorage[function + ":" + value(load)] = sharedType(type, types);
+    } else if (isa<PHINode>(base) || isa<SelectInst>(base)) {
+      SmallPtrSet<const Value *, 32> active;
+      DenseMap<const Value *, DIType *> known;
+      type = recordChoice(base, active, known);
+      if (!type) { unknown("unresolved_shared_memory_base");return; }
+      bounded = true;
+      SmallPtrSet<DIType *, 16> types;
+      auto *choice = cast<Instruction>(base);
+      std::string function = choice->getFunction()->getName() == Root ? "$entry" : choice->getFunction()->getName().str();
+      chosenStorage[function + ":" + value(base)] = sharedType(type, types);
     } else {
       unknown("unresolved_shared_memory_base");return;
     }
@@ -878,6 +947,11 @@ struct Reader {
       for (auto &entry : loadedStorage) layouts[entry.first] = entry.second;
       result["loaded_record_storage"] = std::move(layouts);
     }
+    if (!chosenStorage.empty()) {
+      json::Object layouts;
+      for (auto &entry : chosenStorage) layouts[entry.first] = entry.second;
+      result["record_choice_storage"] = std::move(layouts);
+    }
     return result;
   }
 };
@@ -890,6 +964,33 @@ int main(int argc, char **argv) {
   SMDiagnostic diagnostic;
   auto module = parseIRFile(Input, diagnostic, context);
   if (!module) { diagnostic.print(argv[0], errs()); return 2; }
+  if (RecordChoices) {
+    Reader reader(*module);
+    json::Array choices;
+    unsigned functions = 0;
+    for (auto &function : *module) {
+      if (function.isDeclaration()) continue;
+      ++functions;
+      unsigned site = 0;
+      for (auto &instruction : instructions(function)) {
+        ++site;
+        if (!instruction.getType()->isPointerTy() ||
+            (!isa<PHINode>(instruction) && !isa<SelectInst>(instruction))) continue;
+        SmallPtrSet<const Value *, 32> active;
+        DenseMap<const Value *, DIType *> known;
+        auto *type = reader.recordChoice(&instruction, active, known);
+        if (!type) continue;
+        auto *record = cast<DICompositeType>(storageType(type));
+        choices.push_back(json::Object{{"function", function.getName()}, {"instruction", site},
+            {"operation", instruction.getOpcodeName()}, {"source_record", record->getName()},
+            {"source_bits", record->getSizeInBits()}});
+      }
+    }
+    std::error_code error;raw_fd_ostream output(Output, error);
+    if (error) { errs() << error.message() << '\n';return 2; }
+    output << json::Value(json::Object{{"functions", functions}, {"choices", std::move(choices)}}) << '\n';
+    return 0;
+  }
   if(Inventory) {
     if(!Root.empty() || SharedState || LinuxPrimitives) {
       errs()<<"--inventory is separate from per-export compatibility contracts\n";return 2;

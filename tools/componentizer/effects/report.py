@@ -259,6 +259,49 @@ def main():
     if config.get('retained_hint_migration'):
         record = config['retained_hint_migration']
         rows.extend(retained_hint_migration(Path(record['old']), Path(record['new'])))
+    if config.get('choice_inventory'):
+        with opened(Path(config['choice_inventory'])) as stream:
+            inventory = json.load(stream)
+        candidates = {row['function'] for row in inventory['choices']}
+        rows.extend(dict(kind='record_choice_candidates', item=name, count=count) for name, count in [
+            ('source_functions', inventory['functions']), ('typed_record_choices', len(inventory['choices'])),
+            ('functions_with_candidates', len(candidates))])
+        if config.get('choice_frontier'):
+            with Path(config['choice_frontier']).open() as stream:
+                frontier = {row['function']: row['stop_class'] for row in csv.DictReader(stream)}
+            for category, count in sorted(collections.Counter(frontier.values()).items()):
+                rows.append(dict(kind='record_choice_retained_stop_class', item=category, count=count,
+                    associated_functions=sum(name in candidates and kind == category for name, kind in frontier.items()),
+                    verified_gain=0, linked_gain=0,
+                    detail='source layout candidates only; no field-range, loop or verifier-work bound'))
+    if config.get('choice_source_cohort'):
+        record = config['choice_source_cohort']
+        with Path(record['pairs']).open() as stream:
+            cohort = list(csv.DictReader(stream))
+        before_count = after_count = bindings = 0
+        for row in cohort:
+            effects = []
+            for side in ('before', 'after'):
+                with opened(Path(record[side]) / (row['index'] + '-old-effects.json')) as stream:
+                    effects.append(json.load(stream))
+            before, after = effects
+            prior, current = before['complete'], after['complete']
+            assert not prior or current, row['function']
+            assert row['old_complete'] == row['new_complete'] == row['self_old'] == row['self_new'] == row['allowed'] == str(int(current))
+            for effect in effects:
+                effect.pop('complete')
+                effect.pop('unresolved')
+            storage = after.pop('record_choice_storage', {})
+            assert before == after, ('original source graph changed', row['function'])
+            before_count += prior
+            after_count += current
+            bindings += len(storage)
+            rows.append(dict(kind='original_record_choice_self_comparison', item=row['function'], count=int(current),
+                detail='before_complete=' + str(int(prior)) + '; accessed_choice_layouts=' + str(len(storage)) +
+                       '; unchanged source self-comparison only; no admission/link credit'))
+        rows.extend(dict(kind='original_record_choice_self_comparison', item=name, count=count) for name, count in [
+            ('functions', len(cohort)), ('complete_before', before_count), ('complete_after', after_count),
+            ('newly_complete', after_count - before_count), ('accessed_choice_layout_bindings', bindings)])
     if config.get('width_migration'):
         record = config['width_migration']
         count, widths = check_width_migration(Path(record['old']), Path(record['new']))
@@ -316,8 +359,8 @@ def main():
                           detail='only unresolved_shared_byte_extent may disappear; remaining unknowns retained'),
                      dict(kind='migration', item='reclassified_missing_storage', count=reclassified,
                           detail='wrapper resolves to absent storage; still unresolved and refused')])
-    if config.get('source_storage_migration') or config.get('loaded_storage_migration'):
-        record = config.get('loaded_storage_migration') or config['source_storage_migration']
+    if config.get('source_storage_migration') or config.get('loaded_storage_migration') or config.get('choice_storage_migration'):
+        record = config.get('choice_storage_migration') or config.get('loaded_storage_migration') or config['source_storage_migration']
         removed, added, complete = collections.Counter(), collections.Counter(), collections.Counter()
         layouts = versions = retained = 0
         with Path(record['pairs']).open() as stream:
@@ -331,13 +374,14 @@ def main():
                     effects.append(effect)
                     complete[side] += bool(effect['complete'])
                 before_effect, after_effect = effects
-                if config.get('loaded_storage_migration'):
+                if config.get('loaded_storage_migration') or config.get('choice_storage_migration'):
                     before_shape, after_shape = [dict(effect) for effect in effects]
                     for shape in (before_shape, after_shape):
                         shape.pop('complete')
                         shape.pop('unresolved')
-                    assert 'loaded_record_storage' not in before_shape
-                    storage = after_shape.pop('loaded_record_storage', {})
+                    key = 'record_choice_storage' if config.get('choice_storage_migration') else 'loaded_record_storage'
+                    assert key not in before_shape
+                    storage = after_shape.pop(key, {})
                     assert before_shape == after_shape, ('existing source effects changed', pair['index'], version)
                     assert set(before_effect['unresolved']) - set(after_effect['unresolved']) <= {'unresolved_shared_memory_base'}
                     assert set(after_effect['unresolved']) - set(before_effect['unresolved']) <= {
@@ -355,11 +399,12 @@ def main():
         rows.extend(dict(kind='source_error_added', item=reason, count=count,
                          detail='explicit unresolved local source, union or extent obligation')
                     for reason, count in sorted(added.items()))
-        if config.get('loaded_storage_migration'):
-            rows.extend(dict(kind='loaded_storage_migration', item=name, count=count) for name, count in [
+        if config.get('loaded_storage_migration') or config.get('choice_storage_migration'):
+            kind = 'choice_storage_migration' if config.get('choice_storage_migration') else 'loaded_storage_migration'
+            rows.extend(dict(kind=kind, item=name, count=count) for name, count in [
                 ('unchanged_source_version_events_and_signatures', retained),
-                ('source_versions_with_loaded_record_layouts', versions),
-                ('loaded_record_layout_bindings', layouts)])
+                ('source_versions_with_record_choice_layouts' if config.get('choice_storage_migration') else 'source_versions_with_loaded_record_layouts', versions),
+                ('record_choice_layout_bindings' if config.get('choice_storage_migration') else 'loaded_record_layout_bindings', layouts)])
     for record in config.get('identical_outputs', []):
         assert same(Path(record['old']), Path(record['new'])), record['name']
         rows.append(dict(kind='migration', item=record['name'], count=1,

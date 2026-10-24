@@ -119,8 +119,13 @@ The [loaded-record comparison](../../experiments/u-imports/loaded-effects-202610
 follows only whole pointer cells identified by the owning source declaration and
 compares each accessed pointee's complete layout separately. Otherwise an unused
 field's name or signedness can change while the recorded IR effects stay equal.
-Pointer merges, erased addresses, arrays and overlapping members remain unresolved;
+At that step, pointer merges, erased addresses, arrays and overlapping members remained unresolved;
 the declared pointee extent supplies no live allocation, NULL or lifetime proof.
+The [record-choice comparison](../../experiments/u-imports/choice-effects-20261024/analysis.md)
+joins acyclic alternatives only when their complete source record layouts agree,
+retaining every address, condition and predecessor edge. Two Linux originals gain
+complete source self-comparisons, while cyclic walks and read permissions remain
+unproved. A type join supplies no field range, allocation, lifetime or loop bound.
 The [stack-writer census](../../experiments/u-imports/stack-effects-20261024/analysis.md) retains named constructor writes after matching the local declaration, physical allocation and native BTF. A cast to another record layout still names the declared object’s fields. Each recovered store keeps its construction phase and the old unknown writer; source observations add no compiler write authority. Recheck the same old proposals before regenerating bounds, so newly observed values cannot hide earlier counterexamples behind wider proposals. The [bulk-write follow-up](../../experiments/u-imports/bulk-stack-effects-20261024/analysis.md) adds 7,371 writes with the same obligations and newly refutes three non-NULL proposals; zero-filled local pointers are writers even when the later shared copy remains unresolved.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.

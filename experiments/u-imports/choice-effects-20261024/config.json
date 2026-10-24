@@ -1,0 +1,35 @@
+{
+  "raw": "results/u-choice-effects-20261024",
+  "image_csv": "results/u-bulk-stack-effects-20261024/after-image/effects.csv",
+  "image_summary": "results/u-bulk-stack-effects-20261024/final-hint-summary.csv",
+  "image_summary_scope": "retained 20,965-function source image and 148 blocked field hints; source record-choice query only; no new verifier/link run",
+  "choice_inventory": "results/u-choice-effects-20261024/image-choices.json",
+  "choice_frontier": "results/u-stack-field-writers-20261024/retained-frontier.csv",
+  "choice_source_cohort": {"before": "results/u-choice-effects-20261024/originals-before", "after": "results/u-choice-effects-20261024/originals-after", "pairs": "results/u-choice-effects-20261024/originals-after/pairs.csv"},
+  "choice_storage_migration": {"before": "results/u-choice-effects-20261024/history-before", "after": "results/u-choice-effects-20261024/verified-history", "pairs": "results/u-choice-effects-20261024/verified-history/pairs.csv"},
+  "suites": [
+    {"name": "record_pointer_choices", "path": "results/u-choice-effects-20261024/final-choice-controls/controls.csv", "format": "address_graph", "expected": 35},
+    {"name": "loaded_source_records", "path": "results/u-choice-effects-20261024/final-loaded-controls/controls.csv", "format": "address_graph", "expected": 33},
+    {"name": "real_stable_source_pairs", "path": "results/u-choice-effects-20261024/verified-history/pairs.csv", "format": "source_replay", "expected": 89},
+    {"name": "unchanged_Linux_original_self_comparisons", "path": "results/u-choice-effects-20261024/originals-after/pairs.csv", "format": "rows", "expected": 20}
+  ],
+  "identical_outputs": [
+    {"name": "whole_image_calls_and_protocols", "old": "results/u-loaded-effects-20261024/final-protocols.csv", "new": "results/u-choice-effects-20261024/final-protocols.csv"}
+  ],
+  "retired": [
+    "experiments/u-imports/annotated-field-writers-20261024/build.py",
+    "experiments/u-imports/annotated-field-writers-20261024/probe.cpp",
+    "experiments/u-imports/annotated-field-writers-20261024/report.py",
+    "experiments/u-imports/annotated-field-writers-20261024/test_query.py"
+  ],
+  "reuse": [
+    {"source": "experiments/u-imports/shared-effects-20261024/config.json", "status": "prior retirements rechecked; no additional private implementation retired"},
+    {"source": "tools/componentizer/idioms/field_write_table.cpp", "status": "retired_implementation; compatibility symlink to shared field_writes.cpp"},
+    {"source": "tools/componentizer/link_compat/source_effects.cpp", "status": "retired_implementation by RT; compatibility symlink to shared source_effects.cpp"},
+    {"source": "experiments/p-asm-files/record-writer-views-20261021", "status": "historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P"},
+    {"source": "experiments/p-asm-files/address-copy-writers-20261021", "status": "historical measurement retained; shared exact-MC memory and pointer-origin helpers reused"},
+    {"source": "experiments/pp-process-versions/field_report.py", "status": "historical VMA KVM measurement, not a source analyzer; no handwritten policy treated as inferred effects"},
+    {"source": "experiments/pp-process-versions/factory_effects.h", "status": "historical rollback workload retained; progress counters and effect prefixes are not source-effect proofs"},
+    {"source": "results/rt-scheduler-enums-20261024-01/unpublished-loaded-record-prototype.cpp.gz", "status": "withdrawn RT draft retained as raw diagnostic; pointer-field lookup merged into shared reader with complete accessed pointee layouts and strict overlap checks; no new private implementation"}
+  ]
+}
