@@ -146,6 +146,11 @@ retains10,913 writes behind erased or loop-carried instance bindings, withdrawin
 94 bounded-value observations. A surviving layout-checked GEP supplies coordinates,
 not permission or a postcondition; an optimized-away zero-offset GEP stays unknown.
 
+The [initializer-binding correction](../../experiments/u-imports/field-initializers-20261024/analysis.md)
+withholds eight unsupported closed source censuses behind missing constant
+initializers or replaceable bindings. The canonical image adds31 obligations,
+reclassifying one existing unknown; no observed value or read permission changes.
+
 [function type safety units](function-type-safety-units.md), [typed memory model](typed-memory-model.md), [stale pointee layouts](stale-pointee-layouts.md).
 
 The [recovered exact-forwarding analysis](../history/data/m3-exact-forwarding-20261004.tar.gz.md) now links the failed baseline and corrected host controls, named field/access deltas and removed IR records. The actual `hid_device.dev` candidate loses the unproved `hidinput_connect` writer without proving exclusive ownership. The original manifest and report do not establish a new guest run or admission; unchanged type versions preserve layouts only.

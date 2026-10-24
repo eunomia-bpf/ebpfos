@@ -1577,12 +1577,19 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     Constant *initial=global.hasInitializer()?global.getInitializer():
         ebpfos::cpuSelectionInitializer(global);
     if (!initial) {
-      if (!global.isConstant())openWriter(false,global.getName(),"initializer","missing_initializer");
+      // Read-only storage still needs its actual initial field values.
+      openWriter(false,global.getName(),"initializer","missing_initializer");
       continue;
     }
+    // A local initializer is only a possible observation when the binding
+    // can be replaced or initialized externally. It cannot close the image's
+    // construction proof, including when the declared storage is read-only.
+    bool openBinding=global.isDeclarationForLinker() || global.isWeakForLinker() ||
+        global.isInterposable() || global.isExternallyInitialized();
+    if(openBinding)openWriter(false,global.getName(),"initializer","open_initializer_binding");
     unsigned root=originalGlobalType(global,image,layout,true);
     if (!root) {
-      if (!global.isConstant())openWriter(false,global.getName(),"initializer","unbound_initializer_type");continue;
+      if (!global.isConstant() && !openBinding)openWriter(false,global.getName(),"initializer","unbound_initializer_type");continue;
     }
     // GS stores name the original section root and member offset. Account
     // template initializers under that same field, including initializers
