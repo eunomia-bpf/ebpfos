@@ -1,0 +1,17 @@
+{
+  "command": "python3 tools/rt.py global-file-check --verified-file-versions VERSIONS --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --pahole PAHOLE --work WORK --out OUT",
+  "kernel": "6aa9c6b585c978e4110d4b7b2010947a51b036a7",
+  "source_and_build": ".build/wk-link-image/{source,image}",
+  "private": {
+    "fault": "write_null; compiler-checked loop; revoke file view then ELOOP",
+    "peer": "write_null; return -EIO"
+  },
+  "global_update": "native null_lseek; same file.f_pos=0 write; return 7",
+  "raw": "results/rt-mixed-file-rollback-20261024-01",
+  "successful": "current",
+  "native_regression": "native-regression",
+  "retained_compiler_inputs": "fault.o.gz,peer.o.gz,fault-source.bc.gz,peer-source.bc.gz,versions.json.gz",
+  "report": "python3 -m runtime.measurement RAW/current results/rt-file-direct-fault-20261024-01 --kind mixed-file-rollback --out OUT",
+  "scratch_cap_gib": 40,
+  "scope": "single session; effect-free private guard fault only; native global code trusted"
+}

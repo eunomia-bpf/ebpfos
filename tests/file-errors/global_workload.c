@@ -3,6 +3,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <sched.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -13,18 +14,60 @@
 #include "runtime/include/object_selection.h"
 #include "runtime/include/view_channel.h"
 
-struct request {int stop,error;char phase[32];};
+struct request {int stop,error;char phase[32];int mixed,skip_write;unsigned calls;long seek;};
 static uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC_RAW,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int measure(int file,int selected,const struct request *request)
 {
- unsigned errors=0,calls=100000;long seek=0,written=0;int error=0;uint64_t begin=now();
+ unsigned errors=0,calls=request->mixed?request->calls:100000;long seek=0,written=0;int error=0;uint64_t begin=now();
+ long expected_seek=request->mixed?request->seek:selected?7:0;
  for(unsigned i=0;i<calls;++i){
-  errno=0;seek=lseek(file,0,SEEK_SET);errors+=seek!=(selected?7:0)||errno;
+  errno=0;seek=lseek(file,0,SEEK_SET);errors+=seek!=expected_seek||errno;
+  if(request->skip_write)continue;
   errno=0;written=write(file,"x",1);error=errno;
   errors+=written!=(request->error?-1:1)||error!=request->error;
  }
- printf("%s,%d,%d,%d,%u,%ld,%ld,%d,%u,%llu,%llu\n",request->phase,selected,getpid(),file,calls,seek,written,error,errors,(unsigned long long)begin,(unsigned long long)now());fflush(stdout);
+ long after=seek;if(request->mixed){errno=0;after=lseek(file,0,SEEK_SET);errors+=after!=expected_seek||errno;}
+ printf("%s,%d,%d,%d,%u,%ld,%ld,%d,%u,%llu,%llu,%ld,%u,%u\n",request->phase,selected,getpid(),file,calls,seek,written,error,errors,(unsigned long long)begin,(unsigned long long)now(),after,calls+!!request->mixed,request->skip_write?0:calls);fflush(stdout);
  return errors?1:0;
+}
+static int channels(const char *tag,int create,int *input,int *output)
+{
+ char commands[96],replies[96];snprintf(commands,sizeof(commands),"/tmp/rt-file-%s-commands",tag);snprintf(replies,sizeof(replies),"/tmp/rt-file-%s-replies",tag);
+ if(create&&(mkfifo(commands,0600)||mkfifo(replies,0600)))return 3;
+ *input=open(commands,O_RDWR|O_CLOEXEC);*output=open(replies,O_RDWR|O_CLOEXEC);return *input<0||*output<0?4:0;
+}
+static int wait_reply(int fd)
+{
+ struct pollfd wait={.fd=fd,.events=POLLIN};if(poll(&wait,1,30000)!=1)return 17;
+ int result;return rt_view_read(fd,&result,sizeof(result))||result?11:0;
+}
+static int mixed(int argc,char **argv)
+{
+ int hold=!strcmp(argv[1],"hold-verified");
+ if(hold){
+  if(argc!=3)return 2;int input,output;if(channels(argv[2],1,&input,&output))return 4;
+  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(!strcmp(argv[2],"fault")?1:2,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 18;
+  int file=open("/dev/null",O_RDWR);if(file<0||rt_object_view_select("/manager.o",-1))return 5;
+  const char *ready=getenv("RT_WORKLOAD_READY_FD");if(!ready)return 6;int fd=atoi(ready);int64_t pid=getpid();if(write(fd,&pid,sizeof(pid))!=sizeof(pid))return 6;close(fd);
+  for(;;){struct pollfd wait={.fd=input,.events=POLLIN};if(poll(&wait,1,30000)!=1)return 14;
+   struct request request;if(rt_view_read(input,&request,sizeof(request)))return 7;
+   int result=request.stop?0:measure(file,1,&request);if(rt_view_write(output,&result,sizeof(result)))return 8;
+   if(request.stop){close(file);break;}if(result)return 9;
+  }close(input);close(output);return 0;
+ }
+ if(!strcmp(argv[1],"stop-verified")){
+  if(argc!=3)return 2;int input,output;if(channels(argv[2],0,&input,&output))return 4;
+  struct request request={.stop=1};if(rt_view_write(input,&request,sizeof(request)))return 10;
+  int result=wait_reply(output);close(input);close(output);return result;
+ }
+ if(argc!=5)return 2;long seek=strtol(argv[3],NULL,10);int mode=atoi(argv[4]);
+ struct request requests[2]={{.mixed=1,.skip_write=mode==0,.calls=mode<2?1:100000,.seek=seek,.error=mode==1?40:0},
+                            {.mixed=1,.calls=mode==1?3000000:100000,.seek=seek,.error=5}};
+ int input[2],output[2];const char *tags[2]={"fault","peer"};
+ for(unsigned i=0;i<2;++i){snprintf(requests[i].phase,sizeof(requests[i].phase),"%s",argv[2]);if(channels(tags[i],0,&input[i],&output[i])||rt_view_write(input[i],&requests[i],sizeof(requests[i])))return 10;}
+ for(unsigned i=0;i<2;++i){int result=wait_reply(output[i]);close(input[i]);close(output[i]);if(result)return result;}
+ struct request request={.mixed=1,.calls=100000,.seek=seek};snprintf(request.phase,sizeof(request.phase),"%s",argv[2]);
+ int file=open("/dev/null",O_RDWR);if(file<0)return 12;int result=measure(file,0,&request);close(file);return result;
 }
 int main(int argc,char **argv)
 {
@@ -37,7 +80,8 @@ int main(int argc,char **argv)
    if(error!=-EWOULDBLOCK)return 15;usleep(1000);
   }return 16;
  }
- puts("phase,private_view,pid,file,calls,seek_result,write_result,write_errno,errors,begin_ns,end_ns");fflush(stdout);
+ puts("phase,private_view,pid,file,calls,seek_result,write_result,write_errno,errors,begin_ns,end_ns,seek_after,seek_calls,write_calls");fflush(stdout);
+ if(!strcmp(argv[1],"hold-verified")||!strcmp(argv[1],"stop-verified")||!strcmp(argv[1],"verified-phase"))return mixed(argc,argv);
  int hold=!strcmp(argv[1],"hold");
  if(hold && (mkfifo("/output/file-commands",0600)||mkfifo("/output/file-replies",0600)))return 3;
  int input=open("/output/file-commands",O_RDWR|O_CLOEXEC),output=open("/output/file-replies",O_RDWR|O_CLOEXEC);

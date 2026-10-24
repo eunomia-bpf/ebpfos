@@ -832,6 +832,64 @@ def report_global_file(raw,protected,out):
  table(out,'results',records,['metric','value','unit','scope','seek_result','write_result','write_errno','elapsed_ns'])
  return dict(file_calls=2000000,source_refusals=1,global_publications=1,private_publications=1,unchanged_callee_copies=0,trust='trusted native modules; no changed-function verifier proof')
 
+def report_mixed_file_rollback(raw,prior,out):
+ """A private guard fault preserves the global entry and a co-running view."""
+ admission=report_object_link(raw/'run',out);assert admission['verified_publications']==2 and admission['refused_batches']==0
+ boot=raw/'run/object-link'
+ replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ assert all(c['op']!='revoke' for c in commands) and not any(r.get('binding_revoked') for r in replies)
+ private={r['name']:r for r in replies if r['op']=='prepare'};assert [private[n]['compared_versions'] for n in ['fault','peer']]==[1,2]
+ records=[]
+ def add(metric,value,unit,scope,**extra):records.append(dict(metric=metric,value=value,unit=unit,scope=scope,**extra))
+ for name in ['fault','peer']:
+  reply=private[name];assert reply['errno']==0 and reply['replacement_verified'] and reply['reason']=='shared_state_effects_equal'
+  log=gzip.decompress((boot/('verifier-'+str(reply['step'])+'-0.log.gz')).read_bytes()).decode()
+  assert "('write_null') is safe for any args that match its prototype" in log
+  match=re.search(r'processed (\d+) insns \(limit (\d+)\)',log);assert match and int(match[2])==1000000
+  add('stock_verifier_processed',match[1],'instructions',name+'; independent global function check; unchanged million limit')
+ phases=['before','prepared','fault','retry','restored','unloaded'];data={name:rows(boot/('held-'+name+'.csv.gz')) for name in ['fault','peer']}
+ assert all(len(r)==6 for r in data.values())
+ for samples in data.values():assert len({r['pid'] for r in samples})==len({r['file'] for r in samples})==1
+ total=0
+ for i,phase in enumerate(phases):
+  global_rows=rows(boot/('global-'+phase+'.csv.gz'));assert len(global_rows)==1
+  for name,sample in [('fault',data['fault'][i]),('peer',data['peer'][i]),('global',global_rows[0])]:
+   seek=7 if phase in ['fault','retry'] else 0;skip=name=='fault' and i<2
+   error=40 if name=='fault' and phase=='fault' else 5 if name=='peer' else 0
+   written=0 if skip else -1 if error else 1
+   count=1 if name=='fault' and i<3 else 3000000 if name=='peer' and phase=='fault' else 100000
+   assert sample['phase']==phase and sample['private_view']==str(int(name!='global')) and sample['errors']=='0' and int(sample['calls'])==count
+   assert int(sample['seek_result'])==int(sample['seek_after'])==seek and int(sample['write_result'])==written and int(sample['write_errno'])==error
+   assert int(sample['seek_calls'])==count+1 and int(sample['write_calls'])==(0 if skip else count) and int(sample['end_ns'])>int(sample['begin_ns'])
+   calls=int(sample['seek_calls'])+int(sample['write_calls']);total+=calls
+   add('file_calls',calls,'calls',phase+'; '+name,seek_result=seek,seek_after=sample['seek_after'],write_result=written,write_errno=error,elapsed_ns=int(sample['end_ns'])-int(sample['begin_ns']))
+ fault=data['fault'][2];peer=data['peer'][2]
+ assert int(peer['begin_ns'])<int(fault['end_ns'])<int(peer['end_ns'])
+ global_proposals=[r for r in replies if r['op']=='prepare_global'];assert len(global_proposals)==2
+ assert [(r['errno'],r['kernel_publications']) for r in global_proposals]==[(-91,0),(0,1)]
+ assert [r['reason'] for r in global_proposals]==['source_effects_differ','shared_state_effects_equal']
+ assert not global_proposals[1]['replacement_verified'] and global_proposals[1]['trust']=='trusted native module'
+ stale=[r for c,r in zip(commands,replies) if c.get('view')=='fault' and c.get('expect_errno')==-130];assert len(stale)==1 and stale[0]['errno']==-130
+ status=[(r['name'],r['programs_alive']) for r in replies if r['op']=='status'];assert status==[('fault',1),('peer',1),('fault',0),('peer',1),('peer',0)]
+ switches=[r for r in replies if r['op']=='switch_global'];assert [(r['from'],r['to'],r['errno']) for r in switches]==[(0,1,0),(1,0,0)]
+ unload=rows(boot/'global-unload.csv.gz');assert len(unload)==1 and unload[0]['module_error']=='0'
+ assert gzip.decompress((raw/'verified-fault-source.gz').read_bytes())==gzip.decompress((prior/'trials-resolved/loop.bc.gz').read_bytes())
+ direct=prior/'direct/run/object-link';old=[json.loads(line) for line in gzip.decompress((direct/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ assert old[-1]['errno']==-22 and old[-1]['kernel_publications']==0 and b'infinite loop detected' in gzip.decompress((direct/'verifier-2-0.log.gz').read_bytes())
+ add('unguarded_source_loop_refused',-22,'errno','retained direct stock rejection of the identical source IR; no budget change')
+ add('fault_return_ns',int(fault['end_ns'])-int(fault['begin_ns']),'ns','one ELOOP; file view revoked before return; global seek stays 7')
+ add('peer_version_writes',sum(int(r['write_calls']) for r in data['peer']),'calls','EIO body remains selected before/during/after another view fault')
+ add('supervisor_revocations',0,'calls','handled error; no explicit revoke operation')
+ add('stale_fault_view_refused',-130,'errno','healthy peer view still selectable')
+ add('added_global_shared_write_refused',-91,'errno','source proposal refuses before native journal publication')
+ add('programs_alive_after_view_close',2,'programs','fault and peer files retain their own code leases')
+ add('peer_alive_after_fault_file_close',1,'program','fault program absent; peer version retained')
+ add('programs_alive_after_both_file_closes',0,'programs','ID absence only; no physical page reclamation claim')
+ add('total_file_calls',total,'calls','actual seek/write counts, including post-write seek observations')
+ table(out,'results',records,['metric','value','unit','scope','seek_result','seek_after','write_result','write_errno','elapsed_ns'])
+ return dict(file_calls=total,private_verified=2,global_native=1,peer_writes=3500000,fault_ns=int(fault['end_ns'])-int(fault['begin_ns']),supervisor_revocations=0)
+
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
  from runtime.compatibility import compare
@@ -1092,7 +1150,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','global-file','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='mixed-file-rollback':
+  if len(a.raw)!=2:p.error('mixed-file-rollback requires execution and retained direct-rejection root')
+  print(json.dumps(report_mixed_file_rollback(*a.raw,a.out)));return
  if a.kind=='global-file':
   if len(a.raw)!=2:p.error('global-file requires object/global execution and protected-refusal sessions')
   print(json.dumps(report_global_file(*a.raw,a.out)));return

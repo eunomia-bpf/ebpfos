@@ -1,0 +1,31 @@
+metric,value,unit,scope,seek_result,seek_after,write_result,write_errno,elapsed_ns
+stock_verifier_processed,28,instructions,fault; independent global function check; unchanged million limit,,,,,
+stock_verifier_processed,8,instructions,peer; independent global function check; unchanged million limit,,,,,
+file_calls,2,calls,before; fault,0,0,0,0,2420
+file_calls,200001,calls,before; peer,0,0,-1,5,12988138
+file_calls,200001,calls,before; global,0,0,1,0,12703743
+file_calls,2,calls,prepared; fault,0,0,0,0,5151
+file_calls,200001,calls,prepared; peer,0,0,-1,5,13026189
+file_calls,200001,calls,prepared; global,0,0,1,0,12868776
+file_calls,3,calls,fault; fault,7,7,-1,40,250217632
+file_calls,6000001,calls,fault; peer,7,7,-1,5,385806862
+file_calls,200001,calls,fault; global,7,7,1,0,12744584
+file_calls,200001,calls,retry; fault,7,7,1,0,12946637
+file_calls,200001,calls,retry; peer,7,7,-1,5,12794794
+file_calls,200001,calls,retry; global,7,7,1,0,12530489
+file_calls,200001,calls,restored; fault,0,0,1,0,12807855
+file_calls,200001,calls,restored; peer,0,0,-1,5,12875176
+file_calls,200001,calls,restored; global,0,0,1,0,12745994
+file_calls,200001,calls,unloaded; fault,0,0,1,0,12712153
+file_calls,200001,calls,unloaded; peer,0,0,-1,5,12855425
+file_calls,200001,calls,unloaded; global,0,0,1,0,12672072
+unguarded_source_loop_refused,-22,errno,retained direct stock rejection of the identical source IR; no budget change,,,,,
+fault_return_ns,250217632,ns,one ELOOP; file view revoked before return; global seek stays 7,,,,,
+peer_version_writes,3500000,calls,EIO body remains selected before/during/after another view fault,,,,,
+supervisor_revocations,0,calls,handled error; no explicit revoke operation,,,,,
+stale_fault_view_refused,-130,errno,healthy peer view still selectable,,,,,
+added_global_shared_write_refused,-91,errno,source proposal refuses before native journal publication,,,,,
+programs_alive_after_view_close,2,programs,fault and peer files retain their own code leases,,,,,
+peer_alive_after_fault_file_close,1,program,fault program absent; peer version retained,,,,,
+programs_alive_after_both_file_closes,0,programs,ID absence only; no physical page reclamation claim,,,,,
+total_file_calls,8800022,calls,"actual seek/write counts, including post-write seek observations",,,,,
