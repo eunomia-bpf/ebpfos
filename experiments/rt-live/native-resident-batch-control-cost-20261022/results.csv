@@ -1,0 +1,954 @@
+kind,run,arm,group,function,version,metric,value,low,high,detail
+fresh original C,,,,empty_dir_setattr,,verifier_processed_instructions,10,,,"real current Linux C, original verifier semantics and budget"
+fresh original C,,,,empty_dir_listxattr,,verifier_processed_instructions,10,,,"real current Linux C, original verifier semantics and budget"
+task lifetime,counted,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+publication probe,counted,,,,0,native_matching_callback_checks,44,,,PID=70; /output/probe-native-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,3,native_matching_callback_checks,44,,,PID=71; /output/probe-published-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,0,native_matching_callback_checks,44,,,PID=72; /output/probe-native-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,2,native_matching_callback_checks,44,,,PID=73; /output/probe-published-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,0,native_matching_callback_checks,44,,,PID=74; /output/probe-native-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,counted,,,,,resident_ns,4308414,,,"round=0; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+publication probe,counted,,,,2,native_matching_callback_checks,44,,,PID=75; /output/probe-published-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,0,native_matching_callback_checks,44,,,PID=76; /output/probe-native-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,counted,,,,,fresh_ns,120264379,,,"round=0; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+publication probe,counted,,,,4,native_matching_callback_checks,44,,,PID=77; /output/probe-published-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,0,native_matching_callback_checks,44,,,PID=78; /output/probe-native-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,counted,,,,,fresh_ns,118637743,,,"round=1; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+publication probe,counted,,,,5,native_matching_callback_checks,44,,,PID=79; /output/probe-published-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,counted,,,,0,native_matching_callback_checks,44,,,PID=80; /output/probe-native-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,counted,,,,,resident_ns,79621881,,,"round=1; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+publication probe,counted,,,,2,native_matching_callback_checks,44,,,PID=81; /output/probe-published-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+runtime target load,counted,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+control resources,counted,,,,,manager_loads,24,,,"all manager load-attempt records, including preparation and rebuilding a native-to-resident journal"
+runtime manager admission,counted,,,,,verified_loads,24,,,every manager load has a successful stock load and unchanged million-instruction budget
+control resources,counted,,,,,unused_cold_journals_released,16,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,counted,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+loading work,counted,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=20"
+loading work,counted,,,,,resident_target_loads_per_request,0,,,all four bindings change from native to candidate 2; no new target exports; compiled manager can be rebuilt
+executed kernel,counted,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,counted,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,counted,native,0,,1,checked_queries,2,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,counted,native,1,,2,checked_queries,2,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,counted,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,counted,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,counted,compiled,0,,1,checked_queries,1241,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,counted,compiled,1,,2,checked_queries,1241,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+observed process version,counted,,0,__x64_sys_getgroups,1,calls,1402,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,0,__x64_sys_personality,1,calls,1402,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,0,__x64_sys_umask,1,calls,480,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,counted,,0,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed process version,counted,,1,__x64_sys_getgroups,2,calls,1402,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,1,__x64_sys_personality,2,calls,1402,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,1,__x64_sys_umask,2,calls,160,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,counted,,1,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed publication probe,counted,,,empty_dir_setattr,0,calls,0,,,probe PID=70; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,0,calls,0,,,probe PID=70; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,0,calls,0,,,probe PID=70; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,0,calls,0,,,probe PID=70; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,3,calls,1,,,probe PID=71; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,3,calls,1,,,probe PID=71; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,3,calls,4,,,probe PID=71; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,3,calls,2,,,probe PID=71; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,0,calls,0,,,probe PID=72; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,0,calls,0,,,probe PID=72; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,0,calls,0,,,probe PID=72; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,0,calls,0,,,probe PID=72; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,2,calls,1,,,probe PID=73; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,2,calls,1,,,probe PID=73; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,2,calls,4,,,probe PID=73; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,2,calls,2,,,probe PID=73; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,0,calls,0,,,probe PID=74; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,0,calls,0,,,probe PID=74; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,0,calls,0,,,probe PID=74; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,0,calls,0,,,probe PID=74; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,2,calls,1,,,probe PID=75; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,2,calls,1,,,probe PID=75; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,2,calls,4,,,probe PID=75; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,2,calls,2,,,probe PID=75; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,0,calls,0,,,probe PID=76; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,0,calls,0,,,probe PID=76; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,0,calls,0,,,probe PID=76; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,0,calls,0,,,probe PID=76; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,4,calls,1,,,probe PID=77; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,4,calls,1,,,probe PID=77; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,4,calls,4,,,probe PID=77; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,4,calls,2,,,probe PID=77; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,0,calls,0,,,probe PID=78; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,0,calls,0,,,probe PID=78; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,0,calls,0,,,probe PID=78; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,0,calls,0,,,probe PID=78; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,5,calls,1,,,probe PID=79; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,5,calls,1,,,probe PID=79; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,5,calls,4,,,probe PID=79; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,5,calls,2,,,probe PID=79; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,0,calls,0,,,probe PID=80; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,0,calls,0,,,probe PID=80; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,0,calls,0,,,probe PID=80; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,0,calls,0,,,probe PID=80; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_setattr,2,calls,1,,,probe PID=81; native absence or exact selected compiled version
+observed publication probe,counted,,,empty_dir_listxattr,2,calls,1,,,probe PID=81; native absence or exact selected compiled version
+observed publication probe,counted,,,offset_dir_llseek,2,calls,4,,,probe PID=81; native absence or exact selected compiled version
+observed publication probe,counted,,,generic_read_dir,2,calls,2,,,probe PID=81; native absence or exact selected compiled version
+task lifetime,priced-a,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=70; /output/probe-native-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,3,native_matching_callback_checks,44,,,PID=71; /output/probe-published-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=72; /output/probe-native-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=73; /output/probe-published-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=74; /output/probe-native-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=75; /output/probe-published-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=76; /output/probe-native-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,4,native_matching_callback_checks,44,,,PID=77; /output/probe-published-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=78; /output/probe-native-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,99289221,,,"round=0; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,5,native_matching_callback_checks,44,,,PID=79; /output/probe-published-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=80; /output/probe-native-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,80853563,,,"round=0; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=81; /output/probe-published-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=82; /output/probe-native-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4917474,,,"round=1; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=83; /output/probe-published-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=84; /output/probe-native-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,105880994,,,"round=1; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,6,native_matching_callback_checks,44,,,PID=85; /output/probe-published-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=86; /output/probe-native-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,114208526,,,"round=2; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,7,native_matching_callback_checks,44,,,PID=87; /output/probe-published-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=88; /output/probe-native-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,106273653,,,"round=2; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=89; /output/probe-published-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=90; /output/probe-native-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,5799395,,,"round=3; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=91; /output/probe-published-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=92; /output/probe-native-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,101233876,,,"round=3; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,8,native_matching_callback_checks,44,,,PID=93; /output/probe-published-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=94; /output/probe-native-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,100122271,,,"round=4; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,9,native_matching_callback_checks,44,,,PID=95; /output/probe-published-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=96; /output/probe-native-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,80459575,,,"round=4; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=97; /output/probe-published-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=98; /output/probe-native-7-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,8090458,,,"round=5; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=99; /output/probe-published-7-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=100; /output/probe-native-7-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,103645302,,,"round=5; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,10,native_matching_callback_checks,44,,,PID=101; /output/probe-published-7-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=102; /output/probe-native-8-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,112660961,,,"round=6; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,11,native_matching_callback_checks,44,,,PID=103; /output/probe-published-8-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=104; /output/probe-native-8-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,83382772,,,"round=6; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=105; /output/probe-published-8-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=106; /output/probe-native-9-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,6019530,,,"round=7; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=107; /output/probe-published-9-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=108; /output/probe-native-9-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,102374093,,,"round=7; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,12,native_matching_callback_checks,44,,,PID=109; /output/probe-published-9-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=110; /output/probe-native-10-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,117031022,,,"round=8; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,13,native_matching_callback_checks,44,,,PID=111; /output/probe-published-10-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=112; /output/probe-native-10-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,81635542,,,"round=8; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=113; /output/probe-published-10-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=114; /output/probe-native-11-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4879903,,,"round=9; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=115; /output/probe-published-11-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=116; /output/probe-native-11-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,104892531,,,"round=9; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,14,native_matching_callback_checks,44,,,PID=117; /output/probe-published-11-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=118; /output/probe-native-12-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,107314217,,,"round=10; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,15,native_matching_callback_checks,44,,,PID=119; /output/probe-published-12-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=120; /output/probe-native-12-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,83059385,,,"round=10; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=121; /output/probe-published-12-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=122; /output/probe-native-13-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,5904367,,,"round=11; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=123; /output/probe-published-13-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=124; /output/probe-native-13-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,97414818,,,"round=11; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,16,native_matching_callback_checks,44,,,PID=125; /output/probe-published-13-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=126; /output/probe-native-14-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,101671626,,,"round=12; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,17,native_matching_callback_checks,44,,,PID=127; /output/probe-published-14-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=128; /output/probe-native-14-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,102962436,,,"round=12; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=129; /output/probe-published-14-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=130; /output/probe-native-15-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,8684671,,,"round=13; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=131; /output/probe-published-15-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=132; /output/probe-native-15-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,107065181,,,"round=13; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,18,native_matching_callback_checks,44,,,PID=133; /output/probe-published-15-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=134; /output/probe-native-16-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,106097338,,,"round=14; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,19,native_matching_callback_checks,44,,,PID=135; /output/probe-published-16-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=136; /output/probe-native-16-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,77417553,,,"round=14; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=137; /output/probe-published-16-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=138; /output/probe-native-17-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4487044,,,"round=15; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=139; /output/probe-published-17-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=140; /output/probe-native-17-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,120259617,,,"round=15; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,20,native_matching_callback_checks,44,,,PID=141; /output/probe-published-17-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=142; /output/probe-native-18-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,118121408,,,"round=16; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,21,native_matching_callback_checks,44,,,PID=143; /output/probe-published-18-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=144; /output/probe-native-18-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,86189787,,,"round=16; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=145; /output/probe-published-18-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=146; /output/probe-native-19-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4811431,,,"round=17; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=147; /output/probe-published-19-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=148; /output/probe-native-19-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,129709666,,,"round=17; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,22,native_matching_callback_checks,44,,,PID=149; /output/probe-published-19-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=150; /output/probe-native-20-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,122914558,,,"round=18; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,23,native_matching_callback_checks,44,,,PID=151; /output/probe-published-20-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=152; /output/probe-native-20-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,93572488,,,"round=18; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=153; /output/probe-published-20-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=154; /output/probe-native-21-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,5591440,,,"round=19; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=155; /output/probe-published-21-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=156; /output/probe-native-21-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,105460244,,,"round=19; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,24,native_matching_callback_checks,44,,,PID=157; /output/probe-published-21-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=158; /output/probe-native-22-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,122672493,,,"round=20; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,25,native_matching_callback_checks,44,,,PID=159; /output/probe-published-22-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=160; /output/probe-native-22-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,81335154,,,"round=20; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=161; /output/probe-published-22-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=162; /output/probe-native-23-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,7397101,,,"round=21; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=163; /output/probe-published-23-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=164; /output/probe-native-23-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,114579906,,,"round=21; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,26,native_matching_callback_checks,44,,,PID=165; /output/probe-published-23-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=166; /output/probe-native-24-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,99556777,,,"round=22; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,27,native_matching_callback_checks,44,,,PID=167; /output/probe-published-24-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=168; /output/probe-native-24-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,81896927,,,"round=22; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=169; /output/probe-published-24-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=170; /output/probe-native-25-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4749410,,,"round=23; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=171; /output/probe-published-25-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=172; /output/probe-native-25-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,104578404,,,"round=23; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,28,native_matching_callback_checks,44,,,PID=173; /output/probe-published-25-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=174; /output/probe-native-26-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,105851103,,,"round=24; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,29,native_matching_callback_checks,44,,,PID=175; /output/probe-published-26-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=176; /output/probe-native-26-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,77325052,,,"round=24; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=177; /output/probe-published-26-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=178; /output/probe-native-27-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4523285,,,"round=25; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=179; /output/probe-published-27-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=180; /output/probe-native-27-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,98935582,,,"round=25; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,30,native_matching_callback_checks,44,,,PID=181; /output/probe-published-27-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=182; /output/probe-native-28-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,98030552,,,"round=26; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,31,native_matching_callback_checks,44,,,PID=183; /output/probe-published-28-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=184; /output/probe-native-28-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,80831173,,,"round=26; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=185; /output/probe-published-28-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=186; /output/probe-native-29-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,5405655,,,"round=27; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=187; /output/probe-published-29-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=188; /output/probe-native-29-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,103221942,,,"round=27; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,32,native_matching_callback_checks,44,,,PID=189; /output/probe-published-29-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=190; /output/probe-native-30-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,101444580,,,"round=28; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,33,native_matching_callback_checks,44,,,PID=191; /output/probe-published-30-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=192; /output/probe-native-30-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,96751562,,,"round=28; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=193; /output/probe-published-30-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=194; /output/probe-native-31-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4514975,,,"round=29; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=195; /output/probe-published-31-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=196; /output/probe-native-31-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,100591701,,,"round=29; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,34,native_matching_callback_checks,44,,,PID=197; /output/probe-published-31-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=198; /output/probe-native-32-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,101367999,,,"round=30; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,35,native_matching_callback_checks,44,,,PID=199; /output/probe-published-32-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=200; /output/probe-native-32-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,84815436,,,"round=30; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=201; /output/probe-published-32-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=202; /output/probe-native-33-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,resident_ns,4844052,,,"round=31; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,2,native_matching_callback_checks,44,,,PID=203; /output/probe-published-33-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-a,,,,0,native_matching_callback_checks,44,,,PID=204; /output/probe-native-33-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-a,,,,,fresh_ns,109119889,,,"round=31; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-a,,,,36,native_matching_callback_checks,44,,,PID=205; /output/probe-published-33-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+runtime target load,priced-a,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate313.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate109.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate237.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate77.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate125.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate227.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate127.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate165.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate79.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate225.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate275.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate85.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate153.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate129.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate197.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate293.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate291.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate211.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate117.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate69.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate251.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate119.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate289.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate155.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate189.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate259.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate187.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate175.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate51.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate255.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate231.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate47.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate99.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate333.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate239.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate315.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate73.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate179.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate257.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate115.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate213.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate267.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate193.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate277.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate273.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate113.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate349.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate249.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate49.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate157.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate53.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate185.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate149.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate235.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate295.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate147.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate331.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate337.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate319.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate297.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate67.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate111.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate329.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate65.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate91.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate171.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate217.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate287.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate151.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate317.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate233.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate87.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate159.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate169.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate173.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate131.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate105.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate345.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate133.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate307.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate339.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate95.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate309.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate229.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate199.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate93.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate351.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate245.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate137.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate59.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate107.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate347.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate279.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate97.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate327.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate177.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate191.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate207.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate135.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate335.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate195.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate305.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate45.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate205.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate55.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate57.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate89.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate325.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate145.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate219.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate167.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate271.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate285.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate215.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate75.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate311.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate139.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate265.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate247.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate299.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate209.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,11,,,objects/candidate253.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,29,,,objects/candidate269.exports.csv.gz
+runtime target load,priced-a,,,,,processed_instructions,13,,,objects/candidate71.exports.csv.gz
+control resources,priced-a,,,,,manager_loads,208,,,"all manager load-attempt records, including preparation and rebuilding a native-to-resident journal"
+runtime manager admission,priced-a,,,,,verified_loads,208,,,every manager load has a successful stock load and unchanged million-instruction budget
+control resources,priced-a,,,,,unused_cold_journals_released,200,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,priced-a,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+control resources,priced-a,,,,,max_live_controller_fds,530,,,"measured via child descriptor table after each complete reply, outside timed request interval"
+loading work,priced-a,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=144"
+loading work,priced-a,,,,,resident_target_loads_per_request,0,,,all four bindings change from native to candidate 2; no new target exports; compiled manager can be rebuilt
+executed kernel,priced-a,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-a,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=65; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=65; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=65; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=65; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=65; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=65; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-a,native,0,,1,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-a,native,1,,2,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,priced-a,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-a,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-a,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-a,compiled,0,,1,checked_queries,10737,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-a,compiled,1,,2,checked_queries,10736,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+control-path benefit,priced-a,,,,,median_paired_latency_saving_percent,62.79287174584412,25.987874362264673,94.27129017563252,"32 matched blocks; order balanced; same native start; all four bindings change; no observers; bootstrap over blocks; IPC/JSON/verification/load/publication request latency, not ordinary component calls"
+control-path benefit,priced-a,,,,,resident_manager_0_paired_saving_percent,95.05539365720693,94.12006512233519,95.45851742009755,"16 matched blocks with this resident manager-load count; paired fresh loads four targets/four managers; cached resident is first in the pair, rebuilt resident second in this sequence; conditional observations, not an isolated cache-effect estimate; bootstrap over blocks"
+control-path benefit,priced-a,,,,,resident_manager_0_median_ns,5161564.5,,,samples=16; target programs reused; manager loads included in the request clock; load counts collected outside it; no observers
+control-path benefit,priced-a,,,,,resident_manager_4_paired_saving_percent,21.12018928422037,17.544917017298857,26.949224137985606,"16 matched blocks with this resident manager-load count; paired fresh loads four targets/four managers; cached resident is first in the pair, rebuilt resident second in this sequence; conditional observations, not an isolated cache-effect estimate; bootstrap over blocks"
+control-path benefit,priced-a,,,,,resident_manager_4_median_ns,82478156.0,,,samples=16; target programs reused; manager loads included in the request clock; load counts collected outside it; no observers
+control-path benefit,priced-a,,,,,fresh_median_ns,105176387.5,,,observer-free four-member request round trip on CPU 2
+control-path benefit,priced-a,,,,,resident_median_ns,43004861.5,,,observer-free four-member request round trip on CPU 2
+task lifetime,priced-b,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=69; /output/probe-native-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,3,native_matching_callback_checks,44,,,PID=71; /output/probe-published-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=72; /output/probe-native-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=73; /output/probe-published-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=74; /output/probe-native-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=75; /output/probe-published-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=76; /output/probe-native-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,4,native_matching_callback_checks,44,,,PID=77; /output/probe-published-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=78; /output/probe-native-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,101867517,,,"round=0; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,5,native_matching_callback_checks,44,,,PID=79; /output/probe-published-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=80; /output/probe-native-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,79875468,,,"round=0; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=81; /output/probe-published-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=82; /output/probe-native-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4924119,,,"round=1; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=83; /output/probe-published-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=84; /output/probe-native-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,112127735,,,"round=1; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,6,native_matching_callback_checks,44,,,PID=85; /output/probe-published-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=86; /output/probe-native-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,102034811,,,"round=2; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,7,native_matching_callback_checks,44,,,PID=87; /output/probe-published-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=88; /output/probe-native-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,79060620,,,"round=2; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=89; /output/probe-published-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=90; /output/probe-native-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,5118334,,,"round=3; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=91; /output/probe-published-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=92; /output/probe-native-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,102826798,,,"round=3; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,8,native_matching_callback_checks,44,,,PID=93; /output/probe-published-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=94; /output/probe-native-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,100004605,,,"round=4; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,9,native_matching_callback_checks,44,,,PID=95; /output/probe-published-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=96; /output/probe-native-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,76062903,,,"round=4; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=97; /output/probe-published-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=98; /output/probe-native-7-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4508061,,,"round=5; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=99; /output/probe-published-7-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=100; /output/probe-native-7-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,99310600,,,"round=5; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,10,native_matching_callback_checks,44,,,PID=101; /output/probe-published-7-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=102; /output/probe-native-8-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,100779493,,,"round=6; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,11,native_matching_callback_checks,44,,,PID=103; /output/probe-published-8-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=104; /output/probe-native-8-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,334019264,,,"round=6; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=106; /output/probe-published-8-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=107; /output/probe-native-9-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,7244291,,,"round=7; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=108; /output/probe-published-9-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=109; /output/probe-native-9-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,169253277,,,"round=7; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,12,native_matching_callback_checks,44,,,PID=110; /output/probe-published-9-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=111; /output/probe-native-10-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,100721242,,,"round=8; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,13,native_matching_callback_checks,44,,,PID=112; /output/probe-published-10-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=113; /output/probe-native-10-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,78942537,,,"round=8; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=114; /output/probe-published-10-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=115; /output/probe-native-11-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,5085713,,,"round=9; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=116; /output/probe-published-11-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=117; /output/probe-native-11-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,98140784,,,"round=9; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,14,native_matching_callback_checks,44,,,PID=118; /output/probe-published-11-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=119; /output/probe-native-12-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,102436479,,,"round=10; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,15,native_matching_callback_checks,44,,,PID=120; /output/probe-published-12-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=121; /output/probe-native-12-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,82077826,,,"round=10; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=122; /output/probe-published-12-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=123; /output/probe-native-13-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,7066347,,,"round=11; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=124; /output/probe-published-13-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=125; /output/probe-native-13-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,98399920,,,"round=11; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,16,native_matching_callback_checks,44,,,PID=126; /output/probe-published-13-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=127; /output/probe-native-14-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,99508255,,,"round=12; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,17,native_matching_callback_checks,44,,,PID=128; /output/probe-published-14-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=129; /output/probe-native-14-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,85272118,,,"round=12; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=130; /output/probe-published-14-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=131; /output/probe-native-15-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4796737,,,"round=13; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=132; /output/probe-published-15-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=133; /output/probe-native-15-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,119098390,,,"round=13; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,18,native_matching_callback_checks,44,,,PID=134; /output/probe-published-15-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=135; /output/probe-native-16-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,106237454,,,"round=14; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,19,native_matching_callback_checks,44,,,PID=136; /output/probe-published-16-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=137; /output/probe-native-16-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,80088272,,,"round=14; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=138; /output/probe-published-16-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=139; /output/probe-native-17-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,5091083,,,"round=15; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=140; /output/probe-published-17-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=141; /output/probe-native-17-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,102580103,,,"round=15; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,20,native_matching_callback_checks,44,,,PID=142; /output/probe-published-17-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=143; /output/probe-native-18-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,115909819,,,"round=16; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,21,native_matching_callback_checks,44,,,PID=144; /output/probe-published-18-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=145; /output/probe-native-18-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,80151304,,,"round=16; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=146; /output/probe-published-18-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=147; /output/probe-native-19-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,6646478,,,"round=17; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=148; /output/probe-published-19-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=149; /output/probe-native-19-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,116277977,,,"round=17; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,22,native_matching_callback_checks,44,,,PID=150; /output/probe-published-19-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=151; /output/probe-native-20-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,115532981,,,"round=18; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,23,native_matching_callback_checks,44,,,PID=152; /output/probe-published-20-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=153; /output/probe-native-20-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,86614858,,,"round=18; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=154; /output/probe-published-20-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=155; /output/probe-native-21-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4527871,,,"round=19; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=156; /output/probe-published-21-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=157; /output/probe-native-21-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,104800632,,,"round=19; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,24,native_matching_callback_checks,44,,,PID=158; /output/probe-published-21-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=159; /output/probe-native-22-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,111519032,,,"round=20; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,25,native_matching_callback_checks,44,,,PID=160; /output/probe-published-22-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=161; /output/probe-native-22-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,79450328,,,"round=20; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=162; /output/probe-published-22-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=163; /output/probe-native-23-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4422148,,,"round=21; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=164; /output/probe-published-23-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=165; /output/probe-native-23-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,115388238,,,"round=21; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,26,native_matching_callback_checks,44,,,PID=166; /output/probe-published-23-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=167; /output/probe-native-24-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,129825419,,,"round=22; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,27,native_matching_callback_checks,44,,,PID=168; /output/probe-published-24-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=169; /output/probe-native-24-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,93043081,,,"round=22; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=170; /output/probe-published-24-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=171; /output/probe-native-25-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,5578624,,,"round=23; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=172; /output/probe-published-25-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=173; /output/probe-native-25-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,97920580,,,"round=23; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,28,native_matching_callback_checks,44,,,PID=174; /output/probe-published-25-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=175; /output/probe-native-26-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,268184639,,,"round=24; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,29,native_matching_callback_checks,44,,,PID=176; /output/probe-published-26-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=177; /output/probe-native-26-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,108089966,,,"round=24; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=178; /output/probe-published-26-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=179; /output/probe-native-27-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4588922,,,"round=25; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=180; /output/probe-published-27-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=181; /output/probe-native-27-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,97527051,,,"round=25; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,30,native_matching_callback_checks,44,,,PID=182; /output/probe-published-27-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=183; /output/probe-native-28-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,120328548,,,"round=26; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,31,native_matching_callback_checks,44,,,PID=184; /output/probe-published-28-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=185; /output/probe-native-28-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,77268040,,,"round=26; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=186; /output/probe-published-28-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=187; /output/probe-native-29-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,19510694,,,"round=27; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=188; /output/probe-published-29-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=189; /output/probe-native-29-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,113107857,,,"round=27; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,32,native_matching_callback_checks,44,,,PID=190; /output/probe-published-29-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=191; /output/probe-native-30-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,98284237,,,"round=28; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,33,native_matching_callback_checks,44,,,PID=192; /output/probe-published-30-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=193; /output/probe-native-30-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,77841842,,,"round=28; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=194; /output/probe-published-30-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=195; /output/probe-native-31-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4672234,,,"round=29; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=196; /output/probe-published-31-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=197; /output/probe-native-31-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,111700246,,,"round=29; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,34,native_matching_callback_checks,44,,,PID=198; /output/probe-published-31-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=199; /output/probe-native-32-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,98787389,,,"round=30; order=0; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,35,native_matching_callback_checks,44,,,PID=200; /output/probe-published-32-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=201; /output/probe-native-32-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,80482781,,,"round=30; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=202; /output/probe-published-32-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=203; /output/probe-native-33-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,resident_ns,4777217,,,"round=31; order=0; from native; manager loads=0; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,2,native_matching_callback_checks,44,,,PID=204; /output/probe-published-33-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,priced-b,,,,0,native_matching_callback_checks,44,,,PID=205; /output/probe-native-33-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,priced-b,,,,,fresh_ns,124578382,,,"round=31; order=1; from native; manager loads=4; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+publication probe,priced-b,,,,36,native_matching_callback_checks,44,,,PID=206; /output/probe-published-33-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+runtime target load,priced-b,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate313.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate109.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate237.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate77.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate125.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate227.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate127.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate165.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate79.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate225.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate275.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate85.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate153.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate129.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate197.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate293.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate291.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate211.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate117.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate69.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate251.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate119.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate289.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate155.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate189.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate259.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate187.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate175.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate51.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate255.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate231.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate47.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate99.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate333.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate239.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate315.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate73.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate179.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate257.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate115.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate213.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate267.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate193.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate277.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate273.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate113.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate349.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate249.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate49.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate157.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate53.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate185.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate149.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate235.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate295.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate147.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate331.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate337.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate319.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate297.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate67.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate111.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate329.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate65.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate91.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate171.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate217.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate287.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate151.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate317.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate233.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate87.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate159.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate169.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate173.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate131.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate105.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate345.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate133.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate307.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate339.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate95.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate309.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate229.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate199.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate93.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate351.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate245.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate137.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate59.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate107.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate347.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate279.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate97.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate327.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate177.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate191.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate207.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate135.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate335.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate195.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate305.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate45.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate205.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate55.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate57.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate89.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate325.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate145.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate219.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate167.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate271.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate285.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate215.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate75.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate311.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate139.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate265.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate247.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate299.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate209.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate253.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate269.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate71.exports.csv.gz
+control resources,priced-b,,,,,manager_loads,208,,,"all manager load-attempt records, including preparation and rebuilding a native-to-resident journal"
+runtime manager admission,priced-b,,,,,verified_loads,208,,,every manager load has a successful stock load and unchanged million-instruction budget
+control resources,priced-b,,,,,unused_cold_journals_released,200,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,priced-b,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+control resources,priced-b,,,,,max_live_controller_fds,530,,,"measured via child descriptor table after each complete reply, outside timed request interval"
+loading work,priced-b,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=144"
+loading work,priced-b,,,,,resident_target_loads_per_request,0,,,all four bindings change from native to candidate 2; no new target exports; compiled manager can be rebuilt
+executed kernel,priced-b,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-b,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-b,native,0,,1,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-b,native,1,,2,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,priced-b,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-b,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-b,compiled,0,,1,checked_queries,10827,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-b,compiled,1,,2,checked_queries,10829,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+control-path benefit,priced-b,,,,,median_paired_latency_saving_percent,71.22302725611183,26.47302775428421,94.92745483261334,"32 matched blocks; order balanced; same native start; all four bindings change; no observers; bootstrap over blocks; IPC/JSON/verification/load/publication request latency, not ordinary component calls"
+control-path benefit,priced-b,,,,,resident_manager_0_paired_saving_percent,95.37768173998046,94.81794133619312,95.71985185255822,"16 matched blocks with this resident manager-load count; paired fresh loads four targets/four managers; cached resident is first in the pair, rebuilt resident second in this sequence; conditional observations, not an isolated cache-effect estimate; bootstrap over blocks"
+control-path benefit,priced-b,,,,,resident_manager_0_median_ns,5004916.0,,,samples=16; target programs reused; manager loads included in the request clock; load counts collected outside it; no observers
+control-path benefit,priced-b,,,,,resident_manager_4_paired_saving_percent,23.228315916713704,20.79926102493933,28.332154275581424,"16 matched blocks with this resident manager-load count; paired fresh loads four targets/four managers; cached resident is first in the pair, rebuilt resident second in this sequence; conditional observations, not an isolated cache-effect estimate; bootstrap over blocks"
+control-path benefit,priced-b,,,,,resident_manager_4_median_ns,80119788.0,,,samples=16; target programs reused; manager loads included in the request clock; load counts collected outside it; no observers
+control-path benefit,priced-b,,,,,fresh_median_ns,103813715.0,,,observer-free four-member request round trip on CPU 2
+control-path benefit,priced-b,,,,,resident_median_ns,47786798.5,,,observer-free four-member request round trip on CPU 2
+summary,,,,,,KVM_boots,7,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,successful_native_pairs,3,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,native_comparisons,27,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,source_C_admitted_members,2,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,new_export_names,0,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,runtime_target_callback_loads,308,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,runtime_target_task_loads,18,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,tracked_task_IDs_reclaimed,18,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,counted_state_checks_both_guests,588744,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,checked_queries_during_control_both_guests,45635,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,publication_probe_executions,284,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
+summary,,,,,,publication_probe_checks,12496,,,one source guest and selected native pairs; native/publication probes compare to separate native Linux; per-process versions share checked state throughout control work; no ordinary-call cost inference
