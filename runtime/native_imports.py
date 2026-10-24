@@ -61,3 +61,111 @@ def extra_symbols(manifest, symbols, destination):
            if len(line.split())>=2 and line.split()[1] in aliases]
     if len(lines)!=len(aliases):raise ValueError('native import missing from stock modpost exports')
     Path(destination).write_text('\n'.join(lines)+'\n')
+
+
+def merge_plans(parts, roots):
+    """Join complete source units; no partial import list escapes a refusal."""
+    functions = set(); data = {}; exports = set(); found = set(); refusals = []
+    for source, part in parts:
+        duplicate = found.intersection(part['roots_found'])
+        refusals.extend(dict(dependency=name, reason='duplicate_source_root') for name in sorted(duplicate))
+        found.update(part['roots_found']); refusals.extend(part['refusals'])
+        repeated = functions.intersection(part['functions'])
+        refusals.extend(dict(dependency=name, reason='ambiguous_import_function') for name in sorted(repeated))
+        functions.update(part['functions'])
+        for row in part['data']:
+            if row['variable'] in data:
+                refusals.append(dict(dependency=row['variable'], reason='ambiguous_import_storage'))
+            data[row['variable']] = row
+        exports.update(row['function'] for row in part['exports'])
+    refusals.extend(dict(dependency=name, reason='missing_source_root') for name in sorted(set(roots)-found))
+    return dict(roots=sorted(roots), functions=sorted(functions),
+                data=[data[name] for name in sorted(data)],
+                exports=[dict(function=name) for name in sorted(exports-functions)],
+                status='blocked' if refusals else 'prepared', refusals=refusals,
+                translation_units=[dict(source=str(source), **part) for source, part in parts],
+                scope='native import preparation; no effects or protected-admission claim')
+
+
+def write_plan_requests(plan, out):
+    """The existing image builder and native module builder consume these."""
+    if plan['status'] != 'prepared':
+        raise ValueError('native import plan refused: '+json.dumps(plan['refusals']))
+    (out/'functions.txt').write_text(''.join(name+'\n' for name in plan['functions']))
+    for name in ['data', 'exports']:
+        (out/(name+'.json')).write_text(json.dumps(plan[name], indent=2)+'\n')
+    imports = [dict(function=name, alias='__ebpfos_native_import_'+name) for name in plan['functions']]
+    imports += [dict(row, alias='__ebpfos_native_import_'+row['variable']) for row in plan['data']]
+    exports = [dict(symbol=row['function'], kind='function') for row in plan['exports']]
+    (out/'imports.json').write_text(json.dumps(dict(imports=imports, exports=exports), indent=2)+'\n')
+
+
+def main(arguments=None):
+    import argparse
+    from runtime.native_build import compiler_command
+    from runtime.native_entries import reservation_sources, source_member
+    p = argparse.ArgumentParser(description='Derive original native imports from configured C source units')
+    for name in ['tool', 'image', 'symbols', 'work', 'out']:
+        p.add_argument('--'+name, type=Path, required=True)
+    roots = p.add_mutually_exclusive_group(required=True)
+    roots.add_argument('--roots', type=Path)
+    roots.add_argument('--units', type=Path)
+    p.add_argument('--functions', type=Path)
+    p.add_argument('--source-ir', type=Path, action='append', default=[], help='Configured unoptimized source IR; otherwise compile selected source units with their saved recipes')
+    p.add_argument('--original-ir', type=Path, action='append', default=[], help='The same translation units retained before image LTO, one per --source-ir')
+    p.add_argument('--kernel-build', type=Path)
+    p.add_argument('--kernel-source', type=Path)
+    a = p.parse_args(arguments)
+    if bool(a.units) != bool(a.functions):
+        p.error('--units and --functions must be supplied together')
+    if not a.source_ir and (not a.kernel_build or not a.kernel_source):
+        p.error('supply --source-ir or both --kernel-build and --kernel-source')
+    if len(a.source_ir) != len(a.original_ir):
+        p.error('each --source-ir needs its own --original-ir')
+    work, out = a.work.resolve(), a.out.resolve()
+    work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
+    for name in ['functions.txt', 'data.json', 'exports.json', 'imports.json', 'plan.json']:
+        (out/name).unlink(missing_ok=True)
+    if a.units:
+        from runtime.link_units import selection
+        names = selection(a.units, a.functions, reserve_entries=True)['symbols']
+    else:
+        names = sorted(set(a.roots.read_text().split()))
+    selected = work/'roots.txt'; selected.write_text('\n'.join(names)+'\n')
+
+    def run(label, command, cwd=None):
+        command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
+        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command, rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
+        if q.returncode:
+            raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2500:])
+
+    sources = [path.resolve() for path in a.source_ir]
+    originals = [path.resolve() for path in a.original_ir]
+    if not sources:
+        build, source = a.kernel_build.resolve(), a.kernel_source.resolve()
+        members = sorted({source_member(row) for row in reservation_sources(selected, build, source)})
+        for index, member in enumerate(members):
+            recipe = build/member.parent/('.'+member.name+'.cmd')
+            target = work/(str(index)+'.source.bc')
+            run('frontend-'+str(index), [*compiler_command(recipe), '-fno-lto', '-emit-llvm',
+                '-Xclang', '-disable-llvm-passes', '-c', source/member.with_suffix('.c'), '-o', target], cwd=build)
+            sources.append(target)
+            originals.append(build/member)
+    parts = []
+    for index, source in enumerate(sources):
+        # Intraprocedural LLVM passes remove dead compile-time assertions,
+        # while retaining every source function's full ABI and helper body.
+        simplified = work/(str(index)+'.planned.bc')
+        run('simplify-'+str(index), ['opt-18', '-passes=function(sroa,mem2reg,instcombine,sccp,simplifycfg)', source, '-o', simplified])
+        report = out/(str(index)+'.json')
+        run('plan-'+str(index), [a.tool.resolve(), '--plan', simplified, originals[index], a.image.resolve(), selected, a.symbols.resolve(), report])
+        parts.append((source, json.loads(report.read_text())))
+    plan = merge_plans(parts, names)
+    (out/'plan.json').write_text(json.dumps(plan, indent=2)+'\n')
+    write_plan_requests(plan, out)
+    print(json.dumps(dict(roots=len(names), functions=len(plan['functions']), data=len(plan['data']),
+                          exports=len(plan['exports']), status=plan['status'])))
+
+
+if __name__ == '__main__':
+    main()

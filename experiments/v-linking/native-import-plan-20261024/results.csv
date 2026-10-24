@@ -1,0 +1,68 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 2-entry cut
+native_originals_relinked,2,functions,"log_buf_addr_get, log_buf_len_get; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,2,functions,"log_buf_addr_get, log_buf_len_get source expressions; every containing entry rebuilt automatically"
+original_pointer_storage_cases,184,cases,"returned pointer offset and length use original cells across both entries, every generation and restoration; no private buffer copy"
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,240,entries,direct JMP targets and exact original restorations
+behavior_cases,184,cases,independent printk-buffer/original-pointer-cell and length oracle covers all original entries and all generations
+benchmark_calls,48234496,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,227630.5,ns,2 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,122528.0,ns,same 2 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,251566.0,ns,same 2 Linux entries; alternating control order
+log_buf_addr_get_call_p50_generation_0,1.8324737548828125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_addr_get_call_p50_generation_1,2.4431381225585938,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_addr_get_call_p50_generation_2,2.5266876220703125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_addr_get_call_p50_generation_3,2.424530029296875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_addr_get_call_p50_generation_4,2.4250564575195312,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_addr_get_call_p50_generation_5,2.5048599243164062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_len_get_call_p50_generation_0,1.8323211669921875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_len_get_call_p50_generation_1,2.493194580078125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_len_get_call_p50_generation_2,2.4248275756835938,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_len_get_call_p50_generation_3,2.5400390625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_len_get_call_p50_generation_4,2.424530029296875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_len_get_call_p50_generation_5,2.424530029296875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+log_buf_addr_get_unmodified_native_reference,2.121551513671875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+log_buf_len_get_unmodified_native_reference,1.87115478515625,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+source_cuts_planned,5,source cuts,printk; GUID with two inline callers; sysctl string; NTP; math; preparation only
+source_cuts_prepared,4,source cuts,complete import proposals; further ABI/storage/module checks still required
+prepared_cut_entry_roots,7,entry roots,seven roots across four source cuts; preparation is not execution coverage
+blocked_source_cuts,1,source cuts,math requires assembly import discovery; no request files published; manual path retained
+phantom_compiletime_exports_removed,16,requests,NTP original unoptimized frontend versus intraprocedural LLVM simplification; assertions are not native exports
+cumulative_distinct_linux_originals_relinked,22,functions,unchanged executed union; this step automates preparation and reruns both printk getters
+host_controls,153,tests,137 existing compiler/unit/mode controls plus 16 planner controls; no skips
+stock_exports_preserved,4447,exports,two original-data aliases added; all stock exports retained
+protected_changed_function_admissions,0,functions,global trusted native comparison; effects containment and native process-local fault revoke not claimed
+prior_large_fixture_transaction_functions,20965,functions,"separate prior 20,965-entry module fixture; no new large-transaction execution"
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,"separate prior 20,965-entry module fixture; no new large-transaction execution"
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,"separate prior 20,965-entry module fixture; no new large-transaction execution"
+prior_large_fixture_retirement_p50,90645195,ns,"separate prior 20,965-entry module fixture; no new large-transaction execution"
+plan_printk_roots,2,entries,"[""log_buf_addr_get"", ""log_buf_len_get""]"
+plan_printk_functions,0,requests,[]
+plan_printk_data,2,requests,"[{""owner"": ""log_buf_addr_get"", ""variable"": ""log_buf""}, {""owner"": ""log_buf_len_get"", ""variable"": ""log_buf_len""}]"
+plan_printk_exports,0,requests,[]
+plan_printk_refusals,0,requests,[]
+plan_guid_roots,3,entries,"[""acpi_osc_handshake"", ""acpi_run_osc"", ""guid_parse""]"
+plan_guid_functions,2,requests,"[""__uuid_parse"", ""acpi_eval_osc""]"
+plan_guid_data,1,requests,"[{""owner"": ""guid_parse"", ""variable"": ""guid_index""}]"
+plan_guid_exports,0,requests,[]
+plan_guid_refusals,0,requests,[]
+plan_string_roots,1,entries,"[""proc_dostring""]"
+plan_string_functions,1,requests,"[""proc_first_pos_non_zero_ignore""]"
+plan_string_data,1,requests,"[{""owner"": ""proc_dostring"", ""variable"": ""sysctl_writes_strict""}]"
+plan_string_exports,0,requests,[]
+plan_string_refusals,0,requests,[]
+plan_ntp_roots,1,entries,"[""ntp_adjtimex""]"
+plan_ntp_functions,0,requests,[]
+plan_ntp_data,1,requests,"[{""owner"": ""ntp_adjtimex"", ""variable"": ""tk_ntp_data""}]"
+plan_ntp_exports,1,requests,"[{""function"": ""ktime_get_ntp_seconds""}]"
+plan_ntp_refusals,0,requests,[]
+plan_math_roots,4,entries,"[""intlog10"", ""intlog2"", ""lcm"", ""lcm_not_zero""]"
+plan_math_functions,0,requests,[]
+plan_math_data,1,requests,"[{""owner"": ""intlog2"", ""variable"": ""logtable""}]"
+plan_math_exports,0,requests,[]
+plan_math_refusals,1,requests,"[{""dependency"": ""asm"", ""reason"": ""assembly_imports_need_existing_decoder"", ""root"": ""intlog2""}]"
+wrong_translation_unit_import_removed,1,requests,same-named static helper in another C file; own pre-LTO source IR distinguishes inlined-away definition; host executes both expected results

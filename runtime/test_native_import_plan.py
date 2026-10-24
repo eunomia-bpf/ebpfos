@@ -1,0 +1,149 @@
+"""Real configured-source import discovery; no effects or verification claims."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from runtime.native_imports import main, merge_plans, write_plan_requests
+
+
+class NativeImportPlan(unittest.TestCase):
+    def setUp(self):
+        self.tool = os.environ.get('RT_NATIVE_IMPORT_GENERATOR')
+        if not self.tool:
+            self.skipTest('set RT_NATIVE_IMPORT_GENERATOR')
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def fixture(self, source, roots='root', exports='', other=''):
+        source += '\nint main(void){return 0;}\n'
+        (self.root/'source.c').write_text(source)
+        (self.root/'other.c').write_text(other)
+        subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'source.c', '-o', self.root/'source.bc'], check=True, capture_output=True)
+        subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', self.root/'source.c', '-o', self.root/'original.bc'], check=True, capture_output=True)
+        subprocess.run(['clang-18', '-g', '-O2', self.root/'source.c', self.root/'other.c', '-o', self.root/'image'], check=True, capture_output=True)
+        (self.root/'roots').write_text(roots+'\n')
+        (self.root/'symbols').write_text(''.join('0 '+name+' vmlinux EXPORT_SYMBOL_GPL\n' for name in exports.split()))
+        q = subprocess.run([self.tool, '--plan', self.root/'source.bc', self.root/'original.bc', self.root/'image', self.root/'roots', self.root/'symbols', self.root/'part.json'], capture_output=True)
+        self.assertEqual(q.returncode, 0, q.stderr)
+        return json.loads((self.root/'part.json').read_text())
+
+    def test_private_helpers_stop_before_their_original_storage(self):
+        part = self.fixture('static volatile int private_state=7;static int shared=9;void set(int x){shared=x;}static __attribute__((noinline,used)) int helper(int x){return private_state+x;}static __attribute__((always_inline)) inline int folded(int x){return x+1;}int root(int x){return helper(x)+folded(x)+shared;}')
+        self.assertEqual(part['functions'], ['helper'])
+        self.assertEqual(part['data'], [dict(variable='shared', owner='root')])
+        self.assertEqual(part['inline_helpers'], ['folded'])
+        self.assertEqual(part['status'], 'prepared')
+
+    def test_selected_callee_is_not_an_original_import(self):
+        part = self.fixture('int second(int x){return x+1;}int root(int x){return second(x);}', roots='root second')
+        self.assertEqual(part['roots_found'], ['root', 'second'])
+        self.assertEqual(part['functions'], [])
+        self.assertEqual(part['exports'], [])
+
+    def test_always_inline_helper_is_not_imported_even_with_a_native_symbol(self):
+        part = self.fixture('static __attribute__((always_inline,used)) inline int folded(int x){return x+1;}int root(int x){return folded(x);}')
+        self.assertEqual(part['functions'], [])
+        self.assertEqual(part['inline_helpers'], ['folded'])
+
+    def test_inlined_private_helper_cannot_import_another_units_same_name(self):
+        source = 'static int helper(int x){return x+1;}int root(int x){return helper(x);}'
+        other = 'static __attribute__((used,noinline)) int helper(int x){return x+99;}int other(void){return helper(1);}'
+        part = self.fixture(source, other=other)
+        self.assertEqual(part['functions'], [])
+        self.assertEqual(part['inline_helpers'], ['helper'])
+        extractor = os.environ.get('RT_NATIVE_VERSION_EXTRACTOR')
+        if not extractor:self.skipTest('set RT_NATIVE_VERSION_EXTRACTOR for host execution')
+        def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+        run(extractor, 'prepare', self.root/'source.bc', self.root/'roots', 'planned', self.root/'prepared.bc', self.root/'prepare.json')
+        run('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
+        run(extractor, 'extract', self.root/'optimized.bc', self.root/'roots', 'planned', self.root/'version.bc', self.root/'extract.json')
+        run('opt-18', '-passes=globaldce,strip-dead-prototypes', self.root/'version.bc', '-o', self.root/'final.bc')
+        run('clang-18', '-O2', '-Dmain=baseline_main', '-c', self.root/'source.c', '-o', self.root/'baseline.o')
+        (self.root/'main.c').write_text('int root(int),planned_0(int),other(void);int main(void){return root(2)!=3||planned_0(2)!=3||other()!=100;}')
+        run('clang-18', self.root/'baseline.o', self.root/'final.bc', self.root/'other.c', self.root/'main.c', '-o', self.root/'check')
+        run(self.root/'check')
+
+    def test_dead_assertion_call_is_removed_before_requests(self):
+        part = self.fixture('extern void compile_error(void);int root(void){int zero=0;if(zero)compile_error();return 7;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['refusals'][0]['reason'], 'no_original_native_function')
+        out = self.root/'out'
+        main(['--tool', self.tool, '--image', str(self.root/'image'), '--symbols', str(self.root/'symbols'), '--roots', str(self.root/'roots'), '--source-ir', str(self.root/'source.bc'), '--original-ir', str(self.root/'original.bc'), '--work', str(self.root/'work'), '--out', str(out)])
+        self.assertEqual(json.loads((out/'plan.json').read_text())['status'], 'prepared')
+        self.assertEqual(json.loads((out/'exports.json').read_text()), [])
+
+    def test_stock_and_new_public_function_exports_are_distinct(self):
+        part = self.fixture('extern int old(int),fresh(int);int root(int x){return old(x)+fresh(x);}', exports='old', other='int old(int x){return x;}int fresh(int x){return x+1;}')
+        self.assertEqual(part['ordinary_functions'], ['old'])
+        self.assertEqual(part['exports'], [dict(function='fresh')])
+
+    def test_pointer_cell_initializer_is_not_copied_or_traversed(self):
+        part = self.fixture('static int a=7;static int *shared=&a;void set(int *p){shared=p;}int root(void){return *shared;}')
+        self.assertEqual(part['data'], [dict(variable='shared', owner='root')])
+        self.assertEqual(part['module_constants'], [])
+        self.assertEqual(part['functions'], [])
+
+    def test_anonymous_literal_keeps_existing_module_constant_path(self):
+        part = self.fixture('const char *root(void){return "retained";}')
+        self.assertEqual(part['data'], [])
+        self.assertTrue(part['module_constants'])
+        self.assertEqual(part['status'], 'prepared')
+
+    def test_unsupported_storage_and_assembly_remain_refusals(self):
+        part = self.fixture('static _Bool shared;void set(int x){shared=x;}int root(void){asm volatile("nop");return shared;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual({r['reason'] for r in part['refusals']}, {'unsupported_source_storage', 'assembly_imports_need_existing_decoder'})
+
+    def test_function_local_mutable_state_is_not_silently_private(self):
+        part = self.fixture('int root(void){static int counter;return ++counter;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['refusals'][0]['reason'], 'unresolved_private_storage')
+
+    def test_unexported_external_data_needs_a_real_source_owner(self):
+        part = self.fixture('extern int shared;int root(void){return shared;}', other='int shared=7;')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['refusals'][0]['reason'], 'unresolved_external_data_owner')
+
+    def test_stock_external_data_uses_ordinary_module_binding(self):
+        part = self.fixture('extern int shared;int root(void){return shared;}', exports='shared', other='int shared=7;')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['ordinary_data'], ['shared'])
+
+    def test_alias_root_is_not_reimported_through_recursion(self):
+        part = self.fixture('int base(int x){return x?base(x-1)+1:0;}extern typeof(base) root __attribute__((alias("base")));')
+        self.assertEqual(part['roots_found'], ['root'])
+        self.assertEqual(part['functions'], [])
+
+    def test_missing_or_duplicate_unit_cannot_publish_requests(self):
+        part = self.fixture('int root(int x){return x+1;}')
+        plan = merge_plans([('one', part)], ['root', 'second'])
+        self.assertEqual(plan['status'], 'blocked')
+        with self.assertRaisesRegex(ValueError, 'missing_source_root'):
+            write_plan_requests(plan, self.root)
+        plan = merge_plans([('one', part), ('two', part)], ['root'])
+        with self.assertRaisesRegex(ValueError, 'duplicate_source_root'):
+            write_plan_requests(plan, self.root)
+        self.assertFalse((self.root/'imports.json').exists())
+
+    def test_cli_removes_old_requests_before_a_new_refusal(self):
+        self.fixture('int root(void){static int counter;return ++counter;}')
+        out = self.root/'out';out.mkdir()
+        for name in ['imports.json', 'data.json', 'exports.json', 'functions.txt']:
+            (out/name).write_text('old')
+        with self.assertRaisesRegex(ValueError, 'unresolved_private_storage'):
+            main(['--tool', self.tool, '--image', str(self.root/'image'), '--symbols', str(self.root/'symbols'), '--roots', str(self.root/'roots'), '--source-ir', str(self.root/'source.bc'), '--original-ir', str(self.root/'original.bc'), '--work', str(self.root/'work'), '--out', str(out)])
+        self.assertEqual(json.loads((out/'plan.json').read_text())['status'], 'blocked')
+        self.assertFalse((out/'imports.json').exists())
+
+    def test_equal_local_import_names_from_different_units_refuse(self):
+        part = self.fixture('static int shared=7;void set(int x){shared=x;}int root(void){return shared;}')
+        second = dict(part, roots_found=['second'], data=[dict(variable='shared', owner='second')])
+        plan = merge_plans([('one', part), ('two', second)], ['root', 'second'])
+        self.assertEqual(plan['status'], 'blocked')
+        self.assertIn('ambiguous_import_storage', [r['reason'] for r in plan['refusals']])
+
+
+if __name__ == '__main__':
+    unittest.main()

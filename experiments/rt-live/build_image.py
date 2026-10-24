@@ -61,6 +61,7 @@ def main():
  p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
  p.add_argument('--native-exports',type=Path,help='Public function or variable/owner requests for ordinary module exports')
  p.add_argument('--native-import-data',type=Path,help='Mutable or read-only integer/enum storage, including arrays and records, as variable/owner pairs')
+ p.add_argument('--native-import-plan',type=Path,help='Source-derived plan from the shared plan-native-imports command')
  p.add_argument('--entry-units',type=Path,help='Computed source units; expand --entry-functions into every containing native entry before reservation')
  p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
@@ -72,6 +73,7 @@ def main():
  p.add_argument('--refresh-kernel',action='store_true',help='with --resume, refresh the recorded source to --kernel-revision')
  p.add_argument('--refresh-unit',action='append',default=[],help='caller-supplied source-only rebuild cut, without .c; otherwise refresh rebuilds all cached objects')
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
+ if a.native_import_plan and (a.native_import_functions or a.native_import_data or a.native_exports):p.error('--native-import-plan replaces the three manual native import/export request files')
  if a.entry_units and not a.entry_functions:p.error('--entry-units requires changed source functions in --entry-functions')
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
  if a.refresh_kernel and (not a.resume or not a.kernel_revision):p.error('--refresh-kernel requires --resume and an explicit --kernel-revision')
@@ -82,6 +84,13 @@ def main():
   write(o/'entry-unit-request.json.gz',entry_plan)
   a.entry_functions=w/'entry-unit-functions'
   a.entry_functions.write_text(''.join(name+'\n' for name in entry_plan['symbols']))
+ if a.native_import_plan:
+  from runtime.native_imports import write_plan_requests
+  planned=w/'planned-native-imports';planned.mkdir(exist_ok=a.resume)
+  write_plan_requests(json.loads(a.native_import_plan.read_text()),planned)
+  a.native_import_functions=planned/'functions.txt'
+  a.native_import_data=planned/'data.json'
+  a.native_exports=planned/'exports.json'
  if (a.native_import_data or a.native_exports) and not a.native_import_functions:
   a.native_import_functions=w/'native-import-functions';a.native_import_functions.write_text('')
  if a.native_import_functions:

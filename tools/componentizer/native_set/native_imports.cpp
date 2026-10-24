@@ -10,12 +10,14 @@
 #include <algorithm>
 #include <cctype>
 #include "native_data.h"
+#include "native_import_plan.h"
 using namespace llvm;
 static bool identifier(StringRef name) {
  if(name.empty()||!(std::isalpha(static_cast<unsigned char>(name.front()))||name.front()=='_'))return false;
  return std::all_of(name.begin(),name.end(),[](unsigned char c){return std::isalnum(c)||c=='_';});
 }
 int main(int argc,char **argv) {
+ if(argc==8&&StringRef(argv[1])=="--plan")return planNativeImports(argv);
  if(argc!=6&&argc!=7){errs()<<"native-imports SOURCE_IR FUNCTIONS ORIGINAL_C WRAPPER_C REPORT [PUBLIC_EXPORTS]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
