@@ -95,6 +95,10 @@ The [storage-wrapper correction](../../experiments/u-imports/byte-storage-202610
 follows typedefs and qualifiers for their represented object's extent; their own
 debug size can be zero. The full declared type still participates in comparison.
 An absent underlying storage type remains unknown rather than acquiring an extent.
+The [protocol-use correction](../../experiments/u-imports/protocol-uses-20261024/analysis.md)
+retains both families for combined reference/lock APIs and classifies linked local
+functions by their actual source debug name, preserving the real callee symbol.
+Neither a familiar name nor an inlined scope supplies a trusted primitive contract.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

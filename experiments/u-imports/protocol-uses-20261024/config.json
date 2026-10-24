@@ -1,0 +1,87 @@
+{
+  "raw": "results/u-protocol-uses-20261024",
+  "image_summary": "results/u-protocol-uses-20261024/hint-summary.csv",
+  "image_summary_scope": "fresh 20,965-function shared image and every-recorded-write audit; retained verifier frontier; no new verifier or link run",
+  "protocol_migration": {
+    "old": "results/u-atomic-writers-20261024/effects.csv",
+    "new": "results/u-protocol-uses-20261024/effects.csv"
+  },
+  "identical_outputs": [
+    {
+      "name": "field_hint_proposals",
+      "old": "results/u-atomic-writers-20261024/proposals.json",
+      "new": "results/u-protocol-uses-20261024/proposals.json"
+    },
+    {
+      "name": "every_recorded_write_check",
+      "old": "results/u-atomic-writers-20261024/write-checks.csv",
+      "new": "results/u-protocol-uses-20261024/write-checks.csv"
+    },
+    {
+      "name": "field_hint_summary_and_class_gains",
+      "old": "results/u-atomic-writers-20261024/hint-summary.csv",
+      "new": "results/u-protocol-uses-20261024/hint-summary.csv"
+    },
+    {
+      "name": "whole_image_cache_readback",
+      "old": "results/u-protocol-uses-20261024/image-summary.csv",
+      "new": "results/u-protocol-uses-20261024/cache-hit-summary.csv"
+    },
+    {
+      "name": "whole_image_scalar",
+      "old": "results/u-atomic-writers-20261024/tables/fields.scalar",
+      "new": "results/u-protocol-uses-20261024/tables/fields.scalar"
+    },
+    {
+      "name": "whole_image_sites",
+      "old": "results/u-atomic-writers-20261024/tables/fields.sites",
+      "new": "results/u-protocol-uses-20261024/tables/fields.sites"
+    }
+  ],
+  "suites": [
+    {
+      "name": "source_protocol_inventory",
+      "path": "results/u-protocol-uses-20261024/protocol-controls/controls.csv",
+      "format": "passed",
+      "expected": 28
+    },
+    {
+      "name": "image_cache",
+      "path": "results/u-protocol-uses-20261024/cache-controls/controls.csv",
+      "format": "passed",
+      "expected": 21
+    },
+    {
+      "name": "effect_containment",
+      "path": "results/u-protocol-uses-20261024/contracts/controls.csv",
+      "format": "effect_contract",
+      "expected": 69
+    },
+    {
+      "name": "linux_lock_RCU_reference",
+      "path": "results/u-protocol-uses-20261024/linux/controls.csv",
+      "format": "rows",
+      "expected": 24
+    },
+    {
+      "name": "every_write_hints",
+      "path": "results/u-protocol-uses-20261024/hint-controls/controls.csv",
+      "format": "passed",
+      "expected": 40
+    }
+  ],
+  "reuse": [
+    {
+      "source": "tools/componentizer/effects/inventory.h",
+      "status": "one shared source API catalog; exact symbol or actual source debug name; combined APIs retain both families; observations grant no primitive contract"
+    },
+    {
+      "source": "tools/componentizer/effects/image.py",
+      "status": "one image CSV, 1 GB cache cap for this run, measured cache hit; unchanged field reader and every recorded writer obligation"
+    },
+    {
+      "source": "experiments/u-imports/shared-effects-20261024/config.json",
+      "status": "prior private-analysis retirements retained; no new private source analysis"
+    }
+  ]
+}

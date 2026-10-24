@@ -103,6 +103,40 @@ def atomic_migration(before, after):
     return result
 
 
+def protocol_migration(before, after):
+    """Only source protocol observations may be added to this image."""
+    with before.open() as stream:
+        previous = csv.DictReader(stream)
+        expected = next(previous, None)
+        retained = added = 0
+        families, apis, functions = {}, {}, set()
+        with after.open() as current:
+            for row in csv.DictReader(current):
+                assert row['read_promotion'] == '0'
+                if row == expected:
+                    retained += 1
+                    expected = next(previous, None)
+                    continue
+                assert row['kind'] in ('lock', 'rcu', 'refcount') and row['operation'] == 'observed_api_use', row
+                assert row['source'] in ('direct_call', 'direct_call_source_name', 'inlined_source_scope'), row
+                assert 'use observation' in row['detail'] or 'debug scope only' in row['detail'], row
+                added += 1
+                key = row['kind'] + ':' + row['source']
+                families[key] = families.get(key, 0) + 1
+                key = row['kind'] + ':' + row['callee']
+                apis[key] = apis.get(key, 0) + 1
+                functions.add(row['function'])
+        assert expected is None, 'previous image row lost or changed'
+    rows = [dict(kind='migration', item='unchanged_prior_image_rows', count=retained),
+            dict(kind='migration', item='new_image_rows', count=retained + added),
+            dict(kind='migration', item='added_protocol_observations', count=added,
+                 detail='named source uses only; no trusted primitive, read fact or balanced-protocol proof'),
+            dict(kind='migration', item='functions_with_added_protocol_observations', count=len(functions))]
+    rows += [dict(kind='new_protocol_observations', item=name, count=count) for name, count in sorted(families.items())]
+    rows += [dict(kind='new_protocol_API_uses', item=name, count=count) for name, count in sorted(apis.items())]
+    return rows
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
@@ -116,6 +150,9 @@ def main():
         if config.get('image_summary_scope'):
             rows.append(dict(kind='scope', item='image_summary_source', count=1, detail=config['image_summary_scope']))
     unchanged = 0
+    if config.get('protocol_migration'):
+        record = config['protocol_migration']
+        rows.extend(protocol_migration(Path(record['old']), Path(record['new'])))
     if config.get('atomic_migration'):
         record = config['atomic_migration']
         rows.extend(atomic_migration(Path(record['old']), Path(record['new'])))
