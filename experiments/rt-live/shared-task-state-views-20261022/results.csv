@@ -1,0 +1,35 @@
+check,value,unit,evidence
+command_0_link,2,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_1_link,4,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_4_unlink,0,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_5_rollback,4,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_8_unlink,0,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_10_retire,0,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+command_11_status,0,active_bindings,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+execution_3,2,co_running_process_groups;separate_generations_of_same_original_C_body;shared_fs_struct;all_descendants_drained,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+execution_6,2,co_running_process_groups;separate_generations_of_same_original_C_body;shared_fs_struct;all_descendants_drained,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+parent_first,64,separate_native_matching_rounds;parent_state_preserved,results/rt-shared-task-state-views-20261022-01/shared/compiled/first.csv.gz
+parent_restored,64,separate_native_matching_rounds;parent_state_preserved,results/rt-shared-task-state-views-20261022-01/shared/compiled/restored.csv.gz
+group_0,64,22_checks_each_round;shared_mask_and_inode;concurrent_private_flags;shared_held_file_bytes;final_execution_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/group-0.csv.gz
+group_1,64,22_checks_each_round;shared_mask_and_inode;concurrent_private_flags;shared_held_file_bytes;final_execution_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/group-1.csv.gz
+generation_1_workers,2,two_executions;one_process_group_each;128_umask_and_66_personality_calls_per_worker;no_other_state_generation,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts-pid.csv.gz
+generation_2_workers,2,two_executions;one_process_group_each;128_umask_and_66_personality_calls_per_worker;no_other_state_generation,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts-pid.csv.gz
+__x64_sys_geteuid_v1_calls,256,actual_compiled_entries;parent_calls_separated_by_PID_in_adjacent_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_v1_calls,256,actual_compiled_entries;parent_calls_separated_by_PID_in_adjacent_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts.csv.gz
+__x64_sys_personality_v1_calls,132,actual_compiled_entries;parent_calls_separated_by_PID_in_adjacent_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts.csv.gz
+__x64_sys_personality_v2_calls,136,actual_compiled_entries;parent_calls_separated_by_PID_in_adjacent_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts.csv.gz
+__x64_sys_umask_v1_calls,256,actual_compiled_entries;parent_calls_separated_by_PID_in_adjacent_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts.csv.gz
+__x64_sys_umask_v2_calls,260,actual_compiled_entries;parent_calls_separated_by_PID_in_adjacent_table,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/call-counts.csv.gz
+retired_program_IDs,6,all_ID_lookups_ENOENT;both_generations_and_credential_batch;no_recursion_misses,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/commands.jsonl.gz
+__x64_sys_personality_named_load,20,processed_instructions;unchanged_1000000_limit;verified_before_publication,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/candidate3.verifier.gz
+__x64_sys_geteuid_named_load,23,processed_instructions;unchanged_1000000_limit;verified_before_publication,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/candidate6.verifier.gz
+__x64_sys_umask_named_load,26,processed_instructions;unchanged_1000000_limit;verified_before_publication,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/candidate10.verifier.gz
+__x64_sys_personality_named_load,20,processed_instructions;unchanged_1000000_limit;verified_before_publication,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/candidate11.verifier.gz
+__x64_sys_umask_named_load,26,processed_instructions;unchanged_1000000_limit;verified_before_publication,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/candidate2.verifier.gz
+__x64_sys_getuid_named_load,23,processed_instructions;unchanged_1000000_limit;verified_before_publication,results/rt-shared-task-state-views-20261022-01/shared/compiled/session-0/candidate7.verifier.gz
+native_comparisons,4,two_parent_summaries_and_two_final_group_tables,results/rt-shared-task-state-views-20261022-01/shared/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-shared-task-state-views-20261022-01/shared/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-shared-task-state-views-20261022-01/shared/compiled/version.gz
+all_recorded_kvm_boots,2,separate_native_and_compiled_guests,results/rt-shared-task-state-views-20261022-01/shared
+new_function_names,0,previously_admitted_original_C;new_task_scope_and_shared_state_execution;no_new_algorithm_or_benefit_measurement,results/rt-shared-task-state-views-20261022-01/shared
