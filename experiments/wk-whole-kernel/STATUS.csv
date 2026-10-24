@@ -1982,3 +1982,13 @@ allocator typed writable argument refusal,closed_archive_files_equal,158,,,resul
 allocator typed writable argument refusal,new_controlled_names,0,,,results/wk-witnessed-pcpu-block-20261024-01
 allocator typed writable argument refusal,new_agent_decisions,0,,,results/wk-witnessed-pcpu-block-20261024-01
 allocator typed writable argument refusal,new_savings_credit_ns,0,,,results/wk-witnessed-pcpu-block-20261024-01
+compiler refresh completion-selected checkpoint,canonical_denominator,20965,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,completed_canonical_rows,6939,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,canonical_compiled,4670,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,canonical_compiler_failures,2269,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,compilation_gains,0,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,compilation_losses,0,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,generated_support_functions,595,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,new_verifier_verdicts,0,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,new_call_prices,0,,,results/wk-compiler-checkpoint-20261024-01
+compiler refresh completion-selected checkpoint,local_Git_controls_passed,14,,,results/wk-compiler-checkpoint-20261024-01

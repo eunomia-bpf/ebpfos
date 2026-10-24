@@ -23,7 +23,9 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
  patch_edits=patch_edits or{};root=Path(root);gitdir=root/'.git';lock=gitdir/'index.lock'
  while True:
   try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);break
-  except FileExistsError:time.sleep(1)
+  except FileExistsError:
+   from publication import index_ready
+   index_ready(root)
  os.close(fd);temporary=[]
  try:
   parent=_git(root,'rev-parse','HEAD').decode().strip()
@@ -120,5 +122,5 @@ def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_e
      # newer outside-line data with its actual live hash.
      if name in pending_whole_files:state.setdefault('paths',{})[name]=digest((root/name).read_bytes())
      else:state.setdefault('paths',{}).pop(name,None)
-    state['committed']=dict(commit=commit,paths=expected,notes=notes);state['last']=now;save(phase,state);_push(root,phase,state,now);return commit
+    state['committed']=dict(commit=commit,paths=expected,notes=notes);state['last']=now;save(phase,state);return _push(root,phase,state,now)
   time.sleep(min(20,max(1,delay)))

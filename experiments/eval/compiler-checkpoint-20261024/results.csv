@@ -1,0 +1,477 @@
+kind,metric,value,status,function,old_compiled,new_compiled,stage,cause,owner,rank,count,examples,idiom
+count,canonical_denominator,20965,,,,,,,,,,,
+count,prepared_units,21560,,,,,,,,,,,
+count,generated_support_units,595,,,,,,,,,,,
+count,completed_saved_rows,6945,,,,,,,,,,,
+count,completed_canonical_rows,6939,,,,,,,,,,,
+count,completed_support_rows,6,,,,,,,,,,,
+count,canonical_compiled,4670,,,,,,,,,,,
+count,canonical_compiler_failures,2269,,,,,,,,,,,
+count,matched_canonical_rows,6939,,,,,,,,,,,
+count,baseline_compiled_on_matched,4670,,,,,,,,,,,
+count,compilation_gains,0,,,,,,,,,,,
+count,compilation_losses,0,,,,,,,,,,,
+count,matched_compilation_delta,0,,,,,,,,,,,
+count,incomplete_snapshot_files,0,,,,,,,,,,,
+count,new_KVM_attempts,0,,,,,,,,,,,
+count,new_verifier_verdicts,0,,,,,,,,,,,
+count,new_call_prices,0,,,,,,,,,,,
+count,new_agent_decisions,0,,,,,,,,,,,
+count,new_credit_ns,0,,,,,,,,,,,
+reference,source_key,51cb9657633f03ac74a03cda2045ed48c92c502fb79ef467f52966a34ce4a8c7,,,,,,,,,,,
+reference,baseline_source_key,09c98c2b10e51a7ee12e395ead4d6e590262def6d590731669eeb1452ae85a47,,,,,,,,,,,
+reference,canonical_IR_BTF_equal,True,,,,,,,,,,,
+reference,baseline_compiled,15321,,,,,,,,,,,
+compiler_cluster,,,,,,,,assembly: typed CPU/context storage binding required,U,1,982,___task_rq_lock;__amd_pmu_enable_all;__balance_push_cpu_stop,
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,980,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,854,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,645,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,556,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,392,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,314,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,309,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,305,,rcu
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,253,,rcu_pointer_load_candidate
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,246,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,188,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,183,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,173,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,173,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,157,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,142,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,129,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,84,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,78,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,73,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,60,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,47,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,43,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,37,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,32,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,28,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,28,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,25,,reference_count
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,16,,free
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,14,,allocation
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,11,,allocation_escape
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,10,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,6,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,6,,user_copy
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,4,,lock_bottom_half
+compiler_cluster_idiom,,,,,,,,assembly: typed CPU/context storage binding required,,1,1,,native_effect:no_memory
+compiler_cluster,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,673,__balance_callbacks;__cleanup_nmi;__clockevents_update_freq,
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,670,,indirect_call
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,383,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,340,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,292,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,215,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,215,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,214,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,194,,per_cpu
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,157,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,148,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,134,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,127,,lock_release
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,119,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,113,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,101,,lock_acquire
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,86,,list_or_tree
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,74,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,63,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,56,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,47,,native_effect:free
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,41,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,34,,interrupt_state
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,32,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,29,,free
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,27,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,26,,rcu
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,19,,allocation
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,19,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,19,,reference_count
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,16,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,14,,rcu_pointer_load_candidate
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,12,,allocation_escape
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,9,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,6,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,5,,native_effect:no_memory
+compiler_cluster_idiom,,,,,,,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2,1,,user_copy
+compiler_cluster,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,P,3,137,BUG_func;__apply_relocation;__change_page_attr_set_clr,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,112,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,75,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,54,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,52,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,52,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,45,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,34,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,34,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,32,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,31,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,31,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,31,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,30,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,30,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,27,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,23,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,22,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,20,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,18,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,17,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,15,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,12,,free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,11,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,8,,allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,8,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,8,,unannotated
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,6,,allocation_escape
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,5,,rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,5,,reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,4,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,3,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,2,,user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,1,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,3,1,,rcu_pointer_load_candidate
+compiler_cluster,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,P,4,66,__show_regs;__switch_to_xtra;amd_pmu_lbr_disable_all,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,66,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,63,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,59,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,31,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,17,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,16,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,8,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,7,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,5,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,5,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,3,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,3,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,3,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,allocation_escape
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,2,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,native_effect:no_memory
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,,4,1,,native_effect:user_copy
+compiler_cluster,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,P,5,52,_raw_read_lock_irq;_raw_read_lock_irqsave;_raw_spin_lock_irq,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,52,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,50,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,38,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,33,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,30,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,29,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,26,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,19,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,18,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,17,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,16,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,14,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,14,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,13,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,13,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,7,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,6,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,5,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,5,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,5,,rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,4,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,3,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,3,,rcu_pointer_load_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,3,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,2,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,2,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,1,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,5,1,,tagged_pointer_candidate
+compiler_cluster,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,P,6,48,__x64_sys_adjtimex;__x64_sys_gethostname;__x64_sys_getrlimit,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,46,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,40,,user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,37,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,30,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,27,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,27,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,19,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,16,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,15,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,14,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,14,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,12,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,12,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,10,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,9,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,7,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,7,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,6,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,6,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,5,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,5,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,4,,free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,4,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,4,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,3,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,2,,allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,2,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,2,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,2,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,2,,rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,2,,reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,6,1,,rcu_pointer_load_candidate
+compiler_cluster,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,P,7,46,__apply_microcode;__apply_microcode_amd;__intel_pmu_enable_all,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,46,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,44,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,41,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,20,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,18,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,9,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,3,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,3,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,3,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,native_effect:no_memory
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,,7,1,,tagged_pointer_candidate
+compiler_cluster,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,U,8,30,arch_prctl_spec_ctrl_set;arch_uprobe_analyze_insn;arch_uprobe_exception_notify,
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,25,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,21,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,13,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,11,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,9,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,9,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,9,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,8,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,8,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,6,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,5,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,5,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,5,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,5,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,3,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,3,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,2,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,2,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,2,,reference_count
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,1,,indirect_call
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,1,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,1,,rcu
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,,8,1,,unannotated
+compiler_cluster,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,P,9,28,__bad_area_nosemaphore;__cancel_work;__intel_pmu_snapshot_branch_stack,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,28,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,19,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,18,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,11,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,11,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,11,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,11,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,10,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,9,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,8,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,7,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,7,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,7,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,6,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,5,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,4,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,3,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,2,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,2,,native_effect:no_memory
+compiler_cluster_idiom,,,,,,,,assembly: opcode=STI; effect instruction requires its lowering: STI,,9,1,,native_effect:user_copy
+compiler_cluster,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,10,24,__emulate_vsyscall;__save_altstack;__x64_sys_capget,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,20,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,18,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,16,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,10,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,10,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,10,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,9,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,9,,user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,8,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,8,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,5,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,5,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,5,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,5,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,5,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,4,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,4,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,4,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,3,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,3,,rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,2,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,2,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,2,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,2,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,2,,rcu_pointer_load_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,2,,reference_count
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,1,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,1,,native_effect:no_memory
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,1,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,10,1,,pointer_traversal_candidate
+compiler_cluster,,,,,,,,codegen: unimplemented opcode,U,11,24,__get_wchan;__show_trace_log_lvl;_load_microcode_amd,
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,24,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,7,,native_effect:free
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,7,,per_cpu
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,6,,allocation
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,6,,free
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,6,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,6,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,6,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,6,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,5,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,5,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,4,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,4,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,3,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,2,,allocation_escape
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,2,,list_or_tree
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,2,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,2,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,2,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,2,,reference_count
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,1,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,1,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,1,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,codegen: unimplemented opcode,,11,1,,user_copy
+compiler_cluster,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,U,12,18,arch_pick_mmap_layout;clear_ti_thread_flag;copy_thread,
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,13,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,13,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,10,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,9,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,9,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,7,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,7,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,7,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,7,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,6,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,4,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,4,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,4,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,3,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,3,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,3,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,3,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,2,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,1,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,1,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,,12,1,,unannotated
+compiler_cluster,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,P,13,14,arch_cpuhp_cleanup_kick_cpu;i8237A_resume;i8259A_shutdown,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,11,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,10,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,5,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,3,,unannotated
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,2,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,,13,1,,kernel_field_write
+compiler_cluster,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",P,14,12,__add_preferred_console;boot_override_clocksource;console_setup,
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,12,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,6,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,5,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,5,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,4,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,4,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,4,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,4,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,3,,lock_acquire
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,3,,lock_release
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,2,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,2,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,2,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,2,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,2,,per_cpu
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,2,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,list_or_tree
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,native_effect:free
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,native_effect:per_cpu
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,native_effect:reference_count
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,rcu
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,rcu_pointer_load_candidate
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,reference_count
+compiler_cluster_idiom,,,,,,,,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",,14,1,,user_copy
+compiler_cluster,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,V,15,10,amd_get_event_constraints;amd_put_event_constraints;coredump_task_exit,
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,10,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,7,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,7,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,7,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,6,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,6,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,3,,list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,3,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,3,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,2,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,2,,reference_count
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,1,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,1,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,1,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,1,,pointer_traversal_candidate
+compiler_cluster_idiom,,,,,,,,assembly: pointer exchange requires source alignment and typed pointer storage,,15,1,,rcu
+compiler_cluster,,,,,,,,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,P,16,9,apic_is_x2apic_enabled;check_msr;check_x2apic,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,,16,9,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,,16,9,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,,16,9,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,,16,1,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,,16,1,,kernel_global_write
+compiler_cluster,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,P,17,8,__initstub__kmod_i8237__162_80_i8237A_init_ops6;default_get_nmi_reason;i8259A_irq_pending,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,7,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,5,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,5,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,4,,native_effect:interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,3,,lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,3,,lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,3,,lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,3,,native_effect:lock_interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,2,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,2,,kernel_global_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,2,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,2,,native_effect:unknown
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,1,,native_effect:list_or_tree
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,1,,native_effect:no_memory
+compiler_cluster_idiom,,,,,,,,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,,17,1,,unannotated
+compiler_cluster,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,P,18,7,__arch_prepare_bpf_trampoline;arch_bpf_trampoline_size;arch_prepare_bpf_trampoline,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,5,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,5,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,3,,native_effect:allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,3,,native_effect:free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,2,,allocation
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,2,,free
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,2,,native_effect:lock_acquire
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,2,,native_effect:lock_release
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,2,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,1,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,1,,interrupt_state
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,1,,kernel_field_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,1,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,1,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,,18,1,,pointer_traversal_candidate
+compiler_cluster,,,,,,,,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,P,19,7,__p4_pmu_enable_event;knc_pmu_disable_event;knc_pmu_enable_event,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,,19,7,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,,19,7,,native_effect:rcu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,,19,7,,user_copy_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,,19,1,,loop_no_static_bound
+compiler_cluster_idiom,,,,,,,,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,,19,1,,per_cpu
+compiler_cluster,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,P,20,6,dump_pagetable;get_kernel_gp_address;kthread_probe_data,
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,6,,native_effect:may_write
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,2,,tagged_pointer_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,1,,container_of_candidate
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,1,,native_effect:read_only
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,1,,native_effect:user_copy
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,1,,per_cpu
+compiler_cluster_idiom,,,,,,,,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,,20,1,,user_copy
+host_control,local_Git_tests_passed,14,,,,,,,,,,,

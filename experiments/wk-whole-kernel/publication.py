@@ -10,16 +10,46 @@ import time
 INTERVAL = 30 * 60
 
 
+def git_running():
+    for entry in Path('/proc').glob('[0-9]*/comm'):
+        try:
+            name = entry.read_text().strip()
+            if name == 'git' or name.startswith('git-'):
+                state = (entry.parent/'stat').read_text().rsplit(')', 1)[1].split()[0]
+                if state not in ('Z', 'X'):
+                    return True
+        except FileNotFoundError:
+            continue
+        except PermissionError:
+            return True
+    return False
+
+
+def index_ready(root):
+    lock = Path(root)/'.git/index.lock'
+    try:
+        before = lock.stat()
+    except FileNotFoundError:
+        return
+    if time.time()-before.st_mtime > 600 and not git_running():
+        try:
+            current = lock.stat()
+            if (current.st_ino, current.st_mtime_ns) == (before.st_ino, before.st_mtime_ns):
+                lock.unlink()
+        except FileNotFoundError:
+            return
+    if lock.exists():
+        raise RuntimeError('Git index lock is active or not yet stale; retained publication will retry')
+
+
 def git(root, *args):
     for attempt in range(6):
-        while (root/'.git/index.lock').exists():
-            time.sleep(1)
+        index_ready(root)
         result = subprocess.run(['git', *args], cwd=root, capture_output=True)
         if result.returncode == 0:
             return result.stdout
         if b'index.lock' not in result.stderr and b'cannot lock ref' not in result.stderr:
             break
-        time.sleep(1)
     raise RuntimeError('WK phase publication failed: '+(result.stdout+result.stderr).decode(errors='replace'))
 
 
@@ -77,6 +107,24 @@ def published(root, paths, revision='origin/main'):
 def _push(root, path, state, now):
     receipt = state['committed']
     try:
+        git(root, 'pull', '--rebase', 'origin', 'main')
+    except RuntimeError as error:
+        # A shared dirty checkout cannot rebase. A checked fast-forward push
+        # still preserves those edits when upstream is already included.
+        if not any(text in str(error) for text in (
+                'You have unstaged changes', 'your index contains uncommitted changes')):
+            raise
+        git(root, 'fetch', 'origin')
+        git(root, 'merge-base', '--is-ancestor', 'origin/main', 'HEAD')
+    original = receipt['commit']
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', original, 'HEAD'],
+                      cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        rebased = git(root, 'rev-parse', 'HEAD').decode().strip()
+        if not published(root, receipt['paths'], rebased):
+            raise RuntimeError('Rebase changed committed evidence; retained receipt needs readback')
+        receipt['commit'] = rebased
+        save(path, state)
+    try:
         git(root, 'push', 'origin', 'main')
     except RuntimeError as error:
         # Another lane's push may already contain this phase.
@@ -96,6 +144,7 @@ def _push(root, path, state, now):
     state['last'] = max(state.get('last', 0), now)
     state.pop('committed')
     save(path, state)
+    return receipt['commit']
 
 
 def _flush(root, path, state, now, completed_run=None):
