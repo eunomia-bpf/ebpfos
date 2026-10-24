@@ -1,0 +1,59 @@
+{
+  "commands": [
+    {
+      "op": "baseline",
+      "function": "null_lseek",
+      "source": "/var/tmp/rt-source-protocols-20261024-01/source-final/baseline.bc"
+    },
+    {
+      "op": "baseline",
+      "function": "noop_llseek",
+      "source": "/var/tmp/rt-source-protocols-20261024-01/source-final/noop-baseline.bc"
+    },
+    {
+      "op": "prepare",
+      "name": "unproved-native",
+      "bindings": [
+        {
+          "function": "null_lseek",
+          "replacement": "rt_null_lseek_a",
+          "source": "/var/tmp/rt-source-protocols-20261024-01/source-final/seven.bc"
+        }
+      ],
+      "expect_errno": {
+        "protected": -95,
+        "native-comparison": 0
+      }
+    },
+    {
+      "op": "prepare",
+      "name": "claimed-proof",
+      "verified": true,
+      "guard_fault_rollback": true,
+      "bindings": [
+        {
+          "function": "null_lseek",
+          "replacement": "rt_null_lseek_b",
+          "source": "/var/tmp/rt-source-protocols-20261024-01/source-final/nine.bc",
+          "verified": true
+        },
+        {
+          "function": "noop_llseek",
+          "replacement": "rt_noop_lseek_good",
+          "source": "/var/tmp/rt-source-protocols-20261024-01/source-final/noop-good.bc"
+        }
+      ],
+      "expect_errno": {
+        "protected": -95,
+        "native-comparison": 0
+      }
+    },
+    {
+      "op": "exec",
+      "argv": [
+        "/bin/busybox",
+        "true"
+      ]
+    }
+  ]
+}

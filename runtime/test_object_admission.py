@@ -1,0 +1,60 @@
+"""A verified control program cannot stand in for verified replacement bodies."""
+import gzip
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from runtime.measurement import report_object_link
+
+
+class ObjectAdmission(unittest.TestCase):
+    def setUp(self):
+        self.directory=tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root=Path(self.directory.name)
+        self.commands=[dict(op='prepare',name='change',expect_errno=-95)]
+        self.reply=dict(step=1,op='prepare',errno=-95,mode='protected',kernel_publications=0,
+                        descriptor=-1,resident_views=0,changed_function_verification=False,
+                        guard_fault_rollback=False)
+
+    def report(self):
+        boot=self.root/'object-link';boot.mkdir(exist_ok=True)
+        for name,data in [('controller.rc','0'),('clock-before','tsc'),('clock-after','tsc'),('kernel.log',''),
+                          ('object-session.jsonl',json.dumps(self.reply)+'\n')]:
+            (boot/(name+'.gz')).write_bytes(gzip.compress(data.encode()))
+        (self.root/'prepared-session.jsonl.gz').write_bytes(gzip.compress(('\n'.join(map(json.dumps,self.commands))+'\n').encode()))
+        return report_object_link(self.root,self.root/'extract')
+
+    def test_protected_refusal_has_zero_publications(self):
+        self.assertEqual(self.report()['native_publications'],0)
+
+    def test_native_publication_cannot_be_reported_as_protected(self):
+        self.commands[0]['expect_errno']=0
+        self.reply.update(errno=0,kernel_publications=1,descriptor=9,resident_views=1)
+        with self.assertRaisesRegex(ValueError,'protected path'):self.report()
+
+    def test_comparison_is_explicit_and_not_verification(self):
+        self.commands[0]['expect_errno']=0
+        self.reply.update(errno=0,mode='native-comparison',kernel_publications=1,descriptor=9,resident_views=1)
+        result=self.report()
+        self.assertEqual(result['native_publications'],1)
+        self.assertEqual(result['changed_function_verification'],0)
+
+    def test_false_replacement_verification_claim_refuses(self):
+        self.reply['changed_function_verification']=True
+        with self.assertRaisesRegex(ValueError,'cannot claim'):self.report()
+
+    def test_false_guard_fault_rollback_claim_refuses(self):
+        self.reply['guard_fault_rollback']=True
+        with self.assertRaisesRegex(ValueError,'cannot claim'):self.report()
+
+    def test_missing_mode_cannot_be_promoted(self):
+        del self.reply['mode']
+        with self.assertRaisesRegex(ValueError,'unknown object admission mode'):self.report()
+
+    def test_missing_refusal_is_not_a_pass(self):
+        self.reply['errno']=0
+        with self.assertRaisesRegex(ValueError,'unexpected object session result'):self.report()
+
+
+if __name__=='__main__':unittest.main()

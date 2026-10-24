@@ -1,4 +1,4 @@
-"""Publish source-checked native object views and run owned process groups."""
+"""Run selected object views; native replacements are comparison-only."""
 import argparse
 import gzip
 import json
@@ -10,9 +10,14 @@ from runtime.pipeline import ROOT, guest
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ['session','sdk','libbpf','image','work','out']:
+    for name in ['sdk','libbpf','image','work','out']:
         parser.add_argument('--'+name,type=Path,required=True)
+    input_group=parser.add_mutually_exclusive_group(required=True)
+    input_group.add_argument('--session',type=Path,help='JSON-lines commands')
+    input_group.add_argument('--plan',type=Path,help='JSON object with commands; expected errno may be keyed by mode')
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
+    parser.add_argument('--mode',choices=['protected','native-comparison'],default='protected',
+                        help='protected refuses native replacement bodies; verified object admission and guard-fault rollback are not yet implemented')
     args=parser.parse_args();work=args.work.resolve();out=args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     def run(label,command):
@@ -27,9 +32,13 @@ def main():
     reader=work/'source-effects'
     run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
     contracts={};derived={};session=[]
-    for line in args.session.read_text().splitlines():
-        if not line.strip():continue
-        command=json.loads(line)
+    if args.plan:
+        commands=json.loads(args.plan.read_text())['commands']
+        (out/'input-plan.json.gz').write_bytes(gzip.compress(args.plan.read_bytes()))
+    else:
+        commands=[json.loads(line) for line in args.session.read_text().splitlines() if line.strip()]
+    for command in commands:
+        if isinstance(command.get('expect_errno'),dict):command['expect_errno']=command['expect_errno'][args.mode]
         members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op')=='prepare' else []
         for member in members:
             source=Path(member.pop('source')).resolve()
@@ -54,11 +63,12 @@ def main():
         name,path=item.split('=',1)
         if not name or '/' in name or name in files:parser.error('guest basename invalid or duplicated')
         files[name]=Path(path).resolve()
-    launch=('/bin/busybox --install -s /bin\n/controller /manager.o /session.jsonl > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
+    mode_argument=' native-comparison' if args.mode=='native-comparison' else ''
+    launch=('/bin/busybox --install -s /bin\n/controller /manager.o /session.jsonl'+mode_argument+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
     guest(work,out,args.image.resolve(),files,launch,'object-link',memory_mib=512,timeout_seconds=180)
     rc=int(gzip.decompress((out/'object-link/controller.rc.gz').read_bytes()))
     if rc:raise RuntimeError('object session failed: '+str(rc)+'; raw output retained')
-    print(json.dumps(dict(controller_exit=rc,trust='image-resident native versions',compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
+    print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust='unchanged native code; replacement bodies comparison-only',compatibility='source effects across session global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
 
 
 if __name__=='__main__':main()

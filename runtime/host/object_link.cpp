@@ -90,7 +90,10 @@ static std::string string(const llvm::json::Object &object,const char *name){
  auto value=object.getString(name);if(!value)throw std::runtime_error(std::string("missing ")+name);return value->str();
 }
 int main(int argc,char **argv){
- if(argc!=3)return 2;
+ if(argc!=3&&argc!=4)return 2;
+ const std::string mode=argc==4?argv[3]:"protected";
+ if(mode!="protected"&&mode!="native-comparison")return 2;
+ const bool native_comparison=mode=="native-comparison";
  try{
   ObjectPolicy policy(argv[1]);RtSourceCompatibility compatibility;
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
@@ -117,6 +120,15 @@ int main(int argc,char **argv){
     auto name=string(*command,"function");compatibility.baseline({name,RtSourceCompatibility::read(string(*command,"effects"))});
    }else if(op=="prepare"){
     auto name=string(*command,"name");if(views.count(name))throw std::runtime_error("view name already resident");
+    if(!native_comparison){
+     // Verifying the manager proves nothing about the native bodies it would
+     // install. Source equality also supplies neither memory safety nor
+     // termination. Keep these candidates out of the protected binding path.
+     error=-EOPNOTSUPP;
+     result["reason"]="verified_object_admission_and_guard_fault_rollback_required";
+     result["compared_versions"]=0;result["kernel_publications"]=0;
+     result["resident_views"]=int64_t(views.size());result["descriptor"]=-1;result["name"]=name;
+    }else{
     auto *bindings=command->getArray("bindings");if(!bindings||bindings->size()>RT_OBJECT_CAPACITY)throw std::runtime_error("invalid native batch size");
     std::vector<RtSourceCompatibility::Member> effects;rt_object_request request{};request.descriptor=-1;request.generation=index;
     for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
@@ -129,6 +141,7 @@ int main(int argc,char **argv){
     if(!error){error=policy.call(request);if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);compatibility.published(std::move(effects));}}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
+    }
    }else if(op=="spawn"){
     auto id=string(*command,"id"),view=string(*command,"view");if(jobs.count(id)||!views.count(view))throw std::runtime_error("invalid workload or view name");
     error=policy.select(views[view]);
@@ -139,7 +152,8 @@ int main(int argc,char **argv){
    }else if(op=="exec"){
     ObjectJob job;result=job.start(*command,false);error=result.getInteger("errno").value_or(-EIO);
    }else throw std::runtime_error("unknown object session operation");
-   result["step"]=index;result["errno"]=error;
+   result["step"]=index;result["errno"]=error;result["mode"]=mode;
+   result["changed_function_verification"]=false;result["guard_fault_rollback"]=false;
    output<<llvm::formatv("{0}",llvm::json::Value(std::move(result))).str()<<'\n';output.flush();
    if(error!=command->getInteger("expect_errno").value_or(0))throw std::runtime_error("unexpected result at step "+std::to_string(index));
   }

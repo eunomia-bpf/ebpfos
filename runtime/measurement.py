@@ -339,7 +339,50 @@ def checked_task_measurement_boot(boot,plan):
  if job_scoped:assert all(value<=aggregate[key]for key,value in interval_total.items())
  return dict(engagement=engagement,peers=peers)
 
+def report_object_link(raw,out):
+ """Check actual object-session admissions without promoting native comparisons."""
+ boot=raw/'object-link'
+ if gzip.decompress((boot/'controller.rc.gz').read_bytes()).strip()!=b'0':
+  raise ValueError('object controller failed')
+ for name in ['clock-before','clock-after']:
+  if gzip.decompress((boot/(name+'.gz')).read_bytes()).strip()!=b'tsc':
+   raise ValueError('object session clock changed')
+ kernel=gzip.decompress((boot/'kernel.log.gz').read_bytes())
+ if any(marker in kernel for marker in [b'BUG:',b'Oops:',b'Kernel panic']):
+  raise ValueError('object session kernel fault')
+ commands=[json.loads(line) for line in gzip.decompress((raw/'prepared-session.jsonl.gz').read_bytes()).decode().splitlines() if line.strip()]
+ replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines() if line.strip()]
+ if not commands or len(commands)!=len(replies):raise ValueError('incomplete object session')
+ modes={reply.get('mode') for reply in replies}
+ if len(modes)!=1 or not modes <= {'protected','native-comparison'}:raise ValueError('unknown object admission mode')
+ mode=next(iter(modes));published=refused=prepared=0
+ for step,(command,reply) in enumerate(zip(commands,replies),1):
+  if reply.get('step')!=step or reply.get('errno')!=command.get('expect_errno',0):
+   raise ValueError('unexpected object session result')
+  if reply.get('changed_function_verification') is not False or reply.get('guard_fault_rollback') is not False:
+   raise ValueError('native comparison cannot claim changed-function verification or guard-fault rollback')
+  if command['op']=='prepare':
+   prepared+=1
+   if mode=='protected':
+    if reply.get('errno')!=-95 or reply.get('kernel_publications')!=0 or reply.get('descriptor')!=-1 or reply.get('resident_views')!=0:
+     raise ValueError('unproved object change entered the protected path')
+   if reply.get('errno'):refused+=1
+   else:
+    if reply.get('kernel_publications')!=1 or reply.get('descriptor',-1)<0:
+     raise ValueError('native comparison omitted its actual publication')
+    published+=1
+ result=dict(mode=mode,prepared_batches=prepared,native_publications=published,refused_batches=refused,
+             changed_function_verification=0,guard_fault_rollback=0,controller_exit=0)
+ out.mkdir(parents=True,exist_ok=True);table(out,'results',[result]);return result
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args();print(json.dumps(report(a.raw,a.out)))
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link'],default='named');a=p.parse_args()
+ if a.kind=='object-link':
+  results=[report_object_link(raw,a.out if len(a.raw)==1 else raw/'report') for raw in a.raw]
+  if len(a.raw)>1:a.out.mkdir(parents=True,exist_ok=True);table(a.out,'results',results)
+  print(json.dumps(results))
+ else:
+  if len(a.raw)!=1:p.error('named report takes one raw directory')
+  print(json.dumps(report(a.raw[0],a.out)))
 
 if __name__=='__main__':main()
