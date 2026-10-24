@@ -121,7 +121,9 @@ class RtTaskLinkService {
   }
   return 0;
  }
- llvm::json::Array lifetimes(unsigned wait_ms,unsigned &polls)const{
+ // Live tasks may retain other retired candidates. Only the requested IDs
+ // control the diagnostic wait; every program still appears in the response.
+ llvm::json::Array lifetimes(unsigned wait_ms,unsigned &polls,const std::set<size_t> *wait_for)const{
   auto now=[](){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;};
   auto deadline=now()+uint64_t(wait_ms)*1000000;
   for(;;){
@@ -129,7 +131,8 @@ class RtTaskLinkService {
    for(size_t i=0;i<candidates.size();++i){
     int fd=program_ids[i]?bpf_prog_get_fd_by_id(program_ids[i]):-1;
     int error=program_ids[i]?(fd<0?-errno:0):-ENODATA;if(fd>=0)::close(fd);
-    bool resident=candidates[i].program.fd>=0;pending|=!resident&&!error;
+    bool resident=candidates[i].program.fd>=0;
+    pending|=!resident&&!error&&(!wait_for||wait_for->count(i));
     rows.push_back(llvm::json::Object{{"function",candidate_name(i)},{"candidate",int64_t(i)},{"version",int64_t(version(i))},{"program_id",int64_t(program_ids[i])},{"resident",resident},{"lookup_errno",error}});
    }
    // Diagnostic readback only: never force a lease drop or call this a drain.
@@ -270,7 +273,15 @@ public:
   }
   llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});}
   if(!error&&op=="status"&&command.get("lifetimes")&&!command.getBoolean("lifetimes"))error=-EINVAL;
-  unsigned wait_ms=0;
+  unsigned wait_ms=0;std::set<size_t> wait_for;bool limited=command.get("lifetime_candidates");
+  if(!error&&limited){
+   auto *list=command.getArray("lifetime_candidates");
+   if(op!="status"||!command.getBoolean("lifetimes").value_or(false)||!list)error=-EINVAL;
+   else for(auto &item:*list){auto index=item.getAsInteger();
+    if(!index||*index<0||uint64_t(*index)>=candidates.size()){error=-EINVAL;break;}
+    wait_for.insert(size_t(*index));
+   }
+  }
   if(!error&&op=="status"&&command.get("lifetime_wait_ms")){
    auto value=command.getInteger("lifetime_wait_ms");
    if(!command.getBoolean("lifetimes").value_or(false)||!value||*value<0||*value>5000)error=-EINVAL;
@@ -279,7 +290,7 @@ public:
   auto result=llvm::json::Object{{"op",op},{"scope","task"},{"errno",error},{"reason",owner.active?"recovery_required":error?"runtime_refusal":partial?"partial":"complete"},
    {"recovery_pending",bool(owner.active)},{"selection_known",!owner.active},{"recovered_pending",recovering&&!error},{"history_depth",int64_t(history.size())},{"partial",partial&&!error},{"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",std::move(outcomes)}};
   if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
-  if(!error&&op=="status"&&command.getBoolean("lifetimes").value_or(false)){unsigned polls=0;result["programs"]=lifetimes(wait_ms,polls);result["lifetime_polls"]=int64_t(polls);}
+  if(!error&&op=="status"&&command.getBoolean("lifetimes").value_or(false)){unsigned polls=0;result["programs"]=lifetimes(wait_ms,polls,limited?&wait_for:nullptr);result["lifetime_polls"]=int64_t(polls);}
   if(op=="retire"){result["retired"]=std::move(retired);result["detached_observers"]=int64_t(detached);}
   return result;
  }
