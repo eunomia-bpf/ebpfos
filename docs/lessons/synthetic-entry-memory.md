@@ -25,6 +25,8 @@ The [October 14 ACPI follow-up/CSV](../../experiments/v-verifier/OUTLINED-BYTE-W
 
 ## What happened
 
+The [October22 byte-span report/CSV](../../experiments/p-asm-files/sized-entry-memory-20261022/analysis.md) extends minimum memory contracts from decoded reads to ordinary scalar loads, including qualified void pointers, without changing their instructions or private caller interfaces. Eleven of 115 paired entries leave unsized-pointer refusal and stop at ordinary pointer checks; the whole-image gain remains zero. The 8,192 native/eBPF KVM comparisons exercise compiler controls; the deliberately short allocation is rejected at its real call boundary. A minimum span supplies neither nested pointer authority nor a source bound for later dynamic accesses. Raw: `results/p-sized-entry-memory-20261022/`.
+
 The [October22 scalar-reader entry report/CSV](../../experiments/p-asm-files/required-scalar-readers-20261022/analysis.md) catches six root-admission regressions when inferred read roles become fixed-memory contracts inside private providers: existing callers supply scalar address packets or smaller typed field views. Restricting recovery to actual linker entries preserves those private transports and restores all six admissions; 259 paired relinks gain one complete closure, and 3,072 separate native/eBPF cases compare two original readers and their complete fixture bytes. This checks the selected entry contract, not real Linux object production or lifetime. Raw: `results/p-required-scalar-readers-20261022/`.
 
 The [October17 CPU-base merge control](../../experiments/u-imports/cpu-root-merges-20261017/analysis.md)

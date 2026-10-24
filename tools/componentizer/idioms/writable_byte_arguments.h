@@ -222,10 +222,11 @@ inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DITyp
   // and every non-NULL caller must supply the required existing span. Other
   // accesses/calls still undergo their own verifier checks. Never turn a
   // nominal record, pointer slot or annotated address into byte storage.
-  auto strip=[](DIType *type) {
+  bool validSource=true;
+  auto strip=[&](DIType *type) {
     SmallPtrSet<DIType *,8> seen;
     while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-      if(!seen.insert(type).second || !derived->getAnnotations().empty())return (DIType *)nullptr;
+      if(!seen.insert(type).second || !derived->getAnnotations().empty()) {validSource=false;return (DIType *)nullptr;}
       auto tag=derived->getTag();
       if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
           tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
@@ -235,16 +236,17 @@ inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DITyp
   };
   auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
-  if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+  if(!validSource || !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
       argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
       argument.hasPreallocatedAttr() || !pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
       !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
       pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return 0;
-  auto *basic=dyn_cast_or_null<DIBasicType>(strip(pointer->getBaseType()));
-  if(pointer->getBaseType() && (!basic || !basic->getSizeInBits() ||
+  auto *base=strip(pointer->getBaseType());
+  auto *basic=dyn_cast_or_null<DIBasicType>(base);
+  if(!validSource || (base && (!basic || !basic->getSizeInBits() ||
       basic->getSizeInBits()%8 || basic->getSizeInBits()>64 ||
       (basic->getEncoding()!=dwarf::DW_ATE_signed && basic->getEncoding()!=dwarf::DW_ATE_unsigned &&
-       basic->getEncoding()!=dwarf::DW_ATE_signed_char && basic->getEncoding()!=dwarf::DW_ATE_unsigned_char)))return 0;
+       basic->getEncoding()!=dwarf::DW_ATE_signed_char && basic->getEncoding()!=dwarf::DW_ATE_unsigned_char))))return 0;
   extent=basic ? basic->getSizeInBits()/8 : 0;
   bool instructionRead=false;
   // Late scalar rewrites can leave dead arms in the IR until code generation.
@@ -269,6 +271,21 @@ inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DITyp
   }
   for(Instruction &instruction:instructions(*argument.getParent())) {
     if(!reachable.contains(instruction.getParent()))continue;
+    // A source scalar load has the same checked footprint as a decoded
+    // scalar read. Keep the load (including volatility/atomic ordering) and
+    // infer only a minimum span; dynamic accesses remain verifier obligations.
+    if(auto *load=dyn_cast<LoadInst>(&instruction)) {
+      auto *type=load->getType();
+      if(type->isIntegerTy() && type->getIntegerBitWidth()<=64 &&
+          !load->getPointerAddressSpace()) {
+        int64_t offset=0;
+        uint64_t width=layout.getTypeStoreSize(type).getFixedValue();
+        if(GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout)==&argument &&
+            offset>=0 && uint64_t(offset)<=UINT32_MAX-width) {
+          extent=std::max(extent,uint64_t(offset)+width);instructionRead=true;
+        }
+      }
+    }
     auto *call=dyn_cast<CallBase>(&instruction);if(!call)continue;
     for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use);memory && !memory->writes) {
       // Constant offsets are sufficient for this minimum requirement. An

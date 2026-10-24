@@ -31,6 +31,7 @@
 #include "contextual_arguments.h"
 #include "scalar_object_writers.h"
 #include "scalar_object_readers.h"
+#include "../idioms/writer_argument_contracts.h"
 #include "../idioms/scalar_arg_packet_lowering.h"
 #include "../idioms/finite_symbol_results.h"
 #include "record_representation_readers.h"
@@ -868,6 +869,11 @@ int main(int argc, char **argv) {
   for (Function &function : *module)
     component_link::retainSourceParameters(function);
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF()) {
+    // Refine selected entry byte spans after import decoding exposes loads.
+    // Private caller/provider interfaces retain their separately compiled ABI.
+    for(Function &function:*module)
+      if(entries.count(function.getName().str()))
+        ebpfos::describeInstructionReaderParameters(function);
     component_link::lowerRecordRepresentationReaders(*module);
     component_link::lowerScalarObjectWriters(*module);
     component_link::lowerScalarObjectReaders(*module, [&](const Function &function) {
