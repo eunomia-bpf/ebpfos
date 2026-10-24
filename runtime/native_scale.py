@@ -14,8 +14,13 @@ def main(arguments=None):
  p.add_argument('--paired-stop-rounds',type=int,default=2)
  p.add_argument('--kernel-revision',default='91f9296423e3dcafacfb03f3cb4b9347f45d45b0')
  p.add_argument('--resume',action='store_true')
+ p.add_argument('--image',type=Path,help='Reuse a retained fixture image instead of rebuilding it')
+ p.add_argument('--provider-generations',type=int,default=0,help='Append ordinary native modules after the two built-in generations')
+ p.add_argument('--extractor',type=Path,help='Native source extractor for provider generations')
+ p.add_argument('--module-stop-rounds',type=int,default=24)
  a=p.parse_args(arguments)
  if a.count<1 or a.rounds<1 or a.paired_stop_rounds<0:p.error('positive count/rounds and nonnegative paired rounds required')
+ if a.provider_generations and (a.provider_generations<3 or not a.extractor):p.error('provider generations require at least three modules and --extractor')
  w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def run(label,argv,cwd=ROOT):
   argv=list(map(str,argv));q=subprocess.run(argv,cwd=cwd,capture_output=True)
@@ -26,20 +31,58 @@ def main(arguments=None):
  run('fixture',[sys.executable,ROOT/'tests/native-source/journal_fixture.py','--count',a.count,'--out',fixture])
  from runtime.native_build import compiler_command
  command=compiler_command(a.base.resolve()/'kernel/ebpfos/.native_set.o.cmd')
- if not a.resume or not (fixture/'fixture.o').exists():
+ if not a.image and (not a.resume or not (fixture/'fixture.o').exists()):
   run('fixture-object',[*command,'-fno-lto','-c',fixture/'fixture.c','-o',fixture/'fixture.o'],cwd=a.base.resolve())
- image=w/'image-build/image/arch/x86/boot/bzImage'
- if not a.resume or not image.exists():
+ image=a.image.resolve() if a.image else w/'image-build/image/arch/x86/boot/bzImage'
+ if not a.image and (not a.resume or not image.exists()):
   run('image',[sys.executable,ROOT/'tools/rt.py','image','--work',w/'image-build','--out',out/'image-build',
     '--base',a.base.resolve(),'--native-set',a.source.resolve()/'include/linux/ebpfos_native_set.def',
     '--pahole',a.pahole.resolve(),'--kernel-revision',a.kernel_revision,'--native-object',fixture/'fixture.o',
     *(['--resume'] if a.resume and (w/'image-build').exists() else [])])
  run('workload',['cc','-static','-O2',ROOT/'tests/native-source/scale_workload.c','-o',w/'scale-workload'])
+ extra=[]
+ if a.provider_generations:
+  plan=[]
+  for generation in range(3,3+a.provider_generations):
+   source=w/('source'+str(generation));module='rt_scale_g'+str(generation);destination=w/module
+   run('source-'+str(generation),[sys.executable,ROOT/'tests/native-source/journal_fixture.py','--count',a.count,'--module-generation',generation,'--out',source])
+   if not a.resume or not (destination/(module+'.ko')).exists():
+    run('module-'+str(generation),[sys.executable,ROOT/'tools/rt.py','native-build','--build',a.base.resolve(),
+      '--source-tree',a.source.resolve(),'--recipe',a.base.resolve()/'kernel/ebpfos/.native_set.o.cmd',
+      '--source',source/'fixture.c','--roots',source/'roots','--extractor',a.extractor.resolve(),
+      '--pahole',a.pahole.resolve(),'--module',module,'--out',destination])
+   plan.append('/'+module+'.ko /'+module+'.tsv\n')
+   extra+=['--file',module+'.ko='+str(destination/(module+'.ko')),'--file',module+'.tsv='+str(destination/'functions.tsv')]
+  (w/'generations.tsv').write_text(''.join(plan))
+  extra+=['--generations',w/'generations.tsv','--generation-workload',ROOT/'tests/native-source/scale_hold.sh','--module-stop-rounds',a.module_stop_rounds]
  run('scale',[sys.executable,ROOT/'tools/rt.py','native-link','--mode','native-comparison',
    '--sdk',ROOT/'kernel','--libbpf',a.libbpf.resolve(),'--manifest',fixture/'functions.tsv','--setup',fixture/'setup.tsv',
    '--image',image,'--work',w/'run','--out',out/'run','--workload',ROOT/'tests/native-source/scale_workload.sh',
-   '--file','scale-workload='+str(w/'scale-workload'),'--rounds',a.rounds,'--paired-stop-rounds',a.paired_stop_rounds])
- report(out/'run',a.csv)
+   '--file','scale-workload='+str(w/'scale-workload'),'--rounds',a.rounds,'--paired-stop-rounds',a.paired_stop_rounds,*extra])
+ (module_report if a.provider_generations else report)(out/'run',a.csv)
+
+
+def module_report(directory,destination):
+ from runtime.native_report import generations_report
+ generations_report(directory,destination)
+ root=Path(directory)/'native-link';windows=0;count=None
+ rows=list(csv.DictReader(Path(destination).open()))
+ logical=int(next(r['value'] for r in rows if r['metric']=='journal_generations'))
+ for p in root.glob('workload*.stdout.gz'):
+  fields=gzip.decompress(p.read_bytes()).decode().strip().split(',')
+  assert len(fields)==6 and fields[::2]==['generation','count','checksum']
+  generation,n,total=map(int,fields[1::2]);assert generation in range(logical+1)
+  if count is None:count=n
+  assert n==count and total==n*(30007+generation*10000)+n*(n-1)//2;windows+=1
+ entries=int(next(r['value'] for r in rows if r['metric']=='transaction_functions'))
+ assert count==entries
+ costs=list(csv.reader(io.StringIO(gzip.decompress((root/'native-cost.csv.gz').read_bytes()).decode())))
+ assert len(costs)==windows*8
+ with Path(destination).open('a',newline='') as f:
+  writer=csv.writer(f,lineterminator='\n')
+  writer.writerow(['cumulative_source_unit_originals_executed',9,'functions','previous Linux units; generated fixture adds zero originals'])
+  writer.writerow(['whole_unit_checksums',windows,'windows','independent expected sum across every fixture entry'])
+  writer.writerow(['benchmark_calls',sum(int(r[3]) for r in costs),'calls','eight timed batches per complete workload window'])
 
 
 def report(directory,destination):

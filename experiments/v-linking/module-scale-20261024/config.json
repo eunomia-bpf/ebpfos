@@ -1,0 +1,17 @@
+{
+  "driver": "python3 tools/rt.py check-native-scale",
+  "count": 20965,
+  "rounds": 1,
+  "paired_stop_rounds": 0,
+  "module_stop_rounds": 4,
+  "provider_generations": [
+    3,
+    4,
+    5
+  ],
+  "image": "results/v-image-scale-20261024/replay/build/image-build/image/arch/x86/boot/bzImage.gz",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "raw": "results/v-module-scale-20261024",
+  "scope": "trusted native fixture; source-built ordinary modules; held old frame; no new Linux original coverage",
+  "scratch_cap_bytes": 40000000000
+}

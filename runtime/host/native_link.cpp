@@ -302,7 +302,8 @@ int main(int argc,char **argv){
     executions<<llvm::formatv("{0}\n",llvm::json::Value(std::move(result))).str();executions.flush();
     if(!ok)throw std::runtime_error("held module workload failed");
    }
-   for(unsigned round=0;round<24;++round){
+   unsigned module_rounds=getenv("RT_NATIVE_MODULE_STOP_ROUNDS")?std::stoul(getenv("RT_NATIVE_MODULE_STOP_ROUNDS")):24;
+   for(unsigned round=0;round<module_rounds;++round){
     // Alternate control order to limit drift; both use exactly the same set.
     for(unsigned sample=0;sample<2;++sample){unsigned mode=1+((round+sample)&1);
      select(old.generation,"scale-module",mode);select(next.generation,"scale-module",mode);}

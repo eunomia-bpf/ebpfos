@@ -9,9 +9,10 @@ def main(arguments=None):
  if arguments[:1]==['scale']:
   parser=argparse.ArgumentParser(description='Check large native journal transactions and paired stop controls')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
+  parser.add_argument('--modules',action='store_true',help='Check appended module generations and retirement as well')
   args=parser.parse_args(arguments[1:])
-  from runtime.native_scale import report
-  return report(args.raw,args.csv)
+  from runtime.native_scale import report,module_report
+  return (module_report if args.modules else report)(args.raw,args.csv)
  if arguments[:1]==['linux-units']:
   parser=argparse.ArgumentParser(description='Check native Linux inline units and source generations in KVM')
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
@@ -440,12 +441,12 @@ def generations_report(raw_directory,csv_path):
  add('workload_receipts',len(receipts),'receipts','RT supervised processes; all errno zero')
  for mode in [0,1]:
   times=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step']=='scale-module' and int(r['extra_stop_machine'])==mode]
-  assert len(times)==48
+  assert times and len(times)==sum(r['step']=='scale-module' for r in operations)//2
   label='with_extra_stop_machine' if mode else 'without_extra_stop_machine'
-  add('switch_samples_'+label,len(times),'transactions','same 1024 entries; alternating control order')
+  add('switch_samples_'+label,len(times),'transactions','same '+str(len(baseline))+' entries; alternating control order')
   for name,value in [('p50',statistics.median(times)),('p99',percentile(times,.99))]:add('switch_'+name+'_'+label,value,'ns','kernel elapsed; includes text patch CPU synchronization')
  for generation,values in sorted(costs.items()):
-  add('call_batches_generation_'+str(generation),len(values),'batches','262144 calls per batch; no per-call observer')
+  add('call_batches_generation_'+str(generation),len(values),'batches',str(len(baseline)*256)+' calls per batch; no per-call observer')
   add('call_p50_generation_'+str(generation),statistics.median(values),'ns/call','amortized batch mean; indirect caller loop included')
  with Path(csv_path).open('w') as out:
   writer=csv.writer(out,lineterminator='\n');writer.writerow(['metric','value','unit','scope']);writer.writerows(rows)

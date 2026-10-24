@@ -7,10 +7,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--module-generation',type=int,help='Generate changed C bodies for one ordinary native module')
     args = parser.parse_args()
     if args.count < 1:
         parser.error('positive function count required')
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.module_generation is not None:
+        generation=args.module_generation
+        names=['rt_native_original_'+str(i) for i in range(args.count)]
+        source=['#include <linux/types.h>','#include <linux/delay.h>']
+        for i,name in enumerate(names):
+            source.append('unsigned long '+name+'(unsigned long);')
+            hold=('if(x==~0UL){msleep_interruptible(120000);return '+str(0xabc001+generation)+';}') if not i else ''
+            source.append('__attribute__((__noinline__)) unsigned long '+name+'(unsigned long x){'+hold+'return x+'+str(30000+generation*10000+i)+';}')
+        (args.out/'fixture.c').write_text('\n'.join(source)+'\n')
+        (args.out/'roots').write_text('\n'.join(names)+'\n')
+        return
     source = ['#include <linux/types.h>', '#include <linux/compiler.h>',
               '#include <linux/timekeeping.h>', '#include <linux/delay.h>', '#include <asm/ptrace.h>',
               'static u64 rt_inflight_begin,rt_inflight_end;']
