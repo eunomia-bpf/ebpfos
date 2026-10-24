@@ -528,3 +528,12 @@ Coordinator change, 2026-10-24 (back to five lanes, assistant model, fresh short
 - U: verifier stops through field-level hints, inferred across the image and harvested from kernel annotations, checked at writes.
 - V: verified functions not yet running in place (no native entry in the image, or refused at run time), fixed generically in the framework's link path.
 - Also 2026-10-24: a stale .git/index.lock (10-21 10:14) blocked every lane's commits for 2.5 days and the disk filled to 100%. Lanes now remove a lock older than 10 minutes themselves when no git process is running, and an hourly disk guard prunes idle build trees.
+
+## Linking as its own contribution (2026-10-24)
+
+> 我觉得是不是验证之外的 dyn link 的部分应该和验证并行做? 不一定强求通过验证, 先确保 dyn link 这部分本身有很大的 osdi novelty? 你想想怎么做?
+
+Coordinator plan, 2026-10-24:
+- Linking no longer requires a verified version. A version may be native code built from changed source (trusted like a module) or verified eBPF (the strongest trust tier). Verification (P, U) continues in parallel.
+- Linking alone resembles livepatch and DynAMOS (concurrent versions through per-call trampolines, 1-8% overhead, manual updates, no compatibility checks). The linking contribution must therefore come from: per-process binding with no per-call cost (per-process kernel text views over shared data); automatic link-time compatibility checks between co-running versions on shared state; every function relinkable, with automatic link units for inlined and static functions; and all-or-nothing link transactions at scale.
+- RT: per-process binding and the compatibility check. V: whole-kernel relinkability, link units and transactions. WK: per-process trials of real upstream stable fixes against livepatch, plus agent evolution.
