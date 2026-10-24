@@ -138,6 +138,89 @@ def protocol_migration(before, after):
     return rows
 
 
+def stack_migration(before, after):
+    """Keep all earlier rows; new field writes need a retained stack phase."""
+    def inventory(path):
+        with path.open() as stream:
+            yield from csv.DictReader(stream)
+    def site(row):
+        return row['function'], row['instruction']
+    def field(row):
+        return (*site(row), row['btf_id'], row['offset'], row['bytes'])
+    stack = {site(row) for row in inventory(before) if row['kind'] == 'unknown' and
+             row['operation'] == 'stack_construction_write'}
+    phases = {field(row) for row in inventory(after) if row['kind'] == 'memory_effect' and
+              row['operation'] == 'stack_construction_write' and row['btf_id']}
+    original = (row for row in inventory(before) if row['kind'] != 'field_hint')
+    expected = next(original, None)
+    retained = writes = phase_rows = atomic_rows = unknown = exact = nulls = 0
+    functions, fields = set(), set()
+    for row in inventory(after):
+        assert row['read_promotion'] == '0'
+        if row['kind'] == 'field_hint':
+            continue
+        if row == expected:
+            retained += 1
+            expected = next(original, None)
+            continue
+        assert site(row) in stack, ('changed non-stack source row', row)
+        if row['kind'] == 'field_write':
+            assert field(row) in phases, ('stack field lost its phase obligation', row)
+            writes += 1
+            exact += row['value_kind'] == 'exact_unsigned_word'
+            nulls += row['value_kind'] == 'null'
+            functions.add(row['function'])
+            fields.add((row['btf_id'], row['offset']))
+        elif row['kind'] == 'memory_effect':
+            assert field(row) in phases and row['operation'] in (
+                'stack_construction_write', 'atomic_compare_exchange',
+                'atomic_read_modify_write', 'atomic_bit_update'), row
+            if row['operation'] == 'stack_construction_write':
+                phase_rows += 1
+            else:
+                atomic_rows += 1
+        else:
+            assert row['kind'] == 'unknown' and row['operation'] in (
+                'partial_or_unbound_scalar_field', 'unresolved_destination_span'), row
+            unknown += 1
+    assert expected is None, ('earlier source row lost or changed', expected)
+    return [dict(kind='stack_source_migration', item=name, count=count) for name, count in [
+        ('retained_original_rows_except_hint_metadata', retained), ('earlier_stack_write_sites', len(stack)),
+        ('new_stack_field_write_rows', writes), ('new_stack_field_phases', phase_rows),
+        ('new_stack_atomic_effects', atomic_rows),
+        ('new_exact_scalar_values', exact), ('new_null_pointer_values', nulls),
+        ('new_partial_or_unresolved_diagnostics', unknown), ('functions_with_recovered_stack_fields', len(functions)),
+        ('declaring_fields_with_stack_writes', len(fields))]]
+
+
+def retained_hint_migration(before, after):
+    """Compare the same proposals; do not widen bounds to fit new writers."""
+    def summary(path):
+        with path.open() as stream:
+            return list(csv.DictReader(stream))
+    a, b = summary(before), summary(after)
+    old = {row['item']: row for row in a if row['kind'] == 'field_write_contract'}
+    new = {row['item']: row for row in b if row['kind'] == 'field_write_contract'}
+    assert old.keys() == new.keys(), 'retained field proposals changed'
+    result = []
+    def values(row):
+        return dict(part.split('=', 1) for part in row['detail'].split('; ') if '=' in part)
+    extra = 0
+    for name, row in new.items():
+        previous, current = values(old[name]), values(row)
+        extra += int(current['violations']) > int(previous['violations'])
+        result.append(dict(kind='retained_hint_write_contract', item=name, count=int(row['count']),
+                           detail='prior_violations=' + previous['violations'] + '; ' + row['detail']))
+    for side, records in [('before', a), ('after', b)]:
+        for row in records:
+            if row['kind'] in ('write_observations', 'hint_proposals'):
+                result.append(dict(kind='retained_hint_' + side, item=row['item'], count=row['count']))
+            if row['kind'] == 'delivered' and row['item'] == 'accepted_field_read_facts':
+                assert row['count'] == '0'
+    result.append(dict(kind='retained_hint_migration', item='proposals_with_additional_out_of_range_writes', count=extra))
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
@@ -157,6 +240,12 @@ def main():
     if config.get('atomic_migration'):
         record = config['atomic_migration']
         rows.extend(atomic_migration(Path(record['old']), Path(record['new'])))
+    if config.get('stack_migration'):
+        record = config['stack_migration']
+        rows.extend(stack_migration(Path(record['old']), Path(record['new'])))
+    if config.get('retained_hint_migration'):
+        record = config['retained_hint_migration']
+        rows.extend(retained_hint_migration(Path(record['old']), Path(record['new'])))
     if config.get('width_migration'):
         record = config['width_migration']
         count, widths = check_width_migration(Path(record['old']), Path(record['new']))

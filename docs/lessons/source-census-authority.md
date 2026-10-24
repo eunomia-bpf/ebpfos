@@ -114,6 +114,7 @@ requires one complete source declaration and a matching fixed allocation size.
 Every local byte or scalar access must fit it; fragments, ambiguous bindings,
 unions and variable extents still refuse. Recording the complete local access
 and copy graph supplies no field-read, stored-pointer lifetime or loop-bound fact.
+The [stack-writer census](../../experiments/u-imports/stack-effects-20261024/analysis.md) retains named constructor writes after matching the local declaration, physical allocation and native BTF. A cast to another record layout still names the declared object’s fields. Each recovered store keeps its construction phase and the old unknown writer; source observations add no compiler write authority. Recheck the same old proposals before regenerating bounds, so newly observed values cannot hide earlier counterexamples behind wider proposals.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

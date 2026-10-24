@@ -217,6 +217,56 @@ struct Binding {
 static ebpfos::ImageTypes *StorageTypes;
 static DenseMap<GlobalVariable *,ebpfos::Address> OriginalStorageRoots;
 static std::unique_ptr<ebpfos::SourceAccessStorage> SourceAccesses;
+
+// Identify a fixed stack object's actual source declaration, not the type
+// spelling of an optimized GEP. This is inventory only: construction and
+// publication remain unresolved, and the compiler authority table is unchanged.
+static std::optional<Binding> sourceStackWriter(Value *destination,unsigned bytes,
+                                               const ebpfos::BTF &image) {
+  if(!StorageTypes || !bytes || destination->getType()->getPointerAddressSpace())return {};
+  const auto &layout=StorageTypes->layout;
+  int64_t offset=0;
+  auto *allocation=dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(destination,offset,layout));
+  auto *count=allocation ? dyn_cast<ConstantInt>(allocation->getArraySize()):nullptr;
+  if(!allocation || !count || !count->isOne() || offset<0 ||
+      !allocation->getAllocatedType()->isSized())return {};
+  auto extent=layout.getTypeAllocSize(allocation->getAllocatedType());
+  if(extent.isScalable() || extent.getFixedValue()>UINT64_MAX/8 || uint64_t(offset)>extent.getFixedValue() ||
+      bytes>extent.getFixedValue()-uint64_t(offset))return {};
+  DIType *source=nullptr;
+  for(auto *declaration:findDbgDeclares(allocation)) {
+    if(declaration->getFunction()!=allocation->getFunction() ||
+        declaration->getExpression()->getNumElements())return {};
+    auto *type=declaration->getVariable()->getType();
+    if(!type)return {};
+    if(source && source!=type)return {};
+    source=type;
+  }
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(source)) {
+    unsigned tag=alias->getTag();
+    if((tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type) ||
+        !alias->getAnnotations().empty())return {};
+    source=alias->getBaseType();
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(source);
+  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+      record->getName().empty() || !record->getAnnotations().empty() ||
+      record->getSizeInBits()!=extent.getFixedValue()*8 ||
+      (record->getScope() && !isa<DIFile>(record->getScope())))return {};
+  unsigned root=0;
+  for(unsigned id:image.find(BTF_KIND_STRUCT,record->getName())) {
+    if(StorageTypes->declarationTags.count(id) ||
+        !storageLayout(allocation->getAllocatedType(),id,image,layout) ||
+        !ebpfos::objectParameterLayout(*StorageTypes,id,record))continue;
+    if(root)return {};
+    root=id;
+  }
+  if(!root)return {};
+  Binding result;result.root=root;result.offset=offset;
+  result.origin="source_stack_layout";result.reason="";
+  return result;
+}
 // A constructor may allocate untyped bytes but return one exact object through
 // its original record-pointer prototype. Recover that declared storage layout
 // for its writes. This is not an allocation, alias, bounds, lifetime or non-null
@@ -1443,13 +1493,20 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       // object. Stock stack checks do not prove this field's construction or
       // publication phase. Retain the actual writer until that separation is
       // established, rather than silently dropping it from the image census.
-      if (isa<AllocaInst>(getUnderlyingObject(destination))) {
+      bool stack=isa<AllocaInst>(getUnderlyingObject(destination));
+      std::vector<Binding> bindings;
+      if (stack) {
         openWriter(false,function.getName(),std::to_string(site),"stack_construction_write");
         effects<<function.getName()<<'\t'<<site<<"\tstack_construction_write\t\t\t"
             <<bytes<<"\t0\t1\t0\n";
-        continue;
-      }
-      auto bindings=loadingBindings(destination,function,signature,image,true);
+        auto source=sourceStackWriter(destination,bytes,image);
+        if(!source)continue;
+        std::set<unsigned> path;
+        auto whole=storedField(image,source->root,source->offset,bytes,path,false);
+        path.clear();
+        if(!whole && !pointerField(image,source->root,source->offset,bytes,path))continue;
+        bindings.push_back(*source);
+      } else bindings=loadingBindings(destination,function,signature,image,true);
       // Optimization can spell an access with another struct's prefix layout.
       // Without an independent object binding, that GEP names a layout
       // candidate, not the field actually written. Keep its diagnostic span
@@ -1479,6 +1536,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             auto field=storedField(image,binding.root,binding.offset,bytes,active,false);
             if (!field)openWriter(true,function.getName(),std::to_string(site),"partial_or_unbound_scalar_field");
             else {
+              if(stack)effects<<function.getName()<<'\t'<<site<<"\tstack_construction_write\t"
+                  <<field->root<<'\t'<<field->offset<<'\t'<<bytes<<"\t1\t1\t0\n";
               if(!decodedAtomic.empty())effects<<function.getName()<<'\t'<<site<<'\t'
                   <<decodedAtomic<<'\t'<<field->root<<'\t'<<field->offset<<'\t'
                   <<bytes<<"\t1\t1\t0\n";
@@ -1505,6 +1564,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         std::set<unsigned> canonicalPath;
         auto field=pointerField(image,binding.root,binding.offset,bytes,canonicalPath);
         assert(field && "registered pointer field lost its identity");
+        if(stack)effects<<function.getName()<<'\t'<<site<<"\tstack_construction_write\t"
+            <<field->root<<'\t'<<field->offset<<'\t'<<bytes<<"\t1\t1\t0\n";
         bool first=counted.emplace(field->root,field->offset).second;
         if (first) ++fact->writes;
         if(!decodedAtomic.empty())effects<<function.getName()<<'\t'<<site<<'\t'
@@ -1609,7 +1670,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
           }
         }
-        authority.emplace(binding.root,binding.offset,bytes,obligation);
+        if(!stack)authority.emplace(binding.root,binding.offset,bytes,obligation);
         if(first)pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
             <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'
             <<bytes<<'\t'<<obligation<<'\t'<<unsigned(conditionalWrite || isa<AtomicCmpXchgInst>(instruction))<<"\t0\n";

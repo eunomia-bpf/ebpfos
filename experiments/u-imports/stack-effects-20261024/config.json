@@ -1,0 +1,37 @@
+{
+  "raw": "results/u-stack-effects-20261024",
+  "image_csv": "results/u-stack-effects-20261024/final-image/effects.csv",
+  "image_summary": "results/u-stack-effects-20261024/final-hint-summary.csv",
+  "image_summary_scope": "whole 20,965-function source image; retained verifier-stop frontier; no new stock-verifier or link run",
+  "stack_migration": {"old": "results/u-stack-effects-20261024/before-image/effects.csv", "new": "results/u-stack-effects-20261024/final-image/effects.csv"},
+  "retained_hint_migration": {"old": "results/u-stack-effects-20261024/before-hint-summary.csv", "new": "results/u-stack-effects-20261024/retained-hint-summary.csv"},
+  "suites": [
+    {"name": "source_stack_writes", "path": "results/u-stack-effects-20261024/whole-field-controls/controls.csv", "format": "passed", "expected": 86},
+    {"name": "every_recorded_writer", "path": "results/u-stack-effects-20261024/final-hint-controls/controls.csv", "format": "passed", "expected": 40},
+    {"name": "image_cache_and_source", "path": "results/u-stack-effects-20261024/final-image-controls/controls.csv", "format": "passed", "expected": 37}
+  ],
+  "identical_outputs": [
+    {"name": "compiler_fields.scalar", "old": "results/u-stack-effects-20261024/before-tables/fields.scalar", "new": "results/u-stack-effects-20261024/final-tables/fields.scalar"},
+    {"name": "compiler_fields.sites", "old": "results/u-stack-effects-20261024/before-tables/fields.sites", "new": "results/u-stack-effects-20261024/final-tables/fields.sites"},
+    {"name": "compiler_fields.pointers", "old": "results/u-stack-effects-20261024/before-tables/fields.pointers", "new": "results/u-stack-effects-20261024/final-tables/fields.pointers"},
+    {"name": "compiler_fields.hints.writers.tsv.arguments.tsv", "old": "results/u-stack-effects-20261024/before-tables/fields.hints.writers.tsv.arguments.tsv", "new": "results/u-stack-effects-20261024/final-tables/fields.hints.writers.tsv.arguments.tsv"},
+    {"name": "cache_hit_source_image", "old": "results/u-stack-effects-20261024/final-image/effects.csv", "new": "results/u-stack-effects-20261024/cache-hit/effects.csv"},
+    {"name": "cache_hit_source_summary", "old": "results/u-stack-effects-20261024/final-image/summary.csv", "new": "results/u-stack-effects-20261024/cache-hit/summary.csv"},
+    {"name": "existing_every_writer_controls", "old": "results/u-effects-cache-20261024/hints/controls.csv", "new": "results/u-stack-effects-20261024/final-hint-controls/controls.csv"}
+  ],
+  "retired": [
+    "experiments/u-imports/annotated-field-writers-20261024/build.py",
+    "experiments/u-imports/annotated-field-writers-20261024/probe.cpp",
+    "experiments/u-imports/annotated-field-writers-20261024/report.py",
+    "experiments/u-imports/annotated-field-writers-20261024/test_query.py"
+  ],
+  "reuse": [
+    {"source": "experiments/u-imports/shared-effects-20261024/config.json", "status": "prior retirements rechecked; no additional private implementation retired"},
+    {"source": "tools/componentizer/idioms/field_write_table.cpp", "status": "retired_implementation; compatibility symlink to shared field_writes.cpp"},
+    {"source": "tools/componentizer/link_compat/source_effects.cpp", "status": "retired_implementation by RT; compatibility symlink to shared source_effects.cpp"},
+    {"source": "experiments/p-asm-files/record-writer-views-20261021", "status": "historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P"},
+    {"source": "experiments/p-asm-files/address-copy-writers-20261021", "status": "historical measurement retained; shared exact-MC memory and pointer-origin helpers reused"},
+    {"source": "experiments/pp-process-versions/field_report.py", "status": "historical VMA KVM measurement, not a source analyzer; no handwritten policy treated as inferred effects"},
+    {"source": "experiments/pp-process-versions/factory_effects.h", "status": "historical rollback workload retained; progress counters and effect prefixes are not source-effect proofs"}
+  ]
+}
