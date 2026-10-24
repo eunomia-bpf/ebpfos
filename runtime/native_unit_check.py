@@ -1,4 +1,4 @@
-"""Run the Linux arithmetic inline-unit integration check through RT."""
+"""Run Linux native source-unit integration checks through RT."""
 import argparse
 import gzip
 import json
@@ -20,12 +20,16 @@ def main(arguments=None):
     w.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
     build, source = a.kernel_build.resolve(), a.kernel_source.resolve()
 
-    def run(label, command):
+    def run(label, command, expected_failure=None):
         command = list(map(str, command))
         q = subprocess.run(command, capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(
             argv=command, rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         print(label, q.returncode, flush=True)
+        if expected_failure:
+            if not q.returncode or expected_failure.encode() not in q.stderr:
+                raise RuntimeError(label+': expected refusal '+expected_failure)
+            return
         if q.returncode:
             raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2500:])
 
@@ -44,10 +48,11 @@ def main(arguments=None):
     fixtures = ROOT/'tests/native-source'
     probe = w/'probe'; probe.mkdir(exist_ok=True)
     (probe/'probe.c').write_bytes((fixtures/config.get('probe_source', 'unit_probe.c')).read_bytes())
-    (probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\n')
+    defines = ['-D'+name for name in config.get('defines', [])]
+    (probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\nccflags-y += '+' '.join(defines)+'\n')
     run('probe-module', ['make', '-s', '-C', source, 'O='+str(build), 'LLVM=-18',
         'PAHOLE='+str(a.pahole.resolve()), 'M='+str(probe), 'modules'])
-    run('workload', ['cc', '-static', '-O2', fixtures/config.get('workload_source', 'unit_workload.c'), '-o', w/'unit-workload'])
+    run('workload', ['cc', '-static', '-O2', *defines, fixtures/config.get('workload_source', 'unit_workload.c'), '-o', w/'unit-workload'])
     from runtime.pipeline import guest
     baseline_files = {'rt_unit_probe.ko': probe/'rt_unit_probe.ko',
                       'unit-workload': w/'unit-workload', 'unit-launch.sh': fixtures/'unit_workload.sh'}
@@ -61,30 +66,52 @@ def main(arguments=None):
         baseline_files,
         native_launch, 'native-source', memory_mib=2048,
         timeout_seconds=config.get('timeout_seconds',180))
-    original = (source/config['translation_unit']).read_text()
-    if original.count(config['before']) != 1:
-        raise ValueError('source edit must select one original expression')
+    translation_units = config.get('translation_units', [config])
     versions = []
     for value in config['values']:
         directory = w/('source'+str(value)); directory.mkdir(exist_ok=True)
-        target = directory/Path(config['translation_unit']).name
-        target.write_text(original.replace(config['before'], config['after'].format(value=value), 1))
-        versions.append(target)
+        inputs = []
+        for unit in translation_units:
+            relative = Path(unit['translation_unit'])
+            target = directory/relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            original = (source/relative).read_text()
+            for edit in unit.get('edits', [unit]):
+                if original.count(edit['before']) != 1:
+                    raise ValueError('source edit must select one original expression')
+                original = original.replace(edit['before'], edit['after'].format(value=value), 1)
+            target.write_text(original)
+            recipe = build/relative.with_name('.'+relative.stem+'.o.cmd')
+            inputs.append(dict(source=str(target), recipe=str(recipe)))
+        manifest = directory/'version.json'
+        manifest.write_text(json.dumps(dict(translation_units=inputs))+'\n')
+        versions.append(manifest if 'translation_units' in config else target)
     if len(versions) < 5:
         raise ValueError('two initial and at least three appended source versions required')
     units = out/'units/units.json.gz'
-    recipe = build/str(Path(config['translation_unit']).with_name('.'+Path(config['translation_unit']).stem+'.o.cmd'))
 
-    def compile_versions(name, inputs):
+    def compile_versions(name, inputs, expected_failure=None):
         directory = w/name
         command = [*rt, 'native-build', '--build', build, '--source-tree', source,
-            '--recipe', recipe, '--units', units, '--functions', changed,
+            '--units', units, '--functions', changed,
             '--extractor', a.extractor.resolve(), '--pahole', a.pahole.resolve(),
             '--module', name, '--out', directory]
+        if 'translation_units' not in config:
+            command += ['--recipe', recipe]
         for version in inputs:
-            command += ['--source', version]
-        run('build-'+name, command)
+            command += ['--version' if 'translation_units' in config else '--source', version]
+        run('build-'+name, command, expected_failure)
+        if expected_failure and ((directory/(name+'.ko')).exists() or (directory/'functions.tsv').exists()):
+            raise AssertionError('refused source generation produced a loadable manifest')
         return directory
+
+    if config.get('build_refusals'):
+        first = json.loads(versions[0].read_text())['translation_units']
+        for name, inputs, reason in [('rt_missing_unit', first[:-1], 'incomplete native generation'),
+                                     ('rt_duplicate_unit', first+[first[0]], 'duplicate source definition')]:
+            manifest = w/(name+'.json')
+            manifest.write_text(json.dumps(dict(translation_units=inputs))+'\n')
+            compile_versions(name, [manifest], reason)
 
     initial = compile_versions('rt_linux_unit', versions[:2])
     files = ['--file', 'unit-workload='+str(w/'unit-workload'),

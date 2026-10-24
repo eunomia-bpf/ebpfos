@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from runtime.native_build import compiler_command, objtool_command
+from runtime.native_build import compiler_command, objtool_command, complete_entries
 
 
 class NativeSource(unittest.TestCase):
@@ -45,6 +45,44 @@ class NativeSource(unittest.TestCase):
         self.assertIn('@helper(', ir)
         self.assertNotIn('define dso_local i32 @helper', ir)
         self.assertIn('@version_0(', ir)
+
+    def test_multi_unit_calls_follow_the_selected_generation(self):
+        # The header edit reaches two separately compiled translation units.
+        # Different target defines and private constants stay in their units;
+        # a call to another selected root must not reach the old image body.
+        (self.root/'changed.h').write_text('static inline int local(int x){return x+3;}\n')
+        sources = [
+            '#include "changed.h"\nextern int helper(int); extern int unchanged(int); extern int shared; int entry(int x){return local(x)+helper(x)+unchanged(x)+shared;}\n',
+            '#include "changed.h"\nint helper(int x){return local(x)*FACTOR;}\n']
+        (self.root/'roots').write_text('entry\nhelper\n')
+        receipts, objects = [], []
+        for part, source in enumerate(sources):
+            base = self.root/str(part)
+            base.with_suffix('.c').write_text(source)
+            q = self.run_command('clang-18', '-O2', '-g', '-DFACTOR='+str(part+1), '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', base.with_suffix('.c'), '-o', base.with_suffix('.bc'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command(self.tool, 'prepare-part', base.with_suffix('.bc'), self.root/'roots', 'version', base.with_suffix('.prepared.bc'), base.with_suffix('.prepare.json'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command('opt-18', '-passes=default<O2>', base.with_suffix('.prepared.bc'), '-o', base.with_suffix('.optimized.bc'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command(self.tool, 'extract-part', base.with_suffix('.optimized.bc'), self.root/'roots', 'version', base.with_suffix('.extracted.bc'), base.with_suffix('.json'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            receipts.append(json.loads(base.with_suffix('.json').read_text()))
+            q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', base.with_suffix('.extracted.bc'), '-o', base.with_suffix('.final.bc'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command('clang-18', '-c', base.with_suffix('.final.bc'), '-o', base.with_suffix('.o'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            objects.append(base.with_suffix('.o'))
+        entries = complete_entries(receipts, ['entry','helper'])
+        self.assertEqual([r['target'] for r in entries], ['version_0','version_1'])
+        with self.assertRaisesRegex(ValueError, 'incomplete native generation'):
+            complete_entries(receipts[:1], ['entry','helper'])
+        with self.assertRaisesRegex(ValueError, 'duplicate source definition'):
+            complete_entries(receipts+receipts, ['entry','helper'])
+        (self.root/'main.c').write_text('int shared=5; int unchanged(int x){return x+15;} int helper(int x){return 1000;} int version_0(int); int version_1(int); int main(void){return version_0(2)!=37 || version_1(2)!=10;}\n')
+        q = self.run_command('clang-18', self.root/'main.c', *objects, '-o', self.root/'check')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode, 0)
 
     def test_private_mutable_storage_refused(self):
         q, _ = self.extract('static volatile int shared=7; int entry(int x){return x+shared;}')

@@ -1,0 +1,56 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 4-entry cut
+native_originals_relinked,4,functions,"intlog10, intlog2, lcm, lcm_not_zero; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,3,functions,"intlog10, intlog2, lcm source expressions; every containing entry rebuilt automatically"
+translation_units_per_generation,2,translation units,full lib/math/lcm.c and lib/math/int_log.c; separate saved compiler recipes
+native_build_refusals,2,refusals,omitted translation unit and duplicate translation unit; no module or manifest published
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,480,entries,direct JMP targets and exact original restorations
+behavior_cases,920,cases,independent arithmetic oracle covers all original entries and all generations
+benchmark_calls,96468992,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,363997.0,ns,4 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,133508.0,ns,same 4 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,275900.5,ns,same 4 Linux entries; alternating control order
+intlog10_call_p50_generation_0,4.6391448974609375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog10_call_p50_generation_1,4.338775634765625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog10_call_p50_generation_2,4.319244384765625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog10_call_p50_generation_3,4.396827697753906,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog10_call_p50_generation_4,4.377449035644531,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog10_call_p50_generation_5,4.345703125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog2_call_p50_generation_0,3.7094802856445312,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog2_call_p50_generation_1,3.7129898071289062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog2_call_p50_generation_2,3.7133712768554688,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog2_call_p50_generation_3,3.737945556640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog2_call_p50_generation_4,3.7168807983398438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog2_call_p50_generation_5,3.7154312133789062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_0,4.937156677246094,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_1,5.108360290527344,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_2,5.714988708496094,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_3,5.0824127197265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_4,5.231658935546875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_call_p50_generation_5,4.924560546875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_0,5.4142303466796875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_1,4.9377593994140625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_2,4.934791564941406,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_3,4.903587341308594,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_4,5.005821228027344,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+lcm_not_zero_call_p50_generation_5,4.9929962158203125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+intlog10_unmodified_native_reference,3.998260498046875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+intlog2_unmodified_native_reference,3.4075927734375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+lcm_unmodified_native_reference,4.7186431884765625,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+lcm_not_zero_unmodified_native_reference,4.999336242675781,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_large_fixture_transaction_functions,1024,functions,separate earlier 1024-entry fixture: native fixture; complete computed entry union
+prior_large_fixture_journal_switches,48,transactions,separate earlier 1024-entry fixture: all atomic; final original bytes restored
+prior_large_fixture_switch_p50,1290918.0,ns,"separate earlier 1024-entry fixture: kernel elapsed; stock batched text update, no extra stop_machine"
+prior_large_fixture_switch_max,1588518,ns,separate earlier 1024-entry fixture: observed sample maximum
+prior_large_fixture_call_p50_generation_0,11.995124816894531,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_1,13.418376922607422,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+prior_large_fixture_call_p50_generation_2,13.467493057250977,ns/call,separate earlier 1024-entry fixture: batch mean includes indirect fixture dispatch and code placement; no isolated entry-cost claim
+cumulative_computed_source_unit_originals,6,functions,union with earlier cmdline inline-only source unit; fixed denominator 20965; remaining image unmeasured
+focused_host_controls,32,controls,"compiled extraction, source units, native trust-mode and image support diagnostics; no skips"
+legacy_single_source_build,1,modules,old --source/--recipe interface compiles a two-entry LCM module; host diagnostic only
+prior_report_metrics_reproduced,55,metrics,27 LCM and 28 parser metric/value/unit triples unchanged
+protected_changed_function_admissions,0,functions,trusted native comparison; no verifier or source-effects containment claim

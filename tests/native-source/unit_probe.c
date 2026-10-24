@@ -5,6 +5,11 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/timekeeping.h>
+#ifdef RT_UNIT_LOGS
+#include <linux/int_log.h>
+static unsigned int (*volatile call_log2)(u32)=intlog2;
+static unsigned int (*volatile call_log10)(u32)=intlog10;
+#endif
 
 /* The source declares both functions const. Volatile pointers keep actual
  * calls in the measured loops instead of hoisting one pure call out of each. */
@@ -21,6 +26,10 @@ static int show(struct seq_file *file, void *unused)
   unsigned long a=inputs[i][0], b=inputs[i][1];
   seq_printf(file,"case,%lu,%lu,%lu,%lu\n",a,b,lcm(a,b),lcm_not_zero(a,b));
  }
+#ifdef RT_UNIT_LOGS
+ for (i=0;i<32;++i)
+  seq_printf(file,"log,%u,%u,%u\n",i,intlog2(1U<<i),intlog10(1U<<i));
+#endif
  for (sample=0;sample<16;++sample) {
   unsigned long sum=0;
   unsigned int call;
@@ -32,6 +41,16 @@ static int show(struct seq_file *file, void *unused)
   for (call=0;call<65536;++call) sum+=call_nonzero(6,8);
   elapsed=ktime_get_ns()-begin;
   seq_printf(file,"cost,lcm_not_zero,%u,65536,%llu,%lu\n",sample,elapsed,sum);
+#ifdef RT_UNIT_LOGS
+  sum=0;begin=ktime_get_ns();
+  for (call=0;call<65536;++call) sum+=call_log2(8);
+  elapsed=ktime_get_ns()-begin;
+  seq_printf(file,"cost,intlog2,%u,65536,%llu,%lu\n",sample,elapsed,sum);
+  sum=0;begin=ktime_get_ns();
+  for (call=0;call<65536;++call) sum+=call_log10(8);
+  elapsed=ktime_get_ns()-begin;
+  seq_printf(file,"cost,intlog10,%u,65536,%llu,%lu\n",sample,elapsed,sum);
+#endif
  }
  return 0;
 }

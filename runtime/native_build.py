@@ -62,21 +62,55 @@ def objtool_command(recipe, obj, build=None):
     return [*words, *([] if '--module' in words else ['--module']), obj]
 
 
+def version_sources(path):
+    """Each changed unit keeps its own saved compiler and objtool recipe."""
+    document = json.loads(path.read_text())
+    result = []
+    for unit in document['translation_units']:
+        result.append(tuple((path.parent/Path(unit[key])).resolve()
+                            for key in ['source', 'recipe']))
+    if not result:
+        raise ValueError('empty native source generation')
+    return result
+
+
+def complete_entries(receipts, roots):
+    """Refuse missing or repeated bodies before publishing a module manifest."""
+    entries = {}
+    for receipt in receipts:
+        for entry in receipt['entries']:
+            name = entry['source']
+            if name in entries:
+                raise ValueError('duplicate source definition: '+name)
+            entries[name] = entry
+    missing = sorted(set(roots)-entries.keys())
+    extra = sorted(entries.keys()-set(roots))
+    if missing or extra:
+        raise ValueError('incomplete native generation: '+json.dumps(dict(missing=missing, extra=extra)))
+    return [entries[name] for name in roots]
+
+
 def main(arguments=None):
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ['build', 'source-tree', 'recipe', 'extractor', 'out']:
+    for name in ['build', 'source-tree', 'extractor', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--recipe', type=Path, help='Saved Kbuild recipe for --source inputs')
     roots = p.add_mutually_exclusive_group(required=True)
     roots.add_argument('--roots', type=Path)
     roots.add_argument('--units', type=Path, help='Computed source link units; expand changed functions into all containing native entries')
     p.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
-    p.add_argument('--source', type=Path, action='append', required=True,
-                   help='One changed translation unit per version, in journal order')
+    versions = p.add_mutually_exclusive_group(required=True)
+    versions.add_argument('--source', type=Path, action='append',
+                          help='One changed translation unit per version, in journal order')
+    versions.add_argument('--version', type=Path, action='append',
+                          help='JSON translation_units list of source/recipe pairs per complete generation, in journal order')
     p.add_argument('--module', default='rt_source_versions')
     p.add_argument('--pahole', default='pahole')
     a = p.parse_args(arguments)
-    if not a.module.isidentifier() or len(a.source) < 1:
+    if not a.module.isidentifier():
         p.error('C module name and at least one source version required')
+    if bool(a.source) != bool(a.recipe):
+        p.error('--source requires --recipe; --version supplies its own recipes')
     if bool(a.units) != bool(a.functions):
         p.error('--units and --functions must be supplied together')
     plan = None
@@ -90,7 +124,6 @@ def main(arguments=None):
         a.roots = out/'unit-roots.txt'
         a.roots.write_text(''.join(name+'\n' for name in plan['symbols']))
     build = a.build.resolve(); source_tree = a.source_tree.resolve()
-    command = compiler_command(a.recipe.resolve())
     (out/(a.module+'.ko')).unlink(missing_ok=True)
     (out/'functions.tsv').unlink(missing_ok=True)
     def run(label, argv, cwd=build):
@@ -100,25 +133,39 @@ def main(arguments=None):
             raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
     objects = []
     receipts = []
-    for index, source in enumerate(a.source):
+    root_names = a.roots.read_text().split()
+    generations = ([[(source.resolve(), a.recipe.resolve())] for source in a.source]
+                   if a.source else [version_sources(path.resolve()) for path in a.version])
+    for index, inputs in enumerate(generations):
         prefix = a.module+'_v'+str(index+1)
-        frontend, prepared, optimized, extracted, final = [out/(prefix+suffix) for suffix in ['.source.bc', '.prepared.bc', '.optimized.bc', '.extracted.bc', '.bc']]
-        run(prefix+'-frontend', [*command, '-fno-lto', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', source.resolve(), '-o', frontend])
-        run(prefix+'-prepare', [a.extractor.resolve(), 'prepare', frontend, a.roots.resolve(), prefix, prepared, out/(prefix+'.prepare.json')])
-        run(prefix+'-optimize', ['opt-18', '-passes=default<O2>', prepared, '-o', optimized])
-        receipt = out/(prefix+'.json')
-        run(prefix+'-extract', [a.extractor.resolve(), 'extract', optimized, a.roots.resolve(), prefix, extracted, receipt])
-        run(prefix+'-prune', ['opt-18', '-passes=globaldce,strip-dead-prototypes', extracted, '-o', final])
-        # Reuse the saved configuration's objtool options for this module object.
-        obj = out/(prefix+'.o')
-        run(prefix+'-object', [*command, '-Wno-unused-command-line-argument', '-fno-lto', '-c', final, '-o', obj])
-        objtool = objtool_command(a.recipe.resolve(), obj, build)
-        if objtool:
-            run(prefix+'-objtool', objtool)
-        else:
-            (out/(prefix+'-objtool-deferred.json')).write_text(json.dumps(dict(
-                stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
-        objects.append(obj.name); receipts.append(json.loads(receipt.read_text()))
+        parts = []
+        for part, (source, recipe) in enumerate(inputs):
+            label = prefix+('_tu'+str(part+1) if a.version else '')
+            command = compiler_command(recipe)
+            frontend, prepared, optimized, extracted, final = [out/(label+suffix) for suffix in ['.source.bc', '.prepared.bc', '.optimized.bc', '.extracted.bc', '.bc']]
+            run(label+'-frontend', [*command, '-fno-lto', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', source, '-o', frontend])
+            operation = '-part' if a.version else ''
+            run(label+'-prepare', [a.extractor.resolve(), 'prepare'+operation, frontend, a.roots.resolve(), prefix, prepared, out/(label+'.prepare.json')])
+            run(label+'-optimize', ['opt-18', '-passes=default<O2>', prepared, '-o', optimized])
+            receipt = out/(label+'.json')
+            run(label+'-extract', [a.extractor.resolve(), 'extract'+operation, optimized, a.roots.resolve(), prefix, extracted, receipt])
+            run(label+'-prune', ['opt-18', '-passes=globaldce,strip-dead-prototypes', extracted, '-o', final])
+            # Keep each unit's target flags; cross-unit calls resolve at the
+            # ordinary module link, without cross-unit IPO or copied storage.
+            obj = out/(label+'.o')
+            run(label+'-object', [*command, '-Wno-unused-command-line-argument', '-fno-lto', '-c', final, '-o', obj])
+            objtool = objtool_command(recipe, obj, build)
+            if objtool:
+                run(label+'-objtool', objtool)
+            else:
+                (out/(label+'-objtool-deferred.json')).write_text(json.dumps(dict(
+                    stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
+            objects.append(obj.name)
+            parts.append(dict(json.loads(receipt.read_text()), source_file=str(source), recipe=str(recipe)))
+        merged = dict(parts[0] if len(parts) == 1 else {},
+                      entries=complete_entries(parts, root_names), trust='native module', translation_units=parts)
+        (out/(prefix+'.json')).write_text(json.dumps(merged, indent=2)+'\n')
+        receipts.append(merged)
     (out/'bootstrap.c').write_text('#include <linux/module.h>\nstatic int __init start(void){return 0;}\nstatic void __exit finish(void){}\nmodule_init(start);module_exit(finish);MODULE_LICENSE("GPL");\n')
     (out/'Makefile').write_text('obj-m += '+a.module+'.o\n'+a.module+'-y := '+' '.join(objects)+' bootstrap.o\n')
     # The objects were compiled above. Make must not silently rebuild them from

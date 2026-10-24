@@ -13,7 +13,7 @@
 #include <set>
 using namespace llvm;
 int main(int argc,char **argv) {
- if(argc!=7){errs()<<"native-version prepare|extract INPUT ROOTS PREFIX OUTPUT REPORT\n";return 2;}
+ if(argc!=7){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  auto fail=[](const Twine &message){errs()<<message<<"\n";return 1;};
@@ -21,12 +21,20 @@ int main(int argc,char **argv) {
  while(roots>>name)source.push_back(name);
  if(source.empty())return fail("empty native source unit");
  std::set<const GlobalValue *> selected;json::Array entries;
- bool prepare=StringRef(argv[1])=="prepare";
- if(!prepare&&StringRef(argv[1])!="extract")return fail("unknown native version operation");
+ StringRef operation(argv[1]);
+ bool partial=operation.ends_with("-part");
+ bool prepare=operation=="prepare"||operation=="prepare-part";
+ if(!prepare&&operation!="extract"&&operation!="extract-part")return fail("unknown native version operation");
  for(unsigned i=0;i<source.size();++i){
   std::string target=std::string(argv[4])+"_"+std::to_string(i);
   auto *function=module->getFunction(prepare?source[i]:target);
-  if(!function||function->isDeclaration())return fail("missing source definition: "+source[i]);
+  if(!function||function->isDeclaration()){
+   if(!partial)return fail("missing source definition: "+source[i]);
+   // Every translation unit uses the same root order and prefix. References
+   // to another selected unit bind to that generation, not the old image.
+   if(prepare&&function)function->setName(target);
+   continue;
+  }
   // External C roots retain the source calling convention through optimization.
   // A private image function may have an IPO-specialized ABI: do not guess it.
   if(function->hasLocalLinkage()||function->getCallingConv()!=CallingConv::C||function->isVarArg())

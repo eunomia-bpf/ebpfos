@@ -11,7 +11,7 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  parser.add_argument('--oracle',choices=['lcm','cmdline'],default='lcm')
+  parser.add_argument('--oracle',choices=['lcm','cmdline','math'],default='lcm')
   args=parser.parse_args(arguments[1:]);return linux_units_report(args.raw,args.csv,args.large_csv,args.task_csv,oracle=args.oracle)
  if arguments[:1]==['units']:
   parser=argparse.ArgumentParser(description='Check complete native source-unit transactions in KVM')
@@ -118,10 +118,11 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline']
+ assert oracle in ['lcm','cmdline','math']
  cmdline=oracle=='cmdline'
- source_names=['myisspace'] if cmdline else ['lcm']
- symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['lcm','lcm_not_zero']
+ math_units=oracle=='math'
+ source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
+ symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
   units=json.loads(gzip.decompress((root.parent/'units/units.json.gz').read_bytes()))
@@ -150,6 +151,13 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  generations=[0]+[int(r['to']) for r in operations if r['step'].startswith(('switch-','generation-'))]
  assert len(receipts)==len(generations) and all(not r.get('errno') for r in receipts)
  costs=defaultdict(list);cases=0;calls=0
+ def log_expected(shift,generation):
+  value=(shift<<24)+generation
+  return value,((value*646456993)>>31)+generation
+ def batch_expected(name,generation):
+  if cmdline:return cmdline_expected(2,generation)[name=='cmdline_find_option']
+  if name in ['intlog2','intlog10']:return log_expected(3,generation)[name=='intlog10']
+  return 24+generation
  for window,generation in enumerate(generations):
   observed=0
   for fields in csv.reader(io.StringIO(raw('workload'+str(window)+'.stdout'))):
@@ -160,13 +168,18 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='log':
+    assert math_units
+    shift,actual,decimal=map(int,fields[1:]);assert 0<=shift<32
+    assert (actual,decimal)==log_expected(shift,generation)
+    cases+=1
    else:
     assert fields[0]=='cost' and fields[1] in symbols
     sample,count,ns,total=map(int,fields[2:])
-    expected=cmdline_expected(2,generation)[fields[1]=='cmdline_find_option'] if cmdline else 24+generation
+    expected=batch_expected(fields[1],generation)
     assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
     costs[(fields[1],generation)].append(ns/count);observed+=1;calls+=count
-  assert observed==32
+  assert observed==(64 if math_units else 32)
  assert set(generations)=={0,1,2,3,4,5}
  native=root.parent/'native/native-source'
  def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
@@ -181,33 +194,45 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='log':
+   assert math_units
+   shift,actual,decimal=map(int,fields[1:]);assert 0<=shift<32
+   assert (actual,decimal)==log_expected(shift,0)
+   native_cases+=1
   else:
    assert fields[0]=='cost' and fields[1] in symbols
    sample,count,ns,total=map(int,fields[2:])
-   expected=cmdline_expected(2,0)[fields[1]=='cmdline_find_option'] if cmdline else 24
+   expected=batch_expected(fields[1],0)
    assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
    references[fields[1]].append(ns/count)
- assert native_cases==(11 if cmdline else 8) and all(len(references[name])==16 for name in symbols)
+ assert native_cases==(11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in symbols)
  rows=[]
  def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])
- add('canonical_image_functions',20965,'functions','fixed denominator; current test is a two-entry cut')
+ add('canonical_image_functions',20965,'functions','fixed denominator; current test is a '+str(len(symbols))+'-entry cut')
  add('native_originals_relinked',len(baseline),'functions',', '.join(symbols)+'; actual Linux source, not fixture entries')
  if cmdline:add('inline_only_functions_relinked',1,'functions','myisspace has no LLVM definition or native body; both containing parsers switch together')
  add('whole_image_relinkable','','functions','unmeasured outside this executed source unit')
- add('changed_source_functions',1,'functions',source_names[0]+' source expression; every containing entry rebuilt automatically')
+ add('changed_source_functions',len(source_names),'functions',', '.join(source_names)+' source expressions; every containing entry rebuilt automatically')
+ if math_units:add('translation_units_per_generation',2,'translation units','full lib/math/lcm.c and lib/math/int_log.c; separate saved compiler recipes')
+ if math_units:
+  for name,reason in [('rt_missing_unit','incomplete native generation'),('rt_duplicate_unit','duplicate source definition')]:
+   failure=gzip.decompress((root.parent/('build-'+name+'.log.gz')).read_bytes()).decode()
+   metadata,diagnostic=failure.split('\n',1)
+   assert json.loads(metadata)['rc']!=0 and reason in diagnostic
+  add('native_build_refusals',2,'refusals','omitted translation unit and duplicate translation unit; no module or manifest published')
  add('native_source_generations',5,'generations','source changes compiled by saved Kbuild recipe; trusted ordinary modules')
  add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
  add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
  add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
- add('behavior_cases',cases,'cases','independent '+('token' if cmdline else 'arithmetic')+' oracle covers both original entries and all generations')
+ add('behavior_cases',cases,'cases','independent '+('token' if cmdline else 'arithmetic')+' oracle covers all original entries and all generations')
  add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
  initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
- add('unit_switch_p50',statistics.median(initial),'ns','two original Linux entries; atomic source-unit publication and restoration')
+ add('unit_switch_p50',statistics.median(initial),'ns',str(len(symbols))+' original Linux entries; atomic source-unit publication and restoration')
  for mode in [0,1]:
   values=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step']=='scale-module' and int(r['extra_stop_machine'])==mode]
   assert len(values)==48
   label='with_extra_stop_machine' if mode else 'without_extra_stop_machine'
-  add('unit_switch_p50_'+label,statistics.median(values),'ns','same two Linux entries; alternating control order')
+  add('unit_switch_p50_'+label,statistics.median(values),'ns','same '+str(len(symbols))+' Linux entries; alternating control order')
  for (name,generation),values in sorted(costs.items()):
   add(name+'_call_p50_generation_'+str(generation),statistics.median(values),'ns/call','median native batch mean; probe indirect call and loop included; generation zero has reserved entry space')
  for name,values in sorted(references.items()):
