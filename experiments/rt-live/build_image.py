@@ -59,6 +59,7 @@ def main():
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
  p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
+ p.add_argument('--native-exports',type=Path,help='Public function or variable/owner requests for ordinary module exports')
  p.add_argument('--native-import-data',type=Path,help='File-scope integer/array imports as variable/owner function pairs')
  p.add_argument('--entry-units',type=Path,help='Computed source units; expand --entry-functions into every containing native entry before reservation')
  p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
@@ -81,12 +82,13 @@ def main():
   write(o/'entry-unit-request.json.gz',entry_plan)
   a.entry_functions=w/'entry-unit-functions'
   a.entry_functions.write_text(''.join(name+'\n' for name in entry_plan['symbols']))
- if a.native_import_data and not a.native_import_functions:
+ if (a.native_import_data or a.native_exports) and not a.native_import_functions:
   a.native_import_functions=w/'native-import-functions';a.native_import_functions.write_text('')
  if a.native_import_functions:
   names=set(a.entry_functions.read_text().split()) if a.entry_functions else set()
   names.update(a.native_import_functions.read_text().split())
   if a.native_import_data:names.update(row['owner'] for row in json.loads(a.native_import_data.read_text()))
+  if a.native_exports:names.update(row.get('function',row.get('owner')) for row in json.loads(a.native_exports.read_text()))
   a.entry_functions=w/'native-import-entry-functions'
   a.entry_functions.write_text(''.join(name+'\n' for name in sorted(names)))
  archive=a.archive.resolve() if a.archive else base/'vmlinux.a'
@@ -197,7 +199,7 @@ def main():
  if a.native_import_functions:
   from runtime.native_imports import prepare_sources
   import_manifest=prepare_sources(a.native_import_functions,entry_rows,base,source,w/'native-imports',o,
-      ROOT/'tools/componentizer/native_set/native_imports.cpp',run,data_imports=a.native_import_data)
+      ROOT/'tools/componentizer/native_set/native_imports.cpp',run,data_imports=a.native_import_data,public_exports=a.native_exports)
   imported={row['function']:row['alias'] for row in json.loads(import_manifest.read_text())['imports'] if 'function' in row}
   entry_rows=[dict(row,function=imported.get(row['function'],row['function'])) for row in entry_rows]
  # The linker regenerates these two objects using the selected declarations.

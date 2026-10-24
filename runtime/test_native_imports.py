@@ -1,0 +1,65 @@
+"""Native public exports use ordinary C declarations and original storage."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from runtime.native_imports import extra_symbols
+
+
+class PublicExports(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)
+        self.tool=os.environ.get('RT_NATIVE_IMPORT_GENERATOR')
+        if not self.tool:self.skipTest('set RT_NATIVE_IMPORT_GENERATOR to the native export tool')
+
+    def export(self,source,names,imports=''):
+        (self.root/'original.c').write_text(source)
+        subprocess.run(['clang-18','-g','-O2','-emit-llvm','-c',self.root/'original.c','-o',self.root/'source.bc'],check=True,capture_output=True)
+        (self.root/'imports').write_text(imports);(self.root/'exports').write_text(names)
+        return subprocess.run([self.tool,str(self.root/'source.bc'),str(self.root/'imports'),str(self.root/'original.c'),str(self.root/'wrapper.c'),str(self.root/'report.json'),str(self.root/'exports')],capture_output=True)
+
+    def test_public_function_and_array_share_original_storage(self):
+        q=self.export('int shared[2]={7,9};int entry(int x){return shared[0]+x;}','shared\nentry\n')
+        self.assertEqual(q.returncode,0,q.stderr)
+        report=json.loads((self.root/'report.json').read_text())
+        self.assertEqual(report,dict(imports=[],exports=[dict(symbol='shared',kind='data'),dict(symbol='entry',kind='function')]))
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('extern int shared[2];int entry(int);int main(void){if(entry(2)!=9)return 1;shared[0]=40;return entry(3)!=43;}')
+        q=subprocess.run(['clang-18','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
+
+    def test_private_definition_needs_alias(self):
+        q=self.export('static int shared=7;void set(int x){shared=x;}int entry(void){return shared;}','shared\n')
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)
+        self.assertFalse((self.root/'wrapper.c').exists())
+
+    def test_external_declaration_cannot_supply_storage(self):
+        q=self.export('extern int shared;int entry(void){return shared;}','shared\n')
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)
+
+    def test_duplicate_public_export_refuses(self):
+        q=self.export('int shared;int entry(void){return shared;}','shared\nshared\n')
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'duplicate or invalid',q.stderr)
+
+    def test_alias_and_direct_name_cannot_repeat(self):
+        q=self.export('int shared;int entry(void){return shared;}','shared\n',imports='shared\n')
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'duplicate or invalid',q.stderr)
+
+    def test_pointer_storage_remains_unsupported(self):
+        q=self.export('int *shared;int entry(void){return shared!=0;}','shared\n')
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)
+
+    def test_stock_symbol_file_includes_alias_and_public_names(self):
+        manifest=self.root/'manifest';manifest.write_text(json.dumps(dict(imports=[dict(variable='private',alias='public_alias')],exports=[dict(symbol='shared',kind='data'),dict(symbol='entry',kind='function')])))
+        symbols=self.root/'symbols';symbols.write_text('0 public_alias vmlinux EXPORT_SYMBOL_GPL\n0 shared vmlinux EXPORT_SYMBOL_GPL\n0 entry vmlinux EXPORT_SYMBOL_GPL\n0 unrelated vmlinux EXPORT_SYMBOL\n')
+        dest=self.root/'extra';extra_symbols(manifest,symbols,dest)
+        self.assertEqual(len(dest.read_text().splitlines()),3)
+        symbols.write_text('0 public_alias vmlinux EXPORT_SYMBOL_GPL\n')
+        with self.assertRaisesRegex(ValueError,'missing from stock modpost'):extra_symbols(manifest,symbols,dest)
+
+
+if __name__=='__main__':unittest.main()

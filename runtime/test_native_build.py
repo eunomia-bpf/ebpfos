@@ -220,6 +220,17 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
+    def test_unused_callback_parameter_keeps_its_original_register(self):
+        source='static int entry(int *value,void *unused){return *value;} int (*volatile callback)(int *,void *)=entry;'
+        native=self.native_reference(source)
+        q,ir=self.extract(source.replace('return *value;','return *value+1;'),native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+        (self.root/'main.c').write_text('int version_0(int *,void *);extern int(*volatile callback)(int *,void *);int main(void){int x=41;return callback(&x,(void *)1)!=41||version_0(&x,(void *)1)!=42;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
     def test_static_native_abi_requires_the_actual_reservation(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
         self.native_reference(source)

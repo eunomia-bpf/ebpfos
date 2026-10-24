@@ -74,3 +74,5 @@ Thirteen controls include the actual creator; 86 existing groups pass. All
 942 prepared bodies then audit with identical operands; the old projection
 remains unknown. Raw failures and final scope are compressed in
 `results/sc-greedy-input-maps-20261014/evidence.tar.gz`. No admission or KVM.
+
+The [October24 load-average unit/CSV](../../experiments/v-linking/load-average-unit-20261024/analysis.md) exposes the complementary case: optimization retains both physical callback registers but replaces the unused formal's debug value with poison. Exact source arity/types and an unreferenced physical argument permit that retained position; every consumed argument still requires its original debug binding. Dropped-argument and permutation refusals remain;87 host tests and21 ABI controls cover the change, and KVM switches the getter with both inlined callers across five generations.

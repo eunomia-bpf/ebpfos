@@ -68,6 +68,8 @@ def main(arguments=None):
         baseline_files,
         native_launch, 'native-source', memory_mib=2048,
         timeout_seconds=config.get('timeout_seconds',180))
+    baseline_status=gzip.decompress((out/'native/native-source/controller.rc.gz').read_bytes()).decode().strip()
+    if baseline_status!='0':raise RuntimeError('native baseline workload failed: '+baseline_status)
     translation_units = config.get('translation_units', [config])
     versions = []
     for value in config['values']:
@@ -83,7 +85,7 @@ def main(arguments=None):
                     raise ValueError('source edit must select one original expression')
                 original = original.replace(edit['before'], edit['after'].format(value=value), 1)
             target.write_text(original)
-            recipe = build/relative.with_name('.'+relative.stem+'.o.cmd')
+            recipe = build/Path(unit.get('recipe', str(relative.with_name('.'+relative.stem+'.o.cmd'))))
             inputs.append(dict(source=str(target), recipe=str(recipe)))
         manifest = directory/'version.json'
         manifest.write_text(json.dumps(dict(translation_units=inputs))+'\n')

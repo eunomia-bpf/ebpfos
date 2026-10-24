@@ -100,7 +100,11 @@ struct NativeEntryConvention {
         if (!isa<DbgInfoIntrinsic>(instruction) &&
             !(isa<AllocaInst>(instruction) && cast<AllocaInst>(instruction).isStaticAlloca())) break;
       }
-      if (!bound) return false;
+      // Optimization can replace the debug value of a retained, unused C
+      // formal with poison. Its register still occupies the source position,
+      // but the body cannot observe its value. Arity/types above remain exact;
+      // every argument consumed by the body still needs its original binding.
+      if (!bound && !argument.use_empty()) return false;
     }
     return true;
   }

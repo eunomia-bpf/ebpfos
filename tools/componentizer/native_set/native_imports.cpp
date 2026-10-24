@@ -16,7 +16,7 @@ static bool identifier(StringRef name) {
  return std::all_of(name.begin(),name.end(),[](unsigned char c){return std::isalnum(c)||c=='_';});
 }
 int main(int argc,char **argv) {
- if(argc!=6){errs()<<"native-imports SOURCE_IR FUNCTIONS ORIGINAL_C WRAPPER_C REPORT\n";return 2;}
+ if(argc!=6&&argc!=7){errs()<<"native-imports SOURCE_IR FUNCTIONS ORIGINAL_C WRAPPER_C REPORT [PUBLIC_EXPORTS]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
@@ -45,7 +45,26 @@ int main(int argc,char **argv) {
    " __attribute__((alias(\""+name+"\")));\nEXPORT_SYMBOL_GPL("+alias+");\n";
   entries.push_back(json::Object{{"function",name},{"alias",alias}});
  }
+ json::Array exports;
+ if(argc==7){
+  std::ifstream direct(argv[6]);if(!direct){errs()<<"native exports cannot be read\n";return 1;}
+  while(direct>>name){
+   if(!identifier(name)||!seen.insert(name).second){errs()<<"duplicate or invalid native export\n";return 1;}
+   auto *value=module->getNamedValue(name);auto *function=dyn_cast_or_null<Function>(value);
+   auto *global=dyn_cast_or_null<GlobalVariable>(value);
+   // Ordinary public C definitions need no alias or IR rewrite. Their users
+   // retain the declarations compiled from Linux's original headers, exactly
+   // as for an existing module export. Private definitions keep the alias path.
+   bool valid=value&&value->hasExternalLinkage()&&!value->isDeclaration();
+   if(function){auto *scope=function->getSubprogram();valid&=scope&&scope->getName()==name&&function->getCallingConv()==CallingConv::C;}
+   else if(global){auto *source=ebpfos::native_set::nativeDataSource(*global);valid&=source&&source->getName()==name&&bool(ebpfos::native_set::nativeDataStorage(*global));}
+   else valid=false;
+   if(!valid){errs()<<"native export needs its original public C definition: "<<name<<'\n';return 1;}
+   text+="EXPORT_SYMBOL_GPL("+name+");\n";
+   exports.push_back(json::Object{{"symbol",name},{"kind",function?"function":"data"}});
+  }
+ }
  if(seen.empty()){errs()<<"empty native imports\n";return 1;}
  std::error_code error;raw_fd_ostream output(argv[4],error);if(error)return 1;output<<text;output.close();
- raw_fd_ostream report(argv[5],error);if(error)return 1;report<<formatv("{0:2}\n",json::Value(json::Object{{"imports",std::move(entries)}}));
+ raw_fd_ostream report(argv[5],error);if(error)return 1;report<<formatv("{0:2}\n",json::Value(json::Object{{"imports",std::move(entries)},{"exports",std::move(exports)}}));
 }

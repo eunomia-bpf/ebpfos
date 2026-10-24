@@ -1,0 +1,52 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 3-entry cut
+native_originals_relinked,3,functions,"__x64_sys_sysinfo, get_avenrun, loadavg_proc_show; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,get_avenrun source expressions; every containing entry rebuilt automatically
+original_array_element_checks,552,elements,diagnostic updates restored inside stop_machine; eight boundary cases per journal window
+real_inline_caller_checks,368,calls,actual sysinfo and /proc/loadavg match stable original-array snapshots; both containing entries switch with getter
+translation_units_per_generation,3,translation units,getter from scheduler utility recipe plus original kernel/sys.c and fs/proc/loadavg.c
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,360,entries,direct JMP targets and exact original restorations
+behavior_cases,368,cases,independent load-average/shared-array and real syscall/proc callers oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,250315.5,ns,3 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,122437.5,ns,same 3 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,248711.0,ns,same 3 Linux entries; alternating control order
+get_avenrun_call_p50_generation_0,2.728485107421875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+get_avenrun_call_p50_generation_1,3.0315399169921875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+get_avenrun_call_p50_generation_2,3.0316085815429688,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+get_avenrun_call_p50_generation_3,3.0344314575195312,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+get_avenrun_call_p50_generation_4,3.0361862182617188,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+get_avenrun_call_p50_generation_5,3.0315322875976562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+get_avenrun_unmodified_native_reference,2.7290191650390625,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cumulative_source_unit_originals_executed,14,functions,previous eleven plus get_avenrun and both original inline owners; unchanged public providers excluded
+generation_internal_caller_bindings,10,callsites,"two rebuilt callers times five generations; each extracted IR calls its own generation getter, never the global get_avenrun entry"
+public_native_exports_added,2,symbols,nr_running and nr_threads use stock EXPORT_SYMBOL_GPL and original header declarations
+original_shared_array_imports,1,objects,original avenrun[3] via checked source alias; no module allocation
+source_generation_output_step,32,load units,changed source adds 32 times logical generation; real proc outputs distinguish all five generations
+host_tests_passed,87,tests,"native extraction, public exports, source units, archive, mode and image support controls"
+native_abi_controls_passed,21,controls,"argument permutations, missing/specialized formals, address escapes and calls retain existing refusals; host diagnostics"
+native_abi_host_state_pairs,16962,pairs,"complete host output/memory comparison across six arguments, pointers, aliasing and recursion; not KVM"
+prior_numeric_metrics_unchanged,338,metrics,"eight previous Linux-unit reports, two large fixture reports and two earlier lifetime reports"
+initial_source_provider_refusals,1,builds,si_swapinfo has no archive definition in this configuration; it is supplied by a header macro and needs no export
+initial_callback_abi_refusals,1,builds,retained unused void pointer has poison debug value; exact arity retained and no semantic uses
+initial_workload_parser_failures,1,KVM attempts,four sscanf conversions were incorrectly checked against five; baseline and first original window failed before any generation switch; raw retained
+exports_preserved,4447,symbols,all original stock exports retained
+exports_added,3,symbols,two ordinary public exports plus original-array alias
+protected_changed_function_admissions,0,functions,trusted native global comparison; no selected-process stock-proof/effect-containment/fault-rollback admission claim
+kernel_version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 24 07:56:30 UTC 2026",identity,actual KVM guest; configured Clang18.1.3 and LLD18.1.3
+kernel_revision,91f9296423e3dcafacfb03f3cb4b9347f45d45b0,identity,recorded landed kernel revision; no kernel changes in this step
+prior_large_fixture_transaction_functions,20965,functions,"separate earlier 20,965-entry module fixture: native fixture; one entry journal"
+prior_large_fixture_retirement_p50,90645195,ns,"separate earlier 20,965-entry module fixture: native ioctl elapsed when used; RCU and stack checks included"
+prior_large_fixture_entry_bytes_checked,607985,entries,"separate earlier 20,965-entry module fixture: independently decoded JMP or exact original bytes"
+prior_large_fixture_switch_p50_without_extra_stop_machine,22377930.0,ns,"separate earlier 20,965-entry module fixture: kernel elapsed; includes text patch CPU synchronization"
+prior_large_fixture_switch_p50_with_extra_stop_machine,27951632.0,ns,"separate earlier 20,965-entry module fixture: kernel elapsed; includes text patch CPU synchronization"
+prior_large_fixture_call_p50_generation_0,16.66402467654424,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_1,22.063196380127593,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_2,23.4811554413606,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_3,21.933650950989744,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_4,21.78189802945385,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
+prior_large_fixture_call_p50_generation_5,22.099650272776056,ns/call,"separate earlier 20,965-entry module fixture: amortized batch mean; indirect caller loop included"
