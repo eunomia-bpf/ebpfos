@@ -1,0 +1,23 @@
+{
+  "command": "python3 tools/rt.py scheduler-policy",
+  "policy": "selected tasks keep running on sched_yield; native scheduler preemption remains",
+  "effects_extension": {
+    "format": 1,
+    "closed_syscall_no_effects": true
+  },
+  "trust": "stock verified eBPF",
+  "rounds": 5,
+  "iterations": 400,
+  "work_operations_per_iteration": 4096,
+  "kernel": "10de02582",
+  "raw": "results/rt-scheduler-verified-20261024-01",
+  "scratch_cap_gib": 40,
+  "kernel_source": ".build/wk-link-image/source",
+  "kernel_build": ".build/wk-link-image/image",
+  "sdk": ".build/wk-link-image/source",
+  "table_entry_ir": "full configured kernel/sched/build_policy.c plus arch/x86/entry/syscall_64.o",
+  "image": "retained native-policy image10de02582 with completed syscall alias BTF",
+  "protected": false,
+  "backend": "verified",
+  "driver": "shared whole_kernel/batch_driver.cpp; LLVM18; entry_section=syscall"
+}

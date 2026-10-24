@@ -873,12 +873,15 @@ int main(int argc, char **argv) {
   StripDeadDebugInfoPass().run(*m, analyses);
   if(unsigned exits=component_link::materializeUnreachableExits(*m))
     errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
-  if (!NativeExportNames) wk::nameBtfFunctions(*m);
-  else for (Function &function : *m)
-    if (!function.isDeclaration() && !function.hasLocalLinkage())
-      // libbpf intentionally turns STV_HIDDEN subprograms into static BTF
-      // functions. Native exports require independent global verification.
+  wk::nameBtfFunctions(*m, NativeExportNames);
+  if (NativeExportNames) for (Function &function : *m)
+    if (!function.isDeclaration() && !function.hasLocalLinkage()) {
+      // Native exports need independently checked global BTF. Both hidden
+      // ELF visibility and a private source alias's debug scope can otherwise
+      // make libbpf/BTF describe an externally callable definition as static.
       function.setVisibility(GlobalValue::DefaultVisibility);
+      ebpfos::normalizeDebugLinkage(function);
+    }
   if (verifyModule(*m, &errs())) return 1;
   std::error_code ec; raw_fd_ostream out(Out, ec);
   if (ec) return 1;

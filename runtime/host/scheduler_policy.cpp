@@ -17,6 +17,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>
+#include <cstring>
+#include <vector>
 #include <fstream>
 #include <stdexcept>
 #include "../../experiments/rt-live/task_views_client.h"
@@ -42,7 +44,8 @@ static void phase(bpf_object *manager,int view,Shared *shared,unsigned round,con
 
 int main(int argc,char **argv){
  try{
-  require(argc==3,"rounds iterations required");unsigned rounds=atoi(argv[1]),iterations=atoi(argv[2]);pin(1);
+  require(argc==3||argc==4,"rounds iterations [native|verified] required");
+  bool verified=argc==4&&!strcmp(argv[3],"verified");require(argc==3||verified||!strcmp(argv[3],"native"),"backend");unsigned rounds=atoi(argv[1]),iterations=atoi(argv[2]);pin(1);
   auto *manager=bpf_object__open_file("/manager.o",nullptr);require(!libbpf_get_error(manager),"open manager");
   auto *control=bpf_object__find_program_by_name(manager,"task_control");require(control,"manager entry");bpf_program__set_flags(control,BPF_F_SLEEPABLE);require(!bpf_object__load(manager),"load manager");
   RtSourceCompatibility compatibility;
@@ -57,20 +60,44 @@ int main(int argc,char **argv){
   check("internal_function",candidate,extension,RtSourceCompatibility::Domain::Function,false);
   check("global_write",bad,extension,RtSourceCompatibility::Domain::ClosedSyscall,false);
   check("declared_empty_syscall",candidate,extension,RtSourceCompatibility::Domain::ClosedSyscall,true);
-  auto *native=btf__load_vmlinux_btf();require(!libbpf_get_error(native),"native BTF");int descriptor=-1;
-  auto *types=rt_module_btf_open("rt_yield_policy",native,&descriptor);require(types,"module BTF");
+  auto *native=btf__load_vmlinux_btf();require(native&&!libbpf_get_error(native),"native BTF");
   std::ifstream manifest("/functions.tsv");std::string source,target,other;require(bool(manifest>>source>>target>>other)&&source=="__x64_sys_sched_yield","one syscall source");
   std::string extra;require(!(manifest>>extra),"one changed function required");
-  int original=btf__find_by_name_kind(native,source.c_str(),BTF_KIND_FUNC),replacement=btf__find_by_name_kind(types,target.c_str(),BTF_KIND_FUNC);
-  require(original>0&&replacement>0,"native source/export types");
-  rt_task_request request{};request.operation=9;request.count=1;request.generation=1;request.descriptor=descriptor;request.native_sources[0]={unsigned(original),unsigned(replacement)};
-  int provider=rt_task_view_request(manager,&request);require(provider>=0,"native provider");request={};request.operation=8;request.generation=1;request.descriptor=provider;
-  int view=rt_task_view_request(manager,&request);require(view>=0,"actual syscall-table import");close(provider);close(descriptor);btf__free(types);btf__free(native);
-  compatibility.published({{"__x64_sys_sched_yield",candidate,extension}});
-  auto receipt=ebpfos::effects::closedSyscallNoEffects(old,candidate,extension);receipt["kernel_slot_validated"]=true;
+  int original=btf__find_by_name_kind(native,source.c_str(),BTF_KIND_FUNC);require(original>0,"native source type");
+  int view=-1;unsigned program_id=0;llvm::json::Object proof;
+  if(verified){
+   std::vector<char> log(16<<20);LIBBPF_OPTS(bpf_object_open_opts,options,.kernel_log_buf=log.data(),.kernel_log_size=log.size(),.kernel_log_level=1);
+   auto *object=bpf_object__open_file("/policy.o",&options);require(object&&!libbpf_get_error(object),"open compiled policy");
+   auto *program=bpf_object__find_program_by_name(object,other.c_str());require(program,"compiled load entry");
+   bpf_program__set_flags(program,BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT);
+   bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
+   int error=bpf_object__load(object);std::ofstream("/output/verifier.log")<<log.data();require(!error,"stock policy admission");
+   bpf_prog_info info{};unsigned length=sizeof(info);require(!bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&length),"loaded policy info");
+   require(info.type==BPF_PROG_TYPE_SYSCALL,"actual syscall verifier context");program_id=info.id;
+   auto *actual=btf__load_from_kernel_by_id(info.btf_id);require(actual&&!libbpf_get_error(actual),"loaded policy BTF");
+   unsigned bytes=0;auto *data=btf__raw_data(actual,&bytes);std::ofstream("/output/policy.btf",std::ios::binary).write(static_cast<const char *>(data),bytes);
+   int compiled=btf__find_by_name_kind(actual,target.c_str(),BTF_KIND_FUNC);require(compiled>0,"loaded policy export");
+   require(btf_vlen(btf__type_by_id(actual,compiled))==BTF_FUNC_GLOBAL,"independent global proof");
+   rt_task_request request{};request.operation=4;request.count=1;request.generation=1;
+   request.sources[0]={unsigned(bpf_program__fd(program)),unsigned(original),unsigned(compiled)};
+   view=rt_task_view_request(manager,&request);
+   if(view<0)fprintf(stderr,"verified syscall binding errno=%d\n",view);
+   require(view>=0,"actual verified syscall-table binding");
+   proof=llvm::json::Object{{"program_id",program_id},{"program_type",info.type},{"verified_insns",info.verified_insns},{"xlated_bytes",info.xlated_prog_len},{"jited_bytes",info.jited_prog_len},{"global_export",true},{"revocable_binding",true}};
+   btf__free(actual);bpf_object__close(object);
+   int held=bpf_prog_get_fd_by_id(program_id);require(held>=0,"view retains verified code after loader closes");close(held);
+  }else{
+   int descriptor=-1;auto *types=rt_module_btf_open("rt_yield_policy",native,&descriptor);require(types,"module BTF");
+   int replacement=btf__find_by_name_kind(types,target.c_str(),BTF_KIND_FUNC);require(replacement>0,"native export type");
+   rt_task_request request{};request.operation=9;request.count=1;request.generation=1;request.descriptor=descriptor;request.native_sources[0]={unsigned(original),unsigned(replacement)};
+   int provider=rt_task_view_request(manager,&request);require(provider>=0,"native provider");request={};request.operation=8;request.generation=1;request.descriptor=provider;
+   view=rt_task_view_request(manager,&request);require(view>=0,"actual syscall-table import");close(provider);close(descriptor);btf__free(types);
+   errno=0;int removal=syscall(SYS_delete_module,"rt_yield_policy",O_NONBLOCK);require(removal<0&&errno==EWOULDBLOCK,"module lease while view open");
+  }
+  btf__free(native);compatibility.published({{"__x64_sys_sched_yield",candidate,extension}});
+  auto receipt=ebpfos::effects::closedSyscallNoEffects(old,candidate,extension);receipt["kernel_slot_validated"]=true;receipt["replacement_verified"]=verified;receipt["proof"]=std::move(proof);
   std::ofstream("/output/effects.json")<<llvm::formatv("{0}",llvm::json::Value(std::move(receipt))).str();
   printf("binding,0,one_changed_syscall,0,0,0,0,0,0,0,1\n");fflush(stdout);
-  errno=0;int removal=syscall(SYS_delete_module,"rt_yield_policy",O_NONBLOCK);require(removal<0&&errno==EWOULDBLOCK,"module lease while view open");
   void *memory=mmap(nullptr,sizeof(Shared),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);require(memory!=MAP_FAILED,"shared workload counters");auto *shared=new(memory) Shared;
   pid_t peer=fork();require(peer>=0,"fork peer");
   if(!peer){pin(0);close(view);uint64_t value=23,count=0;__atomic_store_n(&shared->ready,1,__ATOMIC_RELEASE);
@@ -89,8 +116,12 @@ int main(int argc,char **argv){
   __atomic_store_n(&shared->stop,1,__ATOMIC_RELEASE);require(waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"global peer");
   printf("peer,0,global,0,0,0,0,%llu,0,0,0\n",(unsigned long long)shared->blocks);munmap(shared,sizeof(Shared));
   close(view);int error=-1;unsigned attempts=0;deadline=now()+5000000000ULL;
-  do{++attempts;errno=0;error=syscall(SYS_delete_module,"rt_yield_policy",O_NONBLOCK);if(!error)break;require(errno==EWOULDBLOCK,"module retirement errno");usleep(25000);}while(now()<deadline);
-  printf("retirement,0,module,0,0,0,0,0,0,%d,%u\n",error,attempts);fflush(stdout);require(!error,"module retired after views/tasks drain");
+  do{++attempts;errno=0;
+   if(verified){int held=bpf_prog_get_fd_by_id(program_id);if(held<0){require(errno==ENOENT,"program retirement errno");error=0;break;}close(held);}
+   else{error=syscall(SYS_delete_module,"rt_yield_policy",O_NONBLOCK);if(!error)break;require(errno==EWOULDBLOCK,"module retirement errno");}
+   usleep(25000);
+  }while(now()<deadline);
+  printf("retirement,0,%s,0,0,0,0,0,0,%d,%u\n",verified?"program":"module",error,attempts);fflush(stdout);require(!error,"code retired after views/tasks drain");
   bpf_object__close(manager);return 0;
  }catch(const std::exception &error){fprintf(stderr,"%s\n",error.what());return 1;}
 }

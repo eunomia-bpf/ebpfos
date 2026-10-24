@@ -12,12 +12,12 @@ inline std::string btfFunctionName(llvm::StringRef symbol) {
   }
   return name;
 }
-inline bool nameBtfFunctions(llvm::Module &module) {
+inline bool nameBtfFunctions(llvm::Module &module, bool nativeExports = false) {
   bool changed = false;
   for (llvm::Function &function : module) {
     auto *scope = function.getSubprogram();
-    if (function.isDeclaration() || !scope) continue;
-    std::string name = btfFunctionName(function.getName());
+    if (function.isDeclaration() || !scope || (nativeExports && function.hasLocalLinkage())) continue;
+    std::string name = nativeExports ? function.getName().str() : btfFunctionName(function.getName());
     if (scope->getName() == name && scope->getLinkageName() == name) continue;
     auto *revised = llvm::DISubprogram::getDistinct(module.getContext(),
         scope->getScope(), name, name, scope->getFile(), scope->getLine(),

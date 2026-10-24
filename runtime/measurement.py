@@ -735,8 +735,8 @@ def report_file_source_trials(raw,out):
  return dict(application_faults=faults,same_file_recoveries=faults,global_peer_jobs=peers,verified_callback_views=16,native_control_calls=native['native_calls'],scheduler_publications=0)
 
 
-def report_scheduler_policy(raw,out):
- run=raw/'run2';guest=run/'scheduler-policy'
+def report_scheduler_policy(raw,out,*,run_name='run2',verified=False,extras=True,return_rows=False):
+ run=raw/run_name;guest=run/'scheduler-policy'
  def read(path):return gzip.decompress(path.read_bytes()).decode()
  assert read(guest/'controller.rc.gz').strip()=='0'
  assert read(guest/'clock-before.gz').strip()==read(guest/'clock-after.gz').strip()=='tsc'
@@ -744,6 +744,7 @@ def report_scheduler_policy(raw,out):
  receipt=json.loads(read(guest/'effects.json.gz'))
  assert receipt['allowed'] and receipt['extension_used'] and receipt['kernel_slot_validated']
  assert receipt['original_effects_complete'] is False and receipt['unresolved_old']
+ assert receipt.get('replacement_verified',False)==verified
  original=json.loads(read(run/'original.json.gz'));candidate=json.loads(read(run/'policy.json.gz'))
  assert original['complete'] is False and candidate['complete']
  assert candidate['definitions']['$entry']['effect_free_integer_entry']
@@ -773,22 +774,54 @@ def report_scheduler_policy(raw,out):
  add('control','','successful_yields',sum(int(r['iterations']) for r in phases),'calls','all return zero; equal fixed-work checksum')
  add('control','','source_refusals',3,'cases','undeclared replacement; ordinary function boundary; global write')
  add('control','','original_effects_complete',0,'boolean','unknown original effects retained; explicit declared closed-syscall removal only')
- add('control','','native_fault_rollback_shown',0,'boolean','trusted native module; explicit restoration measured')
- add('control','','protected_admission_shown',0,'boolean','no verifier safety or termination claim for this native policy')
- add('control','','module_retired',1,'module','held while view is live; unload after task/view retirement')
- for name,path in [('alias_controls',raw/'alias-controls/results.csv'),('closed_syscall_controls',raw/'closed-controls/results.csv')]:
-  controls=list(csv.DictReader(io.StringIO(path.read_text())));add('host','',''+name,len(controls),'cases','host diagnostic; no KVM admission credit')
- controls=rows(raw/'contract-controls.csv.gz');assert len(controls)==97
- add('host','','existing_compatibility_controls',len(controls),'cases','default comparison and host preflight regression')
- types=json.loads(read(raw/'image/table-entry-types.json.gz'))
- retained=[r for r in types['rows'] if r['function']=='__x64_sys_sched_yield' and r['status']=='retained']
- assert len(retained)==1 and retained[0]['table']=='sys_call_table' and retained[0]['index']==24
- add('metadata','','target_table_type_completed',1,'function','actual ELF table slot24; source C ABI; old BTF type/string prefixes preserved')
+ if verified:
+  proof=receipt['proof'];assert proof['global_export'] and proof['revocable_binding'] and proof['verified_insns']>0 and proof['jited_bytes']>0
+  assert 'is safe for any args that match its prototype' in read(guest/'verifier.log.gz')
+  assert retired[0]['phase']=='program'
+  for metric in ['program_id','program_type','verified_insns','xlated_bytes','jited_bytes']:add('proof','',metric,proof[metric],'count' if metric not in ['xlated_bytes','jited_bytes'] else 'bytes','actual stock-admitted program; loaded global BTF; native callable contract')
+  add('control','','program_retired',1,'program','loader closes before work; view retains code; ID disappears after tasks/views drain')
+  add('control','','guard_fault_rollback_shown',0,'boolean','effect-free body needs no inserted checks; explicit restoration measured')
+  add('control','','protected_admission_shown',0,'boolean','stock proof covers changed body; general compiler-guard fault rollback remains open')
+ else:
+  add('control','','native_fault_rollback_shown',0,'boolean','trusted native module; explicit restoration measured')
+  add('control','','protected_admission_shown',0,'boolean','no verifier safety or termination claim for this native policy')
+  add('control','','module_retired',1,'module','held while view is live; unload after task/view retirement')
+ if extras:
+  for name,path in [('alias_controls',raw/'alias-controls/results.csv'),('closed_syscall_controls',raw/'closed-controls/results.csv')]:
+   controls=list(csv.DictReader(io.StringIO(path.read_text())));add('host','',''+name,len(controls),'cases','host diagnostic; no KVM admission credit')
+  controls=rows(raw/'contract-controls.csv.gz');assert len(controls)==97
+  add('host','','existing_compatibility_controls',len(controls),'cases','default comparison and host preflight regression')
+  types=json.loads(read(raw/'image/table-entry-types.json.gz'))
+  retained=[r for r in types['rows'] if r['function']=='__x64_sys_sched_yield' and r['status']=='retained']
+  assert len(retained)==1 and retained[0]['table']=='sys_call_table' and retained[0]['index']==24
+  add('metadata','','target_table_type_completed',1,'function','actual ELF table slot24; source C ABI; old BTF type/string prefixes preserved')
+ summary=dict(rounds=5,phases=len(phases),median_paired_speedup=statistics.median(ratios),original_effects_complete=False,trust='stock verified eBPF' if verified else 'native module',protected=False)
+ if return_rows:return summary,output
  out.mkdir(parents=True,exist_ok=True);table(out,'results',output)
- return dict(rounds=5,phases=len(phases),median_paired_speedup=statistics.median(ratios),original_effects_complete=False,trust='native module',protected=False)
+ return summary
+
+def report_verified_scheduler_policy(raw,out):
+ output=[];summaries={}
+ for arm,run_name,verified in [('verified','admitted',True),('native','native',False)]:
+  summary,extracted=report_scheduler_policy(raw,out,run_name=run_name,verified=verified,extras=False,return_rows=True)
+  summaries[arm]=summary;output.extend(dict(arm=arm,**row) for row in extracted)
+ for name,run_name,reason in [('private-scope','run','independent global proof'),('alias-name','run2','actual verified syscall-table binding')]:
+  directory=raw/run_name/'scheduler-policy'
+  assert gzip.decompress((directory/'controller.rc.gz').read_bytes()).strip()==b'1'
+  assert reason in gzip.decompress((directory/'policy.err.gz').read_bytes()).decode()
+  data=rows(directory/'policy.csv.gz');assert not any(r['kind'] in ['binding','phase'] for r in data)
+  output.append(dict(arm='refusal',kind='control',round='',phase=name,metric='kernel_publications',value=0,unit='bindings',scope='loaded candidate refused before selection; raw diagnostic retained'))
+ controls=list(csv.DictReader((raw/'export-final/results.csv').open()));assert len(controls)==4
+ assert all(r['private_callee_preserved']=='1' and r['bytecode_unchanged']=='1' for r in controls)
+ output.append(dict(arm='host',kind='control',round='',phase='',metric='export_scope_and_code_controls',value=len(controls),unit='cases',scope='public alias/hidden export/private root/Linux syscall; private callees preserved; identical bytecode'))
+ out.mkdir(parents=True,exist_ok=True);table(out,'results',output)
+ return summaries
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy'],default='named');a=p.parse_args()
+ if a.kind=='verified-scheduler-policy':
+  if len(a.raw)!=1:p.error('verified-scheduler-policy requires one paired native/verified run')
+  print(json.dumps(report_verified_scheduler_policy(a.raw[0],a.out)));return
  if a.kind=='scheduler-policy':
   if len(a.raw)!=1:p.error('scheduler-policy requires one source/guest/control run')
   print(json.dumps(report_scheduler_policy(a.raw[0],a.out)));return
