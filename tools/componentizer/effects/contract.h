@@ -185,6 +185,39 @@ inline bool guardedUpdate(const llvm::json::Value &old,const llvm::json::Value &
   return true;
 }
 
+// A real syscall entry has no incoming kernel lock/RCU/reference transfer:
+// its caller is user mode. An explicitly declared replacement with no memory
+// accesses or calls can remove all original effects at that boundary. This
+// does not resolve the original effects, and is invalid for internal/object
+// functions (for example a release function that owes its caller an unlock).
+// The task importer must still validate the actual syscall-table slot.
+inline llvm::json::Object closedSyscallNoEffects(const llvm::json::Value &old,
+ const llvm::json::Value &candidate,const llvm::json::Value &extension) {
+ using namespace llvm;
+ auto refuse=[](StringRef reason){return json::Object{{"allowed",false},{"reason",reason},{"differences",json::Array{}}};};
+ auto *e=extension.getAsObject(),*a=old.getAsObject(),*b=candidate.getAsObject();
+ if(!e || e->size()!=2 || e->getInteger("format")!=1 ||
+    e->getBoolean("closed_syscall_no_effects")!=true)return refuse("invalid_closed_syscall_extension");
+ if(!a || !b || a->getInteger("format")!=1 || b->getInteger("format")!=1 ||
+    a->getString("comparison")!="shared-state" || b->getString("comparison")!="shared-state" ||
+    a->getString("function")!="$entry" || b->getString("function")!="$entry")return refuse("unsupported_effect_format");
+ if(b->getBoolean("complete")!=true)return refuse("unresolved_source_effects");
+ for(StringRef key:{"target","data_layout","primitive_contracts"})
+  if(!a->get(key) || !b->get(key) || *a->get(key)!=*b->get(key))return refuse("source_interface_differs");
+ auto *ad=a->getObject("definitions"),*bd=b->getObject("definitions");
+ auto *af=ad?ad->getObject("$entry"):nullptr,*bf=bd?bd->getObject("$entry"):nullptr;
+ if(!af || !bf || bd->size()!=1 || bf->getBoolean("effect_free_integer_entry")!=true)
+  return refuse("replacement_has_shared_effects");
+ auto *blocks=bf->getArray("blocks");
+ if(!blocks || !blocks->empty())return refuse("replacement_has_shared_effects");
+ for(StringRef key:{"signature","ir_signature","calling_convention"})
+  if(!af->get(key) || !bf->get(key) || *af->get(key)!=*bf->get(key))return refuse("source_interface_differs");
+ return json::Object{{"allowed",true},{"reason","declared_closed_syscall_effect_removal"},
+  {"differences",json::Array{}},{"extension_used",true},
+  {"original_effects_complete",a->getBoolean("complete").value_or(false)},
+  {"unresolved_old",a->get("unresolved")?*a->get("unresolved"):json::Value(json::Array{})}};
+}
+
 // Ordinary store values may narrow; a guard may skip a complete ordinary
 // update as above. Object identities, layouts, read dependencies, calls,
 // atomics and protocol order remain exact. This is no algorithm, memory

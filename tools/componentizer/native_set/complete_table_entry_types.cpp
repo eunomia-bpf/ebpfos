@@ -15,6 +15,8 @@
 #include <set>
 #include <stdexcept>
 #include <iostream>
+#include "native_alias.h"
+#include "../component_link/unused_native_tail.h"
 using namespace llvm;
 using namespace llvm::object;
 static unsigned peel(const btf *b,unsigned id){
@@ -36,7 +38,7 @@ static std::string callable(const btf *b,unsigned proto,Function *f){
   if(!physical(b,btf_params(p)[i].type,a.getType()))return "physical_argument";
   // A table's declared pointer type is sufficient only when the original body
   // cannot inspect it. Used pointer arguments need a source/nominal proof.
-  if(a.getType()->isPointerTy()&&!a.use_empty())return "used_pointer_requires_source_type";
+  if(a.getType()->isPointerTy()&&!component_link::unusedNativeArgument(a))return "used_pointer_requires_source_type";
   for(auto k:{Attribute::StructRet,Attribute::ByVal,Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
    if(a.hasAttribute(k))return "hidden_argument_ABI";
  }
@@ -79,8 +81,11 @@ int main(int argc,char **argv)try{
   auto offset=table->second.address-table->second.section.getAddress();
   if(offset>data->size()||array->getNumElements()>(data->size()-offset)/8)throw std::runtime_error("table extent mismatch");
   ++tables;
-  for(unsigned i=0;i<array->getNumElements();++i){auto *entry=g.getInitializer()->getAggregateElement(i);auto *f=entry?dyn_cast<Function>(entry->stripPointerCasts()):nullptr;if(!f)continue;++entries;
-   std::string name=f->getName().str();if(btf__find_by_name_kind(b,name.c_str(),BTF_KIND_FUNC)>0){++existing;continue;}
+  for(unsigned i=0;i<array->getNumElements();++i){auto *entry=g.getInitializer()->getAggregateElement(i);auto *value=entry?dyn_cast<GlobalValue>(entry->stripPointerCasts()):nullptr;
+   auto *f=dyn_cast_or_null<Function>(value);
+   if(auto *alias=dyn_cast_or_null<GlobalAlias>(value))f=ebpfos::native_set::nativeAliasTarget(*alias);
+   if(!f)continue;++entries;
+   std::string name=value->getName().str();if(btf__find_by_name_kind(b,name.c_str(),BTF_KIND_FUNC)>0){++existing;continue;}
    std::string refusal;auto symbol=symbols.find(name);
    if(symbol==symbols.end())refusal="missing_live_symbol";
    else if(support::endian::read64le(data->data()+offset+8*i)!=symbol->second.address)refusal="live_table_target_differs";

@@ -17,6 +17,7 @@
 class RtSourceCompatibility {
  std::map<std::string,std::vector<llvm::json::Value>> resident;
 public:
+ enum class Domain { Function, ClosedSyscall };
  struct Member {std::string function;llvm::json::Value effects;llvm::json::Value extensions=nullptr;};
  static llvm::json::Value read(const std::string &path){
   std::ifstream input(path);if(!input)throw std::runtime_error("open source effects: "+path);
@@ -30,7 +31,7 @@ public:
    object->getString("comparison")=="shared-state" && object->getString("function")=="$entry";
  }
  void baseline(Member member){resident[member.function].push_back(std::move(member.effects));}
- int check(const std::vector<Member> &members,std::string &reason,unsigned &compared)const{
+ int check(const std::vector<Member> &members,std::string &reason,unsigned &compared,Domain domain=Domain::Function)const{
   compared=0;std::set<std::string> functions;bool narrowed=false,extended=false;
   if(members.empty()){reason="empty_batch";return -EINVAL;}
   for(auto &member:members){
@@ -40,8 +41,12 @@ public:
    if(!complete(member.effects)){reason="unresolved_source_effects";return -EOPNOTSUPP;}
    for(auto &old:found->second){
     ++compared;
-    if(!complete(old)){reason="unresolved_running_source";return -EOPNOTSUPP;}
-    auto comparison=ebpfos::effects::compare(old,member.effects,member.extensions);
+    bool removal=false;
+    if(auto *extension=member.extensions.getAsObject())removal=extension->getBoolean("closed_syscall_no_effects").value_or(false);
+    if(!(removal && domain==Domain::ClosedSyscall) && !complete(old)){reason="unresolved_running_source";return -EOPNOTSUPP;}
+    auto comparison=removal && domain==Domain::ClosedSyscall ?
+      ebpfos::effects::closedSyscallNoEffects(old,member.effects,member.extensions) :
+      ebpfos::effects::compare(old,member.effects,member.extensions);
     if(!comparison.getBoolean("allowed").value_or(false)){
      reason=comparison.getString("reason").value_or("source_effects_differ").str();return -EPROTOTYPE;
     }

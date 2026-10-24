@@ -18,6 +18,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
+#include "../native_set/native_alias.h"
 #include <map>
 #include <set>
 #include "../idioms/source_stored_integer_bounds.h"
@@ -1001,6 +1002,7 @@ int main(int argc, char **argv) {
   }
   if(Root.empty()){errs()<<"--function or --inventory is required\n";return 2;}
   auto *function = module->getFunction(Root);
+  if(!function)function=ebpfos::native_set::materializeNativeAlias(*module,Root);
   if (!function || function->isDeclaration()) { errs() << "source definition unavailable\n"; return 2; }
   Reader reader(*module);
   std::error_code error;

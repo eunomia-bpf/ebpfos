@@ -1,0 +1,21 @@
+{
+  "command": "python3 tools/rt.py scheduler-policy",
+  "policy": "selected tasks keep running on sched_yield; native scheduler preemption remains",
+  "effects_extension": {
+    "format": 1,
+    "closed_syscall_no_effects": true
+  },
+  "trust": "native module",
+  "rounds": 5,
+  "iterations": 400,
+  "work_operations_per_iteration": 4096,
+  "kernel": "10de02582",
+  "raw": "results/rt-scheduler-policy-20261024-01",
+  "scratch_cap_gib": 40,
+  "kernel_source": ".build/wk-link-image/source",
+  "kernel_build": ".build/wk-link-image/image",
+  "sdk": ".build/wk-link-image/source",
+  "table_entry_ir": "full configured kernel/sched/build_policy.c plus arch/x86/entry/syscall_64.o",
+  "image": "tools/rt.py image --kernel-revision 10de02582 --table-entry-ir ...",
+  "protected": false
+}

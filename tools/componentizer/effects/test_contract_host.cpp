@@ -14,6 +14,7 @@ int main() {
     for(auto &version:*resident)checker.published({{"entry",version}});
   auto *extension=input->get("extensions");
   std::string reason;unsigned compared=0;
-  int error=checker.check({{"entry",*input->get("new"),extension ? *extension : llvm::json::Value(nullptr)}},reason,compared);
+  int error=checker.check({{"entry",*input->get("new"),extension ? *extension : llvm::json::Value(nullptr)}},reason,compared,
+    input->getBoolean("closed_syscall").value_or(false)?RtSourceCompatibility::Domain::ClosedSyscall:RtSourceCompatibility::Domain::Function);
   llvm::outs()<<llvm::json::Value(llvm::json::Object{{"allowed",!error},{"errno",error},{"reason",reason},{"compared",compared}})<<'\n';
 }

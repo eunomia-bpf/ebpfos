@@ -62,6 +62,7 @@ def main():
  p.add_argument('--entry-report',type=Path,help='Native entry reader report; reserve every missing patch site, including secondary obligations')
  p.add_argument('--import-image',type=Path,help='Current native image providing the existing checked callees')
  p.add_argument('--image-output',type=Path,help='Fresh destination for the linked image; permits resuming native objects while retaining the current image')
+ p.add_argument('--table-entry-ir',type=Path,help='Source IR for missing callable types at real homogeneous function-pointer tables')
  p.add_argument('--support-unit',action='append',default=[],help='Additional landed L1 C unit,without .c; reuse its saved recipe or the configured native-set recipe')
  p.add_argument('--native-object',type=Path,action='append',default=[],help='Trusted native version object, linked by Linux alongside the retained image')
  p.add_argument('--kernel-revision',help='Rebuild a recorded committed kernel revision; defaults to HEAD')
@@ -220,7 +221,24 @@ def main():
  args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',link_archive,'--initcall-archive',order_archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]
  for replacement in replacements:args+=['--replacement',replacement]
  for extra in extras:args+=['--extra-object',extra]
- run('relink',args,cwd=ROOT)
+ # Resume the metadata-only stage from its already linked, retained ELF.
+ retained=o/'relink.log.gz'
+ previous=json.loads(gzip.decompress(retained.read_bytes()).split(b'\n',1)[0]) if a.resume and a.table_entry_ir and retained.exists() else {}
+ if previous.get('rc')!=0 or previous.get('argv')!=list(map(str,args)) or not (image_output/'vmlinux').is_file():
+  run('relink',args,cwd=ROOT)
+ if a.table_entry_ir:
+  # Complete types against this exact linked ELF, then retain both its machine
+  # aggregate and old BTF records when rebuilding the image metadata.
+  completer=w/'complete-table-types'
+  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','object'],text=True))
+  run('table-types-tool',['clang++-18',helper/'complete_table_entry_types.cpp',*flags,'-std=c++17','-fexceptions','-O2','-I'+str(source/'tools/lib'),base/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-o',completer])
+  completed=w/'table-entry-types.btf';report=w/'table-entry-types.json'
+  run('table-types',[completer,a.table_entry_ir.resolve(),image_output/'vmlinux',completed,report])
+  (o/'table-entry-types.json.gz').write_bytes(gzip.compress(report.read_bytes()))
+  (o/'table-entry-types.btf.gz').write_bytes(gzip.compress(completed.read_bytes()))
+  final_output=w/'table-image'
+  run('table-relink',['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--machine-object',image_output/'vmlinux.o','--native-set',native,'--typed-globals','--btf-source',completed,'--output',final_output,'--raw',o/'table-image'])
+  image_output=final_output
  image=image_output/'arch/x86/boot/bzImage'
  (o/'ready.json.gz').write_bytes(gzip.compress(json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode()))
  (o/'build_image.py.gz').write_bytes(gzip.compress(script_source))

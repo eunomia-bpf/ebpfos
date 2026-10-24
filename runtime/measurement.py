@@ -735,8 +735,63 @@ def report_file_source_trials(raw,out):
  return dict(application_faults=faults,same_file_recoveries=faults,global_peer_jobs=peers,verified_callback_views=16,native_control_calls=native['native_calls'],scheduler_publications=0)
 
 
+def report_scheduler_policy(raw,out):
+ run=raw/'run2';guest=run/'scheduler-policy'
+ def read(path):return gzip.decompress(path.read_bytes()).decode()
+ assert read(guest/'controller.rc.gz').strip()=='0'
+ assert read(guest/'clock-before.gz').strip()==read(guest/'clock-after.gz').strip()=='tsc'
+ assert not re.search(r'BUG:|Kernel panic|Oops:|WARNING:',read(guest/'kernel.log.gz'))
+ receipt=json.loads(read(guest/'effects.json.gz'))
+ assert receipt['allowed'] and receipt['extension_used'] and receipt['kernel_slot_validated']
+ assert receipt['original_effects_complete'] is False and receipt['unresolved_old']
+ original=json.loads(read(run/'original.json.gz'));candidate=json.loads(read(run/'policy.json.gz'))
+ assert original['complete'] is False and candidate['complete']
+ assert candidate['definitions']['$entry']['effect_free_integer_entry']
+ assert not candidate['definitions']['$entry']['blocks']
+ assert json.loads(read(run/'declaration.json.gz'))==dict(format=1,closed_syscall_no_effects=True)
+ data=rows(guest/'policy.csv.gz');preflight={r['phase']:int(r['result']) for r in data if r['kind']=='preflight'}
+ assert set(preflight)=={'undeclared','internal_function','global_write','declared_empty_syscall'}
+ assert preflight['declared_empty_syscall']==0 and all(preflight[n]<0 for n in preflight if n!='declared_empty_syscall')
+ bindings=[r for r in data if r['kind']=='binding'];assert len(bindings)==1 and bindings[0]['iterations']=='1'
+ retired=[r for r in data if r['kind']=='retirement'];assert len(retired)==1 and retired[0]['result']=='0'
+ phases=[r for r in data if r['kind']=='phase'];assert len(phases)==15
+ assert len({r['checksum'] for r in phases})==1
+ assert all(r['result']=='0' and r['iterations']=='400' and int(r['elapsed_ns'])>0 for r in phases)
+ grouped={name:sorted([r for r in phases if r['phase']==name],key=lambda r:int(r['round'])) for name in ['native','private','restored']}
+ assert all([int(r['round']) for r in group]==list(range(5)) for group in grouped.values())
+ output=[]
+ def add(kind,phase,metric,value,unit,scope,round=''):
+  output.append(dict(kind=kind,round=round,phase=phase,metric=metric,value=value,unit=unit,scope=scope))
+ for row in phases:
+  for metric,unit in [('elapsed_ns','ns'),('select_ns','ns'),('voluntary','switches'),('involuntary','switches'),('peer_blocks','blocks')]:
+   add('sample',row['phase'],metric,row[metric],unit,'same worker; fixed 400 yields and 1638400 loop iterations',row['round'])
+ for phase,group in grouped.items():
+  for metric,unit in [('elapsed_ns','ns'),('select_ns','ns'),('voluntary','switches'),('involuntary','switches'),('peer_blocks','blocks')]:
+   add('median',phase,metric,statistics.median(int(r[metric]) for r in group),unit,'five rounds; scheduling policy tradeoff')
+ ratios=[min(int(n['elapsed_ns']),int(r['elapsed_ns']))/int(p['elapsed_ns']) for n,p,r in zip(grouped['native'],grouped['private'],grouped['restored'])]
+ add('summary','private','median_paired_speedup',statistics.median(ratios),'ratio','faster native/restored time divided by private time; not linking overhead')
+ add('control','','successful_yields',sum(int(r['iterations']) for r in phases),'calls','all return zero; equal fixed-work checksum')
+ add('control','','source_refusals',3,'cases','undeclared replacement; ordinary function boundary; global write')
+ add('control','','original_effects_complete',0,'boolean','unknown original effects retained; explicit declared closed-syscall removal only')
+ add('control','','native_fault_rollback_shown',0,'boolean','trusted native module; explicit restoration measured')
+ add('control','','protected_admission_shown',0,'boolean','no verifier safety or termination claim for this native policy')
+ add('control','','module_retired',1,'module','held while view is live; unload after task/view retirement')
+ for name,path in [('alias_controls',raw/'alias-controls/results.csv'),('closed_syscall_controls',raw/'closed-controls/results.csv')]:
+  controls=list(csv.DictReader(io.StringIO(path.read_text())));add('host','',''+name,len(controls),'cases','host diagnostic; no KVM admission credit')
+ controls=rows(raw/'contract-controls.csv.gz');assert len(controls)==97
+ add('host','','existing_compatibility_controls',len(controls),'cases','default comparison and host preflight regression')
+ types=json.loads(read(raw/'image/table-entry-types.json.gz'))
+ retained=[r for r in types['rows'] if r['function']=='__x64_sys_sched_yield' and r['status']=='retained']
+ assert len(retained)==1 and retained[0]['table']=='sys_call_table' and retained[0]['index']==24
+ add('metadata','','target_table_type_completed',1,'function','actual ELF table slot24; source C ABI; old BTF type/string prefixes preserved')
+ out.mkdir(parents=True,exist_ok=True);table(out,'results',output)
+ return dict(rounds=5,phases=len(phases),median_paired_speedup=statistics.median(ratios),original_effects_complete=False,trust='native module',protected=False)
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy'],default='named');a=p.parse_args()
+ if a.kind=='scheduler-policy':
+  if len(a.raw)!=1:p.error('scheduler-policy requires one source/guest/control run')
+  print(json.dumps(report_scheduler_policy(a.raw[0],a.out)));return
  if a.kind=='file-source-trials':
   if len(a.raw)!=1:p.error('file-source-trials requires the paired kernel runs and native control')
   print(json.dumps(report_file_source_trials(a.raw[0],a.out)));return

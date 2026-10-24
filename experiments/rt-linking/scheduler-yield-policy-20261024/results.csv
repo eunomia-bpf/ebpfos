@@ -1,0 +1,102 @@
+kind,round,phase,metric,value,unit,scope
+sample,0,native,elapsed_ns,836268904,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,native,select_ns,13300,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,native,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,native,involuntary,210,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,native,peer_blocks,90303,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,private,elapsed_ns,7960026,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,private,select_ns,17571,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,private,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,private,involuntary,1,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,private,peer_blocks,442,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,restored,elapsed_ns,843657360,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,restored,select_ns,2930,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,restored,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,restored,involuntary,209,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,0,restored,peer_blocks,82525,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,private,elapsed_ns,7963087,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,private,select_ns,24621,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,private,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,private,involuntary,1,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,private,peer_blocks,417,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,restored,elapsed_ns,843067477,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,restored,select_ns,3340,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,restored,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,restored,involuntary,211,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,restored,peer_blocks,86418,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,native,elapsed_ns,839577754,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,native,select_ns,15840,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,native,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,native,involuntary,208,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,1,native,peer_blocks,81395,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,native,elapsed_ns,844008437,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,native,select_ns,278946,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,native,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,native,involuntary,212,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,native,peer_blocks,90192,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,private,elapsed_ns,3846101,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,private,select_ns,14500,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,private,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,private,involuntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,private,peer_blocks,0,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,restored,elapsed_ns,846847996,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,restored,select_ns,3450,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,restored,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,restored,involuntary,211,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,2,restored,peer_blocks,88421,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,private,elapsed_ns,7671520,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,private,select_ns,345308,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,private,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,private,involuntary,1,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,private,peer_blocks,436,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,restored,elapsed_ns,843459635,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,restored,select_ns,2901,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,restored,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,restored,involuntary,212,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,restored,peer_blocks,93768,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,native,elapsed_ns,843961256,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,native,select_ns,16370,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,native,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,native,involuntary,211,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,3,native,peer_blocks,93842,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,native,elapsed_ns,839957222,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,native,select_ns,18960,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,native,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,native,involuntary,210,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,native,peer_blocks,93120,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,private,elapsed_ns,3537764,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,private,select_ns,18751,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,private,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,private,involuntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,private,peer_blocks,0,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,restored,elapsed_ns,843996967,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,restored,select_ns,2780,ns,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,restored,voluntary,0,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,restored,involuntary,210,switches,same worker; fixed 400 yields and 1638400 loop iterations
+sample,4,restored,peer_blocks,91301,blocks,same worker; fixed 400 yields and 1638400 loop iterations
+median,,native,elapsed_ns,839957222,ns,five rounds; scheduling policy tradeoff
+median,,native,select_ns,16370,ns,five rounds; scheduling policy tradeoff
+median,,native,voluntary,0,switches,five rounds; scheduling policy tradeoff
+median,,native,involuntary,210,switches,five rounds; scheduling policy tradeoff
+median,,native,peer_blocks,90303,blocks,five rounds; scheduling policy tradeoff
+median,,private,elapsed_ns,7671520,ns,five rounds; scheduling policy tradeoff
+median,,private,select_ns,18751,ns,five rounds; scheduling policy tradeoff
+median,,private,voluntary,0,switches,five rounds; scheduling policy tradeoff
+median,,private,involuntary,1,switches,five rounds; scheduling policy tradeoff
+median,,private,peer_blocks,417,blocks,five rounds; scheduling policy tradeoff
+median,,restored,elapsed_ns,843657360,ns,five rounds; scheduling policy tradeoff
+median,,restored,select_ns,2930,ns,five rounds; scheduling policy tradeoff
+median,,restored,voluntary,0,switches,five rounds; scheduling policy tradeoff
+median,,restored,involuntary,211,switches,five rounds; scheduling policy tradeoff
+median,,restored,peer_blocks,88421,blocks,five rounds; scheduling policy tradeoff
+summary,,private,median_paired_speedup,109.9468729795399,ratio,faster native/restored time divided by private time; not linking overhead
+control,,,successful_yields,6000,calls,all return zero; equal fixed-work checksum
+control,,,source_refusals,3,cases,undeclared replacement; ordinary function boundary; global write
+control,,,original_effects_complete,0,boolean,unknown original effects retained; explicit declared closed-syscall removal only
+control,,,native_fault_rollback_shown,0,boolean,trusted native module; explicit restoration measured
+control,,,protected_admission_shown,0,boolean,no verifier safety or termination claim for this native policy
+control,,,module_retired,1,module,held while view is live; unload after task/view retirement
+host,,,alias_controls,7,cases,host diagnostic; no KVM admission credit
+host,,,closed_syscall_controls,20,cases,host diagnostic; no KVM admission credit
+host,,,existing_compatibility_controls,97,cases,default comparison and host preflight regression
+metadata,,,target_table_type_completed,1,function,actual ELF table slot24; source C ABI; old BTF type/string prefixes preserved
