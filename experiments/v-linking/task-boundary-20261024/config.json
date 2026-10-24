@@ -1,0 +1,24 @@
+{
+  "driver": "python3 tools/rt.py check-task-transition",
+  "raw": "results/v-task-transition-20261024",
+  "final_run": "check-priced",
+  "kernel_candidate": "40a182760c92d8c52154d708e4c7981bdde4775d",
+  "unit": [
+    "__x64_sys_sched_get_priority_min",
+    "__x64_sys_sched_get_priority_max"
+  ],
+  "values": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "diagnostic_extensions": [
+    "one sleeping helper with an entered flag",
+    "task-local fault revocation"
+  ],
+  "scope": "two-entry task views; direct stock admission; no original Linux source-effect containment claim",
+  "regression": "regression",
+  "scratch": "/var/tmp/v-task-transition-20261024",
+  "scratch_cap_gb": 40
+}

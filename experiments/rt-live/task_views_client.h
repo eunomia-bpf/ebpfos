@@ -6,7 +6,8 @@
 #include <errno.h>
 #include "task_views.h"
 /* Cold transport. Serialize requests to one manager, or use one manager per
- * task. The kernel selects only the calling task; fork inherits its lease. */
+ * task. Self-selection is immediate; pidfd requests publish at the target's
+ * next return to user mode. Fork inherits only the active view's lease. */
 /* A bootstrap helper may transfer these descriptors to a requester without
  * retaining its loader address space there. Requests still select the caller. */
 static inline int rt_task_view_request_fds(int map, int program,
@@ -39,6 +40,19 @@ static inline int rt_task_view_select(struct bpf_object *manager,int descriptor)
 {
  struct rt_task_request request={};
  request.operation=2;request.descriptor=descriptor;
+ return rt_task_view_request(manager,&request);
+}
+static inline int rt_task_view_queue(struct bpf_object *manager,int pidfd,int expected,int next)
+{
+ struct rt_task_request request={};
+ request.operation=5;request.pidfd=pidfd;
+ request.expected_descriptor=expected;request.descriptor=next;
+ return rt_task_view_request(manager,&request);
+}
+static inline int rt_task_view_pending(struct bpf_object *manager,int pidfd,int cancel)
+{
+ struct rt_task_request request={};
+ request.operation=cancel?7:6;request.pidfd=pidfd;
  return rt_task_view_request(manager,&request);
 }
 #endif

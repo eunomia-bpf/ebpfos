@@ -11,5 +11,6 @@ struct rt_task_request {
  __u64 generation;
  __u32 operation, count, update_count;
  __s32 descriptor, result;
+ __s32 pidfd, expected_descriptor;
 };
 #endif

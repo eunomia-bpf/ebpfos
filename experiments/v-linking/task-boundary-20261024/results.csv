@@ -1,0 +1,42 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator
+whole_image_relinkable,,functions,not established by this focused syscall-unit check
+source_unit_originals_previously_exercised,2,functions,separate Linux lcm source-unit report
+task_unit_syscall_entries,2,entries,sched_get_priority_min and max; diagnostic directly verified bodies
+task_unit_generations,4,generations,four immutable two-entry views; one nested sleeping old function
+task_boundary_publications,5,operations,held-frame change; two later generations; predecessor rollback; native restore
+held_call_elapsed,1525940703,ns,native helper sleeps 1500ms inside old nested verified function
+request_after_old_call_begin,2052822,ns,request issued while old nested function is still on stack
+fault_overrides_pending_change,1,operations,unprivileged old body revokes; pending new view cannot reinstate changed code
+pending_task_exit,1,operations,SIGKILL while blocked drops the only pending lease; incoming version never runs
+retired_program_ids,5,programs,four generations plus fault graph disappear after descriptors close and RCU/stack retirement
+old_helper_unloads,1,modules,ordinary delete_module succeeds after old-frame retention
+control_assertions,183,checks,actual stock loads; stale/invalid/duplicate/cancel; results; exited target; leases
+queue_release_observe_0,11930,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_1,6941,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_2,6140,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_3,6260,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+call_median_native_before,111.49127999999999,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_before,2000000,calls,actual measured syscall batches
+call_median_selected,51.847665000000006,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_selected,2000000,calls,actual measured syscall batches
+call_median_native_after,51.0386,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_after,2000000,calls,actual measured syscall batches
+call_median_native_final,112.661315,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_final,2000000,calls,actual measured syscall batches
+call_median_separate_native,51.468180000000004,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_separate_native,2000000,calls,actual measured syscall batches
+host_controls,57,controls,56/57 passed in host-controls05; previously skipped real ORC control passed in objtool-controls
+source_effect_admission,0,guarantees,directly verified diagnostic bodies; source-effect containment and compiler guard integration remain separate
+native_task_views,0,versions,remote syscall-view check uses verified bodies; native module journals are measured separately
+RT_regression_selected_revocable_calls,1500001,calls,same final image; existing RT task-revocation driver: successful changed calls plus one fault; no invocation policy on success
+RT_regression_unselected_native_calls,100000000,calls,same final image; existing RT task-revocation driver: separate RT process overlaps changed execution and fault interval
+RT_regression_benchmark_calls,109000000,calls,same final image; existing RT task-revocation driver: all actual batch calls; excludes four fault/refusal calls
+RT_regression_automatic_task_revocations,1,operations,same final image; existing RT task-revocation driver: unprivileged child returns ERANGE; next syscall uses native original without a control request
+RT_regression_retired_program_ids,2,programs,same final image; existing RT task-revocation driver: controller FDs close while faulted child retains a frame; IDs disappear after return and grace/stack audit
+prior_transaction_functions,1024,functions,experiments/v-linking/native-units-20261024/results.csv: native fixture; complete computed entry union
+prior_journal_switches,48,transactions,experiments/v-linking/native-units-20261024/results.csv: all atomic; final original bytes restored
+prior_switch_p50,1290918.0,ns,"experiments/v-linking/native-units-20261024/results.csv: kernel elapsed; stock batched text update, no extra stop_machine"
+prior_native_originals_relinked,2,functions,"experiments/v-linking/linux-inline-unit-20261024/results.csv: lcm and lcm_not_zero; actual Linux source, not fixture entries"
+prior_unit_switch_p50_without_extra_stop_machine,529111.0,ns,experiments/v-linking/linux-inline-unit-20261024/results.csv: same two Linux entries; alternating control order
+prior_unit_switch_p50_with_extra_stop_machine,2054899.5,ns,experiments/v-linking/linux-inline-unit-20261024/results.csv: same two Linux entries; alternating control order

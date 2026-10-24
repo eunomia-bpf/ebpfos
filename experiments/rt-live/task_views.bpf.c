@@ -10,6 +10,9 @@ struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
 extern int bpf_ebpfos_task_view_open(const struct rt_function_view_source *sources,
  __u32 sources__sz, __u64 generation) __ksym;
 extern int bpf_ebpfos_task_view_select(int descriptor) __ksym;
+extern int bpf_ebpfos_task_view_request(int pidfd,int expected,int next) __ksym;
+extern int bpf_ebpfos_task_view_pending(int pidfd) __ksym;
+extern int bpf_ebpfos_task_view_cancel(int pidfd) __ksym;
 extern int bpf_ebpfos_task_view_open_revocable(const struct rt_function_view_source *sources,
  __u32 sources__sz, __u64 generation) __ksym;
 struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
@@ -95,6 +98,9 @@ SEC("syscall") int task_control(void *context)
   r->count=c.count;
   r->result=bpf_ebpfos_task_view_open(r->sources,c.count*sizeof(r->sources[0]),r->generation);
  }
+ else if(r->operation==5)r->result=bpf_ebpfos_task_view_request(r->pidfd,r->expected_descriptor,r->descriptor);
+ else if(r->operation==6)r->result=bpf_ebpfos_task_view_pending(r->pidfd);
+ else if(r->operation==7)r->result=bpf_ebpfos_task_view_cancel(r->pidfd);
  else r->result=-22;
  return 0;
 }

@@ -109,6 +109,7 @@ entry. `results/proto-acpi-argument-20261013-02/publication.json.gz` records bot
 attempts. Put replacement index files on the repository filesystem, inspect
 HEAD after a post-commit failure, and repair the index rather than creating
 a duplicate commit or resetting other lanes' staging.
+The October24 V task-boundary step repeats this failure with node-local `/var/tmp` scratch after update-ref succeeds. Its repair writes the prepared index bytes into the owned `.git/modules/kernel/index.lock`, then renames that lock on the same filesystem; the tested commit and concurrent scheduler edits are preserved (`results/v-task-transition-20261024/publication-repair.json`).
 
 ## What happened
 
