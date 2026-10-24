@@ -1,0 +1,39 @@
+check,value,unit,evidence
+fileattr_fill_xflags,emitted,original_C_prepared_for_named_admission,results/rt-file-attribute-source-batches-20261021-01/functions.json.gz
+fileattr_fill_flags,emitted,original_C_prepared_for_named_admission,results/rt-file-attribute-source-batches-20261021-01/functions.json.gz
+fileattr_to_file_attr,native,no native archive definition,results/rt-file-attribute-source-batches-20261021-01/functions.json.gz
+shmem_fileattr_get,native,no native archive definition,results/rt-file-attribute-source-batches-20261021-01/functions.json.gz
+copy_fsxattr_to_user,native,libbpf: failed to find BTF for extern '_copy_to_user' [26] section: -2,results/rt-file-attribute-source-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/commands.jsonl.gz
+attribute_ioctl_cases,64,per_execution;23_checks;requested_flag_combinations;ENOTTY_from_disabled_backend;read_only_and_inaccessible_user_buffers;setter_EFAULT;duplicate_fds;unlinked_open_file_bytes;translated_fields_not_exposed,results/rt-file-attribute-source-batches-20261021-01/guest-current/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_compiled_entry_calls;translator_execution_precedes_backend_refusal;no_field_value_readback,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,observed_compiled_entry_calls;translator_execution_precedes_backend_refusal;no_field_value_readback,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+fileattr_fill_flags_actual_calls,256,observed_compiled_entry_calls;translator_execution_precedes_backend_refusal;no_field_value_readback,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+fileattr_fill_xflags_actual_calls,128,observed_compiled_entry_calls;translator_execution_precedes_backend_refusal;no_field_value_readback,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts.csv.gz
+command_4_fileattr_fill_flags,128,actual_console_entries,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_4_fileattr_fill_xflags,64,actual_console_entries,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_9_fileattr_fill_flags,128,actual_console_entries,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+command_9_fileattr_fill_xflags,64,actual_console_entries,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-file-attribute-source-batches-20261021-01/guest-current/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-attribute-source-batches-20261021-01/guest-current/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/version.gz
+fileattr_fill_flags_named_verifier,50,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/candidate7.verifier.gz
+fileattr_fill_xflags_named_verifier,46,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-file-attribute-source-batches-20261021-01/guest-current/compiled/session-0/candidate5.verifier.gz
+fileattr_fill_xflags_source_verifier,46,processed_instructions;original_configured_C;admitted,results/rt-file-attribute-source-batches-20261021-01/pipeline/verified.json.gz
+fileattr_fill_flags_source_verifier,50,processed_instructions;original_configured_C;admitted,results/rt-file-attribute-source-batches-20261021-01/pipeline/verified.json.gz
+fileattr_to_file_attr_source_stop,0,not_admitted;missing_source_entry_or_unresolved_user_copy,results/rt-file-attribute-source-batches-20261021-01/pipeline/verified.json.gz
+shmem_fileattr_get_source_stop,0,not_admitted;missing_source_entry_or_unresolved_user_copy,results/rt-file-attribute-source-batches-20261021-01/pipeline/verified.json.gz
+copy_fsxattr_to_user_source_stop,0,not_admitted;missing_source_entry_or_unresolved_user_copy,results/rt-file-attribute-source-batches-20261021-01/pipeline/verified.json.gz
+source_verification_boot,1,all_recorded_verification_guests,results/rt-file-attribute-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+tmpfs_attribute_backend,0,build_configuration_disabled;ioctl_backend_refusals_match_guest_observation,results/rt-file-attribute-source-batches-20261021-01/tmpfs-attribute-config.json.gz
+new_published_exports,2,two_original_C_translators;resident_UID_bindings_preserved,results/rt-file-attribute-source-batches-20261021-01/functions.json.gz
+all_recorded_kvm_boots,3,all_verification_guests_plus_separate_native_compiled_pair,results/rt-file-attribute-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
