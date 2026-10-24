@@ -8,6 +8,8 @@ LLVM maintains PHIs and the iterator cleanup runs once. A switch counterexample,
 33 source controls and six sequential-loop controls pass. These eleven outcomes
 are host compilation recovery; their new KVM admissions remain pending.
 
+The [switch-exit follow-up](../../experiments/p-asm-files/switch-loop-exits-20261023/analysis.md) extends the same dominating-exit rule to switch terminators. Preserve every source successor and exit PHI; use an original exit with values available at the latch for the source-proved exhaustion edge. Repeated switch edges still need one cleanup per predecessor/destination pair. The paired KVM relink gains three bodies and two complete closures; CPU-frequency execution matches 4,096 native inputs, while ACPI execution remains refused on the execution image at its existing typed-global stack-pointer store.
+
 Adding a bounded iterator's exhaustion path changes the source control-flow graph. Every exit value must still have the correct incoming value on every predecessor, including cleanup blocks created by LLVM's loop transformations.
 
 ## What happened

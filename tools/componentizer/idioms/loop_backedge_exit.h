@@ -33,19 +33,23 @@ inline std::optional<LoopBackedgeExit> loopBackedgeExit(
   if(edge->getSuccessor(0)!=loop.getHeader())return std::nullopt;
   SmallVector<BasicBlock *,8> exits;loop.getExitingBlocks(exits);
   for(BasicBlock *from:exits) {
-    auto *test=dyn_cast<BranchInst>(from->getTerminator());
-    if(!test || !test->isConditional() || !dominance.dominates(from,latch))continue;
-    bool inside=loop.contains(test->getSuccessor(0));
-    if(inside==loop.contains(test->getSuccessor(1)))continue;
-    auto *outside=test->getSuccessor(inside?1:0);
-    bool available=true;LoopBackedgeExit result{edge,from,outside,{}};
-    for(PHINode &phi:outside->phis()) {
-      Value *incoming=phi.getIncomingValueForBlock(from);
-      result.values.emplace_back(&phi,incoming);
-      if(auto *value=dyn_cast<Instruction>(incoming))
-        available&=dominance.dominates(value,edge);
+    auto *test=from->getTerminator();
+    if((!isa<BranchInst>(test) && !isa<SwitchInst>(test)) ||
+        !dominance.dominates(from,latch))continue;
+    // A switch has the same source exit obligation as a conditional branch.
+    // Retain its original destinations and conditions. Only the redundant,
+    // source-proved exhaustion edge uses an available original exit value.
+    for(BasicBlock *outside:successors(from)) {
+      if(loop.contains(outside))continue;
+      bool available=true;LoopBackedgeExit result{edge,from,outside,{}};
+      for(PHINode &phi:outside->phis()) {
+        Value *incoming=phi.getIncomingValueForBlock(from);
+        result.values.emplace_back(&phi,incoming);
+        if(auto *value=dyn_cast<Instruction>(incoming))
+          available&=dominance.dominates(value,edge);
+      }
+      if(available)return result;
     }
-    if(available)return result;
   }
   return std::nullopt;
 }
