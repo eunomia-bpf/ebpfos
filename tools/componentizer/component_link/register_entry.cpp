@@ -11,6 +11,7 @@
 #include "unused_native_tail.h"
 #include "native_entry_registers.h"
 #include "native_entry_abi.h"
+#include "private_packet_identity.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/IRBuilder.h>
@@ -24,6 +25,7 @@
 #include <llvm/Transforms/Utils/Cloning.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Transforms/Scalar/SROA.h>
+#include <llvm/Transforms/Scalar/SimplifyCFG.h>
 #include <llvm/Transforms/InstCombine/InstCombine.h>
 #include <llvm/Passes/PassBuilder.h>
 #include <fstream>
@@ -91,6 +93,7 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
   }
  }
  if(!packed)return "already_registers";
+ bool definedSource=component_link::definedNativeBody(source);
  PacketImport plan;if(!component_link::compiled_import::packetLayout(source,count,plan))return "packet_descriptor";
  if(!source.getArg(plan.registers.size())->hasAttribute(Attribute::ReadOnly)||
     !source.getArg(plan.registers.size())->hasAttribute(Attribute::NoCapture))return "mutable_or_captured_packet";
@@ -287,21 +290,28 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  // Their original checks/effects are copied by LLVM, not replaced by a name
  // heuristic. Calls on actual kernel objects retain their checked boundary.
  SmallPtrSet<Function *,16> expanded;
+ unsigned packetIdentities=0;
  while(true){
+  packetIdentities+=component_link::foldPrivatePacketIdentities(*entry,*frame);
   SmallVector<CallInst *,8> calls;SmallPtrSet<Function *,8> round;
   for(auto &instruction:instructions(entry))if(auto *site=dyn_cast<CallInst>(&instruction)){
    auto *callee=site->getCalledFunction();if(!callee||callee->isDeclaration()||callee==entry||expanded.contains(callee))continue;
    if(llvm::any_of(site->args(),[&](const Use &arg){return arg->getType()->isPointerTy()&&getUnderlyingObject(arg.get())==frame;})){calls.push_back(site);round.insert(callee);}
   }
   if(calls.empty())break;
+  for(auto *callee:round)definedSource&=component_link::definedNativeBody(*callee);
   for(auto *site:calls)if(!inlineOwned(*site))return "packet_reader_inline_failed";
   for(auto *callee:round)expanded.insert(callee);
  }
  row["private_packet_readers_inlined"]=int(expanded.size());
+ row["private_packet_identities_folded"]=int(packetIdentities);
  LoopAnalysisManager loops;FunctionAnalysisManager functions;CGSCCAnalysisManager cgs;ModuleAnalysisManager modules;
  PassBuilder passes;passes.registerModuleAnalyses(modules);passes.registerCGSCCAnalyses(cgs);passes.registerFunctionAnalyses(functions);passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,cgs,modules);
  WeakVH retainedFrame(frame);std::string frameName=frame->getName().str();
- FunctionPassManager optimize;optimize.addPass(SROAPass(SROAOptions::ModifyCFG));optimize.addPass(InstCombinePass());optimize.run(*entry,functions);
+ FunctionPassManager optimize;
+ optimize.addPass(InstCombinePass());optimize.addPass(SimplifyCFGPass());
+ optimize.addPass(SROAPass(SROAOptions::ModifyCFG));optimize.addPass(InstCombinePass());
+ optimize.addPass(SimplifyCFGPass());optimize.run(*entry,functions);
  unsigned opaqueCount=0;
  for(unsigned i=0;i<count;++i)if(opaque[i]) {
   if(!ebpfos::component_link::addressIdentityOnly(*entry->getArg(i)))return "opaque_address_access";
@@ -337,6 +347,9 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  row["packet_fields"]=int(plan.indices.size());row["packet_eliminated"]=!retainedFrame&&!slots;
  row["packet_allocas_remaining"]=int(slots);
  if(count>5) {
+  // Cleanup can remove unreachable poison introduced by inlining the checked
+  // reader. It cannot justify dropping inputs from an undefined source body.
+  if(!definedSource)return "native_register_limit";
   auto *trimmed=component_link::eraseUnusedNativeTail(*entry);
   if(!trimmed && component_link::captureNativeSixthScalar(*entry,types,prototype)) {
    trimmed=component_link::eraseUnusedNativeTail(*entry);

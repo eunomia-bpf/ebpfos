@@ -6,6 +6,18 @@
 #include <llvm/IR/Constants.h>
 
 namespace component_link {
+inline bool definedNativeBody(const llvm::Function &function) {
+  using namespace llvm;
+  auto defined=[](const Value *value,auto &&self)->bool {
+    if(isa<UndefValue>(value))return false;
+    if(auto *constant=dyn_cast<Constant>(value))
+      if(!isa<GlobalValue>(constant))for(const Use &operand:constant->operands())if(!self(operand.get(),self))return false;
+    return true;
+  };
+  for(const auto &instruction:instructions(function))if(!isa<DbgInfoIntrinsic>(instruction))
+    for(const Use &operand:instruction.operands())if(!defined(operand.get(),defined))return false;
+  return true;
+}
 inline bool unusedNativeArgument(const llvm::Argument &argument) {
   return llvm::all_of(argument.users(),[](const llvm::User *user) {
     return llvm::isa<llvm::DbgInfoIntrinsic>(user);
@@ -20,14 +32,7 @@ inline llvm::Function *eraseUnusedNativeTail(llvm::Function &old) {
       (old.getCallingConv()!=CallingConv::C && old.getCallingConv()!=CallingConv::Fast))return nullptr;
   // An observed retained source had executable poison branches. DCE on
   // undefined inputs cannot establish that its native suffix is unobserved.
-  auto defined=[](const Value *value,auto &&self)->bool {
-    if(isa<UndefValue>(value))return false;
-    if(auto *constant=dyn_cast<Constant>(value))
-      if(!isa<GlobalValue>(constant))for(const Use &operand:constant->operands())if(!self(operand.get(),self))return false;
-    return true;
-  };
-  for(const auto &instruction:instructions(old))if(!isa<DbgInfoIntrinsic>(instruction))
-    for(const Use &operand:instruction.operands())if(!defined(operand.get(),defined))return nullptr;
+  if(!definedNativeBody(old))return nullptr;
   unsigned keep=old.arg_size();
   while(keep && unusedNativeArgument(*old.getArg(keep-1)))--keep;
   if(keep==old.arg_size() || keep>5 || (keep && old.hasFnAttribute("ebpfos.scalar-tail")))return nullptr;
