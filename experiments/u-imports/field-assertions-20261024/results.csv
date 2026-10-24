@@ -1,0 +1,801 @@
+kind,item,count,function,id,annotation,guard,load,btf_id,type,field,offset,property,local_candidate,unknown_writers,unknown_scalar_spans,associated_functions,read_promotion,verified_gain,linked_gain,detail
+source_annotation,decoded_ud2,1,repair_env_string,,22,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_vdso_image,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,topa_insert_table,,52,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,topa_insert_table,,52,51,49,54919,topa,last,32,unsigned_max=506,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,x86_64_start_kernel,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,fixup_bad_iret,,27,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,idt_setup_apic_and_irq_gates,,31,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,idt_setup_apic_and_irq_gates,,128,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,idt_install_sysvec,,36,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extend_brk,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extend_brk,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extend_brk,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_IRQ,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__e820__range_update,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,e820__update_table,,22,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,e820__update_table,,22,19,15,38729,e820_table,nr_entries,0,unsigned_max=131,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,e820__reallocate_tables,,22,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,e820__reallocate_tables,,46,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,e820__reallocate_tables,,70,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,force_hpet_resume,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,force_hpet_resume,,6,5,3,57637,unsigned long,,0,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,BUG_func,,0,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_relocation,,112,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_relocation,,128,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_relocation,,142,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_relocation,,223,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_relocation,,239,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_relocation,,251,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,optimize_nops,,120,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,analyze_patch_site,,39,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,analyze_patch_site,,69,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,analyze_patch_site,,69,68,66,47585,patch_site,len,270,unsigned_max=254,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,prep_patch_site,,66,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,prep_patch_site,,80,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__text_poke,,27,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__text_poke,,90,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__text_poke,,245,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alternatives_enable_smp,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alternatives_enable_smp,,56,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,alternatives_enable_smp,,56,55,53,54,,counter,0,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,int3_selftest,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,int3_selftest,,16,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,int3_selftest,,16,15,12,,,,,unsigned_max=4660,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_int3_handler,,226,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_batch_add,,48,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_batch_add,,98,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,smp_text_poke_batch_add,,98,97,94,,,,,unsigned_max=204,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_batch_add,,106,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_batch_add,,117,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_batch_add,,124,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_text_poke_batch_add,,128,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,arch_install_hw_breakpoint,,49,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__static_call_validate,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__static_call_validate,,37,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__static_call_update_early,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,__static_call_update_early,,5,4,2,54306,system_states,,0,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__static_call_update_early,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,__static_call_update_early,,10,9,7,43594,int,,0,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,arch_cpu_idle_dead,,2,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,stop_this_cpu,,72,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,identify_cpu,,248,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpu_init,,124,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,apply_microcode_amd,,22,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,crash_nmi_callback,,27,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mpparse_get_smp_config,,49,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,arch_early_irq_init,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,arch_early_irq_init,,38,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,arch_early_irq_init,,46,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,x86_vector_alloc_irqs,,37,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,chip_data_update,,108,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,setup_IO_APIC,,34,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mp_register_ioapic,,131,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mp_register_ioapic,,341,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mp_register_ioapic,,446,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mp_register_ioapic,,507,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mp_unregister_ioapic,,126,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mp_irqdomain_free,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,branch_post_xol_op,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,branch_post_xol_op,,7,6,4,,,,,unsigned_max=232,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_kernel_cp_fault,,23,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alloc_low_pages,,66,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alloc_low_pages,,76,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,early_alloc_pgt_buf,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,early_alloc_pgt_buf,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,poking_init,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,poking_init,,58,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,update_cache_mode_entry,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sync_global_pgds,,87,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sync_global_pgds,,154,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sync_global_pgds,,260,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__init_extra_mapping,,39,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__init_extra_mapping,,207,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_user_addr_fault,,612,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,page_fault_oops,,68,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,iounmap,,54,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__early_set_fixmap,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,fixup_exception,,470,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pgd_free,,62,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__native_set_fixmap,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,native_set_fixmap,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pud_free_pmd_page,,221,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,slow_virt_to_phys,,40,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,change_page_attr_set_clr,,129,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__change_page_attr_set_clr,,1218,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpa_flush_all,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,try_to_free_pmd_page,,53,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_cache_modes,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_int_jit_compile,,494,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_int_jit_compile,,504,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_arch_poke_desc_update,,42,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_arch_poke_desc_update,,53,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_arch_poke_desc_update,,67,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_arch_poke_desc_update,,81,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__mmdrop,,3,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dup_task_struct,,130,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,dup_task_struct,,130,129,127,,,,,unsigned_max=4,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dup_task_struct,,175,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,dup_task_struct,,175,174,172,,,,,unsigned_max=4,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,takedown_cpu,,49,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,takedown_cpu,,61,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,takedown_cpu,,61,60,58,,,,,unsigned_max=84,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__cpuhp_state_remove_instance,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpuhp_issue_call,,94,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__cpuhp_remove_state_cpuslocked,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpuhp_threads_init,,4,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpuhp_report_idle_dead,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,cpuhp_report_idle_dead,,13,12,10,,,,,unsigned_max=85,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smp_shutdown_nonboot_cpus,,135,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,smp_shutdown_nonboot_cpus,,135,134,132,54,,counter,0,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_exit,,253,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_exit,,518,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_exit,,656,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,release_task,,87,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,release_task,,101,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,abort,,0,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,spawn_ksoftirqd,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,spawn_ksoftirqd,,29,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_request_resource,,32,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_release_resource,,27,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,allocate_resource,,141,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__devm_request_region,,38,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__devm_release_region,,41,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,ns_capable_common,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__ptrace_link,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__ptrace_unlink,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,ptrace_link,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,task_clear_jobctl_pending,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,task_set_jobctl_pending,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,task_set_jobctl_pending,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,ptrace_notify,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,getrusage,,272,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,wq_calc_pod_cpumask,,30,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_pwq,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mayday_cursor_func,,1,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_online_cpu,,392,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_offline_cpu,,245,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init_early,,134,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init_early,,224,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init_early,,386,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init_early,,423,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init_early,,528,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_cpu_worker_pool,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_cpu_worker_pool,,116,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init,,208,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init,,263,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,workqueue_init,,293,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,wq_cpu_intensive_thresh_init,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_pod_type,,39,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,init_pod_type,,167,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,,3,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,param_array_set,,77,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,param_array_get,,56,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kernel_add_sysfs_param,,23,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kernel_add_sysfs_param,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,add_sysfs_param,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,srcu_init_notifier_head,,43,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,get_task_cred,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__put_cred,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,__put_cred,,8,7,5,228,,counter,0,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__put_cred,,20,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__put_cred,,30,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,abort_creds,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,abort_creds,,8,7,5,228,,counter,0,unsigned_max=9223372036854775807,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,commit_creds,,17,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,commit_creds,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,commit_creds,,26,25,23,228,,counter,0,unsigned_max=9223372036854775807,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_register_reboot_notifier,,34,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,async_init,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smpboot_thread_fn,,210,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,smpboot_thread_fn,,231,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,user_namespace_sysctl_init,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,user_namespace_sysctl_init,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,trace_event_raw_event_sched_switch,,70,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,perf_trace_sched_switch,,129,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,select_fallback_rq,,361,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__schedule,,453,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_task_dead,,118,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,preempt_schedule_irq,,16,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_cpu_activate,,168,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_cpu_deactivate,,86,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_init_smp,,69,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_init,,4,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_init,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_init,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sched_init,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__enqueue_entity,,65,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__sched_setscheduler,,48,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_idle,,55,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pick_next_pushable_task,,38,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pick_next_pushable_task,,46,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pick_next_pushable_task,,52,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,pick_next_pushable_task,,52,51,49,,,,,unsigned_max=2147483647,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pick_next_pushable_task,,59,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,pick_next_pushable_task,,59,58,56,,,,,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pick_next_pushable_task,,67,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,pick_next_pushable_task,,67,66,63,,,,,unsigned_max=99,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pick_task_rt,,43,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dequeue_rt_stack,,215,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dl_add_task_root_domain,,125,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,switching_to_idle,,2,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,prio_changed_idle,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,yield_task_stop,,1,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,switching_to_stop,,2,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,prio_changed_stop,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mark_wakeup_next_waiter,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,try_to_take_rt_mutex,,73,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,try_to_take_rt_mutex,,178,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,try_to_take_rt_mutex,,221,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,task_blocks_on_rt_mutex,,82,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,task_blocks_on_rt_mutex,,174,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_slowlock_block,,87,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,remove_waiter,,17,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,remove_waiter,,170,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_adjust_prio_chain,,315,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_adjust_prio_chain,,350,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_adjust_prio_chain,,529,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_adjust_prio_chain,,596,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_adjust_prio_chain,,731,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,rt_mutex_adjust_prio_chain,,865,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_request_threaded_irq,,65,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_request_any_context_irq,,44,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_irq_domain_instantiate,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_free_irq,,37,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__devm_irq_alloc_descs,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irq_move_masked_irq,,51,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irq_matrix_online,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,irq_matrix_online,,18,17,15,,,,,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irq_matrix_assign_system,,19,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irq_matrix_assign_system,,28,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,irq_matrix_assign_system,,28,27,22,44282,irq_matrix,online_maps,32,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irq_matrix_assign_system,,53,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cblist_init_generic,,70,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dmam_free_coherent,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dmam_alloc_attrs,,24,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_unmap_sg_attrs,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_unmap_phys,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_unmap_phys,,141,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dma_map_sg_attrs,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_map_phys,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_alloc_noncontiguous,,77,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dma_sync_single_for_device,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dma_sync_single_for_cpu,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dma_sync_single_for_cpu,,92,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dma_sync_sg_for_device,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dma_sync_sg_for_cpu,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_direct_sync_sg_for_device,,95,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_direct_sync_sg_for_cpu,,96,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_direct_unmap_sg,,147,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dma_direct_get_sgtable,,74,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,swiotlb_tbl_map_single,,188,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,swiotlb_tbl_map_single,,192,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,swiotlb_tbl_map_single,,261,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__swiotlb_tbl_unmap_single,,77,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__swiotlb_sync_single_for_device,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__swiotlb_sync_single_for_cpu,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irqentry_nmi_enter,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irqentry_nmi_exit,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,nanosleep_copyout,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,nanosleep_copyout,,12,5,3,,,,,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_nanosleep,,185,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,do_nanosleep,,185,184,182,,,,,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,hrtimers_cpu_dying,,101,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,clockevents_exchange_device,,62,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,clockevents_exchange_device,,62,61,59,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tick_offline_cpu,,107,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,tick_offline_cpu,,107,106,104,,,,,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tick_setup_device,,59,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,tick_setup_device,,59,53,51,54703,tick_device,mode,8,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tick_resume_local,,59,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,tick_resume_local,,59,55,53,,,,,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tick_broadcast_control,,129,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,tick_broadcast_control,,129,121,119,54703,tick_device,mode,8,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tick_install_broadcast_device,,35,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,tick_install_broadcast_device,,35,34,32,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tick_device_uses_broadcast,,40,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,tick_device_uses_broadcast,,40,30,28,54703,tick_device,mode,8,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,futex_init,,76,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,futex_unqueue,,39,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,futex_unqueue_pi,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,futex_unqueue_pi,,13,12,10,41722,futex_q,pi_state,96,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,futex_unlock_pi,,130,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,futex_wait_requeue_pi,,282,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpu_stop_init,,50,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,stop_machine_from_inactive_cpu,,41,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,trace_seq_acquire,,35,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,probe_event_enable,,95,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,uprobe_buffer_disable,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,irq_work_run_list,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_patch_insn_single,,68,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__bpf_map_area_alloc,,16,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,fd_array_map_free,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,env_type_is_resolve_sink,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,bpf_ebpfos_effect_fatal_bug,,0,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,perf_try_init_event,,17,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,uprobes_init,,49,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_memunmap,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_memremap,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,filemap_release_folio,,17,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__filemap_remove_folio,,70,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,filemap_remove_folio,,16,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mempool_resize,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mempool_resize,,35,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mempool_init_node,,80,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mempool_exit,,19,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mempool_free_bulk,,79,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,mempool_free_bulk,,79,78,76,46113,mempool,min_nr,4,unsigned_max=2147483647,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mempool_alloc_from_pool,,37,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,writeback_iter,,220,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,page_writeback_init,,43,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,read_pages,,41,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,read_pages,,153,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,read_pages,,234,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,read_pages,,234,233,231,51189,readahead_control,_nr_pages,32,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pagecache_isize_extended,,157,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,truncate_inode_partial_folio,,128,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,folio_unmap_invalidate,,79,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,folio_unmap_invalidate,,136,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kswapd_run,,15,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__remove_mapping,,19,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__remove_mapping,,42,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,shmem_write_end,,176,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,shmem_tmpfile,,36,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_depopulate_chunk,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,31,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,pcpu_setup_first_chunk,,31,26,24,47672,pcpu_alloc_info,nr_groups,56,unsigned_max=2147483647,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,39,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,48,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,56,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,66,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,76,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,85,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,93,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,101,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,110,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,194,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,217,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,227,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_setup_first_chunk,,318,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,pcpu_setup_first_chunk,,318,313,310,,,,,unsigned_max=4294967294,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_dump_alloc_info,,144,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_embed_first_chunk,,98,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_build_alloc_info,,262,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_build_alloc_info,,463,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_page_first_chunk,,31,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,pcpu_page_first_chunk,,31,30,28,,,,,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__list_lru_walk_one,,102,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__get_user_pages,,991,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,fixup_user_fault,,207,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vmf_insert_pfn_prot,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vmf_insert_pfn_prot,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vmf_insert_pfn_prot,,15,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vmf_insert_pfn_prot,,131,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__p4d_alloc,,152,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__pud_alloc,,186,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__pmd_alloc,,196,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_remap_pfn_range,,115,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_remap_pfn_range,,360,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_insert_page,,67,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_insert_page,,73,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,handle_mm_fault,,3042,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__apply_to_page_range,,322,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mincore_hugetlb,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,change_protection,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,change_protection,,43,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,folio_mkclean,,29,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,folio_add_new_anon_rmap,,45,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,folio_add_new_anon_rmap,,45,44,41,58334,vm_area_struct,anon_vma,64,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__get_vm_area_node,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__vmap_pages_range_noflush,,36,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,free_vm_area,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vfree,,44,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,vfree,,44,43,40,,,,,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vfree_atomic,,17,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,free_vmap_block,,30,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__vunmap_range_noflush,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vmap_range_noflush,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vmap_range_noflush,,376,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alloc_vmap_area,,449,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alloc_vmap_area,,453,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,alloc_vmap_area,,458,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vunmap,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_unmap_ram,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_unmap_ram,,17,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_unmap_ram,,27,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_unmap_ram,,32,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_unmap_ram,,116,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,vm_unmap_ram,,116,115,113,,,,,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_map_ram,,104,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_map_ram,,209,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_area_add_early,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_area_add_early,,29,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_area_add_early,,36,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_area_register_early,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vm_area_register_early,,67,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vread_iter,,254,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_get_vm_areas,,49,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_get_vm_areas,,71,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_get_vm_areas,,76,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pcpu_get_vm_areas,,109,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mm_take_all_locks,,273,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mm_take_all_locks,,379,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mm_drop_all_locks,,32,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mm_drop_all_locks,,81,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mm_drop_all_locks,,130,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,insert_vm_struct,,78,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,relocate_vma_down,,76,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,memblock_insert_region,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,memblock_double_array,,157,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,memblock_merge_regions,,53,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__kmem_cache_shutdown,,46,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__kmem_cache_shrink,,94,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_kmem_cache_create,,460,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_kmem_cache_create,,466,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_kmem_cache_create,,473,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,do_kmem_cache_create,,473,472,469,,,,,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dmam_pool_destroy,,30,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dmam_pool_create,,38,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sparse_init_early_section,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,early_iounmap,,93,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,finish_open,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dentry_open,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,dentry_open,,8,7,5,47587,path,mnt,0,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,do_iter_readv_writev,,112,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vfs_read,,100,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vfs_write,,146,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,vfs_get_tree,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,vfs_get_tree,,21,16,14,41285,fs_context,root,56,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,setup_arg_pages,,238,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,begin_new_exec,,331,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,begin_new_exec,,457,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,begin_new_exec,,457,456,454,,,,,unsigned_max=32,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,exec_mmap,,133,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,pipe_double_lock,,4,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,may_delete_dentry,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,may_delete_dentry,,21,20,8,37435,dentry,d_inode,48,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,may_delete_dentry,,29,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,try_to_unlazy,,56,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__page_get_link,,82,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,send_sigio_to_task,,95,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__dentry_kill,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,dget_parent,,99,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,d_mark_tmpfile,,28,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,d_instantiate,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,d_splice_alias_ops,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__d_move,,24,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__d_move,,50,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__d_move,,65,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,d_instantiate_new,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,d_instantiate_new,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,evict,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,evict,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,evict,,173,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,evict,,173,172,170,43356,inode_state_flags,__state,0,unsigned_max=768,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,clear_inode,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,clear_inode,,8,7,5,31471,address_space,nrpages,80,unsigned_max=0,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,clear_inode,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,clear_inode,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,clear_inode,,32,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,destroy_inode,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,notify_change,,134,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,expand_files,,110,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,expand_files,,119,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,register_filesystem,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,copy_mnt_ns,,20,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,statmount_string,,124,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,statmount_string,,460,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_path,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_path,,60,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_hex_dump,,58,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_hex_dump,,91,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_escape_mem,,15,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_escape_mem,,44,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_dentry,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_dentry,,60,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_path_root,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_path_root,,69,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,simple_write_begin,,181,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,simple_transaction_set,,6,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,simple_read_folio,,80,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,simple_write_end,,119,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_wait_for_writeback,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_cgwb_move_to_attached,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_cgwb_move_to_attached,,20,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,redirty_tail_locked,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_io_list_move_locked,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_io_list_move_locked,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_sync_complete,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,queue_io,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,inode_sleep_on_writeback,,14,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,propagate_mount_unlock,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,proc_get_inode,,129,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,proc_pid_cmdline_read,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,proc_pid_cmdline_read,,10,9,7,45583,long long,,0,unsigned_max=9223372036854775807,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sysctl_head_grab,,3,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kernfs_node_dentry,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kernfs_get_inode,,94,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sysfs_kf_seq_show,,56,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sysfs_kf_seq_show,,99,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,ramfs_tmpfile,,28,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tracefs_create_file,,15,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,lockref_mark_dead,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sg_last,,52,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sg_init_one,,42,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,sg_alloc_append_table_from_pages,,334,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extract_iter_to_sg,,123,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extract_iter_to_sg,,271,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extract_iter_to_sg,,490,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extract_iter_to_sg,,586,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,extract_iter_to_sg,,586,585,567,,,,,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extract_iter_to_sg,,650,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,extract_iter_to_sg,,861,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,iov_iter_xarray,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,iov_iter_revert,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,first_iovec_segment,,62,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,iov_iter_get_pages2,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,iov_iter_folio_queue,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,iov_iter_discard,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,memweight,,52,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__kfifo_dma_out_prepare_r,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,setup_sgl_buf,,49,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__kfifo_dma_in_prepare_r,,8,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__percpu_ref_switch_mode,,136,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,once_deferred,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,once_deferred,,11,10,8,,,,,unsigned_max=2147483647,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_kasprintf_strarray,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_iounmap,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__devm_ioremap,,48,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__devm_ioremap_resource,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_ioport_unmap,,23,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_ioport_map,,36,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_os_read_memory,,53,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_os_write_memory,,65,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_os_delete_semaphore,,19,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_os_initialize1,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,acpi_os_initialize1,,18,17,15,449,,,0,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_os_initialize1,,23,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,acpi_os_initialize1,,23,22,20,449,,,0,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_os_initialize1,,27,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_processor_set_per_cpu,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_ec_unmask_events,,28,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,acpi_ec_mask_events,,22,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_platform_profile_register,,24,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,tty_ldisc_reinit,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,__initstub__kmod_n_null__317_44_n_null_init6,,3,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,con_shutdown,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,con_shutdown,,7,6,3,57279,tty_struct,driver_data,544,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,uart_write_wakeup,,7,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,uart_write_wakeup,,7,6,3,57370,uart_port,state,208,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,uart_register_driver,,9,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,uart_handle_cts_change,,32,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,uart_handle_cts_change,,32,31,28,57370,uart_port,state,208,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,serial_do_unlink,,30,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,serial8250_tx_chars,,180,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,serial8250_tx_chars,,180,179,176,57370,uart_port,state,208,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_device_add_group,,23,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_platform_get_irqs_affinity,,111,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,remove_nodes,,118,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,remove_nodes,,136,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devres_release,,19,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,add_dr,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devres_get,,45,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devres_free,,12,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devres_destroy,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_krealloc,,160,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_kfree,,28,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_free_pages,,35,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,attribute_container_add_attrs,,20,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,anon_transport_class_unregister,,5,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,input_unregister_device,,26,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,input_register_device,,555,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,input_free_device,,28,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_input_allocate_device,,20,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_power_supply_register,,23,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_power_supply_get_by_reference,,31,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_thermal_of_cooling_device_register,,25,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpufreq_notify_transition,,13,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpufreq_online,,587,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cpufreq_core_init,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_cell,decoded_ud2,1,cpufreq_core_init,,18,17,15,7613,,,0,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,amd_pstate_register_driver,,41,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,devm_mbox_controller_register,,21,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kobject_add_internal,,212,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,kobject_add_internal,,212,211,208,,,,,unsigned_max=1,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,kobject_add_internal,,225,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,kobject_add_internal,,225,224,219,,,,,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_wr_store_entry,,3065,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_update_gap,,207,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_update_gap,,269,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cp_data_write,,294,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,cp_data_write,,296,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_wmb_replace,,73,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,mas_wmb_replace,,73,72,15,45736,maple_copy,height,253,unsigned_max=31,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_wmb_replace,,336,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_wmb_replace,,338,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_store_prealloc,,188,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,mas_store,,138,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,plist_requeue,,10,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,plist_requeue,,18,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_tag_set,,40,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_tag_set,,68,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_unresolved_guard_load,decoded_ud2,1,radix_tree_tag_set,,68,67,61,,,,,nonnull,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_insert,,11,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_insert,,214,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_insert,,238,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_insert,,262,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_insert,,270,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_guard_field,decoded_ud2,1,radix_tree_insert,,270,269,267,59183,xarray,xa_flags,4,unsigned_max=33554431,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_extend,,105,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,radix_tree_node_alloc,,65,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,seq_buf_path,,56,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+source_annotation,decoded_ud2,1,strlcat,,33,,,,,,,,1,,,,0,,,local source condition; neither universal field truth nor machine exception/lifetime proof
+all_recorded_scalar_write_checks,bound_not_sufficient,88,,,,,,228,,counter,0,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,4813,,,,,,228,,counter,0,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,unproved_value,54,,,,,,228,,counter,0,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,4955,,,,,,228,,counter,0,unsigned_max=0,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,6,,,,,,228,,counter,0,unsigned_max=9223372036854775807,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,4895,,,,,,228,,counter,0,unsigned_max=9223372036854775807,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,unproved_value,54,,,,,,228,,counter,0,unsigned_max=9223372036854775807,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,4955,,,,,,228,,counter,0,unsigned_max=9223372036854775807,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,unproved_value,2,,,,,,31471,address_space,nrpages,80,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,2,,,,,,31471,address_space,nrpages,80,unsigned_max=0,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,4,,,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,5,,,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,9,,,,,,35888,clock_event_device,state_use_accessors,64,unsigned_max=0,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_pointer_write_summary,writes,3,,,,,,37435,dentry,d_inode,48,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,0,,,,,,37435,dentry,d_inode,48,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,1,,,,,,37435,dentry,d_inode,48,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,1,,,,,,37435,dentry,d_inode,48,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,1,,,,,,37435,dentry,d_inode,48,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,37435,dentry,d_inode,48,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_scalar_write_checks,bound_not_sufficient,1,,,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,6,,,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,unproved_value,4,,,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,11,,,,,,38729,e820_table,nr_entries,0,unsigned_max=131,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_pointer_write_summary,writes,5,,,,,,41285,fs_context,root,56,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,0,,,,,,41285,fs_context,root,56,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,2,,,,,,41285,fs_context,root,56,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,3,,,,,,41285,fs_context,root,56,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,0,,,,,,41285,fs_context,root,56,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,41285,fs_context,root,56,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_pointer_write_summary,writes,1,,,,,,41722,futex_q,pi_state,96,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,1,,,,,,41722,futex_q,pi_state,96,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,2,,,,,,41722,futex_q,pi_state,96,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,0,,,,,,41722,futex_q,pi_state,96,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,0,,,,,,41722,futex_q,pi_state,96,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,41722,futex_q,pi_state,96,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_scalar_write_checks,bound_not_sufficient,24,,,,,,43356,inode_state_flags,__state,0,unsigned_max=768,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,2,,,,,,43356,inode_state_flags,__state,0,unsigned_max=768,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,26,,,,,,43356,inode_state_flags,__state,0,unsigned_max=768,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,2,,,,,,44282,irq_matrix,online_maps,32,unsigned_max=1,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,2,,,,,,44282,irq_matrix,online_maps,32,unsigned_max=1,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,1,,,,,,45736,maple_copy,height,253,unsigned_max=31,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,1,,,,,,45736,maple_copy,height,253,unsigned_max=31,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,1,,,,,,46113,mempool,min_nr,4,unsigned_max=2147483647,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,3,,,,,,46113,mempool,min_nr,4,unsigned_max=2147483647,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,4,,,,,,46113,mempool,min_nr,4,unsigned_max=2147483647,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,1,,,,,,47585,patch_site,len,270,unsigned_max=254,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,1,,,,,,47585,patch_site,len,270,unsigned_max=254,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_pointer_write_summary,writes,49,,,,,,47587,path,mnt,0,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,4,,,,,,47587,path,mnt,0,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,13,,,,,,47587,path,mnt,0,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,38,,,,,,47587,path,mnt,0,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,2,,,,,,47587,path,mnt,0,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,47587,path,mnt,0,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_scalar_write_checks,bound_not_sufficient,1,,,,,,47672,pcpu_alloc_info,nr_groups,56,unsigned_max=2147483647,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,1,,,,,,47672,pcpu_alloc_info,nr_groups,56,unsigned_max=2147483647,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,5,,,,,,51189,readahead_control,_nr_pages,32,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,5,,,,,,51189,readahead_control,_nr_pages,32,unsigned_max=0,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_not_sufficient,248,,,,,,54,,counter,0,unsigned_max=1,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,1193,,,,,,54,,counter,0,unsigned_max=1,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,1441,,,,,,54,,counter,0,unsigned_max=1,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_scalar_write_checks,bound_within_candidate,3,,,,,,54703,tick_device,mode,8,unsigned_max=0,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,3,,,,,,54703,tick_device,mode,8,unsigned_max=0,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+candidate_obligation,missing_writer_summary,0,,,,,,54919,topa,last,32,unsigned_max=506,,unresolved,unresolved,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+all_recorded_pointer_write_summary,writes,2,,,,,,57279,tty_struct,driver_data,544,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,0,,,,,,57279,tty_struct,driver_data,544,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,0,,,,,,57279,tty_struct,driver_data,544,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,2,,,,,,57279,tty_struct,driver_data,544,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,0,,,,,,57279,tty_struct,driver_data,544,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,57279,tty_struct,driver_data,544,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_pointer_write_summary,writes,1,,,,,,57370,uart_port,state,208,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,5,,,,,,57370,uart_port,state,208,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,5,,,,,,57370,uart_port,state,208,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,1,,,,,,57370,uart_port,state,208,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,0,,,,,,57370,uart_port,state,208,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,57370,uart_port,state,208,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_pointer_write_summary,writes,10,,,,,,58334,vm_area_struct,anon_vma,64,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,initializers,0,,,,,,58334,vm_area_struct,anon_vma,64,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nulls,3,,,,,,58334,vm_area_struct,anon_vma,64,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,maybe,1,,,,,,58334,vm_area_struct,anon_vma,64,nonnull,,,,,0,,,
+all_recorded_pointer_write_summary,nonnull_candidates,6,,,,,,58334,vm_area_struct,anon_vma,64,nonnull,,,,,0,,,
+candidate_obligation,writer_proof_open,,,,,,,58334,vm_area_struct,anon_vma,64,nonnull,,87417,,,0,,,pointer census checks source writes; NULL construction/live-object writes prevent a universal non-NULL condition
+all_recorded_scalar_write_checks,bound_not_sufficient,35,,,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+all_recorded_scalar_write_checks,bound_within_candidate,13,,,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,,,,0,,,includes every matching write/initializer record; a larger upper bound is not a concrete violation
+candidate_obligation,writer_proof_open,48,,,,,,59183,xarray,xa_flags,4,unsigned_max=33554431,,87417,34625,,0,,,"all external/erased/assembly writes, context, construction, publication and replacement still need proof"
+source_reader_association,pointer_may_be_NULL,1,x86_pmu_extra_regs,204,,,8,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,x86_get_event_constraints,349,,,9,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,x86_get_event_constraints,349,,,67,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,intel_pmu_set_acr_caused_constr,435,,,26,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,arch_set_cpu_capacity,1655,,,8,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,disable_freq_invariance_workfn,1657,,,6,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,disable_freq_invariance_workfn,1657,,,13,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,acpi_processor_power_init_bm_check,1865,,,14,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,get_work_pool,3407,,,6,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,sched_cpu_starting,4438,,,14,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,cpu_util,4503,,,194,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,cpudl_find,4620,,,32,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,cpudl_find,4620,,,71,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,cpudl_find,4620,,,103,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,housekeeping_test_cpu,4807,,,5,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,housekeeping_test_cpu,4807,,,20,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,mutex_trylock,4959,,,16,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,mutex_spin_on_owner,4967,,,21,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,mutex_spin_on_owner,4967,,,66,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,rwsem_spin_on_owner,5006,,,14,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,rwsem_spin_on_owner,5006,,,37,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,rwsem_spin_on_owner,5006,,,96,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,__printk_cpu_sync_wait,5194,,,5,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,data_alloc,5290,,,29,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,data_push_tail,5292,,,17,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,data_push_tail,5292,,,136,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,prb_first_seq,5300,,,18,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,prb_next_reserve_seq,5301,,,28,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,prb_next_reserve_seq,5301,,,38,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,ktime_get_coarse_real_ts64_mg,6450,,,7,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,get_pi_state,6674,,,14,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,__bpf_map_inc_not_zero,8492,,,13,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,bpf_map_inc_not_zero,8528,,,14,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,bpf_link_inc_not_zero,8532,,,10,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,bpf_task_acquire,8913,,,13,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,ebpfos_component_gate_try_enter,10020,,,6,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,refcount_inc_not_zero,10533,,,11,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,try_get_uprobe,21429,,,13,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,refresh_zone_stat_thresholds,11514,,,69,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,refresh_zone_stat_thresholds,11514,,,176,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,file_init_path,12888,,,8,37435,dentry,d_inode,48,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,file_init_path,12888,,,13,37435,dentry,d_inode,48,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,choose_mountpoint_rcu,13140,,,21,47587,path,mnt,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,inode_query_iversion,13923,,,9,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,inode_maybe_inc_iversion,13924,,,9,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,inode_maybe_inc_iversion,13924,,,20,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,refcount_inc_not_zero.15179,14258,,,11,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,verifier_complexity,1,refcount_inc_not_zero.15343,14359,,,11,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,kernfs_get_active,14821,,,9,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,refcount_dec_not_one,15332,,,6,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,ldsem_down_read_trylock,17793,,,6,228,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,hybrid_set_cpu_capacity,20094,,,17,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,hybrid_set_cpu_capacity,20094,,,64,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,kobject_get_unless_zero,20511,,,16,54,,counter,0,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,loop_bounds,1,radix_tree_tag_get,20653,,,9,59183,xarray,xa_flags,4,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,index_range,1,node_tag_clear,20655,,,63,59183,xarray,xa_flags,4,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_may_be_NULL,1,radix_tree_next_chunk,20662,,,17,59183,xarray,xa_flags,4,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,xas_find_marked,20845,,,66,59183,xarray,xa_flags,4,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+source_reader_association,pointer_origin,1,xas_find_marked,20845,,,196,59183,xarray,xa_flags,4,,,,,,0,,,source field read in retained stop owner; not mapped to its rejected bytecode instruction
+retained_stop_class,index_range,133,,,,,,,,,,,,,,7,,0,0,retained whole-image cohort; no newly accepted field fact; admission was not rerun
+retained_stop_class,loop_bounds,105,,,,,,,,,,,,,,17,,0,0,retained whole-image cohort; no newly accepted field fact; admission was not rerun
+retained_stop_class,pointer_may_be_NULL,198,,,,,,,,,,,,,,6,,0,0,retained whole-image cohort; no newly accepted field fact; admission was not rerun
+retained_stop_class,pointer_origin,177,,,,,,,,,,,,,,6,,0,0,retained whole-image cohort; no newly accepted field fact; admission was not rerun
+retained_stop_class,verifier_complexity,54,,,,,,,,,,,,,,8,,0,0,retained whole-image cohort; no newly accepted field fact; admission was not rerun
+retained_annotation,percpu,85,,,,,,,,,,,,,,,0,,,
+retained_annotation,rcu,168,,,,,,,,,,,,,,,0,,,
+configured_annotation,BUG/WARN_table_records,0,,,,,,,,,,,,,,,,,,CONFIG_BUG disabled; 568 source terminal UD2 sites decoded instead
+configured_annotation,__counted_by,0,,,,,,,,,,,,,,,,,,canonical compiler configuration expands annotation away
+scope,source_functions,20965,,,,,,,,,,,,,,,,,,
+scope,decoded_terminal_sites,568,,,,,,,,,,,,,,,,,,
+scope,declaring_field_guard_observations,30,,,,,,,,,,,,,,,,,,
+scope,distinct_field_property_candidates,23,,,,,,,,,,,,,,,,,,
+scope,local_cell_observations_excluded_from_field_inference,7,,,,,,,,,,,,,,,,,,
+scope,all_recorded_scalar_write_checks,11464,,,,,,,,,,,,,,,,,,
+scope,source_reader_functions,44,,,,,,,,,,,,,,,,,,
+scope,source_reader_loads,59,,,,,,,,,,,,,,,,,,
+check,source_controls,23,,,,,,,,,,,,,,,,,,"WARN return, signed negatives, literal bytes, extra instructions/sections, erased and unrelated scalar cells"
+paired_host_relink,identical_load_object,1,,20653,,,,,,,,,,,,,,,,both ready; fresh field authority absent; no KVM/runtime activation
+paired_host_relink,identical_load_object,1,,20655,,,,,,,,,,,,,,,,both ready; fresh field authority absent; no KVM/runtime activation
+paired_host_relink,identical_load_object,1,,20662,,,,,,,,,,,,,,,,both ready; fresh field authority absent; no KVM/runtime activation
+paired_host_relink,identical_load_object,1,,20845,,,,,,,,,,,,,,,,both ready; fresh field authority absent; no KVM/runtime activation
+delivered,accepted_field_read_facts,0,,,,,,,,,,,,,,,,,,
+delivered,new_KVM_runs,0,,,,,,,,,,,,,,,,,,
+delivered,verified_gain,0,,,,,,,,,,,,,,,,,,
+delivered,linked_gain,0,,,,,,,,,,,,,,,,,,
