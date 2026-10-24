@@ -34,8 +34,11 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
        or (pid is not None and (type(pid)is not int or pid<=0 or pid in [job,supervisor]))
        or (not reply.get('errno')and pid is None)or reply.get('children_drained')is not True):
     raise RuntimeError('exec overlapped owned background process tree without a drained supervisor')
-  if op in ['retire','commit']and scope!='task':
-   if reply.get('errno')!=-95:raise RuntimeError('retirement/commit allowed outside task scope')
+  if op=='commit'and scope!='task':
+   if reply.get('errno')!=-95:raise RuntimeError('commit allowed outside task scope')
+   continue
+  if op=='retire'and scope!='task'and reply.get('errno')==-95:
+   if reply.get('retired')or reply.get('detached_observers',0):raise RuntimeError('refused retirement dropped references')
    continue
   if command.get('require_all') is True and not reply.get('errno'):
    if reply.get('partial') or any(r.get('errno') for r in reply.get('functions',[])):
@@ -167,7 +170,7 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
     raise RuntimeError('refused retirement dropped references')
    for row in released:
     name=row.get('function');candidate=row.get('candidate');key=(name,candidate)
-    if name not in command.get('functions',[])or type(candidate)is not int or candidate<0 or key in retired:
+    if name not in command.get('functions',[])or type(candidate)is not int or candidate<(0 if scope=='task'else 1) or key in retired:
      raise RuntimeError('invalid retired resident candidate')
     if 'candidates'in command and command['candidates'].get(name)!=candidate:
      raise RuntimeError('retired a different resident candidate')
@@ -195,7 +198,7 @@ def check_replies(commands,replies,*,require_bindings=False,scope="global"):
    choices=command['candidates']
    if op not in ['link','retire']or not isinstance(choices,dict):raise RuntimeError('unsupported resident selector acknowledged')
    if op=='retire':
-    if set(choices)!=set(command.get('functions',[]))or any(type(v)is not int or v<0 for v in choices.values()):
+    if set(choices)!=set(command.get('functions',[]))or any(type(v)is not int or v<(0 if scope=='task'else 1)for v in choices.values()):
      raise RuntimeError('invalid resident retirement selector acknowledged')
     continue
    for name in set(command.get('functions',[])):

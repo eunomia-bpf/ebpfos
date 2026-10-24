@@ -48,6 +48,7 @@ class RtFunctionLinkService {
   j.state=actual;m.selected=actual?j.slots[actual-1]:0;return 0;
  }
  int query(Member &m,const std::string &label){
+  if(!m.current)return 0;
   auto &j=*m.current;j.request.operation=2;int rc=request(j.manager,j.request,journal,label);return rc?rc:state(m);
  }
  int inspect(Member &m,const std::string &label){
@@ -91,7 +92,8 @@ class RtFunctionLinkService {
   if(!m.current)m.current=j.get();m.journals.push_back(std::move(j));return 0;
  }
  int change(Member &m,unsigned to,const std::string &label){
-  if(to>m.versions.size())return -EINVAL;
+  if(to>m.versions.size()||(to&&m.versions[to-1].program.fd<0))return -EINVAL;
+  if(!m.current){if(!to)return 0;std::string stage;int rc=open_journal(m,to,stage);if(rc)return rc;}
   if(to&&m.current->state==0){
    // No old compiled frame is introduced just to stage from native. Use an
    // already prepared inactive journal, or construct one for this version.
@@ -148,7 +150,12 @@ class RtFunctionLinkService {
  Outcome prepare(const std::string &name,const llvm::json::Array &offers,bool refresh=false){
   auto found=members.find(name);
   if(found!=members.end()&&refresh){int rc=release_unused_journals(*found->second);if(rc)return {name,"runtime_refusal","cold_release",rc};}
-  if(found!=members.end()&&!refresh)return {name,"ready","resident",0,found->second->selected?found->second->selected:1};
+  if(found!=members.end()&&!refresh){
+   auto &m=*found->second;if(m.selected)return {name,"ready","resident",0,m.selected};
+   for(unsigned i=0;i<m.versions.size();++i)if(m.versions[i].program.fd>=0)return {name,"ready","resident",0,i+1};
+   // Retired handles never designate later descriptor reuse. An ordinary
+   // catalog link can prepare a new version after all resident handles close.
+  }
   int nid=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC);
   if(nid<=0)return {name,"missing_native_entry","native_entry",-ENOENT};
   const llvm::json::Object *row=nullptr;
@@ -171,6 +178,47 @@ class RtFunctionLinkService {
   if(found==members.end())members.emplace(name,std::move(fresh));
   return {name,"ready","current_image_verified",0,version};
  }
+ bool protected_version(const std::string &name,unsigned version)const{
+  auto &m=*members.at(name);if(m.selected==version)return true;
+  for(auto &transaction:history)for(auto &c:transaction)if(c.name==name&&(c.before==version||c.after==version))return true;
+  for(auto &c:pending)if(c.name==name&&(c.before==version||c.after==version))return true;
+  return false;
+ }
+ int retire(const llvm::json::Object &command,llvm::json::Array &outcomes,llvm::json::Array &retired,unsigned &detached){
+  if(!pending.empty())return -EOWNERDEAD;
+  auto *list=command.getArray("functions");auto *choices=command.getObject("candidates");
+  if(!list||!choices)return -EINVAL;
+  std::set<std::string> names;for(auto &value:*list){auto name=value.getAsString();if(!name||!names.insert(name->str()).second)return -EINVAL;}
+  if(names.empty()||choices->size()!=names.size())return -EINVAL;
+  std::map<std::string,unsigned> targets;bool refused=false;
+  // Closing loader descriptors is irreversible for these stable handles.
+  // Check the whole batch before releasing any descriptor or observer.
+  for(auto &name:names){
+   auto version=choices->getInteger(name);auto found=members.find(name);int error=0;
+   if(!version||*version<=0||found==members.end()||uint64_t(*version)>found->second->versions.size())error=-EINVAL;
+   else if(protected_version(name,unsigned(*version)))error=-EBUSY;
+   if(!error)targets.emplace(name,unsigned(*version));else refused=true;
+   outcomes.push_back(llvm::json::Object{{"function",name},{"candidate",version.value_or(0)},{"errno",error},{"reason",error==-EBUSY?"candidate_in_use":error?"invalid_resident_candidate":"ready"},{"stage","retirement"},{"applied",false}});
+  }
+  if(refused){for(auto &row:outcomes)if(auto *item=row.getAsObject())if(item->getInteger("errno")==0){(*item)["errno"]=-ECANCELED;(*item)["reason"]="component_incomplete";}return -ECANCELED;}
+  for(auto &[name,version]:targets){
+   auto &m=*members.at(name);
+   for(auto i=m.journals.begin();i!=m.journals.end();){auto &j=**i;
+    // Active entry slots retain their own program leases. Native, unowned
+    // journals can release preparation resources without a code transition.
+    if(j.state||(j.slots[0]!=version&&j.slots[1]!=version)){++i;continue;}
+    j.request.operation=3;int rc=request(j.manager,j.request,journal,"retire-cold-"+name);if(rc)return rc;
+    if(&j==m.current)m.current=nullptr;close(j.manager);i=m.journals.erase(i);
+   }
+  }
+  for(auto &[name,version]:targets){
+   auto &v=members.at(name)->versions[version-1];bool changed=v.program.fd>=0;
+   if(observing)detached+=observer.detach(name,version);
+   if(changed){bpf_prog_info info{};unsigned bytes=sizeof(info);unsigned id=bpf_obj_get_info_by_fd(v.program.fd,&info,&bytes)?0:info.id;
+    close(v.program);retired.push_back(llvm::json::Object{{"function",name},{"candidate",version},{"version",version},{"program_id",int64_t(id)}});}
+   for(auto &row:outcomes)if(auto *item=row.getAsObject())if(item->getString("function")==name){(*item)["applied"]=changed;(*item)["reason"]=changed?"retired":"already_retired";}
+  }return 0;
+ }
  llvm::json::Array active()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(name);return result;}
  llvm::json::Array bindings()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(llvm::json::Object{{"function",name},{"candidate",m->selected},{"physical",m->current->state}});return result;}
 public:
@@ -183,10 +231,11 @@ public:
   std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(plan,object,true,output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
   if(command.getString("op")=="exec"&&command.get("rollback_on_failure"))return llvm::json::Object{{"op","exec"},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
-  std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes;int error=0,recovery=0;bool refused=false;
-  if(op=="spawn"||op=="join"||op=="job_status"||op=="retire"||op=="commit")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
+  std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes,retired;unsigned detached=0;int error=0,recovery=0;bool refused=false;
+  if(op=="spawn"||op=="join"||op=="job_status"||op=="commit")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   if(op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}
   if(op=="status"){for(auto &[name,m]:members){error=query(*m,"status-"+name);if(error)break;}}
+  else if(op=="retire")error=retire(command,outcomes,retired,detached);
   else if(op=="rollback"){
    bool failed=!pending.empty();if(!failed){if(history.empty())error=-ENOENT;else pending=history.back();}
    if(!error){error=recover();if(!error&&!failed)history.pop_back();}
@@ -207,7 +256,7 @@ public:
      if(op!="unlink"){
       if(resident){
        auto version=resident->getInteger(name);
-       if(found==members.end()||!version||*version<=0||uint64_t(*version)>found->second->versions.size())
+       if(found==members.end()||!version||*version<=0||uint64_t(*version)>found->second->versions.size()||found->second->versions[*version-1].program.fd<0)
         result={name,"invalid_resident_candidate","selection",-EINVAL};
        else result.version=unsigned(*version);
       }else result=prepare(name,*offered.rows,offered.supplied());
@@ -249,6 +298,7 @@ public:
    {"reason",error?(error==-EOWNERDEAD?"recovery_required":op=="rollback"&&error==-ENOENT?"no_transaction":"runtime_refusal"):refused?"partial":"complete"},
    {"active",active()},{"bindings",bindings()},{"functions",std::move(outcomes)}};
   if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
+  if(op=="retire"){result["retired"]=std::move(retired);result["detached_observers"]=int64_t(detached);}
   return result;
  }
  int finish(){int rc=pending.empty()?0:recover();
