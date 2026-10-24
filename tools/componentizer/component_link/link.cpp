@@ -71,39 +71,7 @@ static bool storageABI(AttributeList attrs, unsigned index) {
   return false;
 }
 
-// Parsing cached units in one context gives identified structs distinct LLVM
-// identities. Check their complete IR shapes before the ordinary LLVM linker
-// remaps them; opaque pointers still say nothing about a pointee's contract.
-// BTF/type-version checks for component imports remain separate.
-static bool sameUnitType(Type *left, Type *right,
-                         std::set<std::pair<Type *, Type *>> &seen) {
-  if (left == right) return true;
-  if (left->getTypeID() != right->getTypeID()) return false;
-  if (!seen.emplace(left, right).second) return true;
-  if (auto *integer = dyn_cast<IntegerType>(left))
-    return integer->getBitWidth() == cast<IntegerType>(right)->getBitWidth();
-  if (auto *pointer = dyn_cast<PointerType>(left))
-    return pointer->getAddressSpace() == cast<PointerType>(right)->getAddressSpace();
-  if (auto *structure = dyn_cast<StructType>(left)) {
-    auto *other = cast<StructType>(right);
-    if (structure->isOpaque() || other->isOpaque() ||
-        structure->isPacked() != other->isPacked()) return false;
-  } else if (auto *array = dyn_cast<ArrayType>(left)) {
-    if (array->getNumElements() != cast<ArrayType>(right)->getNumElements()) return false;
-  } else if (auto *vector = dyn_cast<VectorType>(left)) {
-    if (vector->getElementCount() != cast<VectorType>(right)->getElementCount()) return false;
-  } else if (auto *function = dyn_cast<FunctionType>(left)) {
-    if (function->isVarArg() != cast<FunctionType>(right)->isVarArg()) return false;
-  } else {
-    // Primitive types are context-unique and were handled by pointer equality.
-    // Do not guess layouts for target-specific extension types.
-    return false;
-  }
-  if (left->getNumContainedTypes() != right->getNumContainedTypes()) return false;
-  for (unsigned i = 0; i < left->getNumContainedTypes(); ++i)
-    if (!sameUnitType(left->getContainedType(i), right->getContainedType(i), seen)) return false;
-  return true;
-}
+using component_link::sameUnitType;
 
 // Linker-defined storage aliases may have no LLVM definition. Resolve only
 // data to one same-address, identical-type IR definition. The address is a

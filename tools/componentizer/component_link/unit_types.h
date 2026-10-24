@@ -8,6 +8,41 @@
 #include <set>
 
 namespace component_link {
+// Parsing cached units in one context gives identified structs distinct LLVM
+// identities. Check their complete IR shapes before the ordinary LLVM linker
+// remaps them; opaque pointers still say nothing about a pointee's contract.
+// BTF/type-version checks for component imports remain separate.
+static bool sameUnitType(llvm::Type *left, llvm::Type *right,
+                         std::set<std::pair<llvm::Type *, llvm::Type *>> &seen) {
+  if (left == right) return true;
+  if (left->getTypeID() != right->getTypeID()) return false;
+  if (!seen.emplace(left, right).second) return true;
+  if (auto *integer = llvm::dyn_cast<llvm::IntegerType>(left))
+    return integer->getBitWidth() == llvm::cast<llvm::IntegerType>(right)->getBitWidth();
+  if (auto *pointer = llvm::dyn_cast<llvm::PointerType>(left))
+    return pointer->getAddressSpace() == llvm::cast<llvm::PointerType>(right)->getAddressSpace();
+  if (auto *structure = llvm::dyn_cast<llvm::StructType>(left)) {
+    auto *other = llvm::cast<llvm::StructType>(right);
+    if (structure->isOpaque() || other->isOpaque() ||
+        structure->isPacked() != other->isPacked()) return false;
+  } else if (auto *array = llvm::dyn_cast<llvm::ArrayType>(left)) {
+    if (array->getNumElements() != llvm::cast<llvm::ArrayType>(right)->getNumElements()) return false;
+  } else if (auto *vector = llvm::dyn_cast<llvm::VectorType>(left)) {
+    if (vector->getElementCount() != llvm::cast<llvm::VectorType>(right)->getElementCount()) return false;
+  } else if (auto *function = llvm::dyn_cast<llvm::FunctionType>(left)) {
+    if (function->isVarArg() != llvm::cast<llvm::FunctionType>(right)->isVarArg()) return false;
+  } else {
+    // Primitive types are context-unique and were handled by pointer equality.
+    // Do not guess layouts for target-specific extension types.
+    return false;
+  }
+  if (left->getNumContainedTypes() != right->getNumContainedTypes()) return false;
+  for (unsigned i = 0; i < left->getNumContainedTypes(); ++i)
+    if (!sameUnitType(left->getContainedType(i), right->getContainedType(i), seen)) return false;
+  return true;
+}
+
+
 inline bool sameSourceAnnotations(llvm::DINodeArray left, llvm::DINodeArray right) {
   return (left.empty() && right.empty()) || left.get() == right.get();
 }

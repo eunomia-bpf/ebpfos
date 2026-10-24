@@ -78,7 +78,8 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
    if(!global->hasLocalLinkage())
     if(auto *existing=old.getParent()->getNamedValue(name)) {
      auto *data=dyn_cast<GlobalVariable>(existing);
-     if(!data || data->hasLocalLinkage() || data->getValueType()!=global->getValueType() ||
+     std::set<std::pair<Type *,Type *>> types;
+     if(!data || data->hasLocalLinkage() || !component_link::sameUnitType(data->getValueType(),global->getValueType(),types) ||
         data->getAddressSpace() || data->isThreadLocal() || data->isConstant()!=global->isConstant())return nullptr;
     }
    choices.push_back({-1,global,offset});remaining=next;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "unit_types.h"
+#include "../idioms/finite_symbol_results.h"
 #include "packet_layout.h"
 #include "transport_abi.h"
 #include "../debug_linkage.h"
@@ -379,6 +380,47 @@ static bool normalizeArgumentExtensions(Function &declaration,const Function &pr
  outs()<<"compiled_argument_extensions "<<declaration.getName()<<" attributes="<<removed.size()<<'\n';
  return true;
 }
+// An address-bearing import retains the source callback ABI. Reverse a
+// single-choice result codec at its real provider, then reuse the independent
+// unused-input restoration. Prove the composition on a module copy first:
+// neither a failed match nor an executable adapter may alter the provider.
+static bool restoreCallbackSymbolResult(const Function &declaration,Function &provider) {
+ if(!Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
+    !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+    !declaration.getReturnType()->isPointerTy() || !provider.getReturnType()->isIntegerTy(32) ||
+    declaration.hasFnAttribute("ebpfos.symbol.results") || unusedPointerUses(declaration) ||
+    declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
+    declaration.getMetadata("ebpfos.native.entry") || provider.getMetadata("ebpfos.native.entry") ||
+    !completeArgumentRecords(declaration) || !completeArgumentRecords(provider))return false;
+ for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.scalar-tail","ebpfos.varargs"})
+  if(declaration.getFnAttribute(key)!=provider.getFnAttribute(key))return false;
+ auto *left=logicalSignature(declaration),*right=logicalSignature(provider);
+ if(!left || !right)return false;
+ std::set<std::pair<DIType *,DIType *>> compared;
+ if(!component_link::sameSourceType(left,right,compared)) {
+  if(!component_link::zeroBasedSourceArrays(declaration) || !component_link::zeroBasedSourceArrays(provider))return false;
+  compared.clear();if(!component_link::sameSourceType(left,right,compared,true))return false;
+ }
+ auto restore=[&](Function &original)->Function * {
+  auto *restored=ebpfos::restoreSingleSymbolResult(original,true);if(!restored)return nullptr;
+  if(restored->getFunctionType()!=declaration.getFunctionType()) {
+   auto name=restored->getName().str();auto *module=restored->getParent();
+   if(!restoreUnusedPointerDefinition(declaration,*restored))return nullptr;
+   restored=module->getFunction(name);
+  }
+  if(restored->getFunctionType()!=declaration.getFunctionType() ||
+     restored->getCallingConv()!=declaration.getCallingConv() ||
+     !sameRegisterABI(declaration,*restored) ||
+     !component_link::sameUnitSourceTypes(declaration,*restored))return nullptr;
+  return restored;
+ };
+ auto probe=CloneModule(*provider.getParent());
+ if(!restore(*probe->getFunction(provider.getName())))return false;
+ auto *restored=restore(provider);
+ assert(restored && "proved callback restoration must reproduce on its provider");
+ restored->addFnAttr("ebpfos.source.callable-registers");
+ outs()<<"restored_callback_symbol_result "<<restored->getName()<<'\n';return true;
+}
 // Used only with a real compiled definition and a declaration in another unit.
 // Full logical source types and register contracts still match. Only proved
 // unused words or private packet values can change their physical transport.
@@ -406,6 +448,7 @@ inline Function *adapt(Function &declaration,Function &provider) {
      declaration.getCallingConv()!=provider.getCallingConv()))
   return repackPacketArguments(declaration,provider);
  if(!complete)return nullptr;
+ if(restoreCallbackSymbolResult(declaration,provider))return &declaration;
  if(auto *result=bindArgumentResult(declaration,provider))return result;
  bool normalized=normalizeArgumentExtensions(declaration,provider,false,true);
  if(declaration.getFunctionType()==provider.getFunctionType())return normalized?&declaration:nullptr;

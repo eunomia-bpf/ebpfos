@@ -15,7 +15,7 @@ namespace ebpfos {
 // zero, so every caller keeps exactly its existing decoder and observations.
 // This restores an ABI; the native prototype still checks every argument and
 // supplies the result's actual type/lifetime. No scalar is cast to a pointer.
-inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
+inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old,bool compiledConstant=false) {
   using namespace llvm;
   auto contract=old.getFnAttribute("ebpfos.symbol.results");
   if(!contract.isStringAttribute() || !old.getReturnType()->isIntegerTy(32) ||
@@ -30,7 +30,22 @@ inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
   if(!ordinary(old.getAttributes()) ||
       (old.getCallingConv()!=CallingConv::C && old.getCallingConv()!=CallingConv::Fast))return nullptr;
   StringRef code=contract.getValueAsString();bool null=code=="N;";unsigned argument=0;
-  if(!null) {
+  Constant *fixed=nullptr;
+  if(!null && !code.starts_with("A")) {
+    if(!compiledConstant || !Triple(old.getParent()->getTargetTriple()).isBPF() ||
+        old.getSection()==".ksyms" || old.getMetadata("ebpfos.native.entry"))return nullptr;
+    auto [length,tail]=code.split(':');uint64_t bytes=0,offset=0;
+    if(tail.data()==nullptr || length.getAsInteger(10,bytes) || !bytes || bytes>=tail.size())return nullptr;
+    StringRef name=tail.take_front(bytes);tail=tail.drop_front(bytes);
+    if(!tail.consume_front(":" ) || !tail.consume_back(";") || tail.contains(';') ||
+        tail.getAsInteger(10,offset))return nullptr;
+    auto *global=old.getParent()->getGlobalVariable(name,true);
+    if(!global || !compiledFiniteResultGlobal(*global) || !global->getValueType()->isSized())return nullptr;
+    auto extent=old.getParent()->getDataLayout().getTypeAllocSize(global->getValueType());
+    if(extent.isScalable() || offset>extent.getFixedValue())return nullptr;
+    fixed=ConstantExpr::getInBoundsGetElementPtr(Type::getInt8Ty(old.getContext()),global,
+        ConstantInt::get(Type::getInt64Ty(old.getContext()),offset));
+  } else if(!null) {
     if(!code.consume_front("A") || !code.consume_back(";") ||
         code.getAsInteger(10,argument) || argument>=old.arg_size() ||
         !old.getArg(argument)->getType()->isPointerTy() ||
@@ -53,6 +68,16 @@ inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
       pointer->getSizeInBits()!=64 || pointer->getDWARFAddressSpace() ||
       !pointer->getAnnotations().empty())return nullptr;
+  // Restore only the result description when compiled inputs still use
+  // their proved physical transport. Input restoration is a separate proof.
+  if(compiledConstant) {
+    auto *scope=old.getSubprogram();
+    if(!scope || !scope->getType() || scope->getType()->getTypeArray().size()!=old.arg_size()+1)return nullptr;
+    auto inputs=scope->getType()->getTypeArray();SmallVector<Metadata *,8> types(inputs.begin(),inputs.end());
+    types[0]=signature->getTypeArray()[0];
+    signature=DISubroutineType::get(old.getContext(),scope->getType()->getFlags(),
+        scope->getType()->getCC(),MDTuple::get(old.getContext(),types));
+  }
   SmallVector<CallInst *,8> calls;
   for(User *user:old.users()) {
     auto *call=dyn_cast<CallInst>(user);
@@ -97,7 +122,7 @@ inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
   for(ReturnInst *ret:returns) {
     IRBuilder<> builder(ret);builder.SetCurrentDebugLocation(ret->getDebugLoc());
     builder.CreateRet(null ? static_cast<Value *>(ConstantPointerNull::get(builder.getPtrTy())) :
-        next->getArg(argument));ret->eraseFromParent();
+        fixed ? static_cast<Value *>(fixed) : next->getArg(argument));ret->eraseFromParent();
   }
   for(CallInst *call:calls) {
     IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
@@ -109,7 +134,7 @@ inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
     call->replaceAllUsesWith(builder.getInt32(0));call->eraseFromParent();
   }
   old.setSubprogram(nullptr);old.eraseFromParent();
-  errs()<<"NATIVE_SINGLE_SYMBOL_RESULT "<<next->getName()<<'\n';return next;
+  errs()<<(compiledConstant?"COMPILED_SINGLE_SYMBOL_RESULT ":"NATIVE_SINGLE_SYMBOL_RESULT ")<<next->getName()<<'\n';return next;
 }
 // A finite choice of source argument or fixed symbol addresses is a scalar result ABI.
 // Decode at every direct caller using the same actual arguments/symbol offsets;
@@ -160,6 +185,7 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
         auto width=scalarSourceWidth(dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[i]));
         scalarPacket&=width && width<=64;
       }
+    bool erasedInputs=false;
     if(compiled && symbolInputs)
       for(Argument &argument:old->args()) {
         auto *source=dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[argument.getArgNo()+1]);
@@ -171,7 +197,21 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
         }
         // Scalar widening preserves the register's role. Pointer erasure or
         // promotion changes the callable input interface and needs restoration.
-        symbolInputs&=source && ((source->getTag()==dwarf::DW_TAG_pointer_type)==argument.getType()->isPointerTy());
+        bool sameRole=source && ((source->getTag()==dwarf::DW_TAG_pointer_type)==argument.getType()->isPointerTy());
+        // A compiler-erased input is an unused register, not address bits.
+        // A fixed-data/NULL selector is independent of that register. The
+        // importer composes its existing unused-input and result proofs.
+        auto physical=scope->getType()->getTypeArray();
+        auto *erased=physical.size()==old->arg_size()+1 ?
+            dyn_cast_or_null<DIBasicType>(physical[argument.getArgNo()+1]) : nullptr;
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+        bool unused=!sameRole && pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+            pointer->getSizeInBits()==64 && !pointer->getDWARFAddressSpace() &&
+            argument.getType()->isIntegerTy(64) && erased &&
+            erased->getName()=="__ebpfos_unused_argument" && erased->getSizeInBits()==64 &&
+            erased->getEncoding()==dwarf::DW_ATE_unsigned &&
+            all_of(argument.users(),[](User *user){return isa<DbgInfoIntrinsic>(user);});
+        symbolInputs&=sameRole || unused;erasedInputs|=unused;
       }
     // A packet carrying only source scalars changes their transport, not
     // their address role. The ordinary importer still checks its exact layout.
@@ -241,7 +281,8 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
       }
     // A PHI cycle must have at least one real finite leaf. Keep large sets on
     // their original ABI; this compile-time bound does not cap source execution.
-    if(!closed || returns.empty() || symbols.empty() || symbols.size()>128)continue;
+    if(!closed || returns.empty() || symbols.empty() || symbols.size()>128 ||
+        (erasedInputs && any_of(symbols,[](Value *symbol){return isa<Argument>(symbol);})))continue;
     auto *word=Type::getInt32Ty(module.getContext());
     DenseMap<Value *,Value *> encoded;
     for(unsigned i=0;i<symbols.size();++i)encoded[symbols[i]]=ConstantInt::get(word,i);
