@@ -1,0 +1,42 @@
+check,value,unit,evidence
+inode_get_bytes,emitted,prepared_for_guest_admission,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+inode_sub_bytes,emitted,prepared_for_guest_admission,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+inode_newsize_ok,native,image-link: 7,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+inode_add_bytes,emitted,prepared_for_guest_admission,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+simple_getattr,emitted,prepared_for_guest_admission,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+inode_query_iversion,emitted,prepared_for_guest_admission,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+inode_maybe_inc_iversion,emitted,prepared_for_guest_admission,results/rt-inode-accounting-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+inode_get_bytes_admission_refusal,-13,program_load;unavailable_external_function__raw_spin_lock,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+inode_sub_bytes_admission_refusal,-13,program_load;unavailable_external_function__raw_spin_lock,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+inode_add_bytes_admission_refusal,-13,program_load;unavailable_external_function__raw_spin_lock,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+simple_getattr_admission_refusal,-13,program_load;unavailable_external_function_generic_fillattr,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+new_verified_exports,2,independent_components;resident_credential_bindings_preserved,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+ordinary_inode_cases,64,per_execution;51_checks;FIFO_operations_and_unlinked_FIFO_handle;unsupported_xattr_preserves_buffer;8192_byte_extension_zero_tail_and_retruncate;hard_link_and_symlink;rename;chmod;shared_inode_link_counts;unlinked_open_file;guard_page_EFAULT_preserves_position_and_bytes;ENOENT_and_EBADF,results/rt-inode-accounting-batches-20261021-01/guest-checked/native/console.csv.gz
+console_first,64,separate_native_matching_cases,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+process_and_terminal_first,192,separate_native_matching_cases,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+process_and_terminal_restored,192,separate_native_matching_cases,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+inode_maybe_inc_iversion_actual_calls,33,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+inode_query_iversion_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_inode_maybe_inc_iversion_calls,1,actual_parent_entry_calls;includes_workload_output,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_inode_query_iversion_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_inode_maybe_inc_iversion_calls,1,actual_parent_entry_calls;includes_workload_output,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_inode_query_iversion_calls,0,actual_parent_entry_calls;includes_workload_output,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+inode_add_bytes_verifier,36,processed_instructions;refused_unavailable_external_function;unchanged_L1_1000000_limit,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+inode_get_bytes_verifier,33,processed_instructions;refused_unavailable_external_function;unchanged_L1_1000000_limit,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+inode_maybe_inc_iversion_verifier,115,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/candidate11.verifier.gz
+inode_query_iversion_verifier,73,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/candidate9.verifier.gz
+inode_sub_bytes_verifier,36,processed_instructions;refused_unavailable_external_function;unchanged_L1_1000000_limit,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/candidate6.verifier.gz
+simple_getattr_verifier,27,processed_instructions;refused_unavailable_external_function;unchanged_L1_1000000_limit,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/session-0/candidate8.verifier.gz
+native_comparisons,7,separate_native_matching_outputs,results/rt-inode-accounting-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-inode-accounting-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-inode-accounting-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_and_one_compiled_boot,results/rt-inode-accounting-batches-20261021-01/guest-checked/differential.json.gz
