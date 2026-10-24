@@ -1,5 +1,12 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The October23 [entry-contract refresh/CSV](../../experiments/p-asm-files/entry-contract-refresh-20261023/analysis.md)
+finds that a function keeps its symbol name while source-extractor and image
+ordinals differ. The first image-ID filename check fails before compilation;
+select source files from the extractor symbol table and retain image IDs only
+for image linking. The corrected 115-unit replay gains one body and closure;
+its failed setup supplies no execution evidence.
+
 The [October21 required/trusted-contract replay and CSV](../../experiments/eval/witnessed-contract-refresh-20261021/analysis.md) retain a fresh-freeze refusal: compiler source keys differed before and after the host build while another lane edited the passes. No KVM started, so this is neither a Linux-body compiler failure nor an admission delta. The retry uses a new raw directory and the same source, typed-stack inputs and measurement packaging. The failed capture remains in the report lineage with both keys; successful host compilation alone supplies no execution evidence.
 
 The [October19 accounting cost intake](../../experiments/eval/group-search-agent-20261019/cost-intake-readback.csv) finds a moving-reference label in its helper: passing origin/main leaves that literal as the source identity for several git-show reads. Resolve it once to a commit before reading any table. The retained symbolic-label diagnostic and final fixed-tree export have identical metrics;no compiler,KVM orperformance delta isclaimed. The final intake separates196/266 frozen classes from208/274 current comparisons andexcludes live U drafts. Raw symbolic export: results/wk-group-search-agent-20261019T180640Z/cost-intake-symbolic-ref-diagnostic.csv.gz.
