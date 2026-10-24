@@ -1,0 +1,613 @@
+kind,function,before,after,detail,evidence
+retained_baseline_refresh,closure_complete,3224,3226,,measurement-summary.json
+whole_image,closure_complete,3226,3226,,measurement-summary.json
+retained_baseline_refresh,named,3385,3380,,measurement-summary.json
+whole_image,named,3380,3388,,measurement-summary.json
+whole_image,compiled,15341,15341,"20,965 original image functions",
+paired_root,ZSTD_DDictHashSet_emplaceDDict,rc=-13,rc=-13,R2 invalid mem access 'scalar',after/verdicts.json
+paired_root,ZSTD_decompressBound,link_failure,link_failure,component unit ABI mismatch: ZSTD_findFrameSizeInfo,after/verdicts.json
+paired_root,ZSTD_decompressionMargin,link_failure,link_failure,component unit ABI mismatch: ZSTD_findFrameSizeInfo,after/verdicts.json
+paired_root,ZSTD_findDecompressedSize,link_failure,link_failure,component unit ABI mismatch: ZSTD_findFrameSizeInfo,after/verdicts.json
+paired_root,ZSTD_findFrameCompressedSize,link_failure,link_failure,component unit ABI mismatch: ZSTD_findFrameSizeInfo,after/verdicts.json
+paired_root,ZSTD_findFrameSizeInfo,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__absent_pages_in_range,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__acpi_acquire_global_lock,rc=-22,rc=-22,infinite loop detected at insn 32,after/verdicts.json
+paired_root,__arg_track_join,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__bpf_map_inc_not_zero,rc=-22,rc=-22,infinite loop detected at insn 17,after/verdicts.json
+paired_root,__bpf_strtoull,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__cpa_flush_tlb,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__find_event_file,rc=-22,rc=-22,infinite loop detected at insn 185,after/verdicts.json
+paired_root,__find_nth_and_andnot_bit,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__find_nth_and_bit,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__find_nth_bit,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__genradix_iter_peek,rc=-22,rc=-22,infinite loop detected at insn 82,after/verdicts.json
+paired_root,__genradix_iter_peek_prev,rc=-22,rc=-22,infinite loop detected at insn 58,after/verdicts.json
+paired_root,__htab_map_lookup_elem,rc=-22,rc=-22,infinite loop detected at insn 761,after/verdicts.json
+paired_root,__is_kfunc_ptr_arg_type,rc=-2,rc=-2,libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [67] section: -2,after/verdicts.json
+paired_root,__lookup_mnt,rc=-22,rc=-22,infinite loop detected at insn 76,after/verdicts.json
+paired_root,__pause_named_trigger,rc=-13,rc=-13,R6 invalid mem access 'scalar',after/verdicts.json
+paired_root,__power_supply_is_supplied_by,rc=-7,rc=-22,infinite loop detected at insn 390,after/verdicts.json
+paired_root,__printk_cpu_sync_wait,rc=-22,rc=-22,infinite loop detected at insn 5,after/verdicts.json
+paired_root,__radix_tree_lookup,rc=-22,rc=-22,infinite loop detected at insn 89,after/verdicts.json
+paired_root,__region_intersects,rc=-22,rc=-22,infinite loop detected at insn 30,after/verdicts.json
+paired_root,__resolve_freq,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__sysfs_match_string,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,__xas_next,rc=-22,rc=-22,infinite loop detected at insn 100,after/verdicts.json
+paired_root,__xas_prev,rc=-22,rc=-22,infinite loop detected at insn 100,after/verdicts.json
+paired_root,_kstrtol,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,_kstrtoul,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,_kstrtoull,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,_parse_integer,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,absent_pages_in_range,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_data_get_property,rc=-22,rc=-22,infinite loop detected at insn 76,after/verdicts.json
+paired_root,acpi_dev_get_property,rc=-22,rc=-22,infinite loop detected at insn 81,after/verdicts.json
+paired_root,acpi_dev_uid_to_integer,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_device_is_battery,rc=-22,rc=-22,infinite loop detected at insn 108,after/verdicts.json
+paired_root,acpi_enforce_resources_setup,rc=-22,rc=-22,infinite loop detected at insn 49,after/verdicts.json
+paired_root,acpi_gpe_set_masked_gpes,rc=-2,rc=-2,libbpf: failed to find BTF for extern 'strncasecmp' [75] section: -2,after/verdicts.json
+paired_root,acpi_info_matches_ids,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_is_pnp_device,link_failure,link_failure,component unit ABI mismatch: acpi_pnp_match,after/verdicts.json
+paired_root,acpi_ns_get_internal_name_length,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_of_match_device,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_os_name_setup,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,acpi_pnp_init,link_failure,link_failure,component unit ABI mismatch: acpi_pnp_match,after/verdicts.json
+paired_root,acpi_pnp_match,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,acpi_ps_get_depth_next,rc=-22,rc=-22,infinite loop detected at insn 335,after/verdicts.json
+paired_root,acpi_rs_encode_bitmask,rc=0,rc=0,,after/verdicts.json
+paired_root,acpi_ut_get_interface,rc=-22,rc=-22,infinite loop detected at insn 107,after/verdicts.json
+paired_root,acpi_ut_is_pci_root_bridge,rc=-22,rc=-22,infinite loop detected at insn 29,after/verdicts.json
+paired_root,acpi_ut_remove_leading_zeros,rc=-22,rc=-22,infinite loop detected at insn 16,after/verdicts.json
+paired_root,acpi_ut_remove_whitespace,rc=-22,rc=-22,infinite loop detected at insn 33,after/verdicts.json
+paired_root,adjust_historical_crosststamp,rc=0,rc=0,,after/verdicts.json
+paired_root,amd_dynamic_epp_param,rc=-22,rc=-22,infinite loop detected at insn 32,after/verdicts.json
+paired_root,amd_prefcore_param,rc=-22,rc=-22,infinite loop detected at insn 22,after/verdicts.json
+paired_root,anon_vma_interval_tree_iter_first,rc=-22,rc=-22,infinite loop detected at insn 131,after/verdicts.json
+paired_root,anon_vma_interval_tree_iter_next,rc=-22,rc=-22,infinite loop detected at insn 36,after/verdicts.json
+paired_root,assign_cpus_to_groups,rc=-22,rc=-22,infinite loop detected at insn 74,after/verdicts.json
+paired_root,atkbd_set_force_release,rc=-2,rc=-2,libbpf: failed to find BTF for extern 'strncasecmp' [147] section: -2,after/verdicts.json
+paired_root,auxiliary_match,rc=-22,rc=-22,infinite loop detected at insn 270,after/verdicts.json
+paired_root,auxiliary_match_id,rc=-22,rc=-22,infinite loop detected at insn 258,after/verdicts.json
+paired_root,bitmap_bitremap,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,bitmap_find_next_zero_area_off,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,bitmap_getnum,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,bitmap_parselist,rc=-2,rc=-2,libbpf: failed to find BTF for extern 'strncasecmp' [37] section: -2,after/verdicts.json
+paired_root,bitmap_remap,rc=-13,rc=-13,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,bpf_core_essential_name_len,rc=-28,rc=-28,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,bpf_core_match_member,rc=-22,rc=-22,recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572(),after/verdicts.json
+paired_root,bpf_core_names_match,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,bpf_get_linfo_file_line,rc=-22,rc=-22,infinite loop detected at insn 458,after/verdicts.json
+paired_root,bpf_get_raw_tracepoint,rc=-2,rc=-2,libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2,after/verdicts.json
+paired_root,bpf_link_inc_not_zero,rc=-22,rc=-22,infinite loop detected at insn 14,after/verdicts.json
+paired_root,bpf_map_inc_not_zero,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,bpf_prog_get_file_line,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,bpf_strtol,rc=-22,rc=-22,R4 type=scalar expected=fp,after/verdicts.json
+paired_root,bpf_strtoul,rc=-22,rc=-22,R4 type=scalar expected=fp,after/verdicts.json
+paired_root,bpf_task_acquire,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,btf_check_iter_arg,rc=-22,rc=-22,infinite loop detected at insn 150,after/verdicts.json
+paired_root,btf_check_sorted,rc=-13,rc=-13,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,btf_ctx_arg_idx,rc=-22,rc=-22,infinite loop detected at insn 174,after/verdicts.json
+paired_root,btf_find_by_name_kind,rc=-22,rc=-22,recursive call from __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64() to __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64(),after/verdicts.json
+paired_root,btf_find_decl_tag_value,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,btf_find_kptr,rc=-22,rc=-22,infinite loop detected at insn 688,after/verdicts.json
+paired_root,btf_find_next_decl_tag,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,btf_is_dynptr_ptr,rc=-22,rc=-22,infinite loop detected at insn 122,after/verdicts.json
+paired_root,btf_is_module,rc=-22,rc=-22,infinite loop detected at insn 25,after/verdicts.json
+paired_root,btf_is_projection_of,rc=-22,rc=-22,infinite loop detected at insn 49,after/verdicts.json
+paired_root,btf_param_match_suffix,rc=-28,rc=-28,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,btf_parse_graph_root,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,btf_type_is_struct_ptr,rc=-22,rc=-22,arg#0 reference type('FWD btf') size cannot be determined: -22,after/verdicts.json
+paired_root,btf_type_is_struct_ptr.10428,rc=-22,rc=-22,infinite loop detected at insn 123,after/verdicts.json
+paired_root,btf_type_resolve_func_ptr,rc=-22,rc=-22,infinite loop detected at insn 140,after/verdicts.json
+paired_root,btf_type_resolve_ptr,rc=-22,rc=-22,infinite loop detected at insn 125,after/verdicts.json
+paired_root,btf_type_skip_modifiers,rc=-22,rc=-22,infinite loop detected at insn 183,after/verdicts.json
+paired_root,calculate_node_totalpages,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,choose_mountpoint_rcu,rc=-22,rc=-22,infinite loop detected at insn 88,after/verdicts.json
+paired_root,cmdline_parse_kernelcore,rc=-22,rc=-22,infinite loop detected at insn 86,after/verdicts.json
+paired_root,cmp_btf_name_size,rc=-22,rc=-22,infinite loop detected at insn 89,after/verdicts.json
+paired_root,compare_pnp_id,rc=-22,rc=-22,infinite loop detected at insn 42,after/verdicts.json
+paired_root,console_msg_format_setup,rc=-22,rc=-22,infinite loop detected at insn 32,after/verdicts.json
+paired_root,coredump_filter_setup,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,count_mounts,rc=-22,rc=-22,infinite loop detected at insn 68,after/verdicts.json
+paired_root,cpufreq_driver_resolve_freq,rc=-22,rc=-22,access beyond struct cpumask at off 0 size 768,after/verdicts.json
+paired_root,cpufreq_frequency_table_cpuinfo,rc=-22,rc=-22,infinite loop detected at insn 49,after/verdicts.json
+paired_root,cpufreq_frequency_table_get_index,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,cpufreq_frequency_table_verify,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,cpufreq_generic_frequency_table_verify,rc=-22,rc=-22,access beyond struct cpufreq_cpuinfo at off 0 size 40,after/verdicts.json
+paired_root,cpufreq_table_index_unsorted,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,debug_alt,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,deferred_probe_timeout_setup,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,device_store_int,rc=-13,rc=-13,R7 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,device_store_ulong,rc=-13,rc=-13,R7 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,dname_to_vma_addr,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,do_kernel_range_flush,rc=-22,rc=-22,infinite loop detected at insn 28,after/verdicts.json
+paired_root,driver_allows_async_probing,rc=-22,rc=-22,infinite loop detected at insn 111,after/verdicts.json
+paired_root,early_calculate_totalpages,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,early_parse_cmdline,rc=-22,rc=-22,infinite loop detected at insn 48,after/verdicts.json
+paired_root,early_proc_mem_force_override,rc=-22,rc=-22,infinite loop detected at insn 235,after/verdicts.json
+paired_root,ebpfos_component_gate_try_enter,rc=-22,rc=-22,infinite loop detected at insn 9,after/verdicts.json
+paired_root,ebpfos_step_filter,rc=-2,rc=-2,libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2,after/verdicts.json
+paired_root,eprobe_dyn_event_match,rc=-22,rc=-22,R1 type=scalar expected=fp,after/verdicts.json
+paired_root,errseq_set,rc=-22,rc=-22,infinite loop detected at insn 24,after/verdicts.json
+paired_root,event_enable_count_probe,rc=-22,rc=-22,kernel btf_id 41127 is not a function,after/verdicts.json
+paired_root,event_trigger_parse_num,rc=-13,rc=-13,R8 invalid mem access 'scalar',after/verdicts.json
+paired_root,exact_lock,rc=-13,rc=-13,,after/verdicts.json
+paired_root,exclusive_event_installable,rc=-22,rc=-22,infinite loop detected at insn 79,after/verdicts.json
+paired_root,fgraph_retrieve_data,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,fgraph_retrieve_parent_data,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,fill_from_stack,rc=-22,rc=-22,infinite loop detected at insn 275,after/verdicts.json
+paired_root,filter_assign_type,rc=-22,rc=-22,R1 type=scalar expected=fp,after/verdicts.json
+paired_root,filter_build_regex,link_failure,link_failure,component unit ABI mismatch: regex_match_end,after/verdicts.json
+paired_root,find_event_file,rc=-22,rc=-22,infinite loop detected at insn 231,after/verdicts.json
+paired_root,find_filesystem,rc=-22,rc=-22,infinite loop detected at insn 36,after/verdicts.json
+paired_root,find_named_trigger,rc=-22,rc=-22,infinite loop detected at insn 129,after/verdicts.json
+paired_root,find_pid_ns,rc=-22,rc=-22,infinite loop detected at insn 54,after/verdicts.json
+paired_root,find_task_by_pid_ns,rc=-22,rc=-22,infinite loop detected at insn 88,after/verdicts.json
+paired_root,find_task_by_vpid,rc=-13,rc=-13,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",after/verdicts.json
+paired_root,find_uprobe_rcu,rc=-22,rc=-22,infinite loop detected at insn 18,after/verdicts.json
+paired_root,find_vpid,rc=-13,rc=-13,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",after/verdicts.json
+paired_root,flag_nproc_exceeded,rc=-22,rc=-22,infinite loop detected at insn 40,after/verdicts.json
+paired_root,ftrace_func_mapper_find_ip,rc=-22,rc=-22,infinite loop detected at insn 69,after/verdicts.json
+paired_root,ftrace_lookup_ip,rc=-22,rc=-22,infinite loop detected at insn 69,after/verdicts.json
+paired_root,ftrace_match,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,ftrace_ops_test,rc=-13,rc=-13,R1 invalid mem access 'scalar',after/verdicts.json
+paired_root,ftrace_traceoff_count,rc=-22,rc=-22,access beyond struct list_head at off 0 size 592,after/verdicts.json
+paired_root,ftrace_traceon_count,rc=-22,rc=-22,access beyond struct list_head at off 0 size 592,after/verdicts.json
+paired_root,fw_devlink_setup,rc=-22,rc=-22,infinite loop detected at insn 46,after/verdicts.json
+paired_root,fw_devlink_sync_state_setup,rc=-22,rc=-22,infinite loop detected at insn 36,after/verdicts.json
+paired_root,gds_parse_cmdline,rc=-22,rc=-22,infinite loop detected at insn 40,after/verdicts.json
+paired_root,get_call_len,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,get_next_freq,rc=-13,rc=-13,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,get_options,rc=-22,rc=-22,infinite loop detected at insn 38,after/verdicts.json
+paired_root,get_pfn_range_for_nid,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,get_pi_state,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,get_work_pool,rc=-22,rc=-22,infinite loop detected at insn 44,after/verdicts.json
+paired_root,glob_match,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,glob_match_len,rc=-13,rc=-13,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,glob_match_str,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,hash_contains_ip,rc=-22,rc=-22,infinite loop detected at insn 151,after/verdicts.json
+paired_root,hid_find_field,rc=-22,rc=-22,infinite loop detected at insn 81,after/verdicts.json
+paired_root,hid_ignore,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,hidinput_count_leds,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,hidinput_get_led_field,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,hidinput_getkeycode,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,hidinput_locate_usage,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,hidinput_setkeycode,rc=-13,rc=-13,R9 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,hrtimer_active,rc=-22,rc=-22,infinite loop detected at insn 10,after/verdicts.json
+paired_root,htab_lru_map_gen_lookup,rc=-22,rc=-22,callback function not static,after/verdicts.json
+paired_root,htab_lru_map_lookup_elem,rc=-13,rc=-13,R6 invalid mem access 'scalar',after/verdicts.json
+paired_root,htab_lru_map_lookup_elem_sys,rc=-22,rc=-22,infinite loop detected at insn 780,after/verdicts.json
+paired_root,htab_lru_percpu_map_lookup_percpu_elem,rc=-13,rc=-13,R7 invalid mem access 'scalar',after/verdicts.json
+paired_root,htab_map_gen_lookup,rc=-22,rc=-22,callback function not static,after/verdicts.json
+paired_root,htab_map_get_next_key,rc=-22,rc=-22,libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL,after/verdicts.json
+paired_root,htab_map_lookup_elem,rc=-22,rc=-22,infinite loop detected at insn 780,after/verdicts.json
+paired_root,htab_of_map_gen_lookup,rc=-22,rc=-22,callback function not static,after/verdicts.json
+paired_root,htab_of_map_lookup_elem,rc=-22,rc=-22,infinite loop detected at insn 788,after/verdicts.json
+paired_root,htab_percpu_map_gen_lookup,rc=-22,rc=-22,callback function not static,after/verdicts.json
+paired_root,htab_percpu_map_lookup_percpu_elem,rc=-22,rc=-22,infinite loop detected at insn 802,after/verdicts.json
+paired_root,ident_pmd_init,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,idr_find,rc=-22,rc=-22,infinite loop detected at insn 52,after/verdicts.json
+paired_root,inode_maybe_inc_iversion,rc=-22,rc=-22,infinite loop detected at insn 32,after/verdicts.json
+paired_root,inode_query_iversion,rc=-22,rc=-22,infinite loop detected at insn 10,after/verdicts.json
+paired_root,inode_set_ctime_deleg,rc=-22,rc=-22,infinite loop detected at insn 97,after/verdicts.json
+paired_root,inode_set_flags,rc=-22,rc=-22,infinite loop detected at insn 32,after/verdicts.json
+paired_root,integral_cutoff_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,io_delay_param,rc=-22,rc=-22,infinite loop detected at insn 45,after/verdicts.json
+paired_root,iov_iter_gap_alignment,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,is_kfunc_arg_const_mem_size,rc=-22,rc=-22,infinite loop detected at insn 125,after/verdicts.json
+paired_root,is_kfunc_arg_scalar_with_name,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,is_range_tree_set,rc=-22,rc=-22,infinite loop detected at insn 99,after/verdicts.json
+paired_root,is_rlimit_overlimit,rc=-22,rc=-22,infinite loop detected at insn 39,after/verdicts.json
+paired_root,k_d_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,k_i_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,k_po_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,k_pu_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,kernfs_get_active,rc=-22,rc=-22,infinite loop detected at insn 18,after/verdicts.json
+paired_root,kernfs_name_compare,rc=-22,rc=-22,infinite loop detected at insn 99,after/verdicts.json
+paired_root,kernfs_name_hash,rc=-28,rc=-28,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kobject_get_unless_zero,rc=-22,rc=-22,infinite loop detected at insn 16,after/verdicts.json
+paired_root,kstrtoint,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtoll,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtos16,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtos8,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtou16,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtou8,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtouint,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,kstrtoull,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,ktime_expiry_to_cycles,rc=-22,rc=-22,infinite loop detected at insn 24,after/verdicts.json
+paired_root,ktime_get_coarse_real_ts64,rc=-22,rc=-22,infinite loop detected at insn 20,after/verdicts.json
+paired_root,ktime_get_coarse_real_ts64_mg,rc=-22,rc=-22,infinite loop detected at insn 10,after/verdicts.json
+paired_root,ktime_get_coarse_with_offset,rc=-22,rc=-22,infinite loop detected at insn 20,after/verdicts.json
+paired_root,ktime_get_resolution_ns,rc=-22,rc=-22,infinite loop detected at insn 8,after/verdicts.json
+paired_root,ktime_real_to_base_clock,rc=-22,rc=-22,infinite loop detected at insn 57,after/verdicts.json
+paired_root,l1d_flush_parse_cmdline,rc=-13,rc=-13,"invalid access to map value, value_size=1 off=1 size=1",after/verdicts.json
+paired_root,l1tf_cmdline,rc=-22,rc=-22,infinite loop detected at insn 64,after/verdicts.json
+paired_root,ldsem_down_read_trylock,rc=-22,rc=-22,infinite loop detected at insn 17,after/verdicts.json
+paired_root,license_is_gpl_compatible,rc=-22,rc=-22,infinite loop detected at insn 46,after/verdicts.json
+paired_root,llist_add,rc=-22,rc=-22,infinite loop detected at insn 25,after/verdicts.json
+paired_root,llist_add.15339,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,longest_prefix_match,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,lookup_constant,rc=-22,rc=-22,infinite loop detected at insn 228,after/verdicts.json
+paired_root,lookup_elem_raw,rc=-22,rc=-22,infinite loop detected at insn 58,after/verdicts.json
+paired_root,lookup_nulls_elem_raw,rc=-22,rc=-22,infinite loop detected at insn 57,after/verdicts.json
+paired_root,lpj_setup,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,lruvec_lru_size,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,map_madt_entry,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_device,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_string,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_token,rc=-22,rc=-22,R1 type=scalar expected=fp,after/verdicts.json
+paired_root,match_u64,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_uint,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,match_wildcard,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,matrix_alloc_area,rc=-13,rc=-13,"invalid access to memory, mem_size=56 off=56 size=8",after/verdicts.json
+paired_root,mds_cmdline,rc=-22,rc=-22,infinite loop detected at insn 66,after/verdicts.json
+paired_root,mmio_stale_data_parse_cmdline,rc=-22,rc=-22,infinite loop detected at insn 66,after/verdicts.json
+paired_root,mount_param,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,mutex_spin_on_owner,rc=-22,rc=-22,infinite loop detected at insn 64,after/verdicts.json
+paired_root,node_map_pfn_alignment,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,nonx32_setup,rc=-22,rc=-22,infinite loop detected at insn 36,after/verdicts.json
+paired_root,ns_tree_lookup_rcu,rc=-22,rc=-22,infinite loop detected at insn 36,after/verdicts.json
+paired_root,ntp_tick_adj_setup,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,offset_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,oops_setup,rc=-22,rc=-22,infinite loop detected at insn 25,after/verdicts.json
+paired_root,ops_equal,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,ops_references_ip,rc=-22,rc=-22,infinite loop detected at insn 220,after/verdicts.json
+paired_root,page_cache_next_miss,rc=-13,rc=-13,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,page_cache_prev_miss,rc=-13,rc=-13,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,panic_smp_self_stop,rc=-22,rc=-22,infinite loop detected at insn 3,after/verdicts.json
+paired_root,param_set_byte,rc=-22,rc=-22,R2 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_hexint,rc=-22,rc=-22,R2 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_int,rc=-22,rc=-22,R2 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_long,rc=-22,rc=-22,R3 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_short,rc=-22,rc=-22,R2 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_uint,rc=-22,rc=-22,R2 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_uint_minmax,rc=-13,rc=-13,R6 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,param_set_ullong,rc=-22,rc=-22,R3 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_ulong,rc=-22,rc=-22,R3 type=scalar expected=fp,after/verdicts.json
+paired_root,param_set_ushort,rc=-22,rc=-22,R2 type=scalar expected=fp,after/verdicts.json
+paired_root,parameq,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,parse_acpi,rc=-22,rc=-22,infinite loop detected at insn 106,after/verdicts.json
+paired_root,parse_option_str,rc=-22,rc=-22,infinite loop detected at insn 62,after/verdicts.json
+paired_root,parse_pci,rc=-22,rc=-22,infinite loop detected at insn 26,after/verdicts.json
+paired_root,path_check_mount,rc=-13,rc=-13,R7 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,pause_named_trigger,rc=-13,rc=-13,R6 invalid mem access 'scalar',after/verdicts.json
+paired_root,pcpu_alloc_area,rc=-13,rc=-13,R8 invalid mem access 'trusted_ptr_or_null_',after/verdicts.json
+paired_root,pcpu_block_update_hint_alloc,rc=-2,rc=-2,libbpf: failed to find BTF for extern '_find_next_zero_bit' [22] section: -2,after/verdicts.json
+paired_root,pcpu_chunk_refresh_hint,rc=-22,rc=-22,infinite loop detected at insn 42,after/verdicts.json
+paired_root,pcpu_find_block_fit,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,pcpu_free_area,link_failure,link_failure,component unit duplicate state needs binding: pcpu_unit_size,after/verdicts.json
+paired_root,pde_subdir_find,rc=-22,rc=-22,infinite loop detected at insn 48,after/verdicts.json
+paired_root,perf_event_groups_first,rc=-22,rc=-22,infinite loop detected at insn 72,after/verdicts.json
+paired_root,perf_output_copy_aux,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,pgdat_balanced,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,pick_earliest_pushable_dl_task,rc=-22,rc=-22,infinite loop detected at insn 60,after/verdicts.json
+paired_root,pipe_clear_nowait,rc=-22,rc=-22,infinite loop detected at insn 16,after/verdicts.json
+paired_root,platform_get_resource_byname,rc=-22,rc=-22,infinite loop detected at insn 135,after/verdicts.json
+paired_root,pnp_bus_match,rc=-13,rc=-13,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,pnp_possible_config,rc=-22,rc=-22,infinite loop detected at insn 103,after/verdicts.json
+paired_root,power_supply_match_device_by_name,rc=-22,rc=-22,infinite loop detected at insn 45,after/verdicts.json
+paired_root,prb_first_seq,rc=-22,rc=-22,infinite loop detected at insn 55,after/verdicts.json
+paired_root,prb_next_reserve_seq,rc=-22,rc=-22,infinite loop detected at insn 21,after/verdicts.json
+paired_root,process_shares_mm,rc=-22,rc=-22,infinite loop detected at insn 39,after/verdicts.json
+paired_root,propagate_mount_busy,rc=-13,rc=-13,R7 invalid mem access 'scalar',after/verdicts.json
+paired_root,property_entry_find,rc=-7,rc=-22,infinite loop detected at insn 273,after/verdicts.json
+paired_root,property_entry_get,rc=-7,rc=-22,infinite loop detected at insn 226,after/verdicts.json
+paired_root,psmouse_set_int_attr,rc=-13,rc=-13,"R7 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",after/verdicts.json
+paired_root,radix_tree_lookup,rc=-22,rc=-22,infinite loop detected at insn 51,after/verdicts.json
+paired_root,radix_tree_lookup_slot,rc=-22,rc=-22,infinite loop detected at insn 54,after/verdicts.json
+paired_root,radix_tree_tag_get,rc=-22,rc=-22,infinite loop detected at insn 86,after/verdicts.json
+paired_root,rate_limit_us_store,rc=-13,rc=-13,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,rb_first_postorder,rc=-22,rc=-22,infinite loop detected at insn 11,after/verdicts.json
+paired_root,rb_next_postorder,rc=-22,rc=-22,infinite loop detected at insn 27,after/verdicts.json
+paired_root,rb_validate_buffer,rc=-22,rc=-22,infinite loop detected at insn 162,after/verdicts.json
+paired_root,rcu_expedited_store,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,rcu_normal_store,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,rdrand_cmdline,rc=-22,rc=-22,infinite loop detected at insn 16,after/verdicts.json
+paired_root,read_ahead_kb_store,rc=-13,rc=-13,R7 invalid mem access 'scalar',after/verdicts.json
+paired_root,refcount_dec_not_one,rc=-22,rc=-22,infinite loop detected at insn 18,after/verdicts.json
+paired_root,refcount_inc_not_zero,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,refcount_inc_not_zero.15179,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,refcount_inc_not_zero.15343,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,regex_match_full,rc=-22,rc=-22,infinite loop detected at insn 48,after/verdicts.json
+paired_root,regex_match_glob,rc=-13,rc=-13,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",after/verdicts.json
+paired_root,regs_query_register_offset,rc=-22,rc=-22,infinite loop detected at insn 52,after/verdicts.json
+paired_root,reserve_mem_find_by_name_nolock,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,rfds_parse_cmdline,rc=-22,rc=-22,infinite loop detected at insn 42,after/verdicts.json
+paired_root,root_delay_setup,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,rwsem_spin_on_owner,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,serio_bus_match,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,serio_match_port,rc=-22,rc=-22,infinite loop detected at insn 42,after/verdicts.json
+paired_root,set_dhash_entries,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,set_dumpable,rc=-22,rc=-22,infinite loop detected at insn 30,after/verdicts.json
+paired_root,set_graph_max_depth_function,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,set_ihash_entries,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,set_mhash_entries,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,set_mphash_entries,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,set_tracepoint_printk,rc=-22,rc=-22,infinite loop detected at insn 33,after/verdicts.json
+paired_root,set_tracing_thresh,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,setup_acpi_sci,rc=-22,rc=-22,infinite loop detected at insn 70,after/verdicts.json
+paired_root,setup_init_pkru,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,setup_panic_sys_info,rc=-22,rc=-22,infinite loop detected at insn 68,after/verdicts.json
+paired_root,setup_show_lapic,rc=-22,rc=-22,infinite loop detected at insn 32,after/verdicts.json
+paired_root,setup_slub_max_order,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,setup_slub_min_order,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,sha256_blocks_generic,rc=-13,rc=-13,invalid write to stack R5 off=0 size=4,after/verdicts.json
+paired_root,simple_xattr_obj_cmpfn,rc=-22,rc=-22,infinite loop detected at insn 77,after/verdicts.json
+paired_root,slope_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,srbds_parse_cmdline,rc=-22,rc=-22,infinite loop detected at insn 26,after/verdicts.json
+paired_root,stop_trace_on_warning,rc=-22,rc=-22,infinite loop detected at insn 28,after/verdicts.json
+paired_root,strcmp,rc=-22,rc=-22,infinite loop detected at insn 13,after/verdicts.json
+paired_root,sustainable_power_store,rc=-13,rc=-13,R7 invalid mem access 'mem_or_null',after/verdicts.json
+paired_root,sys_info_parse_param,rc=-22,rc=-22,infinite loop detected at insn 27,after/verdicts.json
+paired_root,sysctl_is_alias,rc=-22,rc=-22,infinite loop detected at insn 50,after/verdicts.json
+paired_root,t_func_next,rc=-13,rc=-13,"invalid access to memory, mem_size=112 off=116 size=4",after/verdicts.json
+paired_root,t_next,rc=-13,rc=-13,R6 invalid mem access 'scalar',after/verdicts.json
+paired_root,tasklet_unlock_spin_wait,rc=-22,rc=-22,infinite loop detected at insn 8,after/verdicts.json
+paired_root,timekeeping_max_deferment,rc=-22,rc=-22,infinite loop detected at insn 8,after/verdicts.json
+paired_root,timekeeping_valid_for_hres,rc=-22,rc=-22,infinite loop detected at insn 8,after/verdicts.json
+paired_root,trace_array_find,rc=-22,rc=-22,infinite loop detected at insn 119,after/verdicts.json
+paired_root,trace_find_filtered_pid,rc=-22,rc=-22,infinite loop detected at insn 49,after/verdicts.json
+paired_root,trace_ignore_this_task,rc=-22,rc=-22,infinite loop detected at insn 90,after/verdicts.json
+paired_root,trace_pid_list_is_set,rc=-22,rc=-22,infinite loop detected at insn 78,after/verdicts.json
+paired_root,trace_probe_compare_arg_type,rc=-22,rc=-22,infinite loop detected at insn 196,after/verdicts.json
+paired_root,trace_probe_match_command_args,rc=-22,rc=-22,infinite loop detected at insn 384,after/verdicts.json
+paired_root,traceprobe_split_symbol_offset,rc=-22,rc=-22,Caller passes invalid args into func#2 ('__wk_btf_7374727062726b'),after/verdicts.json
+paired_root,trackpoint_is_dt_capable,rc=-28,rc=-28,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,tree_contains_unbindable,rc=-22,rc=-22,infinite loop detected at insn 54,after/verdicts.json
+paired_root,trie_lookup_elem,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,try_get_uprobe,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,tsc_early_khz_setup,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,tsx_async_abort_parse_cmdline,rc=-22,rc=-22,infinite loop detected at insn 66,after/verdicts.json
+paired_root,unpause_named_trigger,rc=-13,rc=-13,R6 invalid mem access 'scalar',after/verdicts.json
+paired_root,update_traceon_count,rc=-13,rc=-13,R4 invalid mem access 'scalar',after/verdicts.json
+paired_root,utf16s_to_utf8s,rc=-22,rc=-22,infinite loop detected at insn 41,after/verdicts.json
+paired_root,vma_interval_tree_iter_first,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,vma_interval_tree_iter_next,rc=-22,rc=-22,infinite loop detected at insn 46,after/verdicts.json
+paired_root,vma_interval_tree_subtree_search,rc=-22,rc=-22,infinite loop detected at insn 77,after/verdicts.json
+paired_root,vmap_node_shrink_count,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,will_become_orphaned_pgrp,rc=-22,rc=-22,infinite loop detected at insn 110,after/verdicts.json
+paired_root,xstate_calculate_size,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,xxh64,rc=-7,rc=-7,BPF program is too large. Processed 1000001 insn,after/verdicts.json
+paired_root,zlib_adler32,rc=-22,rc=-22,infinite loop detected at insn 250,after/verdicts.json
+paired_root,zlib_inflate,rc=-13,rc=-13,R8 cannot write into rdonly_untrusted_mem,after/verdicts.json
+paired_root,zlib_inflateIncomp,rc=-13,rc=-13,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",after/verdicts.json
+paired_root,zone_absent_pages_in_node,rc=-7,rc=-7,The sequence of 8193 jumps is too complex.,after/verdicts.json
+paired_root,zstd_find_frame_compressed_size,link_failure,link_failure,component unit ABI mismatch: ZSTD_findFrameSizeInfo,after/verdicts.json
+first_stop_count,verifier_limit,,114,before,
+first_stop_count,loop_bound,,162,before,
+first_stop_count,memory_bounds,,7,before,
+first_stop_count,other,,22,before,
+first_stop_count,pointer_provenance,,34,before,
+first_stop_count,admitted,,2,before,
+first_stop_count,native_catalog,,1,before,
+first_stop_count,component_link,,9,before,
+first_stop_count,unresolved_symbol,,7,before,
+first_stop_count,btf_prototype,,2,before,
+first_stop_count,global_linkage,,4,before,
+first_stop_count,call_structure,,2,before,
+first_stop_count,no_diagnostic_store,,1,before,
+first_stop_count,stack,,1,before,
+fresh_kvm_loads,before,,187,,
+first_stop_count,verifier_limit,,111,after,
+first_stop_count,loop_bound,,165,after,
+first_stop_count,memory_bounds,,7,after,
+first_stop_count,other,,22,after,
+first_stop_count,pointer_provenance,,34,after,
+first_stop_count,admitted,,2,after,
+first_stop_count,native_catalog,,1,after,
+first_stop_count,component_link,,9,after,
+first_stop_count,unresolved_symbol,,7,after,
+first_stop_count,btf_prototype,,2,after,
+first_stop_count,global_linkage,,4,after,
+first_stop_count,call_structure,,2,after,
+first_stop_count,no_diagnostic_store,,1,after,
+first_stop_count,stack,,1,after,
+fresh_kvm_loads,after,,17,,
+closed_frontier,R invalid mem access 'scalar',,153,,
+closed_frontier,,,148,,
+closed_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,143,,
+closed_frontier,infinite loop detected at insn N,,111,,
+closed_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,71,,
+closed_frontier,The sequence of N jumps is too complex.,,65,,
+closed_frontier,R invalid mem access 'trusted_ptr_or_null_',,63,,
+closed_frontier,R invalid mem access 'mem_or_null',,55,,
+closed_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,44,,
+closed_frontier,arg#N has unsupported set of tags,,44,,
+closed_frontier,verifier_failure,,43,,
+closed_frontier,R type=scalar expected=fp,,29,,
+closed_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,24,,
+closed_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+closed_frontier,"invalid access to memory, mem_size=N off=N size=N",,18,,
+closed_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+closed_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+closed_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,15,,
+closed_frontier,BPF program is too large. Processed N insn,,12,,
+closed_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+closed_frontier,"invalid access to map value, value_size=N off=N size=N",,10,,
+closed_frontier,R cannot write into rdonly_untrusted_mem,,8,,
+closed_frontier,"R unbounded memory access, make sure to bounds check any such access",,8,,
+closed_frontier,libbpf: failed to find BTF for extern 'init_top_pgt' [N] section: -N,,8,,
+closed_frontier,libbpf: extern (var ksym) '__percpu_area': not found in kernel BTF,,7,,
+closed_frontier,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,,7,,
+closed_frontier,At subprogram exit the register R is not a scalar value (untrusted_ptr_),,7,,
+closed_frontier,"R type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",,7,,
+closed_frontier,At subprogram exit the register R is not a scalar value (mem_or_null),,6,,
+closed_frontier,libbpf: failed to find BTF for extern 'special_kfunc_list' [N] section: -N,,6,,
+closed_frontier,"R is ptr_pid invalid variable offset: off=N, var_off=(0x0; 0xffffffff0)",,6,,
+closed_frontier,At subprogram exit the register R is not a scalar value (rdonly_untrusted_mem),,5,,
+closed_frontier,component unit ABI mismatch: ZSTD_findFrameSizeInfo,,5,,
+closed_frontier,libbpf: failed to find BTF for extern 'strncasecmp' [N] section: -N,,5,,
+closed_frontier,libbpf: failed to find BTF for extern 'strncmp' [N] section: -N,,5,,
+closed_frontier,math between mem pointer and register with unbounded min value is not allowed,,5,,
+closed_frontier,recursive call from <fn>() to <fn>(),,5,,
+closed_frontier,Possibly NULL pointer passed to trusted arg0,,5,,
+closed_frontier,At subprogram exit the register R is not a scalar value (mem),,5,,
+closed_frontier,access beyond struct (anon) at off N size N,,4,,
+closed_frontier,callback function not static,,4,,
+closed_frontier,math between fp pointer and register with unbounded min value is not allowed,,3,,
+closed_frontier,Caller passes invalid args into func#N ('<fn>'),,3,,
+closed_frontier,load succeeded without independent global-root prototype verification,,3,,
+closed_frontier,R bitwise operator |= on pointer prohibited,,3,,
+closed_frontier,component unit ABI mismatch: bad_inode_permission,,3,,
+closed_frontier,value -N makes map_value pointer be out of bounds,,3,,
+closed_frontier,value -N makes mem pointer be out of bounds,,2,,
+closed_frontier,component unit ABI mismatch: acpi_pnp_match,,2,,
+closed_frontier,At subprogram exit the register R is not a scalar value (trusted_ptr_),,2,,
+closed_frontier,libbpf: failed to find BTF for extern 'init_stack' [N] section: -N,,2,,
+closed_frontier,arg#N reference type('FUNC_PROTO ') size cannot be determined: -N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_l1_services': -N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -N,,2,,
+closed_frontier,access beyond the end of member ip (mend:N) in struct dyn_ftrace with off N size N,,2,,
+closed_frontier,access beyond struct list_head at off N size N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern '_stext' [N] section: -N,,2,,
+closed_frontier,dereference of modified untrusted_ptr_ ptr R off=N disallowed,,2,,
+closed_frontier,libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs,,2,,
+closed_frontier,invalid write to stack R off=N size=N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern '__per_cpu_start' [N] section: -N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern '_find_next_zero_bit' [N] section: -N,,2,,
+closed_frontier,access beyond struct load_weight at off N size N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_ptr_tag_ids': -N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern 'seq_put_hex_ll' [N] section: -N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern '__sort_r' [N] section: -N,,2,,
+closed_frontier,libbpf: failed to find BTF for extern '__start___trace_bprintk_fmt': -N,,2,,
+closed_frontier,cannot access ptr member mm with moff N in struct mmu_gather with off N size N,,2,,
+closed_frontier,cannot access ptr member tr with moff N in struct trace_iterator with off N size N,,2,,
+closed_frontier,"kernel-src/lib/lz4/lz4defs.h:N:N: in function LZ4_decompress_safe_continue i32 (ptr, ptr, ptr, i32, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [N] section: -N,,1,,
+closed_frontier,component unit ABI mismatch: strlen,,1,,
+closed_frontier,"R is ptr_range invalid variable offset: off=N, var_off=(0xf; 0x7fffffff0)",,1,,
+closed_frontier,access beyond the end of member type (mend:N) in struct bpf_reg_state with off N size N,,1,,
+closed_frontier,access beyond the end of member start (mend:N) in struct map_range with off N size N,,1,,
+closed_frontier,component unit ABI mismatch: ncpus_cmp_func,,1,,
+closed_frontier,math between map_value pointer and N is not allowed,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'uretprobe_trampoline_entry' [N] section: -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'btf_allowlist_d_path': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -N,,1,,
+closed_frontier,component unit ABI mismatch: _find_next_bit,,1,,
+closed_frontier,value -N makes func pointer be out of bounds,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -N,,1,,
+closed_frontier,arg#N reference type('FWD btf') size cannot be determined: -N,,1,,
+closed_frontier,math between ptr_ pointer and N is not allowed,,1,,
+closed_frontier,access beyond the end of member tmp_id_gen (mend:N) in struct bpf_idmap with off N size N,,1,,
+closed_frontier,Exact retained current compiler product,,1,,
+closed_frontier,"R is ptr_range invalid variable offset: off=N, var_off=(0x8; 0x7fffffff0)",,1,,
+closed_frontier,access beyond struct cpumask at off N size N,,1,,
+closed_frontier,access beyond struct cpufreq_cpuinfo at off N size N,,1,,
+closed_frontier,"R is ptr_cpupri invalid variable offset: off=N, var_off=(0x0; 0x3ffffff8)",,1,,
+closed_frontier,libbpf: extern (func ksym) 'rdtsc': not found in kernel or module BTFs,,1,,
+closed_frontier,access beyond struct device_attribute at off N size N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_atomic_byte_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_l1_atomic_services': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_function_output_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_import_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic32_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic64_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_clflush_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_clflushopt_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_cli_save_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_clwb_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_cmp_mask_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_compiler_barrier_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_cpuid_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_current_task_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_invlpg_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_load32_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_popf64_restore_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_prefetcht0_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_prefetchw_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_pushf64_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdseed64_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdtsc_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_rdtscp_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr0_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr2_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr3_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_read_cr4_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_reload_cr3_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_sti_restore_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_tzcnt64_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_kprog_atomic_ids': -N,,1,,
+closed_frontier,component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_l1_nonsleep_services': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_step_ids': -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'ebpfos_typed_fault_ids': -N,,1,,
+closed_frontier,"R type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_",,1,,
+closed_frontier,kernel btf_id N is not a function,,1,,
+closed_frontier,At subprogram exit the register R is not a scalar value (trusted_ptr_or_null_),,1,,
+closed_frontier,component unit ABI mismatch: regex_match_end,,1,,
+closed_frontier,access beyond struct rb_node at off N size N,,1,,
+closed_frontier,access beyond struct task_struct at off N size N,,1,,
+closed_frontier,"invalid access to memory, mem_size=N off=-N size=N",,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'kallsyms_markers' [N] section: -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'kallsyms_num_syms' [N] section: -N,,1,,
+closed_frontier,R tried to subtract pointer from scalar,,1,,
+closed_frontier,libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL,,1,,
+closed_frontier,not_compiled,,1,,
+closed_frontier,invalid unbounded variable-offset write to stack R,,1,,
+closed_frontier,access beyond the end of member tv_sec (mend:N) in struct timespec64 with off N size N,,1,,
+closed_frontier,At subprogram exit the register R is not a scalar value (rdonly_mem),,1,,
+closed_frontier,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,,1,,
+closed_frontier,component unit duplicate state needs binding: pcpu_unit_size,,1,,
+closed_frontier,At subprogram exit the register R is not a scalar value (ptr_),,1,,
+closed_frontier,"R is ptr_task_struct invalid variable offset: off=N, var_off=(0x0; 0xff)",,1,,
+closed_frontier,R is ptr_list_head invalid negative access: off=-N,,1,,
+closed_frontier,negative offset untrusted_ptr_ ptr R off=-N disallowed,,1,,
+closed_frontier,cannot access ptr member map_ptr with moff N in struct (anon) with off N size N,,1,,
+closed_frontier,access beyond the end of member size (mend:N) in struct bucket_table with off N size N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern '__start___ex_table' [N] section: -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'btf_tracing_ids' [N] section: -N,,1,,
+closed_frontier,component unit ABI mismatch: tl_pkg_mask,,1,,
+closed_frontier,access beyond the end of member page_link (mend:N) in struct scatterlist with off N size N,,1,,
+closed_frontier,value -N makes untrusted_ptr_ pointer be out of bounds,,1,,
+closed_frontier,libbpf: failed to find BTF for extern '__stop_static_call_sites' [N] section: -N,,1,,
+closed_frontier,libbpf: failed to find BTF for extern 'move_iter' [N] section: -N,,1,,
+closed_frontier,"R type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",,1,,
+closed_frontier,map_value pointer offset -N is not allowed,,1,,
+closed_frontier,"R is ptr_bpf_verifier_state invalid variable offset: off=N, var_off=(0x0; 0x3fffffff8)",,1,,
+closed_frontier,cannot access ptr member xa with moff N in struct xa_state with off N size N,,1,,
+closed_frontier,invalid variable-offset write to stack R var_off=(0x0; 0xfffffffffffffffe) off=N size=N,,1,,
+additional_finite_state_proof,trace_array_find,,1,load=7312; finite_memory_loop_iterator trace_array_find state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,__find_event_file,,1,load=7685; finite_memory_loop_iterator __find_event_file state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,__find_event_file,,1,load=7686; finite_memory_loop_iterator __find_event_file state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,find_named_trigger,,1,load=7866; finite_memory_loop_iterator find_named_trigger state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,btf_find_by_name_kind,,3,load=9598; finite_memory_loop_iterator btf_find_by_name_kind state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,lookup_constant,,1,load=14283; finite_memory_loop_iterator lookup_constant state_bits=128 digits=6,changed-loop-events.json
+additional_finite_state_proof,lookup_constant,,1,load=14519; finite_memory_loop_iterator lookup_constant state_bits=128 digits=6,changed-loop-events.json
+additional_finite_state_proof,bitmap_parselist,,1,load=15360; finite_memory_loop_iterator bitmap_parselist state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,match_string,,1,load=15374; finite_memory_loop_iterator match_string state_bits=96 digits=5,changed-loop-events.json
+additional_finite_state_proof,acpi_device_is_battery,,1,load=16171; finite_memory_loop_iterator acpi_device_is_battery state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,bitmap_parselist,,1,load=16340; finite_memory_loop_iterator bitmap_parselist state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,acpi_ut_get_interface,,1,load=17124; finite_memory_loop_iterator acpi_ut_get_interface state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,property_entry_get,,1,load=19067; finite_memory_loop_iterator property_entry_get state_bits=128 digits=6,changed-loop-events.json
+additional_finite_state_proof,property_entry_get,,1,load=19070; finite_memory_loop_iterator property_entry_get state_bits=128 digits=6,changed-loop-events.json
+additional_finite_state_proof,bitmap_parselist,,1,load=19420; finite_memory_loop_iterator bitmap_parselist state_bits=64 digits=3,changed-loop-events.json
+additional_finite_state_proof,__power_supply_is_supplied_by,,2,load=19655; finite_memory_loop_iterator __power_supply_is_supplied_by state_bits=96 digits=5,changed-loop-events.json
+additional_finite_state_proof,hid_ignore,,1,load=20354; finite_memory_loop_iterator hid_ignore state_bits=61 digits=3,changed-loop-events.json
+compiler_control,defined_reader,,False,before,committed-controls/summary.json
+compiler_control,defined_reader,,True,after,committed-controls/summary.json
+compiler_control,opaque_reader,,False,before,committed-controls/summary.json
+compiler_control,opaque_reader,,False,after,committed-controls/summary.json
+compiler_control,volatile_reader,,False,before,committed-controls/summary.json
+compiler_control,volatile_reader,,False,after,committed-controls/summary.json
+compiler_control,atomic_reader,,False,before,committed-controls/summary.json
+compiler_control,atomic_reader,,False,after,committed-controls/summary.json
+compiler_control,no_progress_promise,,False,before,committed-controls/summary.json
+compiler_control,no_progress_promise,,False,after,committed-controls/summary.json
+compiler_control,opaque_effect,,False,before,committed-controls/summary.json
+compiler_control,opaque_effect,,False,after,committed-controls/summary.json
+baseline_complete_gains,acpi_rs_encode_bitmask,,,,evidence-delta.json
+baseline_complete_gains,adjust_historical_crosststamp,,,,evidence-delta.json
+admitted_body_gains,__find_event_file,,,,evidence-delta.json
+admitted_body_gains,__power_supply_is_supplied_by,,,,evidence-delta.json
+admitted_body_gains,acpi_device_is_battery,,,,evidence-delta.json
+admitted_body_gains,acpi_ut_get_interface,,,,evidence-delta.json
+admitted_body_gains,find_named_trigger,,,,evidence-delta.json
+admitted_body_gains,lookup_constant,,,,evidence-delta.json
+admitted_body_gains,property_entry_get,,,,evidence-delta.json
+admitted_body_gains,trace_array_find,,,,evidence-delta.json
+installed_compiler,match_string,,True,,
+fixture_load,match_string,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""match_string"", ""load_only"": true, ""mode"": ""canonical"", ""rc"": 6, ""refusal"": ""sequence of 8193 jumps too complex""}",graph-canonical
+native_bpf_comparison,match_string,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""match_string"", ""load_only"": false, ""mode"": ""l1"", ""rc"": 6, ""refusal"": ""sequence of 8193 jumps too complex""}",graph-l1
+native_fixture_only,match_string,,4096,Original source native run passed; BPF execution refused on both images,graph-native
+identity,compiler,,LLVM 18.1.3,,
+identity,coverage_image,,Linux 7.1.8 #10,Legacy MAX_SUBPROGS=2048; no verifier changes; upstream-stock admission remains open,
+identity,execution_image,,Linux 7.1.8 #6,Separate native oracle on canonical #10,

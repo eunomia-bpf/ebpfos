@@ -20,6 +20,9 @@ inline void lowerComposedSourceLoops(llvm::Module &module) {
   builder.registerLoopAnalyses(loops);
   builder.crossRegisterProxies(loops,functions,calls,modules);
   ModulePassManager passes;
+  // Composition exposes callee bodies to the existing finite-state proof.
+  // Analyze them before iterator calls make those source effects opaque.
+  passes.addPass(ebpfos::FiniteMemoryLoopIterators());
   passes.addPass(ebpfos::SourceLoopIterators());
   passes.run(module,modules);
 }
