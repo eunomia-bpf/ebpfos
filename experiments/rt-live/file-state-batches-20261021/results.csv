@@ -1,0 +1,36 @@
+check,value,unit,evidence
+nonseekable_open,native,emit: logical_argument_layout,results/rt-file-state-batches-20261021-01/functions.json.gz
+stream_open,native,emit: logical_argument_layout,results/rt-file-state-batches-20261021-01/functions.json.gz
+noop_llseek,native,emit: source_prototype_layout,results/rt-file-state-batches-20261021-01/functions.json.gz
+generic_file_open,native,emit: source_prototype_layout,results/rt-file-state-batches-20261021-01/functions.json.gz
+simple_get_link,native,native-entry: replacement_result_not_scalar_or_void,results/rt-file-state-batches-20261021-01/functions.json.gz
+inode_set_bytes,emitted,prepared_before_guest_admission,results/rt-file-state-batches-20261021-01/functions.json.gz
+generic_read_dir,native,emit: logical_argument_layout,results/rt-file-state-batches-20261021-01/functions.json.gz
+simple_offset_init,emitted,prepared_before_guest_admission,results/rt-file-state-batches-20261021-01/functions.json.gz
+native_directory_constructor_calls,0,out_of_line_simple_offset_init_calls_in_three_full_LTO_callers,results/rt-file-state-batches-20261021-01/native-directory-callers.csv.gz
+command_0_link,2,active_bindings,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,4,active_bindings,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_rollback,4,active_bindings,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+process_and_terminal_cases,192,native_cases_per_execution,results/rt-file-state-batches-20261021-01/guest-checked/native/maps.csv.gz
+tmpfs_directory_cases,64,per_execution;guarded_names_and_types;saved_seek_cookie;rename_remove_insert;hard_links;held_inode_after_unlink;mount_removed,results/rt-file-state-batches-20261021-01/guest-checked/native/console.csv.gz
+maps_first,192,native_matching_cases,results/rt-file-state-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-file-state-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-file-state-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-file-state-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+__x64_sys_geteuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_published_entry_calls;zero_is_admission_only,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+inode_set_bytes,0,actual_published_entry_calls;zero_is_admission_only,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+simple_offset_init,0,actual_published_entry_calls;zero_is_admission_only,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_4_inode_set_bytes,0,actual_console_parent_entries,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_4_simple_offset_init,0,actual_console_parent_entries,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_inode_set_bytes,0,actual_console_parent_entries,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_9_simple_offset_init,0,actual_console_parent_entries,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,4,descriptors,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+inode_set_bytes,12,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/candidate5.verifier.gz
+simple_offset_init,9,processed_instructions_at_L1_admission;unchanged_1000000_limit,results/rt-file-state-batches-20261021-01/guest-checked/compiled/session-0/candidate7.verifier.gz
+native_comparisons,7,separate_native_matching_files,results/rt-file-state-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-file-state-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-file-state-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,2,one_native_one_compiled,results/rt-file-state-batches-20261021-01/guest-checked/differential.json.gz
