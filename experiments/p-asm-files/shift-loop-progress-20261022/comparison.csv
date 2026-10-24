@@ -1,0 +1,197 @@
+kind,item,before,after,delta,detail
+paired,named,3397,3399,2,whole-image counts for named and closure_complete; other rows describe the 73-root affected cohort
+paired,closure_complete,3230,3232,2,whole-image counts for named and closure_complete; other rows describe the 73-root affected cohort
+paired,roots,73,73,0,whole-image counts for named and closure_complete; other rows describe the 73-root affected cohort
+paired,candidates,68,68,0,whole-image counts for named and closure_complete; other rows describe the 73-root affected cohort
+paired,program_loads,44,46,2,whole-image counts for named and closure_complete; other rows describe the 73-root affected cohort
+paired,closed_program_loads,10,12,2,whole-image counts for named and closure_complete; other rows describe the 73-root affected cohort
+previous_headline,named,3398,3399,1,
+previous_headline,closure_complete,3231,3232,1,
+compiled_units,original_image,15341,15341,0,20965 image functions; 20 original source definitions recompiled in both arms
+body_gain,inactive_is_low,0,1,1,
+body_gain,tnum_mul,0,1,1,
+closure_gain,inactive_is_low,0,1,1,
+closure_gain,tnum_mul,0,1,1,
+baseline_refresh,inactive_is_low,1,0,-1,first replay hits the unchanged 1000001-instruction limit; final induction rewrite recovers it
+root,__clocksource_update_freq_scale,unresolved_symbol,unresolved_symbol,,"{""id"":6490,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,admitted,admitted,,"{""id"":1642,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,__kmem_cache_create_args,unresolved_symbol,unresolved_symbol,,"{""id"":11807,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,__rhashtable_walk_find_next,other,other,,"{""id"":15309,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,__rht_bucket_nested,memory_bounds,memory_bounds,,"{""id"":15301,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,acpi_ex_opcode_1A_1T_1R,component_link,component_link,,"{""id"":16667,""before_rc"":null,""after_rc"":null,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,acpi_ex_resolve_operands,component_link,component_link,,"{""id"":16686,""before_rc"":null,""after_rc"":null,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,acpi_fwnode_device_dma_supported,admitted,admitted,,"{""id"":16370,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,acpi_fwnode_device_get_dma_attr,admitted,admitted,,"{""id"":16371,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,acpi_fwnode_device_is_available,admitted,admitted,,"{""id"":16368,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,acpi_fwnode_get_parent,admitted,admitted,,"{""id"":16383,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,acpi_hw_get_access_bit_width,admitted,admitted,,"{""id"":16744,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,acpi_node_get_parent,admitted,admitted,,"{""id"":16377,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,acpi_ns_check_argument_types,unresolved_symbol,unresolved_symbol,,"{""id"":16782,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,acpi_processor_init_invariance_cppc,admitted,admitted,,"{""id"":1855,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,acpi_rs_decode_bitmask,admitted,admitted,,"{""id"":16930,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,adjust_scalar_min_max_vals,component_link,component_link,,"{""id"":8651,""before_rc"":null,""after_rc"":null,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,alps_process_bitmap,pointer_provenance,pointer_provenance,,"{""id"":19572,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,amd_pstate_init_boost_support,admitted,admitted,,"{""id"":20002,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,amd_pstate_init_floor_perf,admitted,admitted,,"{""id"":20004,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,ap_init_aperfmperf,admitted,admitted,,"{""id"":1659,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,bp_init_aperfmperf,admitted,admitted,,"{""id"":1643,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,bpf_bt_sync_linked_regs,pointer_provenance,pointer_provenance,,"{""id"":8607,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,calc_load_n,admitted,admitted,,"{""id"":4884,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,calculate_min_free_kbytes,unresolved_symbol,unresolved_symbol,,"{""id"":12473,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,cet_disable,admitted,admitted,,"{""id"":1502,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,clockevents_config,admitted,admitted,,"{""id"":6563,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,clocks_calc_mult_shift,admitted,admitted,,"{""id"":6481,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,cppc_get_auto_act_window,component_link,component_link,,"{""id"":17407,""before_rc"":null,""after_rc"":null,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,cpu_cache_invalidate_memregion,admitted,admitted,,"{""id"":2580,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,create_boot_cache,unresolved_symbol,unresolved_symbol,,"{""id"":11811,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,dev_is_pnp,admitted,admitted,,"{""id"":17478,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,device_match_acpi_dev,admitted,admitted,,"{""id"":18555,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,device_match_acpi_handle,admitted,admitted,,"{""id"":18554,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,do_close_on_exec,unresolved_symbol,unresolved_symbol,,"{""id"":13581,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,emit_spectre_bhb_barrier,admitted,admitted,,"{""id"":2676,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,emulate_vsyscall_gp,admitted,admitted,,"{""id"":147,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,gcd,admitted,admitted,,"{""id"":15416,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,handle_xfd_event,admitted,admitted,,"{""id"":809,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,hpet_is_pc10_damaged,admitted,admitted,,"{""id"":2283,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,hwp_get_cpu_scaling,admitted,admitted,,"{""id"":20138,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,ibt_restore,admitted,admitted,,"{""id"":1501,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,ibt_save,admitted,admitted,,"{""id"":1500,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,inactive_is_low,verifier_limit,admitted,,"{""id"":11321,""before_rc"":-7,""after_rc"":0,""before_complete"":false,""after_complete"":true,""before_body"":false,""after_body"":true}"
+root,int_pow,admitted,admitted,,"{""id"":15421,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,int_sqrt,admitted,admitted,,"{""id"":15422,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,intel_pstate_disable_hwp_interrupt,admitted,admitted,,"{""id"":20096,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,is_acpi_data_node,admitted,admitted,,"{""id"":16396,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,is_acpi_device_node,admitted,admitted,,"{""id"":16367,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,juggle_array,pointer_provenance,pointer_provenance,,"{""id"":18017,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,kmem_cache_init,component_link,component_link,,"{""id"":12684,""before_rc"":null,""after_rc"":null,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,lcm,admitted,admitted,,"{""id"":15418,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,lcm_not_zero,admitted,admitted,,"{""id"":15417,""before_rc"":0,""after_rc"":0,""before_complete"":true,""after_complete"":true,""before_body"":true,""after_body"":true}"
+root,memory_block_size_bytes,unresolved_symbol,unresolved_symbol,,"{""id"":2412,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,mm_free_global_asid,admitted,admitted,,"{""id"":2516,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,mnt_ns_from_dentry,admitted,admitted,,"{""id"":13687,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,mnt_ns_loop,admitted,admitted,,"{""id"":13664,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,post_init_entity_util_avg,admitted,admitted,,"{""id"":4458,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,put_files_struct,unresolved_symbol,unresolved_symbol,,"{""id"":13576,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,record_imprecise,unresolved_symbol,unresolved_symbol,,"{""id"":9092,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,rhashtable_walk_next,other,other,,"{""id"":15310,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,rhashtable_walk_peek,other,other,,"{""id"":15308,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,rht_bucket_nested,memory_bounds,memory_bounds,,"{""id"":15300,""before_rc"":-22,""after_rc"":-22,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,rht_bucket_nested_insert,unresolved_symbol,unresolved_symbol,,"{""id"":15298,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,seq_put_hex_ll,pointer_provenance,pointer_provenance,,"{""id"":13799,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,splice_balance_callbacks,admitted,admitted,,"{""id"":4401,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,tnum_mul,verifier_limit,admitted,,"{""id"":9026,""before_rc"":-7,""after_rc"":0,""before_complete"":false,""after_complete"":true,""before_body"":false,""after_body"":true}"
+root,trace_event_raw_init,unresolved_symbol,unresolved_symbol,,"{""id"":7688,""before_rc"":-2,""after_rc"":-2,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,tsx_dev_mode_disable,admitted,admitted,,"{""id"":1703,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,uevent_filter,admitted,admitted,,"{""id"":3648,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,x86_virt_spec_ctrl,admitted,admitted,,"{""id"":1558,""before_rc"":0,""after_rc"":0,""before_complete"":false,""after_complete"":false,""before_body"":true,""after_body"":true}"
+root,zlib_inflate,other,other,,"{""id"":15534,""before_rc"":-13,""after_rc"":-13,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+root,zlib_inflate_table,stack,stack,,"{""id"":15540,""before_rc"":-22,""after_rc"":-22,""before_complete"":false,""after_complete"":false,""before_body"":false,""after_body"":false}"
+source_replay,__clocksource_update_freq_scale,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,__rht_bucket_nested,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,acpi_ex_opcode_1A_1T_1R,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,acpi_ex_resolve_operands,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,acpi_rs_decode_bitmask,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,adjust_scalar_min_max_vals,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,alps_process_bitmap,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,calc_load_n,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,calculate_min_free_kbytes,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,clockevents_config,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,clocks_calc_mult_shift,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,cppc_get_auto_act_window,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,do_close_on_exec,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,inactive_is_low,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,int_pow,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,int_sqrt,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,memory_block_size_bytes,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,put_files_struct,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,record_imprecise,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+source_replay,tnum_mul,compiled,compiled,,same source input; helper-retaining C++ unit extractor; final normalization is a composition pass
+census,original_source_shift_loops,,26,,24 functions; 20 already compiled and recompiled in this batch
+census,retained_unit_shift_owners,,28,,15341 retained units scanned in four disjoint C++ partitions; conservative pattern census expands affected functions to 31
+source_bound,__sysvec_error_interrupt,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,memory_block_size_bytes,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,calc_load_n,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,clocks_calc_mult_shift,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,__clocksource_update_freq_scale,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,__clocksource_update_freq_scale,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,clockevents_config,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,adjust_scalar_min_max_vals,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,tnum_mul,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,record_imprecise,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,inactive_is_low,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,calculate_min_free_kbytes,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,do_kmem_cache_create,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,do_select,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,put_files_struct,,7,,"source loop depth 2; bound derives from word width and shift amount, independently of source effects"
+source_bound,do_close_on_exec,,7,,"source loop depth 2; bound derives from word width and shift amount, independently of source effects"
+source_bound,list_sort,,7,,"source loop depth 2; bound derives from word width and shift amount, independently of source effects"
+source_bound,__rht_bucket_nested,,3,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,int_pow,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,int_sqrt,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,acpi_ex_opcode_1A_1T_1R,,7,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,acpi_ex_resolve_operands,,3,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,acpi_rs_decode_bitmask,,5,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,cppc_get_auto_act_window,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,alps_process_bitmap,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+source_bound,alps_process_bitmap,,6,,"source loop depth 1; bound derives from word width and shift amount, independently of source effects"
+induction_candidate,trace_event_raw_init,,7688,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,calculate_min_free_kbytes,,12473,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,kmem_cache_init,,12684,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,__ebpfos_mask_normalize.gcd,,15416,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,__ebpfos_mask_normalize.gcd.1,,15416,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,acpi_ex_resolve_operands,,16686,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,acpi_ns_check_argument_types,,16782,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,cppc_get_auto_act_window,,17407,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,alps_process_bitmap,,19572,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,calc_load_n,,4884,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,adjust_scalar_min_max_vals,,8651,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,__kmem_cache_create_args,,11807,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,create_boot_cache,,11811,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,__rht_bucket_nested,,15301,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,int_pow,,15421,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,acpi_ex_opcode_1A_1T_1R,,16667,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,acpi_rs_decode_bitmask,,16930,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,clocks_calc_mult_shift,,6481,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,clockevents_config,,6563,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,put_files_struct,,13576,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,seq_put_hex_ll,,13799,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,rht_bucket_nested_insert,,15298,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,zlib_inflate_table,,15540,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,acpi_hw_get_access_bit_width,,16744,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,memory_block_size_bytes,,2412,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,__clocksource_update_freq_scale,,6490,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,bpf_bt_sync_linked_regs,,8607,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,tnum_mul,,9026,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+induction_candidate,do_close_on_exec,,13581,,retained unit owner ID; source ordinal rewrite retains zero past the word width
+control,source_shift_proofs,14,14,0,"zero shift, arithmetic/left shift, resetting/stationary words, unrelated predicate and reversed exit reject; narrow widths, effects, header exits and existing representation checked"
+control,existing_loop_controls,29,29,0,"nested, sequential, iterator storage and actual production pass registry"
+control,shift_induction,3,3,0,"wide, 8-bit and stride-3 words; 300/513/257 iterations and idempotence"
+host_diagnostic,shift_induction_function_pairs,12288,12288,0,original C vs transformed IR with host iterator stubs; no KVM execution credit
+KVM_differential,tnum_mul,4096,4096,0,original canonical Linux runs separately on #10; compiled eBPF executes on #6; both returned words (16 bytes) match; canonical #10 load also passes; no surrounding-kernel execution claim
+installed_compiler,affected_roots,,73,,same compiler verdicts as frozen final candidate
+installed_compiler,complete_ELF_equality,,68,,every emitted installed ELF exactly matches its measured final-candidate ELF
+toolchain,LLVM,,18.1.3; BPF v3,,actual build commands and source snapshots retained under raw; final source /tmp/p-shift-loop-progress-20261022/source-v3
+kernel,coverage,,Linux 7.1.8 #10,,legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock complete admission remains open
+kernel,execution,,Linux 7.1.8 #6,,separate native oracle uses canonical #10; source/execution image builds differ
+KVM_loads,first_before,,13,,exact ELF and field-authority reuses 7; 24 affected roots; final before reuses its earlier fresh receipts
+KVM_loads,first_after,,17,,exact ELF and field-authority reuses 3; 24 affected roots; final before reuses its earlier fresh receipts
+KVM_loads,final_before,,1,,exact ELF and field-authority reuses 67; 73 affected roots; final before reuses its earlier fresh receipts
+KVM_loads,final_v3,,22,,exact ELF and field-authority reuses 46; 73 affected roots; final before reuses its earlier fresh receipts
+remaining_first_failure,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,141,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,The sequence of 8193 jumps is too complex.,,63,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R1 invalid mem access 'scalar',,53,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,42,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R1 invalid mem access 'trusted_ptr_or_null_',,27,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R2 invalid mem access 'scalar',,26,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,25,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R6 invalid mem access 'mem_or_null',,22,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",,21,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R6 invalid mem access 'trusted_ptr_or_null_',,18,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,math between map_value pointer and register with unbounded min value is not allowed,,18,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R7 invalid mem access 'mem_or_null',,18,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,R1 type=scalar expected=fp,,17,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+remaining_first_failure,At subprogram exit the register R0 is not a scalar value (map_value),,17,,"source-closed measured roots; source input, pointer provenance, field/lifetime and progress obligations are not inferred from this scalar rewrite"
+diagnostic,guarded_address_census,,383,,no GEP has all consumers protected by existing source NULL branches; 3 select candidates remain blocked; no product change
+diagnostic,ranged_header_state_census,,591,,smaller finite-state cardinalities only; candidate remains outside product
+publication,existing_index_lock,,blocked,,inode 2360920 since 2026-10-21 10:14:32 UTC; no lock removed; one verified compiler step queued behind 39 prior steps

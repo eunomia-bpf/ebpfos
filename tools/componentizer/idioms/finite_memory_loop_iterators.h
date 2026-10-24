@@ -2,6 +2,7 @@
 #pragma once
 #include "periodic_read_loops.h"
 #include "loop_backedge_exit.h"
+#include "shift_loop_bounds.h"
 #include "source_call_field_writes.h"
 #include "../native_import_names.h"
 #include "affine_read_loop_states.h"
@@ -340,6 +341,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
         // larger full-state counter before that recurrence's normal lowering.
         if(preferSourceCount && preferSourceCount(*loop,
             functions.getResult<DominatorTreeAnalysis>(function)))continue;
+        if(shiftSourceLoopBits(*loop,functions.getResult<DominatorTreeAnalysis>(function)))continue;
         if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
         // Keep the established single-loop periodic representation exact.
         // In a multi-loop function, plan all unbounded source loops before
@@ -400,13 +402,16 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
         if(represented)continue;
         if(!loopBackedgeExit(*loop,functions.getResult<DominatorTreeAnalysis>(function)))continue;
         auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
-        if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
-            maximum->getAPInt().isZero())continue;
+        unsigned bits=maximum && maximum->getAPInt().getActiveBits()<=64 ?
+            maximum->getAPInt().getActiveBits() : 0;
+        if(auto shift=shiftSourceLoopBits(*loop,functions.getResult<DominatorTreeAnalysis>(function));
+            shift && (!bits || *shift<bits))bits=*shift;
+        if(!bits)continue;
         // The bound is a source ScalarEvolution proof. Representation choice
         // changes neither that bound nor a verifier limit. Branch-rich short
         // loops also need explicit progress; zero-backedge and unproved loops
         // retain their existing representation.
-        plans.push_back({&function,loop->getHeader(),maximum->getAPInt().getActiveBits()});
+        plans.push_back({&function,loop->getHeader(),bits});
       }
     }
     bool changed=false;

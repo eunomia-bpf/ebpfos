@@ -5,7 +5,7 @@
 #include <functional>
 
 namespace ebpfos {
-// Recover an affine source induction from the numeric iterator's ordinal.
+// Recover affine and logical-shift recurrences from the numeric iterator ordinal.
 // The iterator already represents the source bound; this changes no exits,
 // iteration count, source memory effects or overflow behavior.
 struct NumericIteratorInductions : llvm::PassInfoMixin<NumericIteratorInductions> {
@@ -44,7 +44,7 @@ struct NumericIteratorInductions : llvm::PassInfoMixin<NumericIteratorInductions
       auto &loops=functions.getResult<LoopAnalysis>(function);
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       auto &dominance=functions.getResult<DominatorTreeAnalysis>(function);
-      struct Replacement {PHINode *phi;Value *start;ConstantInt *step;APInt minimum;APInt extent;};
+      struct Replacement {PHINode *phi;Value *start;ConstantInt *step;APInt minimum;APInt extent;bool logicalShift=false;};
       struct CarriedRange {PHINode *phi;APInt minimum;APInt extent;};
       struct Plan {BasicBlock *latch;CallInst *next;SmallVector<Replacement,4> values;SmallVector<CarriedRange,4> ranges;};
       SmallVector<Plan,4> plans;
@@ -120,10 +120,28 @@ struct NumericIteratorInductions : llvm::PassInfoMixin<NumericIteratorInductions
         Plan plan{latch,next,{},{}};
         for(PHINode &phi:loop->getHeader()->phis()) {
           if(phi.getNumIncomingValues()!=2||!phi.getType()->isIntegerTy())continue;
+          Value *initial=phi.getIncomingValueForBlock(preheader);
+          Value *update=phi.getIncomingValueForBlock(latch);
+          if(auto *truncate=dyn_cast<TruncInst>(update)) {
+            Value *wide=truncate->getOperand(0);
+            if(auto *identity=dyn_cast<IntrinsicInst>(wide);identity&&
+                identity->getIntrinsicID()==Intrinsic::bpf_passthrough)wide=identity->getArgOperand(1);
+            if(auto *extend=dyn_cast<ZExtInst>(wide);extend&&extend->getSrcTy()==phi.getType())update=extend->getOperand(0);
+          }
+          if(auto *shift=dyn_cast<BinaryOperator>(update);shift&&
+              shift->getOpcode()==Instruction::LShr&&shift->getOperand(0)==&phi&&
+              loop->isLoopInvariant(initial)) {
+            auto *amount=dyn_cast<ConstantInt>(shift->getOperand(1));
+            auto range=evolution.getUnsignedRange(evolution.getSCEV(&phi));
+            if(amount&&!amount->isZero()&&amount->getValue().ult(phi.getType()->getIntegerBitWidth())&&
+                !range.isEmptySet()) {
+              APInt minimum=range.getUnsignedMin(),extent=range.getUnsignedMax()-minimum+1;
+              plan.values.push_back({&phi,initial,amount,minimum,extent,true});continue;
+            }
+          }
           auto *recurrence=dyn_cast<SCEVAddRecExpr>(evolution.getSCEV(&phi));
           if(!recurrence||recurrence->getLoop()!=loop||!recurrence->isAffine())continue;
           auto *step=dyn_cast<SCEVConstant>(recurrence->getStepRecurrence(evolution));
-          Value *initial=phi.getIncomingValueForBlock(preheader);
           if(!step||step->getAPInt().isZero()||!loop->isLoopInvariant(initial))continue;
           // Project only into the exact unsigned interval already proved for
           // the original PHI. This is an identity for every source value;
@@ -195,10 +213,29 @@ struct NumericIteratorInductions : llvm::PassInfoMixin<NumericIteratorInductions
         auto *index=builder.CreateLoad(builder.getInt32Ty(),plan.next,"source.iteration");
         for(auto &value:plan.values) {
           auto *type=value.phi->getType();
-          Value *ordinal=builder.CreateZExtOrTrunc(index,type);
-          ordinal=builder.CreateAdd(ordinal,ConstantInt::get(type,1));
-          Value *advance=builder.CreateMul(ordinal,value.step);
-          Value *replacement=builder.CreateAdd(value.start,advance);
+          Value *replacement=nullptr;
+          if(value.logicalShift) {
+            // Choose a single initial word even for LLVM undef/poison.
+            // This refines those operands without changing any defined input.
+            auto *preheader=value.phi->getIncomingBlock(1-value.phi->getBasicBlockIndex(plan.latch));
+            IRBuilder<> entry(preheader->getTerminator());
+            Value *initial=entry.CreateFreeze(value.start,"shift.initial");
+            value.phi->setIncomingValueForBlock(preheader,initial);
+            // Keep the ordinal wide: a narrow source word stays zero after
+            // its width, even when another source word keeps the loop alive.
+            Value *ordinal=builder.CreateZExt(index,builder.getInt64Ty());
+            ordinal=builder.CreateAdd(ordinal,builder.getInt64(1));
+            Value *distance=builder.CreateMul(ordinal,builder.getInt64(value.step->getZExtValue()));
+            Value *within=builder.CreateICmpULT(distance,builder.getInt64(type->getIntegerBitWidth()));
+            Value *safe=builder.CreateSelect(within,distance,builder.getInt64(0));
+            Value *shifted=builder.CreateLShr(initial,builder.CreateZExtOrTrunc(safe,type));
+            replacement=builder.CreateSelect(within,shifted,ConstantInt::get(type,0));
+          } else {
+            Value *ordinal=builder.CreateZExtOrTrunc(index,type);
+            ordinal=builder.CreateAdd(ordinal,ConstantInt::get(type,1));
+            Value *advance=builder.CreateMul(ordinal,value.step);
+            replacement=builder.CreateAdd(value.start,advance);
+          }
           if(!value.extent.isZero()) {
             auto *minimum=ConstantInt::get(module.getContext(),value.minimum);
             replacement=builder.CreateSub(replacement,minimum);
@@ -206,7 +243,8 @@ struct NumericIteratorInductions : llvm::PassInfoMixin<NumericIteratorInductions
             replacement=builder.CreateAdd(replacement,minimum);
           }
           value.phi->setIncomingValueForBlock(plan.latch,replacement);
-          errs()<<"numeric_iterator_induction "<<function.getName()<<" width="<<type->getIntegerBitWidth()<<'\n';
+          errs()<<(value.logicalShift?"numeric_iterator_shift ":"numeric_iterator_induction ")
+                <<function.getName()<<" width="<<type->getIntegerBitWidth()<<'\n';
           changed=true;
         }
         for(auto &range:plan.ranges) {

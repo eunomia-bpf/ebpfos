@@ -227,7 +227,13 @@ int main(int argc,char **argv) {
   for(auto [global,slot]:globals)
     builder.CreateMemCpy(slot,Align(1),global,Align(1),
         module->getDataLayout().getTypeStoreSize(global->getValueType()).getFixedValue());
-  if(function->getReturnType()->isPointerTy()) {
+  if(function->getReturnType()->isAggregateType()) {
+    auto object=schema->getInteger("result_object");
+    auto bytes=module->getDataLayout().getTypeStoreSize(function->getReturnType());
+    if(!object || *object<0 || uint64_t(*object)>=objects.size() || bytes.isScalable() ||
+        bytes.getFixedValue()>objects[*object].bytes)return 15;
+    builder.CreateStore(call,address(*object,0))->setAlignment(Align(1));
+  } else if(function->getReturnType()->isPointerTy()) {
     result=builder.CreatePtrToInt(call,word);layout<<"result_pointer 1\n";
   } else if(!function->getReturnType()->isVoidTy())result=builder.CreateZExtOrBitCast(call,word);
   builder.CreateStore(result,builder.CreateStructGEP(state,io,1));builder.CreateRet(builder.getInt32(0));debug.finalize();
