@@ -134,7 +134,9 @@ int main(int argc,char **argv){
     for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
      auto native=string(*member,"function"),replacement=string(*member,"replacement");
      request.sources[request.count++]={function_id(native),function_id(replacement)};
-     effects.push_back({native,RtSourceCompatibility::read(string(*member,"effects"))});
+     auto *extension=member->get("effects_extension");
+     effects.push_back({native,RtSourceCompatibility::read(string(*member,"effects")),
+         extension ? *extension : llvm::json::Value(nullptr)});
     }
     std::string reason;unsigned compared=0,before=policy.publications;
     error=compatibility.check(effects,reason,compared);

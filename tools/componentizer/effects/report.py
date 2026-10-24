@@ -27,13 +27,19 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     config = json.loads(a.config.read_text())
-    with Path(config['image_summary']).open() as stream:
-        rows = list(csv.DictReader(stream))
-    for suffix in ('scalar', 'sites', 'pointers', 'nulls', 'hints', 'hints.writers.tsv',
+    rows = []
+    if config.get('image_summary'):
+        with Path(config['image_summary']).open() as stream:
+            rows = list(csv.DictReader(stream))
+        if config.get('image_summary_scope'):
+            rows.append(dict(kind='scope', item='image_summary_source', count=1, detail=config['image_summary_scope']))
+    unchanged = 0
+    for suffix in (('scalar', 'sites', 'pointers', 'nulls', 'hints', 'hints.writers.tsv',
                    'hints.writers.tsv.fields.tsv', 'hints.writers.tsv.effects.tsv',
-                   'hints.writers.tsv.unknown.tsv', 'hints.writers.tsv.arguments.tsv'):
+                   'hints.writers.tsv.unknown.tsv', 'hints.writers.tsv.arguments.tsv') if config.get('baseline') else ()):
         assert same(Path(config['baseline']) / ('image.' + suffix), Path(config['tables']) / ('fields.' + suffix)), suffix
         rows.append(dict(kind='migration', item=suffix, count=1, detail='byte-identical to prior shared field analysis'))
+        unchanged += 1
     total = 0
     for suite in config['suites']:
         path = Path(suite['path'])
@@ -47,13 +53,21 @@ def main():
                 assert all(r['expected'] == r['actual'] for r in controls)
             elif suite['format'] == 'passed':
                 assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
+            elif suite['format'] == 'effect_contract':
+                assert all(r['expected'] == r['tool'] and r['host'] in ('', r['tool']) and r['kvm_runs'] == '0' for r in controls)
+                for r in controls:
+                    rows.append(dict(kind='contract_case', item=r['case'], count=r['tool'],
+                                     detail='expected=' + r['expected'] + '; host=' + r['host'] +
+                                     '; checked_writes=' + r['checked_write_ranges'] +
+                                     '; extension_used=' + r['extension_used'] + '; compared=' + r['compared']))
+                rows.append(dict(kind='controls', item='RT_host_preflights', count=sum(r['host'] != '' for r in controls)))
         assert len(controls) == suite['expected'], suite['name']
         rows.append(dict(kind='controls', item=suite['name'], count=len(controls), detail=str(path)))
         total += len(controls)
-    for name in config['retired']:
+    for name in config.get('retired', []):
         assert not Path(name).exists(), name
         rows.append(dict(kind='retired_private_code', item=name, count=1, detail='shared image.py/field_writes.cpp/test_image.py replace this implementation'))
-    for reuse in config['reuse']:
+    for reuse in config.get('reuse', []):
         rows.append(dict(kind='shared_or_historical_source', item=reuse['source'], count=1, detail=reuse['status']))
     rows.append(dict(kind='delivered', item='new_KVM_runs', count=0))
     a.out.mkdir(parents=True, exist_ok=True)
@@ -64,7 +78,7 @@ def main():
         table.writeheader()
         table.writerows(rows)
     assert target.stat().st_size <= 1_000_000
-    print(json.dumps(dict(controls=total, unchanged_outputs=10, retired_private_files=len(config['retired']),
+    print(json.dumps(dict(controls=total, unchanged_outputs=unchanged, retired_private_files=len(config.get('retired', [])),
                           csv_bytes=target.stat().st_size, kvm_runs=0)))
 
 

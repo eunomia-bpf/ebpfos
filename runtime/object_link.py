@@ -25,7 +25,7 @@ def main():
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         if q.returncode:raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2000:])
         return q.stdout
-    for name in ['runtime/object_link.py','runtime/host/object_link.cpp','runtime/host/source_compatibility.h','runtime/host/object_views.bpf.c','runtime/include/object_views.h']:
+    for name in ['runtime/object_link.py','runtime/host/object_link.cpp','runtime/host/source_compatibility.h','tools/componentizer/effects/contract.h','runtime/host/object_views.bpf.c','runtime/include/object_views.h']:
         (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.

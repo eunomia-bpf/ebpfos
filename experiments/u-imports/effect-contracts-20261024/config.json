@@ -1,0 +1,45 @@
+{
+  "raw": "results/u-effect-contracts-20261024",
+  "image_summary": "results/u-shared-effects-20261024/image-summary.csv",
+  "image_summary_scope": "cached original source image; no new whole-image admission or link run",
+  "suites": [
+    {
+      "name": "effect_containment",
+      "path": "results/u-effect-contracts-20261024/controls-checked/controls.csv",
+      "format": "effect_contract",
+      "expected": 37
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-effect-contracts-20261024/complete-final/results.csv",
+      "format": "host_control",
+      "expected": 23
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-effect-contracts-20261024/storage-final/controls.csv",
+      "format": "rows",
+      "expected": 17
+    },
+    {
+      "name": "linux_primitives",
+      "path": "results/u-effect-contracts-20261024/linux-final/controls.csv",
+      "format": "rows",
+      "expected": 24
+    }
+  ],
+  "reuse": [
+    {
+      "source": "runtime/compatibility.py",
+      "status": "private comparison retired; delegates to shared C++ contract.h"
+    },
+    {
+      "source": "runtime/host/source_compatibility.h",
+      "status": "all resident-version preflights use the same shared comparison"
+    },
+    {
+      "source": "tools/componentizer/effects/contract.py",
+      "status": "shared standalone CLI and Python interface; existing-store unsigned range extensions only"
+    }
+  ]
+}

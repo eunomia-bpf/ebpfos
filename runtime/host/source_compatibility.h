@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <vector>
 #include <llvm/Support/JSON.h>
+#include "../../tools/componentizer/effects/contract.h"
 
 /* A session retains global and every published view's source effects until
  * every process tree drains. Conservatively keep old contracts after an owner
@@ -16,7 +17,7 @@
 class RtSourceCompatibility {
  std::map<std::string,std::vector<llvm::json::Value>> resident;
 public:
- struct Member {std::string function;llvm::json::Value effects;};
+ struct Member {std::string function;llvm::json::Value effects;llvm::json::Value extensions=nullptr;};
  static llvm::json::Value read(const std::string &path){
   std::ifstream input(path);if(!input)throw std::runtime_error("open source effects: "+path);
   std::string bytes((std::istreambuf_iterator<char>(input)),{});
@@ -30,7 +31,7 @@ public:
  }
  void baseline(Member member){resident[member.function].push_back(std::move(member.effects));}
  int check(const std::vector<Member> &members,std::string &reason,unsigned &compared)const{
-  compared=0;std::set<std::string> functions;
+  compared=0;std::set<std::string> functions;bool narrowed=false,extended=false;
   if(members.empty()){reason="empty_batch";return -EINVAL;}
   for(auto &member:members){
    if(!functions.insert(member.function).second){reason="duplicate_function";return -EINVAL;}
@@ -40,10 +41,15 @@ public:
    for(auto &old:found->second){
     ++compared;
     if(!complete(old)){reason="unresolved_running_source";return -EOPNOTSUPP;}
-    if(old!=member.effects){reason="shared_state_effects_differ";return -EPROTOTYPE;}
+    auto comparison=ebpfos::effects::compare(old,member.effects,member.extensions);
+    if(!comparison.getBoolean("allowed").value_or(false)){
+     reason=comparison.getString("reason").value_or("source_effects_differ").str();return -EPROTOTYPE;
+    }
+    narrowed|=comparison.getString("reason")=="source_effects_within_contract";
+    extended|=comparison.getBoolean("extension_used").value_or(false);
    }
   }
-  reason="shared_state_effects_equal";return 0;
+  reason=extended ? "shared_state_effects_extended" : narrowed ? "shared_state_effects_within_contract" : "shared_state_effects_equal";return 0;
  }
  void published(std::vector<Member> members){
   for(auto &member:members)resident[member.function].push_back(std::move(member.effects));

@@ -1,0 +1,75 @@
+kind,item,count,associated_functions,verified_gain,linked_gain,detail
+scope,source_functions,20965,,,,
+inventory,assembly,32837,,,,
+inventory,call,64462,,,,
+inventory,field_hint,253,,,,
+inventory,field_read,52350,,,,
+inventory,field_write,59231,,,,
+inventory,function,20965,,,,
+inventory,initializer,587346,,,,
+inventory,lock,9768,,,,
+inventory,lock_annotation,6995,,,,
+inventory,memory_effect,56436,,,,
+inventory,rcu,3091,,,,
+inventory,refcount,1581,,,,
+inventory,unknown,122043,,,,
+protocol_observations,lock:direct_call,5189,,,,
+protocol_observations,lock:inlined_source_scope,4579,,,,
+protocol_observations,lock_annotation:linux_source_annotation,6995,,,,
+protocol_observations,rcu:direct_call,308,,,,
+protocol_observations,rcu:inlined_source_scope,2783,,,,
+protocol_observations,refcount:direct_call,175,,,,
+protocol_observations,refcount:inlined_source_scope,1406,,,,
+retained_stop_class,index_range,133,4,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,loop_bounds,105,6,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,pointer_may_be_NULL,198,2,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,pointer_origin,177,8,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,verifier_complexity,54,0,0,0,source association only; no accepted hints or admission rerun
+delivered,accepted_field_read_facts,0,,,,
+scope,image_summary_source,1,,,,cached original source image; no new whole-image admission or link run
+contract_case,equal,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1
+contract_case,narrow,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1
+contract_case,constant,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1
+contract_case,wide-refused,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,wide-declared,1,,,,expected=1; host=1; checked_writes=1; extension_used=1; compared=1
+contract_case,wrong-store-extension,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,short-extension,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,wrong-width-extension,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,invalid-extension,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,duplicate-extension,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,different-field,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,different-object,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,different-lock,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,lock-removed,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,write-outside-lock,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,new-write,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,conditional-write,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,unknown-call,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,atomic-store,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,atomic-add,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,assumption,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,negative-value,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,all-resident-versions,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=2
+contract_case,narrow-all-residents,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=2
+contract_case,constant-all-residents,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=2
+contract_case,extension-all-residents,1,,,,expected=1; host=1; checked_writes=1; extension_used=1; compared=2
+contract_case,extension-never-waives-unknown,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,range-never-waives-atomic-order,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,word-width-is-not-a-value-invariant,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,bounded-32-bit-write,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1
+contract_case,contract-cli-narrow,1,,,,expected=1; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,contract-cli-wide-refused,0,,,,expected=0; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,contract-cli-extension,1,,,,expected=1; host=; checked_writes=1; extension_used=1; compared=1
+contract_case,runtime-cli-narrow,1,,,,expected=1; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,runtime-cli-batch-refused,0,,,,expected=0; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,runtime-cli-extension,1,,,,expected=1; host=; checked_writes=1; extension_used=1; compared=1
+contract_case,runtime-cli-resident-extension,1,,,,expected=1; host=; checked_writes=1; extension_used=1; compared=2
+controls,RT_host_preflights,30,,,,
+controls,effect_containment,37,,,,results/u-effect-contracts-20261024/controls-checked/controls.csv
+controls,complete_source,23,,,,results/u-effect-contracts-20261024/complete-final/results.csv
+controls,shared_storage,17,,,,results/u-effect-contracts-20261024/storage-final/controls.csv
+controls,linux_primitives,24,,,,results/u-effect-contracts-20261024/linux-final/controls.csv
+shared_or_historical_source,runtime/compatibility.py,1,,,,private comparison retired; delegates to shared C++ contract.h
+shared_or_historical_source,runtime/host/source_compatibility.h,1,,,,all resident-version preflights use the same shared comparison
+shared_or_historical_source,tools/componentizer/effects/contract.py,1,,,,shared standalone CLI and Python interface; existing-store unsigned range extensions only
+delivered,new_KVM_runs,0,,,,

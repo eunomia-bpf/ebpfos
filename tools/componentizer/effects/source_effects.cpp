@@ -19,6 +19,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include <map>
 #include <set>
+#include "../idioms/source_stored_integer_bounds.h"
 
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required);
@@ -467,6 +468,7 @@ struct Reader {
   }
 
   json::Object read(Function &function) {
+    DominatorTree dominance(function);
     auto saved_blocks = std::move(blocks);
     auto saved_positions = std::move(positions);
     unsigned n = 0;
@@ -501,6 +503,18 @@ struct Reader {
               {"volatile", store->isVolatile()},
               {"alignment", store->getAlign().value()},
               {"order", ordering(store->getOrdering(), store->getSyncScopeID())} };
+          if(SharedState && !store->isAtomic() && store->getValueOperand()->getType()->isIntegerTy()) {
+            unsigned bits=store->getValueOperand()->getType()->getIntegerBitWidth();
+            if(auto bound=ebpfos::sourceStoredIntegerBound(store->getValueOperand(),bits,
+                ebpfos::StoredIntegerOperation::Assign,*store,dominance)) {
+              // A word's width alone is not an invariant that permits a
+              // changed value expression. Require an actual source bound.
+              uint64_t representation=bits==64 ? UINT64_MAX : (uint64_t(1)<<bits)-1;
+              if(bound->exact || bound->maximum<representation)
+                event["value_range"]=json::Object{{"bits",bits},{"minimum",bound->exact ? std::to_string(bound->maximum) : "0"},
+                    {"maximum",std::to_string(bound->maximum)},{"interpretation","unsigned_new_word"}};
+            }
+          }
         } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
           memory(atomic->getPointerOperand(), atomic->getValOperand()->getType());
           event = json::Object{ {"kind", "atomic"}, {"operation", AtomicRMWInst::getOperationName(atomic->getOperation())},

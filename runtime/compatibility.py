@@ -9,37 +9,14 @@ import csv
 import gzip
 import json
 import subprocess
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.componentizer.effects.contract import compare as compare_contract
 
 
-def differences(old, new, path=''):
-    if type(old) is not type(new):
-        yield dict(path=path, old=old, new=new)
-    elif isinstance(old, dict):
-        for key in sorted(old.keys() | new.keys()):
-            if key not in old or key not in new:
-                yield dict(path=path+'/'+key, old=old.get(key), new=new.get(key))
-            else:
-                yield from differences(old[key], new[key], path+'/'+key)
-    elif isinstance(old, list):
-        if len(old) != len(new):
-            yield dict(path=path+'/length', old=len(old), new=len(new))
-        for index, (a, b) in enumerate(zip(old, new)):
-            yield from differences(a, b, path+'/'+str(index))
-    elif old != new:
-        yield dict(path=path, old=old, new=new)
-
-
-def compare(old, new):
-    if old.get('format') != 1 or new.get('format') != 1:
-        return dict(allowed=False, reason='unsupported_effect_format', differences=[])
-    if not old.get('complete') or not new.get('complete'):
-        return dict(allowed=False, reason='unresolved_source_effects',
-                    unresolved_old=old.get('unresolved', []),
-                    unresolved_new=new.get('unresolved', []), differences=[])
-    changed = list(differences(old, new))
-    return dict(allowed=not changed, reason='source_effects_differ' if changed else 'source_effects_equal',
-                differences=changed)
+def compare(old, new, extensions=None):
+    return compare_contract(old, new, extensions)
 
 
 def main():
@@ -54,11 +31,14 @@ def main():
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--function', action='append', required=True,
                         help='export being rebound; repeat for the complete proposed batch')
+    parser.add_argument('--extensions', type=Path,
+                        help='JSON mapping export names to declared existing-store range extensions')
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     outcomes = []
     commands = []
+    extensions = json.loads(args.extensions.read_text()) if args.extensions else {}
     for index, name in enumerate(dict.fromkeys(args.function)):
         reports = []
         inputs = [('new', args.new), *[(f'old-{i}', path) for i, path in enumerate(args.old)]]
@@ -76,7 +56,7 @@ def main():
                 reports.append(None)
             else:
                 reports.append(json.loads(destination.read_text()))
-        comparisons = [(compare(old, reports[0]) if old is not None and reports[0] is not None
+        comparisons = [(compare(old, reports[0], extensions.get(name)) if old is not None and reports[0] is not None
                         else dict(allowed=False, reason='source_reader_failed', differences=[]))
                        for old in reports[1:]]
         refused = next((row for row in comparisons if not row['allowed']), None)
@@ -85,15 +65,19 @@ def main():
     # One refused export refuses the whole proposed batch. No kernel selection
     # or code loading occurs in this preflight, including on a partial match.
     allowed = all(row['allowed'] for row in outcomes)
-    receipt = dict(allowed=allowed, reason='source_effects_equal' if allowed else 'batch_refused',
+    success = ('source_effects_extended' if any(r.get('extension_used') for r in outcomes) else
+               'source_effects_within_contract' if any(r['reason'] == 'source_effects_within_contract' for r in outcomes)
+               else 'source_effects_equal')
+    receipt = dict(allowed=allowed, reason=success if allowed else 'batch_refused',
                    functions=outcomes, compared_versions=len(args.old),
+                   declared_extensions=extensions,
                    scope='caller-supplied co-running sources; no live registry or algorithm invariant proof')
     (out/'comparison.json').write_text(json.dumps(receipt, indent=2)+'\n')
     with (out/'results.csv').open('w', newline='') as stream:
         table = csv.writer(stream, lineterminator='\n')
-        table.writerow(['function', 'source_effects_equal', 'batch_allowed', 'reason', 'differences'])
+        table.writerow(['function', 'source_effects_equal', 'source_effects_within_contract', 'batch_allowed', 'reason', 'differences'])
         for row in outcomes:
-            table.writerow([row['function'], int(row['allowed']), int(allowed),
+            table.writerow([row['function'], int(row['allowed'] and row['reason'] == 'source_effects_equal'), int(row['allowed']), int(allowed),
                             row['reason'], len(row['differences'])])
     print(json.dumps(dict(allowed=allowed, functions=len(outcomes), output=str(out))))
     if not allowed:
