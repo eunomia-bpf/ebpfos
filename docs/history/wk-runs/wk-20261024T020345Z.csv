@@ -1,2 +1,203 @@
 scope,metric,value,unit,raw_source
+pending verification context,kernel_build,canonical image,path,identity.json.gz
+pending verification context,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,image,identity.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+host load preparation,known uncompiled emitted callees,6107,functions,load-dependency-refusals.json.gz
+published immutable input retention,already_linked,31482,files,compiler-checkpoint.json.gz
+published immutable input retention,invalid_blob,0,files,compiler-checkpoint.json.gz
+published immutable input retention,linked,0,files,compiler-checkpoint.json.gz
+published immutable input retention,missing_blob,0,files,compiler-checkpoint.json.gz
+published immutable input retention,released_bytes,0,bytes,compiler-checkpoint.json.gz
+completed compilation only,compiled_originals,15331,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_auxiliary,410,functions,compiler-checkpoint.json.gz
+completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_total,15741,functions,compiler-checkpoint.json.gz
+compiler delta gained,bpf_core_calc_relo,1,function,compiler-checkpoint.json.gz
+compiler delta gained,bpf_struct_ops_prepare_trampoline,1,function,compiler-checkpoint.json.gz
+compiler delta gained,check_special_kfunc,1,function,compiler-checkpoint.json.gz
+compiler delta gained,ebpfos_irq_route_call,1,function,compiler-checkpoint.json.gz
+compiler delta gained,init_header,1,function,compiler-checkpoint.json.gz
+compiler delta gained,perf_event_mmap_output,1,function,compiler-checkpoint.json.gz
+compiler delta gained,perf_event_text_poke_output,1,function,compiler-checkpoint.json.gz
+compiler delta gained,process_kf_arg_ptr_to_btf_id,1,function,compiler-checkpoint.json.gz
+compiler delta gained,sanitize_ptr_alu,1,function,compiler-checkpoint.json.gz
+compiler delta gained,sha256_finup_2x_sequential,1,function,compiler-checkpoint.json.gz
+normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: typed CPU/context storage binding required,2051,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,278,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,149,functions,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unimplemented opcode,120,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,81,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,77,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,71,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,62,functions,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=MOV64rm; exception recovery required at offset 0: type/data 20, fixup section .text offset 3",57,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=WRMSR; unchecked WRMSR requires its image descriptor,48,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,43,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,30,functions,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unsupported argument ABI,29,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUT8rr; missing KOperation descriptor: OUT8rr,26,functions,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: BPF stack limit exceeded,24,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=IN8rr; missing KOperation descriptor: IN8rr,22,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,21,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,18,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,16,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDMSR; safe RDMSR requires its image descriptor,13,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=IN32rr; missing KOperation descriptor: IN32rr,12,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64rm; fault MOV requires its image descriptor,11,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV8rm; fault MOV requires its image descriptor,10,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,8,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,8,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUT16rr; missing KOperation descriptor: OUT16rr,8,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUT32rr; missing KOperation descriptor: OUT32rr,8,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=WRMSR; safe WRMSR requires its image descriptor,8,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV32rm; fault MOV requires its image descriptor,7,functions,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unsupported LLVM opcode,7,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG64rm; KOperation binding missing: local_cmpxchg64,6,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,5,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,5,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XADD64rm; KOperation binding missing: local_add64,5,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=INC64m; KOperation binding missing: local_add64,4,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LIDT64m; descriptor-register transfer requires its image descriptor,4,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64cr; control-register transfer requires its image descriptor,4,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=BTS64mr; KOperation binding missing: local_bit64_carry,3,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LGDT64m; descriptor-register transfer requires its image descriptor,3,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDRAND64r; missing KOperation descriptor: RDRAND64r,3,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=WBINVD; missing KOperation descriptor: WBINVD,3,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=ADD64mi32; KOperation binding missing: local_add64,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=ADD64mr; KOperation binding missing: local_add64,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=BTR64mr; KOperation binding missing: local_bit64_carry,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=DEC64m; KOperation binding missing: local_add64,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=IN16rr; missing KOperation descriptor: IN16rr,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=SGDT64m; descriptor-register transfer requires its image descriptor,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: aggregate returns are not supported,2,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=BTC64mr; KOperation binding missing: local_btc64,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=INSB; missing KOperation descriptor: INSB,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=INSL; missing KOperation descriptor: INSL,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=INSW; missing KOperation descriptor: INSW,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV32rs; missing KOperation descriptor: MOV32rs,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64mr; fault MOV requires its image descriptor,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOVNTI_64mr; missing KOperation descriptor: MOVNTI_64mr,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUTSB; missing KOperation descriptor: OUTSB,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUTSL; missing KOperation descriptor: OUTSL,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUTSW; missing KOperation descriptor: OUTSW,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDFSBASE64; missing KOperation descriptor: RDFSBASE64,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=WBNOINVD; missing KOperation descriptor: WBNOINVD,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,functions,compiler-checkpoint.json.gz
+normalized compiler cause explicit total,unimplemented opcode,120,functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),_copy_from_user,10268,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),copy_from_kernel_nofault,10240,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),sized_strscpy,10239,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),_prb_read_valid,10238,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),__mod_zone_page_state,10237,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),fwnode_property_read_int_array,10236,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),ktime_get_with_offset,10236,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),__const_udelay,10235,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),mod_node_page_state,10234,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),do_clear_cpu_cap,10233,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),nbcon_context_can_proceed,10233,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),nbcon_context_release,10233,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),strncpy_from_user,10233,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),ktime_get_real_ts64,10232,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),simple_read_from_buffer,10232,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),bpf_local_irq_restore,10231,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),fwnode_get_next_child_node,10231,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),ktime_get,10231,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),__next_mem_range,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),__ns_ref_active_get,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),__ns_ref_active_put,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),__wake_up_common,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),check_zeroed_user,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),ct_nmi_enter,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency (overlapping sets),emulate_push_stack,10230,compiled original functions,compiler-checkpoint.json.gz
+source dependency only,dependency not compiled,10548,compiled original functions,compiler-checkpoint.json.gz
+compile cache operation,blob_decode_executed,55438,operations,compiler-checkpoint.json.gz
+compile cache operation,build/abi.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/arg-packets.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/asm-files.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/assembly.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/bindings.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/bounds.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/bpf-codegen_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/clamp.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/compiled-calls_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/cttz.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/driver_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/fences.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/field-tool_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/field_authority_load_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/field_authority_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/global-bounds.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/identities.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/induction.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/kernel-globals.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/kop-bindings.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/linker_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/loader_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/loop-counts.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/memory.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/null-checks.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/offsets.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/percpu-bounds.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/result-codec_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/returns.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/rounded.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/roundtrips.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/scalar-switches.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/scaled.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/sections.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/source-control.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/source-reader_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/stack-records.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/subprograms.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/tables.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/types.so_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/units_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,build/wide-integers.so_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,extraction_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,function_prefix_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,function_prefix_saved_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,function_result_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/compiled-calls_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/original-inventory_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/prepared-inventory_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/source-names_executed,1,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/assembly-requirements_executed,19291,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/assembly_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/codegen_executed,15933,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/constant-data_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/idioms_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/kernel-globals_executed,13583,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/kernel-globals_reused,7977,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/memory-lowering_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/object-arguments_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/optimize_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/read-chains_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/refine_executed,21560,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/source-control_executed,13583,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/source-control_reused,7977,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/stack-records_executed,13583,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/stack-records_reused,7977,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/types_executed,21560,operations,compiler-checkpoint.json.gz
+compile phase before preparation,cache_elapsed,4894.119533568621,seconds,compiler-checkpoint.json.gz
