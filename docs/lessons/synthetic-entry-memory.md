@@ -1,5 +1,11 @@
 # Synthetic memory arguments measured a different entry contract
 
+The October23 [loop-refusal replay/CSV](../../experiments/p-asm-files/loop-entry-refresh-20261023/analysis.md)
+admits the CPU-frequency table function but its execution fixture tries to
+store a private map pointer into the kernel's driver global. The typed-store
+check refuses it before execution. Native output alone supplies no paired
+execution evidence; the fixture does not gain kernel-object authority.
+
 Calling an unchanged function with NULL or a private bounded map object measures that synthetic entry. Neither rejection of the NULL input nor admission of the map input establishes whether the actual Linux caller's object and lifetime can be compiled faithfully.
 
 The [October22 constructor report/CSV](../../experiments/p-asm-files/recovered-record-writers-20261022/analysis.md) recovers two missing byte extents from consistent local source record views behind void formals. Both complete closures admit and 8,192 separate native/eBPF private-object comparisons pass; self-links are compared by allocation identity and offset. Four smaller-buffer calls reject before execution. These checks establish the reconstructed entry requirement and constructor outputs; they do not establish real allocator ownership, caller lifetime, boot or upstream-stock admission.

@@ -1,5 +1,10 @@
 # Testing rules with no expected admission gain
 
+The October23 [loop-refusal replay/CSV](../../experiments/p-asm-files/loop-entry-refresh-20261023/analysis.md)
+adds a C++ census of 429 pointer parameters in 197 nullable-stop owners. A
+variable-offset bounded-access prototype changes no entry requirement, so
+it receives no extra execution testing and stays outside product code.
+
 The October 23 [nested-control comparison/CSV](../../experiments/p-asm-files/nested-control-state-20261023/analysis.md)
 reduces two nested read-only source-loop bounds from 224 to 32 bits, retaining
 the complete continuation dependencies and original output computations.

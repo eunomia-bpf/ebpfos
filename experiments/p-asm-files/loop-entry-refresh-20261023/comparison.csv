@@ -1,0 +1,754 @@
+kind,item,before,after,delta,detail
+whole_image,admitted_original_bodies,3417,3420,3,
+current_relink_before_rebuild,admitted_original_bodies,3417,3419,2,
+isolated_source_rebuild,admitted_original_bodies,3419,3420,1,
+whole_image,complete_original_closures,3247,3249,2,
+current_relink_before_rebuild,complete_original_closures,3247,3249,2,
+isolated_source_rebuild,complete_original_closures,3249,3249,0,
+whole_image,compiled_original_units,15341,15341,0,20965 original image functions; no new product rule
+cohort_before,roots,,250,,
+cohort_before,candidates,,247,,
+cohort_before,program_loads,,36,,
+cohort_before,closed_program_loads,,2,,
+cohort_before,closure_complete,,3249,,
+cohort_before,named,,3419,,
+first_stop_before,admitted,,36,,
+first_stop_before,loop_bound,,162,,
+first_stop_before,memory_bounds,,4,,
+first_stop_before,other,,8,,
+first_stop_before,pointer_provenance,,17,,
+first_stop_before,component_link,,3,,
+first_stop_before,verifier_limit,,4,,
+first_stop_before,native_catalog,,1,,
+first_stop_before,unresolved_symbol,,4,,
+first_stop_before,btf_prototype,,1,,
+first_stop_before,global_linkage,,4,,
+first_stop_before,call_structure,,4,,
+first_stop_before,offset_bounds,,1,,
+first_stop_before,no_diagnostic_store,,1,,
+fresh_KVM_loads,before,,12,,235 exact full-ELF/field-authority reuses
+cohort_after,roots,,250,,
+cohort_after,candidates,,247,,
+cohort_after,program_loads,,36,,
+cohort_after,closed_program_loads,,2,,
+cohort_after,closure_complete,,3249,,
+cohort_after,named,,3420,,
+first_stop_after,admitted,,36,,
+first_stop_after,loop_bound,,159,,
+first_stop_after,memory_bounds,,4,,
+first_stop_after,other,,8,,
+first_stop_after,pointer_provenance,,17,,
+first_stop_after,component_link,,3,,
+first_stop_after,verifier_limit,,5,,
+first_stop_after,native_catalog,,1,,
+first_stop_after,unresolved_symbol,,5,,
+first_stop_after,btf_prototype,,2,,
+first_stop_after,global_linkage,,4,,
+first_stop_after,call_structure,,4,,
+first_stop_after,offset_bounds,,1,,
+first_stop_after,no_diagnostic_store,,1,,
+fresh_KVM_loads,after,,36,,211 exact full-ELF/field-authority reuses
+paired_root,__acpi_acquire_global_lock,-22,-22,0,"{""id"":1843,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 32"",""after_stop"":""infinite loop detected at insn 32"",""before_failed_subprogram"":""__acpi_acquire_global_lock"",""after_failed_subprogram"":""__acpi_acquire_global_lock"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 32""}"
+paired_root,__bpf_map_inc_not_zero,-22,-22,0,"{""id"":8492,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 17"",""after_stop"":""infinite loop detected at insn 17"",""before_failed_subprogram"":""__bpf_map_inc_not_zero"",""after_failed_subprogram"":""__bpf_map_inc_not_zero"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 17""}"
+paired_root,__find_event_file,-22,-22,0,"{""id"":7686,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 185"",""after_stop"":""infinite loop detected at insn 185"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,__ftrace_hash_rec_update,-13,-13,0,"{""id"":6833,""ELF_changed"":true,""before_stop"":""R9 invalid mem access 'scalar'"",""after_stop"":""R2 invalid mem access 'scalar'"",""before_failed_subprogram"":""__ftrace_hash_rec_update"",""after_failed_subprogram"":""__ftrace_hash_rec_update"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,__genradix_iter_peek,-22,-22,0,"{""id"":15352,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 82"",""after_stop"":""infinite loop detected at insn 82"",""before_failed_subprogram"":""__genradix_iter_peek"",""after_failed_subprogram"":""__genradix_iter_peek"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 82""}"
+paired_root,__genradix_iter_peek_prev,-22,-22,0,"{""id"":15351,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 58"",""after_stop"":""infinite loop detected at insn 58"",""before_failed_subprogram"":""__genradix_iter_peek_prev"",""after_failed_subprogram"":""__genradix_iter_peek_prev"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 58""}"
+paired_root,__htab_map_lookup_elem,-22,-22,0,"{""id"":9190,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 754"",""after_stop"":""infinite loop detected at insn 754"",""before_failed_subprogram"":""lookup_nulls_elem_raw"",""after_failed_subprogram"":""lookup_nulls_elem_raw"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,__initstub__kmod_aperfmperf__227_546_bp_init_aperfmperfearly,0,0,0,"{""id"":1642,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,__is_kfunc_ptr_arg_type,-2,-2,0,"{""id"":8619,""ELF_changed"":false,""before_stop"":""libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [67] section: -2"",""after_stop"":""libbpf: failed to find BTF for extern 'kf_arg_btf_ids' [67] section: -2"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,__lookup_mnt,-22,-22,0,"{""id"":13618,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 76"",""after_stop"":""infinite loop detected at insn 76"",""before_failed_subprogram"":""__lookup_mnt"",""after_failed_subprogram"":""__lookup_mnt"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 76""}"
+paired_root,__pause_named_trigger,-13,-13,0,"{""id"":7871,""ELF_changed"":false,""before_stop"":""R6 invalid mem access 'scalar'"",""after_stop"":""R6 invalid mem access 'scalar'"",""before_failed_subprogram"":""__pause_named_trigger"",""after_failed_subprogram"":""__pause_named_trigger"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,__power_supply_is_supplied_by,-22,-22,0,"{""id"":19655,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 475"",""after_stop"":""infinite loop detected at insn 475"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,__printk_cpu_sync_wait,-22,-22,0,"{""id"":5194,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 5"",""after_stop"":""infinite loop detected at insn 5"",""before_failed_subprogram"":""__printk_cpu_sync_wait"",""after_failed_subprogram"":""__printk_cpu_sync_wait"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 5""}"
+paired_root,__radix_tree_lookup,-22,-22,0,"{""id"":20665,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 95"",""after_stop"":""infinite loop detected at insn 95"",""before_failed_subprogram"":""__radix_tree_lookup"",""after_failed_subprogram"":""__radix_tree_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 95""}"
+paired_root,__region_intersects,-22,-22,0,"{""id"":3034,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 264"",""after_stop"":""infinite loop detected at insn 264"",""before_failed_subprogram"":""__region_intersects"",""after_failed_subprogram"":""__region_intersects"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 30""}"
+paired_root,__xas_next,-22,-22,0,"{""id"":20867,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 100"",""after_stop"":""infinite loop detected at insn 100"",""before_failed_subprogram"":""__xas_next"",""after_failed_subprogram"":""__xas_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 100""}"
+paired_root,__xas_prev,-22,-22,0,"{""id"":20866,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 100"",""after_stop"":""infinite loop detected at insn 100"",""before_failed_subprogram"":""__xas_prev"",""after_failed_subprogram"":""__xas_prev"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 100""}"
+paired_root,acpi_data_get_property,-22,-22,0,"{""id"":16390,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 78"",""after_stop"":""infinite loop detected at insn 78"",""before_failed_subprogram"":""acpi_data_get_property"",""after_failed_subprogram"":""acpi_data_get_property"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 78""}"
+paired_root,acpi_dev_get_property,-22,-22,0,"{""id"":16397,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 83"",""after_stop"":""infinite loop detected at insn 83"",""before_failed_subprogram"":""acpi_data_get_property"",""after_failed_subprogram"":""acpi_data_get_property"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_device_is_battery,-22,-22,0,"{""id"":16171,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 108"",""after_stop"":""infinite loop detected at insn 108"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_enforce_resources_setup,-22,-22,0,"{""id"":15900,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 49"",""after_stop"":""infinite loop detected at insn 49"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_fwnode_device_dma_supported,0,0,0,"{""id"":16370,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_fwnode_device_get_dma_attr,0,0,0,"{""id"":16371,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_fwnode_device_is_available,0,0,0,"{""id"":16368,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_fwnode_get_parent,0,0,0,"{""id"":16383,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_info_matches_ids,-22,-22,0,"{""id"":16157,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 281"",""after_stop"":""infinite loop detected at insn 281"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_map_vaddr_lookup,-22,-22,0,"{""id"":15935,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 42"",""after_stop"":""infinite loop detected at insn 42"",""before_failed_subprogram"":""acpi_map_vaddr_lookup"",""after_failed_subprogram"":""acpi_map_vaddr_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 42""}"
+paired_root,acpi_node_get_parent,0,0,0,"{""id"":16377,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_of_match_device,-22,-22,0,"{""id"":16057,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 169"",""after_stop"":""infinite loop detected at insn 169"",""before_failed_subprogram"":""acpi_of_match_device"",""after_failed_subprogram"":""acpi_of_match_device"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 169""}"
+paired_root,acpi_processor_init_invariance_cppc,0,0,0,"{""id"":1855,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_ps_get_depth_next,-22,-22,0,"{""id"":16904,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 650"",""after_stop"":""infinite loop detected at insn 650"",""before_failed_subprogram"":""acpi_ps_get_depth_next"",""after_failed_subprogram"":""acpi_ps_get_depth_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 377""}"
+paired_root,acpi_ut_get_interface,-22,-22,0,"{""id"":17124,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 107"",""after_stop"":""infinite loop detected at insn 107"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,acpi_ut_is_pci_root_bridge,-22,-22,0,"{""id"":17092,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 29"",""after_stop"":""infinite loop detected at insn 29"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,amd_dynamic_epp_param,-22,-22,0,"{""id"":20017,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 32"",""after_stop"":""infinite loop detected at insn 32"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,amd_prefcore_param,-22,-22,0,"{""id"":20016,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 22"",""after_stop"":""infinite loop detected at insn 22"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,amd_pstate_init_boost_support,0,0,0,"{""id"":20002,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,amd_pstate_init_floor_perf,0,0,0,"{""id"":20004,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,anon_vma_interval_tree_iter_first,-22,-22,0,"{""id"":11831,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 131"",""after_stop"":""infinite loop detected at insn 131"",""before_failed_subprogram"":""anon_vma_interval_tree_iter_first"",""after_failed_subprogram"":""anon_vma_interval_tree_iter_first"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 131""}"
+paired_root,anon_vma_interval_tree_iter_next,-22,-22,0,"{""id"":11832,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 36"",""after_stop"":""infinite loop detected at insn 36"",""before_failed_subprogram"":""anon_vma_interval_tree_iter_next"",""after_failed_subprogram"":""anon_vma_interval_tree_iter_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 36""}"
+paired_root,ap_init_aperfmperf,0,0,0,"{""id"":1659,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,auxiliary_match,-22,-22,0,"{""id"":19100,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 270"",""after_stop"":""infinite loop detected at insn 269"",""before_failed_subprogram"":""auxiliary_match"",""after_failed_subprogram"":""auxiliary_match"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 270""}"
+paired_root,auxiliary_match_id,-22,-22,0,"{""id"":19105,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 258"",""after_stop"":""infinite loop detected at insn 258"",""before_failed_subprogram"":""auxiliary_match_id"",""after_failed_subprogram"":""auxiliary_match_id"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 258""}"
+paired_root,bp_init_aperfmperf,0,0,0,"{""id"":1643,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,bpf_core_match_member,-22,-22,0,"{""id"":9968,""ELF_changed"":false,""before_stop"":""recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572()"",""after_stop"":""recursive call from __wk_btf_6270665f636f72655f6d617463685f6d656d626572() to __wk_btf_6270665f636f72655f6d617463685f6d656d626572()"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,bpf_get_raw_tracepoint,-2,-2,0,"{""id"":8024,""ELF_changed"":false,""before_stop"":""libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2"",""after_stop"":""libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,bpf_link_inc_not_zero,-22,-22,0,"{""id"":8532,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 14"",""after_stop"":""infinite loop detected at insn 14"",""before_failed_subprogram"":""bpf_link_inc_not_zero"",""after_failed_subprogram"":""bpf_link_inc_not_zero"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 14""}"
+paired_root,btf_check_iter_arg,-22,-2,20,"{""id"":9585,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 150"",""after_stop"":""libbpf: failed to find BTF for extern 'strncmp' [27] section: -2"",""before_failed_subprogram"":""btf_check_iter_arg"",""after_failed_subprogram"":null,""before_body"":""rejected"",""after_body"":""not_checked"",""retained_stop"":""infinite loop detected at insn 150""}"
+left_infinite_loop_stop,btf_check_iter_arg,infinite loop detected at insn 150,libbpf: failed to find BTF for extern 'strncmp' [27] section: -2,,
+paired_root,btf_check_sorted,-13,-13,0,"{""id"":9643,""ELF_changed"":false,""before_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""after_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,btf_ctx_arg_idx,-22,-22,0,"{""id"":9591,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 174"",""after_stop"":""infinite loop detected at insn 189"",""before_failed_subprogram"":""btf_ctx_arg_idx"",""after_failed_subprogram"":""btf_ctx_arg_idx"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 174""}"
+paired_root,btf_find_by_name_kind,-22,-22,0,"{""id"":9598,""ELF_changed"":false,""before_stop"":""recursive call from __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64() to __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64()"",""after_stop"":""recursive call from __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64() to __wk_btf_6274665f66696e645f62795f6e616d655f6b696e64()"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,btf_find_kptr,-22,-22,0,"{""id"":9632,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 688"",""after_stop"":""infinite loop detected at insn 688"",""before_failed_subprogram"":""btf_find_kptr"",""after_failed_subprogram"":""btf_find_kptr"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 688""}"
+paired_root,btf_integer_return,-22,-22,0,"{""id"":9724,""ELF_changed"":false,""before_stop"":""recursive call from __wk_btf_6274665f696e74656765725f72657475726e() to __wk_btf_6274665f696e74656765725f72657475726e()"",""after_stop"":""recursive call from __wk_btf_6274665f696e74656765725f72657475726e() to __wk_btf_6274665f696e74656765725f72657475726e()"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,btf_is_dynptr_ptr,-22,-22,0,"{""id"":9729,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 122"",""after_stop"":""infinite loop detected at insn 122"",""before_failed_subprogram"":""btf_is_dynptr_ptr"",""after_failed_subprogram"":""btf_is_dynptr_ptr"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 122""}"
+paired_root,btf_is_module,-22,-22,0,"{""id"":9607,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 25"",""after_stop"":""infinite loop detected at insn 25"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,btf_is_projection_of,-22,-22,0,"{""id"":9596,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 49"",""after_stop"":""infinite loop detected at insn 49"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,btf_parse_graph_root,-22,-22,0,"{""id"":9629,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 647"",""after_stop"":""infinite loop detected at insn 647"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,btf_type_is_struct_ptr,-22,-22,0,"{""id"":8775,""ELF_changed"":false,""before_stop"":""arg#0 reference type('FWD btf') size cannot be determined: -22"",""after_stop"":""arg#0 reference type('FWD btf') size cannot be determined: -22"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,btf_type_is_struct_ptr.10428,-22,-22,0,"{""id"":9592,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 123"",""after_stop"":""infinite loop detected at insn 148"",""before_failed_subprogram"":""btf_type_is_struct_ptr.10428"",""after_failed_subprogram"":""btf_type_is_struct_ptr.10428"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 123""}"
+paired_root,btf_type_resolve_func_ptr,-22,-22,0,"{""id"":9609,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 140"",""after_stop"":""infinite loop detected at insn 140"",""before_failed_subprogram"":""btf_type_resolve_func_ptr"",""after_failed_subprogram"":""btf_type_resolve_func_ptr"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 140""}"
+paired_root,btf_type_resolve_ptr,-22,-22,0,"{""id"":9608,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 125"",""after_stop"":""infinite loop detected at insn 125"",""before_failed_subprogram"":""btf_type_resolve_ptr"",""after_failed_subprogram"":""btf_type_resolve_ptr"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 125""}"
+paired_root,btf_type_skip_modifiers,-22,-22,0,"{""id"":9578,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 183"",""after_stop"":""infinite loop detected at insn 183"",""before_failed_subprogram"":""btf_type_skip_modifiers"",""after_failed_subprogram"":""btf_type_skip_modifiers"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 183""}"
+paired_root,cet_disable,0,0,0,"{""id"":1502,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,choose_mountpoint_rcu,-22,-22,0,"{""id"":13140,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 88"",""after_stop"":""infinite loop detected at insn 88"",""before_failed_subprogram"":""choose_mountpoint_rcu"",""after_failed_subprogram"":""choose_mountpoint_rcu"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 88""}"
+paired_root,cmdline_parse_kernelcore,-22,-22,0,"{""id"":11595,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 101"",""after_stop"":""infinite loop detected at insn 101"",""before_failed_subprogram"":""cmdline_parse_kernelcore"",""after_failed_subprogram"":""cmdline_parse_kernelcore"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 86""}"
+paired_root,cmp_btf_name_size,-22,-22,0,"{""id"":9979,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 89"",""after_stop"":""infinite loop detected at insn 89"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,compare_pnp_id,-22,-22,0,"{""id"":17477,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 42"",""after_stop"":""infinite loop detected at insn 42"",""before_failed_subprogram"":""compare_pnp_id"",""after_failed_subprogram"":""compare_pnp_id"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 42""}"
+paired_root,console_msg_format_setup,-22,-22,0,"{""id"":5144,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 32"",""after_stop"":""infinite loop detected at insn 32"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,count_mounts,-22,-22,0,"{""id"":13693,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 68"",""after_stop"":""infinite loop detected at insn 68"",""before_failed_subprogram"":""count_mounts"",""after_failed_subprogram"":""count_mounts"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 68""}"
+paired_root,cpu_cache_invalidate_memregion,0,0,0,"{""id"":2580,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,cpufreq_frequency_table_cpuinfo,0,0,0,"{""id"":19965,""ELF_changed"":true,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":""infinite loop detected at insn 49""}"
+left_infinite_loop_stop,cpufreq_frequency_table_cpuinfo,infinite loop detected at insn 49,admitted,,
+paired_root,dev_is_pnp,0,0,0,"{""id"":17478,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,device_match_acpi_dev,0,0,0,"{""id"":18555,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,device_match_acpi_handle,0,0,0,"{""id"":18554,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,do_kernel_range_flush,-22,-22,0,"{""id"":2531,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 28"",""after_stop"":""infinite loop detected at insn 28"",""before_failed_subprogram"":""do_kernel_range_flush"",""after_failed_subprogram"":""do_kernel_range_flush"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 28""}"
+paired_root,driver_allows_async_probing,-22,-22,0,"{""id"":18694,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 126"",""after_stop"":""infinite loop detected at insn 126"",""before_failed_subprogram"":""driver_allows_async_probing"",""after_failed_subprogram"":""driver_allows_async_probing"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 111""}"
+paired_root,early_parse_cmdline,-22,-22,0,"{""id"":1740,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 48"",""after_stop"":""infinite loop detected at insn 48"",""before_failed_subprogram"":""early_parse_cmdline"",""after_failed_subprogram"":""early_parse_cmdline"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 48""}"
+paired_root,early_proc_mem_force_override,-22,-22,0,"{""id"":14519,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 235"",""after_stop"":""infinite loop detected at insn 235"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,ebpfos_component_gate_try_enter,-22,-22,0,"{""id"":10020,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 9"",""after_stop"":""infinite loop detected at insn 9"",""before_failed_subprogram"":""ebpfos_component_gate_try_enter"",""after_failed_subprogram"":""ebpfos_component_gate_try_enter"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 9""}"
+paired_root,ebpfos_native_arg_alignment,-22,-22,0,"{""id"":10051,""ELF_changed"":false,""before_stop"":""recursive call from __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74() to __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74()"",""after_stop"":""recursive call from __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74() to __wk_btf_656270666f735f6e61746976655f6172675f616c69676e6d656e74()"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,ebpfos_step_filter,-2,-2,0,"{""id"":10066,""ELF_changed"":false,""before_stop"":""libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2"",""after_stop"":""libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,emit_spectre_bhb_barrier,0,0,0,"{""id"":2676,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,emulate_vsyscall_gp,0,0,0,"{""id"":147,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,eprobe_dyn_event_match,-22,-22,0,"{""id"":7912,""ELF_changed"":false,""before_stop"":""R1 type=scalar expected=fp"",""after_stop"":""R1 type=scalar expected=fp"",""before_failed_subprogram"":""eprobe_dyn_event_match"",""after_failed_subprogram"":""eprobe_dyn_event_match"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,errseq_set,-22,-22,0,"{""id"":15342,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 24"",""after_stop"":""infinite loop detected at insn 24"",""before_failed_subprogram"":""errseq_set"",""after_failed_subprogram"":""errseq_set"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 24""}"
+paired_root,event_enable_count_probe,-22,-22,0,"{""id"":7791,""ELF_changed"":true,""before_stop"":""kernel btf_id 41127 is not a function"",""after_stop"":""kernel btf_id 41127 is not a function"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,exact_lock,-13,-13,0,"{""id"":12972,""ELF_changed"":false,""before_stop"":""verifier_failure"",""after_stop"":""verifier_failure"",""before_failed_subprogram"":""exact_lock"",""after_failed_subprogram"":""exact_lock"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,exclusive_event_installable,0,0,0,"{""id"":10498,""ELF_changed"":true,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":""infinite loop detected at insn 79""}"
+left_infinite_loop_stop,exclusive_event_installable,infinite loop detected at insn 79,admitted,,
+paired_root,filter_assign_type,-22,-22,0,"{""id"":7818,""ELF_changed"":false,""before_stop"":""R1 type=scalar expected=fp"",""after_stop"":""R1 type=scalar expected=fp"",""before_failed_subprogram"":""filter_assign_type"",""after_failed_subprogram"":""filter_assign_type"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,filter_build_regex,entry_refusal,entry_refusal,,"{""id"":7825,""ELF_changed"":false,""before_stop"":""component unit ABI mismatch: regex_match_end"",""after_stop"":""component unit ABI mismatch: regex_match_end"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":null,""after_body"":null,""retained_stop"":null}"
+paired_root,find_event_file,-22,-22,0,"{""id"":7685,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 231"",""after_stop"":""infinite loop detected at insn 231"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,find_filesystem,-22,-22,0,"{""id"":13600,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 36"",""after_stop"":""infinite loop detected at insn 36"",""before_failed_subprogram"":""find_filesystem"",""after_failed_subprogram"":""find_filesystem"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 36""}"
+paired_root,find_named_trigger,-22,-22,0,"{""id"":7866,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 129"",""after_stop"":""infinite loop detected at insn 129"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,find_pid_ns,-22,-22,0,"{""id"":3551,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 83"",""after_stop"":""infinite loop detected at insn 83"",""before_failed_subprogram"":""find_pid_ns"",""after_failed_subprogram"":""find_pid_ns"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 83""}"
+paired_root,find_task_by_pid_ns,-22,-22,0,"{""id"":3573,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 73"",""after_stop"":""infinite loop detected at insn 73"",""before_failed_subprogram"":""find_task_by_pid_ns"",""after_failed_subprogram"":""find_task_by_pid_ns"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 73""}"
+paired_root,find_task_by_vpid,-13,-13,0,"{""id"":3574,""ELF_changed"":false,""before_stop"":""R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"",""after_stop"":""R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"",""before_failed_subprogram"":""find_task_by_vpid"",""after_failed_subprogram"":""find_task_by_vpid"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,find_uprobe_rcu,-22,-22,0,"{""id"":10791,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 18"",""after_stop"":""infinite loop detected at insn 18"",""before_failed_subprogram"":""find_uprobe_rcu"",""after_failed_subprogram"":""find_uprobe_rcu"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 18""}"
+paired_root,find_vpid,-13,-13,0,"{""id"":3550,""ELF_changed"":false,""before_stop"":""R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"",""after_stop"":""R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"",""before_failed_subprogram"":""find_vpid"",""after_failed_subprogram"":""find_vpid"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,flag_nproc_exceeded,-22,-22,0,"{""id"":3284,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 40"",""after_stop"":""infinite loop detected at insn 40"",""before_failed_subprogram"":""flag_nproc_exceeded"",""after_failed_subprogram"":""flag_nproc_exceeded"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 40""}"
+paired_root,ftrace_find_tramp_ops_any,-13,-13,0,"{""id"":6910,""ELF_changed"":false,""before_stop"":""R7 invalid mem access 'scalar'"",""after_stop"":""R7 invalid mem access 'scalar'"",""before_failed_subprogram"":""ftrace_find_tramp_ops_any"",""after_failed_subprogram"":""ftrace_find_tramp_ops_any"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,ftrace_find_tramp_ops_next,-22,-22,0,"{""id"":6911,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 36"",""after_stop"":""infinite loop detected at insn 36"",""before_failed_subprogram"":""ftrace_find_tramp_ops_next"",""after_failed_subprogram"":""ftrace_find_tramp_ops_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,ftrace_find_unique_ops,-13,-13,0,"{""id"":6916,""ELF_changed"":false,""before_stop"":""R7 invalid mem access 'scalar'"",""after_stop"":""R7 invalid mem access 'scalar'"",""before_failed_subprogram"":""ftrace_find_unique_ops"",""after_failed_subprogram"":""ftrace_find_unique_ops"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,ftrace_func_mapper_find_ip,-22,-22,0,"{""id"":6935,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 69"",""after_stop"":""infinite loop detected at insn 67"",""before_failed_subprogram"":""ftrace_func_mapper_find_ip"",""after_failed_subprogram"":""ftrace_lookup_ip"",""before_body"":""rejected"",""after_body"":""admitted"",""retained_stop"":""infinite loop detected at insn 69""}"
+paired_root,ftrace_hash_rec_update_modify,entry_refusal,entry_refusal,,"{""id"":6874,""ELF_changed"":false,""before_stop"":""component unit duplicate state needs binding: ftrace_ops_list"",""after_stop"":""component unit duplicate state needs binding: ftrace_ops_list"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":null,""after_body"":null,""retained_stop"":null}"
+paired_root,ftrace_lookup_ip,-22,-22,0,"{""id"":6830,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 69"",""after_stop"":""infinite loop detected at insn 60"",""before_failed_subprogram"":""ftrace_lookup_ip"",""after_failed_subprogram"":""ftrace_lookup_ip"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 69""}"
+paired_root,ftrace_match,-7,-7,0,"{""id"":6886,""ELF_changed"":false,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_failed_subprogram"":""ftrace_match"",""after_failed_subprogram"":""ftrace_match"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,ftrace_ops_test,-13,-13,0,"{""id"":6835,""ELF_changed"":false,""before_stop"":""R1 invalid mem access 'scalar'"",""after_stop"":""R1 invalid mem access 'scalar'"",""before_failed_subprogram"":""ftrace_ops_test"",""after_failed_subprogram"":""ftrace_ops_test"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,ftrace_traceoff_count,-22,-22,0,"{""id"":7597,""ELF_changed"":true,""before_stop"":""access beyond struct list_head at off 0 size 592"",""after_stop"":""access beyond struct list_head at off 0 size 592"",""before_failed_subprogram"":""ftrace_traceoff_count"",""after_failed_subprogram"":""ftrace_traceoff_count"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,ftrace_traceon_count,-22,-22,0,"{""id"":7601,""ELF_changed"":true,""before_stop"":""access beyond struct list_head at off 0 size 592"",""after_stop"":""access beyond struct list_head at off 0 size 592"",""before_failed_subprogram"":""ftrace_traceon_count"",""after_failed_subprogram"":""ftrace_traceon_count"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,fw_devlink_setup,-22,-22,0,"{""id"":18457,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 46"",""after_stop"":""infinite loop detected at insn 46"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,fw_devlink_sync_state_setup,-22,-22,0,"{""id"":18455,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 36"",""after_stop"":""infinite loop detected at insn 36"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,gds_parse_cmdline,-22,-22,0,"{""id"":1555,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 40"",""after_stop"":""infinite loop detected at insn 40"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,get_options,-22,-7,15,"{""id"":20415,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 38"",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_failed_subprogram"":""get_options"",""after_failed_subprogram"":""get_options"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 38""}"
+left_infinite_loop_stop,get_options,infinite loop detected at insn 38,The sequence of 8193 jumps is too complex.,,
+paired_root,get_work_pool,-22,-22,0,"{""id"":3407,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 95"",""after_stop"":""infinite loop detected at insn 95"",""before_failed_subprogram"":""get_work_pool"",""after_failed_subprogram"":""get_work_pool"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 95""}"
+paired_root,handle_xfd_event,0,0,0,"{""id"":809,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,hash_contains_ip,-22,-22,0,"{""id"":6836,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 151"",""after_stop"":""infinite loop detected at insn 151"",""before_failed_subprogram"":""hash_contains_ip"",""after_failed_subprogram"":""hash_contains_ip"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 151""}"
+paired_root,hid_ignore,-7,-7,0,"{""id"":20354,""ELF_changed"":false,""before_stop"":""BPF program is too large. Processed 1000001 insn"",""after_stop"":""BPF program is too large. Processed 1000001 insn"",""before_failed_subprogram"":""hid_ignore"",""after_failed_subprogram"":""hid_ignore"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,hpet_is_pc10_damaged,0,0,0,"{""id"":2283,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,hrtimer_active,-22,-22,0,"{""id"":6339,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 10"",""after_stop"":""infinite loop detected at insn 10"",""before_failed_subprogram"":""hrtimer_active"",""after_failed_subprogram"":""hrtimer_active"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 10""}"
+paired_root,htab_lru_map_gen_lookup,-22,-22,0,"{""id"":9250,""ELF_changed"":false,""before_stop"":""callback function not static"",""after_stop"":""callback function not static"",""before_failed_subprogram"":""htab_lru_map_gen_lookup"",""after_failed_subprogram"":""htab_lru_map_gen_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,htab_lru_map_lookup_elem,-13,-13,0,"{""id"":9247,""ELF_changed"":false,""before_stop"":""R6 invalid mem access 'scalar'"",""after_stop"":""R6 invalid mem access 'scalar'"",""before_failed_subprogram"":""htab_lru_map_lookup_elem"",""after_failed_subprogram"":""htab_lru_map_lookup_elem"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,htab_lru_map_lookup_elem_sys,-22,-22,0,"{""id"":9243,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 773"",""after_stop"":""infinite loop detected at insn 773"",""before_failed_subprogram"":""lookup_nulls_elem_raw"",""after_failed_subprogram"":""lookup_nulls_elem_raw"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,htab_lru_percpu_map_lookup_percpu_elem,-13,-13,0,"{""id"":9264,""ELF_changed"":false,""before_stop"":""R7 invalid mem access 'scalar'"",""after_stop"":""R7 invalid mem access 'scalar'"",""before_failed_subprogram"":""htab_lru_percpu_map_lookup_percpu_elem"",""after_failed_subprogram"":""htab_lru_percpu_map_lookup_percpu_elem"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,htab_map_gen_lookup,-22,-22,0,"{""id"":9215,""ELF_changed"":false,""before_stop"":""callback function not static"",""after_stop"":""callback function not static"",""before_failed_subprogram"":""htab_map_gen_lookup"",""after_failed_subprogram"":""htab_map_gen_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,htab_map_get_next_key,-22,-22,0,"{""id"":9207,""ELF_changed"":false,""before_stop"":""libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL"",""after_stop"":""libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,htab_map_lookup_elem,-22,-22,0,"{""id"":9212,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 773"",""after_stop"":""infinite loop detected at insn 773"",""before_failed_subprogram"":""lookup_nulls_elem_raw"",""after_failed_subprogram"":""lookup_nulls_elem_raw"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,htab_of_map_gen_lookup,-22,-22,0,"{""id"":9269,""ELF_changed"":false,""before_stop"":""callback function not static"",""after_stop"":""callback function not static"",""before_failed_subprogram"":""htab_of_map_gen_lookup"",""after_failed_subprogram"":""htab_of_map_gen_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,htab_of_map_lookup_elem,-22,-22,0,"{""id"":9268,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 781"",""after_stop"":""infinite loop detected at insn 781"",""before_failed_subprogram"":""lookup_nulls_elem_raw"",""after_failed_subprogram"":""lookup_nulls_elem_raw"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,htab_percpu_map_gen_lookup,-22,-22,0,"{""id"":9257,""ELF_changed"":false,""before_stop"":""callback function not static"",""after_stop"":""callback function not static"",""before_failed_subprogram"":""htab_percpu_map_gen_lookup"",""after_failed_subprogram"":""htab_percpu_map_gen_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,htab_percpu_map_lookup_percpu_elem,-22,-22,0,"{""id"":9256,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 795"",""after_stop"":""infinite loop detected at insn 795"",""before_failed_subprogram"":""lookup_nulls_elem_raw"",""after_failed_subprogram"":""lookup_nulls_elem_raw"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,hwp_get_cpu_scaling,0,0,0,"{""id"":20138,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,ibt_restore,0,0,0,"{""id"":1501,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,ibt_save,0,0,0,"{""id"":1500,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,idr_find,-22,-22,0,"{""id"":20477,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 81"",""after_stop"":""infinite loop detected at insn 81"",""before_failed_subprogram"":""idr_find"",""after_failed_subprogram"":""idr_find"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 81""}"
+paired_root,inode_maybe_inc_iversion,-22,-22,0,"{""id"":13924,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 32"",""after_stop"":""infinite loop detected at insn 32"",""before_failed_subprogram"":""inode_maybe_inc_iversion"",""after_failed_subprogram"":""inode_maybe_inc_iversion"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 32""}"
+paired_root,inode_query_iversion,-22,-22,0,"{""id"":13923,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 10"",""after_stop"":""infinite loop detected at insn 10"",""before_failed_subprogram"":""inode_query_iversion"",""after_failed_subprogram"":""inode_query_iversion"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 10""}"
+paired_root,inode_set_ctime_deleg,-22,-22,0,"{""id"":13466,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 97"",""after_stop"":""infinite loop detected at insn 97"",""before_failed_subprogram"":""ktime_get_coarse_real_ts64_mg"",""after_failed_subprogram"":""ktime_get_coarse_real_ts64_mg"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,inode_set_flags,-22,-22,0,"{""id"":13465,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 32"",""after_stop"":""infinite loop detected at insn 32"",""before_failed_subprogram"":""inode_set_flags"",""after_failed_subprogram"":""inode_set_flags"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 32""}"
+paired_root,intel_pstate_disable_hwp_interrupt,0,0,0,"{""id"":20096,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,io_delay_param,-22,-22,0,"{""id"":1272,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 45"",""after_stop"":""infinite loop detected at insn 45"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,is_acpi_data_node,0,0,0,"{""id"":16396,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,is_acpi_device_node,0,0,0,"{""id"":16367,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,is_kfunc_arg_const_mem_size,-22,-22,0,"{""id"":8762,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 125"",""after_stop"":""arg#0 reference type('FWD btf') size cannot be determined: -22"",""before_failed_subprogram"":""is_kfunc_arg_const_mem_size"",""after_failed_subprogram"":null,""before_body"":""rejected"",""after_body"":""not_checked"",""retained_stop"":""infinite loop detected at insn 125""}"
+left_infinite_loop_stop,is_kfunc_arg_const_mem_size,infinite loop detected at insn 125,arg#0 reference type('FWD btf') size cannot be determined: -22,,
+paired_root,is_kfunc_arg_scalar_with_name,-7,-7,0,"{""id"":8761,""ELF_changed"":false,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_failed_subprogram"":""is_kfunc_arg_scalar_with_name"",""after_failed_subprogram"":""is_kfunc_arg_scalar_with_name"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,is_range_tree_set,-22,-22,0,"{""id"":9863,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 99"",""after_stop"":""infinite loop detected at insn 99"",""before_failed_subprogram"":""is_range_tree_set"",""after_failed_subprogram"":""is_range_tree_set"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 99""}"
+paired_root,is_rlimit_overlimit,-22,-22,0,"{""id"":4098,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 39"",""after_stop"":""infinite loop detected at insn 39"",""before_failed_subprogram"":""is_rlimit_overlimit"",""after_failed_subprogram"":""is_rlimit_overlimit"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 39""}"
+paired_root,kernfs_get_active,-22,-22,0,"{""id"":14821,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 18"",""after_stop"":""infinite loop detected at insn 18"",""before_failed_subprogram"":""kernfs_get_active"",""after_failed_subprogram"":""kernfs_get_active"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 18""}"
+paired_root,kernfs_name_compare,-22,-22,0,"{""id"":14816,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 99"",""after_stop"":""infinite loop detected at insn 99"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,kobject_get_unless_zero,-22,-22,0,"{""id"":20511,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 16"",""after_stop"":""infinite loop detected at insn 16"",""before_failed_subprogram"":""kobject_get_unless_zero"",""after_failed_subprogram"":""kobject_get_unless_zero"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 16""}"
+paired_root,ktime_expiry_to_cycles,-22,-22,0,"{""id"":6437,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 24"",""after_stop"":""infinite loop detected at insn 24"",""before_failed_subprogram"":""ktime_expiry_to_cycles"",""after_failed_subprogram"":""ktime_expiry_to_cycles"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 24""}"
+paired_root,ktime_get_coarse_real_ts64,-22,-22,0,"{""id"":6417,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 20"",""after_stop"":""infinite loop detected at insn 20"",""before_failed_subprogram"":""ktime_get_coarse_real_ts64"",""after_failed_subprogram"":""ktime_get_coarse_real_ts64"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 20""}"
+paired_root,ktime_get_coarse_real_ts64_mg,-22,-22,0,"{""id"":6450,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 10"",""after_stop"":""infinite loop detected at insn 10"",""before_failed_subprogram"":""ktime_get_coarse_real_ts64_mg"",""after_failed_subprogram"":""ktime_get_coarse_real_ts64_mg"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 10""}"
+paired_root,ktime_get_coarse_with_offset,-22,-22,0,"{""id"":6415,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 20"",""after_stop"":""infinite loop detected at insn 20"",""before_failed_subprogram"":""ktime_get_coarse_with_offset"",""after_failed_subprogram"":""ktime_get_coarse_with_offset"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 20""}"
+paired_root,ktime_get_resolution_ns,-22,-22,0,"{""id"":6408,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 8"",""after_stop"":""infinite loop detected at insn 8"",""before_failed_subprogram"":""ktime_get_resolution_ns"",""after_failed_subprogram"":""ktime_get_resolution_ns"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 8""}"
+paired_root,ktime_real_to_base_clock,-22,-22,0,"{""id"":6398,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 57"",""after_stop"":""infinite loop detected at insn 57"",""before_failed_subprogram"":""ktime_real_to_base_clock"",""after_failed_subprogram"":""ktime_real_to_base_clock"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 57""}"
+paired_root,l1d_flush_parse_cmdline,-13,-13,0,"{""id"":1553,""ELF_changed"":false,""before_stop"":""invalid access to map value, value_size=1 off=1 size=1"",""after_stop"":""invalid access to map value, value_size=1 off=1 size=1"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,l1tf_cmdline,-22,-22,0,"{""id"":1552,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 64"",""after_stop"":""infinite loop detected at insn 64"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,ldsem_down_read_trylock,-22,-22,0,"{""id"":17793,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 17"",""after_stop"":""infinite loop detected at insn 17"",""before_failed_subprogram"":""ldsem_down_read_trylock"",""after_failed_subprogram"":""ldsem_down_read_trylock"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 17""}"
+paired_root,license_is_gpl_compatible,-22,-22,0,"{""id"":8500,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 46"",""after_stop"":""infinite loop detected at insn 46"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,llist_add,-22,-22,0,"{""id"":7847,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 25"",""after_stop"":""infinite loop detected at insn 25"",""before_failed_subprogram"":""llist_add"",""after_failed_subprogram"":""llist_add"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 25""}"
+paired_root,lookup_constant,-22,-22,0,"{""id"":14283,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 228"",""after_stop"":""infinite loop detected at insn 228"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,lookup_elem_raw,-22,-22,0,"{""id"":9197,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 58"",""after_stop"":""infinite loop detected at insn 48"",""before_failed_subprogram"":""lookup_elem_raw"",""after_failed_subprogram"":""lookup_elem_raw"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 58""}"
+paired_root,lookup_nulls_elem_raw,-22,-22,0,"{""id"":9192,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 52"",""after_stop"":""infinite loop detected at insn 52"",""before_failed_subprogram"":""lookup_nulls_elem_raw"",""after_failed_subprogram"":""lookup_nulls_elem_raw"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 52""}"
+paired_root,match_device,-7,-7,0,"{""id"":17476,""ELF_changed"":false,""before_stop"":""The sequence of 8193 jumps is too complex."",""after_stop"":""The sequence of 8193 jumps is too complex."",""before_failed_subprogram"":""match_device"",""after_failed_subprogram"":""match_device"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,match_string,-22,-22,0,"{""id"":15374,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 235"",""after_stop"":""infinite loop detected at insn 235"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,match_token,-22,-22,0,"{""id"":15093,""ELF_changed"":false,""before_stop"":""R1 type=scalar expected=fp"",""after_stop"":""R1 type=scalar expected=fp"",""before_failed_subprogram"":""match_token"",""after_failed_subprogram"":""match_token"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,mds_cmdline,-22,-22,0,"{""id"":1551,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 66"",""after_stop"":""infinite loop detected at insn 66"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,mm_free_global_asid,0,0,0,"{""id"":2516,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,mmio_stale_data_parse_cmdline,-22,-22,0,"{""id"":1550,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 66"",""after_stop"":""infinite loop detected at insn 66"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,mnt_ns_from_dentry,0,0,0,"{""id"":13687,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,mnt_ns_loop,0,0,0,"{""id"":13664,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,mutex_spin_on_owner,-22,-22,0,"{""id"":4967,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 64"",""after_stop"":""infinite loop detected at insn 64"",""before_failed_subprogram"":""mutex_spin_on_owner"",""after_failed_subprogram"":""mutex_spin_on_owner"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 64""}"
+paired_root,nonx32_setup,-22,-22,0,"{""id"":2376,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 36"",""after_stop"":""infinite loop detected at insn 36"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,ns_tree_lookup_rcu,-22,-22,0,"{""id"":3926,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 36"",""after_stop"":""infinite loop detected at insn 36"",""before_failed_subprogram"":""ns_tree_lookup_rcu"",""after_failed_subprogram"":""ns_tree_lookup_rcu"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 36""}"
+paired_root,oops_setup,-22,-22,0,"{""id"":2783,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 25"",""after_stop"":""infinite loop detected at insn 25"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,ops_references_ip,-22,-22,0,"{""id"":6828,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 220"",""after_stop"":""infinite loop detected at insn 143"",""before_failed_subprogram"":""ops_references_ip"",""after_failed_subprogram"":""ops_references_ip"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 220""}"
+paired_root,page_cache_next_miss,-13,-13,0,"{""id"":10866,""ELF_changed"":false,""before_stop"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_failed_subprogram"":""page_cache_next_miss"",""after_failed_subprogram"":""page_cache_next_miss"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,page_cache_prev_miss,-13,-13,0,"{""id"":10865,""ELF_changed"":false,""before_stop"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_failed_subprogram"":""page_cache_prev_miss"",""after_failed_subprogram"":""page_cache_prev_miss"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,panic_smp_self_stop,-22,-22,0,"{""id"":2787,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 3"",""after_stop"":""infinite loop detected at insn 3"",""before_failed_subprogram"":""panic_smp_self_stop"",""after_failed_subprogram"":""panic_smp_self_stop"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 3""}"
+paired_root,parse_acpi,-22,-22,0,"{""id"":1796,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 106"",""after_stop"":""infinite loop detected at insn 106"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,parse_option_str,-22,-22,0,"{""id"":20417,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 77"",""after_stop"":""infinite loop detected at insn 77"",""before_failed_subprogram"":""parse_option_str"",""after_failed_subprogram"":""parse_option_str"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 62""}"
+paired_root,parse_pci,-22,-22,0,"{""id"":1792,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 26"",""after_stop"":""infinite loop detected at insn 26"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,path_check_mount,-13,-13,0,"{""id"":13331,""ELF_changed"":false,""before_stop"":""R7 invalid mem access 'trusted_ptr_or_null_'"",""after_stop"":""R7 invalid mem access 'trusted_ptr_or_null_'"",""before_failed_subprogram"":""path_check_mount"",""after_failed_subprogram"":""path_check_mount"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,pause_named_trigger,-13,-13,0,"{""id"":7870,""ELF_changed"":false,""before_stop"":""R6 invalid mem access 'scalar'"",""after_stop"":""R6 invalid mem access 'scalar'"",""before_failed_subprogram"":""pause_named_trigger"",""after_failed_subprogram"":""pause_named_trigger"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,pcpu_alloc_area,-13,-13,0,"{""id"":11671,""ELF_changed"":false,""before_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""after_stop"":""R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,pcpu_block_update_hint_alloc,-2,-2,0,"{""id"":11693,""ELF_changed"":false,""before_stop"":""libbpf: failed to find BTF for extern '_find_next_zero_bit' [22] section: -2"",""after_stop"":""libbpf: failed to find BTF for extern '_find_next_zero_bit' [22] section: -2"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""not_checked"",""after_body"":""not_checked"",""retained_stop"":null}"
+paired_root,pcpu_chunk_refresh_hint,-22,-22,0,"{""id"":11680,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 42"",""after_stop"":""infinite loop detected at insn 42"",""before_failed_subprogram"":""pcpu_chunk_refresh_hint"",""after_failed_subprogram"":""pcpu_chunk_refresh_hint"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 42""}"
+paired_root,pcpu_free_area,entry_refusal,entry_refusal,,"{""id"":11676,""ELF_changed"":false,""before_stop"":""component unit duplicate state needs binding: pcpu_unit_size"",""after_stop"":""component unit duplicate state needs binding: pcpu_unit_size"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":null,""after_body"":null,""retained_stop"":null}"
+paired_root,pde_subdir_find,-22,-22,0,"{""id"":14604,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 48"",""after_stop"":""infinite loop detected at insn 48"",""before_failed_subprogram"":""pde_subdir_find"",""after_failed_subprogram"":""pde_subdir_find"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 48""}"
+paired_root,perf_event_groups_first,-22,-22,0,"{""id"":10386,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 72"",""after_stop"":""infinite loop detected at insn 72"",""before_failed_subprogram"":""perf_event_groups_first"",""after_failed_subprogram"":""perf_event_groups_first"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 72""}"
+paired_root,pick_earliest_pushable_dl_task,-22,-22,0,"{""id"":4668,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 60"",""after_stop"":""infinite loop detected at insn 60"",""before_failed_subprogram"":""pick_earliest_pushable_dl_task"",""after_failed_subprogram"":""pick_earliest_pushable_dl_task"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 60""}"
+paired_root,pipe_clear_nowait,-22,-22,0,"{""id"":14169,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 16"",""after_stop"":""infinite loop detected at insn 16"",""before_failed_subprogram"":""pipe_clear_nowait"",""after_failed_subprogram"":""pipe_clear_nowait"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 16""}"
+paired_root,platform_get_resource_byname,-22,-22,0,"{""id"":18773,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 135"",""after_stop"":""infinite loop detected at insn 135"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,pnp_bus_match,-13,-13,0,"{""id"":17464,""ELF_changed"":false,""before_stop"":""R7 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R7 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_failed_subprogram"":""pnp_bus_match"",""after_failed_subprogram"":""pnp_bus_match"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,pnp_possible_config,-22,-22,0,"{""id"":17485,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 103"",""after_stop"":""infinite loop detected at insn 103"",""before_failed_subprogram"":""pnp_possible_config"",""after_failed_subprogram"":""pnp_possible_config"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 103""}"
+paired_root,post_init_entity_util_avg,0,0,0,"{""id"":4458,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,power_supply_match_device_by_name,-22,-22,0,"{""id"":19671,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 45"",""after_stop"":""infinite loop detected at insn 45"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,prb_first_seq,-22,-22,0,"{""id"":5300,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 55"",""after_stop"":""infinite loop detected at insn 55"",""before_failed_subprogram"":""prb_first_seq"",""after_failed_subprogram"":""prb_first_seq"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 55""}"
+paired_root,prb_next_reserve_seq,-22,-22,0,"{""id"":5301,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 21"",""after_stop"":""infinite loop detected at insn 21"",""before_failed_subprogram"":""prb_next_reserve_seq"",""after_failed_subprogram"":""prb_next_reserve_seq"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 21""}"
+paired_root,process_shares_mm,-22,-22,0,"{""id"":11016,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 39"",""after_stop"":""infinite loop detected at insn 39"",""before_failed_subprogram"":""process_shares_mm"",""after_failed_subprogram"":""process_shares_mm"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 39""}"
+paired_root,propagate_mount_busy,-13,-13,0,"{""id"":14139,""ELF_changed"":false,""before_stop"":""R7 invalid mem access 'scalar'"",""after_stop"":""R7 invalid mem access 'scalar'"",""before_failed_subprogram"":""propagate_mount_busy"",""after_failed_subprogram"":""propagate_mount_busy"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,property_entry_find,-22,-22,0,"{""id"":19070,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 273"",""after_stop"":""infinite loop detected at insn 273"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,property_entry_get,-22,-22,0,"{""id"":19067,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 226"",""after_stop"":""infinite loop detected at insn 226"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,radix_tree_lookup,-22,-22,0,"{""id"":20666,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 79"",""after_stop"":""infinite loop detected at insn 79"",""before_failed_subprogram"":""radix_tree_lookup"",""after_failed_subprogram"":""radix_tree_lookup"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 79""}"
+paired_root,radix_tree_lookup_slot,-22,-22,0,"{""id"":20664,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 107"",""after_stop"":""infinite loop detected at insn 107"",""before_failed_subprogram"":""radix_tree_lookup_slot"",""after_failed_subprogram"":""radix_tree_lookup_slot"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 107""}"
+paired_root,radix_tree_tag_get,-22,-22,0,"{""id"":20653,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 86"",""after_stop"":""infinite loop detected at insn 86"",""before_failed_subprogram"":""radix_tree_tag_get"",""after_failed_subprogram"":""radix_tree_tag_get"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 86""}"
+paired_root,rb_first_postorder,-22,-22,0,"{""id"":20693,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 11"",""after_stop"":""infinite loop detected at insn 11"",""before_failed_subprogram"":""rb_first_postorder"",""after_failed_subprogram"":""rb_first_postorder"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 11""}"
+paired_root,rb_next_postorder,-22,-22,0,"{""id"":20690,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 27"",""after_stop"":""infinite loop detected at insn 26"",""before_failed_subprogram"":""rb_next_postorder"",""after_failed_subprogram"":""rb_next_postorder"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 27""}"
+paired_root,rb_validate_buffer,-22,-22,0,"{""id"":7097,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 162"",""after_stop"":""infinite loop detected at insn 162"",""before_failed_subprogram"":""rb_validate_buffer"",""after_failed_subprogram"":""rb_validate_buffer"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 162""}"
+paired_root,rdrand_cmdline,-22,-22,0,"{""id"":1708,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 16"",""after_stop"":""infinite loop detected at insn 16"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,refcount_dec_not_one,-22,-22,0,"{""id"":15332,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 18"",""after_stop"":""infinite loop detected at insn 18"",""before_failed_subprogram"":""refcount_dec_not_one"",""after_failed_subprogram"":""refcount_dec_not_one"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 18""}"
+paired_root,regex_match_full,-22,-22,0,"{""id"":7830,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 48"",""after_stop"":""infinite loop detected at insn 48"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,regs_query_register_offset,-22,-22,0,"{""id"":1422,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 66"",""after_stop"":""infinite loop detected at insn 66"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,reserve_mem_find_by_name_nolock,-22,-22,0,"{""id"":12553,""ELF_changed"":false,""before_stop"":""math between map_value pointer and register with unbounded min value is not allowed"",""after_stop"":""math between map_value pointer and register with unbounded min value is not allowed"",""before_failed_subprogram"":""reserve_mem_find_by_name_nolock"",""after_failed_subprogram"":""reserve_mem_find_by_name_nolock"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,rfds_parse_cmdline,-22,-22,0,"{""id"":1545,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 42"",""after_stop"":""infinite loop detected at insn 42"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,serio_bus_match,-13,-13,0,"{""id"":19149,""ELF_changed"":false,""before_stop"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""after_stop"":""R1 pointer arithmetic on mem_or_null prohibited, null-check it first"",""before_failed_subprogram"":""serio_bus_match"",""after_failed_subprogram"":""serio_bus_match"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,serio_match_port,-22,-22,0,"{""id"":19155,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 42"",""after_stop"":""infinite loop detected at insn 42"",""before_failed_subprogram"":""serio_match_port"",""after_failed_subprogram"":""serio_match_port"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 42""}"
+paired_root,set_dumpable,-22,-22,0,"{""id"":13036,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 30"",""after_stop"":""infinite loop detected at insn 30"",""before_failed_subprogram"":""set_dumpable"",""after_failed_subprogram"":""set_dumpable"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 30""}"
+paired_root,set_tracepoint_printk,-22,-22,0,"{""id"":7136,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 33"",""after_stop"":""infinite loop detected at insn 33"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,setup_acpi_sci,-22,-22,0,"{""id"":1791,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 70"",""after_stop"":""infinite loop detected at insn 70"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,setup_panic_sys_info,-22,-22,0,"{""id"":2781,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 68"",""after_stop"":""infinite loop detected at insn 68"",""before_failed_subprogram"":""sys_info_parse_param"",""after_failed_subprogram"":""sys_info_parse_param"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,setup_show_lapic,-22,-22,0,"{""id"":2098,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 32"",""after_stop"":""infinite loop detected at insn 32"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,simple_xattr_obj_cmpfn,-22,-22,0,"{""id"":13856,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 77"",""after_stop"":""infinite loop detected at insn 77"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,splice_balance_callbacks,0,0,0,"{""id"":4401,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,srbds_parse_cmdline,-22,-22,0,"{""id"":1541,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 26"",""after_stop"":""infinite loop detected at insn 26"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,stop_trace_on_warning,-22,-22,0,"{""id"":7133,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 28"",""after_stop"":""infinite loop detected at insn 28"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,strcmp,-22,-22,0,"{""id"":20739,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 13"",""after_stop"":""infinite loop detected at insn 13"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 13""}"
+paired_root,sys_info_parse_param,-22,-22,0,"{""id"":20753,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 27"",""after_stop"":""infinite loop detected at insn 27"",""before_failed_subprogram"":""sys_info_parse_param"",""after_failed_subprogram"":""sys_info_parse_param"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 27""}"
+paired_root,sysctl_is_alias,-22,-22,0,"{""id"":14760,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 58"",""after_stop"":""infinite loop detected at insn 58"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,t_func_next,-13,-13,0,"{""id"":21425,""ELF_changed"":true,""before_stop"":""invalid access to memory, mem_size=112 off=116 size=4"",""after_stop"":""invalid access to memory, mem_size=112 off=116 size=4"",""before_failed_subprogram"":""t_func_next"",""after_failed_subprogram"":""t_func_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,t_next,-13,-13,0,"{""id"":6929,""ELF_changed"":true,""before_stop"":""R6 invalid mem access 'scalar'"",""after_stop"":""R6 invalid mem access 'scalar'"",""before_failed_subprogram"":""t_next"",""after_failed_subprogram"":""t_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,tasklet_unlock_spin_wait,-22,-22,0,"{""id"":2984,""ELF_changed"":true,""before_stop"":""infinite loop detected at insn 8"",""after_stop"":""infinite loop detected at insn 8"",""before_failed_subprogram"":""tasklet_unlock_spin_wait"",""after_failed_subprogram"":""tasklet_unlock_spin_wait"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 8""}"
+paired_root,timekeeping_max_deferment,-22,-22,0,"{""id"":6445,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 8"",""after_stop"":""infinite loop detected at insn 8"",""before_failed_subprogram"":""timekeeping_max_deferment"",""after_failed_subprogram"":""timekeeping_max_deferment"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 8""}"
+paired_root,timekeeping_valid_for_hres,-22,-22,0,"{""id"":6444,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 8"",""after_stop"":""infinite loop detected at insn 8"",""before_failed_subprogram"":""timekeeping_valid_for_hres"",""after_failed_subprogram"":""timekeeping_valid_for_hres"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 8""}"
+paired_root,trace_array_find,-22,-22,0,"{""id"":7312,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 119"",""after_stop"":""infinite loop detected at insn 119"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,trace_find_filtered_pid,-22,-22,0,"{""id"":7519,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 49"",""after_stop"":""infinite loop detected at insn 49"",""before_failed_subprogram"":""trace_find_filtered_pid"",""after_failed_subprogram"":""trace_find_filtered_pid"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 49""}"
+paired_root,trace_ignore_this_task,-22,-22,0,"{""id"":7520,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 90"",""after_stop"":""infinite loop detected at insn 90"",""before_failed_subprogram"":""trace_ignore_this_task"",""after_failed_subprogram"":""trace_ignore_this_task"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 90""}"
+paired_root,trace_pid_list_is_set,-22,-22,0,"{""id"":7526,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 78"",""after_stop"":""infinite loop detected at insn 78"",""before_failed_subprogram"":""trace_pid_list_is_set"",""after_failed_subprogram"":""trace_pid_list_is_set"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 78""}"
+paired_root,trace_probe_compare_arg_type,-22,-22,0,"{""id"":8200,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 187"",""after_stop"":""infinite loop detected at insn 187"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,trace_probe_match_command_args,-22,-22,0,"{""id"":8201,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 398"",""after_stop"":""infinite loop detected at insn 398"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,tree_contains_unbindable,-22,-22,0,"{""id"":13720,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 54"",""after_stop"":""infinite loop detected at insn 54"",""before_failed_subprogram"":""tree_contains_unbindable"",""after_failed_subprogram"":""tree_contains_unbindable"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 54""}"
+paired_root,tsx_async_abort_parse_cmdline,-22,-22,0,"{""id"":1537,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 66"",""after_stop"":""infinite loop detected at insn 66"",""before_failed_subprogram"":""strcmp"",""after_failed_subprogram"":""strcmp"",""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,tsx_dev_mode_disable,0,0,0,"{""id"":1703,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,uevent_filter,0,0,0,"{""id"":3648,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+paired_root,unpause_named_trigger,-13,-13,0,"{""id"":7872,""ELF_changed"":false,""before_stop"":""R6 invalid mem access 'scalar'"",""after_stop"":""R6 invalid mem access 'scalar'"",""before_failed_subprogram"":""unpause_named_trigger"",""after_failed_subprogram"":""unpause_named_trigger"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,update_traceon_count,-13,-13,0,"{""id"":7599,""ELF_changed"":true,""before_stop"":""R4 invalid mem access 'scalar'"",""after_stop"":""R8 invalid mem access 'scalar'"",""before_failed_subprogram"":""update_traceon_count"",""after_failed_subprogram"":""update_traceon_count"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":null}"
+paired_root,utf16s_to_utf8s,-22,-22,0,"{""id"":14985,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 41"",""after_stop"":""infinite loop detected at insn 41"",""before_failed_subprogram"":""utf16s_to_utf8s"",""after_failed_subprogram"":""utf16s_to_utf8s"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 41""}"
+paired_root,vma_interval_tree_iter_next,-22,-22,0,"{""id"":11826,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 46"",""after_stop"":""infinite loop detected at insn 46"",""before_failed_subprogram"":""vma_interval_tree_iter_next"",""after_failed_subprogram"":""vma_interval_tree_iter_next"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 46""}"
+paired_root,vma_interval_tree_subtree_search,-22,-22,0,"{""id"":11824,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 77"",""after_stop"":""infinite loop detected at insn 77"",""before_failed_subprogram"":""vma_interval_tree_subtree_search"",""after_failed_subprogram"":""vma_interval_tree_subtree_search"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 77""}"
+paired_root,will_become_orphaned_pgrp,-22,-22,0,"{""id"":2925,""ELF_changed"":false,""before_stop"":""infinite loop detected at insn 110"",""after_stop"":""infinite loop detected at insn 110"",""before_failed_subprogram"":""will_become_orphaned_pgrp"",""after_failed_subprogram"":""will_become_orphaned_pgrp"",""before_body"":""rejected"",""after_body"":""rejected"",""retained_stop"":""infinite loop detected at insn 110""}"
+paired_root,x86_virt_spec_ctrl,0,0,0,"{""id"":1558,""ELF_changed"":false,""before_stop"":""admitted"",""after_stop"":""admitted"",""before_failed_subprogram"":null,""after_failed_subprogram"":null,""before_body"":""admitted"",""after_body"":""admitted"",""retained_stop"":null}"
+cohort,changed_ELFs,,31,,
+cohort,roots_leaving_infinite_loop_stop,,5,,
+new_original_body,cpufreq_frequency_table_cpuinfo,0,1,1,Current relink gain
+new_original_body,exclusive_event_installable,0,1,1,Current relink gain
+new_original_body,ftrace_func_mapper_find_ip,0,1,1,Rebuilt own body admitted; ftrace_lookup_ip still rejects; no execution credit
+new_complete_original_closure,cpufreq_frequency_table_cpuinfo,0,1,1,Both current-linker arms admit; do not attribute this to a new C++ lowering rule
+new_complete_original_closure,exclusive_event_installable,0,1,1,Both current-linker arms admit; do not attribute this to a new C++ lowering rule
+native_eBPF_KVM_comparison,cpufreq_frequency_table_cpuinfo,,0,,"{""function"":""cpufreq_frequency_table_cpuinfo"",""mode"":""l1"",""arm"":""after"",""cases"":0,""rc"":6,""object_bytes"":1080,""expected_binding_refusal"":false}"
+native_eBPF_KVM_comparison,exclusive_event_installable_0,,1024,,"{""function"":""exclusive_event_installable_0"",""mode"":""l1"",""arm"":""after"",""cases"":1024,""rc"":0,""object_bytes"":6096,""return_and_all_bytes_equal"":true,""matching_execution_image_source_build"":true,""internal_pointer_slots_normalized"":true}"
+native_eBPF_KVM_comparison,exclusive_event_installable_1,,1024,,"{""function"":""exclusive_event_installable_1"",""mode"":""l1"",""arm"":""after"",""cases"":1024,""rc"":0,""object_bytes"":6096,""return_and_all_bytes_equal"":true,""matching_execution_image_source_build"":true,""internal_pointer_slots_normalized"":true}"
+native_eBPF_KVM_comparison,exclusive_event_installable_2,,1024,,"{""function"":""exclusive_event_installable_2"",""mode"":""l1"",""arm"":""after"",""cases"":1024,""rc"":0,""object_bytes"":6096,""return_and_all_bytes_equal"":true,""matching_execution_image_source_build"":true,""internal_pointer_slots_normalized"":true}"
+native_eBPF_KVM_comparison,exclusive_event_installable_3,,1024,,"{""function"":""exclusive_event_installable_3"",""mode"":""l1"",""arm"":""after"",""cases"":1024,""rc"":0,""object_bytes"":6096,""return_and_all_bytes_equal"":true,""matching_execution_image_source_build"":true,""internal_pointer_slots_normalized"":true}"
+execution_inputs,exclusive_event_installable,,4096 separate native/eBPF KVM comparisons,,"Four well-formed circular lists with 0..3 events; same/different PMUs, exclusive capability and CPU matching/wildcards; return and all 6096 observed object bytes match; private pointer slots normalized; unchanged original function, bounded checks not a proof"
+execution_refusal,cpufreq_frequency_table_cpuinfo,,0,,"Native 4096 cases complete, eBPF load_rc=-13 before execution: pointer store into cpufreq_driver rejects a private map pointer as non-BTF; no same-input comparison claim or fabricated authority"
+preparation_refusal,cpufreq_driver_type_lookup,,8,,Initial fixture builder cannot resolve named driver type; original recorded 208-byte object and boost offset 184 used on retry; function unchanged; initial setup has no execution credit
+C++_nullable_access_census,source_functions,,197,,"Whole source-complete nullable-stop cohort, including five cache-operation functions; prototype remains outside product code"
+C++_nullable_access_census,new_entry_requirement_candidates,,0,,Variable GEP offsets bounded by ordinary KnownBits arithmetic add no candidate; original source NULL observations and mandatory-access proof retained; no new guards or LLVM nonnull facts
+C++_nullable_parameter,vdso_fault:0,0,0,0,source_bytes=40
+C++_nullable_parameter,vdso_fault:1,1,1,0,source_bytes=192
+C++_nullable_parameter,vdso_fault:2,0,0,0,source_bytes=112
+C++_nullable_parameter,x86_pmu_extra_regs:1,0,0,0,source_bytes=1304
+C++_nullable_parameter,amd_put_event_constraints_f17h:0,0,0,0,source_bytes=6736
+C++_nullable_parameter,amd_put_event_constraints_f17h:1,1,1,0,source_bytes=1304
+C++_nullable_parameter,x86_get_event_constraints:0,0,0,0,source_bytes=6736
+C++_nullable_parameter,x86_get_event_constraints:2,0,0,0,source_bytes=1304
+C++_nullable_parameter,intel_pmu_set_acr_caused_constr:0,0,0,0,source_bytes=1304
+C++_nullable_parameter,intel_pmu_setup_lbr_filter:0,0,0,0,source_bytes=1304
+C++_nullable_parameter,in_task_stack:0,0,0,0,source_bytes=8
+C++_nullable_parameter,in_task_stack:1,1,1,0,source_bytes=2368
+C++_nullable_parameter,in_task_stack:2,0,0,0,source_bytes=32
+C++_nullable_parameter,topology_set_dom:0,0,0,0,source_bytes=72
+C++_nullable_parameter,verify_insn:0,0,0,0,source_bytes=64
+C++_nullable_parameter,verify_insn:2,0,0,0,source_bytes=1
+C++_nullable_parameter,__request_resource:0,0,0,0,source_bytes=64
+C++_nullable_parameter,__request_resource:1,1,1,0,source_bytes=64
+C++_nullable_parameter,__insert_resource:0,0,0,0,source_bytes=64
+C++_nullable_parameter,__insert_resource:1,0,0,0,source_bytes=64
+C++_nullable_parameter,uid_hash_find:1,0,0,0,source_bytes=8
+C++_nullable_parameter,move_linked_works:0,0,0,0,source_bytes=32
+C++_nullable_parameter,move_linked_works:1,0,0,0,source_bytes=16
+C++_nullable_parameter,move_linked_works:2,0,0,0,source_bytes=8
+C++_nullable_parameter,attach_pid:0,0,0,0,source_bytes=2368
+C++_nullable_parameter,__change_pid:0,0,0,0,source_bytes=8
+C++_nullable_parameter,__change_pid:1,0,0,0,source_bytes=2368
+C++_nullable_parameter,__change_pid:3,0,0,0,source_bytes=128
+C++_nullable_parameter,change_pid:0,0,0,0,source_bytes=8
+C++_nullable_parameter,change_pid:1,0,0,0,source_bytes=2368
+C++_nullable_parameter,change_pid:3,0,0,0,source_bytes=128
+C++_nullable_parameter,transfer_pid:0,0,0,0,source_bytes=2368
+C++_nullable_parameter,transfer_pid:1,0,0,0,source_bytes=2368
+C++_nullable_parameter,param_set_uint_minmax:0,0,0,0,source_bytes=1
+C++_nullable_parameter,param_set_uint_minmax:1,0,0,0,source_bytes=40
+C++_nullable_parameter,param_set_invbool:0,0,0,0,source_bytes=1
+C++_nullable_parameter,param_set_invbool:1,0,0,0,source_bytes=40
+C++_nullable_parameter,param_set_bint:0,0,0,0,source_bytes=1
+C++_nullable_parameter,param_set_bint:1,0,0,0,source_bytes=40
+C++_nullable_parameter,set_preempt_buddy:0,0,0,0,source_bytes=256
+C++_nullable_parameter,set_preempt_buddy:1,0,0,0,source_bytes=256
+C++_nullable_parameter,dequeue_pushable_dl_task:0,0,0,0,source_bytes=2944
+C++_nullable_parameter,dequeue_pushable_dl_task:1,0,0,0,source_bytes=2368
+C++_nullable_parameter,data_alloc:0,0,0,0,source_bytes=88
+C++_nullable_parameter,data_alloc:2,1,1,0,source_bytes=16
+C++_nullable_parameter,data_push_tail:0,0,0,0,source_bytes=88
+C++_nullable_parameter,rcu_tasks_pertask:0,0,0,0,source_bytes=2368
+C++_nullable_parameter,rcu_tasks_pertask:1,0,0,0,source_bytes=16
+C++_nullable_parameter,raw_spin_lock_irqsave_check_contention:0,0,0,0,source_bytes=32
+C++_nullable_parameter,rcu_segcblist_insert_pend_cbs:0,0,0,0,source_bytes=120
+C++_nullable_parameter,rcu_segcblist_insert_pend_cbs:1,1,1,0,source_bytes=24
+C++_nullable_parameter,swiotlb_bounce:0,0,0,0,source_bytes=464
+C++_nullable_parameter,swiotlb_bounce:4,1,1,0,source_bytes=64
+C++_nullable_parameter,call_direct_funcs:2,0,0,0,source_bytes=200
+C++_nullable_parameter,rb_check_links:0,0,0,0,source_bytes=552
+C++_nullable_parameter,rb_check_links:1,1,1,0,source_bytes=16
+C++_nullable_parameter,ring_buffer_record_enable_cpu:0,0,0,0,source_bytes=256
+C++_nullable_parameter,ring_buffer_record_disable_cpu:0,0,0,0,source_bytes=256
+C++_nullable_parameter,t_show.7630:0,0,0,0,source_bytes=112
+C++_nullable_parameter,find_event_field:0,0,0,0,source_bytes=1
+C++_nullable_parameter,find_event_field:1,0,0,0,source_bytes=120
+C++_nullable_parameter,regex_match_glob:0,0,0,0,source_bytes=1
+C++_nullable_parameter,regex_match_glob:1,0,0,0,source_bytes=272
+C++_nullable_parameter,kprobe_prog_is_valid_access:3,0,0,0,source_bytes=96
+C++_nullable_parameter,kprobe_prog_is_valid_access:4,0,0,0,source_bytes=40
+C++_nullable_parameter,raw_tp_writable_prog_is_valid_access:3,0,0,0,source_bytes=96
+C++_nullable_parameter,raw_tp_writable_prog_is_valid_access:4,0,0,0,source_bytes=40
+C++_nullable_parameter,pe_prog_is_valid_access:3,0,0,0,source_bytes=96
+C++_nullable_parameter,pe_prog_is_valid_access:4,0,0,0,source_bytes=40
+C++_nullable_parameter,bpf_prog_array_delete_safe:0,0,0,0,source_bytes=16
+C++_nullable_parameter,bpf_prog_array_delete_safe:1,0,0,0,source_bytes=96
+C++_nullable_parameter,bpf_prog_array_delete_safe_at:0,0,0,0,source_bytes=16
+C++_nullable_parameter,bpf_prog_array_update_at:0,0,0,0,source_bytes=16
+C++_nullable_parameter,bpf_prog_array_update_at:2,0,0,0,source_bytes=96
+C++_nullable_parameter,bpf_prog_array_copy_info:0,0,0,0,source_bytes=16
+C++_nullable_parameter,bpf_prog_array_copy_info:1,0,0,0,source_bytes=4
+C++_nullable_parameter,bpf_prog_array_copy_info:3,1,1,0,source_bytes=4
+C++_nullable_parameter,bpf_obj_name_cpy:0,0,0,0,source_bytes=1
+C++_nullable_parameter,bpf_obj_name_cpy:1,0,0,0,source_bytes=1
+C++_nullable_parameter,bpf_mark_subprog_exc_cb:0,0,0,0,source_bytes=182008
+C++_nullable_parameter,bpf_get_kfunc_addr:0,1,1,0,source_bytes=96
+C++_nullable_parameter,bpf_get_kfunc_addr:3,0,0,0,source_bytes=8
+C++_nullable_parameter,bpf_bt_sync_linked_regs:0,0,0,0,source_bytes=112
+C++_nullable_parameter,bpf_bt_sync_linked_regs:1,0,0,0,source_bytes=16
+C++_nullable_parameter,mark_reg_unknown:0,1,1,0,source_bytes=182008
+C++_nullable_parameter,mark_reg_unknown:1,0,0,0,source_bytes=112
+C++_nullable_parameter,assign_scalar_id_before_mov:0,0,0,0,source_bytes=182008
+C++_nullable_parameter,assign_scalar_id_before_mov:1,1,1,0,source_bytes=112
+C++_nullable_parameter,regs_refine_cond_op:0,0,0,0,source_bytes=112
+C++_nullable_parameter,regs_refine_cond_op:1,0,0,0,source_bytes=112
+C++_nullable_parameter,sync_linked_regs:0,0,0,0,source_bytes=182008
+C++_nullable_parameter,sync_linked_regs:1,0,0,0,source_bytes=168
+C++_nullable_parameter,sync_linked_regs:2,0,0,0,source_bytes=112
+C++_nullable_parameter,sync_linked_regs:3,1,1,0,source_bytes=24
+C++_nullable_parameter,find_good_pkt_pointers:0,0,0,0,source_bytes=168
+C++_nullable_parameter,find_good_pkt_pointers:1,1,1,0,source_bytes=112
+C++_nullable_parameter,maybe_widen_reg:0,0,0,0,source_bytes=182008
+C++_nullable_parameter,maybe_widen_reg:1,1,1,0,source_bytes=112
+C++_nullable_parameter,maybe_widen_reg:2,0,0,0,source_bytes=112
+C++_nullable_parameter,release_lock_state:0,1,1,0,source_bytes=168
+C++_nullable_parameter,mark_reg_graph_node:0,0,0,0,source_bytes=112
+C++_nullable_parameter,mark_reg_graph_node:2,1,1,0,source_bytes=24
+C++_nullable_parameter,__bpf_dynptr_write:0,1,1,0,source_bytes=16
+C++_nullable_parameter,bloom_map_push_elem:0,0,0,0,source_bytes=320
+C++_nullable_parameter,bloom_map_peek_elem:0,0,0,0,source_bytes=320
+C++_nullable_parameter,states_equal:0,0,0,0,source_bytes=182008
+C++_nullable_parameter,states_equal:1,1,1,0,source_bytes=168
+C++_nullable_parameter,states_equal:2,1,1,0,source_bytes=168
+C++_nullable_parameter,bpf_stream_stage_commit:0,0,0,0,source_bytes=16
+C++_nullable_parameter,bpf_stream_stage_commit:1,1,1,0,source_bytes=96
+C++_nullable_parameter,ebpfos_function_ftrace:2,0,0,0,source_bytes=200
+C++_nullable_parameter,bpf_ebpfos_x86_clflush:0,0,0,0,source_bytes=1
+C++_nullable_parameter,bpf_ebpfos_x86_clflushopt:0,0,0,0,source_bytes=1
+C++_nullable_parameter,bpf_ebpfos_x86_clwb:0,0,0,0,source_bytes=1
+C++_nullable_parameter,bpf_ebpfos_x86_prefetcht0:0,0,0,0,source_bytes=1
+C++_nullable_parameter,bpf_ebpfos_x86_prefetchw:0,0,0,0,source_bytes=1
+C++_nullable_parameter,rotate_ctx:0,1,1,0,source_bytes=240
+C++_nullable_parameter,rotate_ctx:1,0,0,0,source_bytes=1304
+C++_nullable_parameter,perf_aux_output_flag:0,0,0,0,source_bytes=56
+C++_nullable_parameter,verify_opcode:0,0,0,0,source_bytes=64
+C++_nullable_parameter,verify_opcode:2,0,0,0,source_bytes=1
+C++_nullable_parameter,arch_uprobe_copy_ixol:0,0,0,0,source_bytes=64
+C++_nullable_parameter,page_cache_prev_miss:0,0,0,0,source_bytes=152
+C++_nullable_parameter,page_cache_next_miss:0,0,0,0,source_bytes=152
+C++_nullable_parameter,memcmp_pages:0,0,0,0,source_bytes=64
+C++_nullable_parameter,memcmp_pages:1,0,0,0,source_bytes=64
+C++_nullable_parameter,drain_zonestat:0,0,0,0,source_bytes=1216
+C++_nullable_parameter,drain_zonestat:1,0,0,0,source_bytes=11
+C++_nullable_parameter,init_currently_empty_zone:0,0,0,0,source_bytes=1216
+C++_nullable_parameter,map_kernel_pages_prepare:0,0,0,0,source_bytes=144
+C++_nullable_parameter,remap_pfn_range_prepare:0,0,0,0,source_bytes=144
+C++_nullable_parameter,__tlb_gather_mmu:0,1,1,0,source_bytes=128
+C++_nullable_parameter,__tlb_gather_mmu:1,0,0,0,source_bytes=1216
+C++_nullable_parameter,set_tlb_ubc_flush_pending:0,0,0,0,source_bytes=1216
+C++_nullable_parameter,free_vmap_area_rb_augment_cb_propagate:0,0,0,0,source_bytes=24
+C++_nullable_parameter,free_vmap_area_rb_augment_cb_propagate:1,0,0,0,source_bytes=24
+C++_nullable_parameter,kernel_init_pages:0,0,0,0,source_bytes=64
+C++_nullable_parameter,init_pageblock_migratetype:0,0,0,0,source_bytes=64
+C++_nullable_parameter,backing_file_set_user_path:0,0,0,0,source_bytes=168
+C++_nullable_parameter,backing_file_set_user_path:1,0,0,0,source_bytes=16
+C++_nullable_parameter,path_check_mount:1,1,1,0,source_bytes=192
+C++_nullable_parameter,find_inode_by_ino_rcu:0,0,0,0,source_bytes=1280
+C++_nullable_parameter,seq_hlist_next_percpu:0,1,1,0,source_bytes=16
+C++_nullable_parameter,seq_hlist_next_percpu:2,0,0,0,source_bytes=4
+C++_nullable_parameter,seq_hlist_next_percpu:3,1,1,0,source_bytes=8
+C++_nullable_parameter,umount_one:0,0,0,0,source_bytes=312
+C++_nullable_parameter,umount_one:1,1,1,0,source_bytes=16
+C++_nullable_parameter,mnt_idmap_get:0,0,0,0,source_bytes=136
+C++_nullable_parameter,show_sb_opts:0,0,0,0,source_bytes=112
+C++_nullable_parameter,show_sb_opts:1,1,1,0,source_bytes=1280
+C++_nullable_parameter,show_vfsmnt_opts:0,0,0,0,source_bytes=112
+C++_nullable_parameter,show_vfsmnt_opts:1,1,1,0,source_bytes=32
+C++_nullable_parameter,sysfs_bin_attr_simple_read:0,0,0,0,source_bytes=168
+C++_nullable_parameter,sysfs_bin_attr_simple_read:1,0,0,0,source_bytes=64
+C++_nullable_parameter,sysfs_bin_attr_simple_read:2,1,1,0,source_bytes=72
+C++_nullable_parameter,sysfs_bin_attr_simple_read:3,0,0,0,source_bytes=1
+C++_nullable_parameter,utf8s_to_utf16s:0,0,0,0,source_bytes=1
+C++_nullable_parameter,utf8s_to_utf16s:3,0,0,0,source_bytes=2
+C++_nullable_parameter,match_strlcpy:0,0,0,0,source_bytes=1
+C++_nullable_parameter,match_strlcpy:1,1,1,0,source_bytes=16
+C++_nullable_parameter,bitmap_remap:0,0,0,0,source_bytes=8
+C++_nullable_parameter,bitmap_remap:1,0,0,0,source_bytes=8
+C++_nullable_parameter,bitmap_remap:2,0,0,0,source_bytes=8
+C++_nullable_parameter,bitmap_remap:3,0,0,0,source_bytes=8
+C++_nullable_parameter,bitmap_cut:0,0,0,0,source_bytes=8
+C++_nullable_parameter,bitmap_cut:1,0,0,0,source_bytes=8
+C++_nullable_parameter,iov_iter_iovec_advance:0,0,0,0,source_bytes=40
+C++_nullable_parameter,iov_iter_alignment:0,1,1,0,source_bytes=40
+C++_nullable_parameter,base64_encode:0,0,0,0,source_bytes=1
+C++_nullable_parameter,base64_encode:2,0,0,0,source_bytes=1
+C++_nullable_parameter,base64_decode:0,0,0,0,source_bytes=1
+C++_nullable_parameter,base64_decode:2,0,0,0,source_bytes=1
+C++_nullable_parameter,bitmap_parse:0,0,0,0,source_bytes=1
+C++_nullable_parameter,bitmap_parse:2,0,0,0,source_bytes=8
+C++_nullable_parameter,string_unescape:0,0,0,0,source_bytes=1
+C++_nullable_parameter,string_unescape:1,0,0,0,source_bytes=1
+C++_nullable_parameter,string_escape_mem:0,0,0,0,source_bytes=1
+C++_nullable_parameter,string_escape_mem:2,0,0,0,source_bytes=1
+C++_nullable_parameter,string_escape_mem:5,0,0,0,source_bytes=1
+C++_nullable_parameter,lzo1x_decompress_safe:0,0,0,0,source_bytes=1
+C++_nullable_parameter,lzo1x_decompress_safe:2,0,0,0,source_bytes=1
+C++_nullable_parameter,lzo1x_decompress_safe:3,1,1,0,source_bytes=8
+C++_nullable_parameter,LZ4_decompress_safe:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_withPrefix64k:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_withPrefix64k:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_withSmallPrefix:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_withSmallPrefix:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_forceExtDict:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_forceExtDict:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_partial:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_partial:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_continue:0,1,1,0,source_bytes=32
+C++_nullable_parameter,LZ4_decompress_safe_continue:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_safe_continue:2,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_usingDict:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_usingDict:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_usingDict:3,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_extDict:0,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_extDict:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_continue:0,1,1,0,source_bytes=32
+C++_nullable_parameter,LZ4_decompress_fast_continue:1,0,0,0,source_bytes=1
+C++_nullable_parameter,LZ4_decompress_fast_continue:2,0,0,0,source_bytes=1
+C++_nullable_parameter,HUF_fillDTableX2ForWeight:0,0,0,0,source_bytes=4
+C++_nullable_parameter,HUF_fillDTableX2ForWeight:1,0,0,0,source_bytes=1
+C++_nullable_parameter,HUF_fillDTableX2ForWeight:2,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_copyDCtx:0,0,0,0,source_bytes=95960
+C++_nullable_parameter,ZSTD_copyDCtx:1,0,0,0,source_bytes=95960
+C++_nullable_parameter,ZSTD_execSequenceEnd:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEnd:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEnd:3,1,1,0,source_bytes=8
+C++_nullable_parameter,ZSTD_execSequenceEnd:4,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEnd:5,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEnd:6,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEnd:7,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_safecopy:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_safecopy:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_safecopy:2,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:2,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:4,1,1,0,source_bytes=8
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:5,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:6,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:7,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_execSequenceEndSplitLitBuffer:8,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_safecopyDstBeforeSrc:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ZSTD_safecopyDstBeforeSrc:1,0,0,0,source_bytes=1
+C++_nullable_parameter,crc32_validate:0,0,0,0,source_bytes=1232
+C++_nullable_parameter,crc32_validate:1,1,1,0,source_bytes=48
+C++_nullable_parameter,bcj_apply:0,1,1,0,source_bytes=80
+C++_nullable_parameter,bcj_apply:1,0,0,0,source_bytes=1
+C++_nullable_parameter,bcj_apply:2,1,1,0,source_bytes=8
+C++_nullable_parameter,xz_dec_bcj_reset:0,0,0,0,source_bytes=80
+C++_nullable_parameter,glob_match_len:0,0,0,0,source_bytes=1
+C++_nullable_parameter,glob_match_len:1,0,0,0,source_bytes=1
+C++_nullable_parameter,vgacon_save_screen:0,0,0,0,source_bytes=832
+C++_nullable_parameter,acpi_ev_get_gpe_device:0,0,0,0,source_bytes=32
+C++_nullable_parameter,acpi_ev_get_gpe_device:1,1,1,0,source_bytes=72
+C++_nullable_parameter,acpi_ev_get_gpe_device:2,1,1,0,source_bytes=24
+C++_nullable_parameter,acpi_ns_get_attached_data:0,1,1,0,source_bytes=48
+C++_nullable_parameter,acpi_ns_get_attached_data:2,0,0,0,source_bytes=8
+C++_nullable_parameter,acpi_rs_set_resource_source:0,0,0,0,source_bytes=56
+C++_nullable_parameter,acpi_rs_set_resource_source:2,1,1,0,source_bytes=11
+C++_nullable_parameter,acpi_processor_setup_cpuidle_dev:0,1,1,0,source_bytes=992
+C++_nullable_parameter,acpi_processor_setup_cpuidle_dev:1,0,0,0,source_bytes=640
+C++_nullable_parameter,pnp_bus_match:0,0,0,0,source_bytes=464
+C++_nullable_parameter,pnp_bus_match:1,0,0,0,source_bytes=152
+C++_nullable_parameter,pnp_get_resource_value:0,0,0,0,source_bytes=1
+C++_nullable_parameter,pnp_get_resource_value:1,0,0,0,source_bytes=8
+C++_nullable_parameter,pnp_get_resource_value:2,0,0,0,source_bytes=8
+C++_nullable_parameter,pnp_get_resource_value:3,0,0,0,source_bytes=8
+C++_nullable_parameter,tty_buffer_set_limit:0,0,0,0,source_bytes=360
+C++_nullable_parameter,juggle_array:0,0,0,0,source_bytes=8
+C++_nullable_parameter,crng_fast_key_erasure:0,1,1,0,source_bytes=64
+C++_nullable_parameter,crng_fast_key_erasure:1,0,0,0,source_bytes=1
+C++_nullable_parameter,device_store_ulong:0,0,0,0,source_bytes=464
+C++_nullable_parameter,device_store_ulong:1,0,0,0,source_bytes=32
+C++_nullable_parameter,device_store_ulong:2,0,0,0,source_bytes=1
+C++_nullable_parameter,device_store_int:0,0,0,0,source_bytes=464
+C++_nullable_parameter,device_store_int:1,0,0,0,source_bytes=32
+C++_nullable_parameter,device_store_int:2,0,0,0,source_bytes=1
+C++_nullable_parameter,__device_links_queue_sync_state:0,0,0,0,source_bytes=464
+C++_nullable_parameter,__device_links_queue_sync_state:1,0,0,0,source_bytes=16
+C++_nullable_parameter,__device_links_supplier_defer_sync:0,0,0,0,source_bytes=464
+C++_nullable_parameter,klist_class_dev_get:0,0,0,0,source_bytes=32
+C++_nullable_parameter,serio_bus_match:0,0,0,0,source_bytes=464
+C++_nullable_parameter,serio_bus_match:1,0,0,0,source_bytes=152
+C++_nullable_parameter,bind_mode_store:0,0,0,0,source_bytes=152
+C++_nullable_parameter,bind_mode_store:1,0,0,0,source_bytes=1
+C++_nullable_parameter,serio_set_bind_mode:0,0,0,0,source_bytes=464
+C++_nullable_parameter,serio_set_bind_mode:1,0,0,0,source_bytes=32
+C++_nullable_parameter,serio_set_bind_mode:2,0,0,0,source_bytes=1
+C++_nullable_parameter,adjust_dual:0,0,0,0,source_bytes=4
+C++_nullable_parameter,adjust_dual:2,0,0,0,source_bytes=4
+C++_nullable_parameter,psmouse_set_int_attr:0,0,0,0,source_bytes=424
+C++_nullable_parameter,psmouse_set_int_attr:2,0,0,0,source_bytes=1
+C++_nullable_parameter,cortron_detect:0,0,0,0,source_bytes=424
+C++_nullable_parameter,alps_process_bitmap:0,0,0,0,source_bytes=312
+C++_nullable_parameter,alps_process_bitmap:1,1,1,0,source_bytes=40
+C++_nullable_parameter,offset_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,offset_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,offset_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,slope_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,slope_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,slope_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,integral_cutoff_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,integral_cutoff_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,integral_cutoff_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,k_d_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,k_d_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,k_d_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,k_i_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,k_i_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,k_i_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,k_pu_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,k_pu_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,k_pu_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,k_po_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,k_po_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,k_po_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,sustainable_power_store:0,0,0,0,source_bytes=464
+C++_nullable_parameter,sustainable_power_store:1,0,0,0,source_bytes=32
+C++_nullable_parameter,sustainable_power_store:2,0,0,0,source_bytes=1
+C++_nullable_parameter,ladder_reflect:0,0,0,0,source_bytes=640
+C++_nullable_parameter,fetch_item:0,0,0,0,source_bytes=1
+C++_nullable_parameter,fetch_item:1,0,0,0,source_bytes=1
+C++_nullable_parameter,fetch_item:2,0,0,0,source_bytes=16
+C++_nullable_parameter,report_descriptor_read:0,0,0,0,source_bytes=168
+C++_nullable_parameter,report_descriptor_read:1,0,0,0,source_bytes=64
+C++_nullable_parameter,report_descriptor_read:2,0,0,0,source_bytes=72
+C++_nullable_parameter,report_descriptor_read:3,0,0,0,source_bytes=1
+C++_nullable_parameter,mas_empty_area:0,0,0,0,source_bytes=88
+C++_nullable_parameter,radix_tree_next_chunk:0,0,0,0,source_bytes=16
+C++_nullable_parameter,radix_tree_next_chunk:1,0,0,0,source_bytes=32
+C++_nullable_parameter,radix_tree_gang_lookup_tag:0,0,0,0,source_bytes=16
+C++_nullable_parameter,radix_tree_gang_lookup_tag:1,0,0,0,source_bytes=8
+C++_nullable_parameter,rb_replace_node_rcu:0,1,1,0,source_bytes=24
+C++_nullable_parameter,rb_replace_node_rcu:1,0,0,0,source_bytes=24
+C++_nullable_parameter,rb_replace_node_rcu:2,0,0,0,source_bytes=8
+C++_nullable_parameter,rb_replace_node:0,1,1,0,source_bytes=24
+C++_nullable_parameter,rb_replace_node:1,0,0,0,source_bytes=24
+C++_nullable_parameter,rb_replace_node:2,0,0,0,source_bytes=8
+C++_nullable_parameter,seq_buf_putmem_hex:0,0,0,0,source_bytes=24
+C++_nullable_parameter,strcpy:0,0,0,0,source_bytes=1
+C++_nullable_parameter,strcpy:1,0,0,0,source_bytes=1
+C++_nullable_parameter,strchrnul:0,0,0,0,source_bytes=1
+C++_nullable_parameter,strcat:0,0,0,0,source_bytes=1
+C++_nullable_parameter,strcat:1,0,0,0,source_bytes=1
+C++_nullable_parameter,stpcpy:0,0,0,0,source_bytes=1
+C++_nullable_parameter,stpcpy:1,0,0,0,source_bytes=1
+C++_nullable_parameter,vsscanf:0,0,0,0,source_bytes=1
+C++_nullable_parameter,vsscanf:1,1,1,0,source_bytes=1
+C++_nullable_parameter,vsscanf:2,0,0,0,source_bytes=24
+C++_nullable_parameter,number:0,0,0,0,source_bytes=1
+C++_nullable_parameter,number:1,0,0,0,source_bytes=1
+C++_nullable_parameter,string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,hex_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,hex_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,hex_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,hex_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,mac_address_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,mac_address_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,mac_address_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,mac_address_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,ip_addr_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ip_addr_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ip_addr_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,escaped_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,escaped_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,escaped_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,escaped_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,uuid_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,uuid_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,uuid_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,uuid_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,netdev_bits:0,0,0,0,source_bytes=1
+C++_nullable_parameter,netdev_bits:1,0,0,0,source_bytes=1
+C++_nullable_parameter,netdev_bits:4,0,0,0,source_bytes=1
+C++_nullable_parameter,fourcc_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,fourcc_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,fourcc_string:2,0,0,0,source_bytes=4
+C++_nullable_parameter,fourcc_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,address_val:0,0,0,0,source_bytes=1
+C++_nullable_parameter,address_val:1,0,0,0,source_bytes=1
+C++_nullable_parameter,time_and_date:0,0,0,0,source_bytes=1
+C++_nullable_parameter,time_and_date:1,0,0,0,source_bytes=1
+C++_nullable_parameter,time_and_date:4,0,0,0,source_bytes=1
+C++_nullable_parameter,clock:0,0,0,0,source_bytes=1
+C++_nullable_parameter,clock:1,0,0,0,source_bytes=1
+C++_nullable_parameter,flags_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,flags_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,flags_string:4,0,0,0,source_bytes=1
+C++_nullable_parameter,device_node_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,device_node_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,string_nocheck:0,0,0,0,source_bytes=1
+C++_nullable_parameter,string_nocheck:1,0,0,0,source_bytes=1
+C++_nullable_parameter,string_nocheck:2,0,0,0,source_bytes=1
+C++_nullable_parameter,widen_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,widen_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,format_flags:0,0,0,0,source_bytes=1
+C++_nullable_parameter,format_flags:1,0,0,0,source_bytes=1
+C++_nullable_parameter,format_flags:3,0,0,0,source_bytes=16
+C++_nullable_parameter,rtc_str:0,0,0,0,source_bytes=1
+C++_nullable_parameter,rtc_str:1,0,0,0,source_bytes=1
+C++_nullable_parameter,rtc_str:2,0,0,0,source_bytes=36
+C++_nullable_parameter,rtc_str:3,0,0,0,source_bytes=1
+C++_nullable_parameter,timespec64_str:0,0,0,0,source_bytes=1
+C++_nullable_parameter,timespec64_str:1,0,0,0,source_bytes=1
+C++_nullable_parameter,timespec64_str:2,1,1,0,source_bytes=16
+C++_nullable_parameter,timespec64_str:3,0,0,0,source_bytes=1
+C++_nullable_parameter,time64_str:0,0,0,0,source_bytes=1
+C++_nullable_parameter,time64_str:1,0,0,0,source_bytes=1
+C++_nullable_parameter,time64_str:3,0,0,0,source_bytes=1
+C++_nullable_parameter,date_str:0,0,0,0,source_bytes=1
+C++_nullable_parameter,date_str:1,0,0,0,source_bytes=1
+C++_nullable_parameter,date_str:2,1,1,0,source_bytes=36
+C++_nullable_parameter,time_str:0,0,0,0,source_bytes=1
+C++_nullable_parameter,time_str:1,0,0,0,source_bytes=1
+C++_nullable_parameter,time_str:2,1,1,0,source_bytes=36
+C++_nullable_parameter,ip6_addr_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ip6_addr_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ip6_addr_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,ip6_addr_string:4,1,1,0,source_bytes=1
+C++_nullable_parameter,ip4_addr_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_addr_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_addr_string:2,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_addr_string_sa:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_addr_string_sa:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_addr_string_sa:2,0,0,0,source_bytes=16
+C++_nullable_parameter,ip4_addr_string_sa:4,1,1,0,source_bytes=1
+C++_nullable_parameter,ip6_compressed_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ip6_compressed_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,ip4_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,range_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,range_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,range_string:2,0,0,0,source_bytes=16
+C++_nullable_parameter,resource_string:0,0,0,0,source_bytes=1
+C++_nullable_parameter,resource_string:1,0,0,0,source_bytes=1
+C++_nullable_parameter,resource_string:2,0,0,0,source_bytes=64
+C++_nullable_parameter,num_to_str:0,0,0,0,source_bytes=1
+C++_nullable_parameter,cmdline_find_option:0,0,0,0,source_bytes=1
+C++_nullable_parameter,cmdline_find_option:1,0,0,0,source_bytes=1
+C++_nullable_parameter,cmdline_find_option:2,0,0,0,source_bytes=1
+compiler,tested_dependency_paths,,266,,LLVM 18.1.3; BPF v3; frozen installed compiler matches delivered source; all 104 owners rebuild
+kernel,admission,,Linux 7.1.8 #10,,Actual KVM; existing MAX_SUBPROGS=2048 versus upstream 256 and approved typed-store/global-contract extensions; no budget change; upstream-stock admission remains open
+kernel,execution,,Linux 7.1.8 #6,,Actual KVM; unbound source recompiled against actual execution-image BTF; native #10 runs separately
