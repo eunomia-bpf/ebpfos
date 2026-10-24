@@ -9,6 +9,7 @@
 #include "numeric_address_uses.h"
 #include "integer_field_observations.h"
 #include "numeric_pointer_reads.h"
+#include "scalar_data_results.h"
 #include "checked_pointer_reads.h"
 #include "pointer_exchange_values.h"
 #include "user_address_values.h"
@@ -883,6 +884,7 @@ static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool des
     old->replaceAllUsesWith(next);
     changed += selected.size(); old->eraseFromParent();
   }
+  if(describeOnly)changed+=retainScalarDataResults(module);
   return changed;
 }
 } // namespace ebpfos

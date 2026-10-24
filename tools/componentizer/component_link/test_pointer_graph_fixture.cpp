@@ -195,7 +195,29 @@ int main(int argc,char **argv) {
     else if(type->isIntegerTy() && v->getType()->isIntegerTy())v=builder.CreateTruncOrBitCast(v,type);
     if(v->getType()!=type)return 11;inputs.push_back(v);
   }
+  // Reset and observe original scalar state through private object bytes.
+  // The target remains unchanged; each selected global has its ordinary
+  // source definition and the same input bits in the separate native run.
+  SmallVector<std::pair<GlobalVariable *,Value *>,4> globals;
+  if(auto *states=schema->getArray("globals"))for(auto &entry:*states) {
+    auto *description=entry.getAsObject();
+    auto name=description ? description->getString("name") : std::nullopt;
+    auto object=description ? description->getInteger("object") : std::nullopt;
+    auto offset=description ? description->getInteger("offset") : std::nullopt;
+    auto *global=name ? module->getNamedGlobal(*name) : nullptr;
+    if(!global || !object || !offset || *object<0 || *offset<0 ||
+        uint64_t(*object)>=objects.size() || global->isConstant() || global->isThreadLocal() ||
+        global->getAddressSpace() || !global->getValueType()->isIntegerTy() ||
+        global->getValueType()->getIntegerBitWidth()>64)return 14;
+    uint64_t width=module->getDataLayout().getTypeStoreSize(global->getValueType()).getFixedValue();
+    if(uint64_t(*offset)>=objects[*object].bytes || width>objects[*object].bytes-uint64_t(*offset))return 14;
+    Value *slot=address(*object,*offset);
+    builder.CreateStore(builder.CreateAlignedLoad(global->getValueType(),slot,Align(1)),global);
+    globals.push_back({global,slot});
+  }
   auto *call=builder.CreateCall(function,inputs);call->setCallingConv(function->getCallingConv());Value *result=builder.getInt64(0);
+  for(auto [global,slot]:globals)
+    builder.CreateAlignedStore(builder.CreateLoad(global->getValueType(),global),slot,Align(1));
   if(function->getReturnType()->isPointerTy()) {
     result=builder.CreatePtrToInt(call,word);layout<<"result_pointer 1\n";
   } else if(!function->getReturnType()->isVoidTy())result=builder.CreateZExtOrBitCast(call,word);

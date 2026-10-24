@@ -8,6 +8,7 @@
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
 #include "numeric_pointer_reads.h"
+#include "scalar_data_results.h"
 #include "llvm/ADT/DenseMap.h"
 #include "writable_byte_arguments.h"
 #include "record_representation_transfers.h"
@@ -191,6 +192,7 @@ inline bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
               if(!addressRepresentationResult(*callee))return false;
               pending.push_back(call);
             } else if(call->getType()->isIntegerTy() &&
+                      !(scalarDataResult(*callee) && !integerAddressUse(*call)) &&
                       !numericAddressUses(*call))return false;
           }
           if (sawLoad)*sawLoad=true;

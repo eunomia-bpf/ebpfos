@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "numeric_pointer_reads.h"
+#include "scalar_data_results.h"
 #include "writable_byte_arguments.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
@@ -15,18 +16,6 @@ using namespace llvm;
 // to further checked reads. Integer results do not supply pointer authority.
 // Follow an encoded integer field only when its integer users reconstruct an
 // address. Ordinary counter/value loads remain leaves of the memory-use graph.
-inline bool integerAddressUse(Value &root) {
-  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
-  while(!pending.empty()) {
-    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-    for(User *user:value->users()) {
-      if(isa<IntToPtrInst>(user))return true;
-      auto *instruction=dyn_cast<Instruction>(user);
-      if(instruction && ebpfos::numericAddressOperation(*instruction))pending.push_back(instruction);
-    }
-  }
-  return false;
-}
 inline bool readAddressWordStep(Instruction &instruction,Value &address) {
   if(!instruction.getType()->isIntegerTy(64))return false;
   if(isa<PHINode>(instruction) || isa<SelectInst>(instruction) ||
