@@ -66,7 +66,13 @@ unknown values and effects remain conservative. Existing-store range
 extensions require explicit declarations and never waive unresolved effects.
 RT's resident-version preflight and the standalone checker use the same C++
 comparison. These source envelopes supply no memory-safety, termination,
-field-read capability or guard-fault rollback proof.
+field-read capability or guard-fault rollback proof. The
+[upstream arithmetic pairs](../../experiments/u-imports/effect-free-history-20261024/analysis.md)
+recognize an empty shared-state envelope only for integer entries without
+memory operations, calls or pointer operations; effectful control flow and
+helper results remain exact. An empty envelope does not bound a loop. Keep
+source preparation matched: optimizing away a loop also changed inferred IR
+attributes in the retained failed control; those attributes stay exact.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

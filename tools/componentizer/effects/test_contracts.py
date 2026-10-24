@@ -43,11 +43,13 @@ def main():
     flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'support'], text=True))
     host = out / 'host-check'
     run('host-build', ['clang++-18', '-O2', ROOT / 'tools/componentizer/effects/test_contract_host.cpp', *flags, '-std=c++17', '-fexceptions', '-o', host])
-    def source(name, code):
+    def source(name, code, shared=True, promote=False):
         path = out / (name + '.c')
         path.write_text(code)
-        run(name + '-compile', ['clang-18', '-O1', '-g', '-fno-inline', '-fno-discard-value-names', '-emit-llvm', '-c', path, '-o', out / (name + '.bc')])
-        run(name + '-read', [args.reader.resolve(), '--input', out / (name + '.bc'), '--function', 'entry', '--shared-state', '--output', out / (name + '.json')])
+        run(name + '-compile', ['clang-18', '-O1', '-g', '-fno-inline', '-fno-discard-value-names', *(['-Xclang', '-disable-llvm-passes'] if promote else []), '-emit-llvm', '-c', path, '-o', out / (name + '.bc')])
+        if promote:
+            run(name + '-promote', ['opt-18', '-passes=sroa,mem2reg,simplifycfg', out / (name + '.bc'), '-o', out / (name + '.bc')])
+        run(name + '-read', [args.reader.resolve(), '--input', out / (name + '.bc'), '--function', 'entry', *(['--shared-state'] if shared else []), '--output', out / (name + '.json')])
         reports[name] = json.loads((out / (name + '.json')).read_text())
         return reports[name]
     old = source('old', SOURCE)
@@ -160,6 +162,52 @@ def main():
                          checked_write_ranges=sum(r.get('checked_write_ranges', 0) for r in result['functions']),
                          extension_used=int(any(r.get('extension_used') for r in result['functions'])),
                          compared=result['compared_versions'], kvm_runs=0))
+    # Empty shared-state effects may survive a changed arithmetic algorithm.
+    # This deliberately says nothing about termination or correct results.
+    pure_header = 'struct state {unsigned long value;}; '
+    pure_signature = 'unsigned long entry(struct state *p,unsigned long x)'
+    pure_body = '{unsigned long y=0;while(x>1){x>>=1;y+=x;}return y;}'
+    pure_code = pure_header + pure_signature + pure_body
+    pure = source('pure-loop', pure_code, promote=True)
+    assert pure['complete'] and pure['definitions']['$entry']['effect_free_integer_entry']
+    for name, body in {
+        'pure-loop-return': pure_body.replace('return y;', 'return y+7;'),
+        'pure-loop-condition': pure_body.replace('x>1', 'x>2'),
+        'pure-loop-removed': '{return x+3;}',
+        'pure-switch': '{switch(x){case 1:return 3;case 7:return 9;default:return x;}}',
+    }.items():
+        candidate = source(name, pure_header + pure_signature + body, promote=True)
+        assert candidate['definitions']['$entry']['effect_free_integer_entry']
+        check(name, candidate, True, original=pure)
+    for name, body in {
+        'pure-new-write': '{p->value=x;return x;}',
+        'pure-new-read': '{return p->value+x;}',
+        'pure-volatile-read': '{return *(volatile unsigned long *)&p->value;}',
+        'pure-new-atomic': '{__atomic_store_n(&p->value,x,3);return x;}',
+        'pure-new-fence': '{__atomic_thread_fence(5);return x;}',
+        'pure-new-call': '{extern void opaque(void);opaque();return x;}',
+        'pure-new-assembly': '{asm volatile("" ::: "memory");return x;}',
+        'pure-assume': '{__builtin_assume(x!=0);return x;}',
+        'pure-pointer-conversion': '{return (unsigned long)p;}',
+        'pure-float-conversion': '{return (double)x;}',
+    }.items():
+        candidate = source(name, pure_header + pure_signature + body, promote=True)
+        assert not candidate['definitions']['$entry'].get('effect_free_integer_entry')
+        check(name, candidate, False, original=pure)
+    helper = pure_header + '__attribute__((noinline)) static unsigned long helper(unsigned long x){return x+1;} ' + pure_signature + '{p->value=helper(x)&7;return 0;}'
+    helper_old = source('pure-helper-old', helper, promote=True)
+    helper_new = source('pure-helper-new', helper.replace('return x+1;', 'return x+2;'), promote=True)
+    assert helper_old['complete'] and helper_new['complete']
+    assert not helper_new['definitions']['helper'].get('effect_free_integer_entry')
+    check('pure-helper-result-remains-exact', helper_new, False, original=helper_old)
+    branch = pure_header + pure_signature + '{if(x) p->value=3;return 0;}'
+    branch_old = source('effectful-branch-old', branch, promote=True)
+    branch_new = source('effectful-branch-new', branch.replace('if(x)', 'if(x<2)'), promote=True)
+    assert branch_old['complete'] and branch_new['complete']
+    check('effectful-branch-remains-exact', branch_new, False, original=branch_old)
+    complete_old = source('pure-complete-old', pure_code, shared=False)
+    complete_new = source('pure-complete-new', pure_header + pure_signature + '{return x+3;}', shared=False)
+    check('complete-source-loop-remains-exact', complete_new, False, original=complete_old)
     with (out / 'controls.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader()

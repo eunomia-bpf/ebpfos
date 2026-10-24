@@ -60,6 +60,10 @@ def main():
                                      detail='expected=' + r['expected'] + '; host=' + r['host'] +
                                      '; checked_writes=' + r['checked_write_ranges'] +
                                      '; extension_used=' + r['extension_used'] + '; compared=' + r['compared']))
+                    if r.get('commit'):
+                        rows[-1]['detail'] += ('; upstream=' + r['commit'] + '; function=' + r['source_function'] +
+                                               '; baseline_allowed=' + r['baseline_allowed'] +
+                                               '; source_complete=' + r['old_complete'] + '/' + r['new_complete'])
                 rows.append(dict(kind='controls', item='RT_host_preflights', count=sum(r['host'] != '' for r in controls)))
         assert len(controls) == suite['expected'], suite['name']
         rows.append(dict(kind='controls', item=suite['name'], count=len(controls), detail=str(path)))

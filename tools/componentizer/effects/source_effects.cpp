@@ -467,6 +467,35 @@ struct Reader {
         {"signature", irType(target.getFunctionType())}, {"implementation", primitiveBody(target)}};
   }
 
+  // An integer entry with no memory operation, call or other observable
+  // instruction has an empty shared-state effect envelope. Its arithmetic
+  // and control flow may change: safety and termination are separate stock
+  // verifier obligations. Do not apply this to helpers (their result may
+  // feed a caller's effects), pointer computations, or effectful loops.
+  bool effectFreeIntegerEntry(Function &function) {
+    if (!SharedState || function.getName() != Root ||
+        !function.getReturnType()->isIntegerTy()) return false;
+    for (auto &instruction : instructions(function)) {
+      if (isa<DbgInfoIntrinsic>(instruction)) continue;
+      if (isa<BranchInst>(instruction) || isa<SwitchInst>(instruction) ||
+          isa<ReturnInst>(instruction)) {
+        for (auto &operand : instruction.operands())
+          if (!isa<BasicBlock>(operand) &&
+              (!operand->getType()->isIntegerTy() || isa<UndefValue>(operand) ||
+               isa<PoisonValue>(operand) || isa<ConstantExpr>(operand))) return false;
+        continue;
+      }
+      if (!instruction.getType()->isIntegerTy() ||
+          !(isa<BinaryOperator>(instruction) || isa<CastInst>(instruction) ||
+            isa<ICmpInst>(instruction) || isa<SelectInst>(instruction) ||
+            isa<PHINode>(instruction) || isa<FreezeInst>(instruction))) return false;
+      for (auto &operand : instruction.operands())
+        if (!operand->getType()->isIntegerTy() || isa<UndefValue>(operand) ||
+            isa<PoisonValue>(operand) || isa<ConstantExpr>(operand)) return false;
+    }
+    return true;
+  }
+
   json::Object read(Function &function) {
     DominatorTree dominance(function);
     auto saved_blocks = std::move(blocks);
@@ -485,6 +514,14 @@ struct Reader {
       auto description = layout(type, active);
       if (StringRef(description).contains("unresolved")) unknown("incomplete_source_layout");
       signature.push_back(description);
+    }
+    if (effectFreeIntegerEntry(function)) {
+      blocks = std::move(saved_blocks);
+      positions = std::move(saved_positions);
+      return json::Object{{"signature", std::move(signature)}, {"ir_signature", irType(function.getFunctionType())},
+          {"attributes", attributes(function.getAttributes())},
+          {"calling_convention", unsigned(function.getCallingConv())},
+          {"effect_free_integer_entry", true}, {"blocks", json::Array{}}};
     }
     for (auto &block : function) {
       json::Array events, successors;

@@ -1,0 +1,94 @@
+kind,item,count,associated_functions,verified_gain,linked_gain,detail
+scope,source_functions,20965,,,,
+inventory,assembly,32837,,,,
+inventory,call,64462,,,,
+inventory,field_hint,253,,,,
+inventory,field_read,52350,,,,
+inventory,field_write,59231,,,,
+inventory,function,20965,,,,
+inventory,initializer,587346,,,,
+inventory,lock,9768,,,,
+inventory,lock_annotation,6995,,,,
+inventory,memory_effect,56436,,,,
+inventory,rcu,3091,,,,
+inventory,refcount,1581,,,,
+inventory,unknown,122043,,,,
+protocol_observations,lock:direct_call,5189,,,,
+protocol_observations,lock:inlined_source_scope,4579,,,,
+protocol_observations,lock_annotation:linux_source_annotation,6995,,,,
+protocol_observations,rcu:direct_call,308,,,,
+protocol_observations,rcu:inlined_source_scope,2783,,,,
+protocol_observations,refcount:direct_call,175,,,,
+protocol_observations,refcount:inlined_source_scope,1406,,,,
+retained_stop_class,index_range,133,4,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,loop_bounds,105,6,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,pointer_may_be_NULL,198,2,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,pointer_origin,177,8,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,verifier_complexity,54,0,0,0,source association only; no accepted hints or admission rerun
+delivered,accepted_field_read_facts,0,,,,
+scope,image_summary_source,1,,,,"cached original source image; compatibility-only change, no new admission/link run"
+contract_case,equal,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1
+contract_case,narrow,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1
+contract_case,constant,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1
+contract_case,wide-refused,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,wide-declared,1,,,,expected=1; host=1; checked_writes=1; extension_used=1; compared=1
+contract_case,wrong-store-extension,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,short-extension,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,wrong-width-extension,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,invalid-extension,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,duplicate-extension,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,different-field,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,different-object,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,different-lock,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,lock-removed,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,write-outside-lock,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,new-write,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,conditional-write,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,unknown-call,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,atomic-store,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,atomic-add,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,assumption,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,negative-value,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=1
+contract_case,all-resident-versions,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=2
+contract_case,narrow-all-residents,0,,,,expected=0; host=0; checked_writes=1; extension_used=0; compared=2
+contract_case,constant-all-residents,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=2
+contract_case,extension-all-residents,1,,,,expected=1; host=1; checked_writes=1; extension_used=1; compared=2
+contract_case,extension-never-waives-unknown,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,range-never-waives-atomic-order,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,word-width-is-not-a-value-invariant,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,bounded-32-bit-write,1,,,,expected=1; host=1; checked_writes=1; extension_used=0; compared=1
+contract_case,contract-cli-narrow,1,,,,expected=1; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,contract-cli-wide-refused,0,,,,expected=0; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,contract-cli-extension,1,,,,expected=1; host=; checked_writes=1; extension_used=1; compared=1
+contract_case,runtime-cli-narrow,1,,,,expected=1; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,runtime-cli-batch-refused,0,,,,expected=0; host=; checked_writes=1; extension_used=0; compared=1
+contract_case,runtime-cli-extension,1,,,,expected=1; host=; checked_writes=1; extension_used=1; compared=1
+contract_case,runtime-cli-resident-extension,1,,,,expected=1; host=; checked_writes=1; extension_used=1; compared=2
+contract_case,pure-loop-return,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-loop-condition,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-loop-removed,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-switch,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-new-write,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-new-read,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-volatile-read,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-new-atomic,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-new-fence,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-new-call,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,pure-new-assembly,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,pure-assume,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+contract_case,pure-pointer-conversion,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-float-conversion,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,pure-helper-result-remains-exact,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,effectful-branch-remains-exact,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=1
+contract_case,complete-source-loop-remains-exact,0,,,,expected=0; host=0; checked_writes=0; extension_used=0; compared=0
+controls,RT_host_preflights,47,,,,
+controls,effect_containment,54,,,,results/u-history-effects-20261024/controls-prepared/controls.csv
+contract_case,0-30493cc9dddb,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1; upstream=30493cc9dddb68066dcc4878015660fdaa8e0965; function=int_sqrt; baseline_allowed=0; source_complete=1/1
+contract_case,1-3f3295709ede,1,,,,expected=1; host=1; checked_writes=0; extension_used=0; compared=1; upstream=3f3295709edea6268ff1609855f498035286af73; function=int_sqrt; baseline_allowed=0; source_complete=1/1
+controls,RT_host_preflights,2,,,,
+controls,upstream_history,2,,,,results/u-history-effects-20261024/history-final/controls.csv
+controls,complete_source,23,,,,results/u-history-effects-20261024/complete/results.csv
+controls,shared_storage,17,,,,results/u-history-effects-20261024/storage/controls.csv
+controls,linux_primitives,24,,,,results/u-history-effects-20261024/linux/controls.csv
+shared_or_historical_source,tools/componentizer/effects/history.py,1,,,,"full upstream translation units; shared source reader, comparator, RT host and public preflight; no private effect analysis"
+delivered,new_KVM_runs,0,,,,

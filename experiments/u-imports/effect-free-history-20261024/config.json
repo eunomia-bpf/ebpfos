@@ -1,0 +1,59 @@
+{
+  "raw": "results/u-history-effects-20261024",
+  "pairs": [
+    {
+      "commit": "30493cc9dddb68066dcc4878015660fdaa8e0965",
+      "path": "lib/int_sqrt.c",
+      "function": "int_sqrt",
+      "expected": true,
+      "baseline_expected": false
+    },
+    {
+      "commit": "3f3295709edea6268ff1609855f498035286af73",
+      "path": "lib/int_sqrt.c",
+      "function": "int_sqrt",
+      "expected": true,
+      "baseline_expected": false
+    }
+  ],
+  "image_summary": "results/u-shared-effects-20261024/image-summary.csv",
+  "image_summary_scope": "cached original source image; compatibility-only change, no new admission/link run",
+  "suites": [
+    {
+      "name": "effect_containment",
+      "path": "results/u-history-effects-20261024/controls-prepared/controls.csv",
+      "format": "effect_contract",
+      "expected": 54
+    },
+    {
+      "name": "upstream_history",
+      "path": "results/u-history-effects-20261024/history-final/controls.csv",
+      "format": "effect_contract",
+      "expected": 2
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-history-effects-20261024/complete/results.csv",
+      "format": "host_control",
+      "expected": 23
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-history-effects-20261024/storage/controls.csv",
+      "format": "rows",
+      "expected": 17
+    },
+    {
+      "name": "linux_primitives",
+      "path": "results/u-history-effects-20261024/linux/controls.csv",
+      "format": "rows",
+      "expected": 24
+    }
+  ],
+  "reuse": [
+    {
+      "source": "tools/componentizer/effects/history.py",
+      "status": "full upstream translation units; shared source reader, comparator, RT host and public preflight; no private effect analysis"
+    }
+  ]
+}
