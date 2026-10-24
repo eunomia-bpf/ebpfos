@@ -149,7 +149,7 @@ class RtFunctionLinkService {
   m.versions.push_back({candidate.program,{unsigned(candidate.program.fd),unsigned(candidate.compiled_id),candidate.address,object->str(),table->str(),prefix}});
   std::string stage;int rc=open_journal(m,version,stage);
   if(rc){close(m.versions.back().program);m.versions.pop_back();return {name,stage=="cold_link"?link_reason(rc):"runtime_refusal",stage,rc};}
-  if(observing)observer.attach(candidate.program.fd,name,1);
+  if(observing)observer.attach(candidate.program.fd,name,version);
   if(found==members.end())members.emplace(name,std::move(fresh));
   return {name,"ready","current_image_verified",0,version};
  }
