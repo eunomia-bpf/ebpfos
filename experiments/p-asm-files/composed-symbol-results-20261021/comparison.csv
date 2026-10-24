@@ -1,0 +1,114 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3181,3186,5,,results/p-composed-symbol-results-20261021
+baseline_refresh,closure_complete,3181,3181,0,,results/p-composed-symbol-results-20261021
+whole_image,named,3335,3340,5,,results/p-composed-symbol-results-20261021
+baseline_refresh,named,3335,3335,0,,results/p-composed-symbol-results-20261021
+whole_image,original_functions,20965,20965,0,,results/p-composed-symbol-results-20261021
+whole_image,compiled,15341,15341,0,,results/p-composed-symbol-results-20261021
+matched_relink,roots,34,34,0,,results/p-composed-symbol-results-20261021
+matched_relink,candidates,33,33,0,,results/p-composed-symbol-results-20261021
+matched_relink,program_loads,1,6,5,,results/p-composed-symbol-results-20261021
+matched_relink,closed_program_loads,1,6,5,,results/p-composed-symbol-results-20261021
+matched_barrier,admitted,1,6,5,,results/p-composed-symbol-results-20261021
+matched_barrier,component_link,1,1,0,,results/p-composed-symbol-results-20261021
+matched_barrier,return_abi,32,27,-5,,results/p-composed-symbol-results-20261021
+complete_closure_change,gains,,5,,FSE_getErrorName; HUF_getErrorName; ZSTD_getErrorName; ZSTD_getErrorString; zstd_get_error_name,results/p-composed-symbol-results-20261021
+complete_closure_change,losses,,0,,,results/p-composed-symbol-results-20261021
+root_verdict,get_gate_vma,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,get_gate_vma,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/148.o.gz
+root_verdict,gate_vma_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,gate_vma_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/149.o.gz
+root_verdict,in_gate_area,0,0,0, -> ,results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,in_gate_area,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/150.o.gz
+root_verdict,amd_get_event_constraints_f15h,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,amd_get_event_constraints_f15h,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/246.o.gz
+root_verdict,amd_get_event_constraints_f17h,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,amd_get_event_constraints_f17h,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/247.o.gz
+root_verdict,amd_get_event_constraints_f19h,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,amd_get_event_constraints_f19h,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/250.o.gz
+root_verdict,zhaoxin_get_event_constraints,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,zhaoxin_get_event_constraints,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/703.o.gz
+root_verdict,set_lookup,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,set_lookup,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/4085.o.gz
+root_verdict,housekeeping_cpumask,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,housekeeping_cpumask,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/4809.o.gz
+root_verdict,bit_waitqueue,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,bit_waitqueue,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/4821.o.gz
+root_verdict,__var_waitqueue,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,__var_waitqueue,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/4835.o.gz
+root_verdict,tl_pkg_mask,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,tl_pkg_mask,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/4914.o.gz
+root_verdict,set_sched_topology,link_failure,link_failure,,restored_callback_import tl_mc_mask arguments=1 -> restored_callback_import tl_mc_mask arguments=1,results/p-composed-symbol-results-20261021/after/verdicts.json
+root_verdict,get_data,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,get_data,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/5291.o.gz
+root_verdict,subprog_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,subprog_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/8643.o.gz
+root_verdict,iter_type_str,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,iter_type_str,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/9052.o.gz
+root_verdict,func_id_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,func_id_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/9525.o.gz
+root_verdict,frag_start,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,frag_start,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/11542.o.gz
+root_verdict,inode_to_bdi,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,inode_to_bdi,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/11559.o.gz
+root_verdict,bdi_dev_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,bdi_dev_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/11582.o.gz
+root_verdict,zstd_get_error_name,-22,0,22,At subprogram exit the register R0 is not a scalar value (map_value) -> ,results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,zstd_get_error_name,,1,,,results/p-composed-symbol-results-20261021/after/load-objects/15559.o.gz
+root_verdict,FSE_getErrorName,-22,0,22,At subprogram exit the register R0 is not a scalar value (map_value) -> ,results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,FSE_getErrorName,,1,,,results/p-composed-symbol-results-20261021/after/load-objects/15698.o.gz
+root_verdict,HUF_getErrorName,-22,0,22,At subprogram exit the register R0 is not a scalar value (map_value) -> ,results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,HUF_getErrorName,,1,,,results/p-composed-symbol-results-20261021/after/load-objects/15700.o.gz
+root_verdict,ZSTD_getErrorName,-22,0,22,At subprogram exit the register R0 is not a scalar value (map_value) -> ,results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,ZSTD_getErrorName,,1,,,results/p-composed-symbol-results-20261021/after/load-objects/15717.o.gz
+root_verdict,ZSTD_getErrorString,-22,0,22,At subprogram exit the register R0 is not a scalar value (map_value) -> ,results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,ZSTD_getErrorString,,1,,,results/p-composed-symbol-results-20261021/after/load-objects/15719.o.gz
+root_verdict,acpi_device_hid,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,acpi_device_hid,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/16121.o.gz
+root_verdict,acpi_ps_get_opcode_info,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,acpi_ps_get_opcode_info,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/16888.o.gz
+root_verdict,acpi_ut_validate_exception,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,acpi_ut_validate_exception,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/17035.o.gz
+root_verdict,acpi_ut_get_region_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,acpi_ut_get_region_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/17050.o.gz
+root_verdict,acpi_ut_match_predefined_method,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,acpi_ut_match_predefined_method,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/17129.o.gz
+root_verdict,tty_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,tty_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/17621.o.gz
+root_verdict,tty_driver_name,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,tty_driver_name,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/17641.o.gz
+root_verdict,set_translate,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,set_translate,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/18089.o.gz
+root_verdict,dev_driver_string,-22,-22,0,At subprogram exit the register R0 is not a scalar value (map_value) -> At subprogram exit the register R0 is not a scalar value (map_value),results/p-composed-symbol-results-20261021/after/verdicts.json
+linked_object_changed,dev_driver_string,,0,,,results/p-composed-symbol-results-20261021/after/load-objects/18576.o.gz
+frontier_before,R1_map_value_expected_typed,,169,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/before-image-state.json
+frontier_before,all_expected_typed,,230,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/before-image-state.json
+frontier_before,scalar_dereference,,145,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/before-image-state.json
+frontier_before,nullable_memory,,113,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/before-image-state.json
+frontier_before,8193_jumps,,49,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/before-image-state.json
+frontier_before,pointer_result,,32,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/before-image-state.json
+frontier_after,R1_map_value_expected_typed,,169,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/after-image-state.json
+frontier_after,all_expected_typed,,230,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/after-image-state.json
+frontier_after,scalar_dereference,,145,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/after-image-state.json
+frontier_after,nullable_memory,,113,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/after-image-state.json
+frontier_after,8193_jumps,,49,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/after-image-state.json
+frontier_after,pointer_result,,27,,Typed object producers and execution context remain open; no read/write authority was invented,results/p-composed-symbol-results-20261021/after-image-state.json
+KVM_observation,canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""ZSTD_getErrorString"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 128, ""rc"": 0}",results/p-composed-symbol-results-20261021/graph-canonical/verdicts.json
+KVM_observation,canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ZSTD_getErrorString"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 128, ""rc"": 0}",results/p-composed-symbol-results-20261021/graph-canonical/verdicts.json
+KVM_observation,l1_before,,789,,"{""arm"": ""before"", ""cases"": 789, ""function"": ""ZSTD_getErrorString"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 128, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-composed-symbol-results-20261021/graph-l1/verdicts.json
+KVM_observation,l1_after,,789,,"{""arm"": ""after"", ""cases"": 789, ""function"": ""ZSTD_getErrorString"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 128, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-composed-symbol-results-20261021/graph-l1/verdicts.json
+native_oracle,cases,,789,,"Unmodified canonical ZSTD_getErrorString and ERR_getErrorString IR, run separately in Linux KVM",results/p-composed-symbol-results-20261021/graph-native/verdicts.json
+KVM_input,source_codes,,263,,"0..255, signed/unsigned 32-bit boundaries and 64-bit inputs truncated by the original i32 parameter; three fills",results/p-composed-symbol-results-20261021/graphs/ZSTD_getErrorString/requests
+native_oracle,function_bodies_unchanged,,2,,llvm-diff before native compilation; return string length and all 128 observation bytes; no raw-address equality claim,results/p-composed-symbol-results-20261021/graphs/ZSTD_getErrorString
+executed_unit_matches_bank,before_ZSTD_getErrorString,,1,,,results/p-composed-symbol-results-20261021/graphs/ZSTD_getErrorString/before-executed-ZSTD_getErrorString.bc.gz
+executed_unit_matches_bank,before_ERR_getErrorString,,1,,,results/p-composed-symbol-results-20261021/graphs/ZSTD_getErrorString/before-executed-ERR_getErrorString.bc.gz
+executed_unit_matches_bank,after_ZSTD_getErrorString,,1,,,results/p-composed-symbol-results-20261021/graphs/ZSTD_getErrorString/after-executed-ZSTD_getErrorString.bc.gz
+executed_unit_matches_bank,after_ERR_getErrorString,,1,,,results/p-composed-symbol-results-20261021/graphs/ZSTD_getErrorString/after-executed-ERR_getErrorString.bc.gz
+host_control,observations,,1024,,"Mutable effects and finite result decoding; two positive result cases, two dynamic exclusions, two malformed descriptor refusals",results/p-composed-symbol-results-20261021/final-regression-controls
+load_receipts,before,,33,,Raw json/verifier/libbpf triplets; final identical object reuse points to these retained receipts,results/p-composed-symbol-results-20261021/receipt-audit.json
+load_receipts,initial-after,,5,,Raw json/verifier/libbpf triplets; final identical object reuse points to these retained receipts,results/p-composed-symbol-results-20261021/receipt-audit.json
+load_receipts,after,,0,,Raw json/verifier/libbpf triplets; final identical object reuse points to these retained receipts,results/p-composed-symbol-results-20261021/receipt-audit.json
+compiler,LLVM,,18.1.3,,C++ linker; existing finite symbol result pass after composition; no source recompilation,results/p-composed-symbol-results-20261021
+verifier,configured_image,,Linux 7.1.8+,,Canonical image retains MAX_SUBPROGS=2048 versus upstream 256; configured coverage is not upstream-stock admission,results/p-composed-symbol-results-20261021
+execution,canonical,,load_only,,Strict-L1 image executes the eBPF; native Linux is a separate oracle,results/p-composed-symbol-results-20261021/graph-summary.json
+unchanged,kernel_verifier_budgets,,yes,,"No kernel, verifier, budget or bytecode rewriting changes",results/p-composed-symbol-results-20261021

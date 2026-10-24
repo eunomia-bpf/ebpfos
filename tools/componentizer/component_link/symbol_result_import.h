@@ -151,7 +151,9 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
     }
    }
    boundGlobals[source]=data;
-   return ConstantExpr::getGetElementPtr(Type::getInt8Ty(context),data,
+   // The descriptor was checked against this complete data object above.
+   // Preserve that fixed in-object address for the ordinary result lowering.
+   return ConstantExpr::getInBoundsGetElementPtr(Type::getInt8Ty(context),data,
        ConstantInt::get(Type::getInt64Ty(context),choice.offset));
   };
   Value *pointer=decode(choices[0]);
