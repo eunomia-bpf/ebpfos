@@ -46,10 +46,14 @@ struct Policy {
  }
  ~Policy(){if(object){if(request.descriptor>=0)call(2);bpf_object__close(object);}}
 };
-static std::vector<std::string> names(const char *path,Policy &policy,btf *types){
+static std::vector<std::string> names(const char *path,Policy &policy,btf *types,btf *targets=nullptr){
+ if(!targets)targets=types;
  std::map<std::string,std::vector<unsigned>> ids;
  for(unsigned id=1;id<btf__type_cnt(types);++id){auto *type=btf__type_by_id(types,id);
   if(btf_kind(type)==BTF_KIND_FUNC)ids[btf__name_by_offset(types,type->name_off)].push_back(id);}
+ std::map<std::string,std::vector<unsigned>> target_ids;
+ for(unsigned id=1;id<btf__type_cnt(targets);++id){auto *type=btf__type_by_id(targets,id);
+  if(btf_kind(type)==BTF_KIND_FUNC)target_ids[btf__name_by_offset(targets,type->name_off)].push_back(id);}
  std::ifstream in(path);if(!in)throw std::runtime_error("open native manifest");
  std::string line;std::vector<std::string> selected;
  while(std::getline(in,line)){
@@ -57,26 +61,43 @@ static std::vector<std::string> names(const char *path,Policy &policy,btf *types
   std::istringstream fields(line);std::string source,first,second,extra;
   if(!(fields>>source>>first>>second)||(fields>>extra))throw std::runtime_error("native manifest needs three names per row");
   if(selected.size()>=RT_NATIVE_CAPACITY)throw std::runtime_error("native manifest exceeds manager capacity");
-  for(auto &name:{source,first,second})if(ids[name].size()!=1)throw std::runtime_error("missing or ambiguous native function: "+name);
-  policy.request.entries[selected.size()]={ids[source][0],ids[first][0],ids[second][0]};selected.push_back(source);
+  if(ids[source].size()!=1||target_ids[first].size()!=1||target_ids[second].size()!=1)
+   throw std::runtime_error("missing or ambiguous native function: "+source+" -> "+first);
+  policy.request.entries[selected.size()]={ids[source][0],target_ids[first][0],target_ids[second][0]};selected.push_back(source);
  }
  if(selected.empty())throw std::runtime_error("empty native manifest");
  policy.request.count=selected.size();policy.request.descriptor=-1;
  return selected;
+}
+static btf *module_btf(const std::string &module,btf *base,int &descriptor){
+ __u32 id=0;
+ while(!bpf_btf_get_next_id(id,&id)){
+  int fd=bpf_btf_get_fd_by_id(id);if(fd<0)continue;
+  char name[256]{};bpf_btf_info info{};__u32 size=sizeof(info);
+  info.name=(__u64)(uintptr_t)name;info.name_len=sizeof(name);
+  int error=bpf_obj_get_info_by_fd(fd,&info,&size);
+  if(!error&&info.kernel_btf&&module==name){
+   auto *types=btf__load_from_kernel_by_id_split(id,base);
+   if(libbpf_get_error(types)){close(fd);throw std::runtime_error("read module BTF: "+module);}
+   descriptor=fd;return types;
+  }
+  close(fd);
+ }
+ throw std::runtime_error("kernel module BTF unavailable: "+module);
 }
 struct NativeWorkloads {
  RtLinkWorkload jobs;
  ~NativeWorkloads(){std::ofstream("/tmp/rt-native-stop");jobs.finish();}
 };
 int main(int argc,char **argv){
- if(argc!=7)return 2;
+ if(argc<7||argc>9)return 2;
  try{
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
   if(libbpf_get_error(types))throw std::runtime_error("native BTF unavailable");
   Policy policy(argv[1]);auto selected=names(argv[2],policy,types);policy.request.atomic=1;
-  std::ofstream log("/output/transactions.csv");log<<"step,count,from,to,result,state,begin_ns,end_ns,clock_begin_ns,clock_end_ns\n";
+  std::ofstream log("/output/transactions.csv");log<<"step,count,from,to,result,state,begin_ns,end_ns,clock_begin_ns,clock_end_ns,extra_stop_machine\n";
   auto record=[&](const std::string &step,int error){auto &r=policy.request;
-   log<<step<<','<<r.count<<','<<r.from<<','<<r.to<<','<<error<<','<<r.state<<','<<r.begin<<','<<r.end<<','<<r.clock_begin<<','<<r.clock_end<<'\n';log.flush();};
+   log<<step<<','<<r.count<<','<<r.from<<','<<r.to<<','<<error<<','<<r.state<<','<<r.begin<<','<<r.end<<','<<r.clock_begin<<','<<r.clock_end<<','<<(r.atomic==2)<<'\n';log.flush();};
   // A bad final member must refuse the entire preparation without a journal.
   auto last=policy.request.entries[policy.request.count-1];policy.request.entries[policy.request.count-1].second_function=0;
   int bad=policy.call(0);record("invalid-last-member",bad);
@@ -155,6 +176,114 @@ int main(int argc,char **argv){
    bool ok=!result.getInteger("errno").value_or(-EIO);
    executions<<llvm::formatv("{0}\n",llvm::json::Value(std::move(result))).str();executions.flush();
    if(!ok)throw std::runtime_error("native background workload failed");
+  }
+  if(argc>=8&&std::string(argv[7])!="-"){
+   struct Version {std::string module,manifest;btf *types;unsigned generation;};
+   std::vector<Version> versions;std::ifstream plan(argv[7]);std::string line;
+   while(std::getline(plan,line)){
+    if(line.empty()||line[0]=='#')continue;
+    std::istringstream row(line);std::string module,manifest,extra;
+    if(!(row>>module>>manifest)||(row>>extra))throw std::runtime_error("module generation needs module and manifest paths");
+    int fd=open(module.c_str(),O_RDONLY|O_CLOEXEC);if(fd<0)throw std::runtime_error("open native module");
+    int loaded=syscall(SYS_finit_module,fd,"hold_ms=2000",0);close(fd);
+    if(loaded)throw std::runtime_error("load native module: "+std::to_string(errno));
+    auto slash=module.find_last_of('/');std::string modname=module.substr(slash==std::string::npos?0:slash+1);
+    if(modname.size()>3&&modname.substr(modname.size()-3)==".ko")modname.resize(modname.size()-3);
+    int module_fd=-1;auto *module_types=module_btf(modname,types,module_fd);
+    if(libbpf_get_error(module_types))throw std::runtime_error("load module BTF: "+modname);
+    auto ordered=names(manifest.c_str(),policy,types,module_types);
+    if(ordered!=selected)throw std::runtime_error("generation changed source unit");
+    policy.request.btf_fd=module_fd;
+    if(versions.empty()){
+     auto &last=policy.request.entries[policy.request.count-1];auto saved=last.first_function;last.first_function=0;
+     int invalid=policy.call(4);record("invalid-module-final-member",invalid);last.first_function=saved;
+     if(invalid>=0||policy.request.state)throw std::runtime_error("partial module append");
+    }
+    int id=policy.call(4);close(module_fd);record("append-"+modname,id);
+    if(id!=int(versions.size()+3))throw std::runtime_error("append native generation: "+std::to_string(id));
+    versions.push_back({modname,manifest,module_types,unsigned(id)});
+   }
+   if(versions.size()<3)throw std::runtime_error("need at least three module generations");
+   // Every module remains pinned while its journal generation can be selected.
+   for(auto &v:versions){
+    errno=0;int unloaded=syscall(SYS_delete_module,v.module.c_str(),O_NONBLOCK);
+    record("pinned-"+v.module,unloaded?-errno:0);
+    if(!unloaded||errno!=EWOULDBLOCK)throw std::runtime_error("module generation lease");
+   }
+   // Module kallsyms names need their owner: every version exports the same
+   // source names. Never resolve a duplicate by whichever row appeared last.
+   {std::ifstream symbols("/proc/kallsyms");std::string line;
+    while(std::getline(symbols,line)){std::istringstream row(line);unsigned long address;char kind;std::string name,owner;
+     if(row>>std::hex>>address>>kind>>name>>owner){
+      if(owner.size()>2&&owner.front()=='['&&owner.back()==']')addresses[owner.substr(1,owner.size()-2)+":"+name]=address;
+     }}}
+   auto module_readback=[&](unsigned id){
+    const Version *version=nullptr;for(auto &v:versions)if(v.generation==id)version=&v;
+    std::vector<std::string> target_names;
+    if(version){std::ifstream manifest(version->manifest);std::string row,source,first,second;
+     while(std::getline(manifest,row)){
+      if(row.empty()||row[0]=='#')continue;
+      std::istringstream fields(row);if(!(fields>>source>>first>>second))throw std::runtime_error("bad generation manifest");
+      target_names.push_back(first);
+     }
+     if(target_names.size()!=selected.size())throw std::runtime_error("short generation manifest");}
+    for(unsigned i=0;i<selected.size();++i){policy.request.address=addresses.at(selected[i])+4;
+     if(policy.call(3))throw std::runtime_error("module entry readback");
+     unsigned long expected=0;bool matched=false;
+     if(!id)matched=std::equal(baseline[i].begin(),baseline[i].end(),policy.request.bytes);
+     else {
+      if(!version)throw std::runtime_error("unknown module generation");
+      expected=addresses.at(version->module+":"+target_names[i]);
+      int displacement;memcpy(&displacement,policy.request.bytes+1,4);
+      matched=policy.request.bytes[0]==0xe9&&policy.request.address+5+displacement==expected;
+     }
+     readback(-2,id,i,expected,matched);if(!matched)throw std::runtime_error("module target bytes");
+    }bytes.flush();
+   };
+   auto select=[&](unsigned id,const std::string &label,unsigned mode=1){
+    policy.request.from=policy.request.state;policy.request.to=id;policy.request.atomic=mode;
+    int error=policy.call(1);record(label,error);
+    if(error||policy.request.state!=int(id))throw std::runtime_error(label+": "+std::to_string(error));
+    module_readback(id);
+   };
+   // Use both directions and all logical IDs, not merely rotating two slots.
+   for(auto &v:versions){select(v.generation,"generation-forward");workload(v.generation);}
+   for(auto it=versions.rbegin();it!=versions.rend();++it){select(it->generation,"generation-rollback");workload(it->generation);}
+   auto &old=versions[0];auto &next=versions[1];
+   policy.request.generation=old.generation;
+   int active=policy.call(5);record("retire-active",active);
+   if(active!=-EBUSY)throw std::runtime_error("retired active generation");
+   // The workload owns its calls and readiness condition. The linker only
+   // owns the journal and RT's supervised process subtree.
+   if(argc==9&&std::string(argv[8])!="-"){
+    setenv("RT_NATIVE_MODULE",old.module.c_str(),1);
+    setenv("RT_NATIVE_GENERATION",std::to_string(old.generation).c_str(),1);
+    unlink("/tmp/rt-native-stop");work(argv[8],"module-held",true);
+    select(next.generation,"leave-sleeping-generation");
+    int blocked=policy.call(5);record("retire-sleeping",blocked);
+    if(blocked!=-EBUSY)throw std::runtime_error("retirement ignored live module frame");
+    std::ofstream("/tmp/rt-native-stop");auto result=workloads.jobs.join();
+    bool ok=!result.getInteger("errno").value_or(-EIO);
+    executions<<llvm::formatv("{0}\n",llvm::json::Value(std::move(result))).str();executions.flush();
+    if(!ok)throw std::runtime_error("held module workload failed");
+   }
+   for(unsigned round=0;round<24;++round){
+    // Alternate control order to limit drift; both use exactly the same set.
+    for(unsigned sample=0;sample<2;++sample){unsigned mode=1+((round+sample)&1);
+     select(old.generation,"scale-module",mode);select(next.generation,"scale-module",mode);}
+   }
+   // Retire, really unload, and reject a stale ID before moving to the next.
+   select(0,"restore-before-retirement");
+   for(auto &v:versions){
+    policy.request.generation=v.generation;int retired=-EBUSY;
+    for(unsigned attempt=0;attempt<100&&retired==-EBUSY;++attempt){retired=policy.call(5);record("retire-attempt-"+v.module,retired);if(retired==-EBUSY)usleep(10000);}
+    record("retire-"+v.module,retired);if(retired)throw std::runtime_error("module retirement: "+std::to_string(retired));
+    btf__free(v.types);v.types=nullptr;
+    int unloaded=syscall(SYS_delete_module,v.module.c_str(),O_NONBLOCK);int error=unloaded?-errno:0;
+    record("unload-"+v.module,error);if(error)throw std::runtime_error("retired module unload");
+    policy.request.from=0;policy.request.to=v.generation;int stale=policy.call(1);record("retired-id",stale);
+    if(stale!=-ESTALE||policy.request.state)throw std::runtime_error("retired generation selected");
+   }
   }
   int rc=policy.call(2);record("close",rc);if(rc)throw std::runtime_error("native close");
   btf__free(types);return 0;

@@ -12,6 +12,8 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['manifest', 'sdk', 'libbpf', 'image', 'work', 'out', 'workload']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--generation-workload', type=Path, help='Optional ready-acknowledged workload held across module retirement')
+    parser.add_argument('--generations', type=Path, help='Native module and manifest pairs; one complete generation per row')
     parser.add_argument('--setup', type=Path)
     parser.add_argument('--background-workload', type=Path, help='Optional ready-acknowledged workload, stopped through /tmp/rt-native-stop')
     parser.add_argument('--file', action='append', default=[], help='Guest basename=host file')
@@ -43,6 +45,10 @@ def main(arguments=None):
         *libraries, '-lelf', '-lz', '-lzstd', '-o', work/'controller'])
     files = dict(controller=work/'controller', **{'manager.o':work/'manager.o',
         'manifest.tsv':args.manifest.resolve(), 'workload':args.workload.resolve()})
+    if args.generation_workload:
+        files['generation-workload'] = args.generation_workload.resolve()
+    if args.generations:
+        files['generations.tsv'] = args.generations.resolve()
     if args.setup:
         files['setup.tsv'] = args.setup.resolve()
     if args.background_workload:
@@ -55,7 +61,9 @@ def main(arguments=None):
     launch = ('/bin/busybox --install -s /bin\n'
               '/bin/busybox taskset -c 0 /controller /manager.o /manifest.tsv '+str(args.rounds)+
               (' /setup.tsv' if args.setup else ' -')+' /workload'+
-              (' /background' if args.background_workload else ' -')+' > /output/controller.log 2>&1\n'
+              (' /background' if args.background_workload else ' -')+
+              (' /generations.tsv' if args.generations else ' -')+
+              (' /generation-workload' if args.generation_workload else ' -')+' > /output/controller.log 2>&1\n'
               'echo $? > /output/controller.rc\n')
     (out/'launch.sh.gz').write_bytes(gzip.compress(launch.encode()))
     guest(work, out, args.image.resolve(), files, launch, 'native-link', memory_mib=2048)
@@ -63,7 +71,7 @@ def main(arguments=None):
     if rc:
         raise RuntimeError('native link controller failed: '+str(rc)+'; retain raw output')
     print(json.dumps(dict(native_functions=len(rows), switch_rounds=args.rounds,
-                          trust='image-resident native code', admission_required=False)))
+                          trust='trusted native modules and image code' if args.generations else 'image-resident native code', admission_required=False)))
 
 
 if __name__ == '__main__':

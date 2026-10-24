@@ -1,0 +1,43 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed canonical image; previous source-unit report
+source_units_prepared,14918,functions,preparation only; not runtime relinkability
+whole_image_relinkable,,functions,unmeasured; fixture functions excluded
+transaction_functions,1024,functions,native fixture; one entry journal
+module_generations,8,generations,ordinary finit_module; trusted native code
+journal_generations,10,generations,immutable logical IDs; initial two plus modules
+module_unloads,8,modules,delete_module succeeds only after retirement
+pinned_unload_refusals,8,refusals,prepared journal owns module references
+active_retirement_refusal,1,refusals,EBUSY; no code or journal change
+sleeping_retirement_refusal,1,refusals,EBUSY after RCU grace periods; held module frame
+retired_generation_refusals,8,refusals,ESTALE after unload
+invalid_module_final_member,1,refusals,EPROTOTYPE; no ID consumed; no partial append
+entry_bytes_checked,121856,entries,independently decoded JMP or exact original bytes
+workload_receipts,23,receipts,RT supervised processes; all errno zero
+switch_samples_without_extra_stop_machine,48,transactions,same 1024 entries; alternating control order
+switch_p50_without_extra_stop_machine,1236692.0,ns,kernel elapsed; includes text patch CPU synchronization
+switch_p99_without_extra_stop_machine,1424711,ns,kernel elapsed; includes text patch CPU synchronization
+switch_samples_with_extra_stop_machine,48,transactions,same 1024 entries; alternating control order
+switch_p50_with_extra_stop_machine,1408386.0,ns,kernel elapsed; includes text patch CPU synchronization
+switch_p99_with_extra_stop_machine,1734857,ns,kernel elapsed; includes text patch CPU synchronization
+call_batches_generation_0,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_0,11.797895431518555,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_1,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_1,13.402294158935547,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_2,16,batches,262144 calls per batch; no per-call observer
+call_p50_generation_2,13.61214828491211,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_3,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_3,13.490875244140625,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_4,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_4,14.173646926879883,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_5,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_5,13.477027893066406,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_6,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_6,13.458988189697266,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_7,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_7,13.44748306274414,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_8,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_8,13.444755554199219,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_9,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_9,13.812576293945312,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_10,32,batches,262144 calls per batch; no per-call observer
+call_p50_generation_10,13.605148315429688,ns/call,amortized batch mean; indirect caller loop included

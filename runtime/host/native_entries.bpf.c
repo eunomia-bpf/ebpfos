@@ -6,6 +6,9 @@
 extern int bpf_ebpfos_function_entries_open_native(const struct ebpfos_native_function_link *, __u32 entries__sz) __ksym;
 extern int bpf_ebpfos_function_entries_switch_atomic(__u32 fd, __u32 from, __u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_switch(__u32 fd, __u32 from, __u32 to) __ksym;
+extern int bpf_ebpfos_function_entries_append_native(__u32 fd,__u32 btf_fd,const struct ebpfos_native_function_link *entries,__u32 entries__sz) __ksym;
+extern int bpf_ebpfos_function_entries_retire(__u32 fd,__u32 generation) __ksym;
+extern int bpf_ebpfos_function_entries_switch_atomic_sync(__u32 fd,__u32 from,__u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_state(__u32 fd) __ksym;
 struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
  __type(key,__u32); __type(value,struct rt_native_request); } requests SEC(".maps");
@@ -22,14 +25,17 @@ SEC("syscall") int manage(void *context)
  else if(r->operation==1){
   r->clock_begin=bpf_ktime_get_ns();r->clock_end=bpf_ktime_get_ns();
   r->begin=bpf_ktime_get_ns();
-  if(r->atomic)result=bpf_ebpfos_function_entries_switch_atomic(resident,r->from,r->to);
+  if(r->atomic==2)result=bpf_ebpfos_function_entries_switch_atomic_sync(resident,r->from,r->to);
+  else if(r->atomic)result=bpf_ebpfos_function_entries_switch_atomic(resident,r->from,r->to);
   else result=bpf_ebpfos_function_entries_switch(resident,r->from,r->to);
   r->end=bpf_ktime_get_ns();
  }else if(r->operation==2){
   int state=bpf_ebpfos_function_entries_state(resident);
   result=state<0?state:state?bpf_ebpfos_function_entries_switch(resident,state,0):0;
   if(!result){result=bpf_sys_close(resident);if(!result)resident=-1;}
- }else if(r->operation==3)result=bpf_probe_read_kernel(r->bytes,sizeof(r->bytes),(void *)r->address);
+ }else if(r->operation==4 && r->count && r->count<=RT_NATIVE_CAPACITY)result=bpf_ebpfos_function_entries_append_native(resident,r->btf_fd,r->entries,r->count*sizeof(r->entries[0]));
+ else if(r->operation==5){r->begin=bpf_ktime_get_ns();result=bpf_ebpfos_function_entries_retire(resident,r->generation);r->end=bpf_ktime_get_ns();}
+ else if(r->operation==3)result=bpf_probe_read_kernel(r->bytes,sizeof(r->bytes),(void *)r->address);
  r->result=result;r->descriptor=resident;
  r->state=resident<0?-1:bpf_ebpfos_function_entries_state(resident);
  return 0;
