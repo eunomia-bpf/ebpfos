@@ -25,7 +25,7 @@ static const char *metadata=R"IR(
 )IR";
 
 static unsigned cases=0;
-static void check(StringRef name,StringRef body,bool expected,StringRef role="trusted",bool inferred=true,bool readMarker=true,StringRef typeTag="",bool pointerRich=false) {
+static void check(StringRef name,StringRef body,bool expected,StringRef role="trusted",bool inferred=true,bool readMarker=true,StringRef typeTag="",bool pointerRich=false,StringRef shape="") {
  LLVMContext context;SMDiagnostic error;
  std::string text="declare void @llvm.dbg.value(metadata, metadata, metadata)\n"
   "declare i64 @opaque(ptr)\n@escape=global ptr null\n@mode=global i1 false\n"
@@ -41,6 +41,14 @@ static void check(StringRef name,StringRef body,bool expected,StringRef role="tr
   pos=text.find("!8 = !{!9}");text.replace(pos,std::string("!8 = !{!9}").size(),"!8 = !{!9, !16}");
   text+="\n!16 = !DIDerivedType(tag: DW_TAG_member, name: \"next\", scope: !7, file: !1, baseType: !6, size: 64, offset: 64)\n";
  }
+ if(shape=="const" || shape=="typedef_const") {
+  auto pos=text.find("baseType: !7, size: 64)");text.replace(pos,std::string("baseType: !7, size: 64)").size(),"baseType: !17, size: 64)");
+  text+="\n!17 = !DIDerivedType(tag: DW_TAG_const_type, baseType: "+std::string(shape=="const"?"!7":"!18")+")\n";
+  if(shape=="typedef_const")text+="!18 = !DIDerivedType(tag: DW_TAG_typedef, name: \"record_alias\", baseType: !7)\n";
+ }
+ if(shape=="union") {
+  auto pos=text.find("tag: DW_TAG_structure_type, name: \"record\"");text.replace(pos,std::string("tag: DW_TAG_structure_type").size(),"tag: DW_TAG_union_type");
+ }
  auto m=parseAssemblyString(text,error,context);if(!m){error.print("scalar-readers",errs());std::exit(1);}
  auto &f=*m->getFunction("test");auto *scope=f.getSubprogram();
  SmallVector<Metadata *,2> tags;
@@ -55,6 +63,10 @@ static void check(StringRef name,StringRef body,bool expected,StringRef role="tr
  if(name=="private_source_transport")f.getArg(0)->addAttr(Attribute::get(context,"ebpfos.address.value","read"));
  if(inferred)f.getArg(0)->addAttr(Attribute::get(context,"ebpfos.typed.object"));
  if(readMarker)f.getArg(0)->addAttr(Attribute::get(context,"ebpfos.inferred.read.object"));
+ if(shape=="const" || shape=="typedef_const") {
+  auto *source=dyn_cast<DIType>(scope->getType()->getTypeArray()[1]);
+  if(ebpfos::writableSourceRecordType(*f.getArg(0),source) || !ebpfos::readonlySourceRecordType(*f.getArg(0),source))std::exit(9);
+ }
  auto *type=f.getFunctionType();auto *signature=scope->getType();SmallVector<Instruction *,16> instructionsBefore;for(Instruction&i:instructions(f))instructionsBefore.push_back(&i);
  std::string before;{raw_string_ostream out(before);m->print(out,nullptr);}
  auto count=component_link::lowerScalarObjectReaders(*m,[&](const Function&){return name!="private_source_transport" && name!="private_reader";});
@@ -72,6 +84,14 @@ int main(){
  check("private_source_transport",read,false);
  check("required_trusted",read,true);check("inferred_nullable",read,true,"nullable");check("inferred_read",read,true,"untrusted");
  check("unused_pointer_member",read,true,"trusted",true,true,"",true);
+ check("const_required",read,true,"trusted",true,true,"",false,"const");
+ check("const_inferred_read",read,true,"untrusted",true,true,"",false,"const");
+ check("const_typedef",read,true,"trusted",true,true,"",false,"typedef_const");
+ check("const_write","store i64 1,ptr %p\nret i64 0",false,"trusted",true,true,"",false,"const");
+ check("const_pointer_load","%q=load ptr,ptr %p\n%r=ptrtoint ptr %q to i64\nret i64 %r",false,"trusted",true,true,"",false,"const");
+ check("const_explicit",read,false,"trusted",false,true,"",false,"const");
+ check("union_read",read,true,"trusted",true,true,"",false,"union");
+ check("union_write","store i64 1,ptr %p\nret i64 0",false,"trusted",true,true,"",false,"union");
  check("volatile_read","%x=load volatile i64,ptr %p,align 8\nret i64 %x",true);
  check("atomic_read","%x=load atomic i64,ptr %p seq_cst,align 8\nret i64 %x",true);
  check("explicit_trusted",read,false,"trusted",false);check("explicit_untrusted",read,false,"untrusted",false);

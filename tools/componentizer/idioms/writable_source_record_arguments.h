@@ -80,20 +80,39 @@ inline bool scalarBitfieldStorageSpan(llvm::DIType *type,uint64_t offset,uint64_
   }
   return covered;
 }
-inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
+inline llvm::DICompositeType *sourceRecordArgumentType(llvm::Argument &argument,llvm::DIType *source,bool readOnly) {
   using namespace llvm;
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
       argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return nullptr;
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
+  // Const changes the read view, not the complete object's byte extent.
+  // Only the read-only caller below may cross this qualifier; source debug
+  // types and every mutable-storage proof keep their original meaning.
+  auto storage=[&](DIType *type)->DIType * {
+    type=mutableStorageType(type);
+    while(readOnly) {
+      auto *qualifier=dyn_cast_or_null<DIDerivedType>(type);
+      if(!qualifier || qualifier->getTag()!=dwarf::DW_TAG_const_type)break;
+      if(!qualifier->getAnnotations().empty())return nullptr;
+      type=mutableStorageType(qualifier->getBaseType());
+    }
+    return type;
+  };
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(storage(source));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
       pointer->getSizeInBits()!=argument.getParent()->getParent()->getDataLayout().getPointerSizeInBits(0))return nullptr;
-  auto *record=dyn_cast_or_null<DICompositeType>(mutableStorageType(pointer->getBaseType()));
+  auto *record=dyn_cast_or_null<DICompositeType>(storage(pointer->getBaseType()));
   // Structs and unions use the same complete-object ABI. The access walk
   // still checks every intersecting union alternative and source qualifier.
   if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
       record->getTag()!=dwarf::DW_TAG_union_type) || record->isForwardDecl() ||
       !record->getAnnotations().empty() || !record->getSizeInBits() || record->getSizeInBits()%8)return nullptr;
   return record;
+}
+inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
+  return sourceRecordArgumentType(argument,source,false);
+}
+inline llvm::DICompositeType *readonlySourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
+  return sourceRecordArgumentType(argument,source,true);
 }
 // Exact mutable source subobjects retain their declared layout and extent.
 // No cast to a different layout, union alternative, pointer indirection or

@@ -43,15 +43,15 @@ inline unsigned lowerScalarObjectReaders(llvm::Module &module,
         else if(value->getString()=="arg:untrusted")untrusted=true;
         else ordinary=false;
       }
-      // Resolve the same complete source layout as the access proof. A
-      // typedef is transparent; pointee qualifiers, tags and partial layouts
-      // remain excluded by that shared resolver and the subsequent use walk.
-      auto *record=ebpfos::writableSourceRecordType(*function.getArg(index-1),
+      // Resolve the complete read view without changing its source type.
+      // Const and typedef views retain the object's byte extent; annotated
+      // or partial layouts and every non-scalar access remain excluded.
+      auto *record=ebpfos::readonlySourceRecordType(*function.getArg(index-1),
           dyn_cast_or_null<DIType>(signature[index]));
       if(!ordinary || !((trusted && !untrusted && (variable->getAnnotations().size()==1 || nullable)) ||
           (untrusted && !trusted && !nullable && variable->getAnnotations().size()==1 &&
            function.getAttributes().hasParamAttr(index-1,"ebpfos.inferred.read.object"))) || !record || record->isForwardDecl() ||
-          record->getTag()!=dwarf::DW_TAG_structure_type || !record->getSizeInBits() ||
+          (record->getTag()!=dwarf::DW_TAG_structure_type && record->getTag()!=dwarf::DW_TAG_union_type) || !record->getSizeInBits() ||
           record->getSizeInBits()%8 ||
           !ebpfos::readonly_arguments::scalarMemoryReads(*function.getArg(index-1))) {
         retained.push_back(node);continue;

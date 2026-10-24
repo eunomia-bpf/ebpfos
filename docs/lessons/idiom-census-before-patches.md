@@ -2,6 +2,8 @@
 
 Fixing each new rejection with a bespoke pointer or loop rule can accumulate compiler exceptions without a coherent account of the underlying Linux idiom.
 
+The [October22 qualified-reader report/CSV](../../experiments/p-asm-files/qualified-reader-objects-20261022/analysis.md) catches a census omission: a standalone 281-function eligibility scan missed a read-only contract revealed by composed callees. Scanning physical and retained source prototypes expands paired relinks from 325 to 983. Eligibility is not gain: the result is one newly admitted body, zero complete closures, and a remaining check_ids field-span refusal; execution controls cover two existing readers, not that blocked closure.
+
 ## What happened
 
 [bc7f51ea](https://github.com/eunomia-bpf/ebpfos/commit/bc7f51ea) on 2026-10-01 introduced whole-program coverage; the [native-route idiom archive](../history/m2-busybox-native-route-measurements.md) records candidate detection and disagreements with first verifier failures. [Idiom README](../idioms/README.md) describes generic designs and proof scopes. [ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5) on 2026-10-07 then stopped new censuses as the working loop and required fixes to measured WK clusters.
