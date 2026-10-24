@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
+from tools.componentizer.effects.report import without_read_identities
 
 SOURCE = '''struct cell {unsigned long value, other; struct cell *next;};
 int entry(struct cell *left,struct cell *right,unsigned long n) {
@@ -104,7 +105,7 @@ def main():
                                     '--shared-state', '--output', target])
             reports[side] = json.loads(target.read_text())
         before, current = reports['before'], reports['after']
-        assert before['definitions'] == current['definitions'], (name, 'source graph changed')
+        assert without_read_identities(before['definitions']) == without_read_identities(current['definitions']), (name, 'source graph changed')
         assert not before['complete'] and current['complete'] == complete, (name, before['unresolved'], current['unresolved'])
         observed[name] = current
         original = observed[reference]

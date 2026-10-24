@@ -6,7 +6,31 @@ import csv
 import gzip
 import json
 import itertools
+import re
 from pathlib import Path
+
+
+def without_read_identities(value):
+    """Audit the same captured IR across reader versions; never admit code.
+
+    Preserve all existing data while removing the new read ordinals. Older
+    layout maps collapsed repeated loads into one identical layout binding.
+    """
+    if isinstance(value, str):
+        return re.sub(r'load\(r\d+:', 'load(', value)
+    if isinstance(value, list):
+        return [without_read_identities(item) for item in value]
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == 'id' and value.get('kind') == 'read':
+                assert re.fullmatch(r'r\d+', item), item
+                continue
+            key, item = without_read_identities(key), without_read_identities(item)
+            assert key not in result or result[key] == item, 'different source layouts collapsed'
+            result[key] = item
+        return result
+    return value
 
 
 def opened(path):
@@ -21,6 +45,31 @@ def same(left, right):
                 return False
             if not x:
                 return True
+
+
+def read_identity_migration(record):
+    with Path(record['pairs']).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    reports = reads = repeated = owners = 0
+    for pair in pairs:
+        for version in record.get('versions', ['old', 'new']):
+            effects = []
+            for side in ('before', 'after'):
+                with opened(Path(record[side]) / (pair['index'] + '-' + version + '-effects.json')) as stream:
+                    effects.append(json.load(stream))
+            before, after = effects
+            assert without_read_identities(before) == without_read_identities(after), ('source effect changed beyond read identities', pair['function'], version)
+            for definition in after['definitions'].values():
+                events = [event for block in definition['blocks'] for event in block['events'] if event['kind'] == 'read']
+                assert [event['id'] for event in events] == ['r' + str(i) for i in range(len(events))]
+                reads += len(events)
+                groups = collections.Counter((event['type'], without_read_identities(event['address'])) for event in events)
+                repeated += sum(count > 1 for count in groups.values())
+                owners += any(count > 1 for count in groups.values())
+            reports += 1
+    return [dict(kind='read_identity_migration', item=record['name'] + ':' + name, count=count) for name, count in [
+        ('retained_source_version_reports', reports), ('distinct_read_events', reads),
+        ('repeated_address_read_groups', repeated), ('definitions_with_repeated_reads', owners)]]
 
 
 def check_width_migration(before, after):
@@ -259,6 +308,8 @@ def main():
     if config.get('retained_hint_migration'):
         record = config['retained_hint_migration']
         rows.extend(retained_hint_migration(Path(record['old']), Path(record['new'])))
+    for record in config.get('read_identity_migrations', []):
+        rows.extend(read_identity_migration(record))
     if config.get('choice_inventory'):
         with opened(Path(config['choice_inventory'])) as stream:
             inventory = json.load(stream)
@@ -427,10 +478,17 @@ def main():
             if suite['format'] == 'host_control':
                 controls = [r for r in controls if r.get('kind') == 'host_control']
                 assert all(r['expected'] == r['actual'] for r in controls)
-            elif suite['format'] in ('passed', 'passed_source_cohort'):
+            elif suite['format'] in ('passed', 'passed_source_cohort', 'read_bindings'):
                 if suite['format'] == 'passed_source_cohort':
                     controls = [row for row in controls if row.get('function')]
                 assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
+                if suite['format'] == 'read_bindings':
+                    for r in controls:
+                        rows.append(dict(kind='read_binding_control', item=r['case'], count=r['allowed'],
+                            detail='before_allowed=' + r['before_allowed'] + '; source_complete=' + r['complete'] +
+                                   '; reason=' + r['reason'] + '; source/RT comparison only'))
+                    rows.append(dict(kind='read_binding_control', item='formerly_accepted_rewirings_refused',
+                                     count=sum(r['before_allowed'] == '1' and r['allowed'] == '0' for r in controls)))
             elif suite['format'] == 'address_graph':
                 assert all(r['complete'] == r['self_allowed'] and r['kvm_runs'] == '0' for r in controls)
                 for r in controls:

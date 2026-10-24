@@ -126,6 +126,12 @@ joins acyclic alternatives only when their complete source record layouts agree,
 retaining every address, condition and predecessor edge. Two Linux originals gain
 complete source self-comparisons, while cyclic walks and read permissions remain
 unproved. A type join supplies no field range, allocation, lifetime or loop bound.
+The [read-binding correction](../../experiments/u-imports/read-effects-20261024/analysis.md)
+finds that two volatile reads from the same address were serialized as one value,
+allowing an acquire of the second pointer to match a release of the first. Retain
+each read's function-local identity in its consumers; address/type equality does
+not make separately observed values equal. Stripping labels is only a same-input
+report audit, never a compatibility comparison or permission to bind old reports.
 The [stack-writer census](../../experiments/u-imports/stack-effects-20261024/analysis.md) retains named constructor writes after matching the local declaration, physical allocation and native BTF. A cast to another record layout still names the declared object’s fields. Each recovered store keeps its construction phase and the old unknown writer; source observations add no compiler write authority. Recheck the same old proposals before regenerating bounds, so newly observed values cannot hide earlier counterexamples behind wider proposals. The [bulk-write follow-up](../../experiments/u-imports/bulk-stack-effects-20261024/analysis.md) adds 7,371 writes with the same obligations and newly refutes three non-NULL proposals; zero-filled local pointers are writers even when the later shared copy remains unresolved.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.

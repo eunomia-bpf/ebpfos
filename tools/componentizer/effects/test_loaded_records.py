@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
+from tools.componentizer.effects.report import without_read_identities
 
 SOURCE = '''struct leaf {unsigned long value, other;};
 struct holder {struct leaf *next, *other;};
@@ -120,7 +121,7 @@ def main():
             reports[side] = json.loads(path.read_text())
         before, current = reports['before'], reports['after']
         assert current['complete'] == complete, (name, current['unresolved'])
-        assert before['definitions'] == current['definitions'], (name, 'existing effects changed')
+        assert without_read_identities(before['definitions']) == without_read_identities(current['definitions']), (name, 'existing effects changed')
         if original is None:
             original = current
         baseline = current if name in independent else original

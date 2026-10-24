@@ -4,6 +4,7 @@ import argparse,csv,gzip,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
 from tools.componentizer.effects.contract import compare
+from tools.componentizer.effects.report import without_read_identities
 SOURCE='''enum phase { READY=1, DONE=7 };
 struct state { enum phase phase; unsigned value; };
 int entry(struct state *s, unsigned n) { s->value=n; return READY; }
@@ -44,7 +45,7 @@ def main():
   report=reports[name];assert report['complete']==complete,(name,report['unresolved'])
   result=compare(reports['original'],report);live=json.loads(run(name+'-host',[host],json.dumps(dict(old=reports['original'],new=report))))
   assert result['allowed']==live['allowed']==allowed,(name,result,live)
-  assert {key:body['blocks'] for key,body in before_report['definitions'].items()}=={key:body['blocks'] for key,body in report['definitions'].items()}, 'enum layouts must not change recorded accesses or value ranges'
+  assert without_read_identities({key:body['blocks'] for key,body in before_report['definitions'].items()})==without_read_identities({key:body['blocks'] for key,body in report['definitions'].items()}), 'enum layouts must not change recorded accesses or value ranges'
   if name=='original':assert all('value_range' not in e for e in report['definitions']['$entry']['blocks'][0]['events'] if e['kind']=='write')
   rows.append(dict(case=name,allowed=int(allowed),complete=int(complete),reason=result['reason']))
   for item in [source,frontend,bc]:(out/(item.name+'.gz')).write_bytes(gzip.compress(item.read_bytes()))

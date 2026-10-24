@@ -180,6 +180,7 @@ struct Reader {
   std::set<Function *> scanning, finished;
   DenseMap<const BasicBlock *, unsigned> blocks;
   DenseMap<const Instruction *, unsigned> positions;
+  DenseMap<const LoadInst *, unsigned> reads;
   SmallPtrSet<const Value *, 32> resolving;
   std::map<std::string, std::string> loadedStorage;
   std::map<std::string, std::string> chosenStorage;
@@ -450,6 +451,12 @@ struct Reader {
         ".i" + std::to_string(positions.lookup(instruction));
   }
 
+  std::string readIdentity(const LoadInst *load) {
+    auto found = reads.find(load);
+    if (found == reads.end()) return unknown("unbound_source_read");
+    return "r" + std::to_string(found->second);
+  }
+
   std::string attributes(AttributeList list) {
     std::string text;
     raw_string_ostream out(text);
@@ -536,7 +543,7 @@ struct Reader {
     if (isa<ConstantExpr>(v)) return unknown("unmodeled_constant_expression");
     if (isa<BlockAddress>(v)) return unknown("block_address");
     if (auto *load = dyn_cast<LoadInst>(v))
-      return "load(" + irType(load->getType()) + ":" + value(load->getPointerOperand()) + ")";
+      return "load(" + readIdentity(load) + ":" + irType(load->getType()) + ":" + value(load->getPointerOperand()) + ")";
     if (auto *call = dyn_cast<CallBase>(v)) return "call-result(" + identity(call) + ")";
     if (auto *a = dyn_cast<AtomicRMWInst>(v)) return "atomic-result(" + identity(a) + ")";
     if (auto *a = dyn_cast<AtomicCmpXchgInst>(v)) return "cmpxchg-result(" + identity(a) + ")";
@@ -779,11 +786,14 @@ struct Reader {
     DominatorTree dominance(function);
     auto saved_blocks = std::move(blocks);
     auto saved_positions = std::move(positions);
-    unsigned n = 0;
+    unsigned n = 0, nextRead = 0;
     for (auto &block : function) {
       blocks[&block] = n++;
       unsigned position = 0;
-      for (auto &instruction : block) positions[&instruction] = position++;
+      for (auto &instruction : block) {
+        positions[&instruction] = position++;
+        if (auto *load = dyn_cast<LoadInst>(&instruction)) reads[load] = nextRead++;
+      }
     }
     json::Array signature, graph;
     auto *debug = function.getSubprogram();
@@ -819,7 +829,7 @@ struct Reader {
               {"type", irType(merge->getType())}, {"incoming", std::move(incoming)}};
         } else if (auto *load = dyn_cast<LoadInst>(&instruction)) {
           memory(load->getPointerOperand(), load->getType());
-          event = json::Object{ {"kind", "read"}, {"address", value(load->getPointerOperand())},
+          event = json::Object{ {"kind", "read"}, {"id", readIdentity(load)}, {"address", value(load->getPointerOperand())},
               {"type", irType(load->getType())}, {"volatile", load->isVolatile()},
               {"alignment", load->getAlign().value()},
               {"order", ordering(load->getOrdering(), load->getSyncScopeID())} };
