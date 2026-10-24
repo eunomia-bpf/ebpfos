@@ -2,6 +2,8 @@
 
 The recorded failure or scope limit shows why verbose verifier logs can fail a valid timing load.
 
+The [October 23 counter replay/CSV](../../experiments/p-asm-files/multidigit-source-counters-20261023/analysis.md) repeats a successful HID load whose level-one fallback loses the named root check. Reconstructing only leaf-loop counters restores its independent level-two body verdict. A successful load with compact diagnostics still supplies no missing per-body proof.
+
 The [October 22 scalar-entry proof/CSV](../../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) retains seven failed 16-MiB verbose fixture loads with ENOSPC, alongside five real pre-change refusals. Level-one execution diagnostics load the identical after-change objects and permit 81,920 comparisons against separate native Linux. Failed attempts receive no execution credit. Whole-image measurement retains detailed named-function logs; execution summaries do not supply missing global-body proofs. No verifier budget or program changes for the logging retry.
 
 ## What happened

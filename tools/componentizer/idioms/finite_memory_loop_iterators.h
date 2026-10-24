@@ -3,6 +3,7 @@
 #include "periodic_read_loops.h"
 #include "loop_backedge_exit.h"
 #include "shift_loop_bounds.h"
+#include "multidigit_induction.h"
 #include "source_call_field_writes.h"
 #include "../native_import_names.h"
 #include "affine_read_loop_states.h"
@@ -183,7 +184,8 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       :nestedOnly(nestedOnly),preferSourceCount(std::move(preferSourceCount)) {}
   static bool lower(llvm::Function &source,llvm::Loop &loop,unsigned bits,
                     llvm::DominatorTree &dominance,llvm::LoopInfo &loops,
-                    unsigned digitBits=23,const LoopBackedgeExit *originalExit=nullptr) {
+                    unsigned digitBits=23,const LoopBackedgeExit *originalExit=nullptr,
+                    llvm::ScalarEvolution *evolution=nullptr) {
     using namespace llvm;
     // An implementation/stack selection limit, never a source work limit.
     if (!digitBits || digitBits>23 || bits>24*digitBits)return false;
@@ -213,6 +215,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     auto destroyName=nativeImportName(module,"bpf_iter_num_destroy",destroyType);
     if (!initializeName || !nextName || !destroyName)return false;
     if (!preheader)preheader=SplitEdge(loop.getLoopPredecessor(),header,&dominance,&loops);
+    auto inductions=digits>1 ? multidigitInductions(loop,evolution) : SmallVector<MultidigitInduction,4>{};
     auto *original=source.getSubprogram();DIBuilder debug(module,true);
     auto *file=original ? original->getFile() : debug.createFile("finite_memory_loop_iterators", ".");
     auto *unit=original ? original->getUnit() : debug.createCompileUnit(dwarf::DW_LANG_C,file,"LLVM source loop bounds",false,"",0);
@@ -282,19 +285,31 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     auto *resume=BasicBlock::Create(context,"loop.resume",&source,header);
     IRBuilder<> resumeBuilder(resume);resumeBuilder.CreateBr(header);
     for(PHINode &phi:header->phis())phi.setIncomingBlock(phi.getBasicBlockIndex(latch),resume);
+    SmallVector<PHINode *,24> positions,carried;
+    if(!inductions.empty())for(unsigned digit=0;digit<digits;++digit) {
+      auto *position=PHINode::Create(i32,digits,"source.digit.position",resume->getTerminator());
+      auto *state=PHINode::Create(i32,2,"source.digit.state",&*header->begin());
+      state->addIncoming(ConstantInt::get(i32,0),preheader);state->addIncoming(position,resume);
+      positions.push_back(position);carried.push_back(state);
+    }
     SmallVector<BasicBlock *,24> advance;
     for(unsigned digit=0;digit<digits;++digit)advance.push_back(BasicBlock::Create(context,"loop.advance",&source,resume));
     for(unsigned digit=0;digit<digits;++digit) {
-      auto *accepted=digit ? BasicBlock::Create(context,"loop.carry",&source,resume) : resume;
+      auto *accepted=(digit || !inductions.empty()) ? BasicBlock::Create(context,"loop.carry",&source,resume) : resume;
       auto *exhausted=BasicBlock::Create(context,"loop.exhausted",&source,resume);
       IRBuilder<> builder(advance[digit]);builder.SetCurrentDebugLocation(location);
       auto *value=builder.CreateCall(next,{object(builder,digit)});
       builder.CreateCondBr(builder.CreateICmpNE(value,ConstantPointerNull::get(ptr)),accepted,exhausted);
+      if(!inductions.empty()) {
+        IRBuilder<> count(accepted);
+        Value *current=count.CreateAdd(count.CreateLoad(i32,value,"source.digit.ordinal"),count.getInt32(1));
+        for(unsigned n=0;n<digits;++n)positions[n]->addIncoming(n<digit ? count.getInt32(0) : n==digit ? current : carried[n],accepted);
+      }
       if(digit) {
         IRBuilder<> carry(accepted);carry.SetCurrentDebugLocation(location);
         for(unsigned lower=0;lower<digit;++lower)initializeDigit(carry,lower);
         carry.CreateBr(resume);
-      }
+      } else if(!inductions.empty())IRBuilder<>(accepted).CreateBr(resume);
       IRBuilder<> empty(exhausted);empty.SetCurrentDebugLocation(location);
       empty.CreateCall(destroy,{object(empty,digit)});
       if(digit+1<digits)empty.CreateBr(advance[digit+1]);
@@ -309,6 +324,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
         for(auto [phi,value]:exhaustedValues)phi->addIncoming(value,exhausted);
       }
     }
+    reconstructMultidigitInductions(inductions,positions,bits,digitBits,resume,preheader);
     for(unsigned successor=0;successor<edge->getNumSuccessors();++successor)
       if(edge->getSuccessor(successor)==header)edge->setSuccessor(successor,advance.front());
     for(auto attribute:{Attribute::Memory,Attribute::NoSync,Attribute::NoFree,Attribute::WillReturn,Attribute::MustProgress})
@@ -368,7 +384,8 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       if(!loop || loop->getHeader()!=selected.header)continue;
       changed|=lower(*plan.function,*loop,selected.bits,
           functions.getResult<DominatorTreeAnalysis>(*plan.function),loops,23,
-          selected.originalExit ? &*selected.originalExit : nullptr);
+          selected.originalExit ? &*selected.originalExit : nullptr,
+          &functions.getResult<ScalarEvolutionAnalysis>(*plan.function));
       functions.invalidate(*plan.function,PreservedAnalyses::none());
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
@@ -422,7 +439,8 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
       if(!loop || loop->getHeader()!=plan.header)continue;
       bool inserted=!loop->getLoopPreheader();
       if(inserted && !InsertPreheaderForLoop(loop,&dominance,&loops,nullptr,false))continue;
-      bool lowered=FiniteMemoryLoopIterators::lower(*plan.function,*loop,plan.bits,dominance,loops);
+      bool lowered=FiniteMemoryLoopIterators::lower(*plan.function,*loop,plan.bits,dominance,loops,23,nullptr,
+          &functions.getResult<ScalarEvolutionAnalysis>(*plan.function));
       if(inserted || lowered) {
         changed=true;functions.invalidate(*plan.function,PreservedAnalyses::none());
       }
