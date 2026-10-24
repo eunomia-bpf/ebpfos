@@ -2,6 +2,8 @@
 
 The [October22 compiler trials](../../experiments/p-asm-files/entry-contract-trials-20261022/analysis.md) retain two observed traps: a dominating access does not pass the existing late-NULL source control, and direct result-selector admissions do not establish compatibility with function-table pointer-return prototypes. Both candidates stay isolated despite new load verdicts.
 
+The [October22 packet-input trial/CSV](../../experiments/p-asm-files/packet-input-trials-20261022/analysis.md) isolates ordinary packet-consumer inlining and complete read-graph recovery: 116 paired relinks change 20 objects but gain no original bodies or complete closures. Two nullable refusals reach loop/complexity failures; four prototype refusals reveal nullable memory. Added inline growth stays out of product code without a demonstrated coverage benefit; all later failures remain visible.
+
 The [October21 required-object readback and CSV](../../experiments/eval/witnessed-required-object-refresh-20261021/analysis.md) repeat the bprm_stack_limits witness after stronger mandatory-object contracts. The generated and loaded BPF ELF objects are byte-identical to the preceding attempt; its implementation already carries arg:nonnull. One KVM guest repeats the fixed-memory/typed-write-authority refusal, with no new price and20/279 historical coverage. The report retains the stable compiler keys, emitted parameter readback, exact object comparison and first rejection.
 
 The [October19 Git target audit/CSV](../../experiments/eval/git-mmap-agent-20261019/candidate-audit.csv)
