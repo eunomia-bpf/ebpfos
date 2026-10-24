@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
-from tools.componentizer.effects.report import without_read_identities
+from tools.componentizer.effects.report import without_read_identities, without_range_proofs
 
 SOURCE = '''struct cell {unsigned long value, other; struct cell *next;};
 int entry(struct cell *left,struct cell *right,unsigned long n) {
@@ -62,18 +62,18 @@ def main():
         ('volatile', SOURCE.replace('selected->value=n', '*(volatile unsigned long *)&selected->value=n'), False, True, 'select', True),
         # simplifycfg turns the undefined NULL-dereference arm into an assume;
         # keep its source PHI here to exercise the missing-layout refusal.
-        ('null-arm', SOURCE.replace('selected=right', 'selected=0'), False, False, 'select', False),
+        ('null-arm', SOURCE.replace('selected=right', 'selected=0'), False, True, 'select', False),
         ('integer-arm', SOURCE.replace('selected=right', 'selected=(struct cell *)n'), False, False, 'select', True),
-        ('interior-arm', SOURCE.replace('selected=right', 'selected=(struct cell *)((char *)right+8)'), False, False, 'select', True),
-        ('void-arm', SOURCE.replace('struct cell *right', 'void *right'), False, False, 'select', True),
+        ('interior-arm', SOURCE.replace('selected=right', 'selected=(struct cell *)((char *)right+8)'), False, True, 'select', True),
+        ('void-arm', SOURCE.replace('struct cell *right', 'void *right'), False, True, 'select', True),
         ('array-arm', SOURCE.replace('selected=right', 'selected=&array[0]').replace('struct cell *selected;',
                                       'struct cell array[2]; struct cell *selected;'), False, False, 'select', True),
         ('different-source-type', SOURCE.replace('int entry(', 'struct other {unsigned long value, other; struct cell *next;};\nint entry(')
-             .replace('struct cell *right', 'struct other *right').replace('selected=right', 'selected=(struct cell *)right'), False, False, 'select', True),
+             .replace('struct cell *right', 'struct other *right').replace('selected=right', 'selected=(struct cell *)right'), False, True, 'select', True),
         ('outside-object', SOURCE.replace('selected->value=n', '((unsigned long *)selected)[3]=n'), False, False, 'select', True),
         ('negative-offset', SOURCE.replace('selected->value=n', '((unsigned long *)selected)[-1]=n'), False, False, 'select', True),
         ('cyclic-walk', SOURCE.replace('selected->value=n;',
-            'for(unsigned long i=0;i<n;++i) { selected->value=n; selected=selected->next; }'), False, False, 'select', False),
+            'for(unsigned long i=0;i<n;++i) { selected->value=n; selected=selected->next; }'), False, True, 'select', False),
         ('phi', SOURCE, True, True, 'phi', False),
         ('phi-return', SOURCE.replace('return 1;', 'return 9;'), True, True, 'phi', False),
         ('phi-condition', SOURCE.replace('n&1', 'n&2'), False, True, 'phi', False),
@@ -105,7 +105,7 @@ def main():
                                     '--shared-state', '--output', target])
             reports[side] = json.loads(target.read_text())
         before, current = reports['before'], reports['after']
-        assert without_read_identities(before['definitions']) == without_read_identities(current['definitions']), (name, 'source graph changed')
+        assert without_range_proofs(without_read_identities(before['definitions'])) == without_range_proofs(without_read_identities(current['definitions'])), (name, 'source graph changed')
         assert not before['complete'] and current['complete'] == complete, (name, before['unresolved'], current['unresolved'])
         observed[name] = current
         original = observed[reference]
@@ -116,7 +116,7 @@ def main():
         assert result['allowed'] == host['allowed'] == expected, (name, result, host)
         assert own['allowed'] == self_host['allowed'] == complete, (name, own, self_host)
         if complete:
-            assert current.get('record_choice_storage'), name
+            assert current.get('record_choice_storage') or current.get('source_pointer_storage'), name
         if name in ('select', 'phi'):
             target = work / 'choices.json'
             run(name + '-inventory', [args.reader.resolve(), '--input', bitcode,

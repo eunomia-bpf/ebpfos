@@ -2,6 +2,11 @@
 // Source effects for co-running native or eBPF versions. No IR rewriting.
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/BasicAliasAnalysis.h"
+#include "llvm/Analysis/AssumptionCache.h"
+#include "llvm/Analysis/CFG.h"
+#include "llvm/Analysis/TargetLibraryInfo.h"
+#include "llvm/TargetParser/Triple.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/DebugInfo.h"
@@ -30,6 +35,7 @@ static cl::opt<std::string> Output("output", cl::Required);
 static cl::opt<bool> Inventory("inventory",cl::desc("Emit direct whole-image calls and source protocol uses as CSV"));
 static cl::opt<bool> RecordChoices("record-choices", cl::desc("List source-typed record pointer choices for focused effect queries"));
 static cl::opt<bool> LoadedRecords("loaded-records", cl::desc("List source-typed record pointer loads for focused effect queries"));
+static cl::opt<std::string> MemoryDiagnostics("memory-diagnostics", cl::desc("Write unresolved source memory accesses as diagnostic JSON"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -185,9 +191,26 @@ struct Reader {
   SmallPtrSet<const Value *, 32> resolving;
   std::map<std::string, std::string> loadedStorage;
   std::map<std::string, std::string> chosenStorage;
+  std::map<std::string, std::string> declaredStorage;
   std::map<std::string, json::Object> globalStorage;
+  json::Array missingMemory;
+  const Instruction *memorySite = nullptr;
+  SmallPtrSet<const Value *, 32> invalidSourceAddresses;
 
   explicit Reader(Module &m) : module(m) {}
+
+  void unresolvedMemory(const Value *pointer, const Value *base, uint64_t bytes) {
+    unknown("unresolved_shared_memory_base");
+    if (MemoryDiagnostics.empty()) return;
+    std::string address, origin, operation;
+    raw_string_ostream a(address), b(origin), c(operation);
+    pointer->printAsOperand(a, true);base->printAsOperand(b, true);
+    if (memorySite) memorySite->print(c);
+    auto *instruction = dyn_cast<Instruction>(base);
+    missingMemory.push_back(json::Object{{"function", memorySite ? memorySite->getFunction()->getName() : ""},
+        {"instruction", operation}, {"pointer", address}, {"base", origin},
+        {"base_kind", instruction ? instruction->getOpcodeName() : "other"}, {"bytes", bytes}});
+  }
 
   // Constant data can supply a written value through a load or callee. Its
   // name and source layout alone do not bind that value. Retain its complete
@@ -240,6 +263,165 @@ struct Reader {
     return SharedState ? sharedType(type, active) : sourceType(type, active);
   }
 
+  // A complete dbg.value binds a C pointer declaration to this exact SSA
+  // value. Retain the accessed source layout, never a live-pointer or index
+  // fact. Expressions/fragments and conflicting non-void declarations do not
+  // identify one source object. Opaque aliases supply no competing layout.
+  DIType *declaredPointer(const Value *value) {
+    if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()) return nullptr;
+    SmallVector<DbgValueInst *, 8> bindings;
+    findDbgValues(bindings, const_cast<Value *>(value));
+    DIType *result = nullptr;
+    std::string description;
+    for (auto *binding : bindings) {
+      if (memorySite && binding->getFunction() != memorySite->getFunction()) continue;
+      auto *pointer = dyn_cast_or_null<DIDerivedType>(storageType(binding->getVariable()->getType()));
+      if (!pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type) continue;
+      if (binding->hasArgList() || binding->getNumVariableLocationOps() != 1 ||
+          binding->getVariableLocationOp(0) != value || binding->getExpression()->getNumElements() ||
+          pointer->getDWARFAddressSpace().value_or(0) || !pointer->getAnnotations().empty()) return nullptr;
+      DIType *pointee = pointer->getBaseType();
+      auto *storage = storageType(pointee);
+      if (!storage || !storage->getSizeInBits() || storage->isForwardDecl()) continue;
+      if (auto *record = dyn_cast<DICompositeType>(storage); record && !record->getAnnotations().empty()) return nullptr;
+      SmallPtrSet<DIType *, 16> active;
+      auto candidate = sharedType(pointee, active);
+      if (StringRef(candidate).contains("unresolved")) return nullptr;
+      if (!result) { result = pointee;description = std::move(candidate); }
+      else if (candidate != description) return nullptr;
+    }
+    return result;
+  }
+
+  bool arrayShape(DICompositeType &array, SmallVectorImpl<uint64_t> &dimensions) {
+    auto *element = storageType(array.getBaseType());
+    uint64_t size = element ? element->getSizeInBits() : 0;
+    if (!size || !array.getSizeInBits() || array.getSizeInBits() % size ||
+        array.getElements().empty() || !array.getAnnotations().empty() ||
+        array.getRawDataLocation() || array.getRawAssociated() || array.getRawAllocated() || array.getRawRank()) return false;
+    uint64_t count = 1, limit = array.getSizeInBits() / size;
+    for (auto *dimension : array.getElements()) {
+      auto *range = dyn_cast<DISubrange>(dimension);
+      auto *length = range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+      auto lower = range ? range->getLowerBound() : DISubrange::BoundType();
+      auto *start = lower.dyn_cast<ConstantInt *>();
+      if (!length || length->isNegative() || length->isZero() || length->getValue().getActiveBits() > 64 ||
+          (lower && (!start || !start->isZero())) || range->getStride() || range->getRawUpperBound() ||
+          length->getZExtValue() > limit / count) return false;
+      dimensions.push_back(length->getZExtValue());count *= length->getZExtValue();
+    }
+    return count == limit;
+  }
+
+  DIType *sourceMember(DIType *type, uint64_t offset, uint64_t width) {
+    auto *record = dyn_cast_or_null<DICompositeType>(storageType(type));
+    if (!record || record->getTag() != dwarf::DW_TAG_structure_type || !record->getAnnotations().empty()) return nullptr;
+    DIType *result = nullptr;
+    unsigned overlaps = 0;
+    if (offset > record->getSizeInBits() || width > record->getSizeInBits()-offset) return nullptr;
+    for (auto *element : record->getElements()) {
+      auto *member = dyn_cast<DIDerivedType>(element);
+      if (!member || member->getTag() != dwarf::DW_TAG_member) continue;
+      auto *storage = storageType(member->getBaseType());
+      uint64_t start = member->getOffsetInBits(), size = member->getSizeInBits();
+      if (!size && storage) size = storage->getSizeInBits();
+      if (start > record->getSizeInBits() || size > record->getSizeInBits()-start) return nullptr;
+      if (start >= offset+width || start+size <= offset) continue;
+      ++overlaps;
+      if (start == offset && size == width && !member->isBitField() && member->getAnnotations().empty())
+        result = member->getBaseType();
+    }
+    return overlaps == 1 ? result : nullptr;
+  }
+
+  // Recover a declaration path through source arrays/records, loads and
+  // direct call results. Indices remain symbolic in value(); no index range,
+  // pointer lifetime or termination fact follows from a source element type.
+  DIType *sourceAddress(const Value *pointer, SmallPtrSetImpl<const Value *> &active) {
+    if (!pointer->getType()->isPointerTy() || pointer->getType()->getPointerAddressSpace() ||
+        !active.insert(pointer).second) return nullptr;
+    DIType *result = nullptr;
+    bool mayDeclare = true;
+    auto pointee = [](DIType *type) -> DIType * {
+      auto *p = dyn_cast_or_null<DIDerivedType>(storageType(type));
+      return p && p->getTag() == dwarf::DW_TAG_pointer_type && !p->getDWARFAddressSpace().value_or(0) &&
+          p->getAnnotations().empty() ? p->getBaseType() : nullptr;
+    };
+    if (auto *argument = dyn_cast<Argument>(pointer)) {
+      auto *debug = argument->getParent()->getSubprogram();
+      if (debug && debug->getType() && debug->getType()->getTypeArray().size() > argument->getArgNo()+1)
+        result = pointee(debug->getType()->getTypeArray()[argument->getArgNo()+1]);
+    } else if (auto *global = dyn_cast<GlobalVariable>(pointer)) {
+      SmallVector<DIGlobalVariableExpression *, 1> debug;global->getDebugInfo(debug);
+      if (debug.size() == 1 && !debug[0]->getExpression()->getNumElements()) result = debug[0]->getVariable()->getType();
+    } else if (auto *allocation = dyn_cast<AllocaInst>(pointer)) result = localStorage(*allocation);
+    else if (auto *load = dyn_cast<LoadInst>(pointer)) {
+      if (!load->getPointerAddressSpace()) {
+        auto *cell = sourceAddress(load->getPointerOperand(), active);
+        auto *storage = storageType(cell);
+        if (storage && storage->getSizeInBits() == module.getDataLayout().getTypeStoreSizeInBits(load->getType()).getFixedValue())
+          result = pointee(cell);
+        if ((storage && storage->getTag() != dwarf::DW_TAG_pointer_type) ||
+            invalidSourceAddresses.count(load->getPointerOperand())) mayDeclare = false;
+      }
+    } else if (auto *call = dyn_cast<CallBase>(pointer)) {
+      if (auto *target = call->getCalledFunction()) if (auto *debug = target->getSubprogram())
+        if (debug->getType() && debug->getType()->getTypeArray().size()) result = pointee(debug->getType()->getTypeArray()[0]);
+    } else if (auto *gep = dyn_cast<GEPOperator>(pointer)) {
+      DIType *current = sourceAddress(gep->getPointerOperand(), active);
+      Type *physical = gep->getSourceElementType();
+      unsigned dimension = 0;
+      bool valid = true, first = true;
+      for (auto &index : gep->indices()) {
+        auto *storage = storageType(current);
+        if (!storage || !physical->isSized() || module.getDataLayout().getTypeAllocSizeInBits(physical).isScalable() ||
+            (!dimension && storage->getSizeInBits() != module.getDataLayout().getTypeAllocSizeInBits(physical).getFixedValue())) {
+          valid = false;break;
+        }
+        if (first) { first = false;continue; }
+        if (auto *record = dyn_cast<StructType>(physical)) {
+          auto *field = dyn_cast<ConstantInt>(index);
+          if (!field || field->getValue().getActiveBits() > 32 || field->getZExtValue() >= record->getNumElements()) { valid = false;break; }
+          unsigned number = unsigned(field->getZExtValue());
+          auto *element = record->getElementType(number);
+          if (!element->isSized() || module.getDataLayout().getTypeAllocSizeInBits(element).isScalable()) { valid = false;break; }
+          current = sourceMember(current, module.getDataLayout().getStructLayout(record)->getElementOffsetInBits(number),
+              module.getDataLayout().getTypeAllocSizeInBits(element).getFixedValue());
+          physical = element;
+        } else if (auto *array = dyn_cast<ArrayType>(physical)) {
+          auto *source = dyn_cast<DICompositeType>(storage);
+          SmallVector<uint64_t, 4> dimensions;
+          if (!source || source->getTag() != dwarf::DW_TAG_array_type || !arrayShape(*source, dimensions) ||
+              dimension >= dimensions.size() || dimensions[dimension] != array->getNumElements()) { valid = false;break; }
+          if (auto *number = dyn_cast<ConstantInt>(index); number &&
+              (number->isNegative() || number->getValue().getActiveBits() > 64 || number->getZExtValue() >= dimensions[dimension])) {
+            valid = false;break;
+          }
+          physical = array->getElementType();
+          if (++dimension == dimensions.size()) { current = source->getBaseType();dimension = 0; }
+        } else { valid = false;break; }
+      }
+      if (valid && !dimension) result = current;
+      else if (current || invalidSourceAddresses.count(gep->getPointerOperand())) mayDeclare = false;
+    }
+    if (!result && mayDeclare) result = declaredPointer(pointer);
+    if (!mayDeclare) invalidSourceAddresses.insert(pointer);
+    auto *storage = storageType(result);
+    if (!storage || !storage->getSizeInBits() || storage->isForwardDecl()) result = nullptr;
+    if (result) {
+      SmallPtrSet<DIType *, 16> types;
+      auto description = sharedType(result, types);
+      if (StringRef(description).contains("unresolved")) result = nullptr;
+      else {
+        std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
+        auto inserted = declaredStorage.emplace(function+":"+value(pointer), description);
+        if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
+      }
+    }
+    active.erase(pointer);
+    return result;
+  }
+
   DIType *localStorage(const AllocaInst &allocation) {
     auto *count = dyn_cast<ConstantInt>(allocation.getArraySize());
     if (!count || !count->isOne() || !allocation.getAllocatedType()->isSized() ||
@@ -284,25 +466,12 @@ struct Reader {
                array && array->getTag() == dwarf::DW_TAG_array_type && array->getAnnotations().empty() &&
                !array->getRawDataLocation() && !array->getRawAssociated() &&
                !array->getRawAllocated() && !array->getRawRank()) {
-      auto *element = storageType(array->getBaseType());
-      uint64_t size = element ? element->getSizeInBits() : 0;
-      uint64_t count = 1;
-      bool fixed = size && array->getSizeInBits() % size == 0 && !array->getElements().empty();
-      uint64_t limit = size ? array->getSizeInBits() / size : 0;
-      for (auto *dimension : array->getElements()) {
-        auto *range = dyn_cast<DISubrange>(dimension);
-        auto *length = range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
-        auto lower = range ? range->getLowerBound() : DISubrange::BoundType();
-        auto *start = lower.dyn_cast<ConstantInt *>();
-        if (!length || length->isNegative() || length->isZero() ||
-            length->getValue().getActiveBits() > 64 || (lower && (!start || !start->isZero())) ||
-            range->getStride() || range->getRawUpperBound() || !fixed || length->getZExtValue() > limit / count) {
-          fixed = false;break;
-        }
-        count *= length->getZExtValue();
+      SmallVector<uint64_t, 4> dimensions;
+      if (arrayShape(*array, dimensions)) {
+        uint64_t size = storageType(array->getBaseType())->getSizeInBits();
+        if (offset / size < array->getSizeInBits()/size && width <= size-offset%size)
+          result = pointerField(array->getBaseType(), offset%size, width, active);
       }
-      if (fixed && count == limit && offset / size < count && width <= size - offset % size)
-        result = pointerField(array->getBaseType(), offset % size, width, active);
     } else if (auto *record = dyn_cast<DICompositeType>(type);
                record && record->getTag() == dwarf::DW_TAG_structure_type &&
                record->getAnnotations().empty()) {
@@ -446,23 +615,35 @@ struct Reader {
     } else if (auto *load = dyn_cast<LoadInst>(base)) {
       SmallPtrSet<const LoadInst *, 16> active;
       type = loadedRecord(*load, active);
-      if (!type) { unknown("unresolved_shared_memory_base");return; }
       bounded = true;
       SmallPtrSet<DIType *, 16> types;
       std::string function = load->getFunction()->getName() == Root ? "$entry" : load->getFunction()->getName().str();
-      loadedStorage[function + ":" + value(load)] = sharedType(type, types);
+      if (type) loadedStorage[function + ":" + value(load)] = sharedType(type, types);
     } else if (isa<PHINode>(base) || isa<SelectInst>(base)) {
       SmallPtrSet<const Value *, 32> active;
       DenseMap<const Value *, DIType *> known;
       type = recordChoice(base, active, known);
-      if (!type) { unknown("unresolved_shared_memory_base");return; }
       bounded = true;
       SmallPtrSet<DIType *, 16> types;
       auto *choice = cast<Instruction>(base);
       std::string function = choice->getFunction()->getName() == Root ? "$entry" : choice->getFunction()->getName().str();
-      chosenStorage[function + ":" + value(base)] = sharedType(type, types);
-    } else {
-      unknown("unresolved_shared_memory_base");return;
+      if (type) chosenStorage[function + ":" + value(base)] = sharedType(type, types);
+    }
+    if (!type) {
+      SmallPtrSet<const Value *, 32> active;
+      type = sourceAddress(base, active);
+      if (!type) {
+        if (isa<Argument>(base) || isa<GlobalVariable>(base) || isa<AllocaInst>(base))
+          unknown("memory_without_source_storage");
+        else unresolvedMemory(pointer, base, bytes);
+        return;
+      }
+      bounded = true;
+      SmallPtrSet<DIType *, 16> types;
+      std::string function = memorySite->getFunction()->getName() == Root ? "$entry" : memorySite->getFunction()->getName().str();
+      auto description = sharedType(type, types);
+      auto inserted = declaredStorage.emplace(function+":"+value(base), description);
+      if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
     }
     // Typedef/qualifier nodes often have no size of their own. Keep their
     // full identity in the contract layout, but use the represented storage
@@ -486,6 +667,29 @@ struct Reader {
 
   void memory(const Value *pointer, Type *access) {
     memoryBytes(pointer, module.getDataLayout().getTypeStoreSize(access).getFixedValue());
+  }
+
+  bool definedInteger(const Value *value, SmallPtrSetImpl<const Value *> &active,
+                      const Instruction *context, const DominatorTree &dominance) {
+    if (!value->getType()->isIntegerTy()) return false;
+    if (isa<ConstantInt>(value)) return true;
+    if (auto *argument = dyn_cast<Argument>(value)) return argument->hasAttribute(Attribute::NoUndef);
+    if (!active.insert(value).second) return true;
+    auto *instruction = dyn_cast<Instruction>(value);
+    bool result = instruction && (isa<BinaryOperator>(instruction) || isa<CastInst>(instruction) ||
+        isa<ICmpInst>(instruction) || isa<PHINode>(instruction) || isa<SelectInst>(instruction));
+    if (result && isa<BinaryOperator>(instruction)) {
+      bool total = instruction->getOpcode() == Instruction::Add || instruction->getOpcode() == Instruction::Sub ||
+          instruction->getOpcode() == Instruction::Mul || instruction->getOpcode() == Instruction::And ||
+          instruction->getOpcode() == Instruction::Or || instruction->getOpcode() == Instruction::Xor;
+      if (auto *overflow = dyn_cast<OverflowingBinaryOperator>(instruction))
+        total &= !overflow->hasNoUnsignedWrap() && !overflow->hasNoSignedWrap();
+      if (!total && !isGuaranteedNotToBeUndefOrPoison(value, nullptr, context, &dominance)) result = false;
+    }
+    if (result) for (auto &operand : instruction->operands())
+      if (!definedInteger(operand.get(), active, context, dominance)) { result = false;break; }
+    active.erase(value);
+    return result;
   }
 
   json::Object byteOperation(MemIntrinsic &operation) {
@@ -857,6 +1061,11 @@ struct Reader {
 
   json::Object read(Function &function) {
     DominatorTree dominance(function);
+    TargetLibraryInfoImpl libraryInfo(Triple(module.getTargetTriple()));
+    TargetLibraryInfo library(libraryInfo);
+    AssumptionCache assumptions(function);
+    BasicAAResult basic(module.getDataLayout(), function, library, assumptions, &dominance);
+    AAResults aliases(library);aliases.addAAResult(basic);
     auto saved_blocks = std::move(blocks);
     auto saved_positions = std::move(positions);
     unsigned n = 0, nextRead = 0;
@@ -888,6 +1097,7 @@ struct Reader {
     for (auto &block : function) {
       json::Array events, successors;
       for (auto &instruction : block) {
+        memorySite = &instruction;
         json::Object event;
         if (auto *merge = dyn_cast<PHINode>(&instruction)) {
           if (!merge->getType()->isIntegerTy() && !merge->getType()->isPointerTy()) {
@@ -923,6 +1133,17 @@ struct Reader {
               if(bound->exact || bound->maximum<representation)
                 event["value_range"]=json::Object{{"bits",bits},{"minimum",bound->exact ? std::to_string(bound->maximum) : "0"},
                     {"maximum",std::to_string(bound->maximum)},{"interpretation","unsigned_new_word"}};
+              if (event.get("value_range")) {
+                SmallPtrSet<const Value *, 16> active;
+                bool independent = definedInteger(store->getValueOperand(), active, store, dominance);
+                bool repeats = isPotentiallyReachable(store->getNextNode(), store, nullptr, &dominance);
+                if (independent) for (auto &later : instructions(function)) {
+                  if (!later.mayReadFromMemory() || isa<DbgInfoIntrinsic>(later) ||
+                      !isPotentiallyReachable(store->getNextNode(), &later, nullptr, &dominance)) continue;
+                  if (repeats || isRefSet(aliases.getModRefInfo(&later, MemoryLocation::get(store)))) { independent = false;break; }
+                }
+                event["range_independent"] = independent;
+              }
             }
           }
         } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
@@ -1015,6 +1236,32 @@ struct Reader {
 
   json::Object report(Function &function) {
     scan(function);
+    // A callee's store may feed a read in its caller after it returns. Keep
+    // its value expression exact in that context, including through loops.
+    std::set<Function *> dependent;
+    bool changed = true;
+    while (changed) {
+      changed = false;
+      for (auto *caller : finished) {
+        DominatorTree dominance(*caller);
+        for (auto &instruction : instructions(*caller)) {
+          auto *call = dyn_cast<CallBase>(&instruction);
+          auto *target = call ? call->getCalledFunction() : nullptr;
+          if (!target || !finished.count(target) || dependent.count(target)) continue;
+          bool reads = dependent.count(caller) || !call->getNextNode();
+          if (!reads) for (auto &later : instructions(*caller)) {
+            if (later.mayReadFromMemory() && !isa<DbgInfoIntrinsic>(later) &&
+                isPotentiallyReachable(call->getNextNode(), &later, nullptr, &dominance)) { reads = true;break; }
+          }
+          if (reads) { dependent.insert(target);changed = true; }
+        }
+      }
+    }
+    for (auto *target : dependent)
+      if (auto *graph = definitions[target->getName().str()].getArray("blocks"))
+        for (auto &block : *graph) if (auto *events = block.getAsObject()->getArray("events"))
+          for (auto &event : *events) if (auto *write = event.getAsObject(); write && write->get("value_range"))
+            (*write)["range_independent"] = false;
     json::Object bodies;
     for (auto &entry : definitions)
       bodies[SharedState && entry.first == function.getName() ? "$entry" : entry.first] = std::move(entry.second);
@@ -1035,6 +1282,11 @@ struct Reader {
       json::Object layouts;
       for (auto &entry : chosenStorage) layouts[entry.first] = entry.second;
       result["record_choice_storage"] = std::move(layouts);
+    }
+    if (!declaredStorage.empty()) {
+      json::Object layouts;
+      for (auto &entry : declaredStorage) layouts[entry.first] = std::move(entry.second);
+      result["source_pointer_storage"] = std::move(layouts);
     }
     if (!globalStorage.empty()) {
       json::Object globals;
@@ -1106,5 +1358,10 @@ int main(int argc, char **argv) {
   raw_fd_ostream output(Output, error);
   if (error) { errs() << error.message() << '\n'; return 2; }
   output << json::Value(reader.report(*function)) << '\n';
+  if (!MemoryDiagnostics.empty()) {
+    raw_fd_ostream diagnostics(MemoryDiagnostics, error);
+    if (error) { errs() << error.message() << '\n';return 2; }
+    diagnostics << json::Value(std::move(reader.missingMemory)) << '\n';
+  }
   return 0;
 }

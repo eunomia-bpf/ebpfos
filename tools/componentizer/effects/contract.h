@@ -59,6 +59,7 @@ struct ContractComparison {
         writeRange=ar && br && ar->getString("interpretation")=="unsigned_new_word" &&
             br->getString("interpretation")=="unsigned_new_word" &&
             range(a->get("value_range"),before) && range(b->get("value_range"),after);
+        if(writeRange)writeRange=a->getBoolean("range_independent")==true && b->getBoolean("range_independent")==true;
       }
       if(writeRange) {
         ++checked;bool allowed=contains(before,after);
@@ -72,6 +73,7 @@ struct ContractComparison {
       for(auto &entry:*a)keys.insert(entry.first.str());
       for(auto &entry:*b)keys.insert(entry.first.str());
       for(auto &key:keys) {
+        if(shared && a->getString("kind")=="write" && b->getString("kind")=="write" && key=="range_independent")continue;
         if(writeRange && (key=="value" || key=="value_range"))continue;
         auto *left=a->get(key),*right=b->get(key);
         auto where=path+"/"+pointerKey(key);

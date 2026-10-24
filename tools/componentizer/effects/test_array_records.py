@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
+from tools.componentizer.effects.report import without_range_proofs
 
 SOURCE = '''struct leaf {unsigned long value, other;};
 struct holder {struct leaf *slots[2];};
@@ -52,7 +53,7 @@ def main():
         ('larger-array', 'original', SOURCE.replace('*slots[2]', '*slots[3]'), False, True),
         ('extra-write', 'original', SOURCE.replace('return 1;', 's->slots[1]->other=1;return 1;'), False, True),
         ('volatile', 'original', SOURCE.replace('unsigned long value, other', 'volatile unsigned long value, other'), False, True),
-        ('dynamic-index', 'original', SOURCE.replace('slots[1]->', 'slots[n&1]->'), False, False),
+        ('dynamic-index', 'original', SOURCE.replace('slots[1]->', 'slots[n&1]->'), False, True),
         ('outside-array', 'original', SOURCE.replace('slots[1]->', 'slots[2]->'), False, False),
         ('negative-index', 'original', SOURCE.replace('slots[1]->', 'slots[-1]->'), False, False),
         ('partial-cell', 'original', SOURCE.replace('s->slots[1]->value=n', '(*(struct leaf **)((char *)s+4))->value=n'), False, False),
@@ -105,7 +106,7 @@ def main():
             pair[side] = json.loads(target.read_text())
         before, current = pair['before'], pair['after']
         assert not before['complete'], (name, before['unresolved'])
-        assert before['definitions'] == current['definitions'], (name, 'source graph changed')
+        assert without_range_proofs(before['definitions']) == without_range_proofs(current['definitions']), (name, 'source graph changed')
         assert current['complete'] == complete, (name, current['unresolved'])
         reports[name] = current
         result = compare(reports[family], current)
@@ -115,7 +116,7 @@ def main():
         assert result['allowed'] == actual['allowed'] == allowed, (name, result, actual)
         assert own['allowed'] == own_host['allowed'] == complete, (name, own, own_host)
         if complete:
-            assert 'loaded_record_storage' in current, name
+            assert 'loaded_record_storage' in current or 'source_pointer_storage' in current, name
         rows.append(dict(case=name, before_complete=0, complete=int(complete), allowed=int(allowed),
                          self_allowed=int(complete), reason=result['reason'], kvm_runs=0))
     with (out/'controls.csv').open('w') as stream:

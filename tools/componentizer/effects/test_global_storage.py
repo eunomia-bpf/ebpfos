@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
+from tools.componentizer.effects.report import without_range_proofs
 
 SOURCE = '''struct state {unsigned long value;};
 static const unsigned long limit=3;
@@ -124,7 +125,7 @@ def main():
             pair[side] = json.loads(target.read_text())
         assert pair['before']['complete'], (name, pair['before']['unresolved'])
         assert pair['after']['complete'] == complete, (name, pair['after']['unresolved'])
-        assert pair['before']['definitions'] == pair['after']['definitions'], name
+        assert without_range_proofs(pair['before']['definitions']) == without_range_proofs(pair['after']['definitions']), name
         reports[name] = pair
         for side, allowed in [('before', previous), ('after', expected)]:
             old, new = reports[family][side], pair[side]

@@ -10,6 +10,21 @@ import re
 from pathlib import Path
 
 
+def without_range_proofs(value):
+    """Audit identical IR across reader versions; never normalize admission."""
+    if isinstance(value, list):
+        return [without_range_proofs(item) for item in value]
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == 'range_independent' and value.get('kind') == 'write':
+                assert isinstance(item, bool)
+                continue
+            result[key] = without_range_proofs(item)
+        return result
+    return value
+
+
 def without_read_identities(value):
     """Audit the same captured IR across reader versions; never admit code.
 
@@ -114,17 +129,17 @@ def record_storage_migration(record):
                     effects.append(json.load(stream))
             before, after = effects
             added = 0
-            for key in ('loaded_record_storage', 'record_choice_storage'):
+            for key in ('loaded_record_storage', 'record_choice_storage', 'source_pointer_storage'):
                 old, new = [effect.pop(key, {}) for effect in effects]
                 assert old.items() <= new.items(), ('lost source layout', pair['index'], version, key)
                 delta = len(new)-len(old)
                 counts['new_'+key+'_bindings'] += delta
                 added += delta
             old_errors, new_errors = [set(effect.pop('unresolved')) for effect in effects]
-            assert old_errors-new_errors <= {'unresolved_shared_memory_base'}, (pair['index'], version)
+            assert old_errors-new_errors <= {'unresolved_shared_memory_base', 'memory_without_source_storage'}, (pair['index'], version)
             prior, current = [effect.pop('complete') for effect in effects]
             assert not prior or current, ('complete source regressed', pair['index'], version)
-            assert before == after, ('existing source graph changed', pair['index'], version)
+            assert without_range_proofs(before) == without_range_proofs(after), ('existing source graph changed', pair['index'], version)
             counts.update(reports=1, complete_before=int(prior), complete_after=int(current),
                           newly_complete=int(current)-int(prior), reports_with_new_layouts=int(bool(added)))
             counts.update({'new_refusal:'+name: 1 for name in new_errors-old_errors})
@@ -180,6 +195,47 @@ def change_study_effects(record):
     rows.extend(dict(kind='change_study_source_refusal', item=error, count=len(affected),
                      detail='affected_fixes='+str(len({commit for commit, function in affected})))
                 for error, affected in sorted(failures.items(), key=lambda item: (-len(item[1]), item[0])))
+    return rows
+
+
+def memory_classification(record):
+    with Path(record['pairs']).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    rows = []
+    for side in ('before', 'after'):
+        failures = collections.defaultdict(set)
+        sites = collections.Counter()
+        owners = collections.defaultdict(set)
+        complete = allowed = 0
+        for pair in pairs:
+            errors = set()
+            for version in ('old', 'new'):
+                prefix = Path(record[side]) / (pair['index']+'-'+version)
+                with opened(Path(str(prefix)+'-effects.json')) as stream:
+                    effect = json.load(stream)
+                errors.update(effect['unresolved'])
+                with opened(Path(str(prefix)+'-memory.json')) as stream:
+                    diagnostics = json.load(stream)
+                for access in diagnostics:
+                    key = ('root:' if access['function'] == pair['function'] else 'callee:')+access['base_kind']
+                    sites[key] += 1
+                    owners[key].add((pair['commit'], pair['function']))
+            for error in errors:
+                failures[error].add((pair['commit'], pair['function']))
+            with opened(Path(record[side]) / (pair['index']+'-comparison.json')) as stream:
+                comparison = json.load(stream)
+            complete += comparison['self_allowed']['old'] and comparison['self_allowed']['new']
+            allowed += comparison['tool']['allowed']
+        rows.extend(dict(kind='effects_class_'+side, item=error, count=len(affected),
+                         detail='affected_fixes='+str(len({commit for commit, function in affected})))
+                    for error, affected in sorted(failures.items(), key=lambda item: (-len(item[1]), item[0])))
+        rows.extend(dict(kind='memory_base_'+side, item=key, count=count,
+                         detail='affected_pairs='+str(len(owners[key]))+'; affected_fixes='+
+                                str(len({commit for commit, function in owners[key]}))+
+                                '; access observations across both source versions, not unique image instructions')
+                    for key, count in sorted(sites.items(), key=lambda item: (-item[1], item[0])))
+        rows.extend(dict(kind='memory_classification_summary', item=side+':'+name, count=count)
+                    for name, count in [('pairs', len(pairs)), ('complete_pairs', complete), ('allowed_pairs', allowed)])
     return rows
 
 
@@ -427,6 +483,8 @@ def main():
         rows.extend(record_storage_migration(record))
     if config.get('change_study'):
         rows.extend(change_study_effects(config['change_study']))
+    if config.get('memory_classification'):
+        rows.extend(memory_classification(config['memory_classification']))
     if config.get('array_inventory'):
         record = config['array_inventory']
         inventories = []

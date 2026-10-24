@@ -258,8 +258,9 @@ void entry(struct state *p,unsigned long n) {
  for(unsigned long i=0;i<n;++i) { p->value=1; p=p->next; }
 }'''
     pointer_report = source('pointer-loop-unknown', pointer_loop, promote=True)
-    assert not pointer_report['complete'] and 'unresolved_shared_memory_base' in pointer_report['unresolved']
-    check('pointer-loop-stays-unknown', pointer_report, False, original=pointer_report)
+    assert pointer_report['complete'] and pointer_report.get('source_pointer_storage')
+    # Source effects alone prove neither loop termination nor pointer lifetime.
+    check('pointer-loop-source-only', pointer_report, True, original=pointer_report)
     guard_code = '''struct state {unsigned long value, other;};
 int entry(struct state *p,struct state *q,unsigned long x) {
  p->value=x&7; p->other=3; return 0;

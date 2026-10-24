@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
-from tools.componentizer.effects.report import without_read_identities
+from tools.componentizer.effects.report import without_read_identities, without_range_proofs
 
 SOURCE = '''struct leaf {unsigned long value, other;};
 struct holder {struct leaf *next, *other;};
@@ -70,7 +70,7 @@ def main():
         'outside-pointee': (SOURCE.replace('s->next->value=n', '((unsigned long *)s->next)[2]=n'), False, False),
         'partial-pointer': (SOURCE.replace('s->next->value=n', '((struct leaf *)(unsigned long)*(unsigned char *)&s->next)->value=n'), False, False),
         'scalar-pointer': (SOURCE.replace('struct leaf *next, *other', 'unsigned long *next, *other')
-                           .replace('s->next->value=n', '*s->next=n'), False, False),
+                           .replace('s->next->value=n', '*s->next=n'), False, True),
         'fragmented-global': (SOURCE.replace('int entry(', 'struct holder root;\nint entry(')
                               .replace('s->next->', 'root.next->'), False, False),
     }
@@ -121,7 +121,7 @@ def main():
             reports[side] = json.loads(path.read_text())
         before, current = reports['before'], reports['after']
         assert current['complete'] == complete, (name, current['unresolved'])
-        assert without_read_identities(before['definitions']) == without_read_identities(current['definitions']), (name, 'existing effects changed')
+        assert without_range_proofs(without_read_identities(before['definitions'])) == without_range_proofs(without_read_identities(current['definitions'])), (name, 'existing effects changed')
         if original is None:
             original = current
         baseline = current if name in independent else original
@@ -132,7 +132,7 @@ def main():
         assert result['allowed'] == host['allowed'] == expected, (name, result, host)
         assert own['allowed'] == self_host['allowed'] == complete, (name, own, self_host)
         if complete:
-            assert ('loaded_record_storage' in current or 'record_choice_storage' in current) and not before['complete'], name
+            assert any(key in current for key in ('loaded_record_storage', 'record_choice_storage', 'source_pointer_storage')) and not before['complete'], name
             assert set(before['unresolved']) == {'unresolved_shared_memory_base'}, (name, before['unresolved'])
         if name in ('pointee-field-name', 'pointee-field-type'):
             assert original['definitions'] == current['definitions'], name
