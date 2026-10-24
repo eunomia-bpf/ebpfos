@@ -326,8 +326,28 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
   }
  }
  if(!packetAddressSlots(provider,to,pointers))return nullptr;
- for(unsigned i=0;i<to.registers.size();++i)
-  if(provider.getFunctionType()->getParamType(i)->isPointerTy()!=pointers[to.registers[i]])return nullptr;
+ // Independently compiling a definition may erase a genuinely unobserved
+ // pointer input to a scalar word. Preserve every source/transport proof, and
+ // pass zero in that register instead of encoding the caller's pointer. The
+ // actual body and the compiler's physical debug type must both witness the
+ // erasure; declaration attributes alone do not show an unused argument.
+ SmallVector<bool,8> unused(count,false);
+ auto physical=provider.getSubprogram()->getType()->getTypeArray();
+ for(unsigned i=0;i<to.registers.size();++i){
+  auto *type=provider.getFunctionType()->getParamType(i);
+  unsigned index=to.registers[i];
+  if(type->isPointerTy()==pointers[index])continue;
+  if(!pointers[index] || !type->isIntegerTy(64) || provider.isDeclaration() ||
+     provider.getSection()==".ksyms" ||
+     !Triple(old.getParent()->getTargetTriple()).isBPF() ||
+     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+     physical.size()!=provider.arg_size()+1)return nullptr;
+  auto *erased=dyn_cast_or_null<DIBasicType>(physical[i+1]);
+  if(!erased || erased->getName()!="__ebpfos_unused_argument" ||
+     erased->getSizeInBits()!=64 || erased->getEncoding()!=dwarf::DW_ATE_unsigned)return nullptr;
+  for(auto *user:provider.getArg(i)->users())if(!isa<DbgInfoIntrinsic>(user))return nullptr;
+  unused[index]=true;
+ }
  SmallVector<PacketSlot,8> before(count),after(count);
  if(!packetSlots(old,from,before) || !packetSlots(provider,to,after))return nullptr;
  for(unsigned i=0;i<count;++i)
@@ -353,7 +373,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
   }
   for(unsigned i=0;i<count;++i){
    auto *value=proof.words[i];if(!value)return nullptr;
-   if(pointers[i] && !value->getType()->isPointerTy()){
+   if(pointers[i] && !unused[i] && !value->getType()->isPointerTy()){
     auto *bits=dyn_cast<PtrToIntOperator>(value);
     if(!bits || bits->getPointerOperand()->getType()->getPointerAddressSpace())return nullptr;
     proof.words[i]=bits->getPointerOperand();
@@ -376,6 +396,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
  for(auto &proof:proofs){
   auto *call=proof.call;IRBuilder<> builder(call);
   auto scalar=[&](unsigned index,Type *type)->Value *{
+   if(unused[index])return ConstantInt::get(type,0);
    Value *value=proof.words[index];
    if(value->getType()->isPointerTy())value=builder.CreatePtrToInt(value,builder.getInt64Ty());
    // First recover the old source slot's low bits, then initialize the whole

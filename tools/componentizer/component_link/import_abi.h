@@ -439,6 +439,22 @@ inline Function *adapt(Function &declaration,Function &provider) {
     declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF()))return nullptr;
+ // No pointee layout is needed to restore an erased callback input when
+ // the actual definition observes none of its arguments. Require identical
+ // retained source graphs (including any opaque declarations), and let the
+ // existing restoration check the physical erasure markers and register ABI.
+ // This gives no memory contract to an observed or native input.
+ if(!complete){
+  bool unobserved=true;
+  for(auto &argument:provider.args())for(auto *user:argument.users())
+   if(!isa<DbgInfoIntrinsic>(user))unobserved=false;
+  std::set<std::pair<DIType *,DIType *>> opaque;
+  if(unobserved && component_link::sameSourceType(logicalSignature(declaration),
+      logicalSignature(provider),opaque,false,true)){
+   normalizeArgumentExtensions(declaration,provider,false,true);
+   if(restoreUnusedPointerDefinition(declaration,provider))return &declaration;
+  }
+ }
  if(complete)
   if(auto *result=bindPacketResult(declaration,provider))return result;
  if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))

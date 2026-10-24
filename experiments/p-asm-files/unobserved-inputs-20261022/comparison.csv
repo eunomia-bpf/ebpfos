@@ -1,0 +1,138 @@
+kind,function,before,after,detail,evidence
+whole_image,closure_complete,3227,3227,,measurement-summary.json
+baseline_refresh,closure_complete,3227,3227,,
+whole_image,named,3389,3389,,measurement-summary.json
+baseline_refresh,named,3389,3389,,
+whole_image,compiled_units,15341,15341,"20,965 original image functions",
+paired_root,ZSTD_decompressBound,component unit ABI mismatch: ZSTD_findFrameSizeInfo,component unit ABI mismatch: ZSTD_findFrameSizeInfo,,after/verdicts.json
+paired_root,ZSTD_decompressionMargin,component unit ABI mismatch: ZSTD_findFrameSizeInfo,component unit ABI mismatch: ZSTD_findFrameSizeInfo,,after/verdicts.json
+paired_root,ZSTD_findDecompressedSize,component unit ABI mismatch: ZSTD_findFrameSizeInfo,component unit ABI mismatch: ZSTD_findFrameSizeInfo,,after/verdicts.json
+paired_root,ZSTD_findFrameCompressedSize,component unit ABI mismatch: ZSTD_findFrameSizeInfo,component unit ABI mismatch: ZSTD_findFrameSizeInfo,,after/verdicts.json
+paired_root,acpi_is_pnp_device,component unit ABI mismatch: acpi_pnp_match,component unit ABI mismatch: acpi_pnp_match,,after/verdicts.json
+paired_root,acpi_pnp_init,component unit ABI mismatch: acpi_pnp_match,component unit ABI mismatch: acpi_pnp_match,,after/verdicts.json
+paired_root,acpi_ut_get_expected_return_types,component unit ABI mismatch: strlen,component unit ABI mismatch: strlen,,after/verdicts.json
+paired_root,alloc_groups_to_nodes,component unit ABI mismatch: ncpus_cmp_func,component unit ABI mismatch: ncpus_cmp_func,,after/verdicts.json
+paired_root,bad_inode_permission,admitted,admitted,,after/verdicts.json
+paired_root,bpf_iter_bits_next,component unit ABI mismatch: _find_next_bit,component unit ABI mismatch: _find_next_bit,,after/verdicts.json
+paired_root,ebpfos_kprog_component_filter,component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,,after/verdicts.json
+paired_root,filter_build_regex,component unit ABI mismatch: regex_match_end,component unit ABI mismatch: regex_match_end,,after/verdicts.json
+paired_root,is_bad_inode,component unit ABI mismatch: bad_inode_permission,component unit ABI mismatch: bad_inode_rename2,,after/verdicts.json
+paired_root,set_sched_topology,component unit ABI mismatch: tl_pkg_mask,component unit ABI mismatch: tl_pkg_mask,,after/verdicts.json
+paired_root,xattr_resolve_name,component unit ABI mismatch: bad_inode_permission,component unit ABI mismatch: bad_inode_rename2,,after/verdicts.json
+paired_root,xattr_supports_user_prefix,component unit ABI mismatch: bad_inode_permission,component unit ABI mismatch: bad_inode_rename2,,after/verdicts.json
+paired_root,zstd_find_frame_compressed_size,component unit ABI mismatch: ZSTD_findFrameSizeInfo,component unit ABI mismatch: ZSTD_findFrameSizeInfo,,after/verdicts.json
+paired_relinks,,,17,,
+advanced_entry_refusal,,,3,Still blocked by the next callback packet ABI,
+fresh_kvm_loads,before,,1,,
+fresh_kvm_loads,after,,0,,
+packet_census,provider_rows,,416,,census.tsv
+packet_census,provider_units,,314,,census.tsv
+packet_census,provider_functions,,314,,census.tsv
+packet_census,candidate_rows,,323,,census.tsv
+packet_census,candidate_units,,169,,census.tsv
+packet_census,candidate_functions,,168,,census.tsv
+packet_census,bound_rows,,4,,census.tsv
+packet_census,bound_units,,4,,census.tsv
+packet_census,bound_functions,,2,,census.tsv
+packet_census,compiled_bank_units,,15341,,
+source_unit_join,ftrace_free_mem,,43,provider_unit=6962,census.tsv
+source_unit_join,ftrace_free_mem,,6964,provider_unit=6962,census.tsv
+source_unit_join,acpi_remove_fixed_event_handler,,16538,provider_unit=16574,census.tsv
+source_unit_join,acpi_remove_fixed_event_handler,,17192,provider_unit=16574,census.tsv
+compiler_control,32-0-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-0-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-0-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-0-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-1-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-1-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-1-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-1-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-2-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-2-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-2-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-2-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-3-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-3-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,32-3-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,32-3-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-0-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-0-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-0-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-0-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-1-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-1-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-1-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-1-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-2-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-2-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-2-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-2-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-3-2-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-3-2,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,64-3-3-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,64-3-3,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,observed-integer,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,compared,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,forwarded,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,missing-erasure-witness,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,wrong-erasure-width,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,wrong-erasure-encoding,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,source-conflict,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,source-missing,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,native-provider,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,host-boundary,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,address-escape,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,musttail,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,special-register,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,effectful-unused-producer,,True,repacked_packet_import provider calls=1,verified-controls/summary.json
+compiler_control,packet-capture,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,still-observed-pointer-bits,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-callback-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-callback,,True,restored_callback_import provider arguments=2,verified-controls/summary.json
+compiler_control,opaque-narrow-before,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-narrow-input,,True,"compiled_argument_extensions provider attributes=1
+restored_callback_import provider arguments=2
+global_argument_extension root 2 16",verified-controls/summary.json
+compiler_control,opaque-observed-scalar,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-observed-erasure,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-wrong-marker,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-distinct-declaration,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-missing-source,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-source-conflict,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+compiler_control,opaque-native,,False,component unit ABI mismatch: provider,verified-controls/summary.json
+host_diagnostic,function_comparisons,,19456,Host only; no KVM credit,
+fixture_load_or_binding,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""fixture_binding_refusal"": true, ""function"": ""ioperm_get"", ""input"": ""zero_unused_pointer"", ""mode"": ""canonical"", ""raw_execution_folder"": ""zero-graph-ioperm-canonical""}",zero-graph-ioperm-canonical
+fixture_load_or_binding,ioperm_get,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ioperm_get"", ""input"": ""zero_unused_pointer"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 18776, ""raw_execution_folder"": ""zero-graph-ioperm-canonical"", ""rc"": 0}",zero-graph-ioperm-canonical
+fixture_load_or_binding,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""fixture_binding_refusal"": true, ""function"": ""ioperm_get"", ""input"": ""zero_unused_pointer"", ""mode"": ""l1"", ""raw_execution_folder"": ""zero-graph-ioperm-l1""}",zero-graph-ioperm-l1
+native_bpf_comparison,ioperm_get,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""ioperm_get"", ""input"": ""zero_unused_pointer"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 18776, ""raw_execution_folder"": ""zero-graph-ioperm-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",zero-graph-ioperm-l1
+fixture_load_or_binding,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""fixture_binding_refusal"": true, ""function"": ""ioperm_get"", ""input"": ""nonnull_unused_pointer"", ""mode"": ""canonical"", ""raw_execution_folder"": ""graph-ioperm-canonical""}",graph-ioperm-canonical
+fixture_load_or_binding,ioperm_get,,0,"{""arm"": ""after"", ""cases"": 0, ""function"": ""ioperm_get"", ""input"": ""nonnull_unused_pointer"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 18840, ""raw_execution_folder"": ""graph-ioperm-canonical"", ""rc"": 0}",graph-ioperm-canonical
+fixture_load_or_binding,ioperm_get,,0,"{""arm"": ""before"", ""cases"": 0, ""fixture_binding_refusal"": true, ""function"": ""ioperm_get"", ""input"": ""nonnull_unused_pointer"", ""mode"": ""l1"", ""raw_execution_folder"": ""graph-ioperm-l1""}",graph-ioperm-l1
+native_bpf_comparison,ioperm_get,,4096,"{""arm"": ""after"", ""cases"": 4096, ""function"": ""ioperm_get"", ""input"": ""nonnull_unused_pointer"", ""internal_pointer_slots_normalized"": true, ""matching_execution_image_source_build"": false, ""mode"": ""l1"", ""object_bytes"": 18840, ""raw_execution_folder"": ""graph-ioperm-l1"", ""rc"": 0, ""return_and_all_bytes_equal"": true}",graph-ioperm-l1
+installed_compiler,ioperm_zero_unused,,True,"{""after_original_abi_bound"": true, ""before_original_abi_refused"": true, ""fixture"": ""ioperm_zero_unused"", ""function"": ""ioperm_get"", ""linked_bitcode_identical"": true}",installed-integration.json
+installed_compiler,ioperm_get,,True,"{""after_original_abi_bound"": true, ""before_original_abi_refused"": true, ""fixture"": ""ioperm_get"", ""function"": ""ioperm_get"", ""linked_bitcode_identical"": true}",installed-integration.json
+installed_compiler,opaque-callback,,True,"{""fixture"": ""opaque-callback"", ""function"": ""provider"", ""linked_bitcode_identical"": true}",installed-integration.json
+closed_source_frontier,R invalid mem access 'scalar',,155,,
+closed_source_frontier,"R type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,144,,
+closed_source_frontier,no recorded diagnostic (unknown),,136,,
+closed_source_frontier,infinite loop detected at insn N,,109,,
+closed_source_frontier,"R pointer arithmetic on mem_or_null prohibited, null-check it first",,69,,
+closed_source_frontier,The sequence of N jumps is too complex.,,65,,
+closed_source_frontier,R invalid mem access 'trusted_ptr_or_null_',,63,,
+closed_source_frontier,R invalid mem access 'mem_or_null',,55,,
+closed_source_frontier,arg#N reference type('UNKNOWN ') size cannot be determined: -N,,45,,
+closed_source_frontier,no recorded diagnostic (verifier_failure),,44,,
+closed_source_frontier,arg#N has unsupported set of tags,,44,,
+closed_source_frontier,R type=scalar expected=fp,,29,,
+closed_source_frontier,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,24,,
+closed_source_frontier,"R type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",,20,,
+closed_source_frontier,math between map_value pointer and register with unbounded min value is not allowed,,18,,
+closed_source_frontier,"invalid access to memory, mem_size=N off=N size=N",,18,,
+closed_source_frontier,At subprogram exit the register R is not a scalar value (map_value),,17,,
+closed_source_frontier,"R pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",,15,,
+closed_source_frontier,misaligned access off (0x0; 0xffffffffffffffff)+N size N,,12,,
+closed_source_frontier,libbpf: extern (func ksym) '__ebpfos_checked_destructive_status_p10784': not found in kernel or module BTFs,,12,,
+open_problem,bad_inode_rename2,,3,Function values and indirect calls need the same compiled packet ABI; no per-function replacement,
+coverage_kernel,Linux 7.1.8 #10,,,"Canonical image; legacy MAX_SUBPROGS=2048, upstream=256; upstream-stock admission remains open",
+execution_kernel,Linux 7.1.8 #6,,,Compiled BPF execution; native Linux #10 runs separately,graph-ioperm-l1/serial.log
+git_publication,,,blocked,Existing empty .git/index.lock; no lock removed; one commit/push queued for this verified step,
