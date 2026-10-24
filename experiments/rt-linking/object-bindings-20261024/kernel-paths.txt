@@ -1,0 +1,8 @@
+include/linux/sched.h
+include/linux/ebpfos_file_view.h
+kernel/ebpfos/task_views.c
+kernel/ebpfos/Makefile
+kernel/ebpfos/function_views.h
+kernel/ebpfos/function_views.c
+kernel/ebpfos/file_views.c
+drivers/char/mem.c

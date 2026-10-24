@@ -1,0 +1,23 @@
+run,metric,value,scope
+diagnostic,client_exit,0,KVM; native changed-source bodies; no BPF version admission
+diagnostic,co_running_groups,2,Different process groups and read_iter results
+diagnostic,co_running_overlap_ns,10462629,Observed execution spans overlap
+diagnostic,private_operation_calls,32130,32000 streaming;128 lifecycle;2 worker
+diagnostic,worker_results_bytes,512;1024,Selection cleared; existing object retains version; worker mm is null
+diagnostic,global_change_observers,3,Two bound groups plus unbound coordinator read 0x5a; private read_iter unchanged
+diagnostic,mismatches,0,Includes inherited descriptor and selection-change controls
+positive,client_exit,0,KVM; native changed-source bodies; no BPF version admission
+positive,co_running_groups,2,Different process groups and read_iter results
+positive,co_running_overlap_ns,10990160,Observed execution spans overlap
+positive,private_operation_calls,32130,32000 streaming;128 lifecycle;2 worker
+positive,worker_results_bytes,512;1024,Selection cleared; existing object retains version; worker mm is null
+positive,global_change_observers,3,Two bound groups plus unbound coordinator read 0x5a; private read_iter unchanged
+positive,mismatches,0,Includes inherited descriptor and selection-change controls
+memory,changed_native_text_bytes,80,Two image-resident bodies; no cloned original callee
+memory,shared_direct_callee_text_bytes,1865,Measured ELF size of iov_iter_zero; shared global entry
+memory,avoided_extra_callee_copy_bytes,3730,Derived lower bound versus one private copy of this direct callee per version; not an executed clone or RSS comparison
+memory,per_view_requested_bytes,40,One changed-function binding; allocator rounding excluded
+memory,per_bound_file_requested_bytes,288,Copied operations and two references; code shared
+memory,two_view_two_file_requested_bytes,656,Excludes task pointer; native text already resident; not net physical memory saving
+acceptance,source_compatibility_enforced,0,Native ABI checked; shared effects not yet checked against co-running versions
+acceptance,upstream_fix_or_per_call_cost_claim,0,Artificial read behavior change; serial diagnostic and buffer checks are not a dispatch-cost benchmark
