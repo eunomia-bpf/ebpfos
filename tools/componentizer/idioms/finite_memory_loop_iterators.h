@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "periodic_read_loops.h"
+#include "loop_backedge_exit.h"
 #include "source_call_field_writes.h"
 #include "../native_import_names.h"
 #include "affine_read_loop_states.h"
@@ -169,7 +170,7 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
 struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators> {
   static bool lower(llvm::Function &source,llvm::Loop &loop,unsigned bits,
                     llvm::DominatorTree &dominance,llvm::LoopInfo &loops,
-                    unsigned digitBits=23) {
+                    unsigned digitBits=23,const LoopBackedgeExit *originalExit=nullptr) {
     using namespace llvm;
     // An implementation/stack selection limit, never a source work limit.
     if (!digitBits || digitBits>23 || bits>24*digitBits)return false;
@@ -180,14 +181,12 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
          (!result->isPointerTy() || result->getPointerAddressSpace())))return false;
     BasicBlock *preheader=loop.getLoopPreheader(),*latch=loop.getLoopLatch(),*header=loop.getHeader();
     if (!latch || (!preheader && !loop.getLoopPredecessor()))return false;
-    auto *edge=dyn_cast<BranchInst>(latch->getTerminator());
-    if (!edge || !edge->isConditional() ||
-        edge->getSuccessor(0)!=header && edge->getSuccessor(1)!=header)return false;
-    BasicBlock *sourceExit=edge->getSuccessor(edge->getSuccessor(0)==header ? 1 : 0);
-    if (loop.contains(sourceExit))return false;
-    SmallVector<std::pair<PHINode *,Value *>,4> exhaustedValues;
-    for (PHINode &phi:sourceExit->phis())
-      exhaustedValues.emplace_back(&phi,phi.getIncomingValueForBlock(latch));
+    auto continuation=originalExit ? std::optional<LoopBackedgeExit>(*originalExit) :
+        loopBackedgeExit(loop,dominance);
+    if(!continuation)return false;
+    auto *edge=continuation->backedge;
+    BasicBlock *sourceExit=continuation->outside;
+    auto exhaustedValues=continuation->values;
     for (BasicBlock *block:loop.blocks())if (block->isEHPad() ||
         isa<InvokeInst>(block->getTerminator()) || isa<CallBrInst>(block->getTerminator()) ||
         isa<IndirectBrInst>(block->getTerminator()) || isa<UnreachableInst>(block->getTerminator()))return false;
@@ -289,7 +288,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
         for(auto [phi,value]:exhaustedValues)phi->addIncoming(value,exhausted);
       }
     }
-    for(unsigned successor=0;successor<2;++successor)
+    for(unsigned successor=0;successor<edge->getNumSuccessors();++successor)
       if(edge->getSuccessor(successor)==header)edge->setSuccessor(successor,advance.front());
     for(auto attribute:{Attribute::Memory,Attribute::NoSync,Attribute::NoFree,Attribute::WillReturn,Attribute::MustProgress})
       source.removeFnAttr(attribute);
@@ -300,9 +299,12 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
     auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+    struct PlannedLoop {
+      BasicBlock *header;unsigned bits;std::optional<LoopBackedgeExit> originalExit;
+    };
     struct Plan {
       Function *function;
-      SmallVector<std::pair<BasicBlock *,unsigned>,4> loops;
+      SmallVector<PlannedLoop,4> loops;
     };
     SmallVector<Plan,8> plans;
     for(Function &function:module) {
@@ -317,30 +319,29 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
         // Keep the established single-loop periodic representation exact.
         // In a multi-loop function, plan all unbounded source loops before
         // iterator calls change the function's memory attributes.
-        if(sourceLoops.size()==1 && periodicReadLoopBound(*loop))continue;
+        auto continuation=loopBackedgeExit(*loop,functions.getResult<DominatorTreeAnalysis>(function));
+        if(!continuation)continue;
+        if(sourceLoops.size()==1 && continuation->backedge->isConditional() &&
+            periodicReadLoopBound(*loop))continue;
         auto bits=finiteMemoryLoopStateBits(*loop);
-        auto *latch=loop->getLoopLatch();
-        auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
-        if(!bits || !edge || !edge->isConditional() ||
-            edge->getSuccessor(0)!=loop->getHeader() && edge->getSuccessor(1)!=loop->getHeader()) {
-          continue;
-        }
-        if(loop->contains(edge->getSuccessor(edge->getSuccessor(0)==loop->getHeader() ? 1 : 0))) {
-          continue;
-        }
+        if(!bits)continue;
         if(*bits>24*23 || digits>24-(*bits+22)/23)continue;
         digits+=(*bits+22)/23;
-        plan.loops.emplace_back(loop->getHeader(),*bits);
+        // Preserve the original exit before child iterator cleanup rewrites
+        // it. The latch has already left and destroyed those child frames.
+        plan.loops.push_back({loop->getHeader(),*bits,continuation->backedge->isUnconditional() ?
+            continuation : std::nullopt});
       }
       if(!plan.loops.empty())plans.push_back(std::move(plan));
     }
     bool changed=false;
-    for(auto &plan:plans)for(auto [header,bits]:llvm::reverse(plan.loops)) {
+    for(auto &plan:plans)for(auto &selected:llvm::reverse(plan.loops)) {
       auto &loops=functions.getResult<LoopAnalysis>(*plan.function);
-      Loop *loop=loops.getLoopFor(header);
-      if(!loop || loop->getHeader()!=header)continue;
-      changed|=lower(*plan.function,*loop,bits,
-          functions.getResult<DominatorTreeAnalysis>(*plan.function),loops);
+      Loop *loop=loops.getLoopFor(selected.header);
+      if(!loop || loop->getHeader()!=selected.header)continue;
+      changed|=lower(*plan.function,*loop,selected.bits,
+          functions.getResult<DominatorTreeAnalysis>(*plan.function),loops,23,
+          selected.originalExit ? &*selected.originalExit : nullptr);
       functions.invalidate(*plan.function,PreservedAnalyses::none());
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
@@ -373,11 +374,7 @@ struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
                 callee->getSection()==".ksyms" &&
                 nativeEssentialName(callee->getName())=="bpf_iter_num_next")represented=true;
         if(represented)continue;
-        auto *latch=loop->getLoopLatch();
-        auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
-        if(!edge || !edge->isConditional() ||
-            (edge->getSuccessor(0)!=loop->getHeader() &&
-             edge->getSuccessor(1)!=loop->getHeader()))continue;
+        if(!loopBackedgeExit(*loop,functions.getResult<DominatorTreeAnalysis>(function)))continue;
         auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
         if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
             maximum->getAPInt().ult(8192))continue;
