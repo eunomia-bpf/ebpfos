@@ -1,0 +1,21 @@
+{
+  "raw": "results/rt-shared-effects-20261024-01",
+  "reference": "results/rt-source-protocols-20261024-01",
+  "suites": [
+    {
+      "name": "shared_storage",
+      "actual": "shared/controls.csv",
+      "reference": "shared-final/controls.csv"
+    },
+    {
+      "name": "complete_source",
+      "actual": "complete/results.csv",
+      "reference": "strict-final/results.csv"
+    },
+    {
+      "name": "linux_primitives",
+      "actual": "linux/controls.csv",
+      "reference": "source-readback/controls.csv"
+    }
+  ]
+}

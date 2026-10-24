@@ -64,7 +64,7 @@ def main():
         return result
 
     reader = work/'source-effects'
-    command('build', ['sh', ROOT/'tools/componentizer/link_compat/build.sh', reader])
+    command('build', ['sh', ROOT/'tools/componentizer/effects/build.sh', reader])
     command('clang-identity', ['clang-18', '--version'])
     command('llvm-identity', ['llvm-config-18', '--version'])
     cases = {

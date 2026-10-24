@@ -25,7 +25,7 @@ def main():
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.
     reader=work/'source-effects'
-    run('source-reader-build',['sh',ROOT/'tools/componentizer/link_compat/build.sh',reader])
+    run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
     contracts={};derived={};session=[]
     for line in args.session.read_text().splitlines():
         if not line.strip():continue

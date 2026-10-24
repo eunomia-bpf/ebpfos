@@ -17,7 +17,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();w=a.work.resolve();r=a.out.resolve();w.mkdir(parents=True,exist_ok=True);r.mkdir(parents=True,exist_ok=True);records=[]
  def run(label,argv):
   q=subprocess.run(list(map(str,argv)),capture_output=True,text=True);records.append(dict(label=label,argv=list(map(str,argv)),rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(r/'commands.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()));q.check_returncode()
- reader=w/'source-effects';run('build',['sh',ROOT/'tools/componentizer/link_compat/build.sh',reader])
+ reader=w/'source-effects';run('build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
  cases={
  'baseline':(SOURCE,True),
  'entry-return':(SOURCE.replace('return 1;', 'return 9;'),True),

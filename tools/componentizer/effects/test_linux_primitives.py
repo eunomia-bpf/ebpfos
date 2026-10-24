@@ -25,7 +25,7 @@ def main():
  w=a.work.resolve();r=a.out.resolve();w.mkdir(parents=True,exist_ok=True);r.mkdir(parents=True,exist_ok=True);kernel=a.kernel_work.resolve();records=[]
  def run(label,argv,cwd=ROOT):
   argv=list(map(str,argv));q=subprocess.run(argv,cwd=cwd,capture_output=True,text=True);records.append(dict(label=label,argv=argv,cwd=str(cwd),rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(r/'commands.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()));q.check_returncode()
- reader=w/'source-effects';run('reader-build',['sh',ROOT/'tools/componentizer/link_compat/build.sh',reader]);run('clang-identity',['clang-18','--version']);run('opt-identity',['opt-18','--version']);run('gcc-identity',['gcc','--version'])
+ reader=w/'source-effects';run('reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader]);run('clang-identity',['clang-18','--version']);run('opt-identity',['opt-18','--version']);run('gcc-identity',['gcc','--version'])
  command=json.loads(a.source_command.read_text());(w/'kernel-source-command.json').write_text(json.dumps(command))
  cases={
  'baseline':('null_lseek',BODY,True,True),
@@ -83,7 +83,7 @@ def main():
   path=w/(label+'.c');path.write_text(code);run(label+'-compile',['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',w/(label+'.bc')]);run(label,[reader,'--input',w/(label+'.bc'),'--function','entry','--shared-state','--linux-primitives','--output',w/(label+'.json')]);report=json.loads((w/(label+'.json')).read_text());assert not report['complete'] and any(x.startswith('invalid_linux_primitive_signature:') for x in report['unresolved']);rows.append(dict(case=label,complete=0,allowed=0,primitive_events=0,reason='invalid_linux_primitive_signature'))
   for suffix in ['c','bc','json']:(r/(label+'.'+suffix+'.gz')).write_bytes(gzip.compress((w/(label+'.'+suffix)).read_bytes()))
  (w/'manifest.json').write_text(json.dumps(manifest));(r/'manifest.json.gz').write_bytes(gzip.compress((w/'manifest.json').read_bytes()))
- (r/'reader-source.cpp.gz').write_bytes(gzip.compress((ROOT/'tools/componentizer/link_compat/source_effects.cpp').read_bytes()));(r/'controls.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
+ (r/'reader-source.cpp.gz').write_bytes(gzip.compress((ROOT/'tools/componentizer/effects/source_effects.cpp').read_bytes()));(r/'controls.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
  with (r/'controls.csv').open('w') as f:
   writer=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n');writer.writeheader();writer.writerows(rows)
  print('Source protocol controls passed:',len(rows),flush=True)
