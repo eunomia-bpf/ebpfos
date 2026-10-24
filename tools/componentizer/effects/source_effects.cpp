@@ -45,6 +45,7 @@ static cl::opt<bool> RecordChoices("record-choices", cl::desc("List source-typed
 static cl::opt<bool> LoadedRecords("loaded-records", cl::desc("List source-typed record pointer loads for focused effect queries"));
 static cl::opt<std::string> MemoryDiagnostics("memory-diagnostics", cl::desc("Write unresolved source memory accesses as diagnostic JSON"));
 static cl::opt<std::string> AssemblyDiagnostics("assembly-diagnostics", cl::desc("Write source inline assembly sites as diagnostic JSON"));
+static cl::opt<std::string> AddressDiagnostics("address-diagnostics", cl::desc("Write source pointer/integer conversions as diagnostic JSON"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -252,6 +253,8 @@ struct Reader {
   std::map<std::string, json::Object> globalStorage;
   json::Array missingMemory;
   json::Array assemblySites;
+  json::Array addressSites;
+  std::set<std::pair<const Function *, const Value *>> seenAddresses;
   const Instruction *memorySite = nullptr;
   SmallPtrSet<const Value *, 32> invalidSourceAddresses;
   std::map<std::pair<std::string, unsigned>, std::optional<ebpfos::AssemblyMemoryEffects>> assemblyCache;
@@ -397,12 +400,42 @@ struct Reader {
     return overlaps == 1 ? result : nullptr;
   }
 
+  // A declaration cannot supply storage for an integer-derived address,
+  // including one forwarded through pointer choices or a direct helper.
+  bool erasedAddress(const Value *pointer, SmallPtrSetImpl<const Value *> &seen) {
+    if (!seen.insert(pointer).second) return false;
+    if (auto *op = dyn_cast<Operator>(pointer)) {
+      if (op->getOpcode() == Instruction::IntToPtr || op->getOpcode() == Instruction::AddrSpaceCast) return true;
+      if (op->getOpcode() == Instruction::BitCast) return erasedAddress(op->getOperand(0), seen);
+    }
+    if (auto *gep = dyn_cast<GEPOperator>(pointer)) return erasedAddress(gep->getPointerOperand(), seen);
+    if (auto *merge = dyn_cast<PHINode>(pointer)) {
+      for (const Value *arm : merge->incoming_values()) if (erasedAddress(arm, seen)) return true;
+    } else if (auto *choice = dyn_cast<SelectInst>(pointer))
+      return erasedAddress(choice->getTrueValue(), seen) || erasedAddress(choice->getFalseValue(), seen);
+    else if (auto *call = dyn_cast<CallBase>(pointer)) {
+      // Without a return-dependency proof, conservatively retain any erased
+      // pointer argument as well as conversions in the helper's return path.
+      for (const Value *argument : call->args())
+        if (argument->getType()->isPointerTy() && erasedAddress(argument, seen)) return true;
+      if (auto *target = call->getCalledFunction(); target && !target->isDeclaration())
+        for (const auto &block : *target)
+          if (auto *exit = dyn_cast<ReturnInst>(block.getTerminator()); exit && exit->getReturnValue())
+            if (erasedAddress(exit->getReturnValue(), seen)) return true;
+    }
+    return false;
+  }
+
   // Recover a declaration path through source arrays/records, loads and
   // direct call results. Indices remain symbolic in value(); no index range,
   // pointer lifetime or termination fact follows from a source element type.
   DIType *sourceAddress(const Value *pointer, SmallPtrSetImpl<const Value *> &active) {
     if (!pointer->getType()->isPointerTy() || pointer->getType()->getPointerAddressSpace() ||
         !active.insert(pointer).second) return nullptr;
+    SmallPtrSet<const Value *, 32> addressPath;
+    if (erasedAddress(pointer, addressPath)) {
+      invalidSourceAddresses.insert(pointer);active.erase(pointer);return nullptr;
+    }
     DIType *result = nullptr;
     bool mayDeclare = true;
     auto pointee = [](DIType *type) -> DIType * {
@@ -655,6 +688,10 @@ struct Reader {
   }
 
   void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false, int64_t displacement = 0) {
+    SmallPtrSet<const Value *, 32> addressPath;
+    if (erasedAddress(pointer, addressPath)) {
+      unresolvedMemory(pointer, pointer, bytes);return;
+    }
     if (!SharedState) return;
     int64_t offset = 0;
     const Value *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
@@ -954,8 +991,35 @@ struct Reader {
     if (auto *op = dyn_cast<Operator>(v)) {
       if (op->getOpcode() == Instruction::BitCast)
         return value(op->getOperand(0));
-      if (op->getOpcode() == Instruction::IntToPtr ||
-          op->getOpcode() == Instruction::AddrSpaceCast)
+      if (op->getOpcode() == Instruction::IntToPtr || op->getOpcode() == Instruction::PtrToInt) {
+        Type *source = op->getOperand(0)->getType(), *destination = op->getType();
+        Type *pointer = source->isPointerTy() ? source : destination;
+        if (!pointer->isPointerTy() || pointer->getPointerAddressSpace() ||
+            module.getDataLayout().isNonIntegralPointerType(pointer))
+          return unknown("erased_pointer_address");
+        // This is an exact value expression, not pointer provenance, a valid
+        // memory extent, a lifetime, or a range. Width changes stay explicit.
+        std::string text = std::string(Instruction::getOpcodeName(op->getOpcode())) + ":" +
+            irType(source) + "->" + irType(destination) + "(" + value(op->getOperand(0)) + ")";
+        if (!AddressDiagnostics.empty() && seenAddresses.emplace(memorySite ? memorySite->getFunction() : nullptr, v).second) {
+          std::string instruction;
+          raw_string_ostream out(instruction);v->print(out);
+          const Value *input = op->getOperand(0);
+          const auto *number = dyn_cast<ConstantInt>(input);
+          std::string category = source->isPointerTy() ? "pointer_to_integer" :
+              number ? (number->isNegative() ? "negative_integer_to_pointer" : "nonnegative_integer_to_pointer") :
+              "integer_expression_to_pointer";
+          addressSites.push_back(json::Object{{"function", memorySite ? memorySite->getFunction()->getName() : ""},
+              {"class", category}, {"instruction", instruction}, {"expression", text},
+              {"source_type", irType(source)}, {"destination_type", irType(destination)},
+              {"previous_expression", op->getOpcode() == Instruction::IntToPtr ? "unknown(erased_pointer_address)" :
+                  isa<ConstantExpr>(v) ? "unknown(unmodeled_constant_expression)" : ""}});
+        }
+        // Instruction ptrtoint was already represented by the ordinary
+        // scalar expression below. Preserve that existing contract spelling.
+        if (op->getOpcode() == Instruction::IntToPtr || isa<ConstantExpr>(v)) return text;
+      }
+      if (op->getOpcode() == Instruction::AddrSpaceCast)
         return unknown("erased_pointer_address");
     }
     if (isa<ConstantExpr>(v)) return unknown("unmodeled_constant_expression");
@@ -1555,6 +1619,11 @@ int main(int argc, char **argv) {
     raw_fd_ostream diagnostics(AssemblyDiagnostics, error);
     if (error) { errs() << error.message() << '\n';return 2; }
     diagnostics << json::Value(std::move(reader.assemblySites)) << '\n';
+  }
+  if (!AddressDiagnostics.empty()) {
+    raw_fd_ostream diagnostics(AddressDiagnostics, error);
+    if (error) { errs() << error.message() << '\n';return 2; }
+    diagnostics << json::Value(std::move(reader.addressSites)) << '\n';
   }
   return 0;
 }

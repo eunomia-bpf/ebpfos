@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
-from tools.componentizer.effects.report import without_read_identities, without_range_proofs
+from tools.componentizer.effects.report import without_read_identities, without_range_proofs, prior_address_expressions
 
 SOURCE = '''struct cell {unsigned long value, other; struct cell *next;};
 int entry(struct cell *left,struct cell *right,unsigned long n) {
@@ -102,10 +102,15 @@ def main():
         for side, reader in [('before', args.before_reader), ('after', args.reader)]:
             target = work / (side + '.json')
             run(name + '-' + side, [reader.resolve(), '--input', bitcode, '--function', 'entry',
-                                    '--shared-state', '--output', target])
+                                    '--shared-state', '--output', target,
+                                    *(['--address-diagnostics',work/'addresses.json'] if side=='after' else [])])
             reports[side] = json.loads(target.read_text())
         before, current = reports['before'], reports['after']
-        assert without_range_proofs(without_read_identities(before['definitions'])) == without_range_proofs(without_read_identities(current['definitions'])), (name, 'source graph changed')
+        # Integer pointer alternatives remain unresolved for memory; their
+        # exact value expression is now retained in the shared graph.
+        diagnostics = work/'addresses.json'
+        audited = prior_address_expressions(current['definitions'],json.loads(diagnostics.read_text()))
+        assert without_range_proofs(without_read_identities(before['definitions'])) == without_range_proofs(without_read_identities(audited)), (name, 'source graph changed beyond address conversions')
         assert not before['complete'] and current['complete'] == complete, (name, before['unresolved'], current['unresolved'])
         observed[name] = current
         original = observed[reference]

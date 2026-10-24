@@ -25,6 +25,30 @@ def without_range_proofs(value):
     return value
 
 
+def prior_address_expressions(value, conversions):
+    """Audit captured IR across readers; never normalize link admission.
+
+    Use the reader's exact diagnostic expressions, including nested operands,
+    to check pre-existing graph data outside newly represented conversions.
+    """
+    replacements = sorted(((part['expression'], part['previous_expression']) for part in conversions
+                           if part['previous_expression']), key=lambda pair: -len(pair[0]))
+    def walk(item):
+        if isinstance(item, str):
+            for current, prior in replacements:item = item.replace(current, prior)
+            return item
+        if isinstance(item, list):return [walk(part) for part in item]
+        if isinstance(item, dict):
+            result = {}
+            for key, part in item.items():
+                key, part = walk(key), walk(part)
+                assert key not in result or result[key] == part, 'different address layouts collapsed'
+                result[key] = part
+            return result
+        return item
+    return walk(value)
+
+
 def without_read_identities(value):
     """Audit the same captured IR across reader versions; never admit code.
 
@@ -269,6 +293,36 @@ def declaration_classification(record):
                      detail='original data/aliases/module assembly compared; all original function IR compared by LLVM')
                 for name,count in [('source_modules_compared',len(receipts)),
                                   ('original_definitions_compared',sum(len(row['functions']) for row in receipts))])
+    return rows
+
+
+def address_classification(record):
+    rows = memory_classification(dict(record, diagnostics=None))
+    with Path(record['pairs']).open() as stream:pairs = list(csv.DictReader(stream))
+    sites, owners = collections.Counter(), collections.defaultdict(set)
+    unchanged = newly_complete = 0
+    for pair in pairs:
+        for version in ('old', 'new'):
+            prefix = pair['index']+'-'+version
+            effects = []
+            for side in ('before', 'after'):
+                with opened(Path(record[side])/(prefix+'-effects.json')) as stream:effects.append(json.load(stream))
+            before, after = effects
+            with opened(Path(record['after'])/(prefix+'-addresses.json')) as stream:conversions = json.load(stream)
+            assert not before['complete'] or after['complete'], ('complete effects regressed',prefix)
+            newly_complete += int(after['complete'])-int(before['complete'])
+            if not conversions:
+                assert before == after, ('unrelated source effects changed',prefix)
+                unchanged += 1
+            for conversion in conversions:
+                key = ('root:' if conversion['function']==pair['function'] else 'callee:')+conversion['class']
+                sites[key] += 1;owners[key].add((pair['commit'],pair['function']))
+    rows.extend(dict(kind='address_conversions',item=key,count=count,
+                     detail='affected_pairs='+str(len(owners[key]))+'; affected_fixes='+str(len({commit for commit,function in owners[key]}))+
+                     '; observations across both source versions, not unique whole-image instructions')
+                for key,count in sorted(sites.items(),key=lambda item:(-item[1],item[0])))
+    rows.extend(dict(kind='address_migration',item=key,count=count) for key,count in [
+        ('identical_reports_without_conversions',unchanged),('newly_complete_versions',newly_complete)])
     return rows
 
 
@@ -567,6 +621,8 @@ def main():
         rows.extend(assembly_migration(config['assembly_classification']))
     if config.get('declaration_classification'):
         rows.extend(declaration_classification(config['declaration_classification']))
+    if config.get('address_classification'):
+        rows.extend(address_classification(config['address_classification']))
     if config.get('array_inventory'):
         record = config['array_inventory']
         inventories = []

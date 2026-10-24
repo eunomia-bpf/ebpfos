@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
-from tools.componentizer.effects.report import without_read_identities, without_range_proofs
+from tools.componentizer.effects.report import without_read_identities, without_range_proofs, prior_address_expressions
 
 SOURCE = '''struct leaf {unsigned long value, other;};
 struct holder {struct leaf *next, *other;};
@@ -117,11 +117,14 @@ def main():
         for side, reader in [('before', args.before_reader), ('after', args.reader)]:
             path = work / (side + '.json')
             run(name + '-' + side, [reader.resolve(), '--input', bitcode, '--function', 'entry',
-                                    '--shared-state', '--output', path])
+                                    '--shared-state', '--output', path,
+                                    *(['--address-diagnostics',work/'addresses.json'] if side=='after' else [])])
             reports[side] = json.loads(path.read_text())
         before, current = reports['before'], reports['after']
         assert current['complete'] == complete, (name, current['unresolved'])
-        assert without_range_proofs(without_read_identities(before['definitions'])) == without_range_proofs(without_read_identities(current['definitions'])), (name, 'existing effects changed')
+        diagnostics = work/'addresses.json'
+        audited = prior_address_expressions(current['definitions'],json.loads(diagnostics.read_text()))
+        assert without_range_proofs(without_read_identities(before['definitions'])) == without_range_proofs(without_read_identities(audited)), (name, 'existing effects changed beyond address conversions')
         if original is None:
             original = current
         baseline = current if name in independent else original

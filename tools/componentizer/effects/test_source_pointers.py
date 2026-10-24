@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
-from tools.componentizer.effects.report import without_range_proofs
+from tools.componentizer.effects.report import without_range_proofs, prior_address_expressions
 
 SOURCE = '''struct leaf {unsigned long value,other;};
 struct frame {struct leaf regs[4];};
@@ -104,11 +104,13 @@ def main():
         inputs[name]=path;pair={}
         for side,reader in [('before',args.before_reader),('after',args.reader)]:
             target=work/(side+'.json')
-            run(name+'-'+side,[reader.resolve(),'--input',path,'--function','entry','--shared-state','--output',target])
+            run(name+'-'+side,[reader.resolve(),'--input',path,'--function','entry','--shared-state','--output',target,
+                *(['--address-diagnostics',work/'addresses.json'] if side=='after' else [])])
             pair[side]=json.loads(target.read_text())
         before,current=pair['before'],pair['after']
         assert not before['complete'],(name,before['unresolved'])
-        assert without_range_proofs(before['definitions'])==without_range_proofs(current['definitions']),(name,'source graph changed')
+        audited = prior_address_expressions(current['definitions'],json.loads((work/'addresses.json').read_text()))
+        assert without_range_proofs(before['definitions'])==without_range_proofs(audited),(name,'source graph changed beyond address conversions')
         assert current['complete']==complete,(name,current['unresolved'])
         reports[name]=current;original=reports[family]
         verdict=compare(original,current)

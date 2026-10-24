@@ -53,7 +53,7 @@ def main():
         'other-pointer-return': (SOURCE.replace('return result;', 'return q;'), False, True),
         'other-pointer-store': (SOURCE.replace('s->next = result;', 's->next = q;'), False, True),
         'undefined-alternative': (SOURCE.replace('else result = q;', ''), False, False),
-        'erased-alternative': (SOURCE.replace('else result = q;', 'else result = (unsigned long *)index;'), False, False),
+        'erased-alternative': (SOURCE.replace('else result = q;', 'else result = (unsigned long *)index;'), False, True),
         'merged-memory': (SOURCE.replace('s->next = result;', '*result = index;'), False, True),
         'indexed-memory': (SOURCE.replace('s->next = result;', 'p[index] = index;'), False, True),
         'loaded-memory': (SOURCE.replace('s->next = result;', '*s->next = index;'), False, True),
