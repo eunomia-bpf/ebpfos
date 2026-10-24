@@ -1,0 +1,696 @@
+kind,run,arm,group,function,version,metric,value,low,high,detail
+fresh original C,,,,empty_dir_setattr,,verifier_processed_instructions,10,,,"real current Linux C, original verifier semantics and budget"
+fresh original C,,,,empty_dir_listxattr,,verifier_processed_instructions,10,,,"real current Linux C, original verifier semantics and budget"
+task lifetime,counted,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+control request sample,counted,,,,,resident_ns,6508872,,,"round=0; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+control request sample,counted,,,,,fresh_ns,126603468,,,"round=0; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+control request sample,counted,,,,,fresh_ns,147486594,,,"round=1; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+control request sample,counted,,,,,resident_ns,10593011,,,"round=1; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+runtime target load,counted,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,counted,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+control resources,counted,,,,,unused_cold_journals_released,0,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,counted,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+loading work,counted,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=20"
+loading work,counted,,,,,resident_target_loads_per_request,0,,,all four bindings change from resident candidate 1 to resident candidate 2; no preparation or new target exports
+executed kernel,counted,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,counted,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,counted,native,0,,1,checked_queries,4,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,counted,native,1,,2,checked_queries,4,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,counted,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,counted,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,counted,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,counted,compiled,0,,1,checked_queries,462,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,counted,compiled,1,,2,checked_queries,462,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+observed process version,counted,,0,__x64_sys_getgroups,1,calls,623,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,0,__x64_sys_personality,1,calls,623,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,0,__x64_sys_umask,1,calls,480,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,counted,,0,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,0,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed process version,counted,,1,__x64_sys_getgroups,2,calls,623,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,1,__x64_sys_personality,2,calls,623,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,counted,,1,__x64_sys_umask,2,calls,160,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,counted,,1,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,counted,,1,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+task lifetime,receipt,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+control request sample,receipt,,,,,resident_ns,6715320,,,"round=0; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+control request sample,receipt,,,,,fresh_ns,127542616,,,"round=0; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+control request sample,receipt,,,,,fresh_ns,128652012,,,"round=1; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+control request sample,receipt,,,,,resident_ns,10347098,,,"round=1; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers present; diagnostic only"
+runtime target load,receipt,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,receipt,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+control resources,receipt,,,,,unused_cold_journals_released,12,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,receipt,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+loading work,receipt,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=20"
+loading work,receipt,,,,,resident_target_loads_per_request,0,,,all four bindings change from resident candidate 1 to resident candidate 2; no preparation or new target exports
+executed kernel,receipt,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,receipt,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=82; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=83; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=82; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=83; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=82; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=83; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=82; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=83; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=82; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=83; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=82; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=83; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,receipt,native,0,,1,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,receipt,native,1,,2,checked_queries,4,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,receipt,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,receipt,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,receipt,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,receipt,compiled,0,,1,checked_queries,425,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,receipt,compiled,1,,2,checked_queries,425,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+observed process version,receipt,,0,__x64_sys_getgroups,1,calls,586,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,receipt,,0,__x64_sys_personality,1,calls,586,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,receipt,,0,__x64_sys_umask,1,calls,480,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,receipt,,0,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,0,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed process version,receipt,,1,__x64_sys_getgroups,2,calls,586,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,receipt,,1,__x64_sys_personality,2,calls,586,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,receipt,,1,__x64_sys_umask,2,calls,160,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,receipt,,1,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,receipt,,1,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+task lifetime,priced-b,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+control request sample,priced-b,,,,,fresh_ns,218025677,,,"round=0; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,12035733,,,"round=0; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6386150,,,"round=1; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104306800,,,"round=1; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104838791,,,"round=2; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10543700,,,"round=2; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6464862,,,"round=3; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,111035937,,,"round=3; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,118338067,,,"round=4; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11453240,,,"round=4; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6430730,,,"round=5; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,121783053,,,"round=5; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104560376,,,"round=6; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10931659,,,"round=6; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6712676,,,"round=7; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,106596840,,,"round=7; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,105794663,,,"round=8; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11552573,,,"round=8; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6396339,,,"round=9; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,105533557,,,"round=9; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,107286826,,,"round=10; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11356538,,,"round=10; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6704097,,,"round=11; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,108751828,,,"round=11; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,107424869,,,"round=12; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11102883,,,"round=12; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6614794,,,"round=13; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,108393599,,,"round=13; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,122610551,,,"round=14; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11054952,,,"round=14; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6444810,,,"round=15; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,119717337,,,"round=15; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,118616623,,,"round=16; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11531022,,,"round=16; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6245396,,,"round=17; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,110603758,,,"round=17; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,110538027,,,"round=18; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10230934,,,"round=18; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6413100,,,"round=19; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104905223,,,"round=19; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,105427015,,,"round=20; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10464559,,,"round=20; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6356239,,,"round=21; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,122577060,,,"round=21; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,106678342,,,"round=22; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10074180,,,"round=22; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6119654,,,"round=23; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104590596,,,"round=23; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,107024719,,,"round=24; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10376907,,,"round=24; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6442251,,,"round=25; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104360012,,,"round=25; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,104287690,,,"round=26; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11991232,,,"round=26; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6257166,,,"round=27; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,105943666,,,"round=27; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,106137291,,,"round=28; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,11544632,,,"round=28; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6259817,,,"round=29; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,101916448,,,"round=29; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,101130341,,,"round=30; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,10310996,,,"round=30; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,resident_ns,6456271,,,"round=31; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-b,,,,,fresh_ns,119765388,,,"round=31; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+runtime target load,priced-b,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate109.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate237.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate77.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate125.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate227.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate127.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate165.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate79.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate225.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate275.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate201.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate85.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate63.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate153.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate129.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate197.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate41.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate223.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate211.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate117.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate69.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate251.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate119.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate155.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate189.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate259.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate187.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate175.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate163.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate51.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate255.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate231.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate47.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate99.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate239.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate73.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate179.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate257.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate115.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate213.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate183.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate267.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate203.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate193.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate277.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate273.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate113.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate143.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate81.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate249.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate49.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate283.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate157.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate53.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate185.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate43.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate149.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate235.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate281.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate147.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate123.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate263.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate67.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate111.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate181.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate65.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate91.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate171.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate217.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate287.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate151.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate161.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate233.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate87.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate159.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate169.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate103.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate61.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate173.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate131.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate105.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate133.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate95.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate141.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate229.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate199.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate221.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate93.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate245.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate137.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate59.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate101.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate107.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate279.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate97.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate177.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate191.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate207.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate135.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate241.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate195.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate45.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate205.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate55.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate57.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate89.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate145.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate219.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate83.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate261.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate167.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate271.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate285.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate121.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate215.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate75.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate243.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate139.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate265.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate247.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,11,,,objects/candidate209.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate253.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,29,,,objects/candidate269.exports.csv.gz
+runtime target load,priced-b,,,,,processed_instructions,13,,,objects/candidate71.exports.csv.gz
+control resources,priced-b,,,,,unused_cold_journals_released,136,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,priced-b,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+control resources,priced-b,,,,,max_live_controller_fds,530,,,"measured via child descriptor table after each complete reply, outside timed request interval"
+loading work,priced-b,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=144"
+loading work,priced-b,,,,,resident_target_loads_per_request,0,,,all four bindings change from resident candidate 1 to resident candidate 2; no preparation or new target exports
+executed kernel,priced-b,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-b,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-b,native,0,,1,checked_queries,4,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-b,native,1,,2,checked_queries,3,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,priced-b,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-b,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-b,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-b,compiled,0,,1,checked_queries,1440,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-b,compiled,1,,2,checked_queries,1440,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+control-path benefit,priced-b,,,,,median_paired_latency_saving_percent,93.76482046949228,90.31289439203871,93.89743115735091,"32 matched blocks; order balanced; same start candidate 1; all four bindings change; no observers; bootstrap over blocks; IPC/JSON/verification/load/publication request latency, not ordinary component calls"
+control-path benefit,priced-b,,,,,fresh_median_ns,106851530.5,,,observer-free four-member request round trip on CPU 2
+control-path benefit,priced-b,,,,,resident_median_ns,8393428.0,,,observer-free four-member request round trip on CPU 2
+task lifetime,priced-c,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+control request sample,priced-c,,,,,fresh_ns,132801021,,,"round=0; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,11651802,,,"round=0; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6606505,,,"round=1; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,107410096,,,"round=1; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,112628166,,,"round=2; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,11064806,,,"round=2; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6554084,,,"round=3; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,106806641,,,"round=3; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,106501044,,,"round=4; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,11896047,,,"round=4; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6559004,,,"round=5; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,111741205,,,"round=5; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,117390716,,,"round=6; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10392600,,,"round=6; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6457591,,,"round=7; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,106516054,,,"round=7; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,107012007,,,"round=8; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10743718,,,"round=8; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6726169,,,"round=9; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,104939084,,,"round=9; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,110855972,,,"round=10; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10983285,,,"round=10; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6522963,,,"round=11; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,113696994,,,"round=11; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,108197796,,,"round=12; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10483022,,,"round=12; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6347298,,,"round=13; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,115474458,,,"round=13; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,106402601,,,"round=14; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10040231,,,"round=14; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6334018,,,"round=15; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,111090308,,,"round=15; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,102571625,,,"round=16; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10681137,,,"round=16; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6420621,,,"round=17; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,108860353,,,"round=17; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,125344565,,,"round=18; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10261937,,,"round=18; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6593965,,,"round=19; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,105144310,,,"round=19; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,130725559,,,"round=20; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10706348,,,"round=20; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6717448,,,"round=21; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,108550315,,,"round=21; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,102579986,,,"round=22; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10373359,,,"round=22; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6544904,,,"round=23; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,115536670,,,"round=23; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,103041627,,,"round=24; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,9958439,,,"round=24; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6392899,,,"round=25; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,114482014,,,"round=25; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,122095854,,,"round=26; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,11028996,,,"round=26; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6398040,,,"round=27; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,106184945,,,"round=27; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,107500389,,,"round=28; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10779880,,,"round=28; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6485763,,,"round=29; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,106555805,,,"round=29; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,127190071,,,"round=30; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,10528154,,,"round=30; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,resident_ns,6640656,,,"round=31; order=0; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+control request sample,priced-c,,,,,fresh_ns,104917494,,,"round=31; order=1; from candidate 1; four entries; CPU 2; request write through complete reply read; includes framework JSON, verification/loading when fresh and publication; observers absent"
+runtime target load,priced-c,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate109.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate237.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate77.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate125.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate227.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate127.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate165.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate79.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate225.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate275.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate201.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate85.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate63.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate153.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate129.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate197.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate41.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate223.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate211.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate117.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate69.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate251.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate119.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate155.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate189.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate259.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate187.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate175.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate163.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate51.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate255.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate231.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate47.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate99.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate239.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate73.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate179.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate257.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate115.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate213.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate183.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate267.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate203.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate193.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate277.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate273.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate113.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate143.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate81.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate249.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate49.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate283.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate157.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate53.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate185.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate43.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate149.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate235.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate281.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate147.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate123.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate263.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate67.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate111.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate181.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate65.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate91.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate171.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate217.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate287.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate151.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate161.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate233.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate87.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate159.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate169.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate103.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate61.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate173.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate131.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate105.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate133.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate95.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate141.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate229.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate199.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate221.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate93.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate245.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate137.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate59.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate101.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate107.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate279.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate97.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate177.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate191.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate207.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate135.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate241.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate195.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate45.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate205.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate55.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate57.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate89.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate145.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate219.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate83.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate261.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate167.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate271.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate285.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate121.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate215.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate75.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate243.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate139.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate265.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate247.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,11,,,objects/candidate209.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate253.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,29,,,objects/candidate269.exports.csv.gz
+runtime target load,priced-c,,,,,processed_instructions,13,,,objects/candidate71.exports.csv.gz
+control resources,priced-c,,,,,unused_cold_journals_released,136,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,priced-c,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+control resources,priced-c,,,,,max_live_controller_fds,530,,,"measured via child descriptor table after each complete reply, outside timed request interval"
+loading work,priced-c,,,,,fresh_target_loads_per_request,4,,,"seed, warmup and sampled fresh offers have four admitted target programs each; total target exports=144"
+loading work,priced-c,,,,,resident_target_loads_per_request,0,,,all four bindings change from resident candidate 1 to resident candidate 2; no preparation or new target exports
+executed kernel,priced-c,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-c,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=62; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-c,native,0,,1,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-c,native,1,,2,checked_queries,5,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,priced-c,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,priced-c,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,priced-c,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,priced-c,compiled,0,,1,checked_queries,1457,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,priced-c,compiled,1,,2,checked_queries,1457,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+control-path benefit,priced-c,,,,,median_paired_latency_saving_percent,92.70171210024574,90.96693651858155,93.85643439893144,"32 matched blocks; order balanced; same start candidate 1; all four bindings change; no observers; bootstrap over blocks; IPC/JSON/verification/load/publication request latency, not ordinary component calls"
+control-path benefit,priced-c,,,,,fresh_median_ns,108374055.5,,,observer-free four-member request round trip on CPU 2
+control-path benefit,priced-c,,,,,resident_median_ns,8342304.0,,,observer-free four-member request round trip on CPU 2
+retained counterexample,priced-a,,,,,host_run_rc,1,,,initial longer compiled guest exceeded timeout and exported no completed prices; retained serial and original bridge binary; native arm passed
+retained counterexample,diagnostic,,,,,complete_offer_errno,-125,,,"offer 27: manager_load EMFILE -24; original four bindings preserved; raw console captured actual failure, then only owned diagnostic VM terminated; no timing or completed-cleanup credit"
+summary,,,,,,KVM_boots,13,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,successful_native_pairs,4,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,native_comparisons,32,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,failed_longer_compiled_runs,2,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,source_C_admitted_members,2,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,new_export_names,0,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,runtime_target_callback_loads,328,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,runtime_target_task_loads,24,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,tracked_task_IDs_reclaimed,24,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,counted_state_checks_both_guests,784992,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"
+summary,,,,,,checked_queries_during_control_both_guests,7602,,,"one source guest, initial counted pair, two failed longer pairs, repaired counted pair and two observer-free timing pairs; refreshed original-C exports; measured control-path benefit and checked live process versions; ordinary-call benefit remains separate"

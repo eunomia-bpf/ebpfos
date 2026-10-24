@@ -58,7 +58,19 @@ class RtFunctionLinkService {
   if(!j.state&&!m.published)return 0;
   return !j.source.ip||code(j.manager,j.request,journal,patches,j.source,j.state,label)?0:-EIO;
  }
+ int release_unused_journals(Member &m){
+  // Version programs remain resident. A cold journal that is neither active
+  // nor current owns only preparation resources; its descriptor can be
+  // checked again if a later native-to-version publication needs it.
+  for(auto i=m.journals.begin();i!=m.journals.end();){
+   auto &j=**i;if(&j==m.current||j.state){++i;continue;}
+   j.request.operation=3;int rc=request(j.manager,j.request,journal,"discard-cold-"+m.source.name);
+   if(rc)return rc;
+   close(j.manager);i=m.journals.erase(i);
+  }return 0;
+ }
  int open_journal(Member &m,unsigned version,std::string &stage){
+  stage="cold_release";int released=release_unused_journals(m);if(released)return released;
   auto &v=m.versions.at(version-1);auto j=std::make_unique<Journal>();j->source=m.source;
   j->source.first_target=j->source.second_target=v.binding.target;j->source.bindings[0]=j->source.bindings[1]=v.binding;
   j->slots[0]=j->slots[1]=version;std::string prefix=output+"/journal"+std::to_string(++serial);
@@ -129,6 +141,7 @@ class RtFunctionLinkService {
  }
  Outcome prepare(const std::string &name,const llvm::json::Array &offers,bool refresh=false){
   auto found=members.find(name);
+  if(found!=members.end()&&refresh){int rc=release_unused_journals(*found->second);if(rc)return {name,"runtime_refusal","cold_release",rc};}
   if(found!=members.end()&&!refresh)return {name,"ready","resident",0,found->second->selected?found->second->selected:1};
   int nid=btf__find_by_name_kind(native,name.c_str(),BTF_KIND_FUNC);
   if(nid<=0)return {name,"missing_native_entry","native_entry",-ENOENT};
