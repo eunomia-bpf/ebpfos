@@ -537,3 +537,11 @@ Coordinator plan, 2026-10-24:
 - Linking no longer requires a verified version. A version may be native code built from changed source (trusted like a module) or verified eBPF (the strongest trust tier). Verification (P, U) continues in parallel.
 - Linking alone resembles livepatch and DynAMOS (concurrent versions through per-call trampolines, 1-8% overhead, manual updates, no compatibility checks). The linking contribution must therefore come from: per-process binding with no per-call cost (per-process kernel text views over shared data); automatic link-time compatibility checks between co-running versions on shared state; every function relinkable, with automatic link units for inlined and static functions; and all-or-nothing link transactions at scale.
 - RT: per-process binding and the compatibility check. V: whole-kernel relinkability, link units and transactions. WK: per-process trials of real upstream stable fixes against livepatch, plus agent evolution.
+
+> 我们现在的完整的 dyn link 的设计是什么样的? 合理吗
+
+Coordinator review of the linking design, 2026-10-24:
+- Global layer (function_entries.c): every function keeps a five-byte entry NOP; a journal of slots switches all of them to direct jumps through the stock batched text patcher or direct ftrace, with rollback, and keeps old code for frames still running. No per-call cost. Limits: two generations, old code never retired, an extra stop_machine per switch, only verified BPF targets, no per-task transition for changed versions.
+- Per-process layer (task_views.c): a per-task syscall table, inherited at fork and changed only at the task's own syscall boundary. Each entry is a separately compiled graph with private copies of its callees. Interrupts and kernel threads stay on the global binding, which is the right domain. The private copies are static linking: a fix linked globally does not reach them.
+- Per-object layer (function_views.*): resolve once at object creation. It is designed but no kernel object uses it yet.
+- Decisions: drop the per-address-space text views. Bind per process at the syscall table and per object at creation. A per-process version contains only the changed functions; the rest go through the global entry. V adds native versions, more generations, link units, retirement through synchronize_rcu_tasks and a per-task transition for changed units.
