@@ -100,3 +100,10 @@ Follow-up: five additional planner trial directories (18 files) archived; V’s 
 [Index condensation audit](../../results/docs-cleanup-history-index-20261010.tar.gz).
 
 [Overflow lesson-index merge audit](../../results/docs-cleanup-overflow-lesson-index-20261010.tar.gz).
+
+## 2026-10-24 record
+
+| Record | File |
+|---|---|
+| Abandoned paths since 10-02 | [2026-10-24-abandoned-paths.md](2026-10-24-abandoned-paths.md) |
+| Experiment families, cleanup and catalog of all studies | [2026-10-24-experiment-record.md](2026-10-24-experiment-record.md), [catalog](experiments-catalog-2026-10-24.csv) |
