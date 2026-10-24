@@ -104,6 +104,50 @@ bool explicitNullArm(Value *pointer,DominatorTree &dominance,
     }
   return false;
 }
+bool addressValueCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &types) {
+  auto *callee=call.getCalledFunction();
+  if (!callee || !callee->isDeclaration() || callee->getSection()!=".ksyms" ||
+      index>=callee->arg_size() || call.getFunctionType()!=callee->getFunctionType())return false;
+  auto ids=types.image.find(BTF_KIND_FUNC,callee->getName());
+  if (ids.size()!=1)return false;
+  auto *proto=types.image.type(types.image.type(ids.front())->type);
+  if (!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=call.arg_size())return false;
+  auto *pointer=types.image.type(types.image.strip(btf_params(proto)[index].type));
+  if (!pointer || !btf_is_ptr(pointer))return false;
+  for (auto [flag,argument,tag]:types.image.storageDeclTags[ids.front()])
+    if (!flag && argument==int(index) && tag=="arg:address")return true;
+  return false;
+}
+// Arithmetic on a user address retains zero as a representation value. Close
+// every use before omitting a kernel-pointer guard: actual loads, stores,
+// escapes and unknown calls still require the existing checks. The matching
+// image's address boundary keeps its checked access and source error result.
+bool addressOnlyUses(Value *root,ebpfos::ImageTypes &types) {
+  SmallVector<Value *,16> pending{root};SmallPtrSet<Value *,32> seen;
+  bool boundary=false;
+  while (!pending.empty()) {
+    Value *value=pending.pop_back_val();if (!seen.insert(value).second)continue;
+    for (Use &use:value->uses()) {
+      auto *user=use.getUser();
+      if (isa<DbgInfoIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        if (gep->getPointerOperand()!=value || gep->getPointerAddressSpace())return false;
+        pending.push_back(gep);continue;
+      }
+      if (isa<PHINode>(user) || isa<SelectInst>(user) || isa<BitCastInst>(user)) {
+        if (!user->getType()->isPointerTy() || user->getType()->getPointerAddressSpace())return false;
+        pending.push_back(user);continue;
+      }
+      auto *call=dyn_cast<CallBase>(user);
+      if (!call)return false;
+      if (addressDependencyInput(call)==value) {pending.push_back(call);continue;}
+      if (!call->isArgOperand(&use) ||
+          !addressValueCallArgument(*call,call->getArgOperandNo(&use),types))return false;
+      boundary=true;
+    }
+  }
+  return boundary;
+}
 bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &types) {
   // The existing decoders identify the actual memory operand of mandatory
   // atomic instructions. Their compiler NULL check belongs before the proof
@@ -282,7 +326,8 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       else if (auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
       else if (auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
       else if (auto *gep=dyn_cast<GetElementPtrInst>(&instruction)) {
-        if (!gep->hasAllZeroIndices())pointer=gep->getPointerOperand();
+        if (!gep->hasAllZeroIndices() && !addressOnlyUses(gep,types))
+          pointer=gep->getPointerOperand();
       } else if (auto *operation=dyn_cast<BinaryOperator>(&instruction)) {
         // Retain a check at the arithmetic use, rather than at an earlier
         // cast that may also feed the source's legitimate NULL observation.

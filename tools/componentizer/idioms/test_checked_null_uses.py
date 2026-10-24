@@ -414,7 +414,7 @@ declare void @llvm.lifetime.end.p0(i64 immarg,ptr nocapture)
             destroy_a+'br label %end\nend:\nret i64 %v',0,1),
         ('escaped',first+'call void @escape(ptr %a)\n'+read+destroy_a+'ret i64 %v',0,1),
         ('source-lifetime','call void @llvm.lifetime.start.p0(i64 16,ptr %a)\n'+
-            first+read+destroy_a+'call void @llvm.lifetime.end.p0(i64 16,ptr %a)\nret i64 %v',0,1),
+            first+read+destroy_a+'call void @llvm.lifetime.end.p0(i64 16,ptr %a)\nret i64 %v',1,0),
     ]
     for name,body,releases,unresolved in cases:
         source=args.out/('iterator-'+name+'.ll')

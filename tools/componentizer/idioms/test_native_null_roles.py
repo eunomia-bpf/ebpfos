@@ -47,6 +47,32 @@ use:
 done:
   ret void
 }
+define i32 @address_offset(ptr %p, i64 %index) {
+  %value = getelementptr i32, ptr %p, i64 %index
+  %r = call i32 @ebpfos_native_put_user_4(i32 7, ptr %value)
+  ret i32 %r
+}
+define i32 @address_offset_null(i64 %index) {
+  %value = getelementptr i32, ptr null, i64 %index
+  %r = call i32 @ebpfos_native_put_user_4(i32 7, ptr %value)
+  ret i32 %r
+}
+define i32 @address_offset_join(ptr %p, i1 %choose, i64 %index) {
+  %base = select i1 %choose, ptr %p, ptr null
+  %value = getelementptr i32, ptr %base, i64 %index
+  %r = call i32 @ebpfos_native_put_user_4(i32 7, ptr %value)
+  ret i32 %r
+}
+define i64 @kernel_offset_load(ptr %p, i64 %index) {
+  %value = getelementptr i64, ptr %p, i64 %index
+  %r = load volatile i64, ptr %value
+  ret i64 %r
+}
+define void @kernel_offset_call(ptr %p, i64 %index) {
+  %value = getelementptr i64, ptr %p, i64 %index
+  call void @bpf_task_release(ptr %value)
+  ret void
+}
 '''
 
 
@@ -103,6 +129,11 @@ def main():
         'address_then_load': ((1, 0), (1, 0)),
         'address_then_kernel': ((1, 0), (1, 0)),
         'kernel_guarded': ((0, 0), (0, 0)),
+        'address_offset': ((1, 0), (0, 0)),
+        'address_offset_null': ((1, 0), (0, 0)),
+        'address_offset_join': ((1, 0), (0, 0)),
+        'kernel_offset_load': ((1, 0), (1, 0)),
+        'kernel_offset_call': ((1, 0), (1, 0)),
     }
     rows = []
     for name, values in expected.items():
@@ -111,7 +142,7 @@ def main():
             assert (row['inserted_checks'], row['null_contract_conflicts']) == (checks, conflicts), row
             rows.append(dict(function=name, variant=variant, checks=checks, conflicts=conflicts))
     (args.out/'summary.json').write_text(json.dumps(rows, indent=2)+'\n')
-    print('7 native argument-role controls passed; guards remain at actual pointer uses')
+    print('12 native argument-role controls passed; guards remain at actual pointer uses')
 
 
 if __name__ == '__main__':
