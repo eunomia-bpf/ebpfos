@@ -44,6 +44,7 @@ int main(int argc, char **argv) {
   function("bpf_ebpfos_kop_rdtsc", signedWord, {});
   unsigned wrongWidth = function("bpf_ebpfos_kop_pushf64", half, {});
   unsigned current = function("bpf_ebpfos_kop_current_task", pointer, {});
+  unsigned sixth = function("bpf_ebpfos_kop_native_argument6", word, {});
   unsigned frame = function("bpf_ebpfos_kop_frame_address0", word, {});
   unsigned address = function("bpf_ebpfos_kop_return_address0", word, {});
   __u32 bytes;
@@ -79,6 +80,7 @@ int main(int argc, char **argv) {
   ModuleAnalysisManager analyses;
   Bind().run(module, analyses);
   expect(koperation_data::descriptorId(module, "cpuid") == cpuid, true);
+  expect(koperation_data::descriptorId(module, "native_argument6") == sixth, true);
   expect(koperation_data::descriptorId(module, "lidt64") == recordFunction, true);
   expect(koperation_data::descriptorId(module, "bit64") == bit64, true);
   expect(koperation_data::descriptorId(module, "local_bit64_carry") == localBitCarry, true);
@@ -88,7 +90,7 @@ int main(int argc, char **argv) {
   expect(koperation_data::descriptorId(module, "current_task") == 0, true);
   // Re-running must replace the table, not append duplicate records.
   Bind().run(module, analyses);
-  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 7, true);
+  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 8, true);
   auto retain=[&](Module &target,StringRef name,unsigned id) {
     target.getOrInsertNamedMetadata("ebpfos.koperation.bindings")->addOperand(
         MDNode::get(context,{MDString::get(context,name),ConstantAsMetadata::get(
@@ -97,6 +99,7 @@ int main(int argc, char **argv) {
   retain(module,"current_task",current);
   Bind(true).run(module,analyses);
   expect(koperation_data::descriptorId(module,"current_task")==current,true);
+  expect(koperation_data::descriptorId(module,"native_argument6")==sixth,true);
   expect(koperation_data::descriptorId(module,"cpuid")==cpuid,true);
   Module absent("no-producer",context);
   Bind(true).run(absent,analyses);

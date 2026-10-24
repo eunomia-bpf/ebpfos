@@ -9,6 +9,7 @@
 #include "native_entry_pointees.h"
 #include "native_entry_addresses.h"
 #include "unused_native_tail.h"
+#include "native_entry_registers.h"
 #include "native_entry_abi.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DIBuilder.h>
@@ -335,6 +336,10 @@ static std::string restore(Function &source,ebpfos::ImageTypes &types,json::Obje
  row["packet_allocas_remaining"]=int(slots);
  if(count>5) {
   auto *trimmed=component_link::eraseUnusedNativeTail(*entry);
+  if(!trimmed && component_link::captureNativeSixthScalar(*entry,types,prototype)) {
+   trimmed=component_link::eraseUnusedNativeTail(*entry);
+   if(trimmed)row["captured_native_scalar_arguments"]=1;
+  }
   if(!trimmed)return "native_register_limit";
   row["erased_native_arguments"]=int(count-trimmed->arg_size());
  }
