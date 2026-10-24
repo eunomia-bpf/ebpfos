@@ -49,8 +49,15 @@ def classify(rows,prototypes,catalog,native_symbols):
         elif native_symbols.get(name)in {'t','T','w','W'}:reason='native_function_without_BTF_prototype'
         elif name in native_symbols:reason='native_data_import'
         else:reason='native_symbol_absent'
+        signature=proto.get('abi_signature','-')
+        detail=reason
+        if reason=='native_abi_adapter_required':
+            if '0'in proto.get('arg_type_ids','').split(','):detail='variadic'
+            elif '('in signature and len(signature.split('(',1)[1].rstrip(')').split(','))>5:
+                detail='argument_register_overflow'
+            else:detail='record_or_other_abi'
         result.append(dict(id=row['id'],commit=row.get('version',''),function=row['function'],
-            missing_symbol=name,classification=reason,
+            missing_symbol=name,classification=reason,abi_signature=signature,abi_detail=detail,
             diagnostic=row.get('direct_verdict',row.get('verdict',{}))['verifier_message']))
     return result
 

@@ -1,10 +1,32 @@
 """Real ELF imports compose native C interfaces without losing old contracts."""
 import gzip,json,subprocess,tempfile,unittest
 from pathlib import Path
-from runtime.native_abi import export_interfaces,export_scalar_imports
+from runtime.native_abi import export_interfaces,export_scalar_imports,original_contracts
 
 
 class NativeInterfaces(unittest.TestCase):
+ def test_original_contract_selection_preserves_flags_and_refuses_reverse_projection(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);catalog=root/'catalog.def'
+   catalog.write_text('NATIVE_FUNCTION(wide, wide, KF_SLEEPABLE)\n'
+       'NATIVE_ARG(wide, 0, "arg:max:7")\n'
+       'NATIVE_FUNCTION(projected, __ebpfos_native_packet_projected, KF_DESTRUCTIVE)\n'
+       'NATIVE_ARG(__ebpfos_native_packet_projected, 4, "arg:readonly")\n'
+       'NATIVE_FUNCTION(unused, unused, KF_RELEASE)\n')
+   calls=[]
+   def run(label,argv):
+    calls.append(label)
+    self.assertEqual(Path(argv[1]).read_text(),'missing\n')
+    Path(argv[-1]).write_text(Path(argv[2]).read_text()+
+        'NATIVE_FUNCTION(missing, missing, KF_DESTRUCTIVE)\n')
+   selected,refused=original_contracts(functions=['wide','projected','missing'],
+       catalog=catalog,image=root/'image',registrar=root/'registrar',work=root,run=run)
+   self.assertEqual(calls,['native-abi-prototypes'])
+   self.assertEqual(selected.read_text(),'NATIVE_FUNCTION(wide, wide, KF_SLEEPABLE)\n'
+       'NATIVE_ARG(wide, 0, "arg:max:7")\n'
+       'NATIVE_FUNCTION(missing, missing, KF_DESTRUCTIVE)\n')
+   self.assertEqual([row['function'] for row in refused],['projected'])
+
  def test_bounded_result_projection_is_reproved_without_changing_contracts(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);base=root/'base';source=root/'source';out=root/'out'

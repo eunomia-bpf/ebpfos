@@ -7,6 +7,41 @@ from collections import defaultdict
 from pathlib import Path
 
 
+def original_contracts(*, functions, catalog, image, registrar, work, run):
+    """Select source contracts without reversing an existing ABI projection.
+
+    Missing metadata comes from the live native BTF registrar. Its conservative
+    declarations are inputs to the checked exporters, never direct imports of
+    an unsupported ABI. Existing flags and argument contracts remain exact.
+    """
+    from runtime.imports import records, REGISTRATIONS
+    declarations = list(records(Path(catalog).read_text()))
+    registrations = {parts[0]: (kind, parts) for _, kind, parts in declarations
+                     if kind in REGISTRATIONS}
+    requested = set(functions)
+    refused = [dict(function=name, reason='original source contract required for projected binding')
+               for name in sorted(requested & registrations.keys())
+               if registrations[name][0] != 'NATIVE_FUNCTION' or
+               registrations[name][1][1] != name]
+    requested -= {row['function'] for row in refused}
+    missing = requested - registrations.keys()
+    target = work/'original-contracts.def'
+    selected = []
+    for line, kind, parts in declarations:
+        if kind in REGISTRATIONS:
+            if parts[0] in requested:selected.append(line)
+        elif kind not in {'NATIVE_ALIAS', 'NATIVE_PROTOTYPE'} and parts[0] in requested:
+            selected.append(line)
+    target.write_text('\n'.join(selected)+'\n')
+    if missing:
+        requests = work/'prototype-requests.txt'
+        requests.write_text(''.join(name+'\n' for name in sorted(missing)))
+        extended = work/'original-contracts-extended.def'
+        run('native-abi-prototypes', [registrar, requests, target, image, image, extended])
+        target = extended
+    return target, refused
+
+
 def interface_tools(work, helper, run, *, scalar_results=False):
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
@@ -226,3 +261,38 @@ def export_scalar_imports(*, receipts, registry, image, base, source, work, out,
     (out/'scalar-import-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
     native = compose_interfaces(registry, fragments, work, merge, run)
     return native, [name+'='+target for name, target in current.items()]
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['functions', 'catalog', 'registry', 'image', 'registrar', 'base',
+                 'source', 'work', 'out']:
+        parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--replace', action='append', default=[],
+                        help='retain an earlier native member replacement: ORIGINAL=EXPORTED')
+    args = parser.parse_args()
+    for name, value in vars(args).items():
+        if isinstance(value, Path):setattr(args, name, value.resolve())
+    args.work.mkdir(parents=True, exist_ok=True)
+    args.out.mkdir(parents=True, exist_ok=True)
+    def run(label, command):
+        command = list(map(str, command))
+        result = subprocess.run(command, capture_output=True)
+        (args.out/(label+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(
+            argv=command, rc=result.returncode, stdout=result.stdout.decode(errors='replace'),
+            stderr=result.stderr.decode(errors='replace'))).encode()))
+        result.check_returncode()
+        return result.stdout
+    catalog, refusals = original_contracts(functions=args.functions.read_text().split(),
+        catalog=args.catalog, image=args.image, registrar=args.registrar, work=args.work, run=run)
+    helper = Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
+    registry, replacements = export_interfaces(catalog=catalog, registry=args.registry,
+        base=args.base, source=args.source, work=args.work, out=args.out, helper=helper,
+        replacements=args.replace, run=run)
+    result = dict(native_set=str(registry), replacements=replacements, refusals=refusals)
+    (args.out/'selection.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':main()

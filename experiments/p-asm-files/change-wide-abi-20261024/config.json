@@ -1,0 +1,19 @@
+{
+  "raw": "results/p-change-abi-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
+  "tool": "python3 -m runtime.native_abi",
+  "functions": [
+    "__check_buffer_access",
+    "check_helper_mem_access",
+    "tracing_log_err",
+    "btf_struct_ids_match",
+    "alloc_vmap_area"
+  ],
+  "native_registry": "results/p-change-abi-20261024/export/native-set.def",
+  "image_sha256": "388f656096fe239ef97a109c00253c3c383096f5f288ebbdc29203d0d0e63464",
+  "compiler": "retained LLVM18.1.3 ELF;-mcpu=v4;results/p-change-variadic-20261024/compiler-tools.tar.gz",
+  "scope": "100 stable fixes;156 retained source cuts;paired same image",
+  "scratch": "/var/tmp/ebpfos-p/change-abi-20261024",
+  "scratch_cap_bytes": 42949672960
+}

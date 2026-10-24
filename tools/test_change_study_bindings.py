@@ -45,6 +45,8 @@ class StableBindings(unittest.TestCase):
         self.assertEqual([r['classification']for r in result],[
             'checked_native_declaration_not_selected','no_checked_native_declaration',
             'native_abi_adapter_required','native_data_import','native_symbol_absent'])
+        self.assertEqual(result[2]['abi_detail'],'argument_register_overflow')
+        self.assertEqual(result[2]['abi_signature'],protos['wide']['abi_signature'])
     def test_fix_counts_include_empty_footprints_and_refused_siblings(self):
         rows=[dict(version='mixed',verdict=dict(stock_verifier_attempted=True,admitted=True)),
               dict(version='mixed',verdict=dict(verifier_class='unresolved_symbol')),
