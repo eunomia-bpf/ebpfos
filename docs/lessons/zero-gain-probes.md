@@ -4,6 +4,10 @@ The October23 [loop-refusal replay/CSV](../../experiments/p-asm-files/loop-entry
 adds a C++ census of 429 pointer parameters in 197 nullable-stop owners. A
 variable-offset bounded-access prototype changes no entry requirement, so
 it receives no extra execution testing and stays outside product code.
+The [ABI replay](../../experiments/p-asm-files/link-abi-refresh-20261023/analysis.md)
+clears thirteen link refusals but loses two admitted bodies and seven complete
+closures. Its scheduler-only update still fails the callback ABI join, so the
+whole candidate bank stays withheld and receives no execution credit.
 
 The October 23 [nested-control comparison/CSV](../../experiments/p-asm-files/nested-control-state-20261023/analysis.md)
 reduces two nested read-only source-loop bounds from 224 to 32 bits, retaining
