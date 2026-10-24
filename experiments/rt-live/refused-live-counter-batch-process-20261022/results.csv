@@ -1,0 +1,1041 @@
+kind,run,arm,group,function,version,metric,value,low,high,detail
+fresh original C,,,,empty_dir_setattr,,verifier_processed_instructions,10,,,actual current Linux C; two admitted directory exports and one freshly verifier-refused procfs export
+fresh original C,,,,empty_dir_listxattr,,verifier_processed_instructions,10,,,actual current Linux C; two admitted directory exports and one freshly verifier-refused procfs export
+fresh verifier refusal,,,,proc_apply_options,,errno,-13,,,pointer store: stored value is not a BTF pointer; negative control stays unpublished; original pointer-store checks and budget unchanged
+fresh original C,,,,proc_apply_options,,verifier_processed_instructions,109,,,actual current Linux C; two admitted directory exports and one freshly verifier-refused procfs export
+task lifetime,matched,,,,,tracked_IDs_reclaimed,6,,,target loader handles and observers retired before stage 6; selected views still work; IDs absent after normal exit
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=71; /output/probe-native-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,5,native_matching_callback_checks,44,,,PID=72; /output/probe-published-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,6,preserved_live_members,4,,,round=-1; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,5,native_matching_callback_checks,44,,,PID=73; /output/probe-refused-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,6,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,6,native_matching_callback_checks,44,,,PID=74; /output/probe-retried-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,5,native_matching_callback_checks,44,,,PID=75; /output/probe-restored-0-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=76; /output/probe-native-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=77; /output/probe-published-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,8,preserved_live_members,4,,,round=-1; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=78; /output/probe-refused-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,8,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,8,native_matching_callback_checks,44,,,PID=79; /output/probe-retried-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=80; /output/probe-restored-0-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=82; /output/probe-native-0-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=83; /output/probe-published-0-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,10,preserved_live_members,4,,,round=-1; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=84; /output/probe-refused-0-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,10,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,10,native_matching_callback_checks,44,,,PID=85; /output/probe-retried-0-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=86; /output/probe-restored-0-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=87; /output/probe-native-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,cached_ns,37248861,,,"round=0; order=0; from native; target loads=0; manager loads=0; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=88; /output/probe-published-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,12,preserved_live_members,4,,,round=0; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=89; /output/probe-refused-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,12,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,12,native_matching_callback_checks,44,,,PID=90; /output/probe-retried-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=91; /output/probe-restored-1-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=92; /output/probe-native-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,rebuilt_ns,101549124,,,"round=0; order=1; from native; target loads=0; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=93; /output/probe-published-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,14,preserved_live_members,4,,,round=0; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=94; /output/probe-refused-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,14,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,14,native_matching_callback_checks,44,,,PID=95; /output/probe-retried-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=96; /output/probe-restored-1-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=97; /output/probe-native-1-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,fresh_ns,144678404,,,"round=0; order=2; from native; target loads=4; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,16,native_matching_callback_checks,44,,,PID=98; /output/probe-published-1-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,17,preserved_live_members,4,,,round=0; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,16,native_matching_callback_checks,44,,,PID=99; /output/probe-refused-1-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,17,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,17,native_matching_callback_checks,44,,,PID=100; /output/probe-retried-1-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,16,native_matching_callback_checks,44,,,PID=101; /output/probe-restored-1-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=102; /output/probe-native-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,rebuilt_ns,98986182,,,"round=1; order=0; from native; target loads=0; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=103; /output/probe-published-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,19,preserved_live_members,4,,,round=1; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=104; /output/probe-refused-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,19,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,19,native_matching_callback_checks,44,,,PID=105; /output/probe-retried-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=106; /output/probe-restored-2-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=107; /output/probe-native-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,fresh_ns,182706151,,,"round=1; order=1; from native; target loads=4; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,21,native_matching_callback_checks,44,,,PID=108; /output/probe-published-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,22,preserved_live_members,4,,,round=1; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,21,native_matching_callback_checks,44,,,PID=109; /output/probe-refused-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,22,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,22,native_matching_callback_checks,44,,,PID=110; /output/probe-retried-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,21,native_matching_callback_checks,44,,,PID=111; /output/probe-restored-2-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=112; /output/probe-native-2-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,cached_ns,24238705,,,"round=1; order=2; from native; target loads=0; manager loads=0; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=113; /output/probe-published-2-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,24,preserved_live_members,4,,,round=1; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=114; /output/probe-refused-2-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,24,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,24,native_matching_callback_checks,44,,,PID=115; /output/probe-retried-2-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=116; /output/probe-restored-2-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=117; /output/probe-native-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,rebuilt_ns,229400585,,,"round=2; order=0; from native; target loads=0; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=118; /output/probe-published-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,26,preserved_live_members,4,,,round=2; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=119; /output/probe-refused-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,26,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,26,native_matching_callback_checks,44,,,PID=120; /output/probe-retried-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=121; /output/probe-restored-3-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=122; /output/probe-native-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,cached_ns,24209565,,,"round=2; order=1; from native; target loads=0; manager loads=0; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=123; /output/probe-published-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,28,preserved_live_members,4,,,round=2; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=124; /output/probe-refused-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,28,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,28,native_matching_callback_checks,44,,,PID=125; /output/probe-retried-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=126; /output/probe-restored-3-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=127; /output/probe-native-3-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,fresh_ns,113324904,,,"round=2; order=2; from native; target loads=4; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,30,native_matching_callback_checks,44,,,PID=128; /output/probe-published-3-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,31,preserved_live_members,4,,,round=2; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,30,native_matching_callback_checks,44,,,PID=129; /output/probe-refused-3-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,31,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,31,native_matching_callback_checks,44,,,PID=130; /output/probe-retried-3-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,30,native_matching_callback_checks,44,,,PID=131; /output/probe-restored-3-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=132; /output/probe-native-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,cached_ns,25067801,,,"round=3; order=0; from native; target loads=0; manager loads=0; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=133; /output/probe-published-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,33,preserved_live_members,4,,,round=3; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=134; /output/probe-refused-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,33,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,33,native_matching_callback_checks,44,,,PID=135; /output/probe-retried-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=136; /output/probe-restored-4-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=137; /output/probe-native-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,fresh_ns,111403934,,,"round=3; order=1; from native; target loads=4; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,35,native_matching_callback_checks,44,,,PID=138; /output/probe-published-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,36,preserved_live_members,4,,,round=3; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,35,native_matching_callback_checks,44,,,PID=139; /output/probe-refused-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,36,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,36,native_matching_callback_checks,44,,,PID=140; /output/probe-retried-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,35,native_matching_callback_checks,44,,,PID=141; /output/probe-restored-4-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=142; /output/probe-native-4-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,rebuilt_ns,95649973,,,"round=3; order=2; from native; target loads=0; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=143; /output/probe-published-4-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,38,preserved_live_members,4,,,round=3; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=144; /output/probe-refused-4-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,38,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,38,native_matching_callback_checks,44,,,PID=145; /output/probe-retried-4-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=146; /output/probe-restored-4-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=147; /output/probe-native-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,fresh_ns,117032699,,,"round=4; order=0; from native; target loads=4; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,40,native_matching_callback_checks,44,,,PID=148; /output/probe-published-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,41,preserved_live_members,4,,,round=4; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,40,native_matching_callback_checks,44,,,PID=149; /output/probe-refused-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,41,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,41,native_matching_callback_checks,44,,,PID=150; /output/probe-retried-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,40,native_matching_callback_checks,44,,,PID=151; /output/probe-restored-5-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=152; /output/probe-native-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,rebuilt_ns,96051521,,,"round=4; order=1; from native; target loads=0; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=153; /output/probe-published-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,43,preserved_live_members,4,,,round=4; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=154; /output/probe-refused-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,43,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,43,native_matching_callback_checks,44,,,PID=155; /output/probe-retried-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=156; /output/probe-restored-5-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=157; /output/probe-native-5-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,cached_ns,26272957,,,"round=4; order=2; from native; target loads=0; manager loads=0; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=158; /output/probe-published-5-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,45,preserved_live_members,4,,,round=4; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=159; /output/probe-refused-5-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,45,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,45,native_matching_callback_checks,44,,,PID=160; /output/probe-retried-5-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=161; /output/probe-restored-5-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=162; /output/probe-native-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,fresh_ns,112561298,,,"round=5; order=0; from native; target loads=4; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,47,native_matching_callback_checks,44,,,PID=163; /output/probe-published-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,48,preserved_live_members,4,,,round=5; order=0; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,47,native_matching_callback_checks,44,,,PID=164; /output/probe-refused-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,48,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,48,native_matching_callback_checks,44,,,PID=165; /output/probe-retried-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,47,native_matching_callback_checks,44,,,PID=166; /output/probe-restored-6-0.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=167; /output/probe-native-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,cached_ns,25399849,,,"round=5; order=1; from native; target loads=0; manager loads=0; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=168; /output/probe-published-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,50,preserved_live_members,4,,,round=5; order=1; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=169; /output/probe-refused-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,50,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,50,native_matching_callback_checks,44,,,PID=170; /output/probe-retried-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=171; /output/probe-restored-6-1.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=172; /output/probe-native-6-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+control request sample,matched,,,,,rebuilt_ns,94364617,,,"round=5; order=2; from native; target loads=0; manager loads=4; four entries; CPU 2; write through complete reply read; IPC/JSON/stock verification/loading/publication included; preparation, probes, scans and reply parsing excluded; observers present; diagnostic only"
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=173; /output/probe-published-6-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+complete batch refusal,matched,,,,52,preserved_live_members,4,,,round=5; order=2; ECANCELED -125 after four admitted candidates prepared; procfs member carries fresh verifier refusal; all old bindings remain selected; no pending recovery
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=174; /output/probe-refused-6-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+resident retry,matched,,,,52,additional_target_loads,0,,,uses the four candidates retained by the immediately preceding refused complete offer; no target or manager load
+publication probe,matched,,,,52,native_matching_callback_checks,44,,,PID=175; /output/probe-retried-6-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=176; /output/probe-restored-6-2.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,0,native_matching_callback_checks,44,,,PID=177; /output/probe-history-native.csv; separate ordinary file position; metadata and guarded bytes preserved
+publication probe,matched,,,,2,native_matching_callback_checks,44,,,PID=178; /output/probe-history-published.csv; separate ordinary file position; metadata and guarded bytes preserved
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=71; 16 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,5,probe_counter_delta,8,,,probe PID=72; 20 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,20,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,5,probe_counter_delta,8,,,probe PID=73; 20 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,6,probe_counter_delta,8,,,probe PID=74; 24 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,5,probe_counter_delta,8,,,probe PID=75; 24 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=76; 28 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=77; 28 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,28,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=78; 28 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,8,probe_counter_delta,8,,,probe PID=79; 32 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=80; 32 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=82; 36 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=83; 36 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,36,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=84; 36 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,10,probe_counter_delta,8,,,probe PID=85; 40 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=86; 40 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=87; 44 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=88; 44 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,44,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=89; 44 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,12,probe_counter_delta,8,,,probe PID=90; 48 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=91; 48 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=92; 52 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=93; 52 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,52,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=94; 52 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,14,probe_counter_delta,8,,,probe PID=95; 56 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=96; 56 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=97; 60 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,16,probe_counter_delta,8,,,probe PID=98; 64 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,64,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,16,probe_counter_delta,8,,,probe PID=99; 64 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,17,probe_counter_delta,8,,,probe PID=100; 68 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,16,probe_counter_delta,8,,,probe PID=101; 68 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=102; 72 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=103; 72 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,72,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=104; 72 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,19,probe_counter_delta,8,,,probe PID=105; 76 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=106; 76 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=107; 80 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,21,probe_counter_delta,8,,,probe PID=108; 84 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,84,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,21,probe_counter_delta,8,,,probe PID=109; 84 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,22,probe_counter_delta,8,,,probe PID=110; 88 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,21,probe_counter_delta,8,,,probe PID=111; 88 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=112; 92 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=113; 92 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,92,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=114; 92 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,24,probe_counter_delta,8,,,probe PID=115; 96 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=116; 96 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=117; 100 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=118; 100 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,100,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=119; 100 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,26,probe_counter_delta,8,,,probe PID=120; 104 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=121; 104 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=122; 108 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=123; 108 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,108,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=124; 108 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,28,probe_counter_delta,8,,,probe PID=125; 112 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=126; 112 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=127; 116 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,30,probe_counter_delta,8,,,probe PID=128; 120 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,120,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,30,probe_counter_delta,8,,,probe PID=129; 120 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,31,probe_counter_delta,8,,,probe PID=130; 124 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,30,probe_counter_delta,8,,,probe PID=131; 124 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=132; 128 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=133; 128 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,128,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=134; 128 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,33,probe_counter_delta,8,,,probe PID=135; 132 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=136; 132 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=137; 136 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,35,probe_counter_delta,8,,,probe PID=138; 140 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,140,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,35,probe_counter_delta,8,,,probe PID=139; 140 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,36,probe_counter_delta,8,,,probe PID=140; 144 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,35,probe_counter_delta,8,,,probe PID=141; 144 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=142; 148 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=143; 148 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,148,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=144; 148 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,38,probe_counter_delta,8,,,probe PID=145; 152 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=146; 152 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=147; 156 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,40,probe_counter_delta,8,,,probe PID=148; 160 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,160,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,40,probe_counter_delta,8,,,probe PID=149; 160 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,41,probe_counter_delta,8,,,probe PID=150; 164 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,40,probe_counter_delta,8,,,probe PID=151; 164 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=152; 168 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=153; 168 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,168,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=154; 168 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,43,probe_counter_delta,8,,,probe PID=155; 172 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=156; 172 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=157; 176 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=158; 176 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,176,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=159; 176 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,45,probe_counter_delta,8,,,probe PID=160; 180 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=161; 180 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=162; 184 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,47,probe_counter_delta,8,,,probe PID=163; 188 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,188,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,47,probe_counter_delta,8,,,probe PID=164; 188 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,48,probe_counter_delta,8,,,probe PID=165; 192 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,47,probe_counter_delta,8,,,probe PID=166; 192 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=167; 196 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=168; 196 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,196,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=169; 196 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,50,probe_counter_delta,8,,,probe PID=170; 200 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=171; 200 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=172; 204 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=173; 204 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+refusal counter preservation,matched,,,,,unchanged_labels,204,,,no counter label or value changes across complete-offer refusal; four target and manager programs prepared but not published
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=174; 204 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,52,probe_counter_delta,8,,,probe PID=175; 208 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=176; 208 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,0,probe_counter_delta,0,,,probe PID=177; 208 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+online counter differential,matched,,,,2,probe_counter_delta,8,,,probe PID=178; 208 unchanged label pairs; all other deltas zero; selected target or retained counters after unlink; task queries continue
+rollback history,matched,,,,,members_returned_to_native_by_final_extra_rollback,4,,,"after rolling back the final resident retry, the next rollback reaches the preceding native state; the refused offer did not become the next transaction; subsequent resident republication and probes pass"
+request order,matched,,,,,fresh_position_0_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,fresh_position_1_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,fresh_position_2_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,cached_position_0_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,cached_position_1_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,cached_position_2_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,rebuilt_position_0_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,rebuilt_position_1_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,rebuilt_position_2_samples,2,,,each of three publication cases appears equally in every position
+request order,matched,,,,,fresh_before_cached_samples,3,,,opposite order count is equal; pairwise order no longer correlated with manager reuse
+request order,matched,,,,,fresh_before_rebuilt_samples,3,,,opposite order count is equal; pairwise order no longer correlated with manager reuse
+request order,matched,,,,,cached_before_rebuilt_samples,3,,,opposite order count is equal; pairwise order no longer correlated with manager reuse
+timed loading work,matched,,,,,fresh_targets_managers,4/4,,,every timed request checked against cumulative exported-target and manager-load records; native start
+timed loading work,matched,,,,,cached_targets_managers,0/0,,,every timed request checked against cumulative exported-target and manager-load records; native start
+timed loading work,matched,,,,,rebuilt_targets_managers,0/4,,,every timed request checked against cumulative exported-target and manager-load records; native start
+runtime target load,matched,,,,,processed_instructions,20,,,session-0/candidate5.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,26,,,session-0/candidate9.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,678,,,session-0/candidate3.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,20,,,session-0/candidate10.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,705,,,session-0/candidate8.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,26,,,session-0/candidate4.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate237.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate77.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate125.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate227.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate127.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate165.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate79.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate225.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate275.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate407.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate17.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate201.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate85.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate63.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate383.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate129.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate25.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate35.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate423.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate5.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate1.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate401.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate197.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate293.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate291.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate41.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate429.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate223.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate211.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate363.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate117.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate421.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate69.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate393.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate27.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate251.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate119.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate289.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate37.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate189.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate259.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate187.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate175.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate163.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate9.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate385.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate51.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate255.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate443.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate231.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate367.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate47.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate395.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate99.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate333.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate239.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate31.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate179.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate257.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate373.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate115.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate183.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate267.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate21.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate203.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate405.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate193.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate355.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate375.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate389.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate277.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate3.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate273.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate113.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate349.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate341.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate301.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate143.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate81.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate249.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate49.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate377.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate283.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate157.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate53.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate185.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate391.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate43.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate149.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate235.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate281.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate415.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate439.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate409.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate295.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate431.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate147.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate123.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate263.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate331.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate337.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate441.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate319.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate297.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate67.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate181.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate329.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate361.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate65.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate419.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate91.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate171.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate19.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate217.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate287.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate151.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate317.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate371.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate161.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate387.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate233.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate343.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate87.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate159.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate169.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate103.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate411.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate61.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate399.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate381.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate173.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate11.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate323.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate425.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate131.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate105.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate345.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate437.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate417.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate133.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate307.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate339.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate15.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate95.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate427.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate309.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate141.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate229.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate199.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate221.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate93.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate351.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate245.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate321.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate379.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate137.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate13.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate59.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate101.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate29.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate107.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate347.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate279.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate97.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate327.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate177.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate23.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate191.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate207.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate135.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate39.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate335.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate33.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate403.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate241.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate397.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate195.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate305.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate303.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate45.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate413.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate205.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate55.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate57.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate89.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate325.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate145.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate219.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate83.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate261.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate167.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate271.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate285.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate353.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate369.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate121.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate7.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate311.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate243.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate139.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate265.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate247.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,11,,,objects/candidate299.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate209.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate253.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate269.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,29,,,objects/candidate365.exports.csv.gz
+runtime target load,matched,,,,,processed_instructions,13,,,objects/candidate71.exports.csv.gz
+control resources,matched,,,,,manager_loads,236,,,"all manager load-attempt records, including preparation and rebuilding a native-to-resident journal"
+runtime manager admission,matched,,,,,verified_loads,236,,,every manager load has a successful stock load and unchanged million-instruction budget
+control resources,matched,,,,,unused_cold_journals_released,228,,,checked compiled-manager release; version programs remain resident; active/current journal retained
+control resources,matched,,,,,soft_fd_limit,1088,,,same resource limit before and after fix; no verifier or instruction budget change
+control resources,matched,,,,,max_live_controller_fds,778,,,"maximum observed after complete replies via child descriptor table; outside timed request interval, not an instantaneous high-water mark"
+loading work,matched,,,,,fresh_target_loads_per_request,4,,,"seed, untimed normalization and sampled fresh offers have four admitted target programs each; total target exports=208"
+loading work,matched,,,,,resident_target_loads_per_request,0,,,all four bindings change from native to candidate 2; no new target exports; compiled manager can be rebuilt
+executed kernel,matched,native,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,matched,native,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=61; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,native,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,matched,native,0,,1,checked_queries,4,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,matched,native,1,,2,checked_queries,4,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+executed kernel,matched,compiled,,,,version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",,,
+shared state,matched,compiled,0,,1,counted_checks,8257,,,"stage=covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,1,,2,counted_checks,8225,,,"stage=covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,0,,1,counted_checks,8161,,,"stage=detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,1,,2,counted_checks,8129,,,"stage=detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,0,,1,counted_checks,8257,,,"stage=resident-covered; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,1,,2,counted_checks,8225,,,"stage=resident-covered; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,0,,1,counted_checks,8161,,,"stage=restored-detached; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,1,,2,counted_checks,8129,,,"stage=restored-detached; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,0,,1,counted_checks,8161,,,"stage=unlinked; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,1,,2,counted_checks,8129,,,"stage=unlinked; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,0,,1,counted_checks,8161,,,"stage=task-retired; PID/PGRP=63; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+shared state,matched,compiled,1,,2,counted_checks,8129,,,"stage=task-retired; PID/PGRP=64; shared table close/reuse, masks and positions; private credentials/personality; metadata/xattr refusals; held empty/tmpfs inode across cover/detach/remount; guarded buffers preserved"
+queries during control work,matched,compiled,0,,1,checked_queries,6035,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+queries during control work,matched,compiled,1,,2,checked_queries,6035,,,before stage 1 only; full group output/tail guards and personality checked on every iteration; no throughput or ordinary-call-cost claim
+counter banks,matched,,,,,unchanged_capacity_counter_banks,4,,,actual fixed-size counter map IDs; cumulative labels remain readable after watch detach and reattach
+observed process version,matched,,0,__x64_sys_getgroups,1,calls,6196,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,matched,,0,__x64_sys_personality,1,calls,6196,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,matched,,0,__x64_sys_umask,1,calls,480,,,PID/PGRP=63; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,matched,,0,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,0,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed process version,matched,,1,__x64_sys_getgroups,2,calls,6196,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,matched,,1,__x64_sys_personality,2,calls,6196,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed process version,matched,,1,__x64_sys_umask,2,calls,160,,,PID/PGRP=64; includes every recorded idle query plus first five stages; no task reselection on call path
+observed callback,matched,,1,empty_dir_setattr,1,calls,384,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,empty_dir_setattr,2,calls,448,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,empty_dir_listxattr,1,calls,256,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,empty_dir_listxattr,2,calls,320,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,offset_dir_llseek,1,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,offset_dir_llseek,2,calls,770,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,generic_read_dir,1,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed callback,matched,,1,generic_read_dir,2,calls,576,,,"actual shared-table worker; candidate 1 stages 1/3, candidate 2 stages 2/4"
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=71; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=71; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=71; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=71; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,5,recorded_calls,1,,,probe PID=72; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,5,recorded_calls,1,,,probe PID=72; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,5,recorded_calls,4,,,probe PID=72; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,5,recorded_calls,2,,,probe PID=72; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,5,recorded_calls,1,,,probe PID=73; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,5,recorded_calls,1,,,probe PID=73; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,5,recorded_calls,4,,,probe PID=73; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,5,recorded_calls,2,,,probe PID=73; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,6,recorded_calls,1,,,probe PID=74; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,6,recorded_calls,1,,,probe PID=74; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,6,recorded_calls,4,,,probe PID=74; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,6,recorded_calls,2,,,probe PID=74; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,5,recorded_calls,1,,,probe PID=75; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,5,recorded_calls,1,,,probe PID=75; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,5,recorded_calls,4,,,probe PID=75; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,5,recorded_calls,2,,,probe PID=75; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=76; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=76; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=76; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=76; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=77; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=77; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=77; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=77; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=78; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=78; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=78; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=78; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,8,recorded_calls,1,,,probe PID=79; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,8,recorded_calls,1,,,probe PID=79; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,8,recorded_calls,4,,,probe PID=79; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,8,recorded_calls,2,,,probe PID=79; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=80; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=80; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=80; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=80; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=82; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=82; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=82; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=82; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=83; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=83; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=83; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=83; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=84; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=84; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=84; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=84; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,10,recorded_calls,1,,,probe PID=85; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,10,recorded_calls,1,,,probe PID=85; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,10,recorded_calls,4,,,probe PID=85; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,10,recorded_calls,2,,,probe PID=85; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=86; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=86; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=86; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=86; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=87; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=87; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=87; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=87; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=88; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=88; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=88; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=88; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=89; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=89; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=89; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=89; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,12,recorded_calls,1,,,probe PID=90; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,12,recorded_calls,1,,,probe PID=90; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,12,recorded_calls,4,,,probe PID=90; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,12,recorded_calls,2,,,probe PID=90; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=91; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=91; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=91; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=91; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=92; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=92; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=92; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=92; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=93; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=93; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=93; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=93; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=94; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=94; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=94; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=94; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,14,recorded_calls,1,,,probe PID=95; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,14,recorded_calls,1,,,probe PID=95; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,14,recorded_calls,4,,,probe PID=95; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,14,recorded_calls,2,,,probe PID=95; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=96; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=96; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=96; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=96; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=97; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=97; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=97; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=97; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,16,recorded_calls,1,,,probe PID=98; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,16,recorded_calls,1,,,probe PID=98; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,16,recorded_calls,4,,,probe PID=98; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,16,recorded_calls,2,,,probe PID=98; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,16,recorded_calls,1,,,probe PID=99; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,16,recorded_calls,1,,,probe PID=99; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,16,recorded_calls,4,,,probe PID=99; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,16,recorded_calls,2,,,probe PID=99; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,17,recorded_calls,1,,,probe PID=100; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,17,recorded_calls,1,,,probe PID=100; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,17,recorded_calls,4,,,probe PID=100; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,17,recorded_calls,2,,,probe PID=100; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,16,recorded_calls,1,,,probe PID=101; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,16,recorded_calls,1,,,probe PID=101; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,16,recorded_calls,4,,,probe PID=101; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,16,recorded_calls,2,,,probe PID=101; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=102; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=102; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=102; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=102; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=103; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=103; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=103; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=103; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=104; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=104; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=104; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=104; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,19,recorded_calls,1,,,probe PID=105; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,19,recorded_calls,1,,,probe PID=105; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,19,recorded_calls,4,,,probe PID=105; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,19,recorded_calls,2,,,probe PID=105; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=106; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=106; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=106; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=106; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=107; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=107; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=107; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=107; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,21,recorded_calls,1,,,probe PID=108; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,21,recorded_calls,1,,,probe PID=108; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,21,recorded_calls,4,,,probe PID=108; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,21,recorded_calls,2,,,probe PID=108; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,21,recorded_calls,1,,,probe PID=109; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,21,recorded_calls,1,,,probe PID=109; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,21,recorded_calls,4,,,probe PID=109; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,21,recorded_calls,2,,,probe PID=109; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,22,recorded_calls,1,,,probe PID=110; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,22,recorded_calls,1,,,probe PID=110; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,22,recorded_calls,4,,,probe PID=110; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,22,recorded_calls,2,,,probe PID=110; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,21,recorded_calls,1,,,probe PID=111; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,21,recorded_calls,1,,,probe PID=111; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,21,recorded_calls,4,,,probe PID=111; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,21,recorded_calls,2,,,probe PID=111; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=112; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=112; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=112; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=112; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=113; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=113; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=113; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=113; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=114; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=114; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=114; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=114; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,24,recorded_calls,1,,,probe PID=115; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,24,recorded_calls,1,,,probe PID=115; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,24,recorded_calls,4,,,probe PID=115; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,24,recorded_calls,2,,,probe PID=115; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=116; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=116; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=116; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=116; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=117; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=117; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=117; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=117; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=118; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=118; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=118; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=118; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=119; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=119; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=119; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=119; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,26,recorded_calls,1,,,probe PID=120; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,26,recorded_calls,1,,,probe PID=120; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,26,recorded_calls,4,,,probe PID=120; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,26,recorded_calls,2,,,probe PID=120; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=121; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=121; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=121; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=121; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=122; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=122; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=122; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=122; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=123; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=123; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=123; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=123; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=124; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=124; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=124; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=124; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,28,recorded_calls,1,,,probe PID=125; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,28,recorded_calls,1,,,probe PID=125; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,28,recorded_calls,4,,,probe PID=125; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,28,recorded_calls,2,,,probe PID=125; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=126; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=126; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=126; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=126; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=127; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=127; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=127; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=127; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,30,recorded_calls,1,,,probe PID=128; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,30,recorded_calls,1,,,probe PID=128; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,30,recorded_calls,4,,,probe PID=128; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,30,recorded_calls,2,,,probe PID=128; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,30,recorded_calls,1,,,probe PID=129; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,30,recorded_calls,1,,,probe PID=129; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,30,recorded_calls,4,,,probe PID=129; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,30,recorded_calls,2,,,probe PID=129; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,31,recorded_calls,1,,,probe PID=130; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,31,recorded_calls,1,,,probe PID=130; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,31,recorded_calls,4,,,probe PID=130; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,31,recorded_calls,2,,,probe PID=130; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,30,recorded_calls,1,,,probe PID=131; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,30,recorded_calls,1,,,probe PID=131; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,30,recorded_calls,4,,,probe PID=131; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,30,recorded_calls,2,,,probe PID=131; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=132; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=132; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=132; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=132; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=133; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=133; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=133; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=133; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=134; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=134; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=134; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=134; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,33,recorded_calls,1,,,probe PID=135; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,33,recorded_calls,1,,,probe PID=135; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,33,recorded_calls,4,,,probe PID=135; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,33,recorded_calls,2,,,probe PID=135; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=136; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=136; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=136; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=136; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=137; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=137; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=137; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=137; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,35,recorded_calls,1,,,probe PID=138; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,35,recorded_calls,1,,,probe PID=138; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,35,recorded_calls,4,,,probe PID=138; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,35,recorded_calls,2,,,probe PID=138; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,35,recorded_calls,1,,,probe PID=139; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,35,recorded_calls,1,,,probe PID=139; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,35,recorded_calls,4,,,probe PID=139; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,35,recorded_calls,2,,,probe PID=139; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,36,recorded_calls,1,,,probe PID=140; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,36,recorded_calls,1,,,probe PID=140; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,36,recorded_calls,4,,,probe PID=140; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,36,recorded_calls,2,,,probe PID=140; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,35,recorded_calls,1,,,probe PID=141; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,35,recorded_calls,1,,,probe PID=141; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,35,recorded_calls,4,,,probe PID=141; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,35,recorded_calls,2,,,probe PID=141; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=142; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=142; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=142; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=142; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=143; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=143; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=143; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=143; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=144; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=144; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=144; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=144; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,38,recorded_calls,1,,,probe PID=145; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,38,recorded_calls,1,,,probe PID=145; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,38,recorded_calls,4,,,probe PID=145; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,38,recorded_calls,2,,,probe PID=145; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=146; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=146; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=146; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=146; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=147; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=147; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=147; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=147; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,40,recorded_calls,1,,,probe PID=148; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,40,recorded_calls,1,,,probe PID=148; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,40,recorded_calls,4,,,probe PID=148; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,40,recorded_calls,2,,,probe PID=148; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,40,recorded_calls,1,,,probe PID=149; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,40,recorded_calls,1,,,probe PID=149; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,40,recorded_calls,4,,,probe PID=149; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,40,recorded_calls,2,,,probe PID=149; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,41,recorded_calls,1,,,probe PID=150; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,41,recorded_calls,1,,,probe PID=150; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,41,recorded_calls,4,,,probe PID=150; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,41,recorded_calls,2,,,probe PID=150; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,40,recorded_calls,1,,,probe PID=151; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,40,recorded_calls,1,,,probe PID=151; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,40,recorded_calls,4,,,probe PID=151; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,40,recorded_calls,2,,,probe PID=151; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=152; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=152; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=152; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=152; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=153; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=153; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=153; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=153; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=154; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=154; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=154; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=154; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,43,recorded_calls,1,,,probe PID=155; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,43,recorded_calls,1,,,probe PID=155; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,43,recorded_calls,4,,,probe PID=155; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,43,recorded_calls,2,,,probe PID=155; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=156; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=156; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=156; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=156; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=157; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=157; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=157; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=157; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=158; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=158; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=158; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=158; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=159; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=159; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=159; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=159; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,45,recorded_calls,1,,,probe PID=160; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,45,recorded_calls,1,,,probe PID=160; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,45,recorded_calls,4,,,probe PID=160; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,45,recorded_calls,2,,,probe PID=160; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=161; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=161; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=161; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=161; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=162; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=162; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=162; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=162; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,47,recorded_calls,1,,,probe PID=163; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,47,recorded_calls,1,,,probe PID=163; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,47,recorded_calls,4,,,probe PID=163; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,47,recorded_calls,2,,,probe PID=163; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,47,recorded_calls,1,,,probe PID=164; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,47,recorded_calls,1,,,probe PID=164; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,47,recorded_calls,4,,,probe PID=164; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,47,recorded_calls,2,,,probe PID=164; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,48,recorded_calls,1,,,probe PID=165; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,48,recorded_calls,1,,,probe PID=165; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,48,recorded_calls,4,,,probe PID=165; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,48,recorded_calls,2,,,probe PID=165; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,47,recorded_calls,1,,,probe PID=166; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,47,recorded_calls,1,,,probe PID=166; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,47,recorded_calls,4,,,probe PID=166; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,47,recorded_calls,2,,,probe PID=166; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=167; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=167; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=167; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=167; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=168; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=168; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=168; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=168; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=169; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=169; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=169; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=169; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,50,recorded_calls,1,,,probe PID=170; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,50,recorded_calls,1,,,probe PID=170; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,50,recorded_calls,4,,,probe PID=170; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,50,recorded_calls,2,,,probe PID=170; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=171; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=171; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=171; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=171; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=172; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=172; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=172; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=172; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=173; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=173; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=173; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=173; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=174; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=174; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=174; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=174; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,52,recorded_calls,1,,,probe PID=175; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,52,recorded_calls,1,,,probe PID=175; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,52,recorded_calls,4,,,probe PID=175; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,52,recorded_calls,2,,,probe PID=175; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=176; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=176; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=176; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=176; exact selected compiled version
+observed publication probe,matched,,,empty_dir_setattr,0,recorded_calls,0,,,"probe PID=177; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_listxattr,0,recorded_calls,0,,,"probe PID=177; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,offset_dir_llseek,0,recorded_calls,0,,,"probe PID=177; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,generic_read_dir,0,recorded_calls,0,,,"probe PID=177; unlinked window: watches detached; counter state only, no absence inference"
+observed publication probe,matched,,,empty_dir_setattr,2,recorded_calls,1,,,probe PID=178; exact selected compiled version
+observed publication probe,matched,,,empty_dir_listxattr,2,recorded_calls,1,,,probe PID=178; exact selected compiled version
+observed publication probe,matched,,,offset_dir_llseek,2,recorded_calls,4,,,probe PID=178; exact selected compiled version
+observed publication probe,matched,,,generic_read_dir,2,recorded_calls,2,,,probe PID=178; exact selected compiled version
+online counter differential,matched,,,,,final_unlinked_labels_reconciled,208,,,live status counts after unlink equal final per-CPU and PID exports after releasing observers; counters never reset
+observer readback,matched,,,,,reconciled_counter_labels,208,,,"per-CPU totals equal all PID counts for every function/version label, including zero labels; no observer recursion misses"
+summary,,,,,,KVM_boots,3,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,successful_native_pairs,1,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,native_comparisons,9,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,source_C_admitted_members,2,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,source_C_refused_members,1,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,new_export_names,0,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,runtime_target_callback_loads,208,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,runtime_target_task_loads,6,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,tracked_task_IDs_reclaimed,6,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,counted_state_checks_both_guests,196248,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,checked_queries_during_control_both_guests,12078,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,publication_probe_executions,107,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,publication_probe_checks,4708,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,online_probe_snapshot_pairs,107,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,online_label_delta_checks,12196,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,live_status_snapshots,237,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,refused_complete_offers,21,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,resident_retries_without_target_reload,21,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,refusal_label_preservation_checks,2328,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
+summary,,,,,,observed_hot_callback_versions,30,,,one source guest and matched native pair; fresh verifier refusal propagates to complete-offer refusal; prepared candidates reused and rollback skips refused transactions; process versions preserve checked state; timing is diagnostic only
