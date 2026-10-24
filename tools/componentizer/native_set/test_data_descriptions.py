@@ -139,4 +139,49 @@ int main(void) {
 # The real strong definitions win; the description object adds no live cells.
 run('clang-18','-O2','-static',out/'driver.c',out/'actual.o',out/'reader.o',out/'described-reader.o',out/'descriptions.o','-o',out/'family')
 (out/'controls.json').write_text(json.dumps(controls,indent=2))
-print(json.dumps(dict(controls=len(controls),described=2,pairs_per_execution=8192)))
+# Const externs may have no source debug description, especially incomplete
+# C arrays. Complete them from a persistent, scalar-only native declaration;
+# never turn a mutable native cell into a const promise.
+constant_image='''typedef unsigned long word;
+const unsigned char bytes[16]={1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31};
+const word words[4]={11,22,33,44};
+unsigned char mutable_bytes[16];
+const unsigned char expired[16] __attribute__((section(".init.data")))={1};
+const unsigned char cpu_bytes[16] __attribute__((section(".data..percpu")))={2};
+const word *pointers[4]={words};
+int main(void){return 0;}
+'''
+(out/'constant-image.c').write_text(constant_image)
+run('clang-18','-O0','-g','-fno-pie','-no-pie','-Wl,--unique=.init.data',
+    '-Wl,--unique=.data..percpu',out/'constant-image.c','-o',out/'constant-image')
+run(pahole,'-J','--btf_features=var,global_var',out/'constant-image')
+constant_reader='''typedef unsigned long word;
+extern const unsigned char bytes[]; extern const word words[];
+word observe(word x){return bytes[x&15]+words[x&3];}
+'''
+(out/'constant-reader.c').write_text(constant_reader)
+run('clang-18','-O1','-g','-emit-llvm','-c',out/'constant-reader.c','-o',out/'constant-reader.bc')
+assert run(tool,'attach',out/'constant-reader.bc',out/'constant-image',out/'constant-reader-out.bc').strip()=='2'
+constant_ir=run('llvm-dis-18',out/'constant-reader-out.bc','-o','-')
+for symbol,shape in [('bytes','[16 x i8]'),('words','[4 x i64]')]:
+    declaration=next(line for line in constant_ir.splitlines()if line.startswith('@'+symbol+' ='))
+    assert 'external' in declaration and 'constant '+shape in declaration,declaration
+run('llvm-diff-18',out/'constant-reader.bc',out/'constant-reader-out.bc','observe')
+assert run(tool,'attach',out/'constant-reader-out.bc',out/'constant-image',out/'constant-twice.bc').strip()=='0'
+controls.extend([dict(control='constant-array-element-qualifiers-and-extents',status='PASS'),
+                 dict(control='constant-declaration-idempotence',status='PASS')])
+for label,declaration,expression in [
+    ('const-from-mutable','extern const unsigned char mutable_bytes[];','mutable_bytes[x&15]'),
+    ('const-wrong-width','extern const unsigned short bytes[];','bytes[x&15]'),
+    ('const-wrong-count','extern const unsigned char bytes[8];','bytes[x&7]'),
+    ('const-expired','extern const unsigned char expired[];','expired[x&15]'),
+    ('const-percpu','extern const unsigned char cpu_bytes[];','cpu_bytes[x&15]'),
+    ('const-pointer-elements','extern const word *const pointers[];','(word)pointers[x&3]'),
+    ('const-definition','const unsigned char bytes[16]={9};','bytes[x&15]')]:
+    (out/(label+'.c')).write_text('typedef unsigned long word;\n'+declaration+
+        '\nword observe(word x){return '+expression+';}\n')
+    run('clang-18','-O1','-g','-emit-llvm','-c',out/(label+'.c'),'-o',out/(label+'.bc'))
+    assert run(tool,'attach',out/(label+'.bc'),out/'constant-image',out/(label+'-out.bc')).strip()=='0',label
+    controls.append(dict(control=label,status='refused'))
+(out/'controls.json').write_text(json.dumps(controls,indent=2))
+print(json.dumps(dict(controls=len(controls),described=2,constant_described=2,pairs_per_execution=8192)))

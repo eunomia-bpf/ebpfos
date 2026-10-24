@@ -43,6 +43,24 @@ inline uint64_t scalarDataBits(llvm::DIType *type) {
   }
   return type?type->getSizeInBits():0;
 }
+// C permits const on an array element rather than on the array itself. Keep
+// that qualifier when completing a read-only extern from its actual image
+// declaration; a mutable native object cannot supply a const source promise.
+inline bool constantDataDescription(llvm::DIType *type,
+    std::set<llvm::DIType *> seen={}) {
+  using namespace llvm;
+  if(!type || !seen.insert(type).second)return false;
+  if(auto *derived=dyn_cast<DIDerivedType>(type)) {
+    if(!derived->getAnnotations().empty())return false;
+    if(derived->getTag()==dwarf::DW_TAG_const_type)return true;
+    return (derived->getTag()==dwarf::DW_TAG_typedef ||
+        derived->getTag()==dwarf::DW_TAG_volatile_type) &&
+        constantDataDescription(derived->getBaseType(),seen);
+  }
+  auto *array=dyn_cast<DICompositeType>(type);
+  return array && array->getTag()==dwarf::DW_TAG_array_type &&
+      constantDataDescription(array->getBaseType(),seen);
+}
 inline bool sameScalarDataStorage(llvm::Type *source,llvm::Type *capture,
     const llvm::DataLayout &layout,bool incomplete=false) {
   using namespace llvm;
@@ -78,7 +96,7 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
   auto allocated=persistentGlobalVariables(types);
   SmallVector<GlobalVariable *,16> globals;for(auto &g:module.globals())globals.push_back(&g);
   for(auto *global:globals) {
-    if(!global->isDeclaration() || global->use_empty() || global->isConstant() ||
+    if(!global->isDeclaration() || global->use_empty() ||
         global->isThreadLocal() || global->getAddressSpace() ||
         !global->hasExternalLinkage() || global->getSection()==".ksyms" ||
         global->getSection().contains("percpu"))continue;
@@ -101,7 +119,8 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
     if(!valueType)valueType=variable->type;
     DebugTypes descriptions(types,debug,file,true);
     auto *type=dyn_cast_or_null<DIType>(descriptions.get(valueType));
-    if(!descriptions.supported || !scalarDataDescription(type))continue;
+    if(!descriptions.supported || !scalarDataDescription(type) ||
+        (global->isConstant() && !constantDataDescription(type)))continue;
     Type *storage=global->getValueType();
     if(auto *array=dyn_cast<ArrayType>(storage);array && !array->getNumElements()) {
       auto *actual=types.image.type(types.image.strip(valueType));
@@ -113,7 +132,8 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
           module.getDataLayout().getTypeAllocSize(storage)*8)continue;
     // Complete only an extern declaration; do not create source storage.
     if(storage!=global->getValueType()) {
-      auto *next=new GlobalVariable(module,storage,false,GlobalValue::ExternalLinkage,nullptr,"");
+      auto *next=new GlobalVariable(module,storage,global->isConstant(),
+          GlobalValue::ExternalLinkage,nullptr,"");
       next->copyAttributesFrom(global);
       SmallVector<std::pair<unsigned,MDNode *>,8> metadata;global->getAllMetadata(metadata);
       for(auto [kind,node]:metadata)next->setMetadata(kind,node);
