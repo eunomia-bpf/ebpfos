@@ -1,0 +1,23 @@
+metric,value,unit,scope,seek_result,write_result,write_errno,elapsed_ns
+file_calls,200000,calls,before; private,7,1,0,12646067
+file_calls,200000,calls,before; global,0,1,0,12767179
+file_calls,200000,calls,prepared; private,7,1,0,12576635
+file_calls,200000,calls,prepared; global,0,1,0,12476072
+file_calls,200000,calls,linked; private,7,-1,5,12768149
+file_calls,200000,calls,linked; global,0,-1,5,12748088
+file_calls,200000,calls,restored; private,7,1,0,12464482
+file_calls,200000,calls,restored; global,0,1,0,12611916
+file_calls,200000,calls,unloaded; private,7,1,0,12590015
+file_calls,200000,calls,unloaded; global,0,1,0,12538883
+global_switch_ns,1292873,ns,0 to 1,,,,
+global_switch_ns,32562595,ns,1 to 0,,,,
+private_changed_functions,1,functions,one extracted changed body; no unchanged callee or kernel text copies,,,,
+private_changed_body_bytes,18,bytes,ELF symbol extent; excludes module metadata and allocation rounding,,,,
+private_module_unload_ns,15825556,ns,bounded ordinary nonblocking unload retries; attempts=1,,,,
+global_changed_functions,1,functions,one extracted changed body; no unchanged callee or kernel text copies,,,,
+global_changed_body_bytes,12,bytes,ELF symbol extent; excludes module metadata and allocation rounding,,,,
+global_module_unload_ns,131568050,ns,bounded ordinary nonblocking unload retries; attempts=32,,,,
+added_shared_write_refused,-91,errno,global source check; zero native journal publications,,,,
+global_update_reaches_private_object,1,observations,write_null returns EIO globally; held private null_lseek remains 7,,,,
+global_module_unloaded_while_private_live,1,unloads,private object and its independent module remain usable,,,,
+protected_native_global_refused,-95,errno,unverified native body cannot enter protected admission; zero publication,,,,

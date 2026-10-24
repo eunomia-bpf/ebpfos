@@ -11,6 +11,18 @@
  * Receipt does not select code or assert shared-state compatibility. */
 struct rt_view_offer { int descriptor; };
 struct rt_view_ack { int error; unsigned index; };
+/* Read a complete control record; EOF cannot stand for an acknowledgement. */
+static inline int rt_view_read(int channel,void *data,size_t size)
+{
+ size_t offset=0;
+ while(offset<size){
+  ssize_t got=read(channel,(char *)data+offset,size-offset);
+  if(got<0&&errno==EINTR)continue;
+  if(got<=0)return got<0?-errno:-EPIPE;
+  offset+=got;
+ }
+ return 0;
+}
 /* Suppress only SIGPIPE caused by this write, preserving an already pending
  * signal and the caller's mask. No process-wide signal disposition changes. */
 static inline int rt_view_write(int channel,const void *data,size_t size)

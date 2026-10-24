@@ -776,6 +776,62 @@ def report_source_retirement(verified,native,controls,prior,out):
  table(out,'results',records)
  return dict(verified_contracts_retired=3,native_contracts_retired=3,native_timed_calls=timed,registry_controls=11,**fault)
 
+def report_global_file(raw,protected,out):
+ """A source-checked global update must reach an unchanged object slot."""
+ result=report_object_link(raw/'run',out);assert result['native_publications']==1 and result['refused_batches']==0
+ boot=raw/'run/object-link'
+ replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
+ prepared=[r for r in replies if r['op']=='prepare_global'];assert len(prepared)==2
+ bad,good=prepared
+ assert bad['errno']==-91 and bad['reason']=='source_effects_differ' and bad['kernel_publications']==0 and bad['descriptor']==-1
+ assert good['errno']==0 and good['reason']=='shared_state_effects_equal' and good['kernel_publications']==1
+ assert not good['replacement_verified'] and good['trust']=='trusted native module'
+ private=[r for r in replies if r['op']=='prepare'][0]
+ assert private['reason']=='shared_state_effects_equal' and not private['replacement_verified']
+ records=[]
+ def add(metric,value,unit,scope,**extra):records.append(dict(metric=metric,value=value,unit=unit,scope=scope,**extra))
+ phases=['before','prepared','linked','restored','unloaded'];held=rows(boot/'held.csv.gz')
+ assert len(held)==5 and len({r['pid'] for r in held})==len({r['file'] for r in held})==1
+ for i,phase in enumerate(phases):
+  current=rows(boot/('global-'+phase+'.csv.gz'));assert len(current)==1
+  for label,sample,seek in [('private',held[i],7),('global',current[0],0)]:
+   error=5 if phase=='linked' else 0;written=-1 if error else 1
+   assert sample['phase']==phase and int(sample['private_view'])==int(label=='private') and sample['calls']=='100000' and sample['errors']=='0'
+   assert int(sample['seek_result'])==seek and int(sample['write_result'])==written and int(sample['write_errno'])==error
+   assert int(sample['end_ns'])>int(sample['begin_ns'])
+   add('file_calls',200000,'calls',phase+'; '+label,seek_result=seek,write_result=written,write_errno=error,elapsed_ns=int(sample['end_ns'])-int(sample['begin_ns']))
+ switches=[r for r in replies if r['op']=='switch_global'];assert [(r['from'],r['to'],r['errno']) for r in switches]==[(0,1,0),(1,0,0)]
+ for row in switches:add('global_switch_ns',row['switch_ns'],'ns',str(row['from'])+' to '+str(row['to']))
+ status=[r for r in replies if r['op']=='status'];assert [r['code_units_alive'] for r in status]==[1,0]
+ assert all(r['code_kind']=='module_btf' for r in status)
+ # A global module disappears while the private file and its code stay live.
+ close=next(r['step'] for r in replies if r['op']=='close_global');assert next(r for r in replies if r['op']=='close_view')['step']<good['step']
+ global_release=[r for r in replies if any(v['name']=='global-write' for v in r['retired_source_views'])]
+ private_release=[r for r in replies if any(v['name']=='private-seek' for v in r['retired_source_views'])]
+ assert len(global_release)==len(private_release)==1 and close<global_release[0]['step']<status[0]['step']<private_release[0]['step']
+ for label in ['private','global']:
+  versions=json.loads(gzip.decompress((raw/label/'native-versions.json.gz').read_bytes()))['versions']
+  assert len(versions)==1 and len(versions[0]['entries'])==1
+  target=versions[0]['entries'][0]['target']
+  symbols=gzip.decompress((raw/(label+'-native-symbols.log.gz')).read_bytes()).decode().splitlines()[1:]
+  bodies={fields[3]:int(fields[1],16) for line in symbols if len(fields:=line.split())==4 and fields[2]=='T' and fields[3].startswith('rt_file_'+label+'_v')}
+  assert set(bodies)=={target}
+  add(label+'_changed_functions',1,'functions','one extracted changed body; no unchanged callee or kernel text copies')
+  add(label+'_changed_body_bytes',bodies[target],'bytes','ELF symbol extent; excludes module metadata and allocation rounding')
+  unload=rows(boot/(label+'-unload.csv.gz'));assert len(unload)==1 and unload[0]['module_error']=='0'
+  add(label+'_module_unload_ns',unload[0]['elapsed_ns'],'ns','bounded ordinary nonblocking unload retries; attempts='+unload[0]['attempts'])
+ add('added_shared_write_refused',-91,'errno','global source check; zero native journal publications')
+ add('global_update_reaches_private_object',1,'observations','write_null returns EIO globally; held private null_lseek remains 7')
+ add('global_module_unloaded_while_private_live',1,'unloads','private object and its independent module remain usable')
+ report_object_link(protected,out)
+ refused=[json.loads(line) for line in gzip.decompress((protected/'object-link/object-session.jsonl.gz').read_bytes()).decode().splitlines()][-1]
+ assert refused['op']=='prepare_global' and refused['errno']==-95 and refused['reason']=='native_global_comparison_required'
+ assert refused['kernel_publications']==0 and refused['descriptor']==-1 and not refused['replacement_verified']
+ add('protected_native_global_refused',-95,'errno','unverified native body cannot enter protected admission; zero publication')
+ table(out,'results',records,['metric','value','unit','scope','seek_result','write_result','write_errno','elapsed_ns'])
+ return dict(file_calls=2000000,source_refusals=1,global_publications=1,private_publications=1,unchanged_callee_copies=0,trust='trusted native modules; no changed-function verifier proof')
+
 def report_scheduler_effects(raw,out):
  """Retain scheduler refusals and isolate the one assumption-reader change."""
  from runtime.compatibility import compare
@@ -1036,7 +1092,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','file-trials','file-loop-fault','file-direct-fault','source-retirement','global-file','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='global-file':
+  if len(a.raw)!=2:p.error('global-file requires object/global execution and protected-refusal sessions')
+  print(json.dumps(report_global_file(*a.raw,a.out)));return
  if a.kind=='source-retirement':
   if len(a.raw)!=4:p.error('source-retirement requires verified/native trials, registry controls and prior compiler controls root')
   print(json.dumps(report_source_retirement(*a.raw,a.out)));return

@@ -24,6 +24,7 @@
 #include "source_compatibility.h"
 #include "native_btf.h"
 #include "../include/object_views.h"
+#include "native_policy.h"
 
 struct ObjectPolicy {
  bpf_object *object=nullptr;int program=-1,map=-1;unsigned publications=0;
@@ -106,6 +107,7 @@ int main(int argc,char **argv){
  const bool verified_comparison=mode=="verified-comparison";
  try{
   ObjectPolicy policy(argv[1]);RtSourceCompatibility compatibility;
+  std::unique_ptr<RtNativePolicy> global;
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
   if(libbpf_get_error(types))throw std::runtime_error("native BTF unavailable");
   std::map<std::string,std::vector<unsigned>> ids;
@@ -254,6 +256,60 @@ int main(int argc,char **argv){
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
     result["replacement_verified"]=verified_comparison&&!error;
     result["program_ids"]=std::move(program_ids);
+    }
+   }else if(op=="prepare_global"){
+    auto name=string(*command,"name");std::string reason;unsigned compared=0;
+    auto *bindings=command->getArray("bindings");
+    if(!bindings || bindings->empty() || bindings->size()>RT_NATIVE_CAPACITY || global)throw std::runtime_error("invalid global native batch");
+    std::vector<RtSourceCompatibility::Member> effects;
+    for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid global binding");
+     auto *extension=member->get("effects_extension");
+     effects.push_back({string(*member,"function"),RtSourceCompatibility::read(string(*member,"effects")),extension ? *extension : llvm::json::Value(nullptr)});
+    }
+    if(mode=="protected"){error=-EOPNOTSUPP;reason="native_global_comparison_required";}
+    else error=compatibility.check(effects,reason,compared);
+    result["kernel_publications"]=0;result["descriptor"]=-1;
+    if(!error){
+     int module_fd=-1;auto module=string(*command,"module");
+     auto *targets=rt_module_btf(module,types,module_fd);
+     struct ReleaseTypes {btf *types;int fd;~ReleaseTypes(){btf__free(types);close(fd);}} release{targets,module_fd};
+     auto prepared=std::make_unique<RtNativePolicy>("/native-manager.o");
+     prepared->request.btf_fd=module_fd;prepared->request.count=bindings->size();prepared->request.descriptor=-1;
+     unsigned slot=0;
+     for(auto &binding:*bindings){auto *member=binding.getAsObject();
+      auto replacement=string(*member,"replacement");unsigned found=0;
+      for(unsigned id=btf__type_cnt(types);id<btf__type_cnt(targets);++id){auto *type=btf__type_by_id(targets,id);
+       if(btf_kind(type)==BTF_KIND_FUNC && replacement==btf__name_by_offset(targets,type->name_off)){
+        if(found)throw std::runtime_error("ambiguous global target");found=id;
+       }
+      }
+      if(!found)throw std::runtime_error("missing global target");
+      prepared->request.entries[slot++]={function_id(string(*member,"function")),found,found};
+     }
+     error=prepared->call(6);
+     if(!error){
+      bpf_btf_info info{};unsigned length=sizeof(info);
+      if(bpf_obj_get_info_by_fd(module_fd,&info,&length) || !info.id)throw std::runtime_error("query global module BTF");
+      auto owner=std::to_string(index);compatibility.published(std::move(effects),owner);
+      source_leases.push_back({owner,name,"module_btf",{info.id}});
+      result["kernel_publications"]=1;result["descriptor"]=prepared->request.descriptor;
+      global=std::move(prepared);
+     }
+    }
+    result["name"]=name;result["reason"]=reason;result["compared_versions"]=compared;
+    result["replacement_verified"]=false;result["trust"]="trusted native module";
+   }else if(op=="switch_global" || op=="close_global"){
+    if(!global)throw std::runtime_error("global native journal is not prepared");
+    if(op=="switch_global"){
+     auto from=command->getInteger("from"),to=command->getInteger("to");
+     if(!from || !to || *from<0 || *from>1 || *to<0 || *to>1)throw std::runtime_error("invalid global generation");
+     global->request.from=*from;global->request.to=*to;error=global->call(1);
+     result["switch_ns"]=int64_t(global->request.end-global->request.begin);result["from"]=*from;result["to"]=*to;
+    }else{
+     // Restored calls have drained through the existing native stack audit.
+     global->request.generation=1;error=global->call(5);
+     if(!error)error=global->call(2);
+     if(!error)global.reset();
     }
    }else if(op=="revoke"){
     auto name=string(*command,"name");if(!views.count(name))throw std::runtime_error("unknown object view");

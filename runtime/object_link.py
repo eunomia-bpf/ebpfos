@@ -26,7 +26,7 @@ def main():
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         if q.returncode:raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2000:])
         return q.stdout
-    for name in ['runtime/object_link.py','runtime/host/object_link.cpp','runtime/host/native_btf.h','runtime/host/source_compatibility.h','tools/componentizer/effects/contract.h','runtime/host/object_views.bpf.c','runtime/include/object_views.h']:
+    for name in ['runtime/object_link.py','runtime/host/object_link.cpp','runtime/host/native_btf.h','runtime/host/source_compatibility.h','tools/componentizer/effects/contract.h','runtime/host/object_views.bpf.c','runtime/include/object_views.h','runtime/host/native_policy.h','runtime/host/native_entries.bpf.c','runtime/include/native_entries.h']:
         (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.
@@ -41,7 +41,7 @@ def main():
         commands=[json.loads(line) for line in args.session.read_text().splitlines() if line.strip()]
     for command in commands:
         if isinstance(command.get('expect_errno'),dict):command['expect_errno']=command['expect_errno'][args.mode]
-        members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op')=='prepare' else []
+        members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op') in ['prepare','prepare_global'] else []
         for member in members:
             if 'object' in member:
                 artifact=Path(member['object']).resolve()
@@ -64,9 +64,12 @@ def main():
     from entry_build import sdk_includes
     includes=sdk_includes(args.sdk.resolve(),work,run)
     run('object-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/host/object_views.bpf.c','-o',work/'manager.o'])
+    if any(command['op']=='prepare_global' for command in session):
+        run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/host/native_entries.bpf.c','-o',work/'native-manager.o'])
     libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
     run('object-controller-build',['clang++-18','-static','-O2','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/object_link.cpp',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
     files={'controller':work/'controller','manager.o':work/'manager.o','session.jsonl':prepared,**contracts,**objects}
+    if any(command['op']=='prepare_global' for command in session):files['native-manager.o']=work/'native-manager.o'
     for item in args.file:
         name,path=item.split('=',1)
         if not name or '/' in name or name in files:parser.error('guest basename invalid or duplicated')
