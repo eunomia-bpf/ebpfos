@@ -519,3 +519,12 @@ Coordinator change, 2026-10-20:
 ## WK evaluation takeover (2026-10-20)
 
 > Continue your lane task. WK: the evaluation. (1) Agent evolution on hook-free linked components, with measured application benefit. (2) Overhead at scale: per-call cost of witnessed functions and end-to-end workloads against native; U's RQ2 work is now yours. (3) Keep the STATUS headline current, at most one commit every 30 minutes. Rules: keep every report to one short paragraph plus a CSV. One commit per verified step. No long documents. Do not re-read large files you have already summarized.
+
+> 5 个 lane
+
+Coordinator change, 2026-10-24 (back to five lanes, assistant model, fresh short sessions as before):
+- RT: per-process versions and batch linking. WK: evaluation (agent evolution, overhead, STATUS).
+- P: link entry_check refusals and compiler lowering or ABI gaps.
+- U: verifier stops through field-level hints, inferred across the image and harvested from kernel annotations, checked at writes.
+- V: verified functions not yet running in place (no native entry in the image, or refused at run time), fixed generically in the framework's link path.
+- Also 2026-10-24: a stale .git/index.lock (10-21 10:14) blocked every lane's commits for 2.5 days and the disk filled to 100%. Lanes now remove a lock older than 10 minutes themselves when no git process is running, and an hourly disk guard prunes idle build trees.
