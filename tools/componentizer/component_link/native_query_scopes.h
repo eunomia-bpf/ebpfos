@@ -7,6 +7,9 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/Analysis/InlineCost.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+#include <functional>
 
 namespace component_link {
 // A bare OS entry has no BPF runner supplying an implicit RCU interval.
@@ -31,7 +34,17 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
  unsigned atomic32=koperation_data::descriptorId(module,"atomic32");
  unsigned atomic64=koperation_data::descriptorId(module,"atomic64");
  bool reads=false,needsScope=false;SmallVector<Instruction *,8> exits;
- for(Instruction &instruction:instructions(function)) {
+ SmallPtrSet<Function *,8> visiting,checked;
+ // Outlined scalar readers are ordinary compiled bodies. Inspect the whole
+ // acyclic reader closure, then inline it so every terminal path releases
+ // the same interval as its entry. Shared helper definitions stay unchanged.
+ std::function<bool(Function &)> inspect=[&](Function &body) {
+ if(checked.contains(&body))return true;
+ if(!visiting.insert(&body).second || body.isDeclaration() ||
+    !(body.getReturnType()->isIntegerTy() || body.getReturnType()->isVoidTy()) ||
+    body.hasPersonalityFn())return false;
+ SmallVector<Instruction *,8> bodyExits;
+ for(Instruction &instruction:instructions(body)) {
   if(isa<DbgInfoIntrinsic>(instruction))continue;
   if(auto *load=dyn_cast<LoadInst>(&instruction)) {
    // READ_ONCE remains a volatile load; an RCU interval neither folds the
@@ -40,7 +53,7 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
    reads=true;needsScope|=load->getType()->isPointerTy();continue;
   }
   if(auto *store=dyn_cast<StoreInst>(&instruction)) {
-   if(!store->isSimple() || !store->getValueOperand()->getType()->isIntegerTy())return false;
+   if(&body!=&function || !store->isSimple() || !store->getValueOperand()->getType()->isIntegerTy())return false;
    continue;
   }
   if(isa<PtrToIntInst>(instruction) || instruction.mayWriteToMemory()) {
@@ -56,29 +69,37 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
     if(!id || !id->getZExtValue())return false;
     if(current && id->equalsInt(current) && call->arg_empty() && !call->doesNotReturn()) {needsScope=true;continue;}
     if(((atomic32 && id->equalsInt(atomic32)) ||
-        (atomic64 && id->equalsInt(atomic64))) && !call->doesNotReturn())continue;
+        (atomic64 && id->equalsInt(atomic64))) && !call->doesNotReturn() && &body==&function)continue;
     if(terminal && id->equalsInt(terminal) && call->doesNotReturn() && call->arg_empty()) {
-     exits.push_back(call);continue;
+     bodyExits.push_back(call);continue;
     }
     return false;
    }
    if(auto *fill=dyn_cast<MemSetInst>(call)) {
-    if(fill->isVolatile() || !isa<ConstantInt>(fill->getLength()) ||
+    if(&body!=&function || fill->isVolatile() || !isa<ConstantInt>(fill->getLength()) ||
        fill->getDestAddressSpace())return false;
     continue;
    }
    auto *callee=call->getCalledFunction();
-   if(!callee || !callee->isIntrinsic() || call->mayHaveSideEffects() || !call->doesNotAccessMemory())return false;
-  } else if(isa<ReturnInst>(instruction))exits.push_back(&instruction);
+   if(!callee)return false;
+   if(callee->isIntrinsic()) {
+    if(call->mayHaveSideEffects() || !call->doesNotAccessMemory())return false;
+   } else if(call->isMustTailCall() || call->getFunctionType()!=callee->getFunctionType() ||
+       call->getCallingConv()!=callee->getCallingConv() || callee->isInterposable() ||
+       !isInlineViable(*callee).isSuccess() || !inspect(*callee))return false;
+  } else if(isa<ReturnInst>(instruction))bodyExits.push_back(&instruction);
   else if(instruction.mayHaveSideEffects() && !isa<UnreachableInst>(instruction))return false;
  }
- if(!reads || !needsScope || exits.empty())return false;
  // A nonreturning path must leave through the retained terminal operation;
  // adding a scope must not manufacture an unmatched escape on another edge.
- for(BasicBlock &block:function)if(isa<UnreachableInst>(block.getTerminator())) {
+ for(BasicBlock &block:body)if(isa<UnreachableInst>(block.getTerminator())) {
   auto *call=dyn_cast_or_null<CallInst>(block.getTerminator()->getPrevNonDebugInstruction());
-  if(!call || !call->doesNotReturn() || !llvm::is_contained(exits,call))return false;
+  if(!call || !call->doesNotReturn() || !llvm::is_contained(bodyExits,call))return false;
  }
+ if(bodyExits.empty())return false;
+ visiting.erase(&body);checked.insert(&body);return true;
+ };
+ if(!inspect(function) || !reads || !needsScope)return false;
  auto type=FunctionType::get(Type::getVoidTy(module.getContext()),false);
  for(StringRef name:{"bpf_rcu_read_lock","bpf_rcu_read_unlock"}) {
   auto ids=image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)return false;
@@ -89,6 +110,24 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
    if(!f || !f->isDeclaration() || f->getFunctionType()!=type ||
       f->getCallingConv()!=CallingConv::C || f->getSection()!=".ksyms")return false;
   }
+ }
+ // The complete reader closure and both scope declarations checked before
+ // mutation. Inlining retains volatile accesses and original failure paths.
+ while(true) {
+  CallInst *selected=nullptr;
+  for(Instruction &instruction:instructions(function))
+   if(auto *call=dyn_cast<CallInst>(&instruction))
+    if(auto *callee=call->getCalledFunction();callee && !callee->isIntrinsic()) {
+     selected=call;break;
+    }
+  if(!selected)break;
+  InlineFunctionInfo information;
+  if(!InlineFunction(*selected,information).isSuccess())
+   report_fatal_error("native scoped reader inline failed");
+ }
+ for(Instruction &instruction:instructions(function)) {
+  if(isa<ReturnInst>(instruction))exits.push_back(&instruction);
+  else if(auto *call=dyn_cast<CallInst>(&instruction);call && call->doesNotReturn())exits.push_back(call);
  }
  auto declaration=[&](StringRef name) {
   if(auto *f=module.getFunction(name))return f;
