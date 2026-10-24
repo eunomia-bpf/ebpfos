@@ -22,8 +22,9 @@
 
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required);
-static cl::opt<std::string> Root("function", cl::Required);
+static cl::opt<std::string> Root("function", cl::init(""));
 static cl::opt<std::string> Output("output", cl::Required);
+static cl::opt<bool> Inventory("inventory",cl::desc("Emit direct whole-image calls and source protocol uses as CSV"));
 static cl::opt<bool> SharedState("shared-state", cl::desc("Compare shared storage effects; allow an entry return change"));
 static cl::opt<bool> LinuxPrimitives("linux-primitives", cl::desc("Assume stock Linux spin_lock/unlock, RCU read-side and get_file/fput contracts"));
 
@@ -599,12 +600,23 @@ struct Reader {
   }
 };
 
+#include "../effects/inventory.h"
+
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   LLVMContext context;
   SMDiagnostic diagnostic;
   auto module = parseIRFile(Input, diagnostic, context);
   if (!module) { diagnostic.print(argv[0], errs()); return 2; }
+  if(Inventory) {
+    if(!Root.empty() || SharedState || LinuxPrimitives) {
+      errs()<<"--inventory is separate from per-export compatibility contracts\n";return 2;
+    }
+    std::error_code error;raw_fd_ostream output(Output,error);
+    if(error){errs()<<error.message()<<'\n';return 2;}
+    inventory(*module,output);return 0;
+  }
+  if(Root.empty()){errs()<<"--function or --inventory is required\n";return 2;}
   auto *function = module->getFunction(Root);
   if (!function || function->isDeclaration()) { errs() << "source definition unavailable\n"; return 2; }
   Reader reader(*module);

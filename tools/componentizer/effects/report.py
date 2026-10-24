@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Summarize a shared image, migration checks and completed control suites."""
+import argparse
+import csv
+import gzip
+import json
+from pathlib import Path
+
+
+def opened(path):
+    return path.open('rb') if path.exists() else gzip.open(str(path) + '.gz', 'rb')
+
+
+def same(left, right):
+    with opened(left) as a, opened(right) as b:
+        while True:
+            x, y = a.read(1 << 20), b.read(1 << 20)
+            if x != y:
+                return False
+            if not x:
+                return True
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--config', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    a = p.parse_args()
+    config = json.loads(a.config.read_text())
+    with Path(config['image_summary']).open() as stream:
+        rows = list(csv.DictReader(stream))
+    for suffix in ('scalar', 'sites', 'pointers', 'nulls', 'hints', 'hints.writers.tsv',
+                   'hints.writers.tsv.fields.tsv', 'hints.writers.tsv.effects.tsv',
+                   'hints.writers.tsv.unknown.tsv', 'hints.writers.tsv.arguments.tsv'):
+        assert same(Path(config['baseline']) / ('image.' + suffix), Path(config['tables']) / ('fields.' + suffix)), suffix
+        rows.append(dict(kind='migration', item=suffix, count=1, detail='byte-identical to prior shared field analysis'))
+    total = 0
+    for suite in config['suites']:
+        path = Path(suite['path'])
+        if suite['format'] == 'json_list':
+            controls = json.loads(path.read_text())
+        else:
+            with path.open() as stream:
+                controls = list(csv.DictReader(stream))
+            if suite['format'] == 'host_control':
+                controls = [r for r in controls if r.get('kind') == 'host_control']
+                assert all(r['expected'] == r['actual'] for r in controls)
+            elif suite['format'] == 'passed':
+                assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
+        assert len(controls) == suite['expected'], suite['name']
+        rows.append(dict(kind='controls', item=suite['name'], count=len(controls), detail=str(path)))
+        total += len(controls)
+    for name in config['retired']:
+        assert not Path(name).exists(), name
+        rows.append(dict(kind='retired_private_code', item=name, count=1, detail='shared image.py/field_writes.cpp/test_image.py replace this implementation'))
+    for reuse in config['reuse']:
+        rows.append(dict(kind='shared_or_historical_source', item=reuse['source'], count=1, detail=reuse['status']))
+    rows.append(dict(kind='delivered', item='new_KVM_runs', count=0))
+    a.out.mkdir(parents=True, exist_ok=True)
+    target = a.out / 'results.csv'
+    with target.open('w') as stream:
+        table = csv.DictWriter(stream, fieldnames=['kind', 'item', 'count', 'associated_functions',
+                                                   'verified_gain', 'linked_gain', 'detail'], lineterminator='\n')
+        table.writeheader()
+        table.writerows(rows)
+    assert target.stat().st_size <= 1_000_000
+    print(json.dumps(dict(controls=total, unchanged_outputs=10, retired_private_files=len(config['retired']),
+                          csv_bytes=target.stat().st_size, kvm_runs=0)))
+
+
+if __name__ == '__main__':
+    main()

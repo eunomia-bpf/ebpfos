@@ -1,0 +1,79 @@
+{
+  "raw": "results/u-shared-effects-20261024",
+  "image_summary": "results/u-shared-effects-20261024/image-summary.csv",
+  "baseline": "results/u-annotated-field-writers-20261024",
+  "tables": "results/u-shared-effects-20261024/tables-final",
+  "suites": [
+    {
+      "name": "image_cache_and_writes",
+      "path": "results/u-shared-effects-20261024/image-controls-final/controls.csv",
+      "format": "passed",
+      "expected": 16
+    },
+    {
+      "name": "field_hints",
+      "path": "results/u-shared-effects-20261024/field-controls/summary.json",
+      "format": "json_list",
+      "expected": 20
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-shared-effects-20261024/complete/results.csv",
+      "format": "host_control",
+      "expected": 23
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-shared-effects-20261024/storage/controls.csv",
+      "format": "rows",
+      "expected": 17
+    },
+    {
+      "name": "linux_primitives",
+      "path": "results/u-shared-effects-20261024/linux/controls.csv",
+      "format": "rows",
+      "expected": 24
+    }
+  ],
+  "retired": [
+    "experiments/u-imports/annotated-field-writers-20261024/build.py",
+    "experiments/u-imports/annotated-field-writers-20261024/probe.cpp",
+    "experiments/u-imports/annotated-field-writers-20261024/report.py",
+    "experiments/u-imports/annotated-field-writers-20261024/test_query.py"
+  ],
+  "reuse": [
+    {
+      "source": "tools/componentizer/idioms/field_write_table.cpp",
+      "status": "retired_implementation; compatibility symlink to shared field_writes.cpp"
+    },
+    {
+      "source": "tools/componentizer/link_compat/source_effects.cpp",
+      "status": "retired_implementation by RT; compatibility symlink to shared source_effects.cpp"
+    },
+    {
+      "source": "experiments/p-asm-files/record-writer-views-20261021",
+      "status": "historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P"
+    },
+    {
+      "source": "experiments/p-asm-files/address-copy-writers-20261021",
+      "status": "historical measurement retained; shared exact-MC memory and pointer-origin helpers reused"
+    },
+    {
+      "source": "experiments/pp-process-versions/field_report.py",
+      "status": "historical VMA KVM measurement, not a source analyzer; no handwritten policy treated as inferred effects"
+    },
+    {
+      "source": "experiments/pp-process-versions/factory_effects.h",
+      "status": "historical rollback workload retained; progress counters and effect prefixes are not source-effect proofs"
+    }
+  ],
+  "image": {
+    "input": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "btf": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf",
+    "field_reader": ".build/u-shared-effects-20261024/field-reader",
+    "protocol_reader": ".build/u-shared-effects-20261024/source-reader",
+    "cache": ".build/source-effects-cache",
+    "output": "results/u-shared-effects-20261024/effects.csv",
+    "frontier": "results/u-stack-field-writers-20261024/retained-frontier.csv"
+  }
+}

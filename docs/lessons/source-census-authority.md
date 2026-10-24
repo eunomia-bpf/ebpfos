@@ -48,6 +48,16 @@ upper bounds: 348 exact observations refute five scalar candidates, including
 counterexample. Construction, valid alternative objects and replacement still need proof.
 An unrelated scalar cell sharing the same BTF value type is not the same field.
 
+The [shared source-effects inventory](../../experiments/u-imports/shared-effects-20261024/analysis.md)
+consolidates the writer engine and RT's compatibility reader under
+`tools/componentizer/effects`. One cached CSV retains individual scalar and
+pointer writes, initializers, field reads, calls, source protocol uses and
+unknown effects for every source definition. Inlined debug scopes are use
+observations, not balanced lock/RCU/reference proofs; field ranges do not
+bound retries or list walks. The detailed per-export compatibility check
+still refuses unresolved effects. Four private annotation-query scripts are
+retired; historical runtime workloads do not become inferred contracts.
+
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 
 On October 2 at 06:12 UTC, [124f1c22](https://github.com/eunomia-bpf/ebpfos/commit/124f1c22b0163a907b7188c1c3e9c982ca543efd) followed selected ops-table parameters through SSA casts/freezes and uniquely resolved direct calls. The [whole flow report](https://github.com/eunomia-bpf/ebpfos/blob/124f1c22b0163a907b7188c1c3e9c982ca543efd/experiments/p-planner/entry-table-flow.md) records three eventfd/pipe routes converging on one `file_init_path` provider-store instruction: LLVM field index two, byte offset eight in a 184-byte `file`, matching BTF's `f_op`. It excludes memory-carried flow, PHIs, selects, indirect calls and unresolved callees; no live registration, alias/lifetime safety or new guest result follows. Removing the three descriptive fields left the old contract and eight planner tables unchanged. Raw: `results/p-table-flow-20261002/`. The [recovered analysis](../history/data/p-table-flow-20261002.tar.gz.md) and [small CSV](../history/data/p-table-flow-20261002.tar.gz.diagnostics.csv) identify zero-based argument-root schemas, equal saved flow tables and the bounded immediate-return uses. The filename `flow-verified.tsv` denotes that host query, not stock admission.

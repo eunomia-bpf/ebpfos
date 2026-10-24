@@ -1,0 +1,54 @@
+kind,item,count,associated_functions,verified_gain,linked_gain,detail
+scope,source_functions,20965,,,,
+inventory,assembly,32837,,,,
+inventory,call,64462,,,,
+inventory,field_hint,253,,,,
+inventory,field_read,52350,,,,
+inventory,field_write,59231,,,,
+inventory,function,20965,,,,
+inventory,initializer,587346,,,,
+inventory,lock,9768,,,,
+inventory,lock_annotation,6995,,,,
+inventory,memory_effect,56436,,,,
+inventory,rcu,3091,,,,
+inventory,refcount,1581,,,,
+inventory,unknown,122043,,,,
+protocol_observations,lock:direct_call,5189,,,,
+protocol_observations,lock:inlined_source_scope,4579,,,,
+protocol_observations,lock_annotation:linux_source_annotation,6995,,,,
+protocol_observations,rcu:direct_call,308,,,,
+protocol_observations,rcu:inlined_source_scope,2783,,,,
+protocol_observations,refcount:direct_call,175,,,,
+protocol_observations,refcount:inlined_source_scope,1406,,,,
+retained_stop_class,index_range,133,4,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,loop_bounds,105,6,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,pointer_may_be_NULL,198,2,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,pointer_origin,177,8,0,0,source association only; no accepted hints or admission rerun
+retained_stop_class,verifier_complexity,54,0,0,0,source association only; no accepted hints or admission rerun
+delivered,accepted_field_read_facts,0,,,,
+migration,scalar,1,,,,byte-identical to prior shared field analysis
+migration,sites,1,,,,byte-identical to prior shared field analysis
+migration,pointers,1,,,,byte-identical to prior shared field analysis
+migration,nulls,1,,,,byte-identical to prior shared field analysis
+migration,hints,1,,,,byte-identical to prior shared field analysis
+migration,hints.writers.tsv,1,,,,byte-identical to prior shared field analysis
+migration,hints.writers.tsv.fields.tsv,1,,,,byte-identical to prior shared field analysis
+migration,hints.writers.tsv.effects.tsv,1,,,,byte-identical to prior shared field analysis
+migration,hints.writers.tsv.unknown.tsv,1,,,,byte-identical to prior shared field analysis
+migration,hints.writers.tsv.arguments.tsv,1,,,,byte-identical to prior shared field analysis
+controls,image_cache_and_writes,16,,,,results/u-shared-effects-20261024/image-controls-final/controls.csv
+controls,field_hints,20,,,,results/u-shared-effects-20261024/field-controls/summary.json
+controls,complete_source,23,,,,results/u-shared-effects-20261024/complete/results.csv
+controls,shared_storage,17,,,,results/u-shared-effects-20261024/storage/controls.csv
+controls,linux_primitives,24,,,,results/u-shared-effects-20261024/linux/controls.csv
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/build.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/probe.cpp,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/report.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+retired_private_code,experiments/u-imports/annotated-field-writers-20261024/test_query.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
+shared_or_historical_source,tools/componentizer/idioms/field_write_table.cpp,1,,,,retired_implementation; compatibility symlink to shared field_writes.cpp
+shared_or_historical_source,tools/componentizer/link_compat/source_effects.cpp,1,,,,retired_implementation by RT; compatibility symlink to shared source_effects.cpp
+shared_or_historical_source,experiments/p-asm-files/record-writer-views-20261021,1,,,,historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P
+shared_or_historical_source,experiments/p-asm-files/address-copy-writers-20261021,1,,,,historical measurement retained; shared exact-MC memory and pointer-origin helpers reused
+shared_or_historical_source,experiments/pp-process-versions/field_report.py,1,,,,"historical VMA KVM measurement, not a source analyzer; no handwritten policy treated as inferred effects"
+shared_or_historical_source,experiments/pp-process-versions/factory_effects.h,1,,,,historical rollback workload retained; progress counters and effect prefixes are not source-effect proofs
+delivered,new_KVM_runs,0,,,,

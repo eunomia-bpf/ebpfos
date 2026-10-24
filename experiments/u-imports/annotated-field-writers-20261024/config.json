@@ -1,0 +1,12 @@
+{
+  "raw": "results/u-annotated-field-writers-20261024",
+  "historical_commit": "5c3002e54b9d7e8f1b48e61c1af1c680148f4b13",
+  "shared_analysis": "tools/componentizer/effects/image.py",
+  "shared_controls": "tools/componentizer/effects/test_image.py",
+  "retired_private_code": [
+    "build.py",
+    "probe.cpp",
+    "report.py",
+    "test_query.py"
+  ]
+}
