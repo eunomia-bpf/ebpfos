@@ -150,6 +150,14 @@ public:
  bool observe(){auto *p=getenv("RT_LINK_COUNT_PLAN"),*o=getenv("RT_LINK_COUNT_OBJECT");if(!p&&!o)return true;if(!p||!o)return false;std::ofstream(output+"/sample-attachments.csv")<<"function,version,slot,rc\n";observing=observer.open(p,o,true,output);return observing;}
  llvm::json::Object execute(const llvm::json::Object &command){
   std::string op=command.getString("op").value_or("").str();int error=0;bool partial=false;llvm::json::Array outcomes,retired;unsigned detached=0;
+  // Status options are refused before publication, view handoff or workload
+  // execution. A diagnostic error must never conceal a completed mutation.
+  if(op!="status"&&(command.get("lifetimes")||command.get("lifetime_wait_ms")||command.get("lifetime_candidates"))){
+   llvm::json::Array active,bindings;for(auto &[name,index]:selected){active.push_back(name);bindings.push_back(llvm::json::Object{{"function",name},{"candidate",int64_t(index)},{"version",int64_t(version(index))}});}
+   return llvm::json::Object{{"op",op},{"scope","task"},{"errno",-EINVAL},{"reason","runtime_refusal"},
+    {"recovery_pending",bool(owner.active)},{"selection_known",!owner.active},{"recovered_pending",false},{"history_depth",int64_t(history.size())},{"partial",false},
+    {"active",std::move(active)},{"bindings",std::move(bindings)},{"functions",llvm::json::Array{}}};
+  }
   if(op=="join")return workload.join();
   if(op=="job_status")return workload.status();
   if(op=="offer_view"){

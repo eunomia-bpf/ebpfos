@@ -26,7 +26,7 @@ static int rt_link_transition(Loaded &manager,rt_entry_request &r,unsigned from,
  return rc;
 }
 class RtFunctionLinkService {
- struct Version {Loaded program;Binding binding;};
+ struct Version {Loaded program;Binding binding;unsigned program_id=0;};
  struct Journal {Loaded manager;rt_entry_request request{};Candidate source{};unsigned state=0,slots[2]={0,0};};
  struct Member {Candidate source{};std::vector<Version> versions;std::vector<std::unique_ptr<Journal>> journals;Journal *current=nullptr;unsigned selected=0;bool published=false;};
  struct Change {std::string name;unsigned before,after;};
@@ -172,7 +172,8 @@ class RtFunctionLinkService {
    if(auto *site=row->getObject("site"))m.source.ip=site->getInteger("trace_address").value_or(0);
   }
   unsigned version=m.versions.size()+1;
-  m.versions.push_back({candidate.program,{unsigned(candidate.program.fd),unsigned(candidate.compiled_id),candidate.address,object->str(),table->str(),prefix}});
+  bpf_prog_info info{};unsigned bytes=sizeof(info);unsigned id=bpf_obj_get_info_by_fd(candidate.program.fd,&info,&bytes)?0:info.id;
+  m.versions.push_back({candidate.program,{unsigned(candidate.program.fd),unsigned(candidate.compiled_id),candidate.address,object->str(),table->str(),prefix},id});
   std::string stage;int rc=open_journal(m,version,stage);
   if(rc){close(m.versions.back().program);m.versions.pop_back();return {name,stage=="cold_link"?link_reason(rc):"runtime_refusal",stage,rc};}
   if(found==members.end())members.emplace(name,std::move(fresh));
@@ -214,10 +215,29 @@ class RtFunctionLinkService {
   for(auto &[name,version]:targets){
    auto &v=members.at(name)->versions[version-1];bool changed=v.program.fd>=0;
    if(observing)detached+=observer.detach(name,version);
-   if(changed){bpf_prog_info info{};unsigned bytes=sizeof(info);unsigned id=bpf_obj_get_info_by_fd(v.program.fd,&info,&bytes)?0:info.id;
+   if(changed){unsigned id=v.program_id;
     close(v.program);retired.push_back(llvm::json::Object{{"function",name},{"candidate",version},{"version",version},{"program_id",int64_t(id)}});}
    for(auto &row:outcomes)if(auto *item=row.getAsObject())if(item->getString("function")==name){(*item)["applied"]=changed;(*item)["reason"]=changed?"retired":"already_retired";}
   }return 0;
+ }
+ using LifetimeKey=std::pair<std::string,unsigned>;
+ llvm::json::Array lifetimes(unsigned wait_ms,unsigned &polls,const std::set<LifetimeKey> *wait_for)const{
+  auto now=[](){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;};
+  auto deadline=now()+uint64_t(wait_ms)*1000000;
+  for(;;){llvm::json::Array rows;bool pending=false;++polls;
+   for(auto &[name,m]:members)for(unsigned i=0;i<m->versions.size();++i){auto &v=m->versions[i];
+    int fd=v.program_id?bpf_prog_get_fd_by_id(v.program_id):-1;
+    int error=v.program_id?(fd<0?-errno:0):-ENODATA;if(fd>=0)::close(fd);
+    bool resident=v.program.fd>=0;
+    pending|=!resident&&!error&&(!wait_for||wait_for->count({name,i+1}));
+    rows.push_back(llvm::json::Object{{"function",name},{"candidate",i+1},{"version",i+1},{"program_id",int64_t(v.program_id)},{"resident",resident},{"lookup_errno",error}});
+   }
+   // Diagnostic polling drops only its own temporary lookup descriptors.
+   // Published entry leases can outlive loader handles and an empty binding
+   // set. Neither timeout nor an unlinked site establishes quiescence.
+   if(!pending||!wait_ms||now()>=deadline)return rows;
+   usleep(10000);
+  }
  }
  llvm::json::Array active()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(name);return result;}
  llvm::json::Array bindings()const{llvm::json::Array result;for(auto &[name,m]:members)if(m->selected)result.push_back(llvm::json::Object{{"function",name},{"candidate",m->selected},{"physical",m->current->state}});return result;}
@@ -233,8 +253,30 @@ public:
   if(command.getString("op")=="exec"&&command.get("rollback_on_failure"))return llvm::json::Object{{"op","exec"},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
   std::string op=command.getString("op").value_or("").str();llvm::json::Array outcomes,retired;unsigned detached=0;int error=0,recovery=0;bool refused=false;
   if(op=="spawn"||op=="join"||op=="job_status"||op=="commit")return llvm::json::Object{{"op",op},{"errno",-EOPNOTSUPP},{"reason","task_scope_required"}};
-  if(op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}
-  if(op=="status"){for(auto &[name,m]:members){error=query(*m,"status-"+name);if(error)break;}}
+  // These options describe status only. Validate before an exec, publication,
+  // unlink or retirement can have effects; an invalid query scope must never
+  // turn a completed mutation into an EINVAL reply.
+  if(op!="status"&&(command.get("lifetimes")||command.get("lifetime_candidates")||command.get("lifetime_wait_ms")))error=-EINVAL;
+  if(!error&&op=="status"&&command.get("lifetimes")&&!command.getBoolean("lifetimes"))error=-EINVAL;
+  unsigned wait_ms=0;std::set<LifetimeKey> wait_for;bool limited=command.get("lifetime_candidates");
+  if(!error&&limited){
+   auto *list=command.getArray("lifetime_candidates");
+   if(op!="status"||!command.getBoolean("lifetimes").value_or(false)||!list)error=-EINVAL;
+   else for(auto &value:*list){auto *row=value.getAsObject();if(!row){error=-EINVAL;break;}
+    auto name=row->getString("function");auto candidate=row->getInteger("candidate");
+    if(!name||!candidate||*candidate<=0){error=-EINVAL;break;}
+    auto found=members.find(name->str());if(found==members.end()||uint64_t(*candidate)>found->second->versions.size()){error=-EINVAL;break;}
+    wait_for.emplace(name->str(),unsigned(*candidate));
+   }
+  }
+  if(!error&&op=="status"&&command.get("lifetime_wait_ms")){
+   auto value=command.getInteger("lifetime_wait_ms");
+   if(!command.getBoolean("lifetimes").value_or(false)||!value||*value<0||*value>5000)error=-EINVAL;
+   else wait_ms=unsigned(*value);
+  }
+  if(!error&&op=="exec"){if(!pending.empty())return llvm::json::Object{{"op",op},{"errno",-EOWNERDEAD},{"reason","recovery_required"}};return rt_link_exec(command,output);}
+  if(error){}
+  else if(op=="status"){for(auto &[name,m]:members){error=query(*m,"status-"+name);if(error)break;}}
   else if(op=="retire")error=retire(command,outcomes,retired,detached);
   else if(op=="rollback"){
    bool failed=!pending.empty();if(!failed){if(history.empty())error=-ENOENT;else pending=history.back();}
@@ -298,6 +340,7 @@ public:
    {"reason",error?(error==-EOWNERDEAD?"recovery_required":op=="rollback"&&error==-ENOENT?"no_transaction":"runtime_refusal"):refused?"partial":"complete"},
    {"active",active()},{"bindings",bindings()},{"functions",std::move(outcomes)}};
   if(!error&&op=="status"&&command.getBoolean("counts").value_or(false))result["counts"]=std::move(counts);
+  if(!error&&op=="status"&&command.getBoolean("lifetimes").value_or(false)){unsigned polls=0;result["programs"]=lifetimes(wait_ms,polls,limited?&wait_for:nullptr);result["lifetime_polls"]=int64_t(polls);}
   if(op=="retire"){result["retired"]=std::move(retired);result["detached_observers"]=int64_t(detached);}
   return result;
  }

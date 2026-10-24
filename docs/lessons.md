@@ -1573,3 +1573,5 @@ The [native observer/direct-entry coexistence lesson](lessons/observer-occupies-
 - [Bulk-memory NULL guards must precede the operation](lessons/bulk-memory-null-guard-order.md) — Leading intrinsics escaped later scalar checks;dynamic zero-byte operations must preserve their no-access path.
 
 - [Dynamic-pointer backing storage](lessons/dynptr-backing-storage.md) — The frozen L1 helper rejected stack storage; owned map-value backing admitted the local-buffer client.
+
+- [Diagnostic options must be validated before mutation](lessons/diagnostic-options-before-mutation.md) — Status-only lifetime fields once returned EINVAL after unlinking live exports; both runtime services now refuse them before effects.
