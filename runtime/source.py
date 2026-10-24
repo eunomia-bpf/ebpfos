@@ -116,6 +116,8 @@ def configure(args):
     spec=importlib.util.spec_from_file_location('rt_scoped_compiler',directory/'run.py')
     wk=importlib.util.module_from_spec(spec);sys.modules[spec.name]=wk;spec.loader.exec_module(wk)
     wk.ROOT=ROOT;wk.TOOLS=ROOT/'tools/componentizer';wk.KERNEL_BUILD=args.btf.resolve().parent
+    # An explicit BTF input may have any filename; lower against that table.
+    wk.image_btf=lambda:args.btf.resolve()
     wk.BPF_CPU=args.bpf_cpu;wk.CACHE=None;wk.NATIVE_SET=args.native_set.resolve()
     registry=getattr(args,'native_registry',None)
     wk.NATIVE_REGISTRY=registry.resolve()if registry else None
