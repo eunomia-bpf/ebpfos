@@ -265,7 +265,21 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
         // real body was available. Extraction retains that profile, not a
         // replacement body or a memory capability. Recheck definitions.
         auto contract=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
-        if (!contract.isStringAttribute() || contract.getValueAsString()!="read")return false;
+        auto representation=callee->getAttributes().getParamAttr(index,"ebpfos.address.value");
+        bool readResult=representation.isStringAttribute() &&
+            representation.getValueAsString()=="read-result";
+        bool ordinaryRead=contract.isStringAttribute() && contract.getValueAsString()=="read";
+        if(!ordinaryRead) {
+          if(!readResult)return false;
+          // This representation profile can also return the incoming view.
+          // Close every use of that result in this caller; a returned pointer
+          // or reconstructed word must not conceal a write or escape.
+          if(call->getType()->isPointerTy()) {
+            if(!addressRepresentationResult(*callee))return false;
+            pending.push_back(call);
+          } else if(call->getType()->isIntegerTy() && integerAddressUse(*call))
+            pending.push_back(call);
+        }
         observed=true;continue;
       }
       if(incomingViews.contains(value))incomingViews.insert(&formal);

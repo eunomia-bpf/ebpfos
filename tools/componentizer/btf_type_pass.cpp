@@ -2256,36 +2256,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
 // Apply this only to matching compiled global definitions, never arbitrary
 // pointers inferred from value analysis or a native caller frame.
 
-// Source primitive/void pointers use stock untrusted memory rather than a
-// native record identity. Recognizing this shape establishes no memory extent.
-static bool primitiveMemoryPointer(Function &function, unsigned index,
-                                   DIType *source) {
-    auto *argument=function.getArg(index);
-    if (!argument->getType()->isPointerTy() ||
-        argument->getType()->getPointerAddressSpace()!=0)return false;
-    auto unqualified=[](DIType *type) {
-      while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-        unsigned tag=derived->getTag();
-        if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
-            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
-        type=derived->getBaseType();
-      }
-      return type;
-    };
-    auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
-    if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-        pointer->getSizeInBits()!=function.getParent()->getDataLayout().getPointerSizeInBits(0) ||
-        !ImageTypes::pointerTags(pointer).empty())return false;
-    auto *base=unqualified(pointer->getBaseType());
-    // BTF floats are not primitive memory arguments in the stock contract.
-    bool primitive=!base;
-    if (auto *basic=dyn_cast_or_null<DIBasicType>(base))
-      primitive=basic->getEncoding()!=dwarf::DW_ATE_float &&
-                basic->getEncoding()!=dwarf::DW_ATE_complex_float;
-    if (auto *record=dyn_cast_or_null<DICompositeType>(base))
-      primitive=record->getTag()==dwarf::DW_TAG_enumeration_type;
-    return primitive;
-}
+using ebpfos::readonly_arguments::primitiveMemoryPointer;
 static bool unobservedPrimitivePointer(Function &function, unsigned index,
                                       DIType *source) {
     // readnone alone does not establish this stronger unused-value property:
@@ -2910,9 +2881,10 @@ struct ReadChains : PassInfoMixin<ReadChains> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     ebpfos::markRecordWriterContracts(module);
     unsigned count=readonlyChains(module);
+    unsigned contracts=ebpfos::readonly_arguments::retainPreparedPrimitiveReadContracts(module);
     if(verifyModule(module,&errs()))report_fatal_error("invalid read-chain lowering");
-    outs()<<json::Value(json::Object{{"read_chain_loads",count}})<<'\n';
-    return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    outs()<<json::Value(json::Object{{"read_chain_loads",count},{"prepared_primitive_reads",contracts}})<<'\n';
+    return count || contracts ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 

@@ -7,6 +7,8 @@
 #include "../debug_linkage.h"
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
+#include "numeric_pointer_reads.h"
+#include "llvm/ADT/DenseMap.h"
 #include "writable_byte_arguments.h"
 #include "record_representation_transfers.h"
 #include "llvm/IR/DIBuilder.h"
@@ -15,6 +17,37 @@
 #include <functional>
 namespace ebpfos::readonly_arguments {
 using namespace llvm;
+// Source primitive/void pointers use stock untrusted memory rather than a
+// native record identity. Recognizing this shape establishes no memory extent.
+inline bool primitiveMemoryPointer(Function &function, unsigned index,
+                                   DIType *source) {
+    auto *argument=function.getArg(index);
+    if (!argument->getType()->isPointerTy() ||
+        argument->getType()->getPointerAddressSpace()!=0)return false;
+    auto unqualified=[](DIType *type) {
+      while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+        unsigned tag=derived->getTag();
+        if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        type=derived->getBaseType();
+      }
+      return type;
+    };
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
+    if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getSizeInBits()!=function.getParent()->getDataLayout().getPointerSizeInBits(0) ||
+        !ImageTypes::pointerTags(pointer).empty())return false;
+    auto *base=unqualified(pointer->getBaseType());
+    // BTF floats are not primitive memory arguments in the stock contract.
+    bool primitive=!base;
+    if (auto *basic=dyn_cast_or_null<DIBasicType>(base))
+      primitive=basic->getEncoding()!=dwarf::DW_ATE_float &&
+                basic->getEncoding()!=dwarf::DW_ATE_complex_float;
+    if (auto *record=dyn_cast_or_null<DICompositeType>(base))
+      primitive=record->getTag()==dwarf::DW_TAG_enumeration_type;
+    return primitive;
+}
+
 inline bool observesArgument(Argument &argument) {
     SmallVector<Argument *,8> pending{&argument};
     SmallPtrSet<Argument *,32> seen;
@@ -140,12 +173,26 @@ inline bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
         if (scalarLoadsOnly && callee->isInterposable())return false;
         if (callee->isDeclaration()) {
           auto profile=callee->getAttributes().getParamAttr(index,"ebpfos.read.graph");
+          auto representation=callee->getAttributes().getParamAttr(index,"ebpfos.address.value");
+          bool ordinaryRead=profile.isStringAttribute() && profile.getValueAsString()=="read";
+          bool readResult=representation.isStringAttribute() &&
+              representation.getValueAsString()=="read-result";
           auto &formal=*callee->getArg(index);
           if (!scalarLoadsOnly || !isa<CallInst>(call) || call->isMustTailCall() ||
               call->getFunctionType()!=callee->getFunctionType() ||
               formal.hasByValAttr() || formal.hasStructRetAttr() ||
               formal.hasInAllocaAttr() || formal.hasPreallocatedAttr() ||
-              !profile.isStringAttribute() || profile.getValueAsString()!="read")return false;
+              (!ordinaryRead && !readResult))return false;
+          if(!ordinaryRead) {
+            // A prepared reader can also return the input's address bits.
+            // Keep scalar observations numeric and close returned pointer
+            // uses in this caller before selecting its untrusted read ABI.
+            if(call->getType()->isPointerTy()) {
+              if(!addressRepresentationResult(*callee))return false;
+              pending.push_back(call);
+            } else if(call->getType()->isIntegerTy() &&
+                      !numericAddressUses(*call))return false;
+          }
           if (sawLoad)*sawLoad=true;
           continue;
         }
@@ -162,6 +209,54 @@ inline bool noPointerEscape(Argument &argument, bool scalarLoadsOnly=false,
 inline bool scalarMemoryReads(Argument &argument) {
     bool read=false;
     return noPointerEscape(argument,true,&read) && read;
+}
+
+// Retain the checked read interface while the original forwarding graph is
+// still visible. Scalar packing can turn that graph into local address-word
+// stores; it must not erase the reader's entry contract. Keep the source
+// prototype/registers and reject explicit roles, writes and unknown escapes.
+inline unsigned retainPreparedPrimitiveReadContracts(Module &module) {
+    unsigned changed=0;
+    for(Function &function:module) {
+      auto *scope=function.getSubprogram();
+      if(function.isDeclaration() || function.hasLocalLinkage() || !scope || !scope->getType() ||
+          scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
+      SmallPtrSet<Argument *,8> selected;
+      for(Argument &argument:function.args()) {
+        auto profile=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
+        auto *source=scalarArgumentSource(argument);
+        if(!argument.hasByValAttr() && !argument.hasStructRetAttr() &&
+            !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr() &&
+            profile.isStringAttribute() &&
+            (profile.getValueAsString()=="read" || profile.getValueAsString()=="read-result") &&
+            source && primitiveMemoryPointer(function,argument.getArgNo(),source) &&
+            scalarMemoryReads(argument))selected.insert(&argument);
+      }
+      if(selected.empty())continue;
+      auto &context=module.getContext();
+      auto *annotations=MDTuple::get(context,{MDTuple::get(context,{
+          MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")})});
+      DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+      auto replace=[&](DILocalVariable *variable) {
+        unsigned index=variable->getArg();
+        if(variable->getScope()!=scope || !index || index>function.arg_size() ||
+            !selected.contains(function.getArg(index-1)))return variable;
+        auto [entry,inserted]=replacements.try_emplace(variable,nullptr);
+        if(inserted)entry->second=DILocalVariable::get(context,scope,variable->getName(),
+            variable->getFile(),variable->getLine(),variable->getType(),index,
+            variable->getFlags(),variable->getAlignInBits(),annotations);
+        return entry->second;
+      };
+      SmallVector<Metadata *,8> retained;
+      for(DINode *node:scope->getRetainedNodes())
+        retained.push_back(isa<DILocalVariable>(node)?replace(cast<DILocalVariable>(node)):node);
+      for(Instruction &instruction:instructions(function)) {
+        if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))value->setVariable(replace(value->getVariable()));
+        for(DPValue &value:instruction.getDbgValueRange())value.setVariable(replace(value.getVariable()));
+      }
+      scope->replaceRetainedNodes(MDTuple::get(context,retained));changed+=selected.size();
+    }
+    return changed;
 }
 
 // Unobserved pointees, address equality and read-only scalar field accesses
